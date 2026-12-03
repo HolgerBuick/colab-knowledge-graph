@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knowledge Graph 2.0</title>
+<style>
+:root{color-scheme:dark;--bg:#111827;--panel:#1f2937;--panel2:#273449;--line:#374151;--fg:#f3f4f6;--muted:#9ca3af;--accent:#60a5fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif}header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 12px}small,.muted{color:var(--muted)}button,.filelabel{background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:9px 13px;font:inherit;cursor:pointer}button:hover,.filelabel:hover{border-color:var(--accent)}button:disabled{opacity:.4;cursor:default}.filelabel input{display:none}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#status{padding:9px 20px;color:var(--muted);border-bottom:1px solid var(--line);font-size:13px}main{max-width:1400px;margin:auto;padding:16px 20px;display:grid;grid-template-columns:minmax(240px,350px) minmax(0,1fr);gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0;overflow:hidden}.panelhead,.panelbody{padding:14px}.panelhead{border-bottom:1px solid var(--line)}#counts{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0} .count{background:var(--panel2);border-radius:7px;padding:6px 9px;color:var(--muted);font-size:12px}.count b{display:block;color:var(--fg);font-size:15px}#search{width:100%;padding:10px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;font:inherit}#nodeList{max-height:65vh;overflow:auto}.node{display:block;text-align:left;width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 13px}.node.active{background:#1e3a5f}.node strong,.node small{display:block;overflow-wrap:anywhere}.empty{padding:28px 10px;text-align:center;color:var(--muted)}.field{margin:11px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.value{white-space:pre-wrap;overflow-wrap:anywhere}.statement{background:var(--panel2);padding:11px;border-radius:8px;margin:9px 0;overflow-wrap:anywhere}.pred{color:#93c5fd;font-weight:600}.tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:2px 8px;font-size:11px;color:var(--muted);margin:6px 5px 0 0}
+@media(max-width:740px){main{grid-template-columns:1fr;padding:10px}#nodeList{max-height:35vh}header{padding:13px}}
+</style>
+</head>
+<body>
+<header><div><h1>Knowledge Graph 2.0</h1><small id="environment">Standalone HTML application</small></div><div class="actions"><label class="filelabel">Open JSON <input id="fileInput" type="file" accept=".json,application/json"></label><button id="exportBtn" disabled>Export JSON</button></div></header>
+<div id="status">No graph loaded. Open a Knowledge Graph JSON file.</div>
+<main>
+<section class="panel"><div class="panelhead"><h2>Graph overview</h2><div id="counts"></div><input id="search" type="search" placeholder="Search nodes…" disabled></div><div id="nodeList"><div class="empty">Open a JSON file to display its nodes.</div></div></section>
+<section class="panel"><div class="panelhead"><h2 id="detailTitle">Node details</h2></div><div class="panelbody" id="detail"><div class="empty">Select a node from the list.</div></div></section>
+</main>
+<script>
+(() => {
+'use strict';
+const COLLECTIONS=['nodes','statements','models','sources','evidence_items','evidence_links','statement_relations','assessments'];
+const $=id=>document.getElementById(id);
+let graph=null, selectedId=null, sourceName='knowledge-graph.json';
+// Environment detection is capability-based. The app remains usable without a host.
+function detectEnvironment(){
+  if(window.KG_HOST && typeof window.KG_HOST.loadGraph==='function') return 'Connected host';
+  if(location.protocol==='file:') return 'Local file mode';
+  if(window.google?.colab || /colab/i.test(location.hostname)) return 'Google Colab browser';
+  return 'Web browser';
+}
+$('environment').textContent=detectEnvironment();
+function localized(v){if(typeof v==='string')return v;if(!v||typeof v!=='object')return '';const lang=graph?.meta?.default_language;return v[lang]||v.en||v.de||Object.values(v).find(x=>typeof x==='string')||'';}
+function nodeName(n){return localized(n.names)||localized(n.name)||n.id||'(unnamed node)';}
+function checkGraph(d){
+ if(!d||typeof d!=='object'||Array.isArray(d))throw Error('The JSON root must be an object.');
+ const required=['meta','vocabularies',...COLLECTIONS];const missing=required.filter(k=>!(k in d));
+ if(missing.length)throw Error('Not recognised as Knowledge Graph 2.0 Draft 1. Missing: '+missing.join(', '));
+ if(!Array.isArray(d.nodes)||!Array.isArray(d.statements))throw Error('nodes and statements must be arrays.');
+ return d;
+}
+function loadGraph(d,name){graph=checkGraph(d);sourceName=name||'knowledge-graph.json';selectedId=null;$('search').disabled=false;$('exportBtn').disabled=false;$('status').textContent=`Loaded ${sourceName} · ${graph.nodes.length} nodes · ${graph.statements.length} statements`;renderCounts();renderNodes();emptyDetail();}
+function renderCounts(){const root=$('counts');root.replaceChildren();for(const key of COLLECTIONS){const e=document.createElement('div');e.className='count';const b=document.createElement('b');b.textContent=Array.isArray(graph[key])?graph[key].length:0;const t=document.createElement('span');t.textContent=key.replaceAll('_',' ');e.append(b,t);root.append(e);}}
+function renderNodes(){const q=$('search').value.trim().toLocaleLowerCase();const root=$('nodeList');root.replaceChildren();const found=graph.nodes.filter(n=>[n.id,nodeName(n),localized(n.descriptions),n.kind,n.nature,JSON.stringify(n.aliases||[])].join(' ').toLocaleLowerCase().includes(q));if(!found.length){root.innerHTML='<div class="empty">No matching nodes.</div>';return;}for(const n of found){const b=document.createElement('button');b.className='node'+(n.id===selectedId?' active':'');const strong=document.createElement('strong');strong.textContent=nodeName(n);const small=document.createElement('small');small.textContent=`${n.kind||'node'} · ${n.id}`;b.append(strong,small);b.addEventListener('click',()=>{selectedId=n.id;renderNodes();renderDetails(n);});root.append(b);}}
+function addField(root,label,value){if(value===undefined||value===null||value==='')return;const wrap=document.createElement('div');wrap.className='field';const l=document.createElement('label');l.textContent=label;const v=document.createElement('div');v.className='value';v.textContent=typeof value==='string'?value:JSON.stringify(value,null,2);wrap.append(l,v);root.append(wrap);}
+function emptyDetail(){$('detailTitle').textContent='Node details';$('detail').innerHTML='<div class="empty">Select a node from the list.</div>';}
+function objectText(o){if(!o||typeof o!=='object')return String(o??'');switch(o.kind){case 'node':{const id=o.node_id||o.id;const n=graph.nodes.find(x=>x.id===id);return n?nodeName(n):String(id||'Node reference');}case 'model':return String(o.model_id||o.id||'Model');case 'literal':return typeof o.value==='object'?JSON.stringify(o.value):String(o.value??'');case 'quantity':return [o.value,o.unit].filter(x=>x!==undefined).join(' ');default:return JSON.stringify(o);}}
+function renderDetails(n){$('detailTitle').textContent=nodeName(n);const root=$('detail');root.replaceChildren();addField(root,'ID',n.id);addField(root,'Kind',n.kind);addField(root,'Nature',n.nature);addField(root,'Description',localized(n.descriptions));addField(root,'Aliases',n.aliases);addField(root,'Attributes',n.attributes);addField(root,'Disambiguation',n.disambiguation);
+ const related=graph.statements.filter(s=>s.subject_id===n.id||(s.object?.kind==='node'&&(s.object.node_id||s.object.id)===n.id));const h=document.createElement('h2');h.textContent=`Statements (${related.length})`;h.style.marginTop='22px';root.append(h);
+ if(!related.length){const p=document.createElement('p');p.className='muted';p.textContent='No statements linked to this node.';root.append(p);}
+ for(const s of related){const card=document.createElement('div');card.className='statement';const subject=graph.nodes.find(x=>x.id===s.subject_id);const line=document.createElement('div');const subj=document.createElement('strong');subj.textContent=subject?nodeName(subject):(s.subject_id||'?');const pred=document.createElement('span');pred.className='pred';pred.textContent='  '+(s.predicate||'—')+'  ';const obj=document.createElement('span');obj.textContent=objectText(s.object);line.append(subj,pred,obj);card.append(line);if(s.assertion_kind||s.polarity){const tags=document.createElement('div');for(const val of [s.assertion_kind,s.polarity])if(val){const t=document.createElement('span');t.className='tag';t.textContent=val;tags.append(t);}card.append(tags);}addField(card,'Statement ID',s.id);addField(card,'Provenance',s.provenance);root.append(card);}
+}
+$('fileInput').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{loadGraph(JSON.parse(await f.text()),f.name);}catch(err){$('status').textContent='Could not load JSON: '+err.message;}e.target.value='';});
+$('search').addEventListener('input',renderNodes);
+$('exportBtn').addEventListener('click',()=>{if(!graph)return;const blob=new Blob([JSON.stringify(graph,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=sourceName.replace(/\.json$/i,'')+'_export.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+// Optional future host bridge. No Colab, Python, or AI dependency in the app itself.
+if(window.KG_HOST&&typeof window.KG_HOST.loadGraph==='function'){Promise.resolve(window.KG_HOST.loadGraph()).then(d=>loadGraph(d,'connected-graph.json')).catch(e=>$('status').textContent='Host connection failed: '+e.message);}
+})();
+</script>
+</body>
+</html>
