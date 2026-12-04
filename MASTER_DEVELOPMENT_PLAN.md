@@ -1,0 +1,339 @@
+# Knowledge Graph 2.0 — Master Development Plan
+
+**Status:** Living strategic plan  
+**Last reviewed:** 4 December 2026  
+**Primary repository:** `HolgerBuick/colab-knowledge-graph`  
+**Purpose:** Keep the long-term vision, binding architectural decisions, current state, and near-term development priorities in one place.
+
+> This document consolidates the strategic decisions and project history available from prior ChatGPT conversations, including the independent Claude Code review and the Gemini review. It is a working synthesis, not a claim that every historical chat or every source file has been exhaustively audited. Items whose current implementation has not been rechecked are explicitly marked for verification.
+
+---
+
+## 1. Product vision
+
+Build a **universal, domain-independent knowledge graph platform** that can represent and explore structured knowledge across many fields, including:
+
+- Biology and medicine
+- Physics and chemistry
+- Electronics and electrical engineering
+- Computer science and mathematics
+- Geography, history, and other disciplines
+
+The platform should help a person and AI systems build, inspect, question, validate, and improve a shared body of structured knowledge.
+
+The goal is not to create another Wikipedia-like collection of pages, nor an overloaded visual graph. The user should be able to understand both:
+1. the individual knowledge elements; and
+2. the meaningful relationships and statements connecting them.
+
+The system should avoid sending enormous JSON datasets into an LLM context. Instead, AI agents should retrieve only the relevant graph records through well-defined tools and services.
+
+### Intended user experience
+
+- Clear, English-language interface and content.
+- A useful overview of graph elements and their connections.
+- Search, filtering, navigation, and focused detail views.
+- Controlled editing of graph data.
+- Import and export of JSON.
+- Local/offline use after the graph has been exported or made available locally.
+- The same graph data usable by the HTML application and the Python/AI environment.
+
+---
+
+## 2. Target architecture
+
+The platform has two principal working environments that use the **same JSON graph and the same rules**.
+
+### A. HTML / JavaScript application
+
+The browser application is the human-facing interface for:
+
+- Viewing and navigating nodes, statements, and their relationships.
+- Searching and filtering.
+- Creating and editing graph records through the approved graph interface.
+- Reviewing agent proposals.
+- Importing and exporting graph JSON.
+- Running in supported environments such as a local browser and the Colab-hosted workflow.
+
+**Existing-app constraint:** `PhysioApp(4).html` was identified as the preferred existing application basis in earlier planning. Do not casually replace it with a second app or use `SYNAPSE_Knowledge_Atlas.html` as the basis. The later KG 2 starter HTML is a deliberately minimal implementation used to connect the new graph model; its relationship to the longer-term app should be kept explicit rather than allowing two competing products to grow.
+
+### B. Python / Google Colab environment
+
+Python is responsible for:
+
+- Loading and validating the graph.
+- Graph services and controlled mutations.
+- AI research and analysis workflows.
+- MCP tools for targeted graph access.
+- Proposal creation, validation, review, and approval.
+- Tests, backups, and change history.
+
+The notebook should remain usable from a mobile device. GitHub is the source for updating the notebook and related project files; the tested GitHub-to-Colab update mechanism should be retained and improved rather than reverting to manual code copying.
+
+### C. Shared data contract
+
+Both environments must work against the same graph format and equivalent rules. They may have separate implementations in JavaScript and Python, but they must not silently diverge in their interpretation of graph records or permitted changes.
+
+---
+
+## 3. Binding architectural decisions
+
+These are decisions already established in prior project discussions. Change them only after an explicit review.
+
+1. **One active GraphStore per graph/application instance.** Do not reintroduce a permanent `test_store` or recommend synchronizing it. Use isolated graph copies or backups for testing.
+2. **GraphService is the central write boundary.** All writes from the HTML application, tools, or other components must pass through the service and its validation rules.
+3. **AI agents are read-only with respect to the production graph.** Agents may research and prepare proposals, but must not directly mutate the active graph.
+4. **Human approval is required before proposal changes are committed.** The proposal workflow must have explicit approve/reject steps.
+5. **Proposals are tied to a specific graph identity and revision.** A proposal prepared against an older graph must not silently overwrite newer work.
+6. **Validate every mutation.** Schema validation is necessary, but it is not a scientific truth checker.
+7. **Back up and log accepted changes.** Keep a traceable change history and protect important reference records.
+8. **Open World principle.** Preserve conflicting statements, competing evidence, and differing assessments instead of forcing premature consensus.
+9. **No canonical `edges` collection.** Relationships are represented through the statement-centered model and its related collections.
+10. **The graph is the shared source of truth.** The UI, Python services, and agents are interfaces or controlled processors of that graph, not separate competing stores.
+
+---
+
+## 4. Knowledge Graph 2.0 data model
+
+The current model is **Knowledge Graph 2.0 Draft 1**.
+
+Schema:
+- `knowledge_graph_schema_2_0_draft_1.json`
+- Schema ID: `urn:knowledge-graph:2.0.0-draft.1`
+
+Reference graph:
+- `knowledge_graph_reference_2_0_draft_1.json`
+
+Main collections:
+
+- `nodes`
+- `statements`
+- `models`
+- `sources`
+- `evidence_items`
+- `evidence_links`
+- `statement_relations`
+- `assessments`
+- `vocabularies`
+- `change_log`
+
+The model is statement-centered: a statement expresses a claim or relationship, and evidence and assessments can be attached without pretending that all knowledge is certain or uncontested.
+
+The validator checks structural and rule compliance. It does **not** determine whether a scientific statement is true.
+
+Prior project notes report that the reference graph validated and that the validator/package had a substantial automated test suite. Those historical test counts should be re-run against the current saved notebook/package before being treated as the present baseline.
+
+---
+
+## 5. AI agent and proposal workflow
+
+The intended workflow is:
+
+1. The agent receives a research or graph-improvement task.
+2. It searches the graph and relevant schema/vocabulary first.
+3. It gathers sources and evidence as needed.
+4. It drafts proposed nodes, statements, evidence links, or updates.
+5. The proposal is validated against the schema and current graph rules.
+6. The proposal is staged separately; the active graph remains unchanged.
+7. A human reviews the proposed changes.
+8. On explicit approval, GraphService rechecks the proposal against the current graph/revision and commits it atomically.
+9. The accepted changes are backed up and recorded in the change log.
+
+Rejected proposals must not alter production data.
+
+### The “Add agent proposal” button
+
+A button labelled **“Add agent proposal”** has been noticed in the current interface, but the user reports that it does not work. Its presence does not prove that the complete workflow is connected.
+
+Treat this as a **known UI defect / verification task**, not as a working feature. Before changing it, inspect:
+- what action the button is wired to;
+- whether the expected proposal data structure exists;
+- whether it calls the correct proposal/GraphService API;
+- whether errors are visible to the user;
+- whether a staged proposal appears in a reviewable list;
+- whether approval/rejection is safe and revision-aware.
+
+Do not solve the visual button in isolation. It must connect to the real, validated proposal pipeline.
+
+Historical implementation notes:
+- Earlier proposal logic was repaired for recursive partial merges, current-graph revalidation, valid-only approval, change logging, and rollback/status protection; a focused 7/7 test run was reported at that time.
+- Later isolated tests reported that proposal staging/approval and the HTML bridge worked in a test setup without changing the production graph.
+- The later review still identified persistence and revision/hash safeguards as areas requiring attention. Therefore, the current end-to-end state must be retested rather than inferred from old isolated tests.
+
+---
+
+## 6. Independent reviews and lessons
+
+### Claude Code review
+
+Claude Code was used as an **independent analysis/review tool**, initially with an explicit restriction: inspect the actual Python/notebook/schema architecture and give an opinion, but do not change project code.
+
+The review examined areas such as GraphStore, GraphService, MCP, agents, proposal integrity, security, and missing functionality. The summarized findings included:
+
+- Incomplete protection of reference records.
+- External file changes not always detected.
+- Change-log information potentially trusted from the caller.
+- Proposal updates potentially overwriting newer or existing data.
+- Persisted tests not reliably testing the intended behavior.
+- Proposal staging not durably persisted.
+- No real external MCP transport in the reviewed implementation.
+
+The review was summarized as findings F1–F9 and recommendations R1–R10. The full original Claude report should remain the detailed source when available; this plan records the strategic implications, not a fabricated reconstruction of every numbered item.
+
+### Gemini review
+
+The Gemini review broadly supported the same target architecture:
+- one GraphStore;
+- one central GraphService write path;
+- agent isolation and MCP write restrictions;
+- proposal staging separated from production commits;
+- transactional HTML bridge.
+
+It also highlighted unresolved concerns including persistent proposal staging, graph hash checks before commit, and ensuring the intended target service is actually used rather than an unintended global service.
+
+### How to use external AI reviewers
+
+Claude, Gemini, and other coding agents should be treated as reviewers or assistants, not as authorities that can silently change the project. Give them the current relevant files and ask them to distinguish:
+- confirmed defects;
+- risks;
+- recommendations;
+- assumptions;
+- tests that demonstrate a fix.
+
+Any suggested code change must be tested and then integrated into the saved, permanent source/notebook cells. Do not rely on temporary runtime patches as the final implementation.
+
+---
+
+## 7. Current project state (last known, not all re-verified on this date)
+
+- The KG 2.0 Draft 1 schema, reference graph, validator, and Python project structure exist.
+- A GraphService-centered architecture was implemented in the Colab development work.
+- The MCP tool set was reported to expose focused graph-reading and record-management functions; write calls were blocked by default through the agent-facing call path.
+- Isolated tests had exercised CRUD, proposal staging/approval/rejection, and the HTML bridge.
+- A minimal HTML application was generated from the Colab project.
+- GitHub-to-Colab notebook updating was tested successfully. The user confirmed that updating the code from GitHub worked automatically by rerunning the designated cells (not by manually pasting code).
+- The latest known notebook name is `Knowledge_Graph_2_Starter_Restructured_20261128.ipynb`.
+- The dedicated repository `HolgerBuick/colab-knowledge-graph` contains the notebook, starter HTML, README, and GitHub/Colab sync test. A copy of the notebook also exists in `HolgerBuick/BigDisplay`; the dedicated KG repository is the natural home for the KG master plan and project files.
+- The current user-observed “Add agent proposal” control is not working and needs diagnosis.
+- A recent graph/UI test surfaced the message **“Nukleus has no statements.”** Its meaning and whether it reflects empty test data, a query/filter issue, or a real graph-data problem must be investigated before drawing conclusions.
+
+Because some of these notes describe earlier test runs, the next development session should verify the actual saved notebook and current graph state.
+
+---
+
+## 8. Near-term roadmap
+
+The following order minimizes the risk of building new features on top of an unreliable write path.
+
+### Priority 1 — Establish the current baseline
+
+- Inspect the current GitHub notebook and HTML files, not just old runtime output.
+- Identify the active graph file, graph ID/revision, and current initialization path.
+- Run a concise health check: schema, reference graph, GraphStore, GraphService, MCP, proposal subsystem, and HTML bridge.
+- Reproduce the “Nukleus has no statements” result and determine whether it is expected.
+- Inspect the “Add agent proposal” button and trace its actual event-to-service path.
+
+**Completion condition:** We know which saved code is active, which tests pass, and why the visible proposal action currently fails.
+
+### Priority 2 — Make the core graph editing path reliable
+
+- Confirm that the HTML application reads the intended graph.
+- Route add/update/delete operations through GraphService only.
+- Confirm schema validation, reference protection, and useful error reporting.
+- Verify that accepted changes persist to the intended JSON file.
+- Test export and re-import, including a round trip that preserves graph content.
+
+**Completion condition:** A human can safely edit graph data in the UI, save it, export it, and load it again without bypassing GraphService.
+
+### Priority 3 — Complete proposal safety and persistence
+
+- Repair the “Add agent proposal” UI integration.
+- Ensure proposal staging survives the intended session/restart boundary.
+- Bind every proposal to graph ID and revision.
+- Check graph revision and/or content hash immediately before commit.
+- Revalidate against the current graph at approval time.
+- Make approval atomic; rejected or stale proposals must not partially change production data.
+- Ensure change-log entries are generated by trusted service logic.
+- Add end-to-end tests from UI action through staging, review, approval/rejection, and persisted graph result.
+
+**Completion condition:** An agent can prepare a proposal, a human can inspect it, and only an explicit safe approval can change the graph.
+
+### Priority 4 — Make the agent genuinely useful
+
+- Provide targeted read tools for graph summary, node lookup/search, statements, model statements, evidence, record lookup, and vocabulary.
+- Keep the agent's default graph access read-only.
+- Let it produce well-structured proposals with source/evidence references.
+- Test research tasks on real topics and evaluate whether the agent finds existing knowledge before proposing duplicates.
+- Keep prompts and retrieved context focused; do not send the entire graph to the model.
+
+**Completion condition:** The agent can research and prepare useful, traceable graph improvements without direct write access.
+
+### Priority 5 — Improve the human-facing knowledge interface
+
+- Make the overview of nodes and statements easy to understand.
+- Make connections discoverable without returning to an overloaded global graph visualization.
+- Improve search, filters, detail inspection, and editing.
+- Provide a clear proposal review area.
+- Preserve English UI/content and local JSON import/export.
+- Avoid parallel app rewrites; consolidate deliberately around the agreed app direction.
+
+**Completion condition:** The app is useful for exploring and maintaining a growing graph, not merely displaying a technical test dataset.
+
+### Priority 6 — Harden portability and integration
+
+- Keep GitHub as the maintained source for notebook/app files.
+- Keep the tested GitHub-to-Colab update workflow simple and mobile-friendly.
+- Verify local-browser use and offline export/import.
+- Review persistence and backup behavior for Colab sessions and local use.
+- Decide what external MCP transport is actually needed and implement it only when there is a concrete use case.
+
+**Completion condition:** The project can be updated, resumed, and used in its intended environments without fragile manual reconstruction.
+
+---
+
+## 9. Later / strategic capabilities
+
+These are longer-term directions, not immediate commitments:
+
+- Richer evidence quality, provenance, and assessment workflows.
+- More advanced domain vocabularies and reusable graph templates.
+- Multiple specialized agents collaborating through the same controlled graph interface.
+- Cross-domain queries and models.
+- More robust source discovery and source quality assessment.
+- Additional visualization and analysis tools where they improve comprehension.
+- A stable external MCP interface if/when external clients need it.
+- Broader validation datasets spanning biology, physics, chemistry, engineering, computer science, mathematics, geography, and history.
+
+New capabilities should be added only when the core data model, service boundary, and proposal safety are dependable.
+
+---
+
+## 10. Development rules and working method
+
+These are practical rules for future work:
+
+1. Work from the actual current saved files and cells, not assumptions about a previous runtime.
+2. Make changes in coherent, understandable steps.
+3. Label every Colab code cell as one of:
+   - **PERMANENT** — keep in the notebook, with its intended location.
+   - **TEMPORARY DIAGNOSTIC** — run to inspect something, then delete.
+   - **SESSION PATCH** — temporary runtime-only patch; later integrate into permanent source or remove.
+4. Test a proposed fix before integrating it into permanent cells.
+5. After integration, restart/re-run the relevant notebook sequence and retest; do not treat a successful temporary patch as completion.
+6. Keep notebook output concise and actionable.
+7. Preserve the production graph during tests; use isolated copies or backups, not a second permanent test store.
+8. Prefer a few coherent, copy-ready steps over many tiny manual edits.
+9. Do not introduce new architecture merely because an AI reviewer suggests it. Compare it with the binding decisions above.
+10. Update this plan when a meaningful decision changes or a roadmap item is completed.
+
+---
+
+## 11. Change log for this plan
+
+| Date | Update |
+|---|---|
+| 2026-12-04 | Initial consolidated master plan created from available project history, including the KG 2.0 architecture, Claude/Gemini review summaries, GitHub–Colab workflow, and current near-term priorities. |
+| Future | Add dated entries whenever priorities, binding decisions, or implementation status materially change. |
+
+## 12. Immediate next action
+
+Start with **Priority 1**: inspect the current saved GitHub notebook and HTML app, reproduce the “Add agent proposal” failure and the “Nukleus has no statements” message, then update the status section with verified results. Do not redesign the proposal system until the actual failure point is known.
