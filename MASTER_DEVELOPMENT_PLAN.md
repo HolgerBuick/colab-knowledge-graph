@@ -723,3 +723,40 @@ Add a convenient way to copy a complete staged proposal from the HTML proposal-r
 - Runtime verification is pending: rebuild the HTML app in Colab and test copying a staged proposal on the user's mobile browser.
 
 **Status:** Source change committed; browser clipboard test pending. No graph data changed and no proposal was approved.
+
+---
+
+## 24. Handle missing research targets explicitly — 2026-12-05
+
+### Failure diagnosis
+
+A mitochondria research request failed because the graph did not contain a matching mitochondria node. The target resolver returned `None`, but the proposal pipeline continued into the LLM research flow without a deterministic target ID. This allowed the agent to attempt a target lookup that could only return an empty `target_node` group.
+
+### Permanent safety correction committed
+
+- The proposal pipeline now checks the resolver result before constructing the agent prompt or calling a provider.
+- If no existing target node matches, it returns a structured `target_not_found` result immediately.
+- The result explicitly states that no research query was executed and no proposal was staged.
+- It includes the current graph ID and revision for diagnostics.
+- The asynchronous proposal-job record now propagates the error and target status so the HTML UI can show the actual reason instead of a generic empty-context error.
+- No placeholder ID, node, statement, source, or evidence record is fabricated.
+- Existing-node research continues through the existing exact-ID binding and read-only context workflow.
+
+### Verification
+
+- Notebook re-fetched from GitHub after commit.
+- Confirmed the early missing-target guard and asynchronous error propagation are present.
+- Confirmed newline separators in the changed notebook cells (17 and 18).
+- No graph data was changed; no proposal was staged or approved.
+
+### Remaining implementation
+
+This correction makes missing targets fail clearly; it does **not** yet create new nodes automatically. A separate, carefully scoped workflow is still required to:
+1. distinguish a request to research an existing node from a request to introduce a new concept;
+2. gather externally verifiable sources before proposing scientific claims;
+3. stage a new-node proposal with source/evidence records and any supported relationships;
+4. validate the proposal and require explicit human approval.
+
+The current agent exposes only the graph's read-only `build_context` tool; it has no external source-search tool. Therefore, do not claim that citations have been independently verified or generate source/evidence records from model memory alone. This external-research capability must be designed and tested before enabling evidence-backed new-node proposals.
+
+**Status:** Missing-target guard committed and source-verified. New-concept research/proposal workflow remains planned, not implemented.
