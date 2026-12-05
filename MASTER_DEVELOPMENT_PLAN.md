@@ -611,3 +611,11 @@ The context builder correctly returned a successful result, but its result was a
 - Kept the context-result type validation strict; no graph data or GraphService write path was changed.
 
 **Verification status:** Source-level checks and a fresh GitHub re-fetch are required before Colab update. Runtime verification must confirm the generated BASIC program performs core retrieval before candidate discovery and returns grouped keys. No proposal was staged and no graph changes were made by the failed run.
+
+## 19. Align prompt-integrity checks with grouped retrieval — 2026-12-05
+
+After the supplemental candidate-retrieval correction, Colab correctly loaded the updated system instruction (7,167 characters) but the permanent prompt-integrity check failed on two obsolete exact-string expectations: `final result must be flat` and `small, bounded search`. The first contradicted the required grouped-dictionary output; the second was no longer the wording used for the bounded candidate search.
+
+Correction: updated the integrity checklist to require grouped output, supplemental candidate discovery, a bounded search with LIMIT 10, use of verified name fields rather than topical ID matching, and `RETURN final_context` exactly once. The checklist remains active and strict; no safety or validation check was disabled.
+
+Verification: fetch the committed notebook again and confirm the new checklist strings and notebook source-line integrity. Colab must rerun Agent 1 configuration and then the proposal pipeline. No graph data or proposal state is changed by this correction.
