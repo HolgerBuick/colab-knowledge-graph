@@ -420,3 +420,91 @@ The notebook proposal workflow was extended directly on GitHub (commit `1e28aa6a
 - This is **not yet runtime-tested in Colab**. The next step is to refresh the synchronized notebook, rerun the bridge registration cell and HTML build/display cells, then try one small AI proposal and verify that it appears for review without changing the graph revision.
 - Proposal persistence across kernel restarts is still unresolved. The current `PROPOSALS` and `PROPOSAL_JOBS` registries are in memory; durable storage must be designed and tested before treating proposals as restart-safe.
 - The Nucleus finding remains unchanged: `n.nucleus` exists and currently has no statements. No graph data was changed in this implementation.
+
+## 16. Agent token-budget investigation — 2026-12-05
+
+The user reported that creating a proposal for the isolated Nucleus node failed at the Groq provider with:
+
+- Model: `openai/gpt-oss-120b`
+- Groq service tier: `on_demand`
+- Token-per-minute limit: 8,000
+- Request reported by Groq: 11,888 tokens
+- Error code: `413` / `rate_limit_exceeded`
+
+This is a provider request-budget failure. It is not evidence that the graph is invalid, that Nucleus is malformed, or that the proposal validator rejected the proposal. No proposal was created.
+
+### Source inspection findings (GitHub main, 2026-12-05)
+
+The following were confirmed by inspecting the committed notebook. These findings explain likely sources of the initial request size, but the exact provider-side token accounting has not yet been measured locally.
+
+1. **The entire graph is not copied into the initial proposal prompt.** `draft_knowledge_proposal()` takes a graph snapshot, but `_build_graph_summary()` sends only collection counts, graph title/schema metadata, graph ID, and revision. It does not serialize all node/statement records into the initial prompt.
+2. **The agent's system instruction is unusually large.** The literal `SYSTEM_INSTRUCTION` in Agent 1 is 26,362 characters before the adaptive methodology rules are appended.
+3. **Agent 2 appends another 2,159 characters of methodology-selection rules** to the system instruction. These rules are therefore part of the standing instruction sent to the provider, not merely optional advice selected for an individual task.
+4. **The sole exposed Groq tool is `build_context`, but its description is substantial.** Its Python docstring describes the BASIC language and examples; the source portion inspected is about 6,122 characters from the tool definition onward. The actual transmitted function schema and description should be measured from the constructed `GROQ_TOOLS` object.
+5. **The proposal function adds a second set of task/retrieval instructions.** It appends a fixed instruction block to the user's task, including target-node lookup, incoming/outgoing statement retrieval, MERGE/RETURN requirements, graph summary, and required JSON output keys.
+6. **The standing Agent 1 instructions contain a graph-wide retrieval rule.** For broad audits and several relationship/evidence-related task categories, they direct the agent to retrieve up to 100 records from each of seven collections (nodes, statements, models, statement relations, evidence links, evidence items, and sources). This is inappropriate as a default for a task focused on one node. It may inflate later research-tool results, although it does not itself explain the initial 11,888-token request because it is an instruction for what the model should retrieve after the initial request.
+7. **The code comments describe a compact, one-call BASIC strategy, but the detailed standing prompt has grown into a long general research handbook.** The current implementation therefore does not yet fully realize the original token-minimization goal.
+
+### Current diagnosis — provisional
+
+The likely contributors to the initial 11,888-token request are the combination of:
+
+- the 26,362-character system instruction;
+- the appended methodology rules;
+- the `build_context` tool description and JSON parameter schema;
+- the fixed proposal/retrieval instructions; and
+- the user's task text and graph metadata.
+
+The initial request should be instrumented before any prompt is rewritten. Record, separately and concisely, the character counts and estimated token counts for each transmitted component: system message, methodology addition, user/task prompt, tool description/schema, and any conversation history. Also inspect the exact message array passed to Groq and determine whether previous conversation messages or duplicated system content are included.
+
+Do not assume that the graph itself is the source of the 11,888 tokens: the currently inspected proposal summary is metadata/counts only. Do not assume that the seven-collection retrieval is part of the initial request: it is a later research instruction.
+
+### Required corrective work (do not skip the diagnosis)
+
+**A. Measure the real request**
+
+- Trace the exact Groq call path from `draft_knowledge_proposal()` through `run_agent()` and the provider execution function.
+- Inspect the exact `messages` array and `tools` payload passed to `groq_client.chat.completions.create()`.
+- Add concise diagnostics that report per-component character counts and a token estimate, without printing secrets, full graph data, or huge prompts.
+- If available, capture provider-reported prompt-token usage for successful calls and compare it with local estimates.
+- Confirm whether the Groq TPM accounting includes tool definitions, message history, and retry attempts as expected.
+
+**B. Reduce permanent prompt overhead without weakening safeguards**
+
+- Replace the oversized standing research handbook with a compact core instruction.
+- Keep only essential BASIC syntax, read-only restrictions, evidence/provenance requirements, output rules, and proposal safety requirements in the always-sent instruction.
+- Move detailed command examples, advanced traversal guidance, and domain-specific methodology into on-demand references or concise task-specific guidance.
+- Do not append a long methodology handbook to every request. Select the smallest suitable methodology only when the task requires it.
+- Avoid duplicating the same constraints in the system instruction, proposal wrapper, tool description, and user task.
+
+**C. Make graph retrieval target-centred**
+
+- For a node-focused task, retrieve the target node by exact ID, its direct incoming/outgoing statements, and only the related model/evidence/source records needed to assess those statements.
+- If the node is isolated, expand through bounded, relevant searches (for example, likely biological cell components and vocabulary), not by retrieving every graph collection.
+- Remove or narrow the standing instruction that asks for up to 100 records from seven collections for broad categories of research. A collection-wide audit must be explicitly requested, not silently applied to an ordinary focused task.
+- Apply explicit result limits and compact projections; do not return full records when only selected fields are required.
+- Keep the BASIC Context Builder as the graph retrieval mechanism. Do not send the whole JSON graph to the LLM.
+
+**D. Preserve architecture and safety**
+
+- Keep one active GraphStore and the central GraphService.
+- Keep agents read-only; agents may only stage proposals.
+- Keep human approval, schema validation, graph ID/revision binding, current-graph revalidation, backup, and change logging.
+- Do not change the graph schema, graph contents, or GraphService merely to solve prompt-size problems.
+- Do not weaken evidence traceability or scientific uncertainty handling in order to reduce tokens.
+
+**E. Test and document the result**
+
+- First test a compact prompt and targeted retrieval on the Nucleus task.
+- Verify that the agent can identify `n.nucleus`, retrieve only relevant records, and prepare a proposal without exceeding the provider budget.
+- Verify that a focused task does not trigger graph-wide collection retrieval.
+- Compare request size before/after and record the actual component/token measurements.
+- Re-run proposal validation and approval-safety tests; confirm that no graph change occurs before explicit approval.
+- Integrate tested changes into permanent notebook cells and update this plan with measured results.
+
+### Immediate next action
+
+Before modifying the agent prompt or retrieval logic, instrument and inspect the exact first Groq request. Identify how much of the 11,888-token request comes from the system instruction, appended methodology, tool schema/description, task wrapper, and any message history. Then implement the smallest coherent reduction that preserves the original architecture and safety rules.
+
+**Status:** Investigation started; no agent prompt, retrieval rule, graph data, schema, or GraphService code has yet been changed for this token-budget issue.
+
