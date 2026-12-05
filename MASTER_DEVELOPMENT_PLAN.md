@@ -549,3 +549,21 @@ Before that validation:
 
 **Status update:** Diagnostic completed. The measured local estimate is 7,228 tokens; Groq previously reported 11,888. Root cause of the 4,660-token discrepancy remains unverified. No permanent prompt/retrieval code has been changed yet.
 
+### Follow-up clarification after checking official Groq documentation (2026-12-05)
+
+The local `o200k_base` count is not provider-confirmed. The 4,660-token difference must not be attributed solely to tokenizer mismatch. The diagnostic serialized a representation of messages and tools, but it did not reproduce Groq's internal request framing or prove how the service estimates a request before accepting it.
+
+Groq's official documentation confirms:
+- The listed on-demand TPM limit for `openai/gpt-oss-120b` is 8,000 in the published rate-limit table.
+- Prompt-token accounting includes the system message, tool definitions, and user message.
+- Successful responses expose `usage.prompt_tokens`, `usage.completion_tokens`, `usage.total_tokens`, and cached-token details where applicable.
+- The general rate-limit guide says rate-limit violations normally return HTTP 429, whereas the user's specific error surfaced as HTTP 413 with an explicit TPM explanation. Preserve the exact observed error rather than generalizing its HTTP status.
+
+Official references:
+- https://console.groq.com/docs/rate-limits
+- https://console.groq.com/docs/prompt-caching
+
+**Additional item to investigate before attributing the discrepancy:** the first-phase request does not explicitly set `max_completion_tokens`. Determine whether Groq's estimate of 11,888 includes an output/reasoning allowance or other provider-side accounting beyond the locally serialized input estimate. Inspect the Groq Console request log if available, and on the next successful request record the returned `usage` object. Do not infer that 11,888 is purely the input prompt size until this is established.
+
+The permanent prompt reduction remains justified regardless: the standing instruction alone is about 5,467 locally estimated tokens, and the full local request-shape estimate is already about 7,228 tokens with no safe headroom under an 8,000 TPM cap.
+
