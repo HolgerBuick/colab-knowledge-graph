@@ -699,3 +699,27 @@ The cause was the BASIC interpreter's defined `MERGE` behavior: it creates a dic
 - A live Colab execution and a new Nucleus proposal run are still required to verify runtime behavior. Source inspection alone is not a runtime test.
 
 **Status:** Permanent source correction committed; Colab/runtime verification pending. No graph records were changed and no proposal was approved.
+
+---
+
+## 23. Add copy button for staged proposal JSON — 2026-12-05
+
+### User request
+
+Add a convenient way to copy a complete staged proposal from the HTML proposal-review panel for future testing and reuse.
+
+### Permanent correction committed
+
+- The proposal detail renderer now serializes the currently displayed proposal once as formatted JSON.
+- Added a **Copy proposal JSON** button immediately below the JSON preview.
+- Uses the Clipboard API in secure contexts, with a temporary-textarea fallback for supported mobile/browser environments.
+- Displays a success or fallback message beside the button. If clipboard access is unavailable, the existing JSON preview remains selectable for manual copying.
+- Copying is read-only: it does not approve, reject, modify, or otherwise change the proposal or graph.
+
+### Verification
+
+- Notebook was re-fetched after commit; the copy-button code is present in the embedded HTML cell.
+- The change is confined to proposal-detail rendering and does not alter GraphService or proposal approval logic.
+- Runtime verification is pending: rebuild the HTML app in Colab and test copying a staged proposal on the user's mobile browser.
+
+**Status:** Source change committed; browser clipboard test pending. No graph data changed and no proposal was approved.
