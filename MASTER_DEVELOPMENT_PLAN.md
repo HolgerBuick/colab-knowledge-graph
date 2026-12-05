@@ -508,3 +508,44 @@ Before modifying the agent prompt or retrieval logic, instrument and inspect the
 
 **Status:** Investigation started; no agent prompt, retrieval rule, graph data, schema, or GraphService code has yet been changed for this token-budget issue.
 
+### Diagnostic result received from Colab (2026-12-05)
+
+The temporary diagnostic cell was run successfully against the current notebook state. Its output:
+
+- Tokenizer used: `o200k_base` (explicitly an estimate, not provider-confirmed).
+- Methodology appended: True.
+- Initial graph records: none; only metadata/counts were included.
+- System instruction including methodology: 28,520 characters; estimated 5,467 tokens.
+- User task: 490 characters; estimated 80 tokens.
+- Proposal wrapper + graph summary + JSON requirements: 2,258 characters; estimated 561 tokens.
+- Complete user message: 2,748 characters; estimated 640 tokens.
+- BASIC tool description: 1,159 characters; estimated 245 tokens.
+- BASIC tool parameter schema: 90 characters; estimated 25 tokens.
+- Complete tool definition: 1,391 characters; estimated 321 tokens.
+- Serialized request-shape estimate: 34,025 characters; estimated 7,228 tokens.
+
+The earlier Groq error reported 11,888 requested tokens against the 8,000 TPM limit. The local estimate is therefore 4,660 tokens lower than the provider's reported request (about 64% higher provider count than local estimate).
+
+### Interpretation and important correction
+
+The diagnostic confirms the prompt is dominated by the standing system instruction, and confirms that the methodology rules are permanently appended. It does **not** establish that 7,228 is the true provider token count. `o200k_base` is only a local approximate tokenizer for this purpose; JSON serialization is also not identical to the model's internal chat/tool framing.
+
+Groq's official rate-limit documentation lists 8,000 TPM for `openai/gpt-oss-120b` on the on-demand tier and explains that prompt tokens include the system message, tool definitions, and user message. Groq's prompt-caching documentation explicitly defines `prompt_tokens` as the total for those three components. See:
+- https://console.groq.com/docs/rate-limits
+- https://console.groq.com/docs/prompt-caching
+
+The 413 wording ("Request too large" with Requested 11,888) indicates that this individual request exceeded the TPM ceiling; it is not merely a series of retries accumulating across a minute. The current first-phase call does not set an explicit `max_completion_tokens`, so inspect the exact provider request and any server-side accounting details rather than assuming the local estimate includes every token counted by Groq.
+
+### Next diagnostic / design decision
+
+Do not treat the 7,228 estimate as an exact baseline and do not change the prompt solely to make that estimate fall below 8,000. The permanent redesign should target a comfortably smaller request, with headroom, and should be validated by a successful Groq call whose returned `usage.prompt_tokens` can be recorded.
+
+Before that validation:
+1. Check whether the tokenizer available in Colab supports the exact GPT-OSS/Harmony encoding; if not, label estimates as approximate.
+2. Confirm the exact live `SYSTEM_INSTRUCTION`, `GROQ_TOOLS`, and message payload immediately before the provider call (without exposing API keys or printing full graph records).
+3. Compare local counts with Groq `usage.prompt_tokens` on a successful small test request using the same model and tool definition.
+4. Redesign the standing instructions as a compact core and remove the permanently appended methodology handbook; preserve all safety, evidence, provenance, proposal, and human-approval rules.
+5. Make the methodology task-specific and keep node-focused retrieval bounded. A normal one-node task must not invoke collection-wide retrieval.
+
+**Status update:** Diagnostic completed. The measured local estimate is 7,228 tokens; Groq previously reported 11,888. Root cause of the 4,660-token discrepancy remains unverified. No permanent prompt/retrieval code has been changed yet.
+
