@@ -567,3 +567,23 @@ Official references:
 
 The permanent prompt reduction remains justified regardless: the standing instruction alone is about 5,467 locally estimated tokens, and the full local request-shape estimate is already about 7,228 tokens with no safe headroom under an 8,000 TPM cap.
 
+
+
+## 17. Notebook source-line integrity — 2026-12-05
+
+A recurring formatting failure was found in the committed notebook: the JSON `source` arrays for Agent 1 and cell 7 contained multiple logical code lines as separate array entries, but the entries had no trailing newline characters. Joining those entries therefore collapsed each entire code cell into one physical line. This is a source-file defect, not merely a Colab display issue.
+
+### Permanent prevention rules
+
+- When editing or regenerating a notebook cell's `source` array, preserve a newline separator after every entry except the final entry (or use another serialization method that demonstrably preserves the exact logical source text).
+- Never use `source.join("")` to reconstruct a cell unless every non-final source entry is already known to include its line terminator. For ordinary notebook source arrays, use `source.join("")` only after validating separators, or reconstruct with explicit separators when entries are line fragments without terminators.
+- Before committing a modified notebook, parse the JSON and verify every changed code cell: the reconstructed source has the expected multiple lines, no unintended giant concatenated line, and the expected Python syntax/structure. Compare unchanged cells and preserve their source exactly.
+- After committing, fetch the file back from GitHub and repeat the checks against the committed version. Do not rely only on the pre-commit in-memory object.
+- This is a permanent notebook-maintenance rule. Do not add routine temporary diagnostic cells to Colab for it; validate the notebook file before updating Colab.
+
+### Repair completed
+
+- Repaired Agent 1 (cell ID `oDm9zKevr-uS`, 400 source entries) and cell 7 proposal pipeline (cell ID `DlDucoA4ZrgJ`, 765 source entries) by restoring newline terminators between their source entries.
+- Committed as `187db4144a1f168f2d10c075f2dba94c95d2ab6c`.
+- Re-fetched the committed notebook and verified 400 and 765 reconstructed lines respectively, with zero missing separators between source entries. All other notebook cells were left unchanged.
+- Colab runtime verification is still required: refresh the notebook from GitHub and confirm both cells display as normal multi-line code before running them.
