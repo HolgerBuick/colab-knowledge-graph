@@ -619,3 +619,32 @@ After the supplemental candidate-retrieval correction, Colab correctly loaded th
 Correction: updated the integrity checklist to require grouped output, supplemental candidate discovery, a bounded search with LIMIT 10, use of verified name fields rather than topical ID matching, and `RETURN final_context` exactly once. The checklist remains active and strict; no safety or validation check was disabled.
 
 Verification: fetch the committed notebook again and confirm the new checklist strings and notebook source-line integrity. Colab must rerun Agent 1 configuration and then the proposal pipeline. No graph data or proposal state is changed by this correction.
+
+## 20. Deterministic target-node resolution for proposal retrieval — 2026-12-05
+
+### Failure diagnosed
+
+The latest Nucleus run generated a plausible grouped BASIC program, but its first command was:
+
+\`\`\`text
+SEARCH node WHERE id = "" LIMIT 1
+\`\`\`
+
+The supplementary name search found the Nucleus record, while the mandatory \`target_node\` group remained empty. The context builder and grouped result shaping worked correctly; the model supplied an empty exact ID.
+
+### Permanent correction committed
+
+- Proposal creation now resolves an explicitly named target against the current graph snapshot using exact node IDs or explicit human-readable labels (\`names.*\` and legacy \`name\` fields).
+- Matching is conservative: the most specific label wins; equally specific matches across different nodes are rejected with a clear ambiguity error.
+- The resolved node name and ID are included in the proposal prompt as a deterministic binding.
+- Immediately before executing \`build_context\`, the agent runner checks that the BASIC program begins with \`SEARCH node WHERE id = "…"\` followed by \`STORE target_node\`. It binds that first lookup to the resolved ID, replacing an empty or incorrect model-generated ID. If the required command shape is absent, the query is blocked rather than allowing incomplete context to reach analysis.
+- This correction is read-only. It does not alter graph records, schema, GraphService, proposal validation, or approval safeguards.
+
+### Verification still required
+
+- Re-fetch the committed notebook and verify the changed cells retain normal line breaks.
+- In Colab, rerun Agent 1, Agent 2, Agent 3, and the Proposal Pipeline cells in dependency order, then retry \`improve note nucleus\`.
+- Inspect the run log: the executed first command must be \`SEARCH node WHERE id = "n.nucleus" LIMIT 1\`, and the grouped context must report \`target_node: 1\`.
+- Confirm that a proposal is only staged for review and that graph revision remains unchanged until explicit human approval.
+
+**Status:** Source changes committed; runtime verification pending. No graph data has been changed and no proposal has been approved.
