@@ -587,3 +587,27 @@ A recurring formatting failure was found in the committed notebook: the JSON `so
 - Committed as `187db4144a1f168f2d10c075f2dba94c95d2ab6c`.
 - Re-fetched the committed notebook and verified 400 and 765 reconstructed lines respectively, with zero missing separators between source entries. All other notebook cells were left unchanged.
 - Colab runtime verification is still required: refresh the notebook from GitHub and confirm both cells display as normal multi-line code before running them.
+
+## 18. Agent BASIC retrieval must not stop at candidate discovery — 2026-12-05
+
+### Failure diagnosed
+
+A failed proposal run (run_7ef0ee5c299d459ba775f05ad10983cf) recorded this one-shot BASIC program:
+
+```text
+SEARCH node WHERE id CONTAINS "nucleus" LIMIT 10
+STORE candidate_nodes
+RETURN candidate_nodes
+```
+
+The context builder correctly returned a successful result, but its result was a flat list rather than the grouped dictionary required by deterministic analysis. The proposal pipeline's type check was correct and must remain strict. The root cause was an ambiguous instruction that permitted candidate-node discovery when a target appeared isolated without clearly stating that candidate discovery is supplemental and cannot replace the required target/statement retrieval.
+
+### Permanent correction committed
+
+- Strengthened the standing research instructions: node tasks must retrieve the exact target, outgoing statements and incoming statements first.
+- Candidate discovery is explicitly supplemental, bounded to 10, based on verified name fields (not topical substring matches in IDs), and must be included as candidate_nodes in the grouped context.
+- The final BASIC result must be a grouped dictionary, with RETURN final_context as the final command. Returning a candidate list or other flat list is forbidden for proposal research.
+- Strengthened the proposal-specific prompt with the one-shot/no-branch constraint and mandatory command ordering.
+- Kept the context-result type validation strict; no graph data or GraphService write path was changed.
+
+**Verification status:** Source-level checks and a fresh GitHub re-fetch are required before Colab update. Runtime verification must confirm the generated BASIC program performs core retrieval before candidate discovery and returns grouped keys. No proposal was staged and no graph changes were made by the failed run.
