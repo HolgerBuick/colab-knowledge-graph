@@ -213,8 +213,8 @@ Any suggested code change must be tested and then integrated into the saved, per
 - GitHub-to-Colab notebook updating was tested successfully. The user confirmed that updating the code from GitHub worked automatically by rerunning the designated cells (not by manually pasting code).
 - The latest known notebook name is `Knowledge_Graph_2_Starter_Restructured_20261128.ipynb`.
 - The dedicated repository `HolgerBuick/colab-knowledge-graph` contains the notebook, starter HTML, README, and GitHub/Colab sync test. A copy of the notebook also exists in `HolgerBuick/BigDisplay`; the dedicated KG repository is the natural home for the KG master plan and project files.
-- The current user-observed “Add agent proposal” control is not working and needs diagnosis.
-- A recent graph/UI test surfaced the message **“Nukleus has no statements.”** Its meaning and whether it reflects empty test data, a query/filter issue, or a real graph-data problem must be investigated before drawing conclusions.
+- The user reports an “Add agent proposal” control in the running app, but the current committed HTML source has no proposal-creation control; it only supports listing, inspecting, approving, and rejecting proposals. The source/bridge integration is incomplete.
+- The active Colab graph contains the node `n.nucleus` (`names.en = "Nucleus"`, `names.de = "Zellkern"`) but no statement references it. The node is genuinely isolated in this graph; this is a data fact, not evidence that the node search or renderer failed. Do not add synthetic relationships merely to make it appear connected.
 
 Because some of these notes describe earlier test runs, the next development session should verify the actual saved notebook and current graph state.
 
@@ -229,8 +229,8 @@ The following order minimizes the risk of building new features on top of an unr
 - Inspect the current GitHub notebook and HTML files, not just old runtime output.
 - Identify the active graph file, graph ID/revision, and current initialization path.
 - Run a concise health check: schema, reference graph, GraphStore, GraphService, MCP, proposal subsystem, and HTML bridge.
-- Reproduce the “Nukleus has no statements” result and determine whether it is expected.
-- Inspect the “Add agent proposal” button and trace its actual event-to-service path.
+- Treat the isolated `n.nucleus` record as an existing graph-data condition; no additional diagnostic graph work is required.
+- Complete the proposal creation-to-review path in the committed HTML app and Python bridge, keeping explicit human approval and revision checks.
 
 **Completion condition:** We know which saved code is active, which tests pass, and why the visible proposal action currently fails.
 
@@ -336,7 +336,7 @@ These are practical rules for future work:
 
 ## 12. Immediate next action
 
-Start with **Priority 1**: inspect the current saved GitHub notebook and HTML app, reproduce the “Add agent proposal” failure and the “Nukleus has no statements” message, then update the status section with verified results. Do not redesign the proposal system until the actual failure point is known.
+Continue with **Priority 3**: implement the missing proposal-creation action and align the HTML review states with the Python proposal statuses. Preserve the existing graph; do not create artificial Nucleus statements. Keep proposal persistence and revision/hash safeguards as explicit acceptance criteria.
 
 
 ---
@@ -373,3 +373,29 @@ These are source-level findings. The user-visible “Add agent proposal” contr
 The current GitHub source has been inspected. The proposal feature is not end-to-end complete; the next implementation work should address the missing UI/bridge draft action, the proposal status mismatch, and durable proposal storage as one coherent workflow. Before modifying code, capture the exact runtime HTML/version shown in Colab and verify the active graph's Nukleus node ID and matching statements.
 
 **No application code was modified in this baseline inspection.**
+
+
+## 14. Follow-up verification and development direction — 2026-12-05
+
+The active Colab runtime was inspected without modifying graph data.
+
+### Verified graph finding: Nucleus
+
+- The graph contains 13 nodes and 11 statements.
+- The Nucleus node is `id: "n.nucleus"` with multilingual names under `names.en` and `names.de`.
+- The initial diagnostic searched the obsolete/simple `name` field and therefore missed the node. The correct search must inspect `names.en` (or the complete record).
+- A full-record search found the node. A separate search across all 11 statements found **no statement referencing `n.nucleus`**.
+- Conclusion: Nucleus exists and is isolated in the active graph. The “has no statements” observation is consistent with the current data. No graph mutation is warranted, and no artificial biological relationship should be added just for display purposes.
+- This is a data-content observation, not a defect in the HTML node-name renderer: the committed HTML's `nodeName()` already resolves `node.names` before the legacy `node.name` field.
+
+### Verified proposal implementation gap
+
+- The committed HTML proposal panel has a “Refresh proposals” action and supports listing, viewing, approving, and rejecting.
+- The committed panel does **not** contain a proposal-creation button/action.
+- The Python bridge likewise has no create/draft action; it currently exposes list/get/approve/reject.
+- Python stages valid proposals with status `staged_valid` and invalid ones with status `staged_with_errors`; the HTML review renderer does not recognize either status as reviewable. This prevents the normal valid staged proposal from showing its approval/rejection controls.
+- Proposal staging is held in the in-memory `PROPOSALS` dictionary and is lost on kernel restart. Persistence remains a required part of a complete workflow.
+
+### Development instruction
+
+The user explicitly asked to stop spending time on alternate/test graphs and resume application development. Work directly in this repository's committed files where possible. Preserve the active graph and existing synthetic fixture. The next implementation target is the end-to-end proposal creation and review workflow, with safe human approval through GraphService. Update this plan when implementation status changes.
