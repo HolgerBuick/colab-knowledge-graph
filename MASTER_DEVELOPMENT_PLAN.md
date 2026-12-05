@@ -760,3 +760,15 @@ This correction makes missing targets fail clearly; it does **not** yet create n
 The current agent exposes only the graph's read-only `build_context` tool; it has no external source-search tool. Therefore, do not claim that citations have been independently verified or generate source/evidence records from model memory alone. This external-research capability must be designed and tested before enabling evidence-backed new-node proposals.
 
 **Status:** Missing-target guard committed and source-verified. New-concept research/proposal workflow remains planned, not implemented.
+
+
+## 25. User-facing messages for missing research targets — 2026-12-05
+
+- The missing-target preflight now returns a dedicated `user_message` separate from technical diagnostics.
+- The asynchronous proposal job propagates this message and its `target_status` to the frontend.
+- The frontend displays a plain explanation for a missing concept and does not expose internal resolver/provider errors.
+- Other unexpected proposal failures receive a calm generic message; technical details remain in the job result for diagnosis.
+- No graph records were changed. No new-concept research workflow or external source-search integration has been implemented yet.
+- Verified the committed notebook source by re-fetching it and checking the affected cell contents and line separators.
+
+**Status:** Missing-target user messaging committed and source-verified; runtime confirmation and evidence-backed new-concept research remain pending.
