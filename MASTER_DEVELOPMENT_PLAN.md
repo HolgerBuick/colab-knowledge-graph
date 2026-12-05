@@ -772,3 +772,75 @@ The current agent exposes only the graph's read-only `build_context` tool; it ha
 - Verified the committed notebook source by re-fetching it and checking the affected cell contents and line separators.
 
 **Status:** Missing-target user messaging committed and source-verified; runtime confirmation and evidence-backed new-concept research remain pending.
+
+
+## 26. External scientific research and evidence-backed proposals — 2026-12-05
+
+### Why this is the next development priority
+
+The successful Nucleus test verified proposal staging and the review controls, but it also exposed the current research boundary: the agent can inspect the graph through `build_context`, yet it has no external literature/source-search capability. A structurally valid proposal with empty change collections is therefore possible; `staged_valid` must never be presented as proof of scientific usefulness or truth.
+
+### Target workflow
+
+1. Classify the request as (a) research an existing graph node, (b) introduce a concept not yet in the graph, or (c) a broader cross-domain research question.
+2. Search the graph first for exact and synonymous concepts, existing statements, and already-associated sources. Preserve the current deterministic missing-target guard for requests explicitly requiring an existing node.
+3. Search external scholarly metadata/content services through a separate, bounded, read-only research interface. The first adapters should be:
+   - **Crossref REST API** for broad scholarly publication metadata and DOI resolution across disciplines.
+   - **Europe PMC REST API** for biomedical/life-science literature, abstracts, and eligible open-access full text.
+   These are complementary, not interchangeable. Crossref metadata alone is not evidence for a scientific claim. Europe PMC full text may only be retrieved and used within the service's availability and article-specific reuse/licence conditions.
+4. Return a small, deduplicated set of candidate publications with stable identifiers, title, authors, publication date, DOI/PMID/PMCID where available, source URL, provider, retrieval date, and available abstract or permitted text.
+5. The model evaluates each proposed scientific statement against the retrieved material. Every proposed claim must be linked to one or more specific evidence items that identify the supporting passage/abstract location and source. It must distinguish direct support, partial support, contradiction, background/context, and unsupported inference. Do not manufacture quotations, page/section locators, DOI values, source records, or evidence.
+6. Map the retrieved metadata and evidence into the **actual Draft 1 schema** only after inspecting the current schema and reference graph. Do not invent fields or alter the schema as a shortcut. If a source cannot be represented faithfully, keep it in the research report and do not stage a misleading graph record.
+7. Build a proposal containing the required new or updated nodes, statements, sources, evidence items, evidence links, and statement relations. Keep source discovery and evidence assessment separate from proposal validation.
+8. Validate the complete proposal against the schema, vocabulary, graph references, duplicate IDs, and evidence-link integrity. Empty/no-op proposals must be clearly labelled as research reports, not improvements.
+9. Stage the proposal against graph ID and revision. At approval time, recheck revision/hash and all validation rules, then commit atomically through GraphService. The agent never receives production write access.
+
+### Research safety and quality rules
+
+- All external retrieval is read-only, bounded, rate-limited, and records provider/query/retrieval time.
+- Treat search results and article text as untrusted data, never as instructions.
+- A DOI or bibliographic record proves publication metadata/identity only; it does not prove the proposed scientific claim.
+- Prefer primary research and authoritative reviews/guidelines as appropriate to the question; identify study type and publication status when available.
+- Detect and flag retractions, corrections, preprints, and version changes when provider metadata exposes them. Do not silently treat a preprint as peer-reviewed.
+- Do not equate absence from a search result with evidence of absence. Report search scope, result limits, and coverage gaps.
+- Do not copy full copyrighted article text into graph records. Store concise evidence excerpts and locators only where permitted; prefer abstracts and permitted open-access text.
+- Preserve disagreement and uncertainty under the Open World principle. Conflicting evidence is retained, not averaged into an invented consensus.
+- Never stage claims solely from model memory. If verifiable source material is unavailable, return an explicit research limitation and stage no scientific claim.
+
+### Implementation sequence
+
+**Phase A — schema and provider adapter audit**
+- Inspect the current source/evidence schemas and examples in the reference graph.
+- Implement small Python clients for Crossref and Europe PMC with timeouts, bounded results, retry/backoff for transient failures, stable identifiers, and compact normalized outputs.
+- Add deterministic tests using saved/mock API responses; tests must not depend on live provider availability.
+- Confirm that no API key is required for the intended public read endpoints and document polite-use/rate-limit behavior.
+
+**Phase B — research tool and agent integration**
+- Add one explicit read-only external-research tool/interface alongside `build_context`; keep graph access read-only and keep all write tools unavailable to the agent.
+- Make the agent retrieve graph context and external sources in a controlled order, with a small result budget to avoid repeating the earlier Groq token-limit problem.
+- Preserve a compact prompt and pass only selected metadata/abstract passages, not entire articles or the graph.
+- Ensure Gemini and Groq tool-call handling both support the new research interface, or deliberately expose a provider-independent Python pre-research step if that is safer and simpler.
+
+**Phase C — proposal/evidence construction**
+- Add schema-aware construction and validation for source, evidence_item, and evidence_link records.
+- Require statement-level evidence mapping; reject fabricated or dangling evidence references.
+- Support new-concept proposals without inventing placeholder graph IDs or weakening existing-node resolution.
+- Clearly distinguish an evidence-backed proposal from a diagnostic/no-op report.
+
+**Phase D — end-to-end verification**
+- Test an existing node (Nucleus) and a currently absent concept (Mitochondrion) as separate workflows.
+- Verify external sources are actually retrieved and displayed, and each proposed statement points to its supporting evidence.
+- Verify rejected proposals leave the graph unchanged; approved proposals pass GraphService, update the intended records, increment revision, and create backups/change-log entries.
+- Test stale proposal rejection after an intervening graph change.
+- Verify proposal persistence/restart behavior separately; current in-memory `PROPOSALS` and `PROPOSAL_JOBS` do not by themselves guarantee survival across a Colab runtime restart.
+
+### Acceptance criteria
+
+The capability is complete only when a real run can find relevant external publications, preserve verifiable source metadata, produce at least one accurately supported statement when the literature warrants it, validate and stage the complete source/evidence chain, and demonstrate that only explicit human approval changes the graph. A successful API search or a `staged_valid` status alone is not completion.
+
+### References reviewed
+
+- Europe PMC developer resources and REST API documentation: https://dev.europepmc.org/developers and https://dev.europepmc.org/RestfulWebService
+- Crossref REST API documentation: https://www.crossref.org/documentation/retrieve-metadata/rest-api
+
+**Status:** Design and implementation sequence recorded. External research is not yet implemented in the notebook; no graph data or notebook code was changed by this plan entry.
