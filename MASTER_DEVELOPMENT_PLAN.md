@@ -337,3 +337,39 @@ These are practical rules for future work:
 ## 12. Immediate next action
 
 Start with **Priority 1**: inspect the current saved GitHub notebook and HTML app, reproduce the “Add agent proposal” failure and the “Nukleus has no statements” message, then update the status section with verified results. Do not redesign the proposal system until the actual failure point is known.
+
+
+---
+
+## 13. Baseline inspection — 2026-12-05 (GitHub main)
+
+The following findings were verified by reading the current committed notebook and HTML source on the repository's `main` branch. No source code was changed during this inspection.
+
+### Files inspected
+
+- `Knowledge_Graph_2_Starter_Restructured_20261128.ipynb` — 31 cells; HTML application is embedded in cell 21.
+- `Knowledge_Graph_2_Starter.html` — separate minimal starter; it does not contain the agent proposal panel or the node edit controls.
+- This master plan.
+
+### Confirmed proposal workflow defects
+
+1. **No create-proposal action in the current UI source.** The embedded app creates an “Agent proposals” panel with “Refresh proposals”, lists proposals, and supports opening/reviewing them. It does not contain an action to start an AI proposal. The exact label “Add agent proposal” is absent from the current committed notebook app source. If that label is visible in a running Colab app, the runtime is displaying a different/generated version than the current GitHub source, or an additional UI layer not present in the committed app cell.
+2. **The bridge cannot create proposals.** The registered `kg.app_bridge` actions include `list_proposals`, `get_proposal`, `approve_proposal`, and `reject_proposal`; they do not include an action that calls `draft_knowledge_proposal()` or `stage_proposal()`.
+3. **Proposal status mismatch blocks review actions.** Python stages proposals with statuses `staged_valid` or `staged_with_errors`. The JavaScript proposal detail renderer only treats `pending`, `staged`, and `needs_review` as reviewable. Consequently, a normal `staged_valid` proposal is treated as “not in a pending state”, and its Approve/Reject controls are not rendered.
+4. **Proposal staging is currently in-memory only.** The production collection is initialized as `PROPOSALS = {}`. The inspected proposal pipeline contains no persistence/load path for this collection. Staged proposals therefore do not survive a kernel restart.
+5. **The current GitHub app has an Edit node control.** It is created in the node detail renderer when connected to Colab. The separate minimal starter HTML has neither this edit control nor the proposal panel.
+
+These are source-level findings. The user-visible “Add agent proposal” control should be traced against the exact HTML currently running in Colab before deciding whether it came from an older runtime artifact or an uncommitted/generated app version.
+
+### “Nukleus has no statements” — current interpretation
+
+- The committed notebook source contains no literal `Nukleus` node or test record, so the graph data that produced the observation is not in the inspected GitHub source.
+- The bridge's `get_node` implementation collects statements where the node is either the statement's `subject_id`, or the node reference in `object.node_id` / `object.id`. This is consistent with the statement-centered graph model.
+- The earlier Colab observation was that Nukleus remained isolated until it had actual relationship statements. That is consistent with the current visualization: a node with no connected statements has no relationship lines. It is not, by itself, evidence of a rendering defect.
+- To verify the data itself, inspect the active Colab graph for statements referring to Nukleus's exact node ID. Do not invent statements merely to make the visualization look connected.
+
+### Priority 1 outcome
+
+The current GitHub source has been inspected. The proposal feature is not end-to-end complete; the next implementation work should address the missing UI/bridge draft action, the proposal status mismatch, and durable proposal storage as one coherent workflow. Before modifying code, capture the exact runtime HTML/version shown in Colab and verify the active graph's Nukleus node ID and matching statements.
+
+**No application code was modified in this baseline inspection.**
