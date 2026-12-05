@@ -648,3 +648,27 @@ The supplementary name search found the Nucleus record, while the mandatory \`ta
 - Confirm that a proposal is only staged for review and that graph revision remains unchanged until explicit human approval.
 
 **Status:** Source changes committed; runtime verification pending. No graph data has been changed and no proposal has been approved.
+
+## 21. Fix proposal review control scope — 2026-12-05
+
+### Failure diagnosed
+
+The Nucleus proposal was successfully staged with status \`staged_valid\`. The HTML frontend then failed while rendering the proposal details with \`ReferenceError: approveButton is not defined\`.
+
+The approval button was declared with \`const\` inside the conditional block for valid proposals, but appended outside that block. JavaScript block scope made the variable unavailable at the append operation. This was a frontend rendering defect; it did not indicate a proposal-validation or GraphService failure.
+
+### Permanent correction committed
+
+- Declare \`approveButton\` in the enclosing function scope, initially as \`null\`.
+- Create and configure it only when the proposal status is not \`staged_with_errors\`.
+- Append it only when it exists.
+- Always append the reject button for reviewable proposals.
+- Preserve the rule that proposals with validation errors cannot be approved. No approval action is triggered by rendering the panel.
+
+### Verification still required
+
+- Re-fetch the committed notebook and verify the embedded HTML cell's source line integrity and exact corrected scope.
+- Update/rebuild the HTML app from the corrected notebook cell in the existing Colab session.
+- Refresh the proposal list and reopen the already-staged Nucleus proposal. Confirm the proposal details render, with explicit approval/rejection controls, and that the graph revision remains unchanged until the user explicitly approves.
+
+**Status:** Source fix committed; live frontend verification pending. The staged proposal has not been approved and no graph data has been changed by this UI correction.
