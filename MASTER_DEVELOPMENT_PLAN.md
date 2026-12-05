@@ -672,3 +672,30 @@ The approval button was declared with \`const\` inside the conditional block for
 - Refresh the proposal list and reopen the already-staged Nucleus proposal. Confirm the proposal details render, with explicit approval/rejection controls, and that the graph revision remains unchanged until the user explicitly approves.
 
 **Status:** Source fix committed; live frontend verification pending. The staged proposal has not been approved and no graph data has been changed by this UI correction.
+
+---
+
+## 22. Repair nested agent research contexts — 2026-12-05
+
+### Failure diagnosed
+
+A Nucleus research run executed the exact target-node lookup successfully, but the returned BASIC result exposed only the outer groups `context_3` and `direct_sources`. The deterministic analyzer expects named groups such as `target_node`, `outgoing`, and `incoming` at the top level, so it incorrectly reported that no target node was present.
+
+The cause was the BASIC interpreter's defined `MERGE` behavior: it creates a dictionary keyed by the variable names supplied. Chaining intermediate context variables therefore nests earlier groups instead of flattening them. Intermediate contexts are still required for subsequent `INCLUDE` operations.
+
+### Permanent correction committed
+
+- Clarified the agent instructions: intermediate `context_N` variables are only for `INCLUDE` traversal; the final `MERGE` must list the original record-result variables directly.
+- Updated the proposal-research prompt with the same explicit rule.
+- Added a deterministic normalizer at the research-context boundary. It recursively unwraps only `context_N` / `final_context` wrapper dictionaries and collects known record groups, deduplicating records by ID while preserving records without IDs.
+- Added pre-analysis validation for required node-research groups. Missing groups, invalid group types, or an empty target group now produce a diagnostic error showing the available group names and interpreter group counts instead of the misleading generic “no target node” error.
+- Kept the interpreter's general `MERGE` semantics unchanged; normalization is limited to the agent research-context consumer.
+
+### Verification
+
+- Notebook and master plan were re-fetched from GitHub after commits.
+- Changed notebook cells 11, 14, and 17 retain newline separators; no missing source-line terminators were found.
+- The normalizer's wrapper detection and required-group validation are present in the committed notebook.
+- A live Colab execution and a new Nucleus proposal run are still required to verify runtime behavior. Source inspection alone is not a runtime test.
+
+**Status:** Permanent source correction committed; Colab/runtime verification pending. No graph records were changed and no proposal was approved.
