@@ -399,3 +399,24 @@ The active Colab runtime was inspected without modifying graph data.
 ### Development instruction
 
 The user explicitly asked to stop spending time on alternate/test graphs and resume application development. Work directly in this repository's committed files where possible. Preserve the active graph and existing synthetic fixture. The next implementation target is the end-to-end proposal creation and review workflow, with safe human approval through GraphService. Update this plan when implementation status changes.
+
+
+## 15. Proposal workflow implementation — 2026-12-05
+
+The notebook proposal workflow was extended directly on GitHub (commit `1e28aa6aaa524798f353f478935ce4f05cebab2f`).
+
+### Implemented in the committed notebook
+
+- The Colab bridge now accepts `start_agent_proposal` and `get_proposal_job` actions.
+- AI proposal drafting runs as a background asyncio task, so the bridge can return a job ID immediately and the HTML interface can poll for completion.
+- The HTML proposal panel now provides a task input and an **Ask AI to create proposal** action.
+- On completion, the interface refreshes the proposal list and opens the newly staged proposal for inspection.
+- The HTML review logic now recognizes Python's `staged_valid` and `staged_with_errors` states. Valid proposals can be approved; proposals with validation errors can be inspected/rejected but not approved.
+- All graph changes remain behind the existing explicit approval path and GraphService revision checks. Starting a proposal does not mutate the graph.
+
+### Verification status and remaining work
+
+- The updated notebook JSON was committed successfully and the edited bridge/UI sections passed simple source-presence checks.
+- This is **not yet runtime-tested in Colab**. The next step is to refresh the synchronized notebook, rerun the bridge registration cell and HTML build/display cells, then try one small AI proposal and verify that it appears for review without changing the graph revision.
+- Proposal persistence across kernel restarts is still unresolved. The current `PROPOSALS` and `PROPOSAL_JOBS` registries are in memory; durable storage must be designed and tested before treating proposals as restart-safe.
+- The Nucleus finding remains unchanged: `n.nucleus` exists and currently has no statements. No graph data was changed in this implementation.
