@@ -1,0 +1,1001 @@
+{
+  "meta": {
+    "schema": "universal_knowledge_graph",
+    "schema_version": "2.0.0-draft.1",
+    "dataset_id": "kg2.reference.draft1",
+    "title": {
+      "en": "Universal Knowledge Graph 2.0 – Reference fixture",
+      "de": "Universeller Wissensgraph 2.0 – Beispieldatensatz"
+    },
+    "description": {
+      "en": "Synthetic architecture fixture demonstrating process models, process instances, assertions, evidence, assessments, temporal scope and quantities. Not a scientific reference database.",
+      "de": "Synthetischer Architekturtest für Prozessmodelle, Prozessinstanzen, Aussagen, Belege, Bewertungen, zeitlichen Geltungsbereich und Größen. Keine wissenschaftliche Referenzdatenbank."
+    },
+    "default_language": "en",
+    "supported_languages": [
+      "en",
+      "de"
+    ],
+    "domain_tags": [
+      "biology",
+      "knowledge-modeling"
+    ],
+    "extension_modules": [
+      "processes",
+      "temporal",
+      "quantities",
+      "formal_conditions",
+      "provenance",
+      "scientific_assessment"
+    ],
+    "created_at": "2026-11-24T18:00:00Z",
+    "fixture_notice": "All numerical values and source records in this file are fictional test data. Biological process labels are illustrative structural examples only."
+  },
+  "nodes": [
+    {
+      "id": "n.gene_x",
+      "kind": "gene",
+      "nature": "concept",
+      "names": {
+        "en": "Gene X",
+        "de": "Gen X"
+      },
+      "descriptions": {
+        "en": "Illustrative gene concept.",
+        "de": "Illustrativer Gen-Begriff."
+      },
+      "provenance": {
+        "origin": "system_generated",
+        "method": "synthetic_fixture"
+      }
+    },
+    {
+      "id": "n.pre_mrna_x",
+      "kind": "transcript",
+      "nature": "concept",
+      "names": {
+        "en": "Pre-mRNA X",
+        "de": "Prä-mRNA X"
+      },
+      "provenance": {
+        "origin": "system_generated",
+        "method": "synthetic_fixture"
+      }
+    },
+    {
+      "id": "n.mature_mrna_x",
+      "kind": "transcript",
+      "nature": "concept",
+      "names": {
+        "en": "Mature mRNA X",
+        "de": "Reife mRNA X"
+      },
+      "provenance": {
+        "origin": "system_generated",
+        "method": "synthetic_fixture"
+      }
+    },
+    {
+      "id": "n.ribosome",
+      "kind": "molecular_machine",
+      "nature": "concept",
+      "names": {
+        "en": "Ribosome",
+        "de": "Ribosom"
+      }
+    },
+    {
+      "id": "n.translation_stage",
+      "kind": "process_step",
+      "nature": "concept",
+      "names": {
+        "en": "Translation stage",
+        "de": "Translationsphase"
+      }
+    },
+    {
+      "id": "n.cotranslational_folding_stage",
+      "kind": "process_step",
+      "nature": "concept",
+      "names": {
+        "en": "Cotranslational folding stage",
+        "de": "Kotranslationale Faltungsphase"
+      }
+    },
+    {
+      "id": "n.translation_event_001",
+      "kind": "process_instance",
+      "nature": "event",
+      "names": {
+        "en": "Translation event 001",
+        "de": "Translationsereignis 001"
+      },
+      "attributes": {
+        "fixture": "synthetic"
+      }
+    },
+    {
+      "id": "n.folding_event_001",
+      "kind": "process_instance",
+      "nature": "event",
+      "names": {
+        "en": "Folding event 001",
+        "de": "Faltungsereignis 001"
+      },
+      "attributes": {
+        "fixture": "synthetic"
+      }
+    },
+    {
+      "id": "n.polypeptide_x",
+      "kind": "molecule",
+      "nature": "concept",
+      "names": {
+        "en": "Polypeptide X",
+        "de": "Polypeptid X"
+      }
+    },
+    {
+      "id": "n.protein_x",
+      "kind": "protein",
+      "nature": "concept",
+      "names": {
+        "en": "Protein X",
+        "de": "Protein X"
+      },
+      "disambiguation": {
+        "en": "Fictional example protein used only in the test fixture.",
+        "de": "Fiktives Beispielprotein, nur für den Testdatensatz."
+      }
+    },
+    {
+      "id": "n.eukaryotic_cell",
+      "kind": "cell",
+      "nature": "concept",
+      "names": {
+        "en": "Eukaryotic cell",
+        "de": "Eukaryotische Zelle"
+      }
+    },
+    {
+      "id": "n.nucleus",
+      "kind": "compartment",
+      "nature": "concept",
+      "names": {
+        "en": "Nucleus",
+        "de": "Zellkern"
+      }
+    },
+    {
+      "id": "n.protein_measurement_event_001",
+      "kind": "measurement_event",
+      "nature": "event",
+      "names": {
+        "en": "Protein mass measurement 001",
+        "de": "Messung der Proteinmasse 001"
+      },
+      "attributes": {
+        "fixture": "synthetic"
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "m.protein_biosynthesis_model",
+      "kind": "process_model",
+      "names": {
+        "en": "Protein biosynthesis process model",
+        "de": "Prozessmodell der Proteinbiosynthese"
+      },
+      "descriptions": {
+        "en": "Illustrative process model grouping transcription, RNA processing, transport, translation and folding steps.",
+        "de": "Illustratives Prozessmodell mit Transkription, RNA-Prozessierung, Transport, Translation und Faltung."
+      },
+      "step_node_ids": [
+        "n.translation_stage",
+        "n.cotranslational_folding_stage"
+      ],
+      "source_ids": [
+        "src.synthetic_reference"
+      ],
+      "provenance": {
+        "origin": "system_generated",
+        "method": "synthetic_fixture"
+      }
+    },
+    {
+      "id": "m.translation_hypothesis",
+      "kind": "hypothesis",
+      "names": {
+        "en": "Hypothesis about Protein X",
+        "de": "Hypothese zu Protein X"
+      },
+      "descriptions": {
+        "en": "Fictional hypothesis used to test model-scoped statements.",
+        "de": "Fiktive Hypothese zum Test modellgebundener Aussagen."
+      },
+      "assumption_statement_ids": [
+        "s.mass_claim_a"
+      ],
+      "member_statement_ids": [
+        "s.mass_claim_a"
+      ],
+      "source_ids": [
+        "src.synthetic_reference"
+      ],
+      "provenance": {
+        "origin": "system_generated",
+        "method": "synthetic_fixture"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "id": "s.transcription",
+      "subject_id": "n.pre_mrna_x",
+      "predicate": "transcribed_from",
+      "object": {
+        "kind": "node",
+        "node_id": "n.gene_x"
+      },
+      "assertion_kind": "fact",
+      "polarity": "positive",
+      "model_ids": [
+        "m.protein_biosynthesis_model"
+      ],
+      "provenance": {
+        "origin": "system_generated",
+        "method": "synthetic_fixture",
+        "recorded_at": "2026-11-24T18:00:00Z"
+      }
+    },
+    {
+      "id": "s.rna_processing",
+      "subject_id": "n.mature_mrna_x",
+      "predicate": "processed_from",
+      "object": {
+        "kind": "node",
+        "node_id": "n.pre_mrna_x"
+      },
+      "assertion_kind": "fact",
+      "polarity": "positive",
+      "model_ids": [
+        "m.protein_biosynthesis_model"
+      ]
+    },
+    {
+      "id": "s.translation_instance_model",
+      "subject_id": "n.translation_event_001",
+      "predicate": "instance_of_model",
+      "object": {
+        "kind": "model",
+        "model_id": "m.protein_biosynthesis_model"
+      },
+      "assertion_kind": "model_description",
+      "polarity": "positive"
+    },
+    {
+      "id": "s.translation_template",
+      "subject_id": "n.translation_event_001",
+      "predicate": "uses_template",
+      "object": {
+        "kind": "node",
+        "node_id": "n.mature_mrna_x"
+      },
+      "assertion_kind": "fact"
+    },
+    {
+      "id": "s.translation_ribosome",
+      "subject_id": "n.translation_event_001",
+      "predicate": "uses_component",
+      "object": {
+        "kind": "node",
+        "node_id": "n.ribosome"
+      },
+      "assertion_kind": "fact"
+    },
+    {
+      "id": "s.translation_product",
+      "subject_id": "n.translation_event_001",
+      "predicate": "produces",
+      "object": {
+        "kind": "node",
+        "node_id": "n.polypeptide_x"
+      },
+      "assertion_kind": "fact"
+    },
+    {
+      "id": "s.folding_overlaps_translation",
+      "subject_id": "n.folding_event_001",
+      "predicate": "participates_in",
+      "object": {
+        "kind": "node",
+        "node_id": "n.translation_event_001"
+      },
+      "assertion_kind": "fact",
+      "scope": {
+        "description": {
+          "en": "Illustrative overlap relation in this synthetic fixture.",
+          "de": "Illustrative Überlappungsbeziehung in diesem synthetischen Test."
+        },
+        "conditions": [
+          {
+            "kind": "text",
+            "text": {
+              "en": "When folding begins before translation is complete.",
+              "de": "Wenn die Faltung beginnt, bevor die Translation abgeschlossen ist."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "s.stage_overlap",
+      "subject_id": "n.translation_stage",
+      "predicate": "overlaps_with",
+      "object": {
+        "kind": "node",
+        "node_id": "n.cotranslational_folding_stage"
+      },
+      "assertion_kind": "model_description"
+    },
+    {
+      "id": "s.measurement_event_target",
+      "subject_id": "n.protein_measurement_event_001",
+      "predicate": "measured_for",
+      "object": {
+        "kind": "node",
+        "node_id": "n.protein_x"
+      },
+      "assertion_kind": "measurement"
+    },
+    {
+      "id": "s.mass_claim_a",
+      "subject_id": "n.protein_x",
+      "predicate": "has_molecular_mass",
+      "object": {
+        "kind": "quantity",
+        "value": 53.2,
+        "unit": {
+          "iri": "http://qudt.org/vocab/unit/KiloGM-PER-MOL",
+          "label": "kilogram per mole",
+          "symbol": "kg/mol"
+        },
+        "quantity_kind_iri": "http://qudt.org/vocab/quantitykind/MolarMass",
+        "uncertainty": {
+          "kind": "measurement_uncertainty",
+          "value": 0.4,
+          "unit_iri": "http://qudt.org/vocab/unit/KiloGM-PER-MOL",
+          "method": "fictional test uncertainty"
+        }
+      },
+      "assertion_kind": "measurement",
+      "polarity": "positive",
+      "model_ids": [
+        "m.translation_hypothesis"
+      ],
+      "scope": {
+        "description": {
+          "en": "Fictional measurement context used only to test conflicting values.",
+          "de": "Fiktiver Messkontext, nur zum Test widersprüchlicher Werte."
+        },
+        "context": {
+          "sample_id": "synthetic_sample_A",
+          "temperature_c": 25
+        }
+      },
+      "provenance": {
+        "origin": "system_generated",
+        "method": "synthetic_fixture",
+        "recorded_at": "2026-11-24T18:00:00Z"
+      }
+    },
+    {
+      "id": "s.mass_claim_b",
+      "subject_id": "n.protein_x",
+      "predicate": "has_molecular_mass",
+      "object": {
+        "kind": "quantity",
+        "value": 54.1,
+        "unit": {
+          "iri": "http://qudt.org/vocab/unit/KiloGM-PER-MOL",
+          "label": "kilogram per mole",
+          "symbol": "kg/mol"
+        },
+        "quantity_kind_iri": "http://qudt.org/vocab/quantitykind/MolarMass"
+      },
+      "assertion_kind": "measurement",
+      "polarity": "positive",
+      "scope": {
+        "description": {
+          "en": "A second fictional measurement under a different synthetic context.",
+          "de": "Eine zweite fiktive Messung unter einem anderen synthetischen Kontext."
+        },
+        "context": {
+          "sample_id": "synthetic_sample_B",
+          "temperature_c": 30
+        }
+      }
+    }
+  ],
+  "statement_relations": [
+    {
+      "id": "sr.mass_claims_conflict",
+      "from_statement_id": "s.mass_claim_a",
+      "type": "contradicts",
+      "to_statement_id": "s.mass_claim_b",
+      "description": {
+        "en": "The two fictional measurements differ and are retained separately.",
+        "de": "Die beiden fiktiven Messwerte unterscheiden sich und bleiben getrennt erhalten."
+      }
+    },
+    {
+      "id": "sr.mass_claim_derived",
+      "from_statement_id": "s.mass_claim_a",
+      "type": "derived_from",
+      "to_statement_id": "s.transcription",
+      "description": {
+        "en": "Illustrative derivation link for reference only.",
+        "de": "Illustrative Ableitungsverknüpfung nur als Beispiel."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "src.synthetic_reference",
+      "type": "test_fixture",
+      "title": "Synthetic architecture-test source",
+      "authors": [
+        "Knowledge Graph 2.0 test fixture"
+      ],
+      "year": 2026,
+      "notes": "Fictional source record. Not a real publication."
+    }
+  ],
+  "evidence_items": [
+    {
+      "id": "ev.synthetic_table_a",
+      "source_id": "src.synthetic_reference",
+      "kind": "table",
+      "locator": "Table A, row 1 (fictional)",
+      "description": {
+        "en": "Synthetic measurement record supporting mass claim A for validator testing.",
+        "de": "Synthetischer Messdatensatz als Testbeleg für Massenbehauptung A."
+      },
+      "method": "fictional measurement protocol",
+      "context": {
+        "sample_id": "synthetic_sample_A"
+      },
+      "observed_at": "2026-11-24T17:00:00Z"
+    },
+    {
+      "id": "ev.synthetic_table_b",
+      "source_id": "src.synthetic_reference",
+      "kind": "table",
+      "locator": "Table B, row 1 (fictional)",
+      "description": {
+        "en": "Synthetic measurement record supporting mass claim B for validator testing.",
+        "de": "Synthetischer Messdatensatz als Testbeleg für Massenbehauptung B."
+      },
+      "method": "fictional measurement protocol",
+      "context": {
+        "sample_id": "synthetic_sample_B"
+      },
+      "observed_at": "2026-11-24T17:05:00Z"
+    }
+  ],
+  "evidence_links": [
+    {
+      "id": "el.a.supports",
+      "evidence_id": "ev.synthetic_table_a",
+      "statement_id": "s.mass_claim_a",
+      "stance": "supports"
+    },
+    {
+      "id": "el.b.supports",
+      "evidence_id": "ev.synthetic_table_b",
+      "statement_id": "s.mass_claim_b",
+      "stance": "supports"
+    },
+    {
+      "id": "el.a.contextual_b",
+      "evidence_id": "ev.synthetic_table_a",
+      "statement_id": "s.mass_claim_b",
+      "stance": "contextual",
+      "note": "Same source record is contextual for the other statement; no automatic contradiction adjudication."
+    }
+  ],
+  "assessments": [
+    {
+      "id": "asmt.agent_a",
+      "statement_id": "s.mass_claim_a",
+      "assessor": {
+        "kind": "automated_agent",
+        "identifier": "fixture-agent-a",
+        "label": "Synthetic assessor A"
+      },
+      "result": "preliminary",
+      "rationale": "Fictional example: source fragment is linked, but the claim has not been independently reviewed.",
+      "criteria": [
+        "source traceability",
+        "measurement context"
+      ],
+      "recorded_at": "2026-11-24T18:00:00Z",
+      "evidence_link_ids": [
+        "el.a.supports"
+      ]
+    },
+    {
+      "id": "asmt.agent_b",
+      "statement_id": "s.mass_claim_a",
+      "assessor": {
+        "kind": "research_group",
+        "identifier": "fixture-group-b",
+        "label": "Synthetic assessor B"
+      },
+      "result": "inconclusive",
+      "rationale": "Second independent fictional assessment.",
+      "criteria": [
+        "replication"
+      ],
+      "recorded_at": "2026-11-24T18:05:00Z",
+      "evidence_link_ids": [
+        "el.a.supports"
+      ]
+    }
+  ],
+  "vocabularies": {
+    "node_kinds": {
+      "gene": {
+        "names": {
+          "en": "Gene",
+          "de": "Gen"
+        }
+      },
+      "transcript": {
+        "names": {
+          "en": "Transcript",
+          "de": "Transkript"
+        }
+      },
+      "molecular_machine": {
+        "names": {
+          "en": "Molecular machine",
+          "de": "Molekulare Maschine"
+        }
+      },
+      "process_step": {
+        "names": {
+          "en": "Process step",
+          "de": "Prozessschritt"
+        }
+      },
+      "process_instance": {
+        "names": {
+          "en": "Process instance",
+          "de": "Prozessinstanz"
+        }
+      },
+      "molecule": {
+        "names": {
+          "en": "Molecule",
+          "de": "Molekül"
+        }
+      },
+      "protein": {
+        "names": {
+          "en": "Protein",
+          "de": "Protein"
+        }
+      },
+      "cell": {
+        "names": {
+          "en": "Cell",
+          "de": "Zelle"
+        }
+      },
+      "compartment": {
+        "names": {
+          "en": "Cellular compartment",
+          "de": "Zellkompartiment"
+        }
+      },
+      "measurement_event": {
+        "names": {
+          "en": "Measurement event",
+          "de": "Messereignis"
+        }
+      },
+      "sensor": {
+        "names": {
+          "en": "Sensor",
+          "de": "Sensor"
+        }
+      },
+      "controller": {
+        "names": {
+          "en": "Controller",
+          "de": "Regler"
+        }
+      },
+      "device": {
+        "names": {
+          "en": "Device",
+          "de": "Gerät"
+        }
+      }
+    },
+    "predicates": {
+      "transcribed_from": {
+        "names": {
+          "en": "transcribed from",
+          "de": "transkribiert von"
+        },
+        "object_mode": "node"
+      },
+      "processed_from": {
+        "names": {
+          "en": "processed from",
+          "de": "prozessiert aus"
+        },
+        "object_mode": "node"
+      },
+      "instance_of_model": {
+        "names": {
+          "en": "instance of process model",
+          "de": "Instanz des Prozessmodells"
+        },
+        "object_mode": "model"
+      },
+      "uses_template": {
+        "names": {
+          "en": "uses template",
+          "de": "verwendet Vorlage"
+        },
+        "object_mode": "node"
+      },
+      "uses_component": {
+        "names": {
+          "en": "uses component",
+          "de": "verwendet Komponente"
+        },
+        "object_mode": "node"
+      },
+      "produces": {
+        "names": {
+          "en": "produces",
+          "de": "produziert"
+        },
+        "object_mode": "node"
+      },
+      "participates_in": {
+        "names": {
+          "en": "participates in",
+          "de": "beteiligt an"
+        },
+        "object_mode": "node"
+      },
+      "has_step": {
+        "names": {
+          "en": "has step",
+          "de": "hat Prozessschritt"
+        },
+        "object_mode": "node",
+        "hierarchy": true,
+        "acyclic": true
+      },
+      "precedes": {
+        "names": {
+          "en": "precedes",
+          "de": "geht voraus"
+        },
+        "object_mode": "node",
+        "acyclic": true
+      },
+      "overlaps_with": {
+        "names": {
+          "en": "overlaps with",
+          "de": "überlappt mit"
+        },
+        "object_mode": "node",
+        "symmetric": true
+      },
+      "located_in": {
+        "names": {
+          "en": "located in",
+          "de": "befindet sich in"
+        },
+        "object_mode": "node"
+      },
+      "has_molecular_mass": {
+        "names": {
+          "en": "has molecular mass",
+          "de": "hat Molekülmasse"
+        },
+        "object_mode": "quantity"
+      },
+      "has_temperature": {
+        "names": {
+          "en": "has temperature",
+          "de": "hat Temperatur"
+        },
+        "object_mode": "quantity"
+      },
+      "measured_for": {
+        "names": {
+          "en": "measured for",
+          "de": "gemessen für"
+        },
+        "object_mode": "node"
+      },
+      "instance_of": {
+        "names": {
+          "en": "instance of",
+          "de": "Exemplar von"
+        },
+        "object_mode": "node",
+        "hierarchy": true,
+        "acyclic": true
+      },
+      "part_of": {
+        "names": {
+          "en": "part of",
+          "de": "Bestandteil von"
+        },
+        "object_mode": "node",
+        "hierarchy": true,
+        "transitive": true,
+        "acyclic": true,
+        "inverse_type": "has_part"
+      },
+      "has_part": {
+        "names": {
+          "en": "has part",
+          "de": "hat Bestandteil"
+        },
+        "object_mode": "node",
+        "hierarchy": true,
+        "transitive": true,
+        "acyclic": true,
+        "inverse_type": "part_of"
+      },
+      "regulated_by": {
+        "names": {
+          "en": "regulated by",
+          "de": "reguliert durch"
+        },
+        "object_mode": "node"
+      },
+      "activates": {
+        "names": {
+          "en": "activates",
+          "de": "aktiviert"
+        },
+        "object_mode": "node"
+      },
+      "depends_on": {
+        "names": {
+          "en": "depends on",
+          "de": "hängt ab von"
+        },
+        "object_mode": "node"
+      },
+      "causes": {
+        "names": {
+          "en": "causes",
+          "de": "verursacht"
+        },
+        "object_mode": "node"
+      }
+    },
+    "source_types": {
+      "publication": {
+        "names": {
+          "en": "Publication",
+          "de": "Publikation"
+        }
+      },
+      "book": {
+        "names": {
+          "en": "Book",
+          "de": "Buch"
+        }
+      },
+      "database": {
+        "names": {
+          "en": "Database",
+          "de": "Datenbank"
+        }
+      },
+      "dataset": {
+        "names": {
+          "en": "Dataset",
+          "de": "Datensatz"
+        }
+      },
+      "web_page": {
+        "names": {
+          "en": "Web page",
+          "de": "Webseite"
+        }
+      },
+      "experiment_record": {
+        "names": {
+          "en": "Experiment record",
+          "de": "Experimentprotokoll"
+        }
+      },
+      "test_fixture": {
+        "names": {
+          "en": "Test fixture",
+          "de": "Testbeispiel"
+        }
+      }
+    },
+    "provenance_origins": {
+      "ai_generated": {
+        "names": {
+          "en": "AI generated",
+          "de": "KI-generiert"
+        }
+      },
+      "user_entered": {
+        "names": {
+          "en": "User entered",
+          "de": "Manuell eingegeben"
+        }
+      },
+      "imported": {
+        "names": {
+          "en": "Imported",
+          "de": "Importiert"
+        }
+      },
+      "derived": {
+        "names": {
+          "en": "Derived",
+          "de": "Abgeleitet"
+        }
+      },
+      "system_generated": {
+        "names": {
+          "en": "System generated",
+          "de": "Systemgeneriert"
+        }
+      }
+    },
+    "model_kinds": {
+      "theory": {
+        "names": {
+          "en": "Theory",
+          "de": "Theorie"
+        }
+      },
+      "hypothesis": {
+        "names": {
+          "en": "Hypothesis",
+          "de": "Hypothese"
+        }
+      },
+      "conceptual_framework": {
+        "names": {
+          "en": "Conceptual framework",
+          "de": "Konzeptioneller Rahmen"
+        }
+      },
+      "process_model": {
+        "names": {
+          "en": "Process model",
+          "de": "Prozessmodell"
+        }
+      },
+      "simulation_model": {
+        "names": {
+          "en": "Simulation model",
+          "de": "Simulationsmodell"
+        }
+      }
+    },
+    "evidence_kinds": {
+      "figure": {
+        "names": {
+          "en": "Figure",
+          "de": "Abbildung"
+        }
+      },
+      "table": {
+        "names": {
+          "en": "Table",
+          "de": "Tabelle"
+        }
+      },
+      "passage": {
+        "names": {
+          "en": "Text passage",
+          "de": "Textpassage"
+        }
+      },
+      "experiment": {
+        "names": {
+          "en": "Experiment",
+          "de": "Experiment"
+        }
+      },
+      "observation": {
+        "names": {
+          "en": "Observation",
+          "de": "Beobachtung"
+        }
+      },
+      "dataset_record": {
+        "names": {
+          "en": "Dataset record",
+          "de": "Datensatz-Eintrag"
+        }
+      },
+      "measurement": {
+        "names": {
+          "en": "Measurement",
+          "de": "Messung"
+        }
+      }
+    },
+    "statement_relation_types": {
+      "supports": {
+        "names": {
+          "en": "supports",
+          "de": "stützt"
+        }
+      },
+      "contradicts": {
+        "names": {
+          "en": "contradicts",
+          "de": "widerspricht"
+        }
+      },
+      "qualifies": {
+        "names": {
+          "en": "qualifies",
+          "de": "schränkt ein"
+        }
+      },
+      "derived_from": {
+        "names": {
+          "en": "derived from",
+          "de": "abgeleitet aus"
+        },
+        "acyclic": true
+      },
+      "supersedes": {
+        "names": {
+          "en": "supersedes",
+          "de": "ersetzt"
+        },
+        "acyclic": true
+      },
+      "retracts": {
+        "names": {
+          "en": "retracts",
+          "de": "nimmt zurück"
+        }
+      },
+      "equivalent_to": {
+        "names": {
+          "en": "equivalent to",
+          "de": "gleichbedeutend mit"
+        }
+      }
+    }
+  },
+  "change_log": [
+    {
+      "id": "chg.reference.created",
+      "record_type": "statement",
+      "record_id": "s.mass_claim_a",
+      "action": "created",
+      "recorded_at": "2026-11-24T18:00:00Z",
+      "agent": "fixture-generator",
+      "summary": "Created a fictional measurement claim for schema testing."
+    }
+  ]
+}
