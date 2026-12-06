@@ -1,0 +1,1372 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:knowledge-graph:2.0.0-draft.1",
+  "title": "Universal Knowledge Graph 2.0 – Consolidated Draft 1",
+  "description": "A statement-centred, extensible JSON representation for general knowledge graphs. Draft for architecture review; not a frozen production contract.",
+  "type": "object",
+  "required": [
+    "meta",
+    "nodes",
+    "statements",
+    "vocabularies",
+    "sources",
+    "models",
+    "evidence_items",
+    "evidence_links",
+    "statement_relations",
+    "assessments"
+  ],
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/meta"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "statements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/statement"
+      }
+    },
+    "vocabularies": {
+      "$ref": "#/$defs/vocabularies"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/model"
+      }
+    },
+    "evidence_items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidenceItem"
+      }
+    },
+    "evidence_links": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidenceLink"
+      }
+    },
+    "statement_relations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/statementRelation"
+      }
+    },
+    "assessments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/assessment"
+      }
+    },
+    "change_log": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/changeEvent"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "languageTag": {
+      "type": "string",
+      "pattern": "^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$"
+    },
+    "localizedText": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/languageTag"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "schema",
+        "schema_version",
+        "dataset_id",
+        "title",
+        "default_language",
+        "supported_languages",
+        "domain_tags"
+      ],
+      "properties": {
+        "schema": {
+          "const": "universal_knowledge_graph"
+        },
+        "schema_version": {
+          "const": "2.0.0-draft.1"
+        },
+        "dataset_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "title": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "description": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "default_language": {
+          "$ref": "#/$defs/languageTag"
+        },
+        "supported_languages": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/languageTag"
+          }
+        },
+        "domain_tags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "extension_modules": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "license": {
+          "type": "string"
+        },
+        "fixture_notice": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "type": "string"
+        },
+        "agent": {
+          "type": "string"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recorded_by": {
+          "type": "string"
+        },
+        "derived_from_statement_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "validTime": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "end": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "basis": {
+          "enum": [
+            "calendar",
+            "developmental_stage",
+            "physiological_state",
+            "experimental_context",
+            "historical",
+            "other"
+          ]
+        },
+        "description": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "time_system": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "conditionOperand": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "properties": {
+            "kind": {
+              "const": "constant"
+            },
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            },
+            "datatype": {
+              "type": "string"
+            },
+            "unit_iri": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "path"
+          ],
+          "properties": {
+            "kind": {
+              "const": "context_path"
+            },
+            "path": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "statement_id"
+          ],
+          "properties": {
+            "kind": {
+              "const": "statement_value"
+            },
+            "statement_id": {
+              "$ref": "#/$defs/identifier"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "conditionExpression": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "op",
+            "args"
+          ],
+          "properties": {
+            "op": {
+              "enum": [
+                "all",
+                "any"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/conditionExpression"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "op",
+            "arg"
+          ],
+          "properties": {
+            "op": {
+              "const": "not"
+            },
+            "arg": {
+              "$ref": "#/$defs/conditionExpression"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "op",
+            "left",
+            "right"
+          ],
+          "properties": {
+            "op": {
+              "enum": [
+                "eq",
+                "ne",
+                "lt",
+                "lte",
+                "gt",
+                "gte"
+              ]
+            },
+            "left": {
+              "$ref": "#/$defs/conditionOperand"
+            },
+            "right": {
+              "$ref": "#/$defs/conditionOperand"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "op",
+            "operand"
+          ],
+          "properties": {
+            "op": {
+              "const": "exists"
+            },
+            "operand": {
+              "$ref": "#/$defs/conditionOperand"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "text"
+          ],
+          "properties": {
+            "kind": {
+              "const": "text"
+            },
+            "text": {
+              "$ref": "#/$defs/localizedText"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "expression"
+          ],
+          "properties": {
+            "kind": {
+              "const": "expression"
+            },
+            "expression": {
+              "$ref": "#/$defs/conditionExpression"
+            },
+            "description": {
+              "$ref": "#/$defs/localizedText"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "applies_to_node_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "applies_to_model_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "context": {
+          "type": "object"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "uncertainty": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "lower",
+            "upper",
+            "confidence_level"
+          ],
+          "properties": {
+            "kind": {
+              "const": "statistical_interval"
+            },
+            "lower": {
+              "type": "number"
+            },
+            "upper": {
+              "type": "number"
+            },
+            "confidence_level": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "method": {
+              "type": "string"
+            },
+            "unit_iri": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value",
+            "unit_iri"
+          ],
+          "properties": {
+            "kind": {
+              "const": "measurement_uncertainty"
+            },
+            "value": {
+              "type": "number",
+              "minimum": 0
+            },
+            "unit_iri": {
+              "type": "string",
+              "format": "uri"
+            },
+            "method": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "properties": {
+            "kind": {
+              "const": "probability"
+            },
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "interpretation": {
+              "type": "string"
+            },
+            "method": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "level"
+          ],
+          "properties": {
+            "kind": {
+              "const": "qualitative"
+            },
+            "level": {
+              "enum": [
+                "very_low",
+                "low",
+                "moderate",
+                "high",
+                "very_high",
+                "unknown"
+              ]
+            },
+            "basis": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "nature",
+        "names"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nature": {
+          "enum": [
+            "concept",
+            "class",
+            "individual",
+            "event",
+            "state"
+          ]
+        },
+        "names": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "descriptions": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "aliases": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/languageTag"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "disambiguation": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "external_ids": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "system",
+              "value"
+            ],
+            "properties": {
+              "system": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "uri": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "attributes": {
+          "type": "object"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "additionalProperties": false
+    },
+    "nodeObject": {
+      "type": "object",
+      "required": [
+        "kind",
+        "node_id"
+      ],
+      "properties": {
+        "kind": {
+          "const": "node"
+        },
+        "node_id": {
+          "$ref": "#/$defs/identifier"
+        }
+      },
+      "additionalProperties": false
+    },
+    "modelObject": {
+      "type": "object",
+      "required": [
+        "kind",
+        "model_id"
+      ],
+      "properties": {
+        "kind": {
+          "const": "model"
+        },
+        "model_id": {
+          "$ref": "#/$defs/identifier"
+        }
+      },
+      "additionalProperties": false
+    },
+    "literalObject": {
+      "type": "object",
+      "required": [
+        "kind",
+        "value",
+        "datatype"
+      ],
+      "properties": {
+        "kind": {
+          "const": "literal"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "datatype": {
+          "enum": [
+            "string",
+            "integer",
+            "decimal",
+            "boolean",
+            "date",
+            "dateTime",
+            "duration"
+          ]
+        },
+        "language": {
+          "$ref": "#/$defs/languageTag"
+        }
+      },
+      "additionalProperties": false
+    },
+    "quantityObject": {
+      "type": "object",
+      "required": [
+        "kind",
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "kind": {
+          "const": "quantity"
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "object",
+          "required": [
+            "iri"
+          ],
+          "properties": {
+            "iri": {
+              "type": "string",
+              "format": "uri"
+            },
+            "label": {
+              "type": "string"
+            },
+            "symbol": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "quantity_kind_iri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "uncertainty": {
+          "$ref": "#/$defs/uncertainty"
+        },
+        "measurement_method_node_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "measured_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "statementObject": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/nodeObject"
+        },
+        {
+          "$ref": "#/$defs/modelObject"
+        },
+        {
+          "$ref": "#/$defs/literalObject"
+        },
+        {
+          "$ref": "#/$defs/quantityObject"
+        }
+      ]
+    },
+    "statement": {
+      "type": "object",
+      "required": [
+        "id",
+        "subject_id",
+        "predicate",
+        "object"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "subject_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "predicate": {
+          "type": "string",
+          "minLength": 1
+        },
+        "object": {
+          "$ref": "#/$defs/statementObject"
+        },
+        "polarity": {
+          "enum": [
+            "positive",
+            "negative"
+          ]
+        },
+        "assertion_kind": {
+          "enum": [
+            "fact",
+            "definition",
+            "measurement",
+            "observation",
+            "hypothesis",
+            "rule",
+            "inference",
+            "model_description",
+            "prediction"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "valid_time": {
+          "$ref": "#/$defs/validTime"
+        },
+        "uncertainty": {
+          "$ref": "#/$defs/uncertainty"
+        },
+        "model_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "additionalProperties": false
+    },
+    "vocabularyEntry": {
+      "type": "object",
+      "required": [
+        "names"
+      ],
+      "properties": {
+        "names": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "descriptions": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "abstract": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "predicateEntry": {
+      "type": "object",
+      "required": [
+        "names",
+        "object_mode"
+      ],
+      "properties": {
+        "names": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "descriptions": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "object_mode": {
+          "enum": [
+            "node",
+            "model",
+            "literal",
+            "quantity",
+            "any"
+          ]
+        },
+        "subject_kinds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "object_kinds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "hierarchy": {
+          "type": "boolean"
+        },
+        "transitive": {
+          "type": "boolean"
+        },
+        "symmetric": {
+          "type": "boolean"
+        },
+        "acyclic": {
+          "type": "boolean"
+        },
+        "allow_self": {
+          "type": "boolean"
+        },
+        "inverse_type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "statementRelationType": {
+      "type": "object",
+      "required": [
+        "names"
+      ],
+      "properties": {
+        "names": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "descriptions": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "acyclic": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "vocabularies": {
+      "type": "object",
+      "required": [
+        "node_kinds",
+        "predicates",
+        "source_types",
+        "provenance_origins",
+        "model_kinds",
+        "evidence_kinds",
+        "statement_relation_types"
+      ],
+      "properties": {
+        "node_kinds": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/vocabularyEntry"
+          }
+        },
+        "predicates": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/predicateEntry"
+          }
+        },
+        "source_types": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/vocabularyEntry"
+          }
+        },
+        "provenance_origins": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/vocabularyEntry"
+          }
+        },
+        "model_kinds": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/vocabularyEntry"
+          }
+        },
+        "evidence_kinds": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/vocabularyEntry"
+          }
+        },
+        "statement_relation_types": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/statementRelationType"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "type": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "citation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "names"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "names": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "descriptions": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "assumption_statement_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "member_statement_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "step_node_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "source_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidenceItem": {
+      "type": "object",
+      "required": [
+        "id",
+        "source_id",
+        "kind",
+        "locator",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "source_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "method": {
+          "type": "string"
+        },
+        "context": {
+          "type": "object"
+        },
+        "observed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidenceLink": {
+      "type": "object",
+      "required": [
+        "id",
+        "evidence_id",
+        "statement_id",
+        "stance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "evidence_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "statement_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "stance": {
+          "enum": [
+            "supports",
+            "contradicts",
+            "contextual",
+            "undercuts"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "additionalProperties": false
+    },
+    "statementRelation": {
+      "type": "object",
+      "required": [
+        "id",
+        "from_statement_id",
+        "type",
+        "to_statement_id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "from_statement_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "type": {
+          "type": "string"
+        },
+        "to_statement_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "description": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "additionalProperties": false
+    },
+    "assessment": {
+      "type": "object",
+      "required": [
+        "id",
+        "statement_id",
+        "assessor",
+        "result",
+        "recorded_at"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "statement_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "assessor": {
+          "type": "object",
+          "required": [
+            "kind",
+            "identifier"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "person",
+                "organization",
+                "research_group",
+                "automated_agent"
+              ]
+            },
+            "identifier": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "result": {
+          "enum": [
+            "supported",
+            "inconclusive",
+            "refuted",
+            "disputed",
+            "preliminary",
+            "not_assessed"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "evidence_link_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "additionalProperties": false
+    },
+    "changeEvent": {
+      "type": "object",
+      "required": [
+        "id",
+        "record_type",
+        "record_id",
+        "action",
+        "recorded_at"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "record_type": {
+          "enum": [
+            "node",
+            "statement",
+            "source",
+            "model",
+            "evidence_item",
+            "evidence_link",
+            "statement_relation",
+            "assessment"
+          ]
+        },
+        "record_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "action": {
+          "enum": [
+            "created",
+            "updated",
+            "deprecated",
+            "restored",
+            "merged",
+            "deleted"
+          ]
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "previous_version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
