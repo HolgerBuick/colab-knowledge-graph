@@ -844,3 +844,14 @@ The capability is complete only when a real run can find relevant external publi
 - Crossref REST API documentation: https://www.crossref.org/documentation/retrieve-metadata/rest-api
 
 **Status:** Design and implementation sequence recorded. External research is not yet implemented in the notebook; no graph data or notebook code was changed by this plan entry.
+
+
+### Phase A inspection record — 2026-12-06
+
+The first Colab inspection located the Draft 1 schema at `/content/knowledge_graph_2/schemas/knowledge_graph_schema_2_0_draft_1.json` and confirmed that the top-level `sources`, `evidence_items`, `evidence_links`, and `statements` arrays reference `$defs/source`, `$defs/evidenceItem`, `$defs/evidenceLink`, and `$defs/statement`, respectively. The reference graph contains 1 source, 2 evidence items, 3 evidence links, and 11 statements. Its displayed source/evidence examples are explicitly synthetic test fixtures.
+
+The examples confirm the intended source → evidence item → statement-level evidence-link structure, but the inspection did not yet print the full four schema definitions or their nested constraints. **Do not implement schema-aware publication/evidence record construction until those definitions and relevant vocabularies have been inspected.**
+
+Detailed captured output and sample records: [Phase A schema inspection record](docs/PHASE_A_SCHEMA_INSPECTION_2026-12-06.md).
+
+**Status:** Initial inspection recorded; definition-level schema audit remains the next Phase A task. No graph data was changed.
