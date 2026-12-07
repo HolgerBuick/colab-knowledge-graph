@@ -945,3 +945,18 @@ Proceed with a **Draft 1-compatible, conservative adapter first**: preserve the 
 Before coding, the remaining Phase A work is to specify normalized Crossref and Europe PMC response shapes and the exact deterministic mapping/omission rules, then add mocked adapter tests. External retrieval and agent integration are still **not implemented**.
 
 **Status:** Full source/evidence/statement/provenance schema definitions and semantic validator rules inspected. Draft 1 mapping constraints documented. No project code or graph data changed.
+
+## 29. External provider response mapping specification — 2026-12-07
+
+Completed the next Phase A design step without changing runtime code.
+
+- Defined a provider-independent normalized research result for Crossref and Europe PMC, including stable identifiers, title/authors, publication date, journal/container metadata, DOI/PMID/PMCID, source URL, provider, retrieval timestamp, access/licence/retraction flags when actually supplied, abstract text, and provenance of each field.
+- Specified conservative deduplication: DOI first, then PMID/PMCID, with title/year/author only as a candidate match requiring review; never merge records on title similarity alone.
+- Specified exact Draft 1 mapping and omission rules for source records and passage evidence items. Unsupported metadata stays in the research result and is not forced into schema fields.
+- Defined explicit distinction between metadata discovery and claim evidence. An abstract or permitted passage may be assessed against a specific statement; bibliographic metadata alone never establishes support.
+- Documented bounded retrieval, request timeouts, result caps, retry/backoff, licence-aware text handling, retraction/preprint status reporting, and deterministic mocked tests.
+- Recorded that the notebook's current Agent 1 exposes only the graph build_context tool. External research should first be implemented as a standalone read-only Python module and tested independently; agent-tool integration is a later phase, not part of this schema audit.
+
+Specification: docs/PHASE_A_PROVIDER_MAPPING_2026-12-07.md.
+
+**Status:** Provider mapping specification recorded. No notebook code, schema, validator, graph data, or live agent behavior changed. Next step: implement the standalone adapter module and mocked tests, then add its verified download/import to notebook setup.
