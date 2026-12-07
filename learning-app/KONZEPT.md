@@ -21,6 +21,9 @@ Baum mit Auf- und Zuklappen, Pfadleiste, Detailseiten (Teil von, Besteht aus, He
 - **Wiederholung nach Boxen** (Leitner): „Didn't know" setzt eine Karte in Box 1 und fragt sie in derselben Sitzung nochmal. „Knew it" schiebt sie eine Box weiter. Wiederholt wird nach 0, 1, 3, 7 und 21 Tagen (Box 1 bis 5). Eine Sitzung hat höchstens 20 Karten, fällige Wiederholungen vor neuen.
 - **Gespeicherter Fortschritt** (📈 im Menü): pro Graph im Browser gespeichert. Anzeige der Karten je Box und der Quiz-Trefferquote. Zurücksetzen möglich.
 
+- **Offline-Bilder** (🖼 im Menü): Wikimedia-Bilder werden nach dem ersten Öffnen auf dem Gerät gespeichert. Mit simulierten Antworten getestet, echter Abruf noch offen.
+- **Eigene Rückfragen** statt Browser-Dialoge und **Copy JSON** im Menü.
+
 Getestet im Browser (Chromium, Handygröße): Karten durchspielen, Fortschritt nach Neuladen, Quiz-Ergebnis speichern, Umfangsauswahl, Zurücksetzen.
 
 ## Chat-Vorschau (Artefakt)
@@ -32,6 +35,10 @@ Die App ist auch als Seite in Claude veröffentlicht, damit man sie während der
 - Der Fortschritt liegt im Browser dieses Geräts. Er wandert nicht mit auf ein anderes Gerät und steht nicht in der exportierten JSON-Datei.
 - Karten werden aus dem Graphen erzeugt. Eine Struktur ohne Funktion, Herkunft, Bestandteile und Verbindungen bekommt keine Karte.
 - Die Bildvorschläge brauchen Internet.
+
+## Review
+
+Siehe `REVIEW.md` (Befunde, Redesign-Vorschlag, Reihenfolge).
 
 ## Nächste Schritte (Vorschlag)
 

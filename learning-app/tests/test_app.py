@@ -1,0 +1,94 @@
+"""Browser tests for the learning app (Playwright, Chromium). Run: python3 tests/test_app.py"""
+import json
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+URL=(Path(__file__).resolve().parent.parent/'index.html').as_uri()
+errs=[]
+def check(name,cond,extra=''):
+    print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))
+    if not cond: errs.append(name)
+with sync_playwright() as pw:
+    b=pw.chromium.launch()
+    ctx=b.new_context(viewport={'width':390,'height':800},is_mobile=True)
+    pg=ctx.new_page()
+    logs=[]
+    pg.on('pageerror',lambda e:logs.append('pageerror: '+str(e)))
+    pg.on('console',lambda m:logs.append('console.'+m.type+': '+m.text) if m.type=='error' else None)
+    pg.goto(URL)
+    check('app loads sample',pg.inner_text('#title')=='Brain – Example',pg.inner_text('#title'))
+    pg.click('#bCards')
+    check('cards view shows header',pg.inner_text('#crumbs')=='Flashcards')
+    txt=pg.inner_text('#fbox')
+    check('11 cards counted',('11 cards' in txt),txt[:60])
+    check('answer hidden first','function' not in pg.inner_text('.fc').lower())
+    pg.screenshot(path='/tmp/card_front.png')
+    pg.click('[data-act=cflip]')
+    check('answer shown after flip','function' in pg.inner_text('.fc').lower())
+    pg.screenshot(path='/tmp/card_back.png')
+    # first card wrong -> requeued
+    left0=int(pg.inner_text('#fbox p.hint').split()[0])
+    pg.click('[data-act=cbad]')
+    left1=int(pg.inner_text('#fbox p.hint').split()[0])
+    check('wrong card requeued (queue length unchanged)',left0==left1,(left0,left1))
+    n=0
+    while pg.query_selector('[data-act=cflip]') and n<60:
+        pg.click('[data-act=cflip]');pg.click('[data-act=cgood]');n+=1
+    check('session completes',pg.query_selector('[data-act=crestart]') is not None,n)
+    saved=json.loads(pg.evaluate("localStorage.getItem('wg_prog')"))
+    cards=saved['Brain – Example']['cards']
+    check('11 cards saved',len(cards)==11,len(cards))
+    boxes=sorted({c['b'] for c in cards.values()})
+    check('boxes plausible (1 for the retried, then 2)',boxes==[2] or boxes==[1,2] or boxes==[2,3],boxes)
+    # reload: nothing due
+    pg.reload(); pg.click('#bCards')
+    check('after reload nothing due','Nothing due' in pg.inner_text('#fbox'),pg.inner_text('#fbox')[:80])
+    # quiz answer persisted
+    pg.click('[data-tab=o]'); pg.click('#tree .tr >> nth=0')
+    pg.click('.qo >> nth=0')
+    q=json.loads(pg.evaluate("localStorage.getItem('wg_prog')"))['Brain – Example']['quiz']
+    check('quiz answer persisted',q['total']==1,q)
+    # progress view
+    pg.click('#bMenu'); pg.click('[data-m=prog]')
+    pt=pg.inner_text('#detail')
+    check('progress view shows boxes and quiz','box 2' in pt.lower() and 'answers correct' in pt,pt.replace('\n',' | ')[:160])
+    pg.screenshot(path='/tmp/progress.png')
+    # scope select with selected node: branch
+    pg.click('[data-tab=o]'); pg.click('#tree .tr >> nth=0'); pg.click('[data-tab=o]'); pg.click('#bCards')
+    opts=pg.eval_on_selector_all('#cscope option','o=>o.map(x=>x.value)')
+    check('scope options include branch/node',opts==['all','branch','node'],opts)
+    pg.select_option('#cscope','branch')
+    check('branch has fewer cards than 11',int(pg.inner_text('#fbox .qh .hint').split()[0])<11,pg.inner_text('#fbox .qh .hint'))
+    # reset progress
+    pg.click('#bMenu'); pg.click('[data-m=prog]'); pg.click('[data-act=preset]')
+    check('reset asks in-page',pg.is_visible('#dAsk'))
+    pg.click('#askYes')
+    check('reset clears',json.loads(pg.evaluate("localStorage.getItem('wg_prog')")).get('Brain – Example') is None)
+    # delete a node through the in-page dialog (cancel first, then confirm)
+    pg.click('[data-tab=o]'); pg.click('#tree [data-go=lgn]')
+    pg.click('[data-act=edit-n]'); pg.click('[data-act=del-n]')
+    check('delete asks first',pg.is_visible('#dAsk'))
+    pg.click('#askNo')
+    check('cancel keeps node',pg.evaluate("data.nodes.some(n=>n.id==='lgn')"))
+    pg.click('[data-act=del-n]'); pg.click('#askYes')
+    check('confirm deletes node and its edge',pg.evaluate("!data.nodes.some(n=>n.id==='lgn') && !data.edges.some(e=>e.id==='e1')"))
+    # loading a dataset with an existing title asks before overwriting
+    ds=pg.evaluate("JSON.stringify(data)")
+    pg.click('#bMenu'); pg.click('[data-m=data]'); pg.fill('#paste',ds); pg.click('#bLoad')
+    check('overwrite asks',pg.is_visible('#dAsk'))
+    pg.click('#askNo')
+    check('declined overwrite keeps dialog open',pg.is_visible('#dData'))
+    pg.click('#bLoad'); pg.click('#askYes')
+    check('confirmed overwrite loads',not pg.is_visible('#dData'))
+    # copy JSON
+    ctx.grant_permissions(['clipboard-read','clipboard-write'])
+    pg.click('#bMenu'); pg.click('[data-m=copy]')
+    clip=pg.evaluate("navigator.clipboard.readText()")
+    check('copy JSON puts the graph on the clipboard','"nodes"' in clip,clip[:40])
+    # desktop layout
+    pg2=b.new_context(viewport={'width':1200,'height':800}).new_page()
+    pg2.on('pageerror',lambda e:logs.append('pageerror2: '+str(e)))
+    pg2.goto(URL); pg2.click('#bCards'); pg2.screenshot(path='/tmp/desktop.png')
+    logs=[l for l in logs if 'ERR_TUNNEL_CONNECTION_FAILED' not in l]
+    check('no JS errors',not logs,logs)
+    b.close()
+print('FAILED:',errs if errs else 'none')

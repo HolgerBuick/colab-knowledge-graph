@@ -114,7 +114,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 
 <div id="toast" role="status"></div>
 <dialog id="dMenu"><h3>Menu</h3><div class="menu">
-  <button data-m="cards">🃏 Flashcards</button><button data-m="prog">📈 Progress</button><button data-m="lib">📚 Library</button><button data-m="data">📂 Load data</button><button data-m="prompt">✨ AI prompt generator</button><button data-m="exp">⬇ Export JSON</button><button data-m="copy">📋 Copy JSON</button><button data-m="link" id="mLink">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" style="display:none">✖ Unlink file</button>
+  <button data-m="cards">🃏 Flashcards</button><button data-m="img" id="mImg">🖼 Offline images</button><button data-m="imgclear">🗑 Clear offline images</button><button data-m="prog">📈 Progress</button><button data-m="lib">📚 Library</button><button data-m="data">📂 Load data</button><button data-m="prompt">✨ AI prompt generator</button><button data-m="exp">⬇ Export JSON</button><button data-m="copy">📋 Copy JSON</button><button data-m="link" id="mLink">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" style="display:none">✖ Unlink file</button>
   <button data-m="addN">＋ Add structure</button><button data-m="addE">＋ Add connection</button><button data-m="reset">↺ Load example</button>
 </div><div class="row"><button data-close>Close</button></div></dialog>
 
@@ -183,7 +183,8 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 let data,N={},E={},kids={},collapsed=new Set(),selId=null,selE=null,curTitle='',lib={},ed=null,curQ=null,score={right:0,total:0};
 try{lib=JSON.parse(localStorage.getItem('wg_lib')||'{}')}catch(e){}
 const store=()=>{try{localStorage.setItem('wg_lib',JSON.stringify(lib));localStorage.setItem('wg_last',curTitle)}catch(e){}};
-const persist=()=>{if(curTitle){lib[curTitle]={saved:Date.now(),data:clone(data)};store();schedWrite()}};
+let pfT=0;
+const persist=()=>{if(curTitle){lib[curTitle]={saved:Date.now(),data:clone(data)};store();schedWrite();clearTimeout(pfT);pfT=setTimeout(prefetchImages,1500)}};
 
 /* ---------- Data ---------- */
 function validate(d){
@@ -217,6 +218,7 @@ function load(d,noSave){
   index();noSave?store():persist();
   {const t=curTitle;idbGet(t).then(h=>{if(h&&curTitle===t){fh=h;setSv('wait');checkPerm(!noSave)}})}
   $('#title').textContent=curTitle;renderTree();clearDetail();
+  clearTimeout(pfT);pfT=setTimeout(prefetchImages,800);
   return true;
 }
 
@@ -227,7 +229,7 @@ const elink=(id,t)=>`<span class="lk" data-edge="${esc(id)}">${esc(t)}</span>`;
 
 function gallery(o){
   const im=o.images||[];if(!im.length)return `<div class="sec"><b>Images</b><span class="hint">No image yet.</span> <button data-act="sug" style="margin-left:6px">🖼 Suggest images</button></div>`;
-  return `<div class="sec"><b>Images</b><div class="gal">`+im.map((i,k)=>`<figure class="fg"><button class="xd" data-delimg="${k}" aria-label="Remove image" title="Remove image">✕</button><img src="${esc(i.url)}" alt="${esc(i.caption||o.name)}" loading="lazy" referrerpolicy="no-referrer" data-img="1"><div class="ib">Image could not be loaded<br><a class="lk" href="${esc(i.url)}" target="_blank" rel="noopener">Open link ↗</a></div><figcaption>${esc(i.caption)}${i.credit?` <span class="hint">· ${esc(i.credit)}</span>`:''}</figcaption></figure>`).join('')+`</div></div>`;
+  return `<div class="sec"><b>Images</b><div class="gal">`+im.map((i,k)=>`<figure class="fg"><button class="xd" data-delimg="${k}" aria-label="Remove image" title="Remove image">✕</button><img data-u="${esc(i.url)}" alt="${esc(i.caption||o.name)}" referrerpolicy="no-referrer" data-img="1"><div class="ib">Image could not be loaded<br><a class="lk" href="${esc(i.url)}" target="_blank" rel="noopener">Open link ↗</a></div><figcaption>${esc(i.caption)}${i.credit?` <span class="hint">· ${esc(i.credit)}</span>`:''}</figcaption></figure>`).join('')+`</div></div>`;
 }
 function treeRow(id){
   const n=N[id],k=kids[id]||[],open=!collapsed.has(id);
@@ -266,7 +268,7 @@ ${gallery(n)}
 <div class="sec"><b>Function &amp; description</b>${esc(n.function)||'—'}</div>
 <div class="sec"><b>Connections &amp; pathways</b>${cons.length?'<ul>'+cons.map(e=>'<li>'+elink(e.id,e.name)+' <span class="hint">('+(e.from===id?'→ '+esc(N[e.to].name):'← '+esc(N[e.from].name))+')</span></li>').join('')+'</ul>':'<span class="hint">—</span>'}</div>
 ${qboxHtml()}`;
-  nextQ();goTab('d');$('#pDetail').scrollTop=0;
+  nextQ();goTab('d');$('#pDetail').scrollTop=0;hydrateImgs();
   lastDetail={k:'n',id};pushView(lastDetail);
 }
 function showEdge(id){
@@ -279,7 +281,7 @@ ${gallery(e)}
 <div class="sec"><b>Connects</b>${link(e.from,N[e.from].name)} → ${link(e.to,N[e.to].name)}</div>
 <div class="sec"><b>Etymology</b>${esc(e.etymology)||'—'}</div>
 <div class="sec"><b>Function</b>${esc(e.function)||'—'}</div>`;
-  goTab('d');$('#pDetail').scrollTop=0;
+  goTab('d');$('#pDetail').scrollTop=0;hydrateImgs();
   lastDetail={k:'e',id};pushView(lastDetail);
 }
 
@@ -399,6 +401,64 @@ function answer(btn){
   if(i!==curQ.ok)btn.classList.add('no');
   $('#qs').textContent=scoreText();
 }
+
+/* ---------- Offline images (IndexedDB) ---------- */
+let imgDb=null;
+const imgOpen=()=>imgDb||(imgDb=new Promise((res,rej)=>{const r=indexedDB.open('wg_images',1);r.onupgradeneeded=()=>r.result.createObjectStore('b');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+const imgGet=async u=>{try{const d=await imgOpen();return await new Promise((res,rej)=>{const q=d.transaction('b').objectStore('b').get(u);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error)})}catch(e){return null}};
+const imgPut=async(u,v)=>{try{const d=await imgOpen();await new Promise((res,rej)=>{const t=d.transaction('b','readwrite');t.objectStore('b').put(v,u);t.oncomplete=res;t.onerror=()=>rej(t.error)});return true}catch(e){return false}};
+const imgClear=async()=>{try{const d=await imgOpen();await new Promise((res,rej)=>{const t=d.transaction('b','readwrite');t.objectStore('b').clear();t.oncomplete=res;t.onerror=()=>rej(t.error)});return true}catch(e){return false}};
+const objUrls=new Map();
+const objUrl=(u,blob)=>{let o=objUrls.get(u);if(!o){o=URL.createObjectURL(blob);objUrls.set(u,o)}return o};
+const imgUrls=()=>{const set=new Set();[...data.nodes,...data.edges].forEach(o=>(o.images||[]).forEach(i=>{if(/^https?:\/\//i.test(i.url))set.add(i.url)}));return [...set]};
+async function hydrateImgs(){
+  for(const im of document.querySelectorAll('img[data-img][data-u]')){
+    if(im.getAttribute('src'))continue;
+    const u=im.dataset.u,rec=await imgGet(u);
+    im.src=rec&&rec.blob?objUrl(u,rec.blob):u; /* not cached yet: load from the web */
+  }
+}
+async function fetchImgBlob(u){
+  const r=await fetch(u,{mode:'cors',credentials:'omit'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const b=await r.blob();if(!/^image\//.test(b.type))throw new Error('not an image');
+  return b;
+}
+/* Special:FilePath redirects may lack CORS headers; the API answers with the direct thumbnail address instead */
+async function commonsDirect(u){
+  const m=u.match(/^https?:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/([^?#]+)(?:\?width=(\d+))?/i);if(!m)return null;
+  const api='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url&iiurlwidth='+(m[2]||'800')+'&titles='+encodeURIComponent('File:'+decodeURIComponent(m[1]).replace(/_/g,' '));
+  const j=await(await fetch(api)).json(),ii=Object.values(j.query?.pages||{})[0]?.imageinfo?.[0];
+  return ii?(ii.thumburl||ii.url):null;
+}
+async function cacheImage(u){
+  let blob;
+  try{blob=await fetchImgBlob(u)}
+  catch(e1){const alt=await commonsDirect(u).catch(()=>null);if(!alt)throw e1;blob=await fetchImgBlob(alt)}
+  if(!(await imgPut(u,{blob,ts:Date.now()})))throw new Error('storage unavailable');
+}
+let imgJob=null,imgLast=null;
+function setImgStat(){
+  const b=$('#mImg');if(!b)return;
+  const j=imgJob||imgLast;
+  b.textContent=!j?'🖼 Offline images':imgJob?`🖼 Saving images… ${j.done}/${j.total}`:`🖼 Offline images: ${j.saved}/${j.total} saved${j.failed?' · '+j.failed+' failed (tap to retry)':''}`;
+}
+async function prefetchImages(manual){
+  if(imgJob)return;
+  if(navigator.onLine===false){if(manual)toast('You are offline. Images will be saved the next time you open the app online.');return}
+  const urls=imgUrls(),todo=[];
+  for(const u of urls)if(!(await imgGet(u)))todo.push(u);
+  if(!todo.length){imgLast={total:urls.length,saved:urls.length,failed:0};setImgStat();if(manual)toast('All '+urls.length+' images are saved offline.');return}
+  imgJob={total:urls.length,done:urls.length-todo.length,failed:0,saved:0};setImgStat();
+  let i=0;
+  const worker=async()=>{while(i<todo.length){const u=todo[i++];try{await cacheImage(u)}catch(e){imgJob.failed++}imgJob.done++;setImgStat()}};
+  await Promise.all([worker(),worker(),worker()]);
+  imgLast={total:urls.length,saved:urls.length-imgJob.failed,failed:imgJob.failed};imgJob=null;setImgStat();
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  hydrateImgs();
+  if(manual||imgLast.failed)toast(imgLast.failed?imgLast.failed+' image(s) could not be saved (blocked or offline).':'Images saved for offline use.');
+}
+window.addEventListener('online',()=>prefetchImages());
 
 /* ---------- Progress & flashcards ---------- */
 let prog={};
@@ -693,7 +753,8 @@ const MENU={
   lib:openLib,
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();dlg.prompt.showModal()},
-  cards:showCards,prog:showProgress,
+  cards:showCards,prog:showProgress,img:()=>prefetchImages(true),
+  imgclear:async()=>{if(await ask('Delete all offline images from this device? They are downloaded again when needed.','Delete')){await imgClear();objUrls.clear();imgLast=null;setImgStat();toast('Offline images deleted.')}},
   exp:exportJSON,copy:copyJSON,link:linkFile,unlink:unlinkFile,
   addN:()=>editNode({id:uid(),name:'',parent:selId,etymology:'',function:''},true),
   addE:()=>editEdge({id:uid(),from:selId,to:'',name:'',etymology:'',function:''},true),
@@ -725,7 +786,7 @@ document.addEventListener('click',e=>{
     x.textContent=collapsed.has(id)?'▸':'▾';return;
   }
   if(x=t.closest('img[data-img]')){
-    $('#zimg').src=x.src;$('#zopen').href=x.src;
+    $('#zimg').src=x.src;$('#zopen').href=x.dataset.u||x.src;
     $('#zcap').textContent=x.closest('figure').querySelector('figcaption').textContent;
     $('#dImg').showModal();return;
   }
