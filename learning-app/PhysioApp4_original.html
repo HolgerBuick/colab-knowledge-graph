@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4f6bed">
+<title>Knowledge &amp; Study App</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--ac:#4f6bed;--acx:#fff;--acl:#eef2ff;--bd:#e5e7eb;--ok:#dcfce7;--okb:#22c55e;--bad:#fee2e2;--badb:#ef4444;--dng:#b91c1c}
+@media(prefers-color-scheme:dark){:root{--bg:#111318;--card:#1b1e26;--tx:#e5e7eb;--mut:#9ca3af;--ac:#8097ff;--acx:#0b1020;--acl:#262c48;--bd:#2d323d;--ok:#12351f;--bad:#401a1a;--dng:#f87171}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--bg)}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;font:inherit;font-size:16px;background:var(--card);color:var(--tx)}
+textarea{min-height:110px;resize:vertical;font:13px/1.4 ui-monospace,Consolas,monospace}
+button{padding:9px 14px;min-height:40px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);cursor:pointer;font:inherit}
+button:hover{border-color:var(--ac);color:var(--ac)}
+button.p{background:var(--ac);border-color:var(--ac);color:var(--acx)}
+button.p:hover{color:var(--acx);opacity:.9}
+button.d{color:var(--dng)}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.hint{color:var(--mut)}.pad{padding:14px}
+.top{display:flex;gap:8px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--bd)}
+#sugg{position:relative;flex:1}
+#list{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px #0003;z-index:20;max-height:50vh;overflow:auto;display:none}
+#list div{padding:11px 12px;cursor:pointer}#list div:hover{background:var(--acl)}
+#panes{flex:1;display:flex;min-height:0}
+#pOutline{width:340px;flex:none;background:var(--card);border-right:1px solid var(--bd);display:flex;flex-direction:column;min-height:0}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--bd)}
+.ph h1{font-size:17px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph .b{display:flex;gap:6px;flex:none}.ph button{padding:4px 10px;min-height:36px}
+#tree{flex:1;overflow:auto;padding:6px 8px;-webkit-overflow-scrolling:touch}
+.tr{display:flex;align-items:center;border-radius:8px;cursor:pointer;min-height:40px}
+.tr:hover{background:var(--acl)}.tr.sel{background:var(--acl);color:var(--ac);font-weight:600}
+.ta{width:36px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.tl{padding:6px 6px 6px 0}
+.tc{display:none;margin-left:17px;padding-left:4px;border-left:1px dashed var(--bd)}.tc.open{display:block}
+#pDetail{flex:1;overflow:auto;min-width:0;-webkit-overflow-scrolling:touch}
+#crumbs{position:sticky;top:0;z-index:2;padding:11px 16px;background:var(--card);border-bottom:1px solid var(--bd);font-weight:600}
+#detail{padding:16px 16px 28px;max-width:860px}
+#detail h2{margin:0 0 6px;font-size:22px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;background:var(--acl);color:var(--ac)}
+.sec{margin-top:16px}
+.sec>b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:4px}
+.lk{color:var(--ac);cursor:pointer;font-weight:500;display:inline-block;padding:2px 0}.lk:hover{text-decoration:underline}
+#detail ul{margin:0;padding-left:20px}#detail li{margin:3px 0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.fg{position:relative;margin:0;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--card)}
+.fg img{display:block;width:100%;height:180px;object-fit:contain;background:#fff;cursor:zoom-in}
+.fg figcaption{padding:6px 10px;font-size:13px;line-height:1.35}
+.ib{display:none;padding:28px 10px;text-align:center;color:var(--mut);font-size:13px}
+.fg.bad img{display:none}.fg.bad .ib{display:block}
+.xd{position:absolute;top:6px;right:6px;z-index:1;width:32px;height:32px;min-height:0;padding:0;border-radius:50%;line-height:1;background:var(--card);color:var(--dng);box-shadow:0 1px 4px #0005}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1f2937ee;color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;z-index:1000;display:none;max-width:90vw;text-align:center}
+#sv{padding:2px 8px;min-height:36px;font-size:13px}
+#sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
+.sgb{display:block;width:100%;padding:0;text-align:left;overflow:hidden;border-radius:12px;min-height:0}
+.sgb img{display:block;width:100%;height:110px;object-fit:contain;background:#fff}
+.sgb span{display:block;padding:5px 8px;font-size:12px;line-height:1.3;color:var(--mut)}
+.sgb:hover span{color:var(--ac)}
+#zimg{display:block;max-width:100%;max-height:70vh;margin:0 auto;background:#fff;border-radius:8px;cursor:zoom-out}
+#qbox{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-top:22px}
+#qbox h3{margin:0}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.qh select{width:auto;max-width:100%;padding:6px 10px;font-size:14px}
+blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--ac);background:var(--acl);border-radius:0 8px 8px 0;font-style:italic}
+.qo{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;line-height:1.35}
+.qo.ok{background:var(--ok);border-color:var(--okb)}.qo.no{background:var(--bad);border-color:var(--badb)}
+.qf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.tabs{display:none;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;border:0;border-radius:0;min-height:52px;background:transparent}
+.tabs button.on{color:var(--ac);font-weight:600;box-shadow:inset 0 3px 0 var(--ac)}
+dialog{border:1px solid var(--bd);border-radius:16px;padding:18px;width:min(720px,calc(100vw - 20px));max-height:90vh;max-height:90dvh;overflow:auto;background:var(--card);color:var(--tx);box-shadow:0 20px 60px #0005}
+dialog::backdrop{background:#0007}
+dialog h3{margin:0 0 10px}
+dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
+.menu button{display:block;width:100%;text-align:left;margin-bottom:8px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+#err{color:var(--dng);margin-top:8px;white-space:pre-wrap}
+@media(max-width:800px){
+ #pOutline{width:100%;border-right:0}#pDetail{display:none}
+ #app.detail #pOutline{display:none}#app.detail #pDetail{display:block}
+ .tabs{display:flex}.tr{min-height:46px}.ta{height:46px;width:44px}
+ #detail h2{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="top">
+  <div id="sugg"><input id="q" type="search" placeholder="Search structures &amp; connections…" autocomplete="off"><div id="list"></div></div>
+  <button id="bMenu" aria-label="Menu">☰</button>
+</header>
+<div id="panes">
+  <section id="pOutline">
+    <div class="ph"><h1 id="title">Knowledge graph</h1><div class="b">
+      <button id="sv" style="display:none" aria-label="Auto-save status"></button><button id="bOpen" title="Expand all" aria-label="Expand all">⊞</button><button id="bShut" title="Collapse all" aria-label="Collapse all">⊟</button><button id="bRand" title="Quiz (whole graph)" aria-label="Quiz (whole graph)">🎲</button>
+    </div></div>
+    <div id="tree"></div>
+  </section>
+  <section id="pDetail"><div id="crumbs">Overview</div><div id="detail"></div></section>
+</div>
+<nav class="tabs"><button data-tab="o" class="on">☰ Outline</button><button data-tab="d">📖 Details</button></nav>
+</div>
+
+<div id="toast" role="status"></div>
+<dialog id="dMenu"><h3>Menu</h3><div class="menu">
+  <button data-m="lib">📚 Library</button><button data-m="data">📂 Load data</button><button data-m="prompt">✨ AI prompt generator</button><button data-m="exp">⬇ Export JSON</button><button data-m="link" id="mLink">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" style="display:none">✖ Unlink file</button>
+  <button data-m="addN">＋ Add structure</button><button data-m="addE">＋ Add connection</button><button data-m="reset">↺ Load example</button>
+</div><div class="row"><button data-close>Close</button></div></dialog>
+
+<dialog id="dImg"><img id="zimg" alt="" data-close><p id="zcap"></p><div class="row"><a id="zopen" class="lk" target="_blank" rel="noopener">Open original ↗</a><button data-close>Close</button></div></dialog>
+
+<dialog id="dSug"><h3 id="sugT">Image suggestions</h3>
+  <div class="row" style="margin-top:0"><input id="sq" placeholder="Search term (editable)" style="flex:1;min-width:0"><button id="bSug" class="p">Search</button></div>
+  <p class="hint" style="font-size:12px;margin:6px 0 0">Source: Wikimedia Commons. Tap an image to attach it – the link is saved with the entry.</p>
+  <div id="sgrid"></div><div id="sstat" class="hint"></div>
+  <div class="row"><button data-close>Close</button></div></dialog>
+
+<dialog id="dLib"><h3>Library</h3><div id="libList"></div><div class="row"><button data-close>Close</button></div></dialog>
+
+<dialog id="dData">
+  <h3>Load dataset</h3>
+  <label>Upload a JSON file</label><input type="file" id="file" accept=".json,application/json">
+  <label>…or paste JSON here</label>
+  <textarea id="paste" placeholder='{"meta":{...},"nodes":[...],"edges":[...]}'></textarea>
+  <div id="err"></div>
+  <div class="row"><button id="bLoad" class="p">Load</button><button id="bCur">Paste current dataset</button><button data-close>Close</button></div>
+</dialog>
+
+<dialog id="dPrompt">
+  <h3>AI prompt for a new dataset</h3>
+  <label>Topic / medical field</label><input id="pt" value="Human nervous system: structures and pathways">
+  <label>Generated prompt (copy it into an AI such as ChatGPT or Claude)</label>
+  <textarea id="pout" readonly style="min-height:240px"></textarea>
+  <div class="row"><button id="bCopy" class="p">Copy</button><button data-close>Close</button></div>
+</dialog>
+
+<script>
+const SAMPLE={meta:{title:"Brain – Example",language:"English"},nodes:[
+{id:"cerebrum",name:"Cerebrum",parent:null,images:[{url:"https://commons.wikimedia.org/wiki/Special:FilePath/Lobes_of_the_brain_NL.svg?width=700",caption:"Lobes of the cerebral cortex",credit:"Wikimedia Commons"}],etymology:"Latin cerebrum = brain",function:"Perception, thinking and voluntary movement."},
+{id:"frontal",name:"Frontal lobe",parent:"cerebrum",etymology:"Latin frons = forehead",function:"Planning, decision-making and voluntary motor control."},
+{id:"parietal",name:"Parietal lobe",parent:"cerebrum",etymology:"Latin paries = wall",function:"Somatosensory processing and spatial awareness."},
+{id:"temporal",name:"Temporal lobe",parent:"cerebrum",etymology:"Latin tempus = temple (of the head)",function:"Hearing, language comprehension and memory."},
+{id:"occipital",name:"Occipital lobe",parent:"cerebrum",etymology:"Latin ob + caput = at the back of the head",function:"Primary visual processing."},
+{id:"thalamus",name:"Thalamus",parent:null,images:[{url:"https://commons.wikimedia.org/wiki/Special:FilePath/Thalamus.gif?width=600",caption:"Thalamus (highlighted)",credit:"Wikimedia Commons"}],etymology:"Greek thalamos = inner chamber",function:"Relay station that routes sensory signals to the cortex."},
+{id:"lgn",name:"Lateral geniculate nucleus",parent:"thalamus",etymology:"Latin geniculatus = bent like a knee",function:"Relays visual input from the retina to the visual cortex."}
+],edges:[
+{id:"e1",from:"lgn",to:"occipital",name:"Optic radiation",etymology:"Latin radiatio = beaming out",function:"Carries visual information to the primary visual cortex."},
+{id:"e2",from:"frontal",to:"parietal",name:"Superior longitudinal fasciculus",etymology:"Latin fasciculus = small bundle",function:"Links frontal and parietal cortex, supporting attention and language."},
+{id:"e3",from:"thalamus",to:"frontal",name:"Thalamocortical radiations",etymology:"Greek thalamos + Latin cortex = bark",function:"Project thalamic relay signals to the cerebral cortex."},
+{id:"e4",from:"temporal",to:"frontal",name:"Arcuate fasciculus",etymology:"Latin arcuatus = bow-shaped",function:"Links language comprehension and production areas."}
+]};
+
+const $=s=>document.querySelector(s),clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normImgs=a=>(Array.isArray(a)?a:(a?[a]:[])).map(i=>typeof i==='string'?{url:i}:i).filter(i=>i&&/^(https?:\/\/|data:image\/)/i.test(String(i.url||'').trim())).map(i=>({url:String(i.url).trim(),caption:String(i.caption||'').trim(),credit:String(i.credit||'').trim()}));
+const uid=()=>'x'+Math.random().toString(36).slice(2,8);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+let data,N={},E={},kids={},collapsed=new Set(),selId=null,selE=null,curTitle='',lib={},ed=null,curQ=null,score={right:0,total:0};
+try{lib=JSON.parse(localStorage.getItem('wg_lib')||'{}')}catch(e){}
+const store=()=>{try{localStorage.setItem('wg_lib',JSON.stringify(lib));localStorage.setItem('wg_last',curTitle)}catch(e){}};
+const persist=()=>{if(curTitle){lib[curTitle]={saved:Date.now(),data:clone(data)};store();schedWrite()}};
+
+/* ---------- Data ---------- */
+function validate(d){
+  if(!d||!Array.isArray(d.nodes)||!Array.isArray(d.edges))throw new Error('JSON needs "nodes" and "edges" arrays.');
+  d.meta=d.meta||{};d.meta.title=String(d.meta.title||'Untitled');
+  const m={};
+  d.nodes.forEach((n,i)=>{
+    if(!n.id||!n.name)throw new Error('Node #'+(i+1)+' needs "id" and "name".');
+    n.id=String(n.id);if(m[n.id])throw new Error('Duplicate node id: '+n.id);
+    m[n.id]=n;n.name=String(n.name);n.parent=n.parent?String(n.parent):null;
+    n.etymology=n.etymology||'';n.function=n.function||'';n.images=normImgs(n.images??n.image);
+  });
+  d.nodes.forEach(n=>{if(n.parent&&(!m[n.parent]||n.parent===n.id))n.parent=null});
+  d.nodes.forEach(n=>{let p=n.parent,k=0;while(p&&k++<10000){if(p===n.id){n.parent=null;break}p=m[p]?.parent}});
+  const ids=new Set();
+  d.edges=d.edges.filter(e=>e&&m[e.from]&&m[e.to]);
+  d.edges.forEach(e=>{
+    e.id=(e.id&&!ids.has(String(e.id)))?String(e.id):uid();ids.add(e.id);
+    e.name=String(e.name||'Connection');e.etymology=e.etymology||'';e.function=e.function||'';e.images=normImgs(e.images??e.image);
+  });
+}
+function index(){
+  N={};E={};kids={};
+  data.nodes.forEach(n=>N[n.id]=n);data.edges.forEach(e=>E[e.id]=e);
+  data.nodes.forEach(n=>{if(n.parent)(kids[n.parent]??=[]).push(n.id)});
+}
+function load(d,noSave){
+  validate(d);
+  if(!noSave&&lib[d.meta.title]&&!confirm('A graph titled "'+d.meta.title+'" already exists in your library. Overwrite it?'))return false;
+  data=d;curTitle=d.meta.title;collapsed=new Set();ed=null;
+  fh=null;setSv();
+  index();noSave?store():persist();
+  {const t=curTitle;idbGet(t).then(h=>{if(h&&curTitle===t){fh=h;setSv('wait');checkPerm(!noSave)}})}
+  $('#title').textContent=curTitle;renderTree();clearDetail();
+  return true;
+}
+
+/* ---------- Navigation ---------- */
+const goTab=t=>{$('#app').classList.toggle('detail',t==='d');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t))};
+const link=(id,t)=>`<span class="lk" data-go="${esc(id)}">${esc(t||id)}</span>`;
+const elink=(id,t)=>`<span class="lk" data-edge="${esc(id)}">${esc(t)}</span>`;
+
+function gallery(o){
+  const im=o.images||[];if(!im.length)return `<div class="sec"><b>Images</b><span class="hint">No image yet.</span> <button data-act="sug" style="margin-left:6px">🖼 Suggest images</button></div>`;
+  return `<div class="sec"><b>Images</b><div class="gal">`+im.map((i,k)=>`<figure class="fg"><button class="xd" data-delimg="${k}" aria-label="Remove image" title="Remove image">✕</button><img src="${esc(i.url)}" alt="${esc(i.caption||o.name)}" loading="lazy" referrerpolicy="no-referrer" data-img="1"><div class="ib">Image could not be loaded<br><a class="lk" href="${esc(i.url)}" target="_blank" rel="noopener">Open link ↗</a></div><figcaption>${esc(i.caption)}${i.credit?` <span class="hint">· ${esc(i.credit)}</span>`:''}</figcaption></figure>`).join('')+`</div></div>`;
+}
+function treeRow(id){
+  const n=N[id],k=kids[id]||[],open=!collapsed.has(id);
+  return `<div class="tn"><div class="tr${selId===id?' sel':''}" data-go="${esc(id)}"><span class="ta"${k.length?` data-tog="${esc(id)}"`:''}>${k.length?(open?'▾':'▸'):'•'}</span><span class="tl">${esc(n.name)}</span></div>${k.length?`<div class="tc${open?' open':''}">${k.map(x=>treeRow(x)).join('')}</div>`:''}</div>`;
+}
+function renderTree(){
+  const t=$('#tree'),st=t.scrollTop;
+  t.innerHTML=data.nodes.filter(n=>!n.parent).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">No structures yet. Use ☰ → Add structure.</p>';
+  t.scrollTop=st;
+}
+function clearDetail(){
+  selId=selE=null;ed=null;
+  $('#detail').innerHTML='<p class="hint">Select a structure from the outline to see its details and quiz questions.</p>';
+  $('#crumbs').textContent='Overview';goTab('o');
+  lastDetail=null;pushView({k:'o'});
+}
+function selectNode(id){
+  if(!N[id])return;
+  for(let p=N[id].parent;p;p=N[p]?.parent)collapsed.delete(p);
+  selId=id;selE=null;q.value='';list.style.display='none';q.blur();
+  renderTree();showNode(id);
+  $('#tree').querySelector('.tr.sel')?.scrollIntoView({block:'nearest'});
+}
+function showNode(id){
+  const n=N[id];if(!n)return;
+  selId=id;selE=null;ed=null;
+  const chain=[];for(let c=n;c;c=c.parent?N[c.parent]:null)chain.unshift(c);
+  $('#crumbs').innerHTML=chain.map(c=>link(c.id,c.name)).join(' › ');
+  const ks=kids[id]||[],cons=data.edges.filter(e=>e.from===id||e.to===id);
+  $('#detail').innerHTML=`<h2>${esc(n.name)}</h2><span class="tag">${n.parent?'Substructure':'Top-level structure'}</span>
+<div class="row" style="margin-top:10px"><button data-act="edit-n">✎ Edit</button><button data-act="add-sub">＋ Substructure</button><button data-act="add-edge">＋ Connection</button></div>
+${gallery(n)}
+<div class="sec"><b>Part of</b>${n.parent?link(n.parent,N[n.parent].name):'<span class="hint">— (top level)</span>'}</div>
+<div class="sec"><b>Consists of</b>${ks.length?'<ul>'+ks.map(k=>'<li>'+link(k,N[k].name)+'</li>').join('')+'</ul>':'<span class="hint">—</span>'}</div>
+<div class="sec"><b>Etymology</b>${esc(n.etymology)||'—'}</div>
+<div class="sec"><b>Function &amp; description</b>${esc(n.function)||'—'}</div>
+<div class="sec"><b>Connections &amp; pathways</b>${cons.length?'<ul>'+cons.map(e=>'<li>'+elink(e.id,e.name)+' <span class="hint">('+(e.from===id?'→ '+esc(N[e.to].name):'← '+esc(N[e.from].name))+')</span></li>').join('')+'</ul>':'<span class="hint">—</span>'}</div>
+${qboxHtml()}`;
+  nextQ();goTab('d');$('#pDetail').scrollTop=0;
+  lastDetail={k:'n',id};pushView(lastDetail);
+}
+function showEdge(id){
+  const e=E[id];if(!e)return;
+  selE=id;selId=null;ed=null;q.value='';list.style.display='none';q.blur();
+  $('#crumbs').textContent='Connection: '+e.name;
+  $('#detail').innerHTML=`<h2>${esc(e.name)}</h2><span class="tag">Connection / pathway</span>
+<div class="row" style="margin-top:10px"><button data-act="edit-e">✎ Edit</button></div>
+${gallery(e)}
+<div class="sec"><b>Connects</b>${link(e.from,N[e.from].name)} → ${link(e.to,N[e.to].name)}</div>
+<div class="sec"><b>Etymology</b>${esc(e.etymology)||'—'}</div>
+<div class="sec"><b>Function</b>${esc(e.function)||'—'}</div>`;
+  goTab('d');$('#pDetail').scrollTop=0;
+  lastDetail={k:'e',id};pushView(lastDetail);
+}
+
+/* ---------- Image suggestions (Wikimedia Commons) ---------- */
+let sugObj=null,sugItems=[],sugTok=0;
+const htmlTxt=h=>new DOMParser().parseFromString(String(h||''),'text/html').body.textContent.replace(/\s+/g,' ').trim();
+const clip=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
+function openSug(){
+  sugObj=selE?E[selE]:N[selId];if(!sugObj)return;
+  $('#sugT').textContent='Image suggestions: '+sugObj.name;
+  $('#sq').value=sugObj.name;
+  $('#sgrid').innerHTML='';$('#sstat').textContent='';
+  $('#dSug').showModal();sugSearch();
+}
+async function sugSearch(){
+  const term=$('#sq').value.trim();if(!term)return;
+  const my=++sugTok,st=$('#sstat'),grid=$('#sgrid');
+  grid.innerHTML='';st.textContent='Searching…';
+  try{
+    const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=30'
+      +'&gsrsearch='+encodeURIComponent(term)+'&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=320&iiextmetadatafilter=Artist|LicenseShortName';
+    const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json();if(my!==sugTok)return;
+    const ok=/^image\/(jpeg|png|gif|webp|svg\+xml)$/;
+    sugItems=Object.values(j.query?.pages||{}).sort((a,b)=>a.index-b.index).map(pg=>{
+      const ii=(pg.imageinfo||[])[0];if(!ii||!ok.test(ii.mime||''))return null;
+      const file=pg.title.replace(/^File:/,'').replace(/ /g,'_');
+      const m=ii.extmetadata||{},art=htmlTxt(m.Artist?.value),lic=htmlTxt(m.LicenseShortName?.value);
+      return{
+        thumb:ii.thumburl||ii.url,
+        url:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=800',
+        caption:clip(file.replace(/\.[^.]+$/,'').replace(/_/g,' ').replace(/\|/g,' '),90),
+        credit:clip(['Wikimedia Commons',art,lic].filter(Boolean).join(', ').replace(/\|/g,' '),120)
+      };
+    }).filter(Boolean);
+    if(!sugItems.length){st.textContent='No images found. Try another search term (e.g. the English or Latin name).';return}
+    st.textContent='';
+    grid.innerHTML=sugItems.map((x,i)=>`<button class="sgb" data-sug="${i}" title="${esc(x.caption)}"><img src="${esc(x.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span>${esc(clip(x.caption,40))}</span></button>`).join('');
+  }catch(err){if(my===sugTok)st.textContent='Search failed: '+err.message+'. Check your internet connection.'}
+}
+function pickSug(i){
+  const x=sugItems[i];if(!x||!sugObj)return;
+  (sugObj.images??=[]).push({url:x.url,caption:x.caption,credit:x.credit});
+  persist();$('#dSug').close();
+  selE?showEdge(selE):showNode(selId);
+}
+$('#bSug').onclick=sugSearch;
+$('#sq').addEventListener('keydown',e=>{if(e.key==='Enter')sugSearch()});
+
+/* ---------- Quiz ---------- */
+function questions(id){
+  const n=N[id],qs=[],others=data.nodes.filter(x=>x.id!==id);
+  const wrong=(pool,correct,key=x=>x.name)=>{const v=[...new Set(pool.map(key).filter(s=>s&&s!==correct))];return v.length>=3?shuffle(v).slice(0,3):null};
+  const add=(q,correct,w)=>{if(w)qs.push({q,correct,w})};
+  if(n.function)add(`Which structure matches this function?<blockquote>${esc(n.function)}</blockquote>`,n.name,wrong(others.filter(x=>x.function),n.name));
+  if(n.etymology)add(`Which term has this origin?<blockquote>${esc(n.etymology)}</blockquote>`,n.name,wrong(others.filter(x=>x.etymology),n.name));
+  if(n.parent&&N[n.parent]){const p=N[n.parent];add(`Which larger structure does <b>${esc(n.name)}</b> belong to?`,p.name,wrong(others.filter(x=>x.id!==p.id),p.name))}
+  data.edges.forEach(e=>{
+    if(e.from!==id&&e.to!==id)return;
+    const out=e.from===id,o=N[out?e.to:e.from];if(!o)return;
+    const ends=out?`from <b>${esc(n.name)}</b> to <b>${esc(o.name)}</b>`:`from <b>${esc(o.name)}</b> to <b>${esc(n.name)}</b>`;
+    add(`What is the connection ${ends} called?`,e.name,wrong(data.edges.filter(x=>x.id!==e.id),e.name));
+    add(out?`The connection <b>${esc(e.name)}</b> leads from <b>${esc(n.name)}</b> to which structure?`:`<b>${esc(n.name)}</b> receives <b>${esc(e.name)}</b> from which structure?`,o.name,wrong(data.nodes.filter(x=>x.id!==o.id),o.name));
+  });
+  return qs;
+}
+const scoreText=()=>`Score: ${score.right} / ${score.total}`;
+let quizScope='all',lastQ='';
+try{quizScope=localStorage.getItem('wg_scope')||'all'}catch(e){}
+const curScope=()=>(selId&&N[selId])?quizScope:'all';
+function qboxHtml(){
+  const sc=curScope(),has=!!(selId&&N[selId]);
+  const o=[['all','Whole graph']];
+  if(has)o.push(['branch','This item + substructures'],['node','This item only']);
+  return `<div id="qbox"><div class="qh"><h3>🧠 Knowledge check</h3><select id="qscope" aria-label="Quiz scope">${o.map(([k,t])=>`<option value="${k}"${k===sc?' selected':''}>${t}</option>`).join('')}</select></div><div id="qc"></div></div>`;
+}
+function pickQ(){
+  const sc=curScope();let ids;
+  if(sc==='node')ids=[selId];
+  else if(sc==='branch'){ids=[];const st=[selId];while(st.length){const i=st.pop();ids.push(i);(kids[i]||[]).forEach(k=>st.push(k))}}
+  else ids=data.nodes.map(n=>n.id);
+  for(const id of shuffle(ids)){
+    const qs=questions(id);if(!qs.length)continue;
+    let q=qs[Math.random()*qs.length|0];
+    for(let t=0;t<5&&qs.length>1&&q.q===lastQ;t++)q=qs[Math.random()*qs.length|0];
+    return q;
+  }
+  return null;
+}
+function nextQ(){
+  const box=$('#qc');if(!box)return;
+  const q=pickQ();
+  if(!q){box.innerHTML='<p class="hint">Not enough data for quiz questions in this scope yet.</p>';curQ=null;return}
+  lastQ=q.q;
+  const opts=shuffle([q.correct,...q.w]);
+  curQ={ok:opts.indexOf(q.correct),done:false};
+  box.innerHTML=`<p>${q.q}</p>`+opts.map((o,i)=>`<button class="qo" data-opt="${i}">${esc(o)}</button>`).join('')+
+    `<div class="qf"><span class="hint" id="qs">${scoreText()}</span><button class="p" data-act="next">Next question ➔</button></div>`;
+}
+function showQuiz(){
+  selE=null;ed=null;
+  $('#crumbs').textContent='Quiz';
+  $('#detail').innerHTML='<h2>Quiz</h2><p class="hint">Questions from across the graph. Use the dropdown to narrow the scope.</p>'+qboxHtml();
+  nextQ();goTab('d');$('#pDetail').scrollTop=0;
+  lastDetail={k:'q'};pushView(lastDetail);
+}
+document.addEventListener('change',e=>{
+  if(e.target.id!=='qscope')return;
+  quizScope=e.target.value;try{localStorage.setItem('wg_scope',quizScope)}catch(err){}
+  nextQ();
+});
+function answer(btn){
+  if(!curQ||curQ.done)return;curQ.done=true;
+  const i=+btn.dataset.opt;score.total++;if(i===curQ.ok)score.right++;
+  document.querySelectorAll('.qo').forEach(b=>{b.disabled=true;if(+b.dataset.opt===curQ.ok)b.classList.add('ok')});
+  if(i!==curQ.ok)btn.classList.add('no');
+  $('#qs').textContent=scoreText();
+}
+
+/* ---------- Editing ---------- */
+const fld=(l,id,v,ta)=>`<div class="sec"><b>${l}</b>${ta?`<textarea id="${id}" style="min-height:80px;font:inherit;font-size:16px">${esc(v)}</textarea>`:`<input id="${id}" value="${esc(v)}">`}</div>`;
+const imgTxt=a=>(a||[]).map(i=>[i.url,i.caption,i.credit].join(' | ').replace(/( \| )+$/,'')).join('\n');
+const parseImgs=t=>normImgs(t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const [url,caption,credit]=l.split('|').map(x=>x.trim());return{url,caption,credit}}));
+const imgFld=o=>fld('Images (one per line: URL | caption | credit)','f_im',imgTxt(o.images),1);
+const sel=(l,id,v,o)=>`<div class="sec"><b>${l}</b><select id="${id}">${o.map(([k,t])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(t)}</option>`).join('')}</select></div>`;
+function editNode(n,isNew){
+  ed={n,isNew};
+  const bad=new Set([n.id]);let ch=true;
+  while(ch){ch=false;data.nodes.forEach(x=>{if(x.parent&&bad.has(x.parent)&&!bad.has(x.id)){bad.add(x.id);ch=true}})}
+  $('#detail').innerHTML=`<h2>${isNew?'New structure':'Edit structure'}</h2>`+fld('Name','f_name',n.name)+
+  sel('Part of','f_par',n.parent||'',[['','— (top level)'],...data.nodes.filter(x=>!bad.has(x.id)).map(x=>[x.id,x.name])])+
+  fld('Etymology','f_et',n.etymology,1)+fld('Function','f_fn',n.function,1)+imgFld(n)+
+  `<div class="row"><button class="p" data-act="save-n">Save</button><button data-act="cancel">Cancel</button>${isNew?'':'<button class="d" data-act="del-n">Delete</button>'}</div>`;
+  goTab('d');$('#f_name').focus();
+}
+function editEdge(e,isNew){
+  ed={n:e,isNew};
+  const opts=[['','— choose —'],...data.nodes.map(x=>[x.id,x.name])];
+  $('#detail').innerHTML=`<h2>${isNew?'New connection':'Edit connection'}</h2>`+fld('Name','f_name',e.name)+
+  sel('From','f_from',e.from||'',opts)+sel('To','f_to',e.to||'',opts)+
+  fld('Etymology','f_et',e.etymology,1)+fld('Function','f_fn',e.function,1)+imgFld(e)+
+  `<div class="row"><button class="p" data-act="save-e">Save</button><button data-act="cancel">Cancel</button>${isNew?'':'<button class="d" data-act="del-e">Delete</button>'}</div>`;
+  goTab('d');
+}
+function saveNode(){
+  const n=ed.n,name=$('#f_name').value.trim();
+  if(!name){$('#f_name').focus();return}
+  n.name=name;n.parent=$('#f_par').value||null;n.etymology=$('#f_et').value.trim();n.function=$('#f_fn').value.trim();n.images=parseImgs($('#f_im').value);
+  if(ed.isNew)data.nodes.push(n);
+  ed=null;index();persist();selectNode(n.id);
+}
+function saveEdge(){
+  const e=ed.n,name=$('#f_name').value.trim(),f=$('#f_from').value,t=$('#f_to').value;
+  if(!name||!f||!t){alert('Name, From and To are required.');return}
+  Object.assign(e,{name,from:f,to:t,etymology:$('#f_et').value.trim(),function:$('#f_fn').value.trim(),images:parseImgs($('#f_im').value)});
+  if(ed.isNew)data.edges.push(e);
+  ed=null;index();persist();showEdge(e.id);
+}
+function delNode(){
+  const n=N[selId];
+  if(!n||!confirm('Delete "'+n.name+'"? Its substructures move up one level and its connections are removed.'))return;
+  data.nodes.forEach(x=>{if(x.parent===n.id)x.parent=n.parent});
+  data.nodes=data.nodes.filter(x=>x.id!==n.id);
+  data.edges=data.edges.filter(e=>e.from!==n.id&&e.to!==n.id);
+  index();persist();renderTree();clearDetail();
+}
+function delEdge(){
+  if(!E[selE]||!confirm('Delete this connection?'))return;
+  data.edges=data.edges.filter(e=>e.id!==selE);
+  index();persist();clearDetail();
+}
+const ACT={
+  'edit-n':()=>editNode(N[selId]),
+  'add-sub':()=>editNode({id:uid(),name:'',parent:selId,etymology:'',function:''},true),
+  'add-edge':()=>editEdge({id:uid(),from:selId,to:'',name:'',etymology:'',function:''},true),
+  'edit-e':()=>editEdge(E[selE]),
+  'save-n':saveNode,'save-e':saveEdge,'del-n':delNode,'del-e':delEdge,
+  cancel:()=>{ed=null;selE?showEdge(selE):selId?showNode(selId):clearDetail()},
+  next:nextQ,sug:openSug
+};
+
+/* ---------- Search ---------- */
+const q=$('#q'),list=$('#list');
+q.addEventListener('input',()=>{
+  const t=q.value.trim().toLowerCase();
+  const nh=t?data.nodes.filter(n=>n.name.toLowerCase().includes(t)).slice(0,8):[];
+  const eh=t?data.edges.filter(e=>e.name.toLowerCase().includes(t)).slice(0,4):[];
+  list.innerHTML=nh.map(n=>`<div data-go="${esc(n.id)}">${esc(n.name)}</div>`).join('')+eh.map(e=>`<div data-edge="${esc(e.id)}">↔ ${esc(e.name)}</div>`).join('');
+  list.style.display=nh.length+eh.length?'block':'none';
+});
+q.addEventListener('keydown',e=>{if(e.key==='Enter')list.firstElementChild?.click()});
+
+/* ---------- AI prompt ---------- */
+function genPrompt(){
+  const topic=$('#pt').value.trim()||'Human physiology';
+  $('#pout').value=`You are an expert in medical anatomy and physiology. Create a comprehensive, exhaustively detailed knowledge graph in JSON format on the topic of "${topic}".
+
+Reply EXCLUSIVELY with valid JSON (no markdown code fences, no explanations) following this schema:
+{ "meta": { "title": "Title of the topic", "language": "English", "description": "Short description" }, "nodes": [ { "id": "unique_short_id", "name": "Anatomical or structural name", "parent": "id of the structure that physically CONTAINS this one, or null for top level", "etymology": "Origin (language and literal meaning)", "function": "1-2 precise sentences on physiological function.", "images": [ { "url": "direct image URL", "caption": "What the image shows", "credit": "Source / license" } ] } ], "edges": [ { "id": "e1", "from": "start_node_id", "to": "target_node_id", "name": "Name of a real pathway, tract, vessel, nerve, or functional interaction between two SEPARATE structures", "etymology": "Origin of the name (if applicable)", "function": "What flow, substance, stimulus, or functional relation is transmitted.", "images": [] } ] }
+
+Rules:
+0. Containment vs. connection (very important): These are two different things and must never be mixed.
+   - Containment / "is part of" / "consists of" is expressed ONLY through the "parent" field of a node. Example: the frontal lobe is part of the cerebrum, so node "frontal" has "parent": "cerebrum".
+   - "edges" are ONLY for real connections that carry something between two separate structures (nerve tracts, fiber bundles, vessels, signal pathways, functional relations). Example: optic radiation from the lateral geniculate nucleus to the occipital lobe.
+   - NEVER create an edge to express that one structure contains, includes, or is part of another. If a relation can be phrased as "A is part of B" or "B consists of A", it belongs in "parent", not in "edges".
+   - Edges should normally connect structures that are not in a parent/child relationship with each other.
+1. Exhaustive Structural Depth: Map the system comprehensively across all logical hierarchical levels, including major divisions, sub-structures, and terminal components, without omitting relevant anatomical branches.
+2. Complete Functional Mapping: Include all primary and secondary pathways, connections, or interactions in "edges" that correspond to the structural nodes.
+3. No placeholders, strictly accurate medical and physiological data.
+4. Images: "images" is optional (use [] if unsure). Only add an image if you are certain the file exists on Wikimedia Commons, using the form https://commons.wikimedia.org/wiki/Special:FilePath/EXACT_FILE_NAME?width=800 . Never invent URLs.
+5. Brevity & Efficiency: Keep all text values concise and dense to minimize token usage without losing scientific precision.`;
+}
+$('#pt').addEventListener('input',genPrompt);
+$('#bCopy').onclick=async()=>{
+  const ta=$('#pout'),b=$('#bCopy');
+  try{await navigator.clipboard.writeText(ta.value)}catch(e){ta.select();ta.setSelectionRange(0,1e6);document.execCommand('copy')}
+  b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1500);
+};
+
+/* ---------- Linked file (auto-save, File System Access API) ---------- */
+let fh=null,wt=null,permWait=false,lastErr='';
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('wg_files',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const idbGet=async k=>{try{const d=await idb();return await new Promise((res,rej)=>{const q=d.transaction('h').objectStore('h').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}catch(e){return null}};
+const idbSet=async(k,v)=>{try{const d=await idb();await new Promise((res,rej)=>{const t=d.transaction('h','readwrite');v?t.objectStore('h').put(v,k):t.objectStore('h').delete(k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch(e){}};
+function setSv(s){
+  const b=$('#sv');b.style.display=fh?'':'none';
+  b.textContent=s==='ok'?'💾':s==='perm'?'💾 ⚠':s==='err'?'💾 ✖':'💾 …';
+  b.title=!fh?'':s==='ok'?'Auto-saved to '+fh.name+' (tap to save now)':s==='perm'?'Tap to allow writing to '+fh.name:s==='err'?'Saving failed: '+lastErr+' (tap to retry)':'Checking file access…';
+  $('#mLink').textContent=fh?'🔗 Linked: '+fh.name+' (change file)':'🔗 Link file (auto-save)';
+  $('#mUnlink').style.display=fh?'':'none';
+}
+async function checkPerm(writeNow){
+  const h=fh;if(!h)return;
+  try{
+    const p=await h.queryPermission({mode:'readwrite'});
+    if(fh!==h)return;
+    if(p==='granted'){setSv('ok');if(writeNow)schedWrite()}
+    else{permWait=true;setSv('perm')}
+  }catch(e){lastErr=e.message;setSv('err')}
+}
+function schedWrite(){if(!fh)return;clearTimeout(wt);wt=setTimeout(writeLinked,300)}
+async function writeLinked(){
+  const h=fh;if(!h)return;
+  try{
+    if(await h.queryPermission({mode:'readwrite'})!=='granted'){permWait=true;setSv('perm');return}
+    const w=await h.createWritable();await w.write(JSON.stringify(data,null,2));await w.close();
+    if(fh===h)setSv('ok');
+  }catch(e){lastErr=e.message;if(fh===h)setSv('err')}
+}
+async function regrant(){
+  const h=fh;if(!h)return;
+  try{
+    const r=await h.requestPermission({mode:'readwrite'});
+    if(r==='granted'){permWait=false;await writeLinked()}else setSv('perm');
+  }catch(e){lastErr=e.message;setSv('err')}
+}
+async function linkFile(){
+  if(!window.showSaveFilePicker){alert('Your browser cannot write to a file directly. This works in Chrome or Edge on a computer. Elsewhere, use ☰ → Export JSON.');return}
+  try{
+    const h=await showSaveFilePicker({suggestedName:(curTitle||'knowledge-graph').replace(/[^\w\-]+/g,'_')+'.json',types:[{description:'JSON',accept:{'application/json':['.json']}}]});
+    fh=h;permWait=false;await idbSet(curTitle,h);setSv('wait');await writeLinked();
+  }catch(e){if(e.name!=='AbortError')alert('Could not link file: '+e.message)}
+}
+function unlinkFile(){fh=null;permWait=false;clearTimeout(wt);idbSet(curTitle,null);setSv()}
+
+/* ---------- Library, load, export ---------- */
+const dlg={menu:$('#dMenu'),lib:$('#dLib'),data:$('#dData'),prompt:$('#dPrompt')};
+function openLib(){
+  const k=Object.keys(lib);
+  $('#libList').innerHTML=k.length?k.map(t=>`<div class="li"><div><b>${esc(t)}</b><br><span class="hint">${lib[t].data.nodes.length} structures · ${lib[t].data.edges.length} connections</span></div><div class="row" style="margin:0"><button data-lload="${esc(t)}">Load</button><button class="d" data-ldel="${esc(t)}" aria-label="Delete">🗑</button></div></div>`).join(''):'<p class="hint">No saved graphs yet.</p>';
+  dlg.lib.showModal();
+}
+function exportJSON(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  a.download=(curTitle||'knowledge-graph').replace(/[^\w\-]+/g,'_')+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+}
+$('#file').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=ev=>{$('#paste').value=ev.target.result};r.readAsText(f,'UTF-8');
+});
+$('#bCur').onclick=()=>$('#paste').value=JSON.stringify(data,null,2);
+$('#bLoad').onclick=()=>{
+  try{
+    let raw=$('#paste').value.trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');
+    const a=raw.indexOf('{'),b=raw.lastIndexOf('}');if(a>=0&&b>a)raw=raw.slice(a,b+1);
+    if(load(JSON.parse(raw)))dlg.data.close();
+  }catch(err){$('#err').textContent='Could not load JSON: '+err.message}
+};
+const MENU={
+  lib:openLib,
+  data:()=>{$('#err').textContent='';dlg.data.showModal()},
+  prompt:()=>{genPrompt();dlg.prompt.showModal()},
+  exp:exportJSON,link:linkFile,unlink:unlinkFile,
+  addN:()=>editNode({id:uid(),name:'',parent:selId,etymology:'',function:''},true),
+  addE:()=>editEdge({id:uid(),from:selId,to:'',name:'',etymology:'',function:''},true),
+  reset:()=>{if(confirm('Load the built-in example graph?'))load(clone(SAMPLE))}
+};
+$('#bMenu').onclick=()=>dlg.menu.showModal();
+$('#bOpen').onclick=()=>{collapsed.clear();renderTree()};
+$('#bShut').onclick=()=>{collapsed=new Set(Object.keys(kids));renderTree()};
+$('#bRand').onclick=()=>{quizScope='all';showQuiz()};
+
+/* broken-image fallback (error events don't bubble, so capture) */
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.closest('.fg'))i.closest('.fg').classList.add('bad')},true);
+
+/* ---------- Global click handling ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target;let x;
+  if(t.tagName==='DIALOG'){t.close();return}
+  if(x=t.closest('#sv')){permWait=false;regrant();return}
+  if(permWait&&fh){permWait=false;regrant()}
+  if(x=t.closest('[data-delimg]')){
+    const o=selE?E[selE]:N[selId],k=+x.dataset.delimg;
+    if(o&&o.images&&o.images[k]&&confirm('Remove this image from the entry?')){o.images.splice(k,1);persist();selE?showEdge(selE):showNode(selId)}
+    return;
+  }
+  if(x=t.closest('[data-tog]')){
+    const id=x.dataset.tog;collapsed.has(id)?collapsed.delete(id):collapsed.add(id);
+    x.closest('.tn').querySelector(':scope>.tc').classList.toggle('open');
+    x.textContent=collapsed.has(id)?'▸':'▾';return;
+  }
+  if(x=t.closest('img[data-img]')){
+    $('#zimg').src=x.src;$('#zopen').href=x.src;
+    $('#zcap').textContent=x.closest('figure').querySelector('figcaption').textContent;
+    $('#dImg').showModal();return;
+  }
+  if(x=t.closest('[data-sug]'))return pickSug(+x.dataset.sug);
+  if(x=t.closest('[data-opt]'))return answer(x);
+  if(x=t.closest('[data-act]'))return ACT[x.dataset.act]?.();
+  if(x=t.closest('[data-go]'))return selectNode(x.dataset.go);
+  if(x=t.closest('[data-edge]'))return showEdge(x.dataset.edge);
+  if(x=t.closest('[data-tab]')){const tb=x.dataset.tab;goTab(tb);pushView(tb==='o'?{k:'o'}:(lastDetail||{k:'o'}));return}
+  if(x=t.closest('[data-m]')){dlg.menu.close();return MENU[x.dataset.m]()}
+  if(x=t.closest('[data-lload]')){if(load(clone(lib[x.dataset.lload].data),true))dlg.lib.close();return}
+  if(x=t.closest('[data-ldel]')){
+    const k=x.dataset.ldel;if(confirm('Delete "'+k+'" from the library?')){delete lib[k];store();openLib()}return;
+  }
+  if(t.closest('[data-close]')){t.closest('dialog').close();return}
+  if(!t.closest('#sugg'))list.style.display='none';
+});
+
+/* ---------- Back button / history ---------- */
+let histReady=false,curView={k:'o'},lastDetail=null,restoring=false,exitUntil=0,toastT=0;
+const vkey=v=>JSON.stringify(v||null);
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',2000)}
+function pushView(v){
+  curView=v;
+  if(!histReady||restoring)return;
+  const st=history.state||{},same=vkey(st.v)===vkey(v);
+  try{
+    if(st.dlg){
+      if(same)return;
+      if(!document.querySelector('dialog[open]')){history.replaceState({wg:1,v},'');return}
+    }else if(same)return;
+    history.pushState({wg:1,v},'');
+  }catch(e){}
+}
+function restoreView(v){
+  restoring=true;
+  try{
+    if(v&&v.k==='n'&&N[v.id])selectNode(v.id);
+    else if(v&&v.k==='e'&&E[v.id])showEdge(v.id);
+    else if(v&&v.k==='q')showQuiz();
+    else{goTab('o');curView={k:'o'};return}
+    curView=v;
+  }finally{restoring=false}
+}
+function initHist(){
+  if(histReady)return;
+  try{
+    history.replaceState({wg:0},'');
+    history.pushState({wg:1,v:{k:'o'}},'');
+    histReady=true;
+  }catch(e){}
+}
+/* Browsers ignore history entries created before the first tap, so set up on first interaction */
+document.addEventListener('click',initHist,true);
+document.addEventListener('keydown',initHist,true);
+window.addEventListener('popstate',e=>{
+  const st=e.state;if(!histReady||!st||st.wg===undefined)return;
+  const open=[...document.querySelectorAll('dialog[open]')];
+  if(st.dlg){if(!open.length)history.back();return}
+  open.forEach(d=>d.close());
+  if(st.wg===0){
+    if(Date.now()<exitUntil){
+      histReady=false;history.back();
+      setTimeout(()=>{try{history.pushState({wg:1,v:{k:'o'}},'');histReady=true}catch(err){}},500);
+      return;
+    }
+    exitUntil=Date.now()+2000;toast('Press back again to leave the app');
+    try{history.pushState({wg:1,v:{k:'o'}},'')}catch(err){}
+    goTab('o');curView={k:'o'};return;
+  }
+  if(vkey(st.v)===vkey(curView))return;
+  restoreView(st.v);
+});
+/* back button closes an open dialog first */
+{const _sm=HTMLDialogElement.prototype.showModal;
+ HTMLDialogElement.prototype.showModal=function(){
+  if(histReady&&!(history.state&&history.state.dlg)){try{history.pushState({wg:1,v:curView,dlg:1},'')}catch(e){}}
+  return _sm.call(this);
+ };}
+document.addEventListener('close',e=>{
+  if(e.target.tagName==='DIALOG'&&histReady&&!document.querySelector('dialog[open]')&&history.state&&history.state.dlg)history.back();
+},true);
+
+/* ---------- Start ---------- */
+let last='';try{last=localStorage.getItem('wg_last')||''}catch(e){}
+load(clone(lib[last]?lib[last].data:SAMPLE),true);
+</script>
+</body>
+</html>
