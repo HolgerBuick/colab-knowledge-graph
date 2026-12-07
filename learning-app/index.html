@@ -23,6 +23,7 @@ button.d{color:var(--dng)}
 .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .hint{color:var(--mut)}.pad{padding:14px}
 .top{display:flex;gap:8px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--bd)}
+#warn{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;background:var(--bad);border-bottom:1px solid var(--badb);font-size:14px}#warn[hidden]{display:none}#warn span{flex:1}#warn button{min-height:32px;padding:2px 10px}
 #sugg{position:relative;flex:1}
 #list{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px #0003;z-index:20;max-height:50vh;overflow:auto;display:none}
 #list div{padding:11px 12px;cursor:pointer}#list div:hover{background:var(--acl)}
@@ -100,6 +101,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
   <div id="sugg"><input id="q" type="search" placeholder="Search structures &amp; connections…" autocomplete="off"><div id="list"></div></div>
   <button id="bMenu" aria-label="Menu">☰</button>
 </header>
+<div id="warn" role="alert" hidden><span id="warnTx"></span><button id="warnX" aria-label="Dismiss">✕</button></div>
 <div id="panes">
   <section id="pOutline">
     <div class="ph"><h1 id="title">Knowledge graph</h1><div class="b">
@@ -114,7 +116,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 
 <div id="toast" role="status"></div>
 <dialog id="dMenu"><h3>Menu</h3><div class="menu">
-  <button data-m="cards">🃏 Flashcards</button><button data-m="img" id="mImg">🖼 Offline images</button><button data-m="imgclear">🗑 Clear offline images</button><button data-m="prog">📈 Progress</button><button data-m="lib">📚 Library</button><button data-m="data">📂 Load data</button><button data-m="prompt">✨ AI prompt generator</button><button data-m="exp">⬇ Export JSON</button><button data-m="copy">📋 Copy JSON</button><button data-m="link" id="mLink">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" style="display:none">✖ Unlink file</button>
+  <button data-m="cards">🃏 Flashcards</button><button data-m="chk">🩺 Data check</button><button data-m="img" id="mImg">🖼 Offline images</button><button data-m="imgclear">🗑 Clear offline images</button><button data-m="prog">📈 Progress</button><button data-m="lib">📚 Library</button><button data-m="data">📂 Load data</button><button data-m="prompt">✨ AI prompt generator</button><button data-m="exp">⬇ Export JSON</button><button data-m="copy">📋 Copy JSON</button><button data-m="link" id="mLink">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" style="display:none">✖ Unlink file</button>
   <button data-m="addN">＋ Add structure</button><button data-m="addE">＋ Add connection</button><button data-m="reset">↺ Load example</button>
 </div><div class="row"><button data-close>Close</button></div></dialog>
 
@@ -127,6 +129,17 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
   <div class="row"><button data-close>Close</button></div></dialog>
 
 <dialog id="dAsk"><p id="askMsg" style="margin-top:0"></p><div class="row"><button id="askYes" class="p">OK</button><button id="askNo">Cancel</button></div></dialog>
+
+<dialog id="dChk"><h3>Data check</h3><div id="chkBody"></div><div class="row"><button data-close>Close</button></div></dialog>
+
+<dialog id="dProg">
+  <h3>Import progress</h3>
+  <p class="hint" style="margin-top:0">Merges a progress file into this device. For each card the entry with more reviews wins, so nothing newer is overwritten.</p>
+  <label>Upload a progress file</label><input type="file" id="pfile" accept=".json,application/json">
+  <label>…or paste it here</label><textarea id="ppaste" placeholder='{"type":"wg-progress",...}'></textarea>
+  <div id="perr" style="color:var(--dng);margin-top:8px"></div>
+  <div class="row"><button id="bPImp" class="p">Import</button><button data-close>Close</button></div>
+</dialog>
 
 <dialog id="dLib"><h3>Library</h3><div id="libList"></div><div class="row"><button data-close>Close</button></div></dialog>
 
@@ -180,31 +193,115 @@ function ask(msg,yes){
 const uid=()=>'x'+Math.random().toString(36).slice(2,8);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
-let data,N={},E={},kids={},collapsed=new Set(),selId=null,selE=null,curTitle='',lib={},ed=null,curQ=null,score={right:0,total:0};
-try{lib=JSON.parse(localStorage.getItem('wg_lib')||'{}')}catch(e){}
-const store=()=>{try{localStorage.setItem('wg_lib',JSON.stringify(lib));localStorage.setItem('wg_last',curTitle)}catch(e){}};
+let data,N={},E={},kids={},collapsed=new Set(),selId=null,selE=null,curTitle='',lib={},ed=null,curQ=null,score={right:0,total:0},loadNotes=[];
+
+/* ---------- Storage: IndexedDB (localStorage only as a fallback) ---------- */
+let kvDb=null,kvH=null,kvMode='idb',last='',firstUse=0,lastExport=0,tipShown=false;
+const kvOpen=()=>kvDb||(kvDb=new Promise((res,rej)=>{
+  if(!window.indexedDB)return rej(new Error('IndexedDB unavailable'));
+  const r=indexedDB.open('wg_main',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('kv');
+  r.onsuccess=()=>{kvH=r.result;res(r.result)};r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('blocked'));
+}));
+const warned={};
+function warn(msg,key){
+  if(key){if(warned[key])return;warned[key]=1}
+  $('#warnTx').textContent=msg;$('#warn').hidden=false;
+}
+function saveFail(e){warn('⚠ Your changes could not be saved on this device ('+((e&&e.name)||'error')+'). Open ☰ and use "Copy JSON" or "Export JSON" now so nothing is lost.')}
+function lsSaveAll(){try{localStorage.setItem('wg_lib',JSON.stringify(lib));localStorage.setItem('wg_prog',JSON.stringify(prog));localStorage.setItem('wg_last',curTitle);return true}catch(e){saveFail(e);return false}}
+async function kvSet(k,v){
+  if(kvMode==='ls')return lsSaveAll();
+  try{
+    const d=kvH||await kvOpen();
+    await new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('aborted'))});
+    return true;
+  }catch(e){saveFail(e);return false}
+}
+async function kvDel(k){
+  if(kvMode==='ls')return lsSaveAll();
+  try{
+    const d=kvH||await kvOpen();
+    await new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('aborted'))});
+  }catch(e){saveFail(e)}
+}
+async function kvAll(){
+  const d=await kvOpen();
+  return new Promise((res,rej)=>{const out={},c=d.transaction('kv').objectStore('kv').openCursor();c.onsuccess=()=>{const cur=c.result;if(cur){out[cur.key]=cur.value;cur.continue()}else res(out)};c.onerror=()=>rej(c.error)});
+}
+const kvGet=async k=>{try{const d=await kvOpen();return await new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result??null);q.onerror=()=>rej(q.error)})}catch(e){return null}};
+async function initStore(){
+  let all=null;
+  try{all=await kvAll()}catch(e){kvMode='ls'}
+  if(kvMode==='ls'){
+    try{lib=JSON.parse(localStorage.getItem('wg_lib')||'{}');prog=JSON.parse(localStorage.getItem('wg_prog')||'{}');last=localStorage.getItem('wg_last')||''}catch(e){}
+    warn('This browser blocks its main storage (IndexedDB). The app uses an older, smaller storage. Export your data regularly.','ls');
+    return;
+  }
+  /* one-time copy from the earlier localStorage version; the old copy stays untouched */
+  if(!all.migrated){
+    let ok=true;
+    try{
+      const L=JSON.parse(localStorage.getItem('wg_lib')||'{}'),Pg=JSON.parse(localStorage.getItem('wg_prog')||'{}'),La=localStorage.getItem('wg_last')||'';
+      for(const t of Object.keys(L))if(!all['g:'+t]&&L[t]&&L[t].data){all['g:'+t]=L[t];ok=(await kvSet('g:'+t,L[t]))&&ok}
+      if(!all.prog&&Object.keys(Pg).length){all.prog=Pg;ok=(await kvSet('prog',Pg))&&ok}
+      if(!all.last&&La){all.last=La;ok=(await kvSet('last',La))&&ok}
+    }catch(e){}
+    if(ok){all.migrated=1;await kvSet('migrated',1)}
+  }
+  lib={};
+  for(const k of Object.keys(all))if(k.startsWith('g:')&&all[k]&&all[k].data&&Array.isArray(all[k].data.nodes))lib[k.slice(2)]=all[k];
+  prog=all.prog||{};last=all.last||'';lastExport=all.lastExport||0;
+  firstUse=all.firstUse||Date.now();if(!all.firstUse)await kvSet('firstUse',firstUse);
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+}
+function backupReminder(){
+  if(!Object.keys(lib).length)return;
+  if(Date.now()-(lastExport||firstUse||Date.now())>14*864e5){tipShown=true;warn('Backup tip: your data has not been exported for more than 14 days. Open ☰ and use "Export JSON"; for flashcard progress use Progress → Export progress.','tip')}
+}
+function markExport(){lastExport=Date.now();kvSet('lastExport',lastExport);if(tipShown){$('#warn').hidden=true;tipShown=false}}
+$('#warnX').onclick=()=>{$('#warn').hidden=true};
+const store=()=>{if(curTitle)kvSet('last',curTitle)};
 let pfT=0;
-const persist=()=>{if(curTitle){lib[curTitle]={saved:Date.now(),data:clone(data)};store();schedWrite();clearTimeout(pfT);pfT=setTimeout(prefetchImages,1500)}};
+const persist=()=>{if(curTitle){lib[curTitle]={saved:Date.now(),data:clone(data)};kvSet('g:'+curTitle,lib[curTitle]);store();schedWrite();clearTimeout(pfT);pfT=setTimeout(prefetchImages,1500)}};
 
 /* ---------- Data ---------- */
 function validate(d){
   if(!d||!Array.isArray(d.nodes)||!Array.isArray(d.edges))throw new Error('JSON needs "nodes" and "edges" arrays.');
   d.meta=d.meta||{};d.meta.title=String(d.meta.title||'Untitled');
-  const m={};
+  const m={},notes=[];
   d.nodes.forEach((n,i)=>{
     if(!n.id||!n.name)throw new Error('Node #'+(i+1)+' needs "id" and "name".');
     n.id=String(n.id);if(m[n.id])throw new Error('Duplicate node id: '+n.id);
     m[n.id]=n;n.name=String(n.name);n.parent=n.parent?String(n.parent):null;
     n.etymology=n.etymology||'';n.function=n.function||'';n.images=normImgs(n.images??n.image);
   });
-  d.nodes.forEach(n=>{if(n.parent&&(!m[n.parent]||n.parent===n.id))n.parent=null});
-  d.nodes.forEach(n=>{let p=n.parent,k=0;while(p&&k++<10000){if(p===n.id){n.parent=null;break}p=m[p]?.parent}});
-  const ids=new Set();
-  d.edges=d.edges.filter(e=>e&&m[e.from]&&m[e.to]);
+  /* Parents and connection ends that name structures not in this file are KEPT (they may live in another dataset). */
+  d.nodes.forEach(n=>{if(n.parent===n.id){notes.push('"'+n.name+'" was its own parent and was moved to the top level.');n.parent=null}});
+  d.nodes.forEach(n=>{let p=n.parent,k=0;while(p&&m[p]&&k++<10000){if(p===n.id){notes.push('Circular nesting at "'+n.name+'" was broken; it was moved to the top level.');n.parent=null;break}p=m[p].parent}});
+  const ids=new Set();let skipped=0;
+  d.edges=d.edges.filter(e=>{const ok=e&&e.from&&e.to;if(!ok)skipped++;return ok});
+  if(skipped)notes.push(skipped+' connection(s) without a start or an end were skipped.');
   d.edges.forEach(e=>{
+    e.from=String(e.from);e.to=String(e.to);
     e.id=(e.id&&!ids.has(String(e.id)))?String(e.id):uid();ids.add(e.id);
     e.name=String(e.name||'Connection');e.etymology=e.etymology||'';e.function=e.function||'';e.images=normImgs(e.images??e.image);
   });
+  return notes;
+}
+function dataIssues(hints=true){
+  const out=[...loadNotes];
+  data.nodes.forEach(n=>{if(n.parent&&!N[n.parent])out.push('"'+n.name+'" is part of "'+n.parent+'", which is not loaded.')});
+  const open=data.edges.filter(e=>!N[e.from]||!N[e.to]);
+  if(open.length)out.push(open.length+' connection(s) point to structures that are not loaded (for example "'+open[0].name+'"). They are kept and become complete once the other dataset is available.');
+  const bare=data.nodes.filter(n=>!n.function&&!n.etymology&&!(kids[n.id]||[]).length&&!data.edges.some(e=>e.from===n.id||e.to===n.id));
+  if(hints&&bare.length)out.push(bare.length+' structure(s) have no details and get no flashcard (for example "'+bare[0].name+'").');
+  return out;
+}
+function showCheck(){
+  const is=dataIssues();
+  $('#chkBody').innerHTML=is.length?'<ul>'+is.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<p>No problems found in "'+esc(curTitle)+'".</p>';
+  $('#dChk').showModal();
 }
 function index(){
   N={};E={};kids={};
@@ -212,19 +309,22 @@ function index(){
   data.nodes.forEach(n=>{if(n.parent)(kids[n.parent]??=[]).push(n.id)});
 }
 function load(d,noSave){
-  validate(d);
+  loadNotes=validate(d);
   data=d;curTitle=d.meta.title;collapsed=new Set();ed=null;
   fh=null;setSv();
   index();noSave?store():persist();
   {const t=curTitle;idbGet(t).then(h=>{if(h&&curTitle===t){fh=h;setSv('wait');checkPerm(!noSave)}})}
   $('#title').textContent=curTitle;renderTree();clearDetail();
   clearTimeout(pfT);pfT=setTimeout(prefetchImages,800);
+  {const n=dataIssues(false).length;if(n)toast('Loaded with '+n+' note'+(n>1?'s':'')+'. See ☰ → Data check.')}
   return true;
 }
 
 /* ---------- Navigation ---------- */
 const goTab=t=>{$('#app').classList.toggle('detail',t==='d');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t))};
 const link=(id,t)=>`<span class="lk" data-go="${esc(id)}">${esc(t||id)}</span>`;
+const nm=id=>N[id]?N[id].name:String(id);
+const plink=id=>N[id]?link(id,N[id].name):`<span class="hint">${esc(id)} · not loaded</span>`;
 const elink=(id,t)=>`<span class="lk" data-edge="${esc(id)}">${esc(t)}</span>`;
 
 function gallery(o){
@@ -237,7 +337,7 @@ function treeRow(id){
 }
 function renderTree(){
   const t=$('#tree'),st=t.scrollTop;
-  t.innerHTML=data.nodes.filter(n=>!n.parent).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">No structures yet. Use ☰ → Add structure.</p>';
+  t.innerHTML=data.nodes.filter(n=>!n.parent||!N[n.parent]).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">No structures yet. Use ☰ → Add structure.</p>';
   t.scrollTop=st;
 }
 function clearDetail(){
@@ -259,14 +359,14 @@ function showNode(id){
   const chain=[];for(let c=n;c;c=c.parent?N[c.parent]:null)chain.unshift(c);
   $('#crumbs').innerHTML=chain.map(c=>link(c.id,c.name)).join(' › ');
   const ks=kids[id]||[],cons=data.edges.filter(e=>e.from===id||e.to===id);
-  $('#detail').innerHTML=`<h2>${esc(n.name)}</h2><span class="tag">${n.parent?'Substructure':'Top-level structure'}</span>
+  $('#detail').innerHTML=`<h2>${esc(n.name)}</h2><span class="tag">${n.parent&&N[n.parent]?'Substructure':'Top-level structure'}</span>
 <div class="row" style="margin-top:10px"><button data-act="edit-n">✎ Edit</button><button data-act="add-sub">＋ Substructure</button><button data-act="add-edge">＋ Connection</button></div>
 ${gallery(n)}
-<div class="sec"><b>Part of</b>${n.parent?link(n.parent,N[n.parent].name):'<span class="hint">— (top level)</span>'}</div>
+<div class="sec"><b>Part of</b>${n.parent?plink(n.parent):'<span class="hint">— (top level)</span>'}</div>
 <div class="sec"><b>Consists of</b>${ks.length?'<ul>'+ks.map(k=>'<li>'+link(k,N[k].name)+'</li>').join('')+'</ul>':'<span class="hint">—</span>'}</div>
 <div class="sec"><b>Etymology</b>${esc(n.etymology)||'—'}</div>
 <div class="sec"><b>Function &amp; description</b>${esc(n.function)||'—'}</div>
-<div class="sec"><b>Connections &amp; pathways</b>${cons.length?'<ul>'+cons.map(e=>'<li>'+elink(e.id,e.name)+' <span class="hint">('+(e.from===id?'→ '+esc(N[e.to].name):'← '+esc(N[e.from].name))+')</span></li>').join('')+'</ul>':'<span class="hint">—</span>'}</div>
+<div class="sec"><b>Connections &amp; pathways</b>${cons.length?'<ul>'+cons.map(e=>'<li>'+elink(e.id,e.name)+' <span class="hint">('+(e.from===id?'→ '+esc(nm(e.to)):'← '+esc(nm(e.from)))+')</span></li>').join('')+'</ul>':'<span class="hint">—</span>'}</div>
 ${qboxHtml()}`;
   nextQ();goTab('d');$('#pDetail').scrollTop=0;hydrateImgs();
   lastDetail={k:'n',id};pushView(lastDetail);
@@ -278,7 +378,7 @@ function showEdge(id){
   $('#detail').innerHTML=`<h2>${esc(e.name)}</h2><span class="tag">Connection / pathway</span>
 <div class="row" style="margin-top:10px"><button data-act="edit-e">✎ Edit</button></div>
 ${gallery(e)}
-<div class="sec"><b>Connects</b>${link(e.from,N[e.from].name)} → ${link(e.to,N[e.to].name)}</div>
+<div class="sec"><b>Connects</b>${plink(e.from)} → ${plink(e.to)}</div>
 <div class="sec"><b>Etymology</b>${esc(e.etymology)||'—'}</div>
 <div class="sec"><b>Function</b>${esc(e.function)||'—'}</div>`;
   goTab('d');$('#pDetail').scrollTop=0;hydrateImgs();
@@ -462,8 +562,7 @@ window.addEventListener('online',()=>prefetchImages());
 
 /* ---------- Progress & flashcards ---------- */
 let prog={};
-try{prog=JSON.parse(localStorage.getItem('wg_prog')||'{}')}catch(e){}
-const saveProg=()=>{try{localStorage.setItem('wg_prog',JSON.stringify(prog))}catch(e){}};
+const saveProg=()=>kvSet('prog',prog);
 const P=()=>{const o=(prog[curTitle]??={});o.cards??={};o.quiz??={right:0,total:0};return o};
 const DAY=864e5,GAP=[0,0,1,3,7,21]; /* days until a card is due again, by box 1..5 */
 let cardScope='all',cs=null;
@@ -480,7 +579,7 @@ function cardList(scope){
   return out.filter(c=>cardBack(c));
 }
 function cardFront(c){
-  if(c.kind==='n'){const n=N[c.id];return `<h2>${esc(n.name)}</h2><span class="tag">${n.parent?'Part of '+esc(N[n.parent].name):'Top-level structure'}</span>`}
+  if(c.kind==='n'){const n=N[c.id];return `<h2>${esc(n.name)}</h2><span class="tag">${n.parent?'Part of '+esc(nm(n.parent)):'Top-level structure'}</span>`}
   const e=E[c.id];return `<h2>${esc(e.name)}</h2><span class="tag">Connection / pathway</span>`;
 }
 function cardBack(c){
@@ -491,10 +590,10 @@ function cardBack(c){
     if(n.function)out.push(csec('Function',esc(n.function)));
     if(n.etymology)out.push(csec('Etymology',esc(n.etymology)));
     if(ks.length)out.push(csec('Consists of',ks.slice(0,12).map(k=>esc(N[k].name)).join(', ')+(ks.length>12?' …':'')));
-    if(cons.length)out.push(csec('Connections',cons.slice(0,8).map(e=>esc(e.name)+' ('+(e.from===c.id?'→ '+esc(N[e.to].name):'← '+esc(N[e.from].name))+')').join('; ')));
+    if(cons.length)out.push(csec('Connections',cons.slice(0,8).map(e=>esc(e.name)+' ('+(e.from===c.id?'→ '+esc(nm(e.to)):'← '+esc(nm(e.from)))+')').join('; ')));
   }else{
     const e=E[c.id];if(!e)return '';
-    out.push(csec('Connects',esc(N[e.from].name)+' → '+esc(N[e.to].name)));
+    out.push(csec('Connects',esc(nm(e.from))+' → '+esc(nm(e.to))));
     if(e.function)out.push(csec('Function',esc(e.function)));
     if(e.etymology)out.push(csec('Etymology',esc(e.etymology)));
   }
@@ -549,7 +648,8 @@ function showProgress(){
   $('#detail').innerHTML=`<h2>Progress</h2><p class="hint">${esc(curTitle)}: ${all.length} flashcards, ${due} due now.</p>`+
     `<div class="sec"><b>Flashcards</b>${cnt.map((n,i)=>`<div class="pb"><span>${lbl[i]}</span><i style="width:${Math.round(n/max*60)}%"></i><em>${n}</em></div>`).join('')}</div>`+
     `<div class="sec"><b>Quiz</b>${qz.total?`${qz.right} of ${qz.total} answers correct (${Math.round(qz.right/qz.total*100)}%)`:'<span class="hint">No quiz answers yet.</span>'}</div>`+
-    `<div class="row"><button class="p" data-act="cstart">🃏 Study flashcards</button><button class="d" data-act="preset">Reset progress</button></div>`;
+    `<div class="row"><button class="p" data-act="cstart">🃏 Study flashcards</button><button class="d" data-act="preset">Reset progress</button></div>`+
+    `<div class="sec"><b>Backup</b><span class="hint">Progress lives on this device only. Export it to keep it safe or to move it to another device.</span><div class="row"><button data-act="pexp">⬇ Export progress</button><button data-act="pcopy">📋 Copy</button><button data-act="pimp">⬆ Import</button></div></div>`;
   goTab('d');$('#pDetail').scrollTop=0;
   lastDetail={k:'p'};pushView(lastDetail);
 }
@@ -570,14 +670,14 @@ function editNode(n,isNew){
   const bad=new Set([n.id]);let ch=true;
   while(ch){ch=false;data.nodes.forEach(x=>{if(x.parent&&bad.has(x.parent)&&!bad.has(x.id)){bad.add(x.id);ch=true}})}
   $('#detail').innerHTML=`<h2>${isNew?'New structure':'Edit structure'}</h2>`+fld('Name','f_name',n.name)+
-  sel('Part of','f_par',n.parent||'',[['','— (top level)'],...data.nodes.filter(x=>!bad.has(x.id)).map(x=>[x.id,x.name])])+
+  sel('Part of','f_par',n.parent||'',[['','— (top level)'],...(n.parent&&!N[n.parent]?[[n.parent,n.parent+' (not loaded)']]:[]),...data.nodes.filter(x=>!bad.has(x.id)).map(x=>[x.id,x.name])])+
   fld('Etymology','f_et',n.etymology,1)+fld('Function','f_fn',n.function,1)+imgFld(n)+
   `<div class="row"><button class="p" data-act="save-n">Save</button><button data-act="cancel">Cancel</button>${isNew?'':'<button class="d" data-act="del-n">Delete</button>'}</div>`;
   goTab('d');$('#f_name').focus();
 }
 function editEdge(e,isNew){
   ed={n:e,isNew};
-  const opts=[['','— choose —'],...data.nodes.map(x=>[x.id,x.name])];
+  const opts=[['','— choose —'],...[...new Set([e.from,e.to].filter(id=>id&&!N[id]))].map(id=>[id,id+' (not loaded)']),...data.nodes.map(x=>[x.id,x.name])];
   $('#detail').innerHTML=`<h2>${isNew?'New connection':'Edit connection'}</h2>`+fld('Name','f_name',e.name)+
   sel('From','f_from',e.from||'',opts)+sel('To','f_to',e.to||'',opts)+
   fld('Etymology','f_et',e.etymology,1)+fld('Function','f_fn',e.function,1)+imgFld(e)+
@@ -622,6 +722,7 @@ const ACT={
   next:nextQ,sug:openSug,
   cflip:()=>{if(cs){cs.shown=true;drawCard()}},cgood:()=>rateCard(true),cbad:()=>rateCard(false),
   crestart:()=>startCards(),cstart:showCards,cprog:showProgress,
+  pexp:exportProgress,pcopy:copyProgress,pimp:()=>{$('#perr').textContent='';$('#dProg').showModal()},
   preset:async()=>{if(await ask('Reset all flashcard and quiz progress for "'+curTitle+'"?','Reset')){delete prog[curTitle];saveProg();showProgress()}}
 };
 
@@ -718,23 +819,55 @@ function openLib(){
 }
 let dlCap=null;
 try{if(window.claude&&claude.use)claude.use('downloads').then(d=>{dlCap=d||null}).catch(()=>{})}catch(e){}
-async function exportJSON(){
-  const text=JSON.stringify(data,null,2),name=(curTitle||'knowledge-graph').replace(/[^\w\-]+/g,'_')+'.json';
+async function saveText(name,text){
   if(dlCap){
-    try{await dlCap.save({filename:name,data:text})}
-    catch(e){if(!e||e.code!=='declined')toast('Saving was not possible here. Use Copy JSON instead.')}
-    return;
+    try{await dlCap.save({filename:name,data:text});return true}
+    catch(e){if(!e||e.code!=='declined')toast('Saving was not possible here. Use Copy instead.');return false}
   }
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));
   a.download=name;
   document.body.appendChild(a);a.click();a.remove();
+  return true;
 }
-async function copyJSON(){
-  const t=JSON.stringify(data,null,2);
-  try{await navigator.clipboard.writeText(t);toast('JSON copied to the clipboard')}
-  catch(e){$('#err').textContent='';$('#paste').value=t;dlg.data.showModal();toast('Copy was blocked. Select the text and copy it by hand.')}
+async function exportJSON(){
+  if(await saveText((curTitle||'knowledge-graph').replace(/[^\w\-]+/g,'_')+'.json',JSON.stringify(data,null,2)))markExport();
 }
+async function copyText(t,okMsg){
+  try{await navigator.clipboard.writeText(t);toast(okMsg);return true}
+  catch(e){$('#err').textContent='';$('#paste').value=t;dlg.data.showModal();toast('Copy was blocked. Select the text and copy it by hand.');return false}
+}
+async function copyJSON(){if(await copyText(JSON.stringify(data,null,2),'JSON copied to the clipboard'))markExport()}
+const progressText=()=>JSON.stringify({type:'wg-progress',version:1,exported:new Date().toISOString(),progress:prog},null,2);
+async function exportProgress(){if(await saveText('flashcard-progress.json',progressText()))markExport()}
+async function copyProgress(){if(await copyText(progressText(),'Progress copied to the clipboard'))markExport()}
+function mergeProgress(inc){
+  let cards=0,quiz=0;
+  for(const [title,o] of Object.entries(inc.progress||{})){
+    if(!o||typeof o!=='object')continue;
+    const cur=(prog[title]??={});cur.cards??={};cur.quiz??={right:0,total:0};
+    for(const [k,c] of Object.entries(o.cards||{})){
+      if(!c||!Number.isFinite(c.b)||!Number.isFinite(c.due))continue;
+      const old=cur.cards[k];
+      if(!old||(c.seen|0)>(old.seen|0)){cur.cards[k]={b:Math.min(5,Math.max(1,c.b|0)),due:c.due,seen:c.seen|0};cards++}
+    }
+    const q=o.quiz;
+    if(q&&Number.isFinite(q.total)&&q.total>cur.quiz.total){cur.quiz={right:Math.min(q.right|0,q.total|0),total:q.total|0};quiz++}
+  }
+  saveProg();return{cards,quiz};
+}
+$('#pfile').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=ev=>{$('#ppaste').value=ev.target.result};r.readAsText(f,'UTF-8');
+});
+$('#bPImp').onclick=()=>{
+  try{
+    const j=JSON.parse($('#ppaste').value.trim());
+    if(!j||j.type!=='wg-progress'||typeof j.progress!=='object')throw new Error('This is not a progress file.');
+    const r=mergeProgress(j);
+    $('#dProg').close();toast('Imported: '+r.cards+' card(s) updated.');showProgress();
+  }catch(err){$('#perr').textContent='Could not import: '+(err instanceof SyntaxError?'the text is not a valid progress file.':err.message)}
+};
 $('#file').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;
   const r=new FileReader();r.onload=ev=>{$('#paste').value=ev.target.result};r.readAsText(f,'UTF-8');
@@ -753,7 +886,7 @@ const MENU={
   lib:openLib,
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();dlg.prompt.showModal()},
-  cards:showCards,prog:showProgress,img:()=>prefetchImages(true),
+  cards:showCards,chk:showCheck,prog:showProgress,img:()=>prefetchImages(true),
   imgclear:async()=>{if(await ask('Delete all offline images from this device? They are downloaded again when needed.','Delete')){await imgClear();objUrls.clear();imgLast=null;setImgStat();toast('Offline images deleted.')}},
   exp:exportJSON,copy:copyJSON,link:linkFile,unlink:unlinkFile,
   addN:()=>editNode({id:uid(),name:'',parent:selId,etymology:'',function:''},true),
@@ -799,7 +932,7 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-m]')){dlg.menu.close();return MENU[x.dataset.m]()}
   if(x=t.closest('[data-lload]')){if(load(clone(lib[x.dataset.lload].data),true))dlg.lib.close();return}
   if(x=t.closest('[data-ldel]')){
-    const k=x.dataset.ldel;ask('Delete "'+k+'" from the library?','Delete').then(ok=>{if(ok){delete lib[k];store();openLib()}});return;
+    const k=x.dataset.ldel;ask('Delete "'+k+'" from the library?','Delete').then(ok=>{if(ok){delete lib[k];kvDel('g:'+k);openLib()}});return;
   }
   if(t.closest('[data-close]')){t.closest('dialog').close();return}
   if(!t.closest('#sugg'))list.style.display='none';
@@ -873,8 +1006,12 @@ document.addEventListener('close',e=>{
 },true);
 
 /* ---------- Start ---------- */
-let last='';try{last=localStorage.getItem('wg_last')||''}catch(e){}
-load(clone(lib[last]?lib[last].data:SAMPLE),true);
+(async()=>{
+  await initStore();
+  load(clone(lib[last]?lib[last].data:SAMPLE),true);
+  backupReminder();
+  document.documentElement.dataset.ready='1';
+})();
 </script>
 </body>
 </html>

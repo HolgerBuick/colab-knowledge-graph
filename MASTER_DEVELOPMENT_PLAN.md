@@ -1014,3 +1014,10 @@ In Colab, reload the latest notebook from GitHub, run normal production initiali
 - Die Lern-App (Nachfolger von PhysioApp 4) liegt in `learning-app/`, Konzept und Stand in `learning-app/KONZEPT.md`.
 - Die Entwicklung läuft vorerst direkt in Claude Code im Repository, nicht mehr über das Colab-Notebook. Das Notebook bleibt unverändert als Archiv.
 - Die Wissensdatenbank (Abschnitte 1 bis 31) ruht, bis die Lern-App steht. Der Nucleus-Pull-Request, der Literatur-Adapter und ein Abfrageskript gehören dazu und warten. Der Fehler in Setup-Zelle 1 (fehlender `tests`-Ordner) ist behoben.
+
+## 33. Lern-App Phase 1 abgeschlossen — 2026-12-08
+
+- Umgesetzt laut `learning-app/REVIEW.md` Abschnitt 9: keine stillen Datenverluste (offene Verweise bleiben erhalten), Datencheck, sichtbare Speicherfehler, Speicher in IndexedDB mit Migration und Rückfall, Fortschritt exportieren/importieren, Sicherungs-Hinweis nach 14 Tagen.
+- Tests: `learning-app/tests/` (drei Playwright-Dateien) laufen durch. Echtes Android-Gerät und echter Wikimedia-Abruf bleiben ungeprüft.
+- Entscheidungen des Nutzers: Android zuerst, iPhone später; Repository darf öffentlich sein; App läuft vorerst lokal auf dem Handy.
+- Nächster Schritt: erster echter Datensatz (Nervensystem) und Phase 2 (Lernsitzung, Startseite).

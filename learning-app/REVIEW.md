@@ -53,7 +53,7 @@ Die Basis trägt: kompakt, sauber gegen eingeschleusten HTML-Text geschützt, au
 
 | Phase | Inhalt |
 |---|---|
-| 1 | Stille Datenverluste beheben (Validator meldet, Verbindungen bleiben), Speicherfehler anzeigen, Fortschritt exportieren und importieren, Bibliothek in IndexedDB |
+| 1 ✅ | Stille Datenverluste beheben (Validator meldet, Verbindungen bleiben), Speicherfehler anzeigen, Fortschritt exportieren und importieren, Bibliothek in IndexedDB — **umgesetzt am 2026-12-08, siehe Abschnitt 9** |
 | 2 | Einheitliche Lernsitzung, Startseite "Heute", untere Navigation |
 | 3 | Mehrdatei-Schichten, Synonyme, bessere Suche, bessere Antwortmöglichkeiten |
 | 4 | Modulaufbau, optional gehostete Web-App |
@@ -62,9 +62,9 @@ Der erste echte Datensatz (Nervensystem) kann parallel ab Phase 1 entstehen.
 
 ## 7. Offene Entscheidungen
 
-1. Welches Handy nutzen Sie hauptsächlich (Android oder iPhone)? Das beeinflusst Speicher und Installation.
-2. Darf das Repository öffentlich sein? (Nur nötig für die gehostete Web-App.)
-3. Soll ich mit Phase 1 beginnen?
+1. Welches Handy? **Android, später iPhone** (beantwortet).
+2. Repository öffentlich? **Ja, erlaubt** (beantwortet).
+3. Phase 1 beginnen? **Ja, umgesetzt.**
 
 ## 8. Offline-Bilder (seit 2026-12-08 eingebaut)
 
@@ -76,4 +76,17 @@ Der erste echte Datensatz (Nervensystem) kann parallel ab Phase 1 entstehen.
 
 ## Tests
 
-`python3 learning-app/tests/test_app.py` und `python3 learning-app/tests/test_offline_images.py` (Playwright mit Chromium).
+`python3 learning-app/tests/test_app.py`, `test_offline_images.py` und `test_phase1.py` (Playwright mit Chromium).
+
+## 9. Phase 1 (umgesetzt am 2026-12-08)
+
+- **Keine stillen Verluste mehr.** Verbindungen und „Teil von"-Angaben, die auf Strukturen außerhalb der Datei zeigen, bleiben erhalten. Sie erscheinen als „… · not loaded" und werden vollständig, sobald die andere Datei geladen ist. Das ist die Grundlage für Themen aus mehreren Dateien. Verbindungen ohne Anfang oder Ende und Kreise in der Gliederung werden weiterhin bereinigt, aber gemeldet.
+- **Datencheck** (☰ → 🩺 Data check) listet offene Verweise, bereinigte Fehler und Strukturen ohne Karteikarte. Beim Laden erscheint bei Auffälligkeiten ein kurzer Hinweis.
+- **Speicherfehler sind sichtbar.** Schlägt das Speichern fehl (zum Beispiel Speicher voll), erscheint oben ein rotes Band mit dem Weg zur Sicherung (Copy JSON / Export JSON).
+- **Neuer Speicher.** Bibliothek, Fortschritt und letzter Graph liegen jetzt in IndexedDB statt im kleinen localStorage. Beim ersten Start werden die alten Daten kopiert, die alte Kopie bleibt unberührt. Ist IndexedDB gesperrt, fällt die App auf den alten Speicher zurück und sagt das.
+- **Fortschritt exportieren und importieren** (📈 Progress → Backup): als Datei, Kopie in die Zwischenablage oder Einfügen. Beim Import gewinnt pro Karte der Eintrag mit mehr Wiederholungen, neuere Daten werden nie überschrieben.
+- **Sicherungs-Hinweis:** Nach 14 Tagen ohne Export erscheint ein Hinweis. Ein Export blendet ihn aus.
+- Die App fragt den Browser zusätzlich nach „dauerhaftem Speicher" (schützt vor automatischem Löschen).
+
+**Getestet** (Chromium, Handygröße, 3 Testdateien): offene Verweise bleiben und stürzen weder Ansicht noch Karten noch Bearbeiten ab; Speicherfehler zeigt Warnung; Migration aus dem alten Speicher; Fortschritt Hin- und Rückweg samt Mischregel; Hinweis nach 14 Tagen; Rückfall ohne IndexedDB.
+**Nicht getestet:** das Verhalten auf einem echten Android-Handy und die Speichergrenze dort (nur simuliert).

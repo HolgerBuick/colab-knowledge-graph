@@ -19,7 +19,7 @@ Baum mit Auf- und Zuklappen, Pfadleiste, Detailseiten (Teil von, Besteht aus, He
 
 - **Karteikarten** (🃏): eine Karte pro Struktur und pro Verbindung. Vorderseite: Name. Rückseite: Funktion, Herkunft, Bestandteile, Verbindungen. Umfang wie beim Quiz wählbar.
 - **Wiederholung nach Boxen** (Leitner): „Didn't know" setzt eine Karte in Box 1 und fragt sie in derselben Sitzung nochmal. „Knew it" schiebt sie eine Box weiter. Wiederholt wird nach 0, 1, 3, 7 und 21 Tagen (Box 1 bis 5). Eine Sitzung hat höchstens 20 Karten, fällige Wiederholungen vor neuen.
-- **Gespeicherter Fortschritt** (📈 im Menü): pro Graph im Browser gespeichert. Anzeige der Karten je Box und der Quiz-Trefferquote. Zurücksetzen möglich.
+- **Gespeicherter Fortschritt** (📈 im Menü): pro Graph im Browser gespeichert. Anzeige der Karten je Box und der Quiz-Trefferquote. Zurücksetzen möglich. Seit Phase 1 exportier- und importierbar.
 
 - **Offline-Bilder** (🖼 im Menü): Wikimedia-Bilder werden nach dem ersten Öffnen auf dem Gerät gespeichert. Mit simulierten Antworten getestet, echter Abruf noch offen.
 - **Eigene Rückfragen** statt Browser-Dialoge und **Copy JSON** im Menü.
@@ -32,7 +32,7 @@ Die App ist auch als Seite in Claude veröffentlicht, damit man sie während der
 
 ## Bekannte Grenzen
 
-- Der Fortschritt liegt im Browser dieses Geräts. Er wandert nicht mit auf ein anderes Gerät und steht nicht in der exportierten JSON-Datei.
+- Der Fortschritt liegt im Browser dieses Geräts (IndexedDB). Er steht nicht in der Graph-Datei, wandert aber über „Export progress“ / „Import“ auf ein anderes Gerät.
 - Karten werden aus dem Graphen erzeugt. Eine Struktur ohne Funktion, Herkunft, Bestandteile und Verbindungen bekommt keine Karte.
 - Die Bildvorschläge brauchen Internet.
 
@@ -43,6 +43,6 @@ Siehe `REVIEW.md` (Befunde, Redesign-Vorschlag, Reihenfolge).
 ## Nächste Schritte (Vorschlag)
 
 1. Echte Datensätze erstellen und prüfen (statt Beispielgraph): zuerst das Nervensystem, aufgeteilt in mehrere Dateien.
-2. Fortschritt exportieren und importieren, damit er zwischen Geräten wandern kann.
+2. Phase 2: einheitliche Lernsitzung, Startseite „Heute“, untere Navigation.
 3. Kleine Schemaentscheidungen: optionales `type`, `synonyms` für die Suche.
-4. Mehrere Dateien eines großen Themas gemeinsam laden, ohne Verbindungen zu verlieren.
+4. Phase 3: mehrere Dateien eines großen Themas gemeinsam laden (offene Verweise werden dann aufgelöst).

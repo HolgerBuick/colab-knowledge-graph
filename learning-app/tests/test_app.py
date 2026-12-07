@@ -4,6 +4,8 @@ from playwright.sync_api import sync_playwright
 from pathlib import Path
 URL=(Path(__file__).resolve().parent.parent/'index.html').as_uri()
 errs=[]
+def kv(pg,key):
+    return pg.evaluate('kvGet(%s)'%json.dumps(key))   # also acts as a flush barrier for pending saves
 def check(name,cond,extra=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))
     if not cond: errs.append(name)
@@ -14,7 +16,7 @@ with sync_playwright() as pw:
     logs=[]
     pg.on('pageerror',lambda e:logs.append('pageerror: '+str(e)))
     pg.on('console',lambda m:logs.append('console.'+m.type+': '+m.text) if m.type=='error' else None)
-    pg.goto(URL)
+    pg.goto(URL); pg.wait_for_selector('html[data-ready]')
     check('app loads sample',pg.inner_text('#title')=='Brain – Example',pg.inner_text('#title'))
     pg.click('#bCards')
     check('cards view shows header',pg.inner_text('#crumbs')=='Flashcards')
@@ -34,18 +36,18 @@ with sync_playwright() as pw:
     while pg.query_selector('[data-act=cflip]') and n<60:
         pg.click('[data-act=cflip]');pg.click('[data-act=cgood]');n+=1
     check('session completes',pg.query_selector('[data-act=crestart]') is not None,n)
-    saved=json.loads(pg.evaluate("localStorage.getItem('wg_prog')"))
+    saved=kv(pg,'prog')
     cards=saved['Brain – Example']['cards']
     check('11 cards saved',len(cards)==11,len(cards))
     boxes=sorted({c['b'] for c in cards.values()})
     check('boxes plausible (1 for the retried, then 2)',boxes==[2] or boxes==[1,2] or boxes==[2,3],boxes)
     # reload: nothing due
-    pg.reload(); pg.click('#bCards')
+    kv(pg,'last'); pg.reload(); pg.wait_for_selector('html[data-ready]'); pg.click('#bCards')
     check('after reload nothing due','Nothing due' in pg.inner_text('#fbox'),pg.inner_text('#fbox')[:80])
     # quiz answer persisted
     pg.click('[data-tab=o]'); pg.click('#tree .tr >> nth=0')
     pg.click('.qo >> nth=0')
-    q=json.loads(pg.evaluate("localStorage.getItem('wg_prog')"))['Brain – Example']['quiz']
+    q=kv(pg,'prog')['Brain – Example']['quiz']
     check('quiz answer persisted',q['total']==1,q)
     # progress view
     pg.click('#bMenu'); pg.click('[data-m=prog]')
@@ -62,7 +64,7 @@ with sync_playwright() as pw:
     pg.click('#bMenu'); pg.click('[data-m=prog]'); pg.click('[data-act=preset]')
     check('reset asks in-page',pg.is_visible('#dAsk'))
     pg.click('#askYes')
-    check('reset clears',json.loads(pg.evaluate("localStorage.getItem('wg_prog')")).get('Brain – Example') is None)
+    check('reset clears',kv(pg,'prog').get('Brain – Example') is None)
     # delete a node through the in-page dialog (cancel first, then confirm)
     pg.click('[data-tab=o]'); pg.click('#tree [data-go=lgn]')
     pg.click('[data-act=edit-n]'); pg.click('[data-act=del-n]')
@@ -87,7 +89,7 @@ with sync_playwright() as pw:
     # desktop layout
     pg2=b.new_context(viewport={'width':1200,'height':800}).new_page()
     pg2.on('pageerror',lambda e:logs.append('pageerror2: '+str(e)))
-    pg2.goto(URL); pg2.click('#bCards'); pg2.screenshot(path='/tmp/desktop.png')
+    pg2.goto(URL); pg2.wait_for_selector('html[data-ready]'); pg2.click('#bCards'); pg2.screenshot(path='/tmp/desktop.png')
     logs=[l for l in logs if 'ERR_TUNNEL_CONNECTION_FAILED' not in l]
     check('no JS errors',not logs,logs)
     b.close()

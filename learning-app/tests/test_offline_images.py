@@ -22,13 +22,13 @@ def run(pw,mode):
         pg.route('https://upload.wikimedia.org/**',lambda r:r.fulfill(status=200,body=PNG,headers={**CORS,'content-type':'image/png'}))
     else:
         pg.route('https://commons.wikimedia.org/**',lambda r:r.abort())
-    pg.goto(URL)
+    pg.goto(URL); pg.wait_for_selector('html[data-ready]')
     pg.wait_for_function("imgLast!==null",timeout=15000)
     st=pg.evaluate("imgLast"); n=count(pg)
     if mode in('direct','api'):
         check(mode+': 2 images downloaded',st['saved']==2 and n==2,(st,n))
         pg.click('#bMenu'); txt=pg.inner_text('#mImg'); check(mode+': menu shows status','2/2 saved' in txt,txt); pg.keyboard.press('Escape')
-        ctx.set_offline(True); pg.unroute_all(); pg.reload()
+        ctx.set_offline(True); pg.unroute_all(); pg.reload(); pg.wait_for_selector('html[data-ready]')
         pg.click('[data-tab=o]'); pg.click('#tree [data-go=cerebrum]')
         pg.wait_for_function("[...document.querySelectorAll('img[data-img]')].length>0 && [...document.querySelectorAll('img[data-img]')].every(i=>i.src.startsWith('blob:')&&i.complete)",timeout=10000)
         w=pg.evaluate("document.querySelector('img[data-img]').naturalWidth")
