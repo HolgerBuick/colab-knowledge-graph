@@ -906,3 +906,42 @@ All three temporary node IDs are absent from `nodes`; the three corresponding de
 - Continue with the next unfinished roadmap item. The next research priority already recorded above is the definition-level audit of the Draft 1 source/evidence schema before implementing external scholarly research.
 
 **Status:** Both graph-transfer directions verified; temporary test-node cleanup committed; original backup preserved. No further transfer test is currently required.
+
+## 28. Draft 1 source/evidence schema audit — 2026-12-07
+
+### Files inspected directly
+
+- `schemas/knowledge_graph_schema_2_0_draft_1.json` (blob `00c212dae1303737daafb487910ad1ed15bf21ef`)
+- `data/knowledge_graph_reference_2_0_draft_1.json` (blob `d7d2130491f1a47ee56ba8082fd1044bdc5ada01`)
+- `tools/validate_knowledge_graph_2.py` (blob `5de1405476992e4abbef4efadfd3bd112f40da5a`)
+
+This completes the definition-level inspection that was still pending in Section 26's Phase A record. No schema, validator, notebook, or graph file was changed during this audit.
+
+### Confirmed Draft 1 record contracts
+
+**Source** — required: `id`, `type`, `title`. Optional: `authors[]`, `year`, `publisher`, `url`, `doi`, `citation`, `notes`. Unknown fields are rejected (`additionalProperties: false`). The semantic validator requires `type` to exist in `vocabularies.source_types`. Available current source types include `publication`, `book`, `database`, `dataset`, `web_page`, `experiment_record`, and `test_fixture`.
+
+**Evidence item** — required: `id`, `source_id`, `kind`, `locator`, `description`. Optional: `method`, `context`, `observed_at`, `provenance`. The `source_id` must resolve to an existing source; `kind` must exist in `vocabularies.evidence_kinds`. Current evidence kinds include `figure`, `table`, `passage`, `experiment`, `observation`, `dataset_record`, and `measurement`. The locator is a required non-empty string. Description is localized text using supported language tags.
+
+**Evidence link** — required: `id`, `evidence_id`, `statement_id`, `stance`. Allowed stance values are exactly `supports`, `contradicts`, `contextual`, and `undercuts`. Both references must resolve. An assessment can refer to evidence links, and the validator checks that the assessment's links belong to its statement.
+
+**Statement** — required: `id`, `subject_id`, `predicate`, `object`. Optional fields include `polarity`, `assertion_kind`, `scope`, `valid_time`, `uncertainty`, `model_ids`, and `provenance`. The subject and node/model object references must resolve. Predicate IDs must exist in the graph's predicate vocabulary, and the validator enforces the predicate's object mode and any declared subject/object node-kind restrictions. Assertion kinds and polarity have explicit enumerations.
+
+**Provenance** — optional structured metadata includes `origin`, `method`, `agent`, `recorded_at`, `recorded_by`, `derived_from_statement_ids`, and `notes`. If `origin` is supplied, it must be a key in `vocabularies.provenance_origins`; current values include `ai_generated`, `user_entered`, `imported`, `derived`, and `system_generated`.
+
+### Consequences for Crossref / Europe PMC integration
+
+1. A scholarly record can map to a Draft 1 source with `type: publication`, a real title, author strings, year, publisher when known, DOI, URL, and a concise citation. Only fields actually present and verified should be written.
+2. Draft 1 has no dedicated structured fields for journal/container title, volume, issue, page range, ISSN, PMID, PMCID, abstract, licence, retraction status, or provider-specific identifiers other than the DOI field. Do not invent extra source fields: the schema rejects them. Do not silently overload unrelated fields or hide important identifiers in unstructured notes as if they were structured.
+3. An abstract excerpt or a specific article passage can be represented as an evidence item of kind `passage`, with a precise locator (for example, `Abstract` or a verified section/paragraph locator), a concise localized description, and an appropriate method/context when meaningful. The evidence item must point to the source via `source_id`.
+4. A specific scientific claim must already exist as a statement, or be included as a proposed statement, before an evidence link can connect the passage to it. Link stance must reflect the actual relationship: support, contradiction, context, or undermining. Bibliographic metadata by itself is not claim evidence.
+5. Crossref metadata can identify and describe a publication but does not, by itself, support a scientific claim. Europe PMC abstracts or permitted full-text passages may supply candidate evidence, subject to retrieval accuracy, article licence/reuse conditions, and precise locators.
+6. Current vocabularies contain the needed broad categories `publication` and `passage`; no vocabulary extension is required merely to begin a conservative first adapter. The source schema's limited bibliographic fields remain a real limitation for rich scholarly metadata.
+
+### Implementation decision
+
+Proceed with a **Draft 1-compatible, conservative adapter first**: preserve the verified metadata that fits the existing source schema, keep additional provider metadata in the bounded research result/report rather than fabricating graph fields, and create evidence items only for retrieved text that can be cited with a reliable locator and permitted excerpt/summary. If the project later requires durable structured storage of PMID/PMCID, journal issue/page metadata, licence, retraction status, or provider IDs, design an explicit schema extension/version change with tests; do not smuggle these into Draft 1.
+
+Before coding, the remaining Phase A work is to specify normalized Crossref and Europe PMC response shapes and the exact deterministic mapping/omission rules, then add mocked adapter tests. External retrieval and agent integration are still **not implemented**.
+
+**Status:** Full source/evidence/statement/provenance schema definitions and semantic validator rules inspected. Draft 1 mapping constraints documented. No project code or graph data changed.
