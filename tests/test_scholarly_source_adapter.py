@@ -110,6 +110,41 @@ class NormalizationTests(unittest.TestCase):
         errors = adapter.validate_research_proposal(proposal, graph)
         self.assertTrue(any("missing statement" in e for e in errors))
 
+    def test_abstract_keeps_formulas_and_separates_blocks(self):
+        record = adapter.normalize_crossref({
+            "abstract": "<h4>Background</h4><p>H<sub>2</sub>O and Ca<sup>2+</sup>.</p><p>Next.</p>",
+        })
+        self.assertEqual(record["abstract"], "Background H2O and Ca2+. Next.")
+
+    def test_core_record_nested_fields_and_preprint_source(self):
+        record = adapter.normalize_europe_pmc({
+            "source": "PPR", "id": "PPR1",
+            "journalInfo": {"volume": "7", "issue": "2", "journal": {"title": "J"}},
+            "pubTypeList": {"pubType": ["Preprint"]},
+        })
+        self.assertEqual((record["journal_title"], record["volume"], record["issue"]), ("J", "7", "2"))
+        self.assertEqual(record["publication_type"], "Preprint")
+        self.assertTrue(record["is_preprint"])
+
+    def test_core_fetch_returns_abstract_and_checks_identity(self):
+        reply = {"resultList": {"result": [
+            {"source": "MED", "id": "9", "pmid": "9", "abstractText": "Text."}
+        ]}}
+        wanted = {"provider": "crossref", "identifiers": {"pmid": "9", "doi": None}}
+        with patch.object(adapter, "_request_json", return_value=reply) as request:
+            self.assertEqual(adapter.fetch_europe_pmc_core(wanted)["abstract"], "Text.")
+            self.assertIn("resultType=core", request.call_args[0][0])
+            other = {"identifiers": {"pmid": "8"}}
+            self.assertIsNone(adapter.fetch_europe_pmc_core(other))
+
+    def test_existing_source_with_same_doi_is_reused(self):
+        existing = {"id": "src.manual", "type": "publication",
+                    "title": "A paper", "doi": "https://doi.org/10.5555/TEST"}
+        record = adapter.normalize_crossref({"DOI": "10.5555/test", "title": ["A paper"]})
+        mapped = adapter.map_publication_to_source(record, {"sources": [existing]})
+        self.assertTrue(mapped["existing"])
+        self.assertEqual(mapped["source"]["id"], "src.manual")
+
     def test_request_response_size_limit(self):
         class FakeResponse:
             def __enter__(self): return self

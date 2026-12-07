@@ -996,3 +996,14 @@ Files and notebook integration were committed to GitHub and fetched again for co
 In Colab, reload the latest notebook from GitHub, run normal production initialization cells 1–9, then run manual cell 14. Fix any test failures before proceeding to live, bounded provider-search checks. Do not run the old whole-graph Gen-X agent test as a substitute for these adapter tests.
 
 **Cell 14 classification:** Permanent manual test cell; keep it in the notebook.
+
+## 31. Offline adapter test fixes — 2026-12-08
+
+- Offline unit tests were run for the first time (outside Colab): 10 tests, one failure. PMID was lost when merging a DOI-matched duplicate. Fixed in `deduplicate_publications`.
+- Abstract cleaning now separates block elements only, so inline markup such as `<sub>` no longer splits formulas (H2O, Ca2+).
+- Europe PMC `core` fields (`journalInfo`, `pubTypeList`) are read; PPR sources are flagged as preprints when the flag is absent.
+- Added `fetch_europe_pmc_core()` for abstracts of selected publications; search results remain lite and abstract-free.
+- `map_publication_to_source()` reuses an existing source with the same normalized DOI and warns on title mismatch.
+- Test suite: 14 tests passing offline. Live provider calls were not verified from the agent workspace (proxy refused the host).
+
+**Status:** Fixes committed. Colab runtime run of cell 14 and one live bounded search are still pending.

@@ -28,13 +28,26 @@ USER_AGENT = "KnowledgeGraph2-ScholarlyAdapter/1.0 (read-only)"
 
 
 class _TextExtractor(HTMLParser):
+    # Only block-level tags separate words. Inline tags such as <sub> or <i>
+    # must not split terms like H2O or Ca2+.
+    BLOCK_TAGS = {"p", "br", "div", "li", "sec", "title", "h1", "h2", "h3", "h4", "h5", "h6"}
+
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.parts: list[str] = []
 
+    def _separate(self, tag: str) -> None:
+        if tag.split(":")[-1] in self.BLOCK_TAGS:
+            self.parts.append(" ")
+
+    def handle_starttag(self, tag: str, attrs: list) -> None:
+        self._separate(tag)
+
+    def handle_endtag(self, tag: str) -> None:
+        self._separate(tag)
+
     def handle_data(self, data: str) -> None:
-        if data and data.strip():
-            self.parts.append(data.strip())
+        self.parts.append(data)
 
 
 def _clean_text(value: Any, limit: int | None = None) -> str | None:
@@ -54,7 +67,7 @@ def _clean_abstract(value: Any) -> str | None:
     try:
         parser.feed(raw)
         parser.close()
-        text = " ".join(parser.parts)
+        text = "".join(parser.parts)
     except Exception:
         return None
     text = html.unescape(re.sub(r"\s+", " ", text)).strip()
@@ -191,6 +204,20 @@ def normalize_europe_pmc(record: dict, retrieved_at: str | None = None) -> dict:
     author_string = _clean_text(record.get("authorString"))
     if author_string:
         authors = [author_string]
+    # "core" results nest journal and publication type; "lite" results are flat.
+    journal_info = record.get("journalInfo")
+    journal_info = journal_info if isinstance(journal_info, dict) else {}
+    journal = journal_info.get("journal")
+    journal = journal if isinstance(journal, dict) else {}
+    publication_type = _clean_text(record.get("pubType"))
+    type_list = record.get("pubTypeList")
+    if not publication_type and isinstance(type_list, dict):
+        values = type_list.get("pubType")
+        if isinstance(values, list):
+            publication_type = "; ".join(filter(None, map(_clean_text, values))) or None
+    is_preprint = _provider_bool(record.get("isPreprint"))
+    if is_preprint is None and source == "PPR":
+        is_preprint = True
     return {
         "provider": "europe_pmc",
         "provider_record_id": provider_id,
@@ -200,14 +227,14 @@ def normalize_europe_pmc(record: dict, retrieved_at: str | None = None) -> dict:
         "year": year,
         "publisher": _clean_text(record.get("publisher")),
         "canonical_url": url,
-        "publication_type": _clean_text(record.get("pubType")),
-        "journal_title": _clean_text(record.get("journalTitle")),
-        "volume": _clean_text(record.get("journalVolume")),
-        "issue": _clean_text(record.get("issue")),
+        "publication_type": publication_type,
+        "journal_title": _clean_text(record.get("journalTitle")) or _clean_text(journal.get("title")),
+        "volume": _clean_text(record.get("journalVolume")) or _clean_text(journal_info.get("volume")),
+        "issue": _clean_text(record.get("issue")) or _clean_text(journal_info.get("issue")),
         "pages": _clean_text(record.get("pageInfo")),
         "first_publication_date": first_date,
         "abstract": _clean_abstract(record.get("abstractText")),
-        "is_preprint": _provider_bool(record.get("isPreprint")),
+        "is_preprint": is_preprint,
         "is_open_access": _provider_bool(record.get("isOpenAccess")),
         "licences": [],
         "updates": [],
@@ -274,6 +301,45 @@ def search_europe_pmc(query: str, limit: int = 5, timeout: int = DEFAULT_TIMEOUT
     return [normalize_europe_pmc(x) for x in results[:limit] if isinstance(x, dict)]
 
 
+def fetch_europe_pmc_core(record: dict, timeout: int = DEFAULT_TIMEOUT) -> dict | None:
+    """Fetch the abstract and full metadata for one selected publication.
+
+    Search results are "lite" and carry no abstract. Returns None when Europe
+    PMC has no record whose identity matches the requested one.
+    """
+    ids = record.get("identifiers") or {}
+    pmid = _clean_text(ids.get("pmid"))
+    doi = normalize_doi(ids.get("doi"))
+    provider_id = None
+    if record.get("provider") == "europe_pmc":
+        provider_id = _clean_text(record.get("provider_record_id"))
+    safe = r"[A-Za-z0-9._-]+"
+    if pmid and re.fullmatch(r"\d+", pmid):
+        query = f"EXT_ID:{pmid} AND SRC:MED"
+    elif provider_id and re.fullmatch(f"{safe}:{safe}", provider_id):
+        source, record_id = provider_id.split(":")
+        query = f"EXT_ID:{record_id} AND SRC:{source}"
+    elif doi and '"' not in doi:
+        pmid = None
+        query = f'DOI:"{doi}"'
+    else:
+        raise ValueError("A PMID, Europe PMC record ID, or DOI is required.")
+    params = {"query": query, "format": "json", "resultType": "core", "pageSize": 1}
+    data = _request_json(EUROPE_PMC_API + "?" + urlencode(params), timeout=timeout)
+    results = data.get("resultList", {}).get("result", [])
+    if not results or not isinstance(results[0], dict):
+        return None
+    found = normalize_europe_pmc(results[0])
+    found_doi = found["identifiers"]["doi"]
+    if doi and found_doi and found_doi != doi:
+        return None
+    if query.startswith("DOI:") and found_doi != doi:
+        return None
+    if query.endswith("SRC:MED") and pmid and found["identifiers"]["pmid"] != pmid:
+        return None
+    return found
+
+
 def deduplicate_publications(records: list[dict]) -> list[dict]:
     """Merge only exact normalized DOI matches; never title-match."""
     result: list[dict] = []
@@ -295,7 +361,11 @@ def deduplicate_publications(records: list[dict]) -> list[dict]:
             # Preserve first-seen values; fill only missing values from exact DOI match.
             for key, value in record.items():
                 if key == "identifiers" and isinstance(value, dict):
-                    current[key] = {**value, **current.get(key, {})}
+                    merged = dict(current.get(key) or {})
+                    for name, identifier in value.items():
+                        if not merged.get(name):
+                            merged[name] = identifier
+                    current[key] = merged
                 elif (current.get(key) in (None, "", []) and value not in (None, "", [])):
                     current[key] = value
             current["providers"] = sorted(set(current.get("providers", [current.get("provider")]) + [provider]))
@@ -319,6 +389,14 @@ def map_publication_to_source(record: dict, graph: dict) -> dict:
     title = _clean_text(record.get("title"))
     if not title:
         raise ValueError("A verified publication title is required.")
+    wanted_doi = normalize_doi((record.get("identifiers") or {}).get("doi"))
+    if wanted_doi:
+        for item in graph.get("sources", []):
+            if isinstance(item, dict) and normalize_doi(item.get("doi")) == wanted_doi:
+                warnings = ["A source with this DOI already exists and is reused."]
+                if (_clean_text(item.get("title")) or "").casefold() != title.casefold():
+                    warnings.append("Possible duplicate: titles differ; review before reuse.")
+                return {"source": item.copy(), "existing": True, "warnings": warnings}
     source_id = _stable_source_id(record)
     all_ids = {
         item.get("id")
