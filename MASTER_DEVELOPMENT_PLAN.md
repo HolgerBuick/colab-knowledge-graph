@@ -855,3 +855,54 @@ The examples confirm the intended source → evidence item → statement-level e
 Detailed captured output and sample records: [Phase A schema inspection record](docs/PHASE_A_SCHEMA_INSPECTION_2026-12-06.md).
 
 **Status:** Initial inspection recorded; definition-level schema audit remains the next Phase A task. No graph data was changed.
+
+## 27. GitHub ↔ Colab graph transfer verified; test-node cleanup — 2026-12-07
+
+### Completed and verified
+
+Both directions of graph transfer have now been demonstrated in the working project:
+
+1. **Colab / HTML app → GitHub (Save to GitHub):** The Save to GitHub feature was previously exercised successfully. The three temporary test nodes listed below were created through the HTML app and subsequently appeared in the remote `data/development_graph.json`. This is evidence that the app-to-GitHub save path was working; do not ask the user to repeat this basic save test unless a later code change affects it.
+2. **GitHub → Colab (Load from GitHub):** The user has now run the Load from GitHub action in a live Colab session and explicitly confirmed that the downloaded/restored graph no longer contains the three test nodes. This is a successful live end-to-end test of the restore path, not merely a source-code inspection.
+
+### Cleanup of temporary test nodes
+
+Removed exactly these temporary nodes from `data/development_graph.json`:
+
+- `n.new_node_001` — `Teste`
+- `n.new_node_002` — `Test2`
+- `n.new_node_003` — `Nodethreee`
+
+The associated historical `change_log` entries were retained. Three explicit deletion records were appended rather than erasing the history.
+
+**Git commit:** `18142fc79bd703dfd881a8783134bdefd125f8a3`  
+**Cleaned graph blob:** `64bc0ff35742962f5b5d4581df8844236903f1f2`  
+**Original backup preserved unchanged:** `backups/development_graph_before_test_notes_cleanup_20261206.json` (original blob `a3f673a39980e3079c42300662f766beaeb1c568`).
+
+### Verified graph state after cleanup
+
+The remote graph was fetched again after the commit. It contains:
+
+| Collection | Records |
+|---|---:|
+| nodes | 13 |
+| statements | 11 |
+| models | 2 |
+| sources | 1 |
+| evidence_items | 2 |
+| evidence_links | 3 |
+| statement_relations | 2 |
+| assessments | 2 |
+| change_log | 8 |
+
+All three temporary node IDs are absent from `nodes`; the three corresponding deletion records are present in `change_log`. The original backup remains unchanged and therefore intentionally differs from the cleaned production graph.
+
+### Current conclusion / avoid repeating tests
+
+- **Save to GitHub:** previously tested successfully through the HTML app; the test nodes reached the remote graph.
+- **Load from GitHub:** now live-tested successfully by the user in Colab; all three removed nodes stayed absent after restore.
+- Treat the two-way graph transfer foundation as **working and verified**.
+- Do not repeat these same basic tests or ask the user to perform another save/load round trip without a specific new reason, such as a change to the transfer code.
+- Continue with the next unfinished roadmap item. The next research priority already recorded above is the definition-level audit of the Draft 1 source/evidence schema before implementing external scholarly research.
+
+**Status:** Both graph-transfer directions verified; temporary test-node cleanup committed; original backup preserved. No further transfer test is currently required.
