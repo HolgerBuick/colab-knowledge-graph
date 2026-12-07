@@ -960,3 +960,39 @@ Completed the next Phase A design step without changing runtime code.
 Specification: docs/PHASE_A_PROVIDER_MAPPING_2026-12-07.md.
 
 **Status:** Provider mapping specification recorded. No notebook code, schema, validator, graph data, or live agent behavior changed. Next step: implement the standalone adapter module and mocked tests, then add its verified download/import to notebook setup.
+
+
+## 30. Standalone scholarly adapter implementation — 2026-12-08
+
+### Implemented in GitHub
+
+Added `tools/scholarly_source_adapter.py` as a provider-independent, read-only Python component.
+
+- Crossref and Europe PMC bounded search adapters.
+- Normalized publication metadata with provider IDs, DOI/PMID/PMCID, journal metadata, dates, abstracts, licence/update flags when supplied, and retrieval timestamps.
+- DOI normalization and exact-DOI deduplication only; no title-similarity merges.
+- Conservative Draft 1 source mapping; unsupported bibliographic metadata is omitted from graph records.
+- Abstract evidence-item and statement evidence-link builders require explicit reviewed descriptions and valid link stances.
+- Bounded timeout, response-size limit, result cap, and bounded retry for transient HTTP/network failures.
+- No active GraphStore import or write path.
+- Generated source ID collisions with another collection are rejected.
+
+Added offline mocked unit tests at `tests/test_scholarly_source_adapter.py`.
+
+Integrated both files into notebook setup cell 1 so Colab downloads them from GitHub and compiles the module before replacing local copies. Added manual cell 14 to run the isolated offline test suite; it performs no network requests and does not touch the production graph.
+
+**Git commits:**
+- Adapter: `6266a869343f8303cccc310934b8c59d93e4260c`
+- Tests: `738382eb34bf10179450e9013c03d4536635e146`
+- Collision guard: `994c254d3fd829e1c7ab4f884cbde87680dd3955`
+- Notebook integration: `d58442bb32d9a16d5104d38c250aad191f07a065`
+
+### Verification status
+
+Files and notebook integration were committed to GitHub and fetched again for confirmation. The mocked tests have **not yet been executed in a Python runtime**. No live provider search has been run. No graph data has been changed.
+
+### Immediate next action
+
+In Colab, reload the latest notebook from GitHub, run normal production initialization cells 1–9, then run manual cell 14. Fix any test failures before proceeding to live, bounded provider-search checks. Do not run the old whole-graph Gen-X agent test as a substitute for these adapter tests.
+
+**Cell 14 classification:** Permanent manual test cell; keep it in the notebook.
