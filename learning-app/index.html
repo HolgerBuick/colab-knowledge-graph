@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4f6bed">
 <title>Knowledge &amp; Study App</title>
+<meta name="claude:search" content="A study app for anatomy and physiology. Browse an outline tree of structures, read details such as function and etymology, practise with multiple-choice quizzes and spaced-repetition flashcards, and track your progress. Works on phones. Loads and exports JSON datasets. Similar to a flashcard and mind-map study tool.">
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--ac:#4f6bed;--acx:#fff;--acl:#eef2ff;--bd:#e5e7eb;--ok:#dcfce7;--okb:#22c55e;--bad:#fee2e2;--badb:#ef4444;--dng:#b91c1c}
 @media(prefers-color-scheme:dark){:root{--bg:#111318;--card:#1b1e26;--tx:#e5e7eb;--mut:#9ca3af;--ac:#8097ff;--acx:#0b1020;--acl:#262c48;--bd:#2d323d;--ok:#12351f;--bad:#401a1a;--dng:#f87171}}
@@ -113,7 +114,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 
 <div id="toast" role="status"></div>
 <dialog id="dMenu"><h3>Menu</h3><div class="menu">
-  <button data-m="cards">🃏 Flashcards</button><button data-m="prog">📈 Progress</button><button data-m="lib">📚 Library</button><button data-m="data">📂 Load data</button><button data-m="prompt">✨ AI prompt generator</button><button data-m="exp">⬇ Export JSON</button><button data-m="link" id="mLink">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" style="display:none">✖ Unlink file</button>
+  <button data-m="cards">🃏 Flashcards</button><button data-m="prog">📈 Progress</button><button data-m="lib">📚 Library</button><button data-m="data">📂 Load data</button><button data-m="prompt">✨ AI prompt generator</button><button data-m="exp">⬇ Export JSON</button><button data-m="copy">📋 Copy JSON</button><button data-m="link" id="mLink">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" style="display:none">✖ Unlink file</button>
   <button data-m="addN">＋ Add structure</button><button data-m="addE">＋ Add connection</button><button data-m="reset">↺ Load example</button>
 </div><div class="row"><button data-close>Close</button></div></dialog>
 
@@ -124,6 +125,8 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
   <p class="hint" style="font-size:12px;margin:6px 0 0">Source: Wikimedia Commons. Tap an image to attach it – the link is saved with the entry.</p>
   <div id="sgrid"></div><div id="sstat" class="hint"></div>
   <div class="row"><button data-close>Close</button></div></dialog>
+
+<dialog id="dAsk"><p id="askMsg" style="margin-top:0"></p><div class="row"><button id="askYes" class="p">OK</button><button id="askNo">Cancel</button></div></dialog>
 
 <dialog id="dLib"><h3>Library</h3><div id="libList"></div><div class="row"><button data-close>Close</button></div></dialog>
 
@@ -163,6 +166,17 @@ const SAMPLE={meta:{title:"Brain – Example",language:"English"},nodes:[
 const $=s=>document.querySelector(s),clone=o=>JSON.parse(JSON.stringify(o));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normImgs=a=>(Array.isArray(a)?a:(a?[a]:[])).map(i=>typeof i==='string'?{url:i}:i).filter(i=>i&&/^(https?:\/\/|data:image\/)/i.test(String(i.url||'').trim())).map(i=>({url:String(i.url).trim(),caption:String(i.caption||'').trim(),credit:String(i.credit||'').trim()}));
+function ask(msg,yes){
+  return new Promise(res=>{
+    const d=$('#dAsk');let done=false;
+    const fin=v=>{if(done)return;done=true;res(v)};
+    $('#askMsg').textContent=msg;$('#askYes').textContent=yes||'OK';
+    $('#askYes').onclick=()=>{fin(true);d.close()};
+    $('#askNo').onclick=()=>{fin(false);d.close()};
+    d.addEventListener('close',()=>fin(false),{once:true});
+    d.showModal();
+  });
+}
 const uid=()=>'x'+Math.random().toString(36).slice(2,8);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
@@ -198,7 +212,6 @@ function index(){
 }
 function load(d,noSave){
   validate(d);
-  if(!noSave&&lib[d.meta.title]&&!confirm('A graph titled "'+d.meta.title+'" already exists in your library. Overwrite it?'))return false;
   data=d;curTitle=d.meta.title;collapsed=new Set();ed=null;
   fh=null;setSv();
   index();noSave?store():persist();
@@ -520,22 +533,23 @@ function saveNode(){
 }
 function saveEdge(){
   const e=ed.n,name=$('#f_name').value.trim(),f=$('#f_from').value,t=$('#f_to').value;
-  if(!name||!f||!t){alert('Name, From and To are required.');return}
+  if(!name||!f||!t){toast('Name, From and To are required.');return}
   Object.assign(e,{name,from:f,to:t,etymology:$('#f_et').value.trim(),function:$('#f_fn').value.trim(),images:parseImgs($('#f_im').value)});
   if(ed.isNew)data.edges.push(e);
   ed=null;index();persist();showEdge(e.id);
 }
-function delNode(){
+async function delNode(){
   const n=N[selId];
-  if(!n||!confirm('Delete "'+n.name+'"? Its substructures move up one level and its connections are removed.'))return;
+  if(!n||!(await ask('Delete "'+n.name+'"? Its substructures move up one level and its connections are removed.','Delete')))return;
   data.nodes.forEach(x=>{if(x.parent===n.id)x.parent=n.parent});
   data.nodes=data.nodes.filter(x=>x.id!==n.id);
   data.edges=data.edges.filter(e=>e.from!==n.id&&e.to!==n.id);
   index();persist();renderTree();clearDetail();
 }
-function delEdge(){
-  if(!E[selE]||!confirm('Delete this connection?'))return;
-  data.edges=data.edges.filter(e=>e.id!==selE);
+async function delEdge(){
+  const id=selE;
+  if(!E[id]||!(await ask('Delete this connection?','Delete')))return;
+  data.edges=data.edges.filter(e=>e.id!==id);
   index();persist();clearDetail();
 }
 const ACT={
@@ -548,7 +562,7 @@ const ACT={
   next:nextQ,sug:openSug,
   cflip:()=>{if(cs){cs.shown=true;drawCard()}},cgood:()=>rateCard(true),cbad:()=>rateCard(false),
   crestart:()=>startCards(),cstart:showCards,cprog:showProgress,
-  preset:()=>{if(confirm('Reset all flashcard and quiz progress for "'+curTitle+'"?')){delete prog[curTitle];saveProg();showProgress()}}
+  preset:async()=>{if(await ask('Reset all flashcard and quiz progress for "'+curTitle+'"?','Reset')){delete prog[curTitle];saveProg();showProgress()}}
 };
 
 /* ---------- Search ---------- */
@@ -627,11 +641,11 @@ async function regrant(){
   }catch(e){lastErr=e.message;setSv('err')}
 }
 async function linkFile(){
-  if(!window.showSaveFilePicker){alert('Your browser cannot write to a file directly. This works in Chrome or Edge on a computer. Elsewhere, use ☰ → Export JSON.');return}
+  if(!window.showSaveFilePicker){toast('This browser cannot write to a file directly (Chrome or Edge on a computer can). Use Export or Copy JSON instead.');return}
   try{
     const h=await showSaveFilePicker({suggestedName:(curTitle||'knowledge-graph').replace(/[^\w\-]+/g,'_')+'.json',types:[{description:'JSON',accept:{'application/json':['.json']}}]});
     fh=h;permWait=false;await idbSet(curTitle,h);setSv('wait');await writeLinked();
-  }catch(e){if(e.name!=='AbortError')alert('Could not link file: '+e.message)}
+  }catch(e){if(e.name!=='AbortError')toast('Could not link file: '+e.message)}
 }
 function unlinkFile(){fh=null;permWait=false;clearTimeout(wt);idbSet(curTitle,null);setSv()}
 
@@ -642,22 +656,37 @@ function openLib(){
   $('#libList').innerHTML=k.length?k.map(t=>`<div class="li"><div><b>${esc(t)}</b><br><span class="hint">${lib[t].data.nodes.length} structures · ${lib[t].data.edges.length} connections</span></div><div class="row" style="margin:0"><button data-lload="${esc(t)}">Load</button><button class="d" data-ldel="${esc(t)}" aria-label="Delete">🗑</button></div></div>`).join(''):'<p class="hint">No saved graphs yet.</p>';
   dlg.lib.showModal();
 }
-function exportJSON(){
+let dlCap=null;
+try{if(window.claude&&claude.use)claude.use('downloads').then(d=>{dlCap=d||null}).catch(()=>{})}catch(e){}
+async function exportJSON(){
+  const text=JSON.stringify(data,null,2),name=(curTitle||'knowledge-graph').replace(/[^\w\-]+/g,'_')+'.json';
+  if(dlCap){
+    try{await dlCap.save({filename:name,data:text})}
+    catch(e){if(!e||e.code!=='declined')toast('Saving was not possible here. Use Copy JSON instead.')}
+    return;
+  }
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
-  a.download=(curTitle||'knowledge-graph').replace(/[^\w\-]+/g,'_')+'.json';
+  a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+  a.download=name;
   document.body.appendChild(a);a.click();a.remove();
+}
+async function copyJSON(){
+  const t=JSON.stringify(data,null,2);
+  try{await navigator.clipboard.writeText(t);toast('JSON copied to the clipboard')}
+  catch(e){$('#err').textContent='';$('#paste').value=t;dlg.data.showModal();toast('Copy was blocked. Select the text and copy it by hand.')}
 }
 $('#file').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;
   const r=new FileReader();r.onload=ev=>{$('#paste').value=ev.target.result};r.readAsText(f,'UTF-8');
 });
 $('#bCur').onclick=()=>$('#paste').value=JSON.stringify(data,null,2);
-$('#bLoad').onclick=()=>{
+$('#bLoad').onclick=async()=>{
   try{
     let raw=$('#paste').value.trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');
     const a=raw.indexOf('{'),b=raw.lastIndexOf('}');if(a>=0&&b>a)raw=raw.slice(a,b+1);
-    if(load(JSON.parse(raw)))dlg.data.close();
+    const d=JSON.parse(raw),title=String((d&&d.meta&&d.meta.title)||'Untitled');
+    if(lib[title]&&!(await ask('A graph titled "'+title+'" already exists in your library. Overwrite it?','Overwrite')))return;
+    if(load(d))dlg.data.close();
   }catch(err){$('#err').textContent='Could not load JSON: '+err.message}
 };
 const MENU={
@@ -665,10 +694,10 @@ const MENU={
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();dlg.prompt.showModal()},
   cards:showCards,prog:showProgress,
-  exp:exportJSON,link:linkFile,unlink:unlinkFile,
+  exp:exportJSON,copy:copyJSON,link:linkFile,unlink:unlinkFile,
   addN:()=>editNode({id:uid(),name:'',parent:selId,etymology:'',function:''},true),
   addE:()=>editEdge({id:uid(),from:selId,to:'',name:'',etymology:'',function:''},true),
-  reset:()=>{if(confirm('Load the built-in example graph?'))load(clone(SAMPLE))}
+  reset:async()=>{if(await ask('Load the built-in example graph? A saved graph with the same title will be overwritten.','Load'))load(clone(SAMPLE))}
 };
 $('#bMenu').onclick=()=>dlg.menu.showModal();
 $('#bOpen').onclick=()=>{collapsed.clear();renderTree()};
@@ -687,7 +716,7 @@ document.addEventListener('click',e=>{
   if(permWait&&fh){permWait=false;regrant()}
   if(x=t.closest('[data-delimg]')){
     const o=selE?E[selE]:N[selId],k=+x.dataset.delimg;
-    if(o&&o.images&&o.images[k]&&confirm('Remove this image from the entry?')){o.images.splice(k,1);persist();selE?showEdge(selE):showNode(selId)}
+    if(o&&o.images&&o.images[k])ask('Remove this image from the entry?','Remove').then(ok=>{if(ok){o.images.splice(k,1);persist();selE?showEdge(selE):showNode(selId)}});
     return;
   }
   if(x=t.closest('[data-tog]')){
@@ -709,7 +738,7 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-m]')){dlg.menu.close();return MENU[x.dataset.m]()}
   if(x=t.closest('[data-lload]')){if(load(clone(lib[x.dataset.lload].data),true))dlg.lib.close();return}
   if(x=t.closest('[data-ldel]')){
-    const k=x.dataset.ldel;if(confirm('Delete "'+k+'" from the library?')){delete lib[k];store();openLib()}return;
+    const k=x.dataset.ldel;ask('Delete "'+k+'" from the library?','Delete').then(ok=>{if(ok){delete lib[k];store();openLib()}});return;
   }
   if(t.closest('[data-close]')){t.closest('dialog').close();return}
   if(!t.closest('#sugg'))list.style.display='none';

@@ -23,6 +23,10 @@ Baum mit Auf- und Zuklappen, Pfadleiste, Detailseiten (Teil von, Besteht aus, He
 
 Getestet im Browser (Chromium, Handygröße): Karten durchspielen, Fortschritt nach Neuladen, Quiz-Ergebnis speichern, Umfangsauswahl, Zurücksetzen.
 
+## Chat-Vorschau (Artefakt)
+
+Die App ist auch als Seite in Claude veröffentlicht, damit man sie während der Testphase ohne GitHub-Download öffnen kann. Dafür gelten Einschränkungen der Vorschau: Rückfragen laufen über einen eigenen Dialog (nicht über `confirm`), Export läuft über die Download-Funktion von Claude oder „Copy JSON", Bilder von Wikimedia und die Bildvorschläge laden dort nicht (Fremdzugriffe sind gesperrt), und das Speichern in eine verknüpfte Datei ist dort nicht verfügbar. Der Fortschritt liegt im Browser-Speicher der Vorschau und kann fehlen. Jede Änderung muss neu veröffentlicht werden.
+
 ## Bekannte Grenzen
 
 - Der Fortschritt liegt im Browser dieses Geräts. Er wandert nicht mit auf ein anderes Gerät und steht nicht in der exportierten JSON-Datei.
