@@ -177,35 +177,6 @@
       "attributes": {
         "fixture": "synthetic"
       }
-    },
-    {
-      "id": "n.new_node_001",
-      "kind": "molecule",
-      "nature": "concept",
-      "names": {
-        "en": "Teste",
-        "de": "Testd"
-      },
-      "descriptions": {
-        "en": "This is a test note",
-        "de": "Das ist ein Test Knoten"
-      }
-    },
-    {
-      "id": "n.new_node_002",
-      "kind": "molecule",
-      "nature": "concept",
-      "names": {
-        "en": "Test2"
-      }
-    },
-    {
-      "id": "n.new_node_003",
-      "kind": "molecule",
-      "nature": "concept",
-      "names": {
-        "en": "Nodethreee"
-      }
     }
   ],
   "models": [
@@ -1061,6 +1032,33 @@
       "recorded_at": "2026-12-06T05:01:33.081887+00:00",
       "agent": "knowledge_graph_agent",
       "summary": "Node n.new_node_003 updated via HTML app"
+    },
+    {
+      "id": "log.cleanup_n_new_node_001",
+      "record_type": "node",
+      "record_id": "n.new_node_001",
+      "action": "deleted",
+      "recorded_at": "2026-12-07T00:00:00Z",
+      "agent": "repository_maintenance",
+      "summary": "Removed temporary test node from development graph."
+    },
+    {
+      "id": "log.cleanup_n_new_node_002",
+      "record_type": "node",
+      "record_id": "n.new_node_002",
+      "action": "deleted",
+      "recorded_at": "2026-12-07T00:00:00Z",
+      "agent": "repository_maintenance",
+      "summary": "Removed temporary test node from development graph."
+    },
+    {
+      "id": "log.cleanup_n_new_node_003",
+      "record_type": "node",
+      "record_id": "n.new_node_003",
+      "action": "deleted",
+      "recorded_at": "2026-12-07T00:00:00Z",
+      "agent": "repository_maintenance",
+      "summary": "Removed temporary test node from development graph."
     }
   ]
 }
