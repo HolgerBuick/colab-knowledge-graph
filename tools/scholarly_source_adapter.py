@@ -327,9 +327,18 @@ def map_publication_to_source(record: dict, graph: dict) -> dict:
     }
     if source_id in all_ids:
         existing = next(
-            item for item in graph.get("sources", [])
-            if isinstance(item, dict) and item.get("id") == source_id
+            (item for item in graph.get("sources", [])
+             if isinstance(item, dict) and item.get("id") == source_id),
+            None,
         )
+        if existing is None:
+            raise ValueError(
+                "Generated publication source ID collides with a different graph record."
+            )
+        if existing.get("doi") and normalize_doi(existing.get("doi")) != normalize_doi(
+            (record.get("identifiers") or {}).get("doi")
+        ):
+            raise ValueError("Existing source ID has an incompatible DOI.")
         return {"source": existing.copy(), "existing": True, "warnings": ["Matching source ID already exists; review compatibility before reuse."]}
     source = {"id": source_id, "type": "publication", "title": title}
     authors = record.get("authors")
