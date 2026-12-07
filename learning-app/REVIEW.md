@@ -90,3 +90,13 @@ Der erste echte Datensatz (Nervensystem) kann parallel ab Phase 1 entstehen.
 
 **Getestet** (Chromium, Handygröße, 3 Testdateien): offene Verweise bleiben und stürzen weder Ansicht noch Karten noch Bearbeiten ab; Speicherfehler zeigt Warnung; Migration aus dem alten Speicher; Fortschritt Hin- und Rückweg samt Mischregel; Hinweis nach 14 Tagen; Rückfall ohne IndexedDB.
 **Nicht getestet:** das Verhalten auf einem echten Android-Handy und die Speichergrenze dort (nur simuliert).
+
+## 10. Hierarchie und Verbindungen (2026-12-08, Abend)
+
+Frage: Wurde das Problem gelöst, dass „enthält" als Verbindung modelliert wird?
+
+- **Lern-App:** Das Modell trennt sauber (`parent` = enthält / Teil von, `edges` = Bahnen). Bisher stand das nur als Regel im KI-Prompt; geprüft wurde nichts. Nachgewiesen: Eine Kante „contains" von Cerebrum zu Frontal lobe wurde still akzeptiert. **Jetzt:** Der Datencheck meldet solche Kanten (verschachtelte Enden oder Name wie „contains", „part of", „enthält").
+- **Wissensdatenbank (KG2):** Verbindungsarten sind dort differenziert (21 Prädikate, darunter `part_of` und `has_part` mit Umkehrung). Aber: `part_of` und `has_part` kommen in keiner der 11 Aussagen des Referenzgraphen vor, der Validator prüft keine Kreise und keine Doppelungen, und der Agent-Prompt im Notebook erwähnt die Unterscheidung nicht. **Offen.**
+- **Brücke zwischen beiden fehlt:** `parent` ↔ `part_of`, Kantenarten ↔ Prädikate. Offen.
+- **Grauzone:** Neben „Teil von" und „Verbindung" gibt es „Lage" (Kern liegt in Zelle). Eine optionale Art pro Kante (`type`) wäre der nächste Schritt.
+- Der neue Datensatz wird beim Bauen auf diese Regeln geprüft.

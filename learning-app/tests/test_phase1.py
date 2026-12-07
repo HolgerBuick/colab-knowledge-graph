@@ -5,6 +5,10 @@ from playwright.sync_api import sync_playwright
 from pathlib import Path
 URL=(Path(__file__).resolve().parent.parent/'index.html').as_uri()
 errs=[]
+FIXTURE=(Path(__file__).resolve().parent/'fixtures'/'brain_example.json').read_text(encoding='utf-8')
+def fixture(pg):
+    """The small 11-card test graph (the app itself starts with the built-in nervous system)."""
+    pg.evaluate("load(JSON.parse(%s))"%json.dumps(FIXTURE))
 def check(name,cond,extra=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))
     if not cond: errs.append(name)
@@ -62,7 +66,8 @@ with sync_playwright() as pw:
     # ---- 2. storage failure is visible
     ctx,pg,logs=fresh(b); pg.goto(URL); ready(pg)
     check('no warning at start',not pg.is_visible('#warn'))
-    check('sample graph starts without a notice toast','Loaded with' not in pg.evaluate("document.body.innerText"))
+    check('built-in graph starts without a notice toast',"Loaded with" not in pg.evaluate("document.body.innerText"))
+    check('built-in graph has no data-check findings',pg.evaluate('dataIssues(false).length')==0,pg.evaluate('dataIssues(false)'))
     pg.evaluate("(()=>{IDBObjectStore.prototype.put=function(){throw new DOMException('quota','QuotaExceededError')}})()")
     pg.evaluate("persist()")
     pg.wait_for_selector('#warn:not([hidden])',timeout=3000)
@@ -88,8 +93,8 @@ with sync_playwright() as pw:
     check('no JS errors (migration)',not logs,logs); ctx.close()
 
     # ---- 4. progress export / import round trip and merge rule
-    ctx,pg,logs=fresh(b); pg.goto(URL); ready(pg)
-    pg.click('#bCards'); n=0
+    ctx,pg,logs=fresh(b); pg.goto(URL); ready(pg); fixture(pg)
+    pg.click('[data-tab=o]'); pg.click('#bCards'); n=0
     while pg.query_selector('[data-act=cflip]') and n<60:
         pg.click('[data-act=cflip]'); pg.click('[data-act=cgood]'); n+=1
     txt=pg.evaluate("progressText()")
@@ -134,7 +139,7 @@ with sync_playwright() as pw:
     check('fallback warns that main storage is blocked',pg.is_visible('#warn') and 'older' in pg.inner_text('#warnTx'),pg.inner_text('#warnTx'))
     pg.evaluate("data.nodes[0].function='kept';persist()")
     lsl=pg.evaluate("JSON.parse(localStorage.getItem('wg_lib')||'{}')")
-    check('edits still persist through the fallback',lsl.get('Brain – Example',{}).get('data',{}).get('nodes',[{}])[0].get('function')=='kept',list(lsl)[:2])
+    check('edits still persist through the fallback',lsl.get('Human Nervous System',{}).get('data',{}).get('nodes',[{}])[0].get('function')=='kept',list(lsl)[:2])
     check('no JS errors (fallback)',not logs,logs); ctx.close()
 
     b.close()

@@ -26,6 +26,14 @@ Baum mit Auf- und Zuklappen, Pfadleiste, Detailseiten (Teil von, Besteht aus, He
 
 Getestet im Browser (Chromium, Handygröße): Karten durchspielen, Fortschritt nach Neuladen, Quiz-Ergebnis speichern, Umfangsauswahl, Zurücksetzen.
 
+## Datensatz und Start (seit 2026-12-08, Abend)
+
+- Der **Beispielgraph und der Button „Load example" sind entfernt.** Die App startet mit dem **eingebauten Datensatz „Human Nervous System"** (488 Strukturen, 159 Verbindungen). Siehe `datasets/README.md`.
+- Bibliothek (☰ → Library) zeigt ihn als „built in". „Restore original" holt die Originalfassung zurück, eigene Änderungen liegen getrennt in der Bibliothek.
+- Große Graphen starten eingeklappt (ab der dritten Ebene).
+- **Quiz:** Falsche Antworten kommen jetzt teils aus der Nachbarschaft (Geschwister, Verwandte), nicht nur zufällig.
+- **Datencheck** meldet zusätzlich Verbindungen, die in Wahrheit „enthält / Teil von" ausdrücken (zwei Fälle: Anfang und Ende sind schon ineinander verschachtelt, oder der Name klingt danach).
+
 ## Chat-Vorschau (Artefakt)
 
 Die App ist auch als Seite in Claude veröffentlicht, damit man sie während der Testphase ohne GitHub-Download öffnen kann. Dafür gelten Einschränkungen der Vorschau: Rückfragen laufen über einen eigenen Dialog (nicht über `confirm`), Export läuft über die Download-Funktion von Claude oder „Copy JSON", Bilder von Wikimedia und die Bildvorschläge laden dort nicht (Fremdzugriffe sind gesperrt), und das Speichern in eine verknüpfte Datei ist dort nicht verfügbar. Der Fortschritt liegt im Browser-Speicher der Vorschau und kann fehlen. Jede Änderung muss neu veröffentlicht werden.
@@ -42,7 +50,7 @@ Siehe `REVIEW.md` (Befunde, Redesign-Vorschlag, Reihenfolge).
 
 ## Nächste Schritte (Vorschlag)
 
-1. Echte Datensätze erstellen und prüfen (statt Beispielgraph): zuerst das Nervensystem, aufgeteilt in mehrere Dateien.
+1. Nervensystem-Datensatz gegen ein Lehrbuch prüfen und Bilder ergänzen; weitere Themen (Muskeln, Skelett, Herz-Kreislauf) als eigene Dateien.
 2. Phase 2: einheitliche Lernsitzung, Startseite „Heute“, untere Navigation.
 3. Kleine Schemaentscheidungen: optionales `type`, `synonyms` für die Suche.
 4. Phase 3: mehrere Dateien eines großen Themas gemeinsam laden (offene Verweise werden dann aufgelöst).

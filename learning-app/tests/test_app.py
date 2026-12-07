@@ -4,6 +4,10 @@ from playwright.sync_api import sync_playwright
 from pathlib import Path
 URL=(Path(__file__).resolve().parent.parent/'index.html').as_uri()
 errs=[]
+FIXTURE=(Path(__file__).resolve().parent/'fixtures'/'brain_example.json').read_text(encoding='utf-8')
+def fixture(pg):
+    """The small 11-card test graph (the app itself starts with the built-in nervous system)."""
+    pg.evaluate("load(JSON.parse(%s))"%json.dumps(FIXTURE))
 def kv(pg,key):
     return pg.evaluate('kvGet(%s)'%json.dumps(key))   # also acts as a flush barrier for pending saves
 def check(name,cond,extra=''):
@@ -17,7 +21,10 @@ with sync_playwright() as pw:
     pg.on('pageerror',lambda e:logs.append('pageerror: '+str(e)))
     pg.on('console',lambda m:logs.append('console.'+m.type+': '+m.text) if m.type=='error' else None)
     pg.goto(URL); pg.wait_for_selector('html[data-ready]')
-    check('app loads sample',pg.inner_text('#title')=='Brain – Example',pg.inner_text('#title'))
+    check('app starts with the built-in nervous system',pg.inner_text('#title')=='Human Nervous System',pg.inner_text('#title'))
+    check('no sample-loading button in the menu',pg.evaluate("!document.querySelector('[data-m=reset]')"))
+    fixture(pg)
+    check('test graph loaded',pg.inner_text('#title')=='Brain – Example',pg.inner_text('#title'))
     pg.click('#bCards')
     check('cards view shows header',pg.inner_text('#crumbs')=='Flashcards')
     txt=pg.inner_text('#fbox')

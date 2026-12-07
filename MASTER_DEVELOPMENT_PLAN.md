@@ -1021,3 +1021,9 @@ In Colab, reload the latest notebook from GitHub, run normal production initiali
 - Tests: `learning-app/tests/` (drei Playwright-Dateien) laufen durch. Echtes Android-Gerät und echter Wikimedia-Abruf bleiben ungeprüft.
 - Entscheidungen des Nutzers: Android zuerst, iPhone später; Repository darf öffentlich sein; App läuft vorerst lokal auf dem Handy.
 - Nächster Schritt: erster echter Datensatz (Nervensystem) und Phase 2 (Lernsitzung, Startseite).
+
+## 34. Lern-App: Beispiel entfernt, Nervensystem-Datensatz — 2026-12-08
+
+- Beispielgraph und „Load example" entfernt; die App startet mit dem eingebauten Datensatz „Human Nervous System" (488 Strukturen, 159 Verbindungen, Englisch, ohne Bilder). Quelle: `learning-app/datasets/nervous_system/*.txt`, gebaut und geprüft mit `learning-app/datasets/build_dataset.py`.
+- Datencheck erkennt „enthält" als Verbindung. Analyse zu Hierarchie versus Verbindungen: `learning-app/REVIEW.md` Abschnitt 10. Offen für KG2: Validator-Regeln für `part_of`/`has_part`, Agent-Prompt, Abbildung `parent` ↔ `part_of`.
+- Tests: `learning-app/tests/` (vier Dateien) laufen durch. Fachliche Prüfung des Datensatzes gegen ein Lehrbuch steht aus.

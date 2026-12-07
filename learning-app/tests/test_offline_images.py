@@ -6,6 +6,10 @@ URL=(Path(__file__).resolve().parent.parent/'index.html').as_uri()
 PNG=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==')
 CORS={'access-control-allow-origin':'*'}
 fails=[]
+FIXTURE=(Path(__file__).resolve().parent/'fixtures'/'brain_example.json').read_text(encoding='utf-8')
+def fixture(pg):
+    """The small 11-card test graph (the app itself starts with the built-in nervous system)."""
+    pg.evaluate("load(JSON.parse(%s))"%json.dumps(FIXTURE))
 def check(n,c,x=''):
     print(('PASS ' if c else 'FAIL ')+n+(' '+str(x) if x!='' else ''))
     if not c: fails.append(n)
@@ -23,6 +27,7 @@ def run(pw,mode):
     else:
         pg.route('https://commons.wikimedia.org/**',lambda r:r.abort())
     pg.goto(URL); pg.wait_for_selector('html[data-ready]')
+    pg.evaluate('imgLast=null'); fixture(pg)
     pg.wait_for_function("imgLast!==null",timeout=15000)
     st=pg.evaluate("imgLast"); n=count(pg)
     if mode in('direct','api'):
