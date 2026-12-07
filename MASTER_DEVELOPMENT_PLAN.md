@@ -1007,3 +1007,10 @@ In Colab, reload the latest notebook from GitHub, run normal production initiali
 - Test suite: 14 tests passing offline. Live provider calls were not verified from the agent workspace (proxy refused the host).
 
 **Status:** Fixes committed. Colab runtime run of cell 14 and one live bounded search are still pending.
+
+## 32. Richtungswechsel: zwei Anwendungen, Arbeit mit Claude Code — 2026-12-08
+
+- Entscheidung: **Lern-App** und **Wissensdatenbank** sind getrennte Anwendungen. Das Lernen hat Vorrang.
+- Die Lern-App (Nachfolger von PhysioApp 4) liegt in `learning-app/`, Konzept und Stand in `learning-app/KONZEPT.md`.
+- Die Entwicklung läuft vorerst direkt in Claude Code im Repository, nicht mehr über das Colab-Notebook. Das Notebook bleibt unverändert als Archiv.
+- Die Wissensdatenbank (Abschnitte 1 bis 31) ruht, bis die Lern-App steht. Der Nucleus-Pull-Request, der Literatur-Adapter und ein Abfrageskript gehören dazu und warten. Der Fehler in Setup-Zelle 1 (fehlender `tests`-Ordner) ist behoben.

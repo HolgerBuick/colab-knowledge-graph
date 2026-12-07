@@ -1,0 +1,37 @@
+# Lern-App — Konzept und Stand (2026-12-08)
+
+**Ziel:** Eine einzige HTML-Datei zum Lernen von Anatomie und Physiologie (Beispiel: Gehirn). Englische Oberfläche und Inhalte, gut auf dem Handy nutzbar, läuft ohne Internet und ohne Server.
+
+**Abgrenzung:** Die Wissensdatenbank (Knowledge Graph 2.0 mit Quellen, Belegen und Bewertungen) ist eine **andere Anwendung**. Sie bleibt unverändert im Repository und wartet. Die Lern-App braucht davon nichts.
+
+## Dateien
+
+| Datei | Zweck |
+|---|---|
+| `index.html` | Arbeitsversion der Lern-App |
+| `PhysioApp4_original.html` | unveränderter Ausgangsstand, nur zum Vergleich |
+
+## Was die App schon konnte (aus PhysioApp 4)
+
+Baum mit Auf- und Zuklappen, Pfadleiste, Detailseiten (Teil von, Besteht aus, Herkunft, Funktion, Verbindungen), Suche, Multiple-Choice-Quiz aus dem Graphen (Umfang: ganzer Graph, Zweig oder einzelner Knoten), Bildvorschläge von Wikimedia Commons, Bibliothek im Browser, JSON laden und exportieren, direktes Speichern in eine verknüpfte Datei (nur Chrome/Edge am Computer), Zurück-Knopf, Dunkelmodus.
+
+## Neu seit 2026-12-08
+
+- **Karteikarten** (🃏): eine Karte pro Struktur und pro Verbindung. Vorderseite: Name. Rückseite: Funktion, Herkunft, Bestandteile, Verbindungen. Umfang wie beim Quiz wählbar.
+- **Wiederholung nach Boxen** (Leitner): „Didn't know" setzt eine Karte in Box 1 und fragt sie in derselben Sitzung nochmal. „Knew it" schiebt sie eine Box weiter. Wiederholt wird nach 0, 1, 3, 7 und 21 Tagen (Box 1 bis 5). Eine Sitzung hat höchstens 20 Karten, fällige Wiederholungen vor neuen.
+- **Gespeicherter Fortschritt** (📈 im Menü): pro Graph im Browser gespeichert. Anzeige der Karten je Box und der Quiz-Trefferquote. Zurücksetzen möglich.
+
+Getestet im Browser (Chromium, Handygröße): Karten durchspielen, Fortschritt nach Neuladen, Quiz-Ergebnis speichern, Umfangsauswahl, Zurücksetzen.
+
+## Bekannte Grenzen
+
+- Der Fortschritt liegt im Browser dieses Geräts. Er wandert nicht mit auf ein anderes Gerät und steht nicht in der exportierten JSON-Datei.
+- Karten werden aus dem Graphen erzeugt. Eine Struktur ohne Funktion, Herkunft, Bestandteile und Verbindungen bekommt keine Karte.
+- Die Bildvorschläge brauchen Internet.
+
+## Nächste Schritte (Vorschlag)
+
+1. Echte Datensätze erstellen und prüfen (statt Beispielgraph): zuerst das Nervensystem, aufgeteilt in mehrere Dateien.
+2. Fortschritt exportieren und importieren, damit er zwischen Geräten wandern kann.
+3. Kleine Schemaentscheidungen: optionales `type`, `synonyms` für die Suche.
+4. Mehrere Dateien eines großen Themas gemeinsam laden, ohne Verbindungen zu verlieren.

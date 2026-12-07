@@ -60,6 +60,13 @@ button.d{color:var(--dng)}
 .sgb span{display:block;padding:5px 8px;font-size:12px;line-height:1.3;color:var(--mut)}
 .sgb:hover span{color:var(--ac)}
 #zimg{display:block;max-width:100%;max-height:70vh;margin:0 auto;background:#fff;border-radius:8px;cursor:zoom-out}
+.fc{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-top:12px;min-height:150px}
+.fc h2{margin:0 0 8px}
+.fb{border-top:1px dashed var(--bd);margin-top:14px;padding-top:2px}
+.rt{display:flex;gap:10px;margin-top:14px}.rt button{flex:1;min-height:54px;font-weight:600}
+.rt .no{background:var(--bad);border-color:var(--badb)}.rt .yes{background:var(--ok);border-color:var(--okb)}
+.pb{display:flex;align-items:center;gap:10px;margin:7px 0}.pb span{width:96px;flex:none;font-size:13px;color:var(--mut)}
+.pb i{display:block;height:14px;border-radius:7px;background:var(--ac);min-width:2px}.pb em{font-style:normal;font-size:13px}
 #qbox{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-top:22px}
 #qbox h3{margin:0}
 .qh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
@@ -95,7 +102,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 <div id="panes">
   <section id="pOutline">
     <div class="ph"><h1 id="title">Knowledge graph</h1><div class="b">
-      <button id="sv" style="display:none" aria-label="Auto-save status"></button><button id="bOpen" title="Expand all" aria-label="Expand all">⊞</button><button id="bShut" title="Collapse all" aria-label="Collapse all">⊟</button><button id="bRand" title="Quiz (whole graph)" aria-label="Quiz (whole graph)">🎲</button>
+      <button id="sv" style="display:none" aria-label="Auto-save status"></button><button id="bOpen" title="Expand all" aria-label="Expand all">⊞</button><button id="bShut" title="Collapse all" aria-label="Collapse all">⊟</button><button id="bRand" title="Quiz (whole graph)" aria-label="Quiz (whole graph)">🎲</button><button id="bCards" title="Flashcards" aria-label="Flashcards">🃏</button>
     </div></div>
     <div id="tree"></div>
   </section>
@@ -106,7 +113,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 
 <div id="toast" role="status"></div>
 <dialog id="dMenu"><h3>Menu</h3><div class="menu">
-  <button data-m="lib">📚 Library</button><button data-m="data">📂 Load data</button><button data-m="prompt">✨ AI prompt generator</button><button data-m="exp">⬇ Export JSON</button><button data-m="link" id="mLink">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" style="display:none">✖ Unlink file</button>
+  <button data-m="cards">🃏 Flashcards</button><button data-m="prog">📈 Progress</button><button data-m="lib">📚 Library</button><button data-m="data">📂 Load data</button><button data-m="prompt">✨ AI prompt generator</button><button data-m="exp">⬇ Export JSON</button><button data-m="link" id="mLink">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" style="display:none">✖ Unlink file</button>
   <button data-m="addN">＋ Add structure</button><button data-m="addE">＋ Add connection</button><button data-m="reset">↺ Load example</button>
 </div><div class="row"><button data-close>Close</button></div></dialog>
 
@@ -374,10 +381,110 @@ document.addEventListener('change',e=>{
 function answer(btn){
   if(!curQ||curQ.done)return;curQ.done=true;
   const i=+btn.dataset.opt;score.total++;if(i===curQ.ok)score.right++;
+  {const pq=P().quiz;pq.total++;if(i===curQ.ok)pq.right++;saveProg()}
   document.querySelectorAll('.qo').forEach(b=>{b.disabled=true;if(+b.dataset.opt===curQ.ok)b.classList.add('ok')});
   if(i!==curQ.ok)btn.classList.add('no');
   $('#qs').textContent=scoreText();
 }
+
+/* ---------- Progress & flashcards ---------- */
+let prog={};
+try{prog=JSON.parse(localStorage.getItem('wg_prog')||'{}')}catch(e){}
+const saveProg=()=>{try{localStorage.setItem('wg_prog',JSON.stringify(prog))}catch(e){}};
+const P=()=>{const o=(prog[curTitle]??={});o.cards??={};o.quiz??={right:0,total:0};return o};
+const DAY=864e5,GAP=[0,0,1,3,7,21]; /* days until a card is due again, by box 1..5 */
+let cardScope='all',cs=null;
+try{cardScope=localStorage.getItem('wg_cscope')||'all'}catch(e){}
+const cardScopeNow=()=>(selId&&N[selId])?cardScope:'all';
+const csec=(t,h)=>`<div class="sec"><b>${t}</b>${h}</div>`;
+function cardList(scope){
+  let ids;
+  if(scope==='node')ids=[selId];
+  else if(scope==='branch'){ids=[];const st=[selId];while(st.length){const i=st.pop();ids.push(i);(kids[i]||[]).forEach(k=>st.push(k))}}
+  else ids=data.nodes.map(n=>n.id);
+  const set=new Set(ids),out=ids.map(id=>({key:'n:'+id,kind:'n',id}));
+  data.edges.forEach(e=>{if(scope==='all'||set.has(e.from)||set.has(e.to))out.push({key:'e:'+e.id,kind:'e',id:e.id})});
+  return out.filter(c=>cardBack(c));
+}
+function cardFront(c){
+  if(c.kind==='n'){const n=N[c.id];return `<h2>${esc(n.name)}</h2><span class="tag">${n.parent?'Part of '+esc(N[n.parent].name):'Top-level structure'}</span>`}
+  const e=E[c.id];return `<h2>${esc(e.name)}</h2><span class="tag">Connection / pathway</span>`;
+}
+function cardBack(c){
+  const out=[];
+  if(c.kind==='n'){
+    const n=N[c.id];if(!n)return '';
+    const ks=kids[c.id]||[],cons=data.edges.filter(e=>e.from===c.id||e.to===c.id);
+    if(n.function)out.push(csec('Function',esc(n.function)));
+    if(n.etymology)out.push(csec('Etymology',esc(n.etymology)));
+    if(ks.length)out.push(csec('Consists of',ks.slice(0,12).map(k=>esc(N[k].name)).join(', ')+(ks.length>12?' …':'')));
+    if(cons.length)out.push(csec('Connections',cons.slice(0,8).map(e=>esc(e.name)+' ('+(e.from===c.id?'→ '+esc(N[e.to].name):'← '+esc(N[e.from].name))+')').join('; ')));
+  }else{
+    const e=E[c.id];if(!e)return '';
+    out.push(csec('Connects',esc(N[e.from].name)+' → '+esc(N[e.to].name)));
+    if(e.function)out.push(csec('Function',esc(e.function)));
+    if(e.etymology)out.push(csec('Etymology',esc(e.etymology)));
+  }
+  /* nodes without any detail get no card; connections always have at least their endpoints */
+  return c.kind==='n'&&!out.length?'':out.join('');
+}
+function showCards(){
+  selE=null;ed=null;
+  $('#crumbs').textContent='Flashcards';
+  $('#detail').innerHTML='<h2>Flashcards</h2><div id="fbox"></div>';
+  startCards();goTab('d');$('#pDetail').scrollTop=0;
+  lastDetail={k:'f'};pushView(lastDetail);
+}
+function startCards(){
+  const all=cardList(cardScopeNow()),now=Date.now(),pc=P().cards;
+  const due=all.filter(c=>!pc[c.key]||pc[c.key].due<=now);
+  const queue=[...shuffle(due.filter(c=>pc[c.key])),...shuffle(due.filter(c=>!pc[c.key]))].slice(0,20);
+  cs={queue,total:queue.length,known:0,shown:false,all:all.length,due:due.length};
+  drawCard();
+}
+function drawCard(){
+  const box=$('#fbox');if(!box)return;
+  const has=!!(selId&&N[selId]),sc=cardScopeNow();
+  const o=[['all','Whole graph']];if(has)o.push(['branch','This item + substructures'],['node','This item only']);
+  const head=`<div class="qh"><span class="hint">${cs.all} cards · ${cs.due} due</span><select id="cscope" aria-label="Flashcard scope">${o.map(([k,t])=>`<option value="${k}"${k===sc?' selected':''}>${t}</option>`).join('')}</select></div>`;
+  if(!cs.all){box.innerHTML=head+'<p class="hint">No cards in this scope yet. Cards need a function, etymology, substructures or connections.</p>';return}
+  if(!cs.queue.length){
+    box.innerHTML=head+`<div class="fc"><h2>${cs.total?'Session complete ✓':'Nothing due ✓'}</h2><p class="hint">${cs.total?`You reviewed ${cs.total} card${cs.total>1?'s':''}.`:'All cards in this scope are scheduled for later.'} Cards you know return after longer breaks.</p><div class="row"><button class="p" data-act="crestart">Study again</button><button data-act="cprog">📈 Progress</button></div></div>`;
+    return;
+  }
+  const c=cs.queue[0];
+  box.innerHTML=head+`<div class="fc">${cardFront(c)}${cs.shown?`<div class="fb">${cardBack(c)}</div>`:''}</div>`+
+    (cs.shown?`<div class="rt"><button class="no" data-act="cbad">✗ Didn't know</button><button class="yes" data-act="cgood">✓ Knew it</button></div>`
+             :`<div class="rt"><button class="p" data-act="cflip">Show answer</button></div>`)+
+    `<p class="hint" style="text-align:center">${cs.queue.length} left in this session</p>`;
+}
+function rateCard(ok){
+  if(!cs||!cs.queue.length)return;
+  const c=cs.queue.shift(),pc=P().cards,s=pc[c.key]||{b:0,due:0,seen:0};
+  s.seen++;s.b=ok?(s.b===0?2:Math.min(5,s.b+1)):1;s.due=Date.now()+GAP[s.b]*DAY;
+  pc[c.key]=s;saveProg();
+  if(!ok)cs.queue.push(c);else cs.known++;
+  cs.shown=false;drawCard();
+}
+function showProgress(){
+  selE=null;ed=null;
+  const all=cardList('all'),pc=P().cards,now=Date.now(),qz=P().quiz;
+  const cnt=[0,0,0,0,0,0];let due=0;
+  all.forEach(c=>{const s=pc[c.key];cnt[s?s.b:0]++;if(!s||s.due<=now)due++});
+  const lbl=['New','Box 1 · learning','Box 2','Box 3','Box 4','Box 5 · mastered'],max=Math.max(1,...cnt);
+  $('#crumbs').textContent='Progress';
+  $('#detail').innerHTML=`<h2>Progress</h2><p class="hint">${esc(curTitle)}: ${all.length} flashcards, ${due} due now.</p>`+
+    `<div class="sec"><b>Flashcards</b>${cnt.map((n,i)=>`<div class="pb"><span>${lbl[i]}</span><i style="width:${Math.round(n/max*60)}%"></i><em>${n}</em></div>`).join('')}</div>`+
+    `<div class="sec"><b>Quiz</b>${qz.total?`${qz.right} of ${qz.total} answers correct (${Math.round(qz.right/qz.total*100)}%)`:'<span class="hint">No quiz answers yet.</span>'}</div>`+
+    `<div class="row"><button class="p" data-act="cstart">🃏 Study flashcards</button><button class="d" data-act="preset">Reset progress</button></div>`;
+  goTab('d');$('#pDetail').scrollTop=0;
+  lastDetail={k:'p'};pushView(lastDetail);
+}
+document.addEventListener('change',e=>{
+  if(e.target.id!=='cscope')return;
+  cardScope=e.target.value;try{localStorage.setItem('wg_cscope',cardScope)}catch(err){}
+  startCards();
+});
 
 /* ---------- Editing ---------- */
 const fld=(l,id,v,ta)=>`<div class="sec"><b>${l}</b>${ta?`<textarea id="${id}" style="min-height:80px;font:inherit;font-size:16px">${esc(v)}</textarea>`:`<input id="${id}" value="${esc(v)}">`}</div>`;
@@ -438,7 +545,10 @@ const ACT={
   'edit-e':()=>editEdge(E[selE]),
   'save-n':saveNode,'save-e':saveEdge,'del-n':delNode,'del-e':delEdge,
   cancel:()=>{ed=null;selE?showEdge(selE):selId?showNode(selId):clearDetail()},
-  next:nextQ,sug:openSug
+  next:nextQ,sug:openSug,
+  cflip:()=>{if(cs){cs.shown=true;drawCard()}},cgood:()=>rateCard(true),cbad:()=>rateCard(false),
+  crestart:()=>startCards(),cstart:showCards,cprog:showProgress,
+  preset:()=>{if(confirm('Reset all flashcard and quiz progress for "'+curTitle+'"?')){delete prog[curTitle];saveProg();showProgress()}}
 };
 
 /* ---------- Search ---------- */
@@ -554,6 +664,7 @@ const MENU={
   lib:openLib,
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();dlg.prompt.showModal()},
+  cards:showCards,prog:showProgress,
   exp:exportJSON,link:linkFile,unlink:unlinkFile,
   addN:()=>editNode({id:uid(),name:'',parent:selId,etymology:'',function:''},true),
   addE:()=>editEdge({id:uid(),from:selId,to:'',name:'',etymology:'',function:''},true),
@@ -563,6 +674,7 @@ $('#bMenu').onclick=()=>dlg.menu.showModal();
 $('#bOpen').onclick=()=>{collapsed.clear();renderTree()};
 $('#bShut').onclick=()=>{collapsed=new Set(Object.keys(kids));renderTree()};
 $('#bRand').onclick=()=>{quizScope='all';showQuiz()};
+$('#bCards').onclick=showCards;
 
 /* broken-image fallback (error events don't bubble, so capture) */
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.closest('.fg'))i.closest('.fg').classList.add('bad')},true);
@@ -625,6 +737,8 @@ function restoreView(v){
     if(v&&v.k==='n'&&N[v.id])selectNode(v.id);
     else if(v&&v.k==='e'&&E[v.id])showEdge(v.id);
     else if(v&&v.k==='q')showQuiz();
+    else if(v&&v.k==='f')showCards();
+    else if(v&&v.k==='p')showProgress();
     else{goTab('o');curView={k:'o'};return}
     curView=v;
   }finally{restoring=false}
