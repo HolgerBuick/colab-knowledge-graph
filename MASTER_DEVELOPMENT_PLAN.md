@@ -1154,3 +1154,8 @@ Karteikarten von Strukturen mit Bild zeigen in etwa jeder zweiten Runde das Bild
 ## 52. Rückgängig-Knopf beim Lernen (2026-12-08)
 
 **Anlass:** Holger bat um Verbesserungsvorschläge. Ein Fehltipp auf dem Handy (Again statt Good) verfälscht sonst den Lernplan. **Geändert:** „↶ Undo last answer“ in der Lernsitzung und im Karteikarten-Modus (eine Stufe zurück: Karte, Tageszähler, Quiz-Statistik und Warteschlange werden wiederhergestellt). Test in `test_srs.py`. **Weitere Vorschläge (nicht gebaut):** Tagesziel und Serie, „Vorlernen“ wenn nichts fällig ist, Suchfeld und Filter im Baum, Einklapp-Abschnitte auf der Detailseite, Dunkelmodus, eigene Notizen je Struktur, Eselsbrücken-Feld, Bilder-Beschriftungsaufgaben, Fortschritts-Verlauf (Kalender).
+
+
+## 53. Extras-Paket (2026-12-08)
+
+Auf Holgers Wunsch („Mach einfach alles“) umgesetzt: Gliederungsfilter, eigene Notizen/Eselsbrücken, Theme Auto/Hell/Dunkel, Tagesziel und Serie, Lernkalender (28 Tage), „Study ahead“ wenn nichts fällig ist, einklappbare Abschnitte auf den Detailseiten (Edit zugeklappt). Dazu Undo (Commit 71f576d). Test `test_extras.py`; alle 14 Testdateien grün. Offen: Bedienung auf dem echten Handy, Verlauf (`hist`) wird nicht exportiert/importiert (nur lokal).

@@ -76,7 +76,7 @@ with sync_playwright() as pw:
     check('reset clears',kv(pg,'prog').get('Brain – Example') is None)
     # delete a node through the in-page dialog (cancel first, then confirm)
     pg.click('[data-tab=o]'); pg.click('#tree [data-go=lgn]')
-    pg.click('[data-act=edit-n]'); pg.click('[data-act=del-n]')
+    pg.click('.dsec.ed>summary'); pg.click('[data-act=edit-n]'); pg.click('[data-act=del-n]')
     check('delete asks first',pg.is_visible('#dAsk'))
     pg.click('#askNo')
     check('cancel keeps node',pg.evaluate("data.nodes.some(n=>n.id==='lgn')"))

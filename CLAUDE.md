@@ -33,6 +33,7 @@ Stand: 2026-12-08 (nach Umbau der Bibliothek; Commit siehe `git log`).
 - **Studienliste verwalten (2026-12-08, §45):** Seite „★ My study list“ (`showStudy`, ☰-Menü, Knopf „List“ in der Auswahlleiste): zeigt alle gewählten Strukturen in Baumreihenfolge, ✕ entfernt genau eine Struktur (`data-unstudy`), „Learn this list“, „Choose in outline“, „Clear list“. Stern-Knopf ★ im Gliederungskopf (`#bStar`, `treeOnly`, `treeVis`) zeigt den Baum nur mit der Liste und den Wegen dorthin. Ansicht `k:'s'` für die Zurück-Taste. Test: `test_study_manage.py`.
 - **Übersicht (2026-12-08, §47):** Menü ☰ ist in Gruppen gegliedert (Learn, Datasets, Edit, Backup, Images and tools; zweispaltig, Klassen `.mh`/`.mg`); neuer Eintrag „Quiz“. Gliederungsbereich: Titelzeile, darunter Werkzeugzeile `.tools` (☑ Choose, ★ List, 🃏, 🎲, ⊞, ⊟); im Baum zeigt ein Zahlenkreis `.cnt` die Zahl der Unterstrukturen (`descN`). Tests klicken weiter `#bCards`, `#bRand`, `#bSel`, `#bStar` und `[data-m=…]` (Menüpunkte nie hinter einem Einklapp-Element verstecken).
 - **Detailseite (2026-12-08, §50):** Reihenfolge der Strukturseite: Titel + „Part of“ (Link zur Elternstruktur, Pfad steht oben), Lernknöpfe, **Function**, Etymology (nur wenn vorhanden), Bilder, „Consists of“ als Chips (`.chips`), Verbindungen, **Edit-Gruppe ganz unten**, Quiz. Verbindungsseite entsprechend: Connects, Function, Etymology, Bilder, Weg, Edit.
+- **Extras (2026-12-08, §53):** Gliederungsfilter (`#tq` Text, `#tf` Auswahl: ohne Funktion/Etymologie/Bild, mit Bild/Notiz; `treeQ`, `treeF`, `FILTERS`, in `renderTree`); eigene Notiz `note` an Strukturen/Verbindungen (Edit-Formular `f_note`, Detailseite, Kartenrückseite „My note“); Theme Auto/Hell/Dunkel (`cycleTheme`, `localStorage wg_theme`, `html[data-theme]`, Menü `#mTheme`); Verlauf `hist` (kv-Schlüssel `hist`, `dayKey`, `todayCount`, `streakDays`, `histBump` in `gradeCard`, Undo stellt ihn zurück): Tagesziel `srs.goal` (Standard 20) und Serie auf Today, Kalender „Last 28 days“ in Progress; „⏩ Study ahead“ (`buildAhead`, `learnAhead`, `deckInfo.ahead`, `data-ahead`) wenn nichts fällig ist; Detailseiten mit einklappbaren `<details class="dsec">` (Edit ist **zugeklappt**: Tests klicken zuerst `.dsec.ed>summary`). Test: `test_extras.py`.
 - `html[data-ready]` wird gesetzt, wenn der Start fertig ist (Tests warten darauf).
 
 ## 4. Datenmodell und Regeln (wichtig, hier gab es Fehler)
@@ -68,6 +69,7 @@ python3 learning-app/tests/test_srs.py
 python3 learning-app/tests/test_learn_images.py
 python3 learning-app/tests/test_image_sources.py
 python3 learning-app/tests/test_study_manage.py
+python3 learning-app/tests/test_extras.py
 python3 learning-app/datasets/build_dataset.py
 python3 learning-app/datasets/build_catalog.py   # Katalog index.json nach jedem Datensatz-Neubau
 python3 learning-app/stamp_sw.py                 # nach JEDER Aenderung an index.html/Manifest/Symbolen
@@ -102,6 +104,6 @@ Vorschlag in dieser Reihenfolge:
 ## 9. Start einer neuen Sitzung
 
 1. `git pull`, diese Datei lesen, bei Bedarf `learning-app/KONZEPT.md` und `learning-app/REVIEW.md`.
-2. Alle dreizehn Testdateien (Abschnitt 6) laufen lassen, um den Ausgangszustand zu bestätigen. Falls Playwright fehlt: `pip install playwright`, dann den passenden Browser verlinken (`ln -s /opt/pw-browsers/chromium_headless_shell-1243 /opt/pw-browsers/chromium_headless_shell-<Nummer aus der Fehlermeldung>`). Ein Test (`test_offline_images`) bleibt beim ersten Lauf manchmal hängen; einfach wiederholen. In Tests vor `reload` kurz warten (`wait_for_timeout(500)`), weil das Schließen eines Dialogs asynchron `history.back()` ausführt.
+2. Alle vierzehn Testdateien (Abschnitt 6) laufen lassen, um den Ausgangszustand zu bestätigen. Falls Playwright fehlt: `pip install playwright`, dann den passenden Browser verlinken (`ln -s /opt/pw-browsers/chromium_headless_shell-1243 /opt/pw-browsers/chromium_headless_shell-<Nummer aus der Fehlermeldung>`). Ein Test (`test_offline_images`) bleibt beim ersten Lauf manchmal hängen; einfach wiederholen. In Tests vor `reload` kurz warten (`wait_for_timeout(500)`), weil das Schließen eines Dialogs asynchron `history.back()` ausführt.
 3. Holger kurz sagen, was als Nächstes ansteht, und direkt anfangen; nur bei echten Weggabelungen fragen.
 4. Am Ende Masterplan um einen kurzen Abschnitt ergänzen (Datum, was geändert, was offen).

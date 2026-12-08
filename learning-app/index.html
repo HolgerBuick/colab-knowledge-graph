@@ -12,6 +12,8 @@
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--ac:#4f6bed;--acx:#fff;--acl:#eef2ff;--bd:#e5e7eb;--ok:#dcfce7;--okb:#22c55e;--bad:#fee2e2;--badb:#ef4444;--dng:#b91c1c}
 @media(prefers-color-scheme:dark){:root{--bg:#111318;--card:#1b1e26;--tx:#e5e7eb;--mut:#9ca3af;--ac:#8097ff;--acx:#0b1020;--acl:#262c48;--bd:#2d323d;--ok:#12351f;--bad:#401a1a;--dng:#f87171}}
+html[data-theme=dark]{--bg:#111318;--card:#1b1e26;--tx:#e5e7eb;--mut:#9ca3af;--ac:#8097ff;--acx:#0b1020;--acl:#262c48;--bd:#2d323d;--ok:#12351f;--bad:#401a1a;--dng:#f87171}
+html[data-theme=light]{--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--ac:#4f6bed;--acx:#fff;--acl:#eef2ff;--bd:#e5e7eb;--ok:#dcfce7;--bad:#fee2e2;--dng:#b91c1c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
 body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--bg)}
@@ -51,6 +53,12 @@ button.d{color:var(--dng)}
 .lk{color:var(--ac);cursor:pointer;font-weight:500;display:inline-block;padding:2px 0}.lk:hover{text-decoration:underline}
 #detail ul{margin:0;padding-left:20px}#detail li{margin:3px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips .lk{padding:6px 12px;border:1px solid var(--bd);border-radius:99px;background:var(--card)}
+.tfilter{display:flex;gap:6px;padding:6px 12px;border-bottom:1px solid var(--bd)}.tfilter input{flex:1;min-width:0;padding:6px 10px;font-size:14px}.tfilter select{width:auto;max-width:48%;padding:6px 8px;font-size:14px}
+#tcount{padding:2px 14px;font-size:12px}#tcount:empty{display:none}
+.goal{margin:6px 0 10px}.goal .bar{margin-bottom:4px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:320px}.cal i{aspect-ratio:1;border-radius:5px;background:var(--bd);display:block}.cal i.l1{background:#9db4ff}.cal i.l2{background:#6b87f5}.cal i.l3{background:var(--ac)}
+.dsec{margin-top:16px}.dsec>summary{cursor:pointer;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:6px;padding:4px 0}
+.sec.note{background:var(--acl);border-radius:10px;padding:8px 12px}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .fg{position:relative;margin:0;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--card)}
 .qfig{margin:0 0 10px}.qfig img{height:200px}
@@ -144,6 +152,8 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
     <div class="tools" role="toolbar" aria-label="Outline tools">
       <button id="bSel" title="Choose what to learn" aria-label="Choose what to learn">☑ Choose</button><button id="bStar" title="Show only my study list" aria-label="Show only my study list">★ List</button><button id="bCards" title="Flashcards" aria-label="Flashcards">🃏</button><button id="bRand" title="Quiz (whole graph)" aria-label="Quiz (whole graph)">🎲</button><span class="sp"></span><button id="bOpen" title="Expand all" aria-label="Expand all">⊞</button><button id="bShut" title="Collapse all" aria-label="Collapse all">⊟</button>
     </div>
+    <div class="tfilter"><input id="tq" type="search" placeholder="Filter the outline…" autocomplete="off" aria-label="Filter the outline"><select id="tf" aria-label="Show only"><option value="">All structures</option><option value="nofn">Without function text</option><option value="noety">Without etymology</option><option value="noimg">Without image</option><option value="img">With image</option><option value="note">With my note</option></select></div>
+    <div id="tcount" class="hint"></div>
     <div id="tree"></div>
     <div id="selbar"><span id="selTx"></span><button data-act="studymgr">List</button><button data-act="selall">All</button><button data-act="selnone">None</button><button class="p" data-act="seldone">Done</button></div>
   </section>
@@ -169,7 +179,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
     <button data-m="link" id="mLink" class="full">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" class="full" style="display:none">✖ Unlink file</button></div>
   <div class="mh">Images and tools</div><div class="mg">
     <button data-m="img" id="mImg">🖼 Offline images</button><button data-m="imgclear">🗑 Clear images</button>
-    <button data-m="chk">🩺 Data check</button><button data-m="inst" id="mInst" style="display:none">📲 Install app</button>
+    <button data-m="chk">🩺 Data check</button><button data-m="theme" id="mTheme">🌓 Theme: Auto</button><button data-m="inst" id="mInst" style="display:none">📲 Install app</button>
     <button data-m="upd">🔄 Check for updates</button><button data-m="fresh">♻ Reload app files</button></div>
 </div><div class="row"><button data-close>Close</button></div></dialog>
 
@@ -202,6 +212,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 
 <dialog id="dSrs"><h3>Study settings</h3>
   <p class="hint" style="margin-top:0">Spaced repetition as in Anki: new cards pass learning steps, then the gaps between reviews grow each time you answer Good. Again sends a card back to relearning.</p>
+  <label>Daily goal (answers per day)</label><input id="s_goal" type="number" min="1" max="9999" inputmode="numeric">
   <label>New cards per day</label><input id="s_new" type="number" min="0" max="9999" inputmode="numeric">
   <label>Maximum reviews per day</label><input id="s_rev" type="number" min="0" max="9999" inputmode="numeric">
   <label>Learning steps in minutes (separated by spaces)</label><input id="s_steps" inputmode="text">
@@ -295,7 +306,7 @@ const kvGet=async k=>{try{const d=await kvOpen();return await new Promise((res,r
 function sanitizeSrs(o){
   const s={...SRS_DEF},n=(v,lo,hi,d)=>Number.isFinite(+v)&&+v>=lo&&+v<=hi?+v:d,list=(a,d)=>Array.isArray(a)&&a.length&&a.every(x=>Number.isFinite(+x)&&+x>0&&+x<=1440)?a.map(Number):d;
   if(o&&typeof o==='object'){
-    s.newPerDay=Math.round(n(o.newPerDay,0,9999,s.newPerDay));s.revPerDay=Math.round(n(o.revPerDay,0,9999,s.revPerDay));
+    s.goal=Math.round(n(o.goal,1,9999,s.goal));s.newPerDay=Math.round(n(o.newPerDay,0,9999,s.newPerDay));s.revPerDay=Math.round(n(o.revPerDay,0,9999,s.revPerDay));
     s.steps=list(o.steps,s.steps);s.relearn=list(o.relearn,s.relearn);
     s.grad=Math.round(n(o.grad,1,365,s.grad));s.easyIvl=Math.round(n(o.easyIvl,1,365,s.easyIvl));s.ease=n(o.ease,1.3,4,s.ease);
   }
@@ -323,7 +334,7 @@ async function initStore(){
   lib={};
   for(const k of Object.keys(all))if(k.startsWith('g:')&&all[k]&&all[k].data&&Array.isArray(all[k].data.nodes))lib[k.slice(2)]=all[k];
   prog=all.prog||{};last=all.last||'';lastExport=all.lastExport||0;
-  srs=sanitizeSrs(all.srs);
+  srs=sanitizeSrs(all.srs);hist=(all.hist&&typeof all.hist==='object')?all.hist:{};
   firstUse=all.firstUse||Date.now();if(!all.firstUse)await kvSet('firstUse',firstUse);
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 }
@@ -346,7 +357,7 @@ function validate(d){
     if(!n.id||!n.name)throw new Error('Node #'+(i+1)+' needs "id" and "name".');
     n.id=String(n.id);if(m[n.id])throw new Error('Duplicate node id: '+n.id);
     m[n.id]=n;n.name=String(n.name);n.parent=n.parent?String(n.parent):null;
-    n.etymology=n.etymology||'';n.function=n.function||'';n.images=normImgs(n.images??n.image);
+    n.etymology=n.etymology||'';n.function=n.function||'';n.note=String(n.note||'');n.images=normImgs(n.images??n.image);
   });
   /* Parents and connection ends that name structures not in this file are KEPT (they may live in another dataset). */
   d.nodes.forEach(n=>{if(n.parent===n.id){notes.push('"'+n.name+'" was its own parent and was moved to the top level.');n.parent=null}});
@@ -357,7 +368,7 @@ function validate(d){
   d.edges.forEach(e=>{
     e.from=String(e.from);e.to=String(e.to);
     e.id=(e.id&&!ids.has(String(e.id)))?String(e.id):uid();ids.add(e.id);
-    e.name=String(e.name||'Connection');e.etymology=e.etymology||'';e.function=e.function||'';e.images=normImgs(e.images??e.image);
+    e.name=String(e.name||'Connection');e.etymology=e.etymology||'';e.function=e.function||'';e.note=String(e.note||'');e.images=normImgs(e.images??e.image);
   });
   return notes;
 }
@@ -415,7 +426,8 @@ function gallery(o){
 }
 const descMemo=new Map();
 const descN=id=>{let v=descMemo.get(id);if(v===undefined){v=0;(kids[id]||[]).forEach(k=>{v+=1+descN(k)});descMemo.set(id,v)}return v};
-let rowSet=new Set(),treeVis=null;   /* treeVis: when set, the outline shows only the study list and the path to it */
+let rowSet=new Set(),treeVis=null,treeQ='',treeF='';
+const FILTERS={nofn:n=>!n.function,noety:n=>!n.etymology,noimg:n=>!(n.images||[]).length,img:n=>(n.images||[]).length>0,note:n=>!!n.note};   /* treeVis: when set, the outline shows only the study list and the path to it */
 function treeRow(id){
   const n=N[id],k=(kids[id]||[]).filter(x=>!treeVis||treeVis.has(x)),open=treeVis?true:!collapsed.has(id);
   const st=rowSet,me=st.has(id),sub=selMode&&k.length?branchIds(id).slice(1):[],sOn=sub.filter(i=>st.has(i)).length;
@@ -429,8 +441,13 @@ function renderTree(){
   const t=$('#tree'),st=t.scrollTop;
   rowSet=curTitle?studySet():new Set();
   treeVis=null;
-  if(treeOnly&&rowSet.size){treeVis=new Set();rowSet.forEach(id=>{for(let i=id;i&&N[i]&&!treeVis.has(i);i=N[i].parent)treeVis.add(i)})}
-  else if(treeOnly){treeOnly=false}
+  if(treeOnly&&!rowSet.size)treeOnly=false;
+  const qq=treeQ.trim().toLowerCase(),ff=FILTERS[treeF];
+  if(curTitle&&(treeOnly||qq||ff)){
+    const hit=data.nodes.filter(n=>(!treeOnly||rowSet.has(n.id))&&(!qq||n.name.toLowerCase().includes(qq))&&(!ff||ff(n)));
+    treeVis=new Set();hit.forEach(n=>{for(let i=n.id;i&&N[i]&&!treeVis.has(i);i=N[i].parent)treeVis.add(i)});
+    $('#tcount').textContent=hit.length+' of '+data.nodes.length+' structures shown';
+  }else $('#tcount').textContent='';
   $('#bStar').classList.toggle('on',!!treeVis);
   t.innerHTML=!curTitle?'<div class="pad"><h2 style="margin-top:8px">No dataset yet</h2><p class="hint">Import a dataset file (.json) to start learning. You can choose several files at once.</p><div class="row"><button class="p" data-wcat>🌐 Dataset catalog</button><button data-wel>📂 Import file(s)</button></div></div>':data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">No structures yet. Use ☰ → Add structure.</p>';
   t.scrollTop=st;
@@ -461,15 +478,16 @@ function showNode(id){
   const chain=[];for(let c=n;c;c=c.parent?N[c.parent]:null)chain.unshift(c);
   $('#crumbs').innerHTML=chain.map(c=>link(c.id,c.name)).join(' › ');
   const ks=kids[id]||[],cons=data.edges.filter(e=>e.from===id||e.to===id);
-  const sub=ks.length?`<div class="sec"><b>Consists of (${ks.length})</b><div class="chips">${ks.map(k=>link(k,N[k].name)).join('')}</div></div>`:'';
+  const sub=ks.length?`<details class="dsec" open><summary>Consists of (${ks.length})</summary><div class="chips">${ks.map(k=>link(k,N[k].name)).join('')}</div></details>`:'';
   $('#detail').innerHTML=`<h2>${esc(n.name)}</h2>${n.parent&&N[n.parent]?`<span class="hint">Part of</span> ${plink(n.parent)}`:'<span class="tag">Top-level structure</span>'}
 <div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Learn this</button><button data-act="study-toggle">${studySet().has(id)?'★ In study list · remove':'☆ Add to study list'}</button>${(kids[id]||[]).length?`<button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'− Remove with substructures':'＋ Add with substructures ('+(branchIds(id).length-1)+')'}</button>`:''}</div>
 <div class="sec"><b>Function &amp; description</b>${n.function?esc(n.function):'<span class="hint">Nothing written yet.</span>'}</div>
+${n.note?`<div class="sec note"><b>My note</b>${esc(n.note)}</div>`:''}
 ${n.etymology?`<div class="sec"><b>Etymology</b>${esc(n.etymology)}</div>`:''}
 ${gallery(n)}
 ${sub}
-<div class="sec"><b>Connections &amp; pathways</b>${cons.length?connRows(cons.filter(e=>e.from===id),'out','Leads to')+connRows(cons.filter(e=>e.to===id&&e.from!==id),'in','Comes from'):'<span class="hint">—</span>'}<div class="hint" style="margin-top:6px">${cons.length?'Tap a name to go there. ⓘ shows the connection itself.':''}</div></div>
-<div class="sec"><b>Edit</b><div class="row" style="margin-top:0"><button data-act="edit-n">✎ Edit</button><button data-act="add-sub">＋ Substructure</button><button data-act="add-edge">＋ Connection</button></div></div>
+<details class="dsec" open><summary>Connections &amp; pathways (${cons.length})</summary>${cons.length?connRows(cons.filter(e=>e.from===id),'out','Leads to')+connRows(cons.filter(e=>e.to===id&&e.from!==id),'in','Comes from'):'<span class="hint">—</span>'}<div class="hint" style="margin-top:6px">${cons.length?'Tap a name to go there. ⓘ shows the connection itself.':''}</div></details>
+<details class="dsec ed"><summary>Edit</summary><div class="row" style="margin-top:0"><button data-act="edit-n">✎ Edit</button><button data-act="add-sub">＋ Substructure</button><button data-act="add-edge">＋ Connection</button></div></details>
 ${qboxHtml()}`;
   nextQ();goTab('d');$('#pDetail').scrollTop=0;hydrateImgs();
   lastDetail={k:'n',id};pushView(lastDetail);
@@ -489,10 +507,11 @@ function showEdge(id){
   $('#detail').innerHTML=`<h2>${esc(e.name)}</h2><span class="tag">Connection / pathway</span>
 <div class="sec"><b>Connects</b><div class="cr">${pbtn(e.from,'From')}</div><div class="cr">${pbtn(e.to,'To')}</div></div>
 <div class="sec"><b>Function</b>${e.function?esc(e.function):'<span class="hint">Nothing written yet.</span>'}</div>
+${e.note?`<div class="sec note"><b>My note</b>${esc(e.note)}</div>`:''}
 ${e.etymology?`<div class="sec"><b>Etymology</b>${esc(e.etymology)}</div>`:''}
 ${gallery(e)}
 ${pathRows(e)}
-<div class="sec"><b>Edit</b><div class="row" style="margin-top:0"><button data-act="edit-e">✎ Edit</button></div></div>`;
+<details class="dsec ed"><summary>Edit</summary><div class="row" style="margin-top:0"><button data-act="edit-e">✎ Edit</button></div></details>`;
   goTab('d');$('#pDetail').scrollTop=0;hydrateImgs();
   lastDetail={k:'e',id};pushView(lastDetail);
 }
@@ -728,7 +747,7 @@ const P=()=>{const o=(prog[curTitle]??={});o.cards??={};o.quiz??={right:0,total:
 /* ---- Spaced repetition (the scheme used by Anki): new cards go through learning steps, then review intervals grow by an
    ease factor; a forgotten card lapses into relearning. Ratings: 1 Again, 2 Hard, 3 Good, 4 Easy. ---- */
 const DAY=864e5,MIN=6e4;
-const SRS_DEF={newPerDay:20,revPerDay:200,steps:[1,10],relearn:[10],grad:1,easyIvl:4,ease:2.5,easyBonus:1.3,hardMul:1.2,lapseMul:0,minEase:1.3,maxIvl:3650,aheadMin:20};
+const SRS_DEF={goal:20,newPerDay:20,revPerDay:200,steps:[1,10],relearn:[10],grad:1,easyIvl:4,ease:2.5,easyBonus:1.3,hardMul:1.2,lapseMul:0,minEase:1.3,maxIvl:3650,aheadMin:20};
 let srs={...SRS_DEF},FUZZ=true;
 /* the study day starts at 4 am, so a late evening session still counts for the same day */
 const dayStart=()=>{const d=new Date(Date.now()-4*36e5);d.setHours(0,0,0,0);return d.getTime()+4*36e5};
@@ -778,10 +797,28 @@ function previewLabels(stored){
   try{return [1,2,3,4].map(r=>ivlLabel(schedule(stored,r,now),now))}finally{FUZZ=f}
 }
 /* how many new cards and reviews are still allowed today (limits are per dataset) */
+/* learning history: answers per study day, kept on this device; used for the daily goal, the streak and the calendar */
+let hist={};
+const dayKey=(ms=Date.now())=>{const d=new Date(ms-4*36e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const todayCount=()=>hist[dayKey()]|0;
+function streakDays(){
+  let n=0,ms=Date.now();
+  if(!hist[dayKey(ms)])ms-=DAY;   /* today may still be empty: the streak is alive until the day ends */
+  while(hist[dayKey(ms)]){n++;ms-=DAY}
+  return n;
+}
+function histBump(d){const k=dayKey();hist[k]=Math.max(0,(hist[k]|0)+d);if(!hist[k])delete hist[k];kvSet('hist',hist)}
 function dayRec(p){const k=new Date(dayStart()).toDateString();if(!p.day||p.day.k!==k)p.day={k,n:0,r:0,xn:0};return p.day}
 function quota(title){
   const p=prog[title],k=new Date(dayStart()).toDateString(),d=p&&p.day&&p.day.k===k?p.day:{n:0,r:0,xn:0};
   return{new:Math.max(0,srs.newPerDay+(d.xn|0)-(d.n|0)),rev:Math.max(0,srs.revPerDay-(d.r|0))};
+}
+/* "study ahead": reviews that are not due yet but fall due within three days, soonest first */
+function buildAhead(all,cap=20){
+  const now=Date.now(),pc=P().cards,list=[];
+  all.forEach(c=>{const s=pc[c.key],n=s?normCard(s):null;if(n&&n.st==='review'&&n.due>now&&n.due<=now+3*DAY)list.push([n.due,c])});
+  list.sort((a,b)=>a[0]-b[0]);
+  return{queue:list.slice(0,cap).map(x=>x[1]),due:list.length,cappedNew:false,cappedRev:false};
 }
 /* sorts the cards of a scope into learning cards due soon, due reviews and new cards, within today's limits */
 function buildQueue(all,cap=20){
@@ -875,6 +912,7 @@ function cardBack(c){
     const n=N[c.id];if(!n)return '';
     const ks=kids[c.id]||[],cons=data.edges.filter(e=>e.from===c.id||e.to===c.id);
     if(n.function)out.push(csec('Function',esc(n.function)));
+    if(n.note)out.push(csec('My note',esc(n.note)));
     if((n.images||[]).length&&!c.imgFront)out.push(figHtml(n.images[0]));
     if(n.etymology)out.push(csec('Etymology',esc(n.etymology)));
     if(ks.length)out.push(csec('Consists of',ks.slice(0,12).map(k=>esc(N[k].name)).join(', ')+(ks.length>12?' …':'')));
@@ -883,6 +921,7 @@ function cardBack(c){
     const e=E[c.id];if(!e)return '';
     out.push(csec('Connects',esc(nm(e.from))+' → '+esc(nm(e.to))));
     if(e.function)out.push(csec('Function',esc(e.function)));
+    if(e.note)out.push(csec('My note',esc(e.note)));
     if(e.etymology)out.push(csec('Etymology',esc(e.etymology)));
     if((e.images||[]).length)out.push(figHtml(e.images[0]));
   }
@@ -928,17 +967,18 @@ function gradeCard(c,r){
   if(r===true)r=3;else if(r===false)r=1;
   const p=P(),old=normCard(p.cards[c.key]),nu=schedule(old,r),d=dayRec(p);
   if(old.st==='new')d.n++;else if(old.st==='review')d.r++;
-  p.cards[c.key]=nu;saveProg();return nu;
+  p.cards[c.key]=nu;saveProg();histBump(1);return nu;
 }
 const inLearning=c=>c.st==='learn'||c.st==='relearn';
 /* undo: a snapshot of one card's data and of the session taken before it is answered; "Undo" puts both back */
 const cp=o=>o==null?o:JSON.parse(JSON.stringify(o));
-function snapState(c,sess){const p=P();return{key:c.key,card:cp(p.cards[c.key]),day:cp(p.day),quiz:cp(p.quiz),sess}}
+function snapState(c,sess){const p=P();return{h:hist[dayKey()]|0,hk:dayKey(),key:c.key,card:cp(p.cards[c.key]),day:cp(p.day),quiz:cp(p.quiz),sess}}
 function restoreData(s){
   const p=P();
   if(s.card)p.cards[s.key]=s.card;else delete p.cards[s.key];
   if(s.day)p.day=s.day;else delete p.day;
   if(s.quiz)p.quiz=s.quiz;
+  if(s.hk){if(s.h)hist[s.hk]=s.h;else delete hist[s.hk];kvSet('hist',hist)}
   saveProg();
 }
 const undoBtn=has=>has?`<div class="rt"><button data-act="undo">↶ Undo last answer</button></div>`:'';
@@ -963,6 +1003,7 @@ function showProgress(){
   $('#detail').innerHTML=`<h2>Progress</h2><p class="hint">${esc(curTitle)}: ${all.length} flashcards, ${di.due} due today (${di.fresh} new, ${di.learning} learning, ${di.review} to review).</p>`+
     `<div class="sec"><b>Flashcards</b>${cnt.map((n,i)=>`<div class="pb"><span>${lbl[i]}</span><i style="width:${Math.round(n/max*60)}%"></i><em>${n}</em></div>`).join('')}`+
     `<span class="hint">${lapses} lapse${lapses===1?'':'s'}${en?' · average ease '+Math.round(es/en*100)+'%':''}</span></div>`+
+    `<div class="sec"><b>Last 28 days</b><div class="cal">${Array.from({length:28},(_,i)=>{const ms=Date.now()-(27-i)*DAY,n=hist[dayKey(ms)]|0,l=!n?'':n>=srs.goal?' l3':n>=srs.goal/2?' l2':' l1';return `<i class="${l.trim()}" title="${dayKey(ms)}: ${n} answers"></i>`}).join('')}</div><span class="hint">${streakDays()} day streak · darker = more answers (goal ${srs.goal} per day)</span></div>`+
     `<div class="sec"><b>Quiz</b>${qz.total?`${qz.right} of ${qz.total} answers correct (${Math.round(qz.right/qz.total*100)}%)`:'<span class="hint">No quiz answers yet.</span>'}</div>`+
     `<div class="row"><button class="p" data-act="cstart">🃏 Study flashcards</button><button data-m="srs">⚙ Study settings</button><button class="d" data-act="preset">Reset progress</button></div>`+
     `<div class="sec"><b>Backup</b><span class="hint">Progress lives on this device only. Export it to keep it safe or to move it to another device.</span><div class="row"><button data-act="pexp">⬇ Export progress</button><button data-act="pcopy">📋 Copy</button><button data-act="pimp">⬆ Import</button></div></div>`;
@@ -989,16 +1030,16 @@ function deckInfo(title){
     keys=keys.filter(k=>k[0]==='n'?s.has(k.slice(2)):ok.has(k));
   }
   const pc=(prog[title]&&prog[title].cards)||{},now=Date.now(),qt=quota(title);
-  let fresh=0,learn=0,rev=0,mature=0,started=0,next=Infinity;
+  let fresh=0,learn=0,rev=0,mature=0,started=0,next=Infinity,ahead=0;
   keys.forEach(k=>{
     const s=pc[k],n=s?normCard(s):null;
     if(!n||n.st==='new'){fresh++;return}
     started++;
-    if(n.st==='review'){if(n.ivl>=21)mature++;if(n.due<=now)rev++;else next=Math.min(next,n.due)}
+    if(n.st==='review'){if(n.ivl>=21)mature++;if(n.due<=now)rev++;else{next=Math.min(next,n.due);if(n.due<=now+3*DAY)ahead++}}
     else if(n.due<=now+srs.aheadMin*MIN)learn++;else next=Math.min(next,n.due);
   });
   const f=Math.min(fresh,qt.new),r=Math.min(rev,qt.rev),due=learn+r+f;
-  return {title,total:keys.length,due,fresh:f,learning:learn,review:r,mastered:mature,learned:started,next,listed,capped:fresh>f||rev>r};
+  return {title,ahead,total:keys.length,due,fresh:f,learning:learn,review:r,mastered:mature,learned:started,next,listed,capped:fresh>f||rev>r};
 }
 const inWords=ms=>{const h=Math.round(ms/36e5);return h<1?'less than an hour':h<24?'about '+h+' hour'+(h>1?'s':''):'about '+Math.round(h/24)+' day'+(h>=36?'s':'')};
 function showToday(){
@@ -1006,12 +1047,13 @@ function showToday(){
   const titles=Object.keys(lib).sort((a,b)=>(b===curTitle)-(a===curTitle));
   const infos=titles.map(deckInfo).filter(Boolean),totalDue=infos.reduce((s,i)=>s+i.due,0);
   $('#crumbs').textContent='Today';
-  $('#detail').innerHTML='<h2>Today</h2><p class="hint">'+(totalDue?totalDue+' card'+(totalDue>1?'s':'')+' to study'+(infos.length>1?' in '+infos.length+' datasets':''):'Nothing due. Come back later, or browse and explore.')+'</p>'+
+  const dn=todayCount(),sk=streakDays(),goalPct=Math.min(100,Math.round(dn/srs.goal*100));
+  $('#detail').innerHTML='<h2>Today</h2><div class="goal"><div class="bar" title="Daily goal"><i style="width:'+goalPct+'%"></i></div><span class="hint">'+(dn>=srs.goal?'✓ Goal reached: ':'')+dn+' of '+srs.goal+' answers today'+(sk?' · 🔥 '+sk+' day'+(sk>1?'s':'')+' in a row':'')+'</span></div><p class="hint">'+(totalDue?totalDue+' card'+(totalDue>1?'s':'')+' to study'+(infos.length>1?' in '+infos.length+' datasets':''):'Nothing due. Come back later, or browse and explore.')+'</p>'+
     infos.map(i=>`<div class="deck${i.title===curTitle?' cur':''}"><h3>${esc(i.title)}${i.title===curTitle?' <span class="tag">open</span>':''}${i.listed?' <span class="tag">study list</span>':''}</h3>`+
       `<div class="stats">${i.due?`<span class="tag">${i.fresh} new</span><span class="tag">${i.learning} learning</span><span class="tag">${i.review} to review</span>`:`<span class="tag">${i.capped?'Daily limit reached ✓':'All caught up ✓'}</span>`}</div>`+
       `<div class="bar" title="${i.mastered} of ${i.total} cards mature"><i style="width:${i.total?Math.round(i.mastered/i.total*100):0}%"></i></div>`+
       `<span class="hint">${i.learned} of ${i.total} cards started · ${i.mastered} mature${!i.due&&i.next<Infinity?' · next card in '+inWords(i.next-Date.now()):''}</span>`+
-      `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Learn${i.due?' ('+Math.min(i.due,20)+')':''}</button><button data-open="${esc(i.title)}">☰ Browse</button></div></div>`).join('')+
+      `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Learn${i.due?' ('+Math.min(i.due,20)+')':''}</button>${!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Study ahead (${Math.min(i.ahead,20)})</button>`:''}<button data-open="${esc(i.title)}">☰ Browse</button></div></div>`).join('')+
     (infos.length?'':'<p class="hint">No datasets yet.</p>')+
     `<div class="row"><button data-act="cprog">📈 Progress</button><button data-m="lib">📚 Library</button><button data-m="cat">🌐 Dataset catalog</button></div>`;
   goTab('t');$('#pDetail').scrollTop=0;
@@ -1032,7 +1074,9 @@ function questionFor(c){
   if(im.length&&Math.random()<.5)return im[0];
   const rest=qs.filter(x=>!x.img);return (rest.length?rest:qs)[Math.random()*(rest.length||qs.length)|0];
 }
-function showLearn(){
+let learnAhead=false;
+function showLearn(ahead){
+  learnAhead=!!ahead;
   selE=null;ed=null;
   $('#crumbs').textContent='Learn';
   $('#detail').innerHTML='<h2>Learn</h2><div id="lbox"></div>';
@@ -1044,7 +1088,7 @@ function showLearn(){
 let learnMode='mix';try{learnMode=localStorage.getItem('wg_lmode')||'mix'}catch(e){}
 const LMODES=[['mix','Cards + questions'],['cards','Flashcards only'],['quiz','Questions only']];
 function startLearn(){
-  const all=cardList(cardScopeNow()),b=buildQueue(all);
+  const all=cardList(cardScopeNow()),b=learnAhead?buildAhead(all):buildQueue(all);
   const queue=b.queue.map(c=>markImgFront({...c,tries:0,retry:false,again:false}));
   ls={queue,total:queue.length,done:0,firstTry:0,all:all.length,due:b.due,cappedNew:b.cappedNew,step:null,missed:new Map()};
   drawLearn();
@@ -1062,10 +1106,10 @@ function drawLearn(){
   const box=$('#lbox');if(!box)return;
   const has=!!(selId&&N[selId]),sc=cardScopeNow();
   const o=scopeOptions(has);
-  const head=`<div class="qh"><span class="hint">${esc(curTitle)} · ${ls.due} due</span><select id="lscope" aria-label="Learn scope">${o.map(([k,t])=>`<option value="${k}"${k===sc?' selected':''}>${t}</option>`).join('')}</select></div><div class="qh" style="margin-top:6px"><span class="hint">How to learn</span><select id="lmode" aria-label="Learn mode">${LMODES.map(([k,t])=>`<option value="${k}"${k===learnMode?' selected':''}>${t}</option>`).join('')}</select></div>`;
+  const head=`<div class="qh"><span class="hint">${esc(curTitle)} · ${learnAhead?'studying ahead · ':''}${ls.due} ${learnAhead?'coming up':'due'}</span><select id="lscope" aria-label="Learn scope">${o.map(([k,t])=>`<option value="${k}"${k===sc?' selected':''}>${t}</option>`).join('')}</select></div><div class="qh" style="margin-top:6px"><span class="hint">How to learn</span><select id="lmode" aria-label="Learn mode">${LMODES.map(([k,t])=>`<option value="${k}"${k===learnMode?' selected':''}>${t}</option>`).join('')}</select></div>`;
   if(!ls.all){box.innerHTML=head+'<p class="hint">No cards in this scope yet.</p>';return}
   if(!ls.queue.length){
-    box.innerHTML=head+`<div class="fc"><h2>${ls.total?'Session complete ✓':'Nothing due ✓'}</h2><p>${ls.total?`${ls.done} card${ls.done>1?'s':''} studied, ${ls.firstTry} right the first time.`:'No more cards are due today in this scope.'}</p><p class="hint">Cards you know return after longer breaks; missed cards come back sooner.</p>${ls.missed.size?'<div class="sec"><b>Look these up</b>'+[...ls.missed.values()].map(c=>c.kind==='n'?link(c.id,nm(c.id)):elink(c.id,E[c.id]?E[c.id].name:c.id)).join(' · ')+'</div>':''}<div class="row">${ls.due>ls.total?'<button class="p" data-act="lagain">Study more</button>':''}${ls.cappedNew?'<button data-act="morenew">＋ 20 more new cards today</button>':''}<button data-act="today">🏠 Today</button><button data-act="cprog">📈 Progress</button></div></div>`;
+    box.innerHTML=head+`<div class="fc"><h2>${ls.total?'Session complete ✓':'Nothing due ✓'}</h2><p>${ls.total?`${ls.done} card${ls.done>1?'s':''} studied, ${ls.firstTry} right the first time.`:'No more cards are due today in this scope.'}</p><p class="hint">Cards you know return after longer breaks; missed cards come back sooner.</p>${ls.missed.size?'<div class="sec"><b>Look these up</b>'+[...ls.missed.values()].map(c=>c.kind==='n'?link(c.id,nm(c.id)):elink(c.id,E[c.id]?E[c.id].name:c.id)).join(' · ')+'</div>':''}<div class="row">${ls.due>ls.total?'<button class="p" data-act="lagain">Study more</button>':''}${(!ls.total&&!learnAhead&&(deckInfo(curTitle)||{}).ahead)?'<button data-ahead="'+esc(curTitle)+'">⏩ Study ahead</button>':''}${ls.cappedNew?'<button data-act="morenew">＋ 20 more new cards today</button>':''}<button data-act="today">🏠 Today</button><button data-act="cprog">📈 Progress</button></div></div>`;
     return;
   }
   if(!ls.step)learnStep();
@@ -1135,7 +1179,7 @@ function editNode(n,isNew){
   while(ch){ch=false;data.nodes.forEach(x=>{if(x.parent&&bad.has(x.parent)&&!bad.has(x.id)){bad.add(x.id);ch=true}})}
   $('#detail').innerHTML=`<h2>${isNew?'New structure':'Edit structure'}</h2>`+fld('Name','f_name',n.name)+
   sel('Part of','f_par',n.parent||'',[['','— (top level)'],...(n.parent&&!N[n.parent]?[[n.parent,n.parent+' (not loaded)']]:[]),...data.nodes.filter(x=>!bad.has(x.id)).map(x=>[x.id,x.name])])+
-  fld('Etymology','f_et',n.etymology,1)+fld('Function','f_fn',n.function,1)+imgFld(n)+
+  fld('Etymology','f_et',n.etymology,1)+fld('Function','f_fn',n.function,1)+fld('My note (mnemonic, own words)','f_note',n.note||'',1)+imgFld(n)+
   `<div class="row"><button class="p" data-act="save-n">Save</button><button data-act="cancel">Cancel</button>${isNew?'':'<button class="d" data-act="del-n">Delete</button>'}</div>`;
   goTab('d');$('#f_name').focus();
 }
@@ -1144,21 +1188,21 @@ function editEdge(e,isNew){
   const opts=[['','— choose —'],...[...new Set([e.from,e.to].filter(id=>id&&!N[id]))].map(id=>[id,id+' (not loaded)']),...data.nodes.map(x=>[x.id,x.name])];
   $('#detail').innerHTML=`<h2>${isNew?'New connection':'Edit connection'}</h2>`+fld('Name','f_name',e.name)+
   sel('From','f_from',e.from||'',opts)+sel('To','f_to',e.to||'',opts)+
-  fld('Etymology','f_et',e.etymology,1)+fld('Function','f_fn',e.function,1)+imgFld(e)+
+  fld('Etymology','f_et',e.etymology,1)+fld('Function','f_fn',e.function,1)+fld('My note (mnemonic, own words)','f_note',e.note||'',1)+imgFld(e)+
   `<div class="row"><button class="p" data-act="save-e">Save</button><button data-act="cancel">Cancel</button>${isNew?'':'<button class="d" data-act="del-e">Delete</button>'}</div>`;
   goTab('d');
 }
 function saveNode(){
   const n=ed.n,name=$('#f_name').value.trim();
   if(!name){$('#f_name').focus();return}
-  n.name=name;n.parent=$('#f_par').value||null;n.etymology=$('#f_et').value.trim();n.function=$('#f_fn').value.trim();n.images=parseImgs($('#f_im').value);
+  n.name=name;n.parent=$('#f_par').value||null;n.etymology=$('#f_et').value.trim();n.function=$('#f_fn').value.trim();n.note=$('#f_note').value.trim();n.images=parseImgs($('#f_im').value);
   if(ed.isNew)data.nodes.push(n);
   ed=null;index();persist();selectNode(n.id);
 }
 function saveEdge(){
   const e=ed.n,name=$('#f_name').value.trim(),f=$('#f_from').value,t=$('#f_to').value;
   if(!name||!f||!t){toast('Name, From and To are required.');return}
-  Object.assign(e,{name,from:f,to:t,etymology:$('#f_et').value.trim(),function:$('#f_fn').value.trim(),images:parseImgs($('#f_im').value)});
+  Object.assign(e,{name,from:f,to:t,etymology:$('#f_et').value.trim(),function:$('#f_fn').value.trim(),note:$('#f_note').value.trim(),images:parseImgs($('#f_im').value)});
   if(ed.isNew)data.edges.push(e);
   ed=null;index();persist();showEdge(e.id);
 }
@@ -1487,6 +1531,14 @@ async function reloadFresh(){
   }catch(e){}
   location.reload();
 }
+/* theme: Auto follows the phone, Light and Dark are fixed */
+let theme='auto';try{theme=localStorage.getItem('wg_theme')||'auto'}catch(e){}
+function applyTheme(){
+  if(theme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',theme);
+  const b=document.querySelector('#mTheme');if(b)b.textContent='🌓 Theme: '+({auto:'Auto',light:'Light',dark:'Dark'})[theme];
+}
+function cycleTheme(){theme=theme==='auto'?'dark':theme==='dark'?'light':'auto';try{localStorage.setItem('wg_theme',theme)}catch(e){}applyTheme()}
+applyTheme();
 function setupSW(){
   if(!('serviceWorker' in navigator)||!webVersion())return;
   let reloading=false;
@@ -1534,7 +1586,7 @@ $('#instNow').onclick=async()=>{
 };
 /* ---------- Study settings ---------- */
 function openSrs(){
-  $('#s_new').value=srs.newPerDay;$('#s_rev').value=srs.revPerDay;$('#s_steps').value=srs.steps.join(' ');$('#s_relearn').value=srs.relearn.join(' ');
+  $('#s_goal').value=srs.goal;$('#s_new').value=srs.newPerDay;$('#s_rev').value=srs.revPerDay;$('#s_steps').value=srs.steps.join(' ');$('#s_relearn').value=srs.relearn.join(' ');
   $('#s_grad').value=srs.grad;$('#s_easy').value=srs.easyIvl;$('#s_ease').value=Math.round(srs.ease*100);$('#s_err').textContent='';
   $('#dSrs').showModal();
 }
@@ -1543,7 +1595,7 @@ $('#bSrs').onclick=async()=>{
   const steps=parseSteps($('#s_steps').value),re=parseSteps($('#s_relearn').value);
   const bad=a=>!a.length||a.some(x=>!(x>0&&x<=1440));
   if(bad(steps)||bad(re)){$('#s_err').textContent='Steps must be one or more numbers of minutes between 1 and 1440, for example "1 10".';return}
-  srs=sanitizeSrs({newPerDay:$('#s_new').value,revPerDay:$('#s_rev').value,steps,relearn:re,grad:$('#s_grad').value,easyIvl:$('#s_easy').value,ease:+$('#s_ease').value/100});
+  srs=sanitizeSrs({goal:$('#s_goal').value,newPerDay:$('#s_new').value,revPerDay:$('#s_rev').value,steps,relearn:re,grad:$('#s_grad').value,easyIvl:$('#s_easy').value,ease:+$('#s_ease').value/100});
   await kvSet('srs',srs);
   $('#dSrs').close();toast('Study settings saved.');
 };
@@ -1552,7 +1604,7 @@ $('#bSrsDef').onclick=()=>{srs={...SRS_DEF};kvSet('srs',srs);openSrs()};
 const need=fn=>(...a)=>{if(!curTitle){toast('Import a dataset first (☰ → Import dataset).');return}return fn(...a)};
 const MENU={
   lib:openLib,
-  cat:openCatalog,inst:showInstall,srs:openSrs,study:need(showStudy),upd:checkUpdate,fresh:reloadFresh,quiz:need(()=>{quizScope='all';showQuiz()}),
+  cat:openCatalog,inst:showInstall,srs:openSrs,study:need(showStudy),theme:cycleTheme,upd:checkUpdate,fresh:reloadFresh,quiz:need(()=>{quizScope='all';showQuiz()}),
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();dlg.prompt.showModal()},
   cards:need(showCards),chk:need(showCheck),prog:need(showProgress),img:need(()=>prefetchImages(true)),
@@ -1567,6 +1619,9 @@ $('#bShut').onclick=()=>{collapsed=new Set(Object.keys(kids));renderTree()};
 $('#bRand').onclick=need(()=>{quizScope='all';showQuiz()});
 $('#bCards').onclick=need(showCards);
 $('#bToday').onclick=need(showToday);
+let tqT=null;
+$('#tq').oninput=e=>{treeQ=e.target.value;clearTimeout(tqT);tqT=setTimeout(renderTree,200)};
+$('#tf').onchange=e=>{treeF=e.target.value;renderTree()};
 $('#bStar').onclick=need(()=>{if(!studySet().size){toast('Your study list is empty. Tap ☑ to choose structures.');return}treeOnly=!treeOnly;goTab('o');renderTree()});
 $('#bSel').onclick=need(()=>{goTab('o');setSelMode(!selMode)});
 $('#bLearn').onclick=need(showLearn);
@@ -1598,6 +1653,7 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-sug]'))return pickSug(+x.dataset.sug);
   if(x=t.closest('[data-opt]'))return answer(x);
   if(x=t.closest('[data-unstudy]')){const s=studySet();s.delete(x.dataset.unstudy);saveStudy(s);if(!s.size&&cardScope==='list'){cardScope='all';try{localStorage.setItem('wg_cscope','all')}catch(e){}}renderTree();showStudy();return}
+  if(x=t.closest('[data-ahead]')){const ti=x.dataset.ahead;if(ti!==curTitle&&lib[ti]){if(!load(clone(lib[ti].data),true))return}showLearn(true);return}
   if(x=t.closest('[data-lopt]'))return learnAnswer(x);
   if(x=t.closest('[data-lrate]'))return learnRate(+x.dataset.lrate);
   if(x=t.closest('[data-crate]'))return rateCard(+x.dataset.crate);
