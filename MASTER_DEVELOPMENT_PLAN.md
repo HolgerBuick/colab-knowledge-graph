@@ -1100,3 +1100,11 @@ Rückmeldung von Holger nach dem Ausprobieren (sinngemäß): Das Navigieren in d
 **Geändert:** Bilder aus den Strukturen und Verbindungen erscheinen jetzt im Lernen: auf der Rückseite der Karteikarten (Lernsitzung und Karteikarten-Modus) und als neue Frage „Which structure is shown in this image?“ (Lernsitzung, Quiz). Bildunterschriften werden in Fragen nicht gezeigt. Test `test_learn_images.py`.
 
 **Offen:** Die mitgelieferten Datensätze haben noch keine Bilder (über „Suggest images“ hinzufügen, auf dem Handy testen). Mögliche Erweiterungen: Bild auf der Kartenvorderseite („Was ist das?“), Beschriftungsaufgaben mit Bildmarkierungen.
+
+## 44. Weitere Bildquellen (2026-12-08)
+
+**Bewertung der Liste:** Übernommen: **Wikidata** (Bild P18, von Redakteuren für genau diese Struktur gewählt, hohe Trefferqualität, Datei liegt auf Commons), **Openverse** (CC-lizenzierte Bilder aus Flickr, Museen, Wikimedia; API ohne Anmeldung, CORS offen, Autor und Lizenz in der Antwort). Beide zusammen mit dem bisherigen **Wikimedia Commons**. Nicht übernommen: **Pexels, Unsplash, Pixabay** – API-Schlüssel nötig (Anmeldung), Stockfotos ohne medizinische Motive, eigene Lizenzbedingungen. Spätere Kandidaten: Open-i (NIH, medizinische Abbildungen aus offenen Artikeln), Europe PMC.
+
+**Geändert:** `IMG_SRC` in `index.html`, Quellenauswahl im Bilddialog, Quellenname unter jedem Vorschaubild, Ausfall einer Quelle blockiert die anderen nicht. Test `test_image_sources.py` (Mocks).
+
+**Offen:** Echte Antworten der drei APIs auf dem Handy prüfen (CORS bei Openverse-Vorschaubildern und Offline-Speichern, Trefferqualität bei Fachbegriffen). Lizenzen vor dem Weitergeben eines Datensatzes prüfen; `credit` enthält die Angaben.

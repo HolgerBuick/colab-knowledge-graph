@@ -64,6 +64,7 @@ button.d{color:var(--dng)}
 .sgb{display:block;width:100%;padding:0;text-align:left;overflow:hidden;border-radius:12px;min-height:0}
 .sgb img{display:block;width:100%;height:110px;object-fit:contain;background:#fff}
 .sgb span{display:block;padding:5px 8px;font-size:12px;line-height:1.3;color:var(--mut)}
+.sgb em{font-style:normal;font-size:11px;opacity:.8}
 .sgb:hover span{color:var(--ac)}
 #zimg{display:block;max-width:100%;max-height:70vh;margin:0 auto;background:#fff;border-radius:8px;cursor:zoom-out}
 .fc{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-top:12px;min-height:150px}
@@ -149,7 +150,8 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 
 <dialog id="dSug"><h3 id="sugT">Image suggestions</h3>
   <div class="row" style="margin-top:0"><input id="sq" placeholder="Search term (editable)" style="flex:1;min-width:0"><button id="bSug" class="p">Search</button></div>
-  <p class="hint" style="font-size:12px;margin:6px 0 0">Source: Wikimedia Commons. Tap an image to attach it – the link is saved with the entry.</p>
+  <p class="hint" style="font-size:12px;margin:6px 0 0">Tap an image to attach it – the link, author and licence are saved with the entry. Please check the licence before you share a dataset.</p>
+  <label style="margin-top:6px">Source</label><select id="sSrc"><option value="all">All sources (Wikidata, Commons, Openverse)</option><option value="wikidata">Wikidata (best match, few results)</option><option value="commons">Wikimedia Commons</option><option value="openverse">Openverse (CC pictures from many sites)</option></select>
   <div id="sgrid"></div><div id="sstat" class="hint"></div>
   <div class="row"><button data-close>Close</button></div></dialog>
 
@@ -467,35 +469,67 @@ const clip=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
 function openSug(){
   sugObj=selE?E[selE]:N[selId];if(!sugObj)return;
   $('#sugT').textContent='Image suggestions: '+sugObj.name;
-  $('#sq').value=sugObj.name;
+  $('#sSrc').value=imgSrc;$('#sq').value=sugObj.name;
   $('#sgrid').innerHTML='';$('#sstat').textContent='';
   $('#dSug').showModal();sugSearch();
 }
+/* ---- image sources: all free, no account or key. Each returns {thumb,url,caption,credit,src} ---- */
+const IMG_OK=/^image\/(jpeg|png|gif|webp|svg\+xml)$/,IMG_EXT=/\.(jpe?g|png|gif|webp|svg)$/i;
+const jget=async u=>{const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
+const cmUrl=(file,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width='+w;
+const cleanCap=(s,n=90)=>clip(String(s||'').replace(/\|/g,' ').replace(/\s+/g,' ').trim(),n);
+const IMG_SRC={
+  /* Wikimedia Commons file search (many hits, mixed quality) */
+  commons:{label:'Wikimedia Commons',async run(term){
+    const j=await jget('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=30'
+      +'&gsrsearch='+encodeURIComponent(term)+'&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=320&iiextmetadatafilter=Artist|LicenseShortName');
+    return Object.values(j.query?.pages||{}).sort((a,b)=>a.index-b.index).map(pg=>{
+      const ii=(pg.imageinfo||[])[0];if(!ii||!IMG_OK.test(ii.mime||''))return null;
+      const file=pg.title.replace(/^File:/,'').replace(/ /g,'_'),m=ii.extmetadata||{};
+      return{thumb:ii.thumburl||ii.url,url:cmUrl(file,800),caption:cleanCap(file.replace(/\.[^.]+$/,'').replace(/_/g,' ')),
+        credit:cleanCap(['Wikimedia Commons',htmlTxt(m.Artist?.value),htmlTxt(m.LicenseShortName?.value)].filter(Boolean).join(', '),120)};
+    }).filter(Boolean)}},
+  /* Wikidata: the image (P18) that editors chose for exactly this structure; few hits but usually the right picture */
+  wikidata:{label:'Wikidata',async run(term){
+    const s=await jget('https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&language=en&uselang=en&limit=6&search='+encodeURIComponent(term));
+    const ids=(s.search||[]).map(x=>x.id);if(!ids.length)return[];
+    const g=await jget('https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=claims|labels&languages=en&ids='+ids.join('|'));
+    const out=[];
+    ids.forEach(id=>{
+      const en=g.entities?.[id];if(!en)return;
+      (en.claims?.P18||[]).slice(0,3).forEach(c=>{
+        const f=c.mainsnak?.datavalue?.value;if(typeof f!=='string'||!IMG_EXT.test(f))return;
+        const file=f.replace(/ /g,'_');
+        out.push({thumb:cmUrl(file,320),url:cmUrl(file,800),caption:cleanCap((en.labels?.en?.value||term)+' ('+f.replace(/\.[^.]+$/,'')+')'),credit:'Wikimedia Commons via Wikidata '+id});
+      });
+    });
+    return out}},
+  /* Openverse: openly licensed pictures from Flickr, museums, Wikimedia and more; licence and author come with each hit */
+  openverse:{label:'Openverse',async run(term){
+    const j=await jget('https://api.openverse.org/v1/images/?format=json&page_size=24&mature=false&q='+encodeURIComponent(term));
+    return(j.results||[]).filter(x=>x.id&&x.thumbnail&&!/^(tiff?|pdf|bmp)$/i.test(x.filetype||'')).map(x=>{
+      const lic=x.license?('CC '+String(x.license).toUpperCase()+(x.license_version?' '+x.license_version:'')):'',by=x.creator||'';
+      return{thumb:x.thumbnail,url:x.thumbnail,caption:cleanCap(x.title||term),
+        credit:cleanCap(['Openverse'+(x.source?' / '+x.source:''),by,lic,x.foreign_landing_url].filter(Boolean).join(', '),240)};
+    })}}
+};
+let imgSrc='all';try{imgSrc=localStorage.getItem('wg_imgsrc')||'all'}catch(e){}
 async function sugSearch(){
   const term=$('#sq').value.trim();if(!term)return;
   const my=++sugTok,st=$('#sstat'),grid=$('#sgrid');
-  grid.innerHTML='';st.textContent='Searching…';
-  try{
-    const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=30'
-      +'&gsrsearch='+encodeURIComponent(term)+'&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=320&iiextmetadatafilter=Artist|LicenseShortName';
-    const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);
-    const j=await r.json();if(my!==sugTok)return;
-    const ok=/^image\/(jpeg|png|gif|webp|svg\+xml)$/;
-    sugItems=Object.values(j.query?.pages||{}).sort((a,b)=>a.index-b.index).map(pg=>{
-      const ii=(pg.imageinfo||[])[0];if(!ii||!ok.test(ii.mime||''))return null;
-      const file=pg.title.replace(/^File:/,'').replace(/ /g,'_');
-      const m=ii.extmetadata||{},art=htmlTxt(m.Artist?.value),lic=htmlTxt(m.LicenseShortName?.value);
-      return{
-        thumb:ii.thumburl||ii.url,
-        url:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=800',
-        caption:clip(file.replace(/\.[^.]+$/,'').replace(/_/g,' ').replace(/\|/g,' '),90),
-        credit:clip(['Wikimedia Commons',art,lic].filter(Boolean).join(', ').replace(/\|/g,' '),120)
-      };
-    }).filter(Boolean);
-    if(!sugItems.length){st.textContent='No images found. Try another search term (e.g. the English or Latin name).';return}
-    st.textContent='';
-    grid.innerHTML=sugItems.map((x,i)=>`<button class="sgb" data-sug="${i}" title="${esc(x.caption)}"><img src="${esc(x.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span>${esc(clip(x.caption,40))}</span></button>`).join('');
-  }catch(err){if(my===sugTok)st.textContent='Search failed: '+err.message+'. Check your internet connection.'}
+  const keys=IMG_SRC[imgSrc]?[imgSrc]:['wikidata','commons','openverse'];
+  grid.innerHTML='';st.textContent='Searching…';sugItems=[];
+  const res=await Promise.allSettled(keys.map(k=>IMG_SRC[k].run(term)));
+  if(my!==sugTok)return;
+  const seen=new Set(),fails=[];
+  res.forEach((r,i)=>{
+    if(r.status!=='fulfilled'){fails.push(IMG_SRC[keys[i]].label);return}
+    r.value.forEach(x=>{if(seen.has(x.url))return;seen.add(x.url);x.src=keys[i];sugItems.push(x)});
+  });
+  if(!sugItems.length){
+    st.textContent=fails.length===keys.length?'Search failed ('+fails.join(', ')+'). Check your internet connection.':'No images found. Try another search term (e.g. the English or Latin name).';return}
+  st.textContent=fails.length?'Not reachable: '+fails.join(', ')+'.':'';
+  grid.innerHTML=sugItems.map((x,i)=>`<button class="sgb" data-sug="${i}" title="${esc(x.caption)}"><img src="${esc(x.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span>${esc(clip(x.caption,40))}<br><em>${esc(IMG_SRC[x.src].label)}</em></span></button>`).join('');
 }
 function pickSug(i){
   const x=sugItems[i];if(!x||!sugObj)return;
@@ -504,6 +538,7 @@ function pickSug(i){
   selE?showEdge(selE):showNode(selId);
 }
 $('#bSug').onclick=sugSearch;
+$('#sSrc').onchange=e=>{imgSrc=e.target.value;try{localStorage.setItem('wg_imgsrc',imgSrc)}catch(err){}sugSearch()};
 $('#sq').addEventListener('keydown',e=>{if(e.key==='Enter')sugSearch()});
 
 /* ---------- Quiz ---------- */
