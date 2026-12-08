@@ -1142,3 +1142,7 @@ Karteikarten von Strukturen mit Bild zeigen in etwa jeder zweiten Runde das Bild
 **Geändert:** Prüfung auch beim Zurückkehren in die App und alle 30 Minuten; Menü ☰ → „Check for updates“ (meldet Stand oder zeigt das Band) und „Reload app files“ (Service Worker und App-Dateien-Cache löschen, Daten bleiben). Test in `test_catalog.py`.
 
 **Offen:** Auf dem Handy bestätigen. Wer noch die alte Version hat, muss sie einmal komplett schließen und neu öffnen (eventuell zweimal), bis das Band erscheint.
+
+## 50. Detailseite neu geordnet (2026-12-08)
+
+**Anlass:** Holger: Das Muster der Details-Seite ergebe wenig Sinn. Vorher kamen nach dem Titel drei Knopfreihen (auch Bearbeiten), dann Bilder, „Part of“, „Consists of“, Etymologie und erst weit unten die Funktion. **Geändert:** Inhalt zuerst (Funktion, Etymologie, Bilder, Bestandteile als Chips, Verbindungen), Bearbeiten-Knöpfe ans Ende, „Part of“ als eine Zeile unter dem Titel (der Pfad steht schon oben), leere Etymologie ausgeblendet. Gleiche Logik für Verbindungsseiten. **Offen:** Rückfrage, ob mit „Details“ genau diese Seite gemeint war.

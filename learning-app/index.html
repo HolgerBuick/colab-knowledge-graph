@@ -50,6 +50,7 @@ button.d{color:var(--dng)}
 .sec>b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:4px}
 .lk{color:var(--ac);cursor:pointer;font-weight:500;display:inline-block;padding:2px 0}.lk:hover{text-decoration:underline}
 #detail ul{margin:0;padding-left:20px}#detail li{margin:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips .lk{padding:6px 12px;border:1px solid var(--bd);border-radius:99px;background:var(--card)}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .fg{position:relative;margin:0;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--card)}
 .qfig{margin:0 0 10px}.qfig img{height:200px}
@@ -460,15 +461,15 @@ function showNode(id){
   const chain=[];for(let c=n;c;c=c.parent?N[c.parent]:null)chain.unshift(c);
   $('#crumbs').innerHTML=chain.map(c=>link(c.id,c.name)).join(' › ');
   const ks=kids[id]||[],cons=data.edges.filter(e=>e.from===id||e.to===id);
-  $('#detail').innerHTML=`<h2>${esc(n.name)}</h2><span class="tag">${n.parent&&N[n.parent]?'Substructure':'Top-level structure'}</span>
+  const sub=ks.length?`<div class="sec"><b>Consists of (${ks.length})</b><div class="chips">${ks.map(k=>link(k,N[k].name)).join('')}</div></div>`:'';
+  $('#detail').innerHTML=`<h2>${esc(n.name)}</h2>${n.parent&&N[n.parent]?`<span class="hint">Part of</span> ${plink(n.parent)}`:'<span class="tag">Top-level structure</span>'}
 <div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Learn this</button><button data-act="study-toggle">${studySet().has(id)?'★ In study list · remove':'☆ Add to study list'}</button>${(kids[id]||[]).length?`<button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'− Remove with substructures':'＋ Add with substructures ('+(branchIds(id).length-1)+')'}</button>`:''}</div>
-<div class="row"><button data-act="edit-n">✎ Edit</button><button data-act="add-sub">＋ Substructure</button><button data-act="add-edge">＋ Connection</button></div>
+<div class="sec"><b>Function &amp; description</b>${n.function?esc(n.function):'<span class="hint">Nothing written yet.</span>'}</div>
+${n.etymology?`<div class="sec"><b>Etymology</b>${esc(n.etymology)}</div>`:''}
 ${gallery(n)}
-<div class="sec"><b>Part of</b>${n.parent?plink(n.parent):'<span class="hint">— (top level)</span>'}</div>
-<div class="sec"><b>Consists of</b>${ks.length?'<ul>'+ks.map(k=>'<li>'+link(k,N[k].name)+'</li>').join('')+'</ul>':'<span class="hint">—</span>'}</div>
-<div class="sec"><b>Etymology</b>${esc(n.etymology)||'—'}</div>
-<div class="sec"><b>Function &amp; description</b>${esc(n.function)||'—'}</div>
+${sub}
 <div class="sec"><b>Connections &amp; pathways</b>${cons.length?connRows(cons.filter(e=>e.from===id),'out','Leads to')+connRows(cons.filter(e=>e.to===id&&e.from!==id),'in','Comes from'):'<span class="hint">—</span>'}<div class="hint" style="margin-top:6px">${cons.length?'Tap a name to go there. ⓘ shows the connection itself.':''}</div></div>
+<div class="sec"><b>Edit</b><div class="row" style="margin-top:0"><button data-act="edit-n">✎ Edit</button><button data-act="add-sub">＋ Substructure</button><button data-act="add-edge">＋ Connection</button></div></div>
 ${qboxHtml()}`;
   nextQ();goTab('d');$('#pDetail').scrollTop=0;hydrateImgs();
   lastDetail={k:'n',id};pushView(lastDetail);
@@ -486,12 +487,12 @@ function showEdge(id){
   selE=id;selId=null;ed=null;q.value='';list.style.display='none';q.blur();
   $('#crumbs').textContent='Connection: '+e.name;
   $('#detail').innerHTML=`<h2>${esc(e.name)}</h2><span class="tag">Connection / pathway</span>
-<div class="row" style="margin-top:10px"><button data-act="edit-e">✎ Edit</button></div>
-${gallery(e)}
 <div class="sec"><b>Connects</b><div class="cr">${pbtn(e.from,'From')}</div><div class="cr">${pbtn(e.to,'To')}</div></div>
-<div class="sec"><b>Etymology</b>${esc(e.etymology)||'—'}</div>
-<div class="sec"><b>Function</b>${esc(e.function)||'—'}</div>
-${pathRows(e)}`;
+<div class="sec"><b>Function</b>${e.function?esc(e.function):'<span class="hint">Nothing written yet.</span>'}</div>
+${e.etymology?`<div class="sec"><b>Etymology</b>${esc(e.etymology)}</div>`:''}
+${gallery(e)}
+${pathRows(e)}
+<div class="sec"><b>Edit</b><div class="row" style="margin-top:0"><button data-act="edit-e">✎ Edit</button></div></div>`;
   goTab('d');$('#pDetail').scrollTop=0;hydrateImgs();
   lastDetail={k:'e',id};pushView(lastDetail);
 }

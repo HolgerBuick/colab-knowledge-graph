@@ -33,7 +33,7 @@ with sync_playwright() as pw:
         pg.route(pat,lambda r:r.fulfill(status=200,body=PNG,headers={'content-type':'image/png','access-control-allow-origin':'*'}))
     pg.goto(URL); pg.wait_for_selector('html[data-ready]')
     pg.click('[data-wel]'); pg.set_input_files('#file',[str(BRAIN)]); pg.wait_for_function("document.querySelector('#title').textContent.length>0")
-    pg.evaluate("selectNode('a')"); pg.wait_for_selector('[data-act=sug]'); pg.click('[data-act=sug]'); pg.wait_for_selector('#sgrid .sgb')
+    pg.wait_for_timeout(800); pg.evaluate("selectNode('a')"); pg.wait_for_selector('[data-act=sug]'); pg.click('[data-act=sug]'); pg.wait_for_selector('#sgrid .sgb')
     its=pg.evaluate("sugItems")
     check('all three sources queried',set(calls)>={'commons','wdsearch','wdget','openverse'},calls)
     check('Wikidata result first (P18 only, no .tif)',its[0]['src']=='wikidata' and 'Human_brain.jpg' in its[0]['url'] and sum(1 for x in its if x['src']=='wikidata')==1,[x['src'] for x in its])
