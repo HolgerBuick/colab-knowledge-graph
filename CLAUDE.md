@@ -1,6 +1,6 @@
 # CLAUDE.md — Übergabe und Arbeitsregeln
 
-Claude Code liest diese Datei beim Start automatisch. Sie ist die **aktuelle Kurzfassung**. Die lange Entstehungsgeschichte steht in `MASTER_DEVELOPMENT_PLAN.md` (Abschnitte 1 bis 34), Details zur Lern-App in `learning-app/KONZEPT.md` und `learning-app/REVIEW.md`.
+Claude Code liest diese Datei beim Start automatisch. Sie ist die **aktuelle Kurzfassung**. Die lange Entstehungsgeschichte steht in `MASTER_DEVELOPMENT_PLAN.md` (Abschnitte 1 bis 37), Details zur Lern-App in `learning-app/KONZEPT.md` und `learning-app/REVIEW.md`.
 
 Stand: 2026-12-08 (nach Umbau der Bibliothek; Commit siehe `git log`).
 
@@ -8,7 +8,7 @@ Stand: 2026-12-08 (nach Umbau der Bibliothek; Commit siehe `git log`).
 
 - **Holger**, kein Programmierer, schreibt Deutsch, arbeitet meist am Handy (Android; iPhone später). Antworte auf Deutsch, kurz und handytauglich, ohne Fachjargon.
 - Du übernimmst Architektur und Programmierung und **schlägst selbst sinnvolle nächste Schritte vor**. Er will echte Ergebnisse, keine Pläne ohne Umsetzung.
-- Er kopiert nichts von Hand zusammen. Liefere fertige Dateien, committe und pushe auf `main` (Repository darf öffentlich sein). Keine Fragmente zum Selbst-Kombinieren.
+- Er kopiert nichts von Hand zusammen. Liefere fertige Dateien, committe und pushe auf den Branch dieser Sitzung (Vorgabe der Sitzung, nicht hier festgelegt). Nach `main` kommt es erst, wenn Holger es ausdrücklich erlaubt (Merge oder Pull Request); GitHub Pages liest `main`. Das Repository ist öffentlich. Keine Fragmente zum Selbst-Kombinieren.
 - Prüfe vor jeder Fertigmeldung wirklich (Tests laufen lassen, im Browser ansehen). Sage offen, was **nicht** geprüft werden konnte.
 - Inhalte und Oberfläche der App sind **englisch**. Gespräch und interne Doku (`KONZEPT.md`, `REVIEW.md`, Masterplan-Ergänzungen) sind deutsch.
 
@@ -65,13 +65,13 @@ python3 learning-app/stamp_sw.py                 # nach JEDER Aenderung an index
 - Die Arbeitsumgebung erreicht GitHub, aber **nicht** Wikimedia, Crossref oder Europe PMC (Proxy 403). Der echte Bild-Download und die Literatursuche sind deshalb nur mit Mocks getestet. Auf Holgers Handy ist nichts davon bisher bestätigt (Bilder laden direkt oder über die Commons-API; eventuelle CORS-Probleme erst dort sichtbar).
 - Nicht getestet: echtes Android-Gerät, Speichergrenzen dort, iPhone, `showSaveFilePicker` (auf Mobilgeräten vermutlich nicht verfügbar).
 - Chat-Vorschau („Artefakt", Slug `198d6a45-9b5e-472d-b5cf-597fbbc4f4aa`, nur im Claude-Chat): sandboxed, kein `confirm/alert`, keine Remote-Bilder, Downloads nur über die `downloads`-Fähigkeit, localStorage unzuverlässig. Deshalb gibt es eigene Dialoge (`ask()`), „Copy JSON" und `saveText()`. Neu veröffentlichen nur mit `publish_files` (Slug und aktuelle `base_version`).
-- Git: auf `main` committen und pushen; die Commit-Trailer (Co-Authored-By, Session) so setzen, wie die Sitzung es vorgibt.
+- Git: auf dem Sitzungs-Branch committen und pushen, nach `main` nur mit ausdrücklicher Erlaubnis von Holger (die Sitzung erlaubt sonst keinen anderen Branch); die Commit-Trailer (Co-Authored-By, Session) so setzen, wie die Sitzung es vorgibt.
 
 ## 8. Stand und nächste Schritte
 
 Erledigt: Phase 1 (keine stillen Datenverluste, Datencheck, sichtbare Speicherfehler, IndexedDB mit Migration, Fortschritt Export/Import, Sicherungshinweis nach 14 Tagen), Offline-Bilder, Karteikarten und Fortschritt, Nervensystem-Datensatz (als JSON-Datei), Beispielgraph entfernt, Datencheck für „enthält als Kante", **Bibliothek umgebaut (kein eingebauter Datensatz, Import mehrerer Dateien, Sicherung beim Ersetzen)**.
 
-Holger öffnet die App bisher als `index.html` über den Datei-Explorer des Handys (unsicher: Speicher kann dort verloren gehen). Sein Plan: Repository öffentlich stellen, GitHub Pages einschalten (Branch `main`, Ordner `/ (root)`), dann Startseite mit Katalog der Datensätze und installierbare Web-App (PWA, offline). Bis er das bestätigt, ist das Repository **privat** (Abruf über `raw.githubusercontent.com` liefert 404). Eine echte Android-App (APK) ist bewusst später, falls der Browser-Speicher nicht reicht; die HTML ließe sich einpacken.
+Holger öffnet die App bisher als `index.html` über den Datei-Explorer des Handys (unsicher: Speicher kann dort verloren gehen). Sein Plan: Repository öffentlich stellen, GitHub Pages einschalten (Branch `main`, Ordner `/ (root)`), dann Startseite mit Katalog der Datensätze und installierbare Web-App (PWA, offline). Das Repository ist inzwischen **öffentlich**; ob Pages eingeschaltet ist, ist von der Arbeitsumgebung aus nicht prüfbar (Proxy sperrt `*.github.io`). Eine echte Android-App (APK) ist bewusst später, falls der Browser-Speicher nicht reicht; die HTML ließe sich einpacken.
 
 Vorschlag in dieser Reihenfolge:
 
@@ -85,6 +85,6 @@ Vorschlag in dieser Reihenfolge:
 ## 9. Start einer neuen Sitzung
 
 1. `git pull`, diese Datei lesen, bei Bedarf `learning-app/KONZEPT.md` und `learning-app/REVIEW.md`.
-2. Alle vier Testdateien laufen lassen, um den Ausgangszustand zu bestätigen.
+2. Alle sechs Testdateien (Abschnitt 6) laufen lassen, um den Ausgangszustand zu bestätigen. Falls Playwright fehlt: `pip install playwright`, dann den passenden Browser verlinken (`ln -s /opt/pw-browsers/chromium_headless_shell-1243 /opt/pw-browsers/chromium_headless_shell-<Nummer aus der Fehlermeldung>`). Ein Test (`test_offline_images`) bleibt beim ersten Lauf manchmal hängen; einfach wiederholen.
 3. Holger kurz sagen, was als Nächstes ansteht, und direkt anfangen; nur bei echten Weggabelungen fragen.
 4. Am Ende Masterplan um einen kurzen Abschnitt ergänzen (Datum, was geändert, was offen).
