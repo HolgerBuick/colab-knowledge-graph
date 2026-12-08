@@ -141,11 +141,14 @@ with sync_playwright() as pw:
     pg.click('#dCat [data-close]')
     ctx.set_offline(False)
 
+    # manual update check from the menu
+    pg.click('#bMenu'); pg.click('[data-m=upd]'); pg.wait_for_function("document.querySelector('#toast').textContent.includes('latest version')",timeout=15000)
+    check('menu: "Check for updates" says the app is current',True)
     # new version notice
     check('update: no notice while nothing changed',pg.evaluate("document.querySelector('#upd').hidden"))
     new_src=re.sub(r"const VERSION='[^']*'","const VERSION='stamp:testtesttest'",(APP/'sw.js').read_text(encoding='utf-8'))
     state['sw_body']=new_src
-    pg.evaluate("window.__reg.update()")
+    pg.click('#bMenu'); pg.click('[data-m=upd]')
     pg.wait_for_function("!document.querySelector('#upd').hidden",timeout=15000)
     check('update: "new version" notice appears',True)
     pg.click('#updGo')

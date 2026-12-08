@@ -168,7 +168,8 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
     <button data-m="link" id="mLink" class="full">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" class="full" style="display:none">✖ Unlink file</button></div>
   <div class="mh">Images and tools</div><div class="mg">
     <button data-m="img" id="mImg">🖼 Offline images</button><button data-m="imgclear">🗑 Clear images</button>
-    <button data-m="chk">🩺 Data check</button><button data-m="inst" id="mInst" style="display:none">📲 Install app</button></div>
+    <button data-m="chk">🩺 Data check</button><button data-m="inst" id="mInst" style="display:none">📲 Install app</button>
+    <button data-m="upd">🔄 Check for updates</button><button data-m="fresh">♻ Reload app files</button></div>
 </div><div class="row"><button data-close>Close</button></div></dialog>
 
 <dialog id="dImg"><img id="zimg" alt="" data-close><p id="zcap"></p><div class="row"><a id="zopen" class="lk" target="_blank" rel="noopener">Open original ↗</a><button data-close>Close</button></div></dialog>
@@ -1434,6 +1435,27 @@ async function addFromCatalog(i,btn){
   }
 }
 /* ---------- Installable app: service worker with an update notice ---------- */
+let swOffer=null;
+/* menu: look for a new version now and say what happened */
+async function checkUpdate(){
+  const reg=window.__reg;
+  if(!webVersion()||!reg){toast('Updates only work when the app is opened from its web address (or installed from there).');return}
+  if(navigator.onLine===false){toast('You are offline. Try again with internet.');return}
+  toast('Checking for a new version…');
+  try{await reg.update()}catch(e){toast('Could not check ('+(e&&e.message||'network')+').');return}
+  if(reg.waiting&&navigator.serviceWorker.controller){swOffer&&swOffer(reg.waiting);toast('A new version is ready. Tap Update.');return}
+  if(reg.installing){toast('A new version is downloading. A notice appears in a moment.');return}
+  toast('You have the latest version.');
+}
+/* last resort when the app seems stuck on an old version: forget the saved app files and load everything again (datasets, progress and images stay) */
+async function reloadFresh(){
+  if(!(await ask('Reload the app from the web? Your datasets, progress and images stay on this device.','Reload')))return;
+  try{
+    const regs=await navigator.serviceWorker.getRegistrations();for(const r of regs)await r.unregister();
+    for(const k of await caches.keys())if(k.startsWith('wg-shell-'))await caches.delete(k);
+  }catch(e){}
+  location.reload();
+}
 function setupSW(){
   if(!('serviceWorker' in navigator)||!webVersion())return;
   let reloading=false;
@@ -1443,8 +1465,12 @@ function setupSW(){
     const offer=w=>{if(!w)return;$('#upd').hidden=false;$('#updGo').onclick=()=>w.postMessage('skip')};
     if(reg.waiting&&navigator.serviceWorker.controller)offer(reg.waiting);
     reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)offer(w)})});
+    swOffer=offer;
     reg.update().catch(()=>{});
     window.__reg=reg;
+    /* an installed app stays open in the background for days: look for a new version whenever it comes back to the front, and every half hour */
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})});
+    setInterval(()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})},30*60*1000);
   }).catch(()=>{});
 }
 $('#updX').onclick=()=>{$('#upd').hidden=true};
@@ -1495,7 +1521,7 @@ $('#bSrsDef').onclick=()=>{srs={...SRS_DEF};kvSet('srs',srs);openSrs()};
 const need=fn=>(...a)=>{if(!curTitle){toast('Import a dataset first (☰ → Import dataset).');return}return fn(...a)};
 const MENU={
   lib:openLib,
-  cat:openCatalog,inst:showInstall,srs:openSrs,study:need(showStudy),quiz:need(()=>{quizScope='all';showQuiz()}),
+  cat:openCatalog,inst:showInstall,srs:openSrs,study:need(showStudy),upd:checkUpdate,fresh:reloadFresh,quiz:need(()=>{quizScope='all';showQuiz()}),
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();dlg.prompt.showModal()},
   cards:need(showCards),chk:need(showCheck),prog:need(showProgress),img:need(()=>prefetchImages(true)),

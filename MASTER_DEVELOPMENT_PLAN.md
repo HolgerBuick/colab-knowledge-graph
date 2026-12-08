@@ -1134,3 +1134,11 @@ Karteikarten von Strukturen mit Bild zeigen in etwa jeder zweiten Runde das Bild
 **Fehler (von Holger gemeldet):** Im Auswahlmodus wählte ein Tipp auf eine Struktur (z. B. Heart) immer alle Unterstrukturen mit; die Struktur allein ließ sich nicht wählen.
 
 **Geändert:** Tipp auf die Zeile wählt nur diese Struktur. An Zeilen mit Unterstrukturen steht ein Knopf „＋n“ (n = Zahl darunter), der alles darunter hinzufügt oder wieder entfernt. Strukturseite hat „Add to study list“ (nur diese) und „Add with substructures (n)“. Markierung: ☑ gewählt, ▣ nur etwas darunter gewählt. Tests `test_study.py` und `test_study_manage.py` angepasst.
+
+## 49. Update-Hinweis zuverlässiger (2026-12-08)
+
+**Meldung von Holger:** Die App zeigte das Band „Neue Version“ nicht. **Wahrscheinliche Ursache:** Der Service Worker sucht nur beim Öffnen der Seite nach einer neuen Version; eine installierte App bleibt auf dem Handy oft tagelang im Hintergrund und wird nur fortgesetzt, nicht neu geladen. (Serverseitig stimmte der Stempel in `sw.js` auf `main`; ob GitHub Pages ausgeliefert hat, ist von hier aus nicht prüfbar.)
+
+**Geändert:** Prüfung auch beim Zurückkehren in die App und alle 30 Minuten; Menü ☰ → „Check for updates“ (meldet Stand oder zeigt das Band) und „Reload app files“ (Service Worker und App-Dateien-Cache löschen, Daten bleiben). Test in `test_catalog.py`.
+
+**Offen:** Auf dem Handy bestätigen. Wer noch die alte Version hat, muss sie einmal komplett schließen und neu öffnen (eventuell zweimal), bis das Band erscheint.
