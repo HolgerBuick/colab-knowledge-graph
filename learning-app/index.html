@@ -47,6 +47,7 @@ button.d{color:var(--dng)}
 #crumbs{position:sticky;top:0;z-index:2;padding:11px 16px;background:var(--card);border-bottom:1px solid var(--bd);font-weight:600}
 #detail{padding:16px 16px 28px;max-width:860px}
 #detail h2{margin:0 0 6px;font-size:22px;overflow-wrap:anywhere}
+button.tag{border:0;cursor:pointer;font:inherit;font-size:12px;padding:2px 10px;min-height:0;background:var(--acl);color:var(--ac)}.tag.off{opacity:.45}
 .tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;background:var(--acl);color:var(--ac)}
 .sec{margin-top:16px}
 .sec>b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:4px}
@@ -829,7 +830,7 @@ function buildQueue(all,cap=20){
     else if(n.st==='review'){if(n.due<=now)rev.push(c)}
     else if(n.due<=now+srs.aheadMin*MIN)learn.push(c);
   });
-  const r=shuffle(rev).slice(0,q.rev),f=shuffle(fresh).slice(0,q.new),pool=[...learn,...r,...f];
+  const r=shuffle(rev).slice(0,q.rev),f=shuffle(fresh).slice(0,q.new),pool=learnOnly==='new'?f:learnOnly==='learning'?learn:learnOnly==='review'?r:[...learn,...r,...f];
   return{queue:shuffle(pool).slice(0,cap),due:pool.length,cappedNew:fresh.length>f.length,cappedRev:rev.length>r.length};
 }
 /* the study list: structures the user picked to learn (per dataset, saved with the progress) */
@@ -1049,8 +1050,8 @@ function showToday(){
   $('#crumbs').textContent='Today';
   const dn=todayCount(),sk=streakDays(),goalPct=Math.min(100,Math.round(dn/srs.goal*100));
   $('#detail').innerHTML='<h2>Today</h2><div class="goal"><div class="bar" title="Daily goal"><i style="width:'+goalPct+'%"></i></div><span class="hint">'+(dn>=srs.goal?'✓ Goal reached: ':'')+dn+' of '+srs.goal+' answers today'+(sk?' · 🔥 '+sk+' day'+(sk>1?'s':'')+' in a row':'')+'</span></div><p class="hint">'+(totalDue?totalDue+' card'+(totalDue>1?'s':'')+' to study'+(infos.length>1?' in '+infos.length+' datasets':''):'Nothing due. Come back later, or browse and explore.')+'</p>'+
-    infos.map(i=>`<div class="deck${i.title===curTitle?' cur':''}"><h3>${esc(i.title)}${i.title===curTitle?' <span class="tag">open</span>':''}${i.listed?' <span class="tag">study list</span>':''}</h3>`+
-      `<div class="stats">${i.due?`<span class="tag">${i.fresh} new</span><span class="tag">${i.learning} learning</span><span class="tag">${i.review} to review</span>`:`<span class="tag">${i.capped?'Daily limit reached ✓':'All caught up ✓'}</span>`}</div>`+
+    infos.map(i=>`<div class="deck${i.title===curTitle?' cur':''}"><h3>${esc(i.title)}${i.title===curTitle?' <span class="hint">· open</span>':''}${i.listed?` <button class="tag" data-slist="${esc(i.title)}">★ study list</button>`:''}</h3>`+
+      `<div class="stats">${i.due?`${[['new',i.fresh,'new'],['learning',i.learning,'learning'],['review',i.review,'to review']].map(([k,n,l])=>n?`<button class="tag" data-lonly="${esc(i.title)}|${k}">${n} ${l}</button>`:`<span class="tag off">${n} ${l}</span>`).join('')}`:`<span class="tag">${i.capped?'Daily limit reached ✓':'All caught up ✓'}</span>`}</div>`+
       `<div class="bar" title="${i.mastered} of ${i.total} cards mature"><i style="width:${i.total?Math.round(i.mastered/i.total*100):0}%"></i></div>`+
       `<span class="hint">${i.learned} of ${i.total} cards started · ${i.mastered} mature${!i.due&&i.next<Infinity?' · next card in '+inWords(i.next-Date.now()):''}</span>`+
       `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Learn${i.due?' ('+Math.min(i.due,20)+')':''}</button>${!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Study ahead (${Math.min(i.ahead,20)})</button>`:''}<button data-open="${esc(i.title)}">☰ Browse</button></div></div>`).join('')+
@@ -1059,9 +1060,9 @@ function showToday(){
   goTab('t');$('#pDetail').scrollTop=0;
   lastDetail={k:'t'};pushView(lastDetail);
 }
-function openDeck(title,thenLearn){
+function openDeck(title,thenLearn,only){
   if(title!==curTitle&&lib[title]){if(!load(clone(lib[title].data),true))return}
-  if(thenLearn)showLearn();else goTab('o');
+  if(thenLearn)showLearn(false,only);else goTab('o');
 }
 let ls=null;
 /* question for one card, so a due card can be answered as a multiple-choice question; null when none can be made */
@@ -1074,9 +1075,9 @@ function questionFor(c){
   if(im.length&&Math.random()<.5)return im[0];
   const rest=qs.filter(x=>!x.img);return (rest.length?rest:qs)[Math.random()*(rest.length||qs.length)|0];
 }
-let learnAhead=false;
-function showLearn(ahead){
-  learnAhead=!!ahead;
+let learnAhead=false,learnOnly='';   /* learnOnly: '' (all) | 'new' | 'learning' | 'review' */
+function showLearn(ahead,only){
+  learnAhead=!!ahead;learnOnly=only||'';
   selE=null;ed=null;
   $('#crumbs').textContent='Learn';
   $('#detail').innerHTML='<h2>Learn</h2><div id="lbox"></div>';
@@ -1657,6 +1658,8 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-lopt]'))return learnAnswer(x);
   if(x=t.closest('[data-lrate]'))return learnRate(+x.dataset.lrate);
   if(x=t.closest('[data-crate]'))return rateCard(+x.dataset.crate);
+  if(x=t.closest('[data-lonly]')){const[ti,k]=x.dataset.lonly.split('|');return openDeck(ti,true,k)}
+  if(x=t.closest('[data-slist]')){openDeck(x.dataset.slist,false);return showStudy()}
   if(x=t.closest('[data-learn]'))return openDeck(x.dataset.learn,true);
   if(x=t.closest('[data-open]'))return openDeck(x.dataset.open,false);
   if(x=t.closest('[data-act]'))return ACT[x.dataset.act]?.();

@@ -15,6 +15,7 @@ HERE=Path(__file__).resolve().parent
 DATASETS={
  'nervous_system':('nervous-system.json','Human Nervous System','Structures of the human central and peripheral nervous system with etymology, function and the main pathways.'),
  'cardiovascular':('cardiovascular-system.json','Human Cardiovascular System','Heart, blood vessels, blood and their regulation: anatomy, blood flow, electrical conduction, cardiac cycle, haemodynamics, clotting and control of blood pressure, with etymology and function.'),
+ 'cell_biology':('cell-biology.json','Cell Biology','Structure and function of the cell: membrane and transport, organelles, cytoskeleton, junctions, biomolecules, gene expression, signalling, cell cycle, cell death and cell types, with etymology and function.'),
 }
 SRC=OUT=TITLE=DESC=None
 def select(name):

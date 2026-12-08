@@ -36,7 +36,7 @@ check('manifest: icon files exist',all((APP/i['src']).is_file() for i in man['ic
 cat=json.loads((APP/'datasets/index.json').read_text())
 TITLES=[e['title'] for e in cat['datasets']]
 NS=TITLES.index('Human Nervous System')   # position of the nervous-system entry in the catalog list
-check('catalog lists both datasets',sorted(TITLES)==['Human Cardiovascular System','Human Nervous System'],TITLES)
+check('catalog lists all datasets',sorted(TITLES)==['Cell Biology','Human Cardiovascular System','Human Nervous System'],TITLES)
 r=subprocess.run([sys.executable,str(APP/'datasets/build_catalog.py')],capture_output=True,text=True)
 check('catalog builds',r.returncode==0,r.stdout.strip()+r.stderr.strip())
 check('catalog is up to date with the dataset files',json.loads((APP/'datasets/index.json').read_text())==cat)

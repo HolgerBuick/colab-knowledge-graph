@@ -34,6 +34,7 @@ Stand: 2026-12-08 (nach Umbau der Bibliothek; Commit siehe `git log`).
 - **Übersicht (2026-12-08, §47):** Menü ☰ ist in Gruppen gegliedert (Learn, Datasets, Edit, Backup, Images and tools; zweispaltig, Klassen `.mh`/`.mg`); neuer Eintrag „Quiz“. Gliederungsbereich: Titelzeile, darunter Werkzeugzeile `.tools` (☑ Choose, ★ List, 🃏, 🎲, ⊞, ⊟); im Baum zeigt ein Zahlenkreis `.cnt` die Zahl der Unterstrukturen (`descN`). Tests klicken weiter `#bCards`, `#bRand`, `#bSel`, `#bStar` und `[data-m=…]` (Menüpunkte nie hinter einem Einklapp-Element verstecken).
 - **Detailseite (2026-12-08, §50):** Reihenfolge der Strukturseite: Titel + „Part of“ (Link zur Elternstruktur, Pfad steht oben), Lernknöpfe, **Function**, Etymology (nur wenn vorhanden), Bilder, „Consists of“ als Chips (`.chips`), Verbindungen, **Edit-Gruppe ganz unten**, Quiz. Verbindungsseite entsprechend: Connects, Function, Etymology, Bilder, Weg, Edit.
 - **Extras (2026-12-08, §53):** Gliederungsfilter (`#tq` Text, `#tf` Auswahl: ohne Funktion/Etymologie/Bild, mit Bild/Notiz; `treeQ`, `treeF`, `FILTERS`, in `renderTree`); eigene Notiz `note` an Strukturen/Verbindungen (Edit-Formular `f_note`, Detailseite, Kartenrückseite „My note“); Theme Auto/Hell/Dunkel (`cycleTheme`, `localStorage wg_theme`, `html[data-theme]`, Menü `#mTheme`); Verlauf `hist` (kv-Schlüssel `hist`, `dayKey`, `todayCount`, `streakDays`, `histBump` in `gradeCard`, Undo stellt ihn zurück): Tagesziel `srs.goal` (Standard 20) und Serie auf Today, Kalender „Last 28 days“ in Progress; „⏩ Study ahead“ (`buildAhead`, `learnAhead`, `deckInfo.ahead`, `data-ahead`) wenn nichts fällig ist; Detailseiten mit einklappbaren `<details class="dsec">` (Edit ist **zugeklappt**: Tests klicken zuerst `.dsec.ed>summary`). Test: `test_extras.py`.
+- **Today-Zähler und Zellbiologie (2026-12-08, §54):** Die Zähler „n new / n learning / n to review“ und „★ study list“ auf Today sind Knöpfe (`data-lonly="Titel|new|learning|review"` startet eine Sitzung nur mit dieser Kartenart, `learnOnly` in `buildQueue`; `data-slist` öffnet die Studienliste); Zähler mit 0 sind abgeblendet (`.tag.off`), „open“ ist nur noch Text. Neuer Datensatz **Cell Biology** (`datasets/cell_biology/`, 337 Strukturen, 101 Verbindungen, `cell-biology.json`; aus Fachwissen, nicht gegen ein Lehrbuch geprüft). Test: `test_cell_biology.py`.
 - `html[data-ready]` wird gesetzt, wenn der Start fertig ist (Tests warten darauf).
 
 ## 4. Datenmodell und Regeln (wichtig, hier gab es Fehler)
@@ -46,7 +47,7 @@ Stand: 2026-12-08 (nach Umbau der Bibliothek; Commit siehe `git log`).
 
 ## 5. Datensätze (Quellen als Textdateien)
 
-Zwei Datensätze: **Human Nervous System** (`nervous_system/`, 488 Strukturen, 159 Verbindungen) und **Human Cardiovascular System** (`cardiovascular/`, 445 Strukturen, 246 Verbindungen: Herz, Gefäße, Blut, Reizleitung, Herzzyklus, EKG, Hämodynamik, Gerinnung, Regulation). Beschreibung unten gilt für beide; Aufruf `python3 learning-app/datasets/build_dataset.py [nervous_system|cardiovascular]` (ohne Namen: beide).
+Drei Datensätze (der dritte, **Cell Biology**, steht unten): **Human Nervous System** (`nervous_system/`, 488 Strukturen, 159 Verbindungen) und **Human Cardiovascular System** (`cardiovascular/`, 445 Strukturen, 246 Verbindungen: Herz, Gefäße, Blut, Reizleitung, Herzzyklus, EKG, Hämodynamik, Gerinnung, Regulation). Beschreibung unten gilt für beide; Aufruf `python3 learning-app/datasets/build_dataset.py [nervous_system|cardiovascular]` (ohne Namen: beide).
 
 - Quelle: `learning-app/datasets/nervous_system/*.txt` (eine Struktur pro Zeile `id | Name | Etymologie | Funktion`, Einrückung = Unterstruktur, `@ parent_id` hängt Zeilen unter einen Eltern-Knoten, `edges.txt` für Verbindungen `von > nach | Name | Etymologie | Funktion`).
 - `build_dataset.py` prüft und schreibt `nervous-system.json` bzw. `cardiovascular-system.json`. Der Bauer bricht bei Fehlern ab. Danach `build_catalog.py` laufen lassen, damit der Katalog (`index.json`) stimmt. Die Dateien werden in der App importiert, nicht eingebettet. Neuer Datensatz: Eintrag in `DATASETS` in `build_dataset.py`, Quellordner anlegen, Test nach dem Muster `test_cardiovascular.py`.
@@ -70,6 +71,7 @@ python3 learning-app/tests/test_learn_images.py
 python3 learning-app/tests/test_image_sources.py
 python3 learning-app/tests/test_study_manage.py
 python3 learning-app/tests/test_extras.py
+python3 learning-app/tests/test_cell_biology.py
 python3 learning-app/datasets/build_dataset.py
 python3 learning-app/datasets/build_catalog.py   # Katalog index.json nach jedem Datensatz-Neubau
 python3 learning-app/stamp_sw.py                 # nach JEDER Aenderung an index.html/Manifest/Symbolen
@@ -104,6 +106,6 @@ Vorschlag in dieser Reihenfolge:
 ## 9. Start einer neuen Sitzung
 
 1. `git pull`, diese Datei lesen, bei Bedarf `learning-app/KONZEPT.md` und `learning-app/REVIEW.md`.
-2. Alle vierzehn Testdateien (Abschnitt 6) laufen lassen, um den Ausgangszustand zu bestätigen. Falls Playwright fehlt: `pip install playwright`, dann den passenden Browser verlinken (`ln -s /opt/pw-browsers/chromium_headless_shell-1243 /opt/pw-browsers/chromium_headless_shell-<Nummer aus der Fehlermeldung>`). Ein Test (`test_offline_images`) bleibt beim ersten Lauf manchmal hängen; einfach wiederholen. In Tests vor `reload` kurz warten (`wait_for_timeout(500)`), weil das Schließen eines Dialogs asynchron `history.back()` ausführt.
+2. Alle fünfzehn Testdateien (Abschnitt 6) laufen lassen, um den Ausgangszustand zu bestätigen. Falls Playwright fehlt: `pip install playwright`, dann den passenden Browser verlinken (`ln -s /opt/pw-browsers/chromium_headless_shell-1243 /opt/pw-browsers/chromium_headless_shell-<Nummer aus der Fehlermeldung>`). Ein Test (`test_offline_images`) bleibt beim ersten Lauf manchmal hängen; einfach wiederholen. In Tests vor `reload` kurz warten (`wait_for_timeout(500)`), weil das Schließen eines Dialogs asynchron `history.back()` ausführt.
 3. Holger kurz sagen, was als Nächstes ansteht, und direkt anfangen; nur bei echten Weggabelungen fragen.
 4. Am Ende Masterplan um einen kurzen Abschnitt ergänzen (Datum, was geändert, was offen).

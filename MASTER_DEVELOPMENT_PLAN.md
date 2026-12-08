@@ -1159,3 +1159,8 @@ Karteikarten von Strukturen mit Bild zeigen in etwa jeder zweiten Runde das Bild
 ## 53. Extras-Paket (2026-12-08)
 
 Auf Holgers Wunsch („Mach einfach alles“) umgesetzt: Gliederungsfilter, eigene Notizen/Eselsbrücken, Theme Auto/Hell/Dunkel, Tagesziel und Serie, Lernkalender (28 Tage), „Study ahead“ wenn nichts fällig ist, einklappbare Abschnitte auf den Detailseiten (Edit zugeklappt). Dazu Undo (Commit 71f576d). Test `test_extras.py`; alle 14 Testdateien grün. Offen: Bedienung auf dem echten Handy, Verlauf (`hist`) wird nicht exportiert/importiert (nur lokal).
+
+
+## 54. Today-Zähler klickbar, Datensatz Zellbiologie (2026-12-08)
+
+Auf Today sind die Zähler (new / learning / to review) und „study list“ jetzt Knöpfe; „open“ ist nur Text. Neuer Datensatz Cell Biology (Membran und Transport, Organellen, Zytoskelett, Verbindungen, Biomoleküle, Genexpression, Signalwege, Zellzyklus, Zelltod, Zelltypen, Methoden). Offen: fachliche Prüfung gegen ein Lehrbuch, Bilder über „Suggest images“.

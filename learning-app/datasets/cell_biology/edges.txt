@@ -1,0 +1,113 @@
+# from > to | name | etymology | function
+# Only real connections between separate structures. "Part of" belongs in the tree.
+
+# --- Protein secretory route
+rough_er > golgi_apparatus | Protein export from the ER | Latin exportare 'to carry out' | Folded secretory proteins leave the ER in COPII vesicles and reach the cis-Golgi.
+golgi_apparatus > secretory_vesicle | Packaging for secretion | Latin pactum 'agreement' | Sorted cargo buds off the trans-Golgi into secretory vesicles.
+secretory_vesicle > exocytosis | Release at the surface | Latin superficies | Vesicles fuse with the plasma membrane and release their content.
+golgi_apparatus > lysosome | Delivery of lysosomal enzymes | Latin deliberare | Mannose-6-phosphate tagged enzymes travel from the trans-Golgi to the lysosome.
+coat_copi > rough_er | Retrieval to the ER | Latin retrahere | Escaped ER proteins are returned in COPI vesicles.
+signal_recognition_particle > translocon | Docking at the ER | Old French docque | The SRP delivers the ribosome to the Sec61 channel.
+translocon > er_lumen | Threading into the lumen | Old English thraed | New secretory proteins pass through the channel into the ER lumen.
+chaperone_bip > glycosylation | Folding before sugar processing | Latin glycosylation | Correctly folded proteins continue to glycosylation in the Golgi.
+# --- Endocytosis and degradation
+receptor_mediated_endocytosis > endosome | Uptake into endosomes | Greek endon | Coated vesicles lose their clathrin coat and fuse with early endosomes.
+endosome > lysosome | Maturation toward the lysosome | Latin maturus 'ripe' | Late endosomes fuse with lysosomes to digest cargo.
+phagocytosis > phagolysosome | Digestion of engulfed particles | Latin digerere | Phagosomes fuse with lysosomes.
+autophagosome > lysosome | Fusion for recycling | Latin fusio | Autophagosomes deliver damaged organelles for breakdown.
+ubiquitin > proteasome | Tagging for destruction | Old Norse tag | Poly-ubiquitinated proteins are fed into the proteasome.
+lysosomal_enzymes > autophagy | Breakdown of recycled material | Greek autos | Lysosomal hydrolases digest what autophagy delivers.
+# --- Energy
+glycolysis > mito_matrix | Pyruvate into the mitochondrion | Greek pyr 'fire' + Latin uva 'grape' | Pyruvate from glycolysis is converted to acetyl-CoA in the matrix.
+mito_matrix > citric_acid_cycle | Pyruvate oxidation to acetyl-CoA | Latin oxidare | Pyruvate is converted to acetyl-CoA in the matrix, which feeds the citric acid cycle.
+beta_oxidation > citric_acid_cycle | Acetyl-CoA supply | Latin acetum | Fatty-acid derived acetyl-CoA enters the citric acid cycle.
+citric_acid_cycle > electron_transport_chain | NADH and FADH2 donation | Greek elektron | The reduced carriers hand electrons to the chain.
+electron_transport_chain > proton_gradient | Proton pumping | Greek proton | Electron flow pumps protons into the intermembrane space.
+proton_gradient > atp_synthase | Proton motive force | Latin motivus | Protons flowing back through ATP synthase drive ATP production.
+atp_synthase > atp | ATP production | Greek synthesis | ATP synthase makes ATP from ADP and phosphate.
+atp > sodium_potassium_pump | Energy supply for the pump | Greek energeia | ATP hydrolysis drives the Na+/K+ pump.
+atp > calcium_pump | Energy supply for calcium clearance | Latin calx | ATP drives SERCA and PMCA.
+cytochrome_c > caspase | Apoptosome activation | Greek apo | Cytochrome c in the cytosol activates caspase-9.
+# --- Membrane transport and potential
+sodium_potassium_pump > concentration_gradient | Building the sodium gradient | Latin gradus | The pump keeps Na+ low and K+ high in the cell.
+concentration_gradient > sglt_transporter | Driving glucose uptake | Latin conducere | The sodium gradient drives SGLT symport.
+leak_channel > resting_potential | Setting the resting voltage | Old English hlec | K+ efflux through leak channels sets the resting potential.
+sodium_potassium_pump > resting_potential | Contribution to resting voltage | Latin contribuere | The pump's net outward current adds a few mV.
+voltage_gated_channel > resting_potential | Opening on depolarisation | Latin polus | Voltage-gated channels open when the potential rises, creating action potentials.
+aquaporin > osmosis | Water pathway | Latin aqua | Water crosses the membrane through aquaporins during osmosis.
+glut_transporter > glycolysis | Glucose supply | Greek gleukos | Glucose enters through GLUT and feeds glycolysis.
+# --- Signalling
+gpcr_receptor > g_protein | Receptor activation of G protein | Latin activus | The occupied receptor makes the G protein swap GDP for GTP.
+gs_protein > adenylyl_cyclase | Stimulation | Latin stimulus | Gs-alpha switches on adenylyl cyclase.
+gi_protein > adenylyl_cyclase | Inhibition | Latin inhibere | Gi-alpha switches off adenylyl cyclase.
+adenylyl_cyclase > camp | cAMP synthesis | Greek synthesis | The enzyme makes cAMP from ATP.
+camp > pka | Activating protein kinase A | Latin activus | cAMP binds the regulatory subunits and frees the catalytic ones.
+gq_protein > plc | Activating phospholipase C | Latin activus | Gq-alpha switches on PLC-beta.
+plc > ip3 | PIP2 cleavage to IP3 | Latin cleave | PLC splits PIP2 into IP3 and DAG.
+plc > dag | PIP2 cleavage to DAG | Old English cleofan | The other product of PIP2 splitting.
+ip3 > smooth_er | Calcium release from the ER | Latin calx | IP3 opens IP3 receptors on the ER, raising cytosolic Ca2+.
+smooth_er > calcium_signal | Store releases calcium | Latin calx | Ca2+ from the ER forms the cytosolic signal.
+calcium_signal > calmodulin | Sensing by calmodulin | Latin sentire | Ca2+ binds calmodulin, which activates kinases and phosphatases.
+dag > pkc | Activating protein kinase C | Latin activus | DAG and Ca2+ recruit and activate PKC.
+rtk_receptor > ras | Growth factor signal to Ras | Old English growan | Activated RTKs recruit adaptors that switch on Ras.
+ras > mapk_pathway | Ras starts the MAPK cascade | Greek kinein | Active Ras activates Raf, MEK and ERK in turn.
+mapk_pathway > transcription_factor | Signal to the nucleus | Latin nucleus | ERK enters the nucleus and phosphorylates transcription factors.
+rtk_receptor > pi3k_akt | Survival signal | Latin supervivere | RTKs activate PI3K, producing PIP3 and recruiting Akt.
+pi3k_akt > bcl2_family | Blocking apoptosis | Greek apo | Akt phosphorylates and inhibits pro-apoptotic Bcl-2 family members.
+intracellular_receptor > transcription_factor | Hormone acts on genes | Greek hormaein | Steroid-bound receptors bind DNA and change transcription.
+ion_channel_receptor > resting_potential | Fast synaptic change | Greek synapsis | Opening of a ligand-gated channel shifts the membrane potential within milliseconds.
+phosphatase > kinase_cascade | Switching the signal off | Latin cascata | Phosphatases remove phosphate and end the cascade.
+integrin > focal_adhesion | Cell adhesion to matrix | Latin adhaerere | Integrins cluster into focal adhesions linking to actin.
+integrin > fibronectin | Binding the matrix | Old English bindan | Integrins bind RGD motifs of fibronectin.
+integrin > collagen | Binding collagen | Greek kolla | Some integrins bind collagen.
+cadherin > catenin | Link to the actin cytoskeleton | Latin catena | Cadherins bind catenins that connect to actin.
+catenin > actin | Anchoring in the cell | Old English ancor | Catenins anchor the junction to actin filaments.
+fibroblast > collagen | Secretion of collagen | Latin secernere | Fibroblasts synthesise and secrete procollagen.
+# --- Gene expression
+dna > rna_polymerase_ii | Template for transcription | Latin templum | RNA polymerase II reads the template DNA strand.
+transcription_factor > promoter | Binding to the promoter | Latin promovere | Transcription factors recruit polymerase to the promoter.
+enhancer > promoter | Boosting transcription | Old French enhauncer | Looping brings enhancer-bound factors to the promoter.
+rna_polymerase_ii > mrna | Producing the message | Latin producere | RNA polymerase II makes the pre-mRNA that becomes mRNA.
+rna_polymerase_ii > pre_mrna_processing | Making the transcript | Latin transcribere | The new pre-mRNA is capped, spliced and polyadenylated.
+splicing > mrna | Maturation of messenger RNA | Latin maturus | Spliced mRNA exits through the nuclear pore.
+mrna > nuclear_pore | Export through the pore | Latin exportare | Mature mRNA is exported to the cytoplasm.
+mrna > translation | Message read by ribosomes | Latin legere | The ribosome reads the mRNA codons.
+trna > translation | Amino acid delivery | Latin deliberare | tRNAs bring amino acids matched to codons.
+codon > anticodon | Codon-anticodon pairing | Latin par 'equal' | Base pairing decodes the genetic message.
+translation > rough_er | Entry of secretory proteins | Latin intrare | Ribosomes making signal peptide proteins dock on the ER.
+mirna > mrna | Silencing | Latin silentium | MicroRNA binds mRNA and blocks translation or triggers decay.
+histone_acetylation > euchromatin | Opening chromatin | Latin aperire | Acetylation loosens nucleosomes and favours transcription.
+dna_methylation > heterochromatin | Silencing genes | Latin silere | Methylated DNA is packed into silent heterochromatin.
+histone > nucleosome | DNA wraps histones | Old English wrappian | DNA winds around the histone octamer.
+helicase > dna_polymerase | Providing the template | Latin templum | Unwound single strands serve as templates for the polymerase.
+dna_polymerase > ligase | Sealing the gaps | Old English sǣlian | Ligase joins Okazaki fragments after polymerase finishes.
+# --- Cell cycle
+cyclin > cdk | Activating Cdk | Latin activus | Cyclin binding turns on the kinase.
+cdk > rb_protein | Phosphorylating Rb | Greek phos | Cdk4/6 phosphorylate Rb, releasing E2F.
+rb_protein > g1_checkpoint | Gatekeeping G1/S | Old English geat | Rb holds the cell before S phase until growth signals arrive.
+p53 > cdk | Stopping the cycle after damage | Old English stoppian | p53 induces p21, which inhibits Cdks.
+p53 > apoptosis | Triggering death when damage is severe | Old English drepan | p53 induces Bax and other pro-apoptotic genes.
+mapk_pathway > cyclin | Growth signals drive the cycle | Greek kyklos | MAPK signals switch on cyclin D.
+centrosome > mitotic_spindle | Spindle formation | Latin spina | Two centrosomes organise the spindle poles.
+kinetochore > mitotic_spindle | Chromosome attachment | Latin attachiare | Spindle microtubules capture kinetochores.
+mitotic_spindle > anaphase | Chromatid separation | Latin separare | Spindle shortening pulls chromatids apart.
+contractile_ring > cytokinesis | Pinching the cell | Latin cytokinesis | The actin-myosin ring constricts the cell in two.
+spindle_checkpoint > anaphase | Permission to proceed | Latin permissio | The checkpoint allows anaphase only when all kinetochores are attached.
+telomere > senescence | Shortening limits division | Greek telos | Critical telomere shortening triggers senescence.
+oncogene > cell_cycle_control | Escape from control | Old French escaper | Mutated oncogenes drive the cycle without signals.
+# --- Death
+bcl2_family > cytochrome_c | Mitochondrial permeabilisation | Latin permeare | Bax and Bak make pores that release cytochrome c.
+caspase > apoptotic_body | Dismantling the cell | Old French desmanteler | Executioner caspases cut proteins and DNA, producing apoptotic bodies.
+apoptotic_body > phagocytosis | Clearance by phagocytes | Latin clarus | Phosphatidylserine on the surface marks bodies for engulfment.
+phosphatidylserine > apoptotic_body | Eat-me signal | Old English etan | PS flips to the outer leaflet during apoptosis.
+reactive_oxygen_species > oxidative_stress | Damage when in excess | Latin excedere | ROS beyond antioxidant defences damage lipids, proteins and DNA.
+electron_transport_chain > reactive_oxygen_species | Leak of electrons | Old English leccan | Electrons escaping the chain form superoxide.
+catalase > reactive_oxygen_species | Detoxification | Latin toxicum | Catalase removes hydrogen peroxide.
+unfolded_protein_response > chaperone_bip | Raising chaperones | Latin attollere | ER stress increases BiP production.
+heat_shock_response > chaperone | Heat shock proteins | Old English hætu | Hsp70 and Hsp90 refold damaged proteins.
+# --- Cytoskeleton transport
+kinesin > microtubule | Walking toward the plus end | Old English wealcan | Kinesin carries vesicles outward along microtubules.
+dynein > microtubule | Walking toward the minus end | Greek dynamis | Dynein carries cargo toward the centre.
+myosin > actin | Sliding on filaments | Old English slidan | Myosin heads pull on actin to contract.
+integrin > stress_fibre | Force transmission | Latin transmittere | Integrins link stress fibres to the matrix.
+tight_junction > phospholipid_bilayer | Separating apical and basolateral lipids | Latin separare | The junction acts as a fence that stops lipids and proteins mixing between surfaces.

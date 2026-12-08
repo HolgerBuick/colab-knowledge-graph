@@ -1,0 +1,3616 @@
+{
+ "meta": {
+  "title": "Cell Biology",
+  "language": "English",
+  "description": "Structure and function of the cell: membrane and transport, organelles, cytoskeleton, junctions, biomolecules, gene expression, signalling, cell cycle, cell death and cell types, with etymology and function."
+ },
+ "nodes": [
+  {
+   "id": "cell",
+   "name": "Cell",
+   "parent": null,
+   "etymology": "Latin cella 'small room'",
+   "function": "Smallest unit of life: a membrane-bound compartment that holds the genome, makes its own molecules and extracts energy.",
+   "images": []
+  },
+  {
+   "id": "plasma_membrane",
+   "name": "Plasma membrane",
+   "parent": "cell",
+   "etymology": "Latin membrana 'thin skin'",
+   "function": "Lipid bilayer that bounds the cell, controls what enters and leaves and receives signals.",
+   "images": []
+  },
+  {
+   "id": "cytoplasm",
+   "name": "Cytoplasm",
+   "parent": "cell",
+   "etymology": "Greek kytos 'cell' + plasma 'formed thing'",
+   "function": "Everything inside the plasma membrane except the nucleus: cytosol, organelles and inclusions.",
+   "images": []
+  },
+  {
+   "id": "nucleus",
+   "name": "Nucleus",
+   "parent": "cell",
+   "etymology": "Latin nucleus 'kernel'",
+   "function": "Compartment that stores the DNA and runs gene expression.",
+   "images": []
+  },
+  {
+   "id": "endomembrane_system",
+   "name": "Endomembrane system",
+   "parent": "cell",
+   "etymology": "Greek endon 'within' + Latin membrana",
+   "function": "Connected membrane compartments that make, sort and ship proteins and lipids.",
+   "images": []
+  },
+  {
+   "id": "energy_organelles",
+   "name": "Energy organelles",
+   "parent": "cell",
+   "etymology": "Greek energeia 'activity' + organon 'tool'",
+   "function": "Organelles that convert energy: mitochondria in all, chloroplasts in plants.",
+   "images": []
+  },
+  {
+   "id": "cytoskeleton",
+   "name": "Cytoskeleton",
+   "parent": "cell",
+   "etymology": "Greek kytos + skeleton 'dried body'",
+   "function": "Protein filaments that give shape, move organelles and drive cell movement and division.",
+   "images": []
+  },
+  {
+   "id": "cell_junctions",
+   "name": "Cell junctions and adhesion",
+   "parent": "cell",
+   "etymology": "Latin jungere 'to join'",
+   "function": "Structures that attach cells to each other and to the extracellular matrix.",
+   "images": []
+  },
+  {
+   "id": "extracellular_matrix",
+   "name": "Extracellular matrix",
+   "parent": "cell",
+   "etymology": "Latin extra 'outside' + cellula",
+   "function": "Network of proteins and sugars secreted by cells that supports tissues and signals to cells.",
+   "images": []
+  },
+  {
+   "id": "biomolecules",
+   "name": "Biomolecules of the cell",
+   "parent": "cell",
+   "etymology": "Greek bios 'life' + Latin molecula 'little mass'",
+   "function": "The four classes of large molecules that build and run the cell.",
+   "images": []
+  },
+  {
+   "id": "gene_expression",
+   "name": "Gene expression",
+   "parent": "cell",
+   "etymology": "Latin genus 'birth, kind'",
+   "function": "Flow of information from DNA to RNA to protein, the central dogma.",
+   "images": []
+  },
+  {
+   "id": "membrane_transport",
+   "name": "Membrane transport",
+   "parent": "cell",
+   "etymology": "Latin transportare 'to carry across'",
+   "function": "Ways in which substances cross the plasma membrane and other membranes.",
+   "images": []
+  },
+  {
+   "id": "cell_signalling",
+   "name": "Cell signalling",
+   "parent": "cell",
+   "etymology": "Latin signum 'sign'",
+   "function": "How cells sense and answer messages from outside and inside.",
+   "images": []
+  },
+  {
+   "id": "cell_cycle_topic",
+   "name": "Cell cycle and division",
+   "parent": "cell",
+   "etymology": "Greek kyklos 'circle'",
+   "function": "Ordered series of events by which a cell duplicates its content and divides.",
+   "images": []
+  },
+  {
+   "id": "cell_death_topic",
+   "name": "Cell death and cell stress",
+   "parent": "cell",
+   "etymology": "Old English deað",
+   "function": "Programmed and accidental ways in which cells die, and how they cope with damage.",
+   "images": []
+  },
+  {
+   "id": "cell_types",
+   "name": "Cell types",
+   "parent": "cell",
+   "etymology": "Latin typus 'impression'",
+   "function": "Examples of the main cell categories, from prokaryotes to specialised human cells.",
+   "images": []
+  },
+  {
+   "id": "cell_methods",
+   "name": "Methods in cell biology",
+   "parent": "cell",
+   "etymology": "Greek methodos 'pursuit'",
+   "function": "Techniques that make cells and their parts visible and measurable.",
+   "images": []
+  },
+  {
+   "id": "phospholipid_bilayer",
+   "name": "Phospholipid bilayer",
+   "parent": "plasma_membrane",
+   "etymology": "Greek phos 'light' (phosphorus) + lipos 'fat'",
+   "function": "Double sheet of amphipathic lipids whose tails face inward; forms a barrier to water-soluble molecules.",
+   "images": []
+  },
+  {
+   "id": "phospholipid",
+   "name": "Phospholipid",
+   "parent": "phospholipid_bilayer",
+   "etymology": "Greek lipos 'fat' + phosphorus",
+   "function": "Molecule with a hydrophilic phosphate head and two hydrophobic fatty-acid tails; the basic membrane building block.",
+   "images": []
+  },
+  {
+   "id": "phosphatidylserine",
+   "name": "Phosphatidylserine",
+   "parent": "phospholipid_bilayer",
+   "etymology": "Greek lipos + Latin serum",
+   "function": "Lipid kept on the inner leaflet; its appearance outside is an 'eat me' signal on dying cells.",
+   "images": []
+  },
+  {
+   "id": "phosphatidylcholine",
+   "name": "Phosphatidylcholine",
+   "parent": "phospholipid_bilayer",
+   "etymology": "Greek chole 'bile'",
+   "function": "Most common membrane phospholipid, mainly on the outer leaflet.",
+   "images": []
+  },
+  {
+   "id": "cholesterol_membrane",
+   "name": "Membrane cholesterol",
+   "parent": "phospholipid_bilayer",
+   "etymology": "Greek chole 'bile' + stereos 'solid'",
+   "function": "Sterol that makes the membrane less fluid when warm and less rigid when cold, and orders lipid rafts.",
+   "images": []
+  },
+  {
+   "id": "sphingolipid",
+   "name": "Sphingolipid",
+   "parent": "phospholipid_bilayer",
+   "etymology": "Greek sphingein 'to bind tight'",
+   "function": "Lipid with a sphingosine backbone, enriched in rafts and nerve membranes.",
+   "images": []
+  },
+  {
+   "id": "glycolipid",
+   "name": "Glycolipid",
+   "parent": "phospholipid_bilayer",
+   "etymology": "Greek glykys 'sweet' + lipos",
+   "function": "Lipid with a sugar chain on the outer surface; a cell identity marker, includes blood-group antigens.",
+   "images": []
+  },
+  {
+   "id": "lipid_raft",
+   "name": "Lipid raft",
+   "parent": "phospholipid_bilayer",
+   "etymology": "Old English raeft 'beam'",
+   "function": "Small cholesterol- and sphingolipid-rich patch that concentrates signalling proteins.",
+   "images": []
+  },
+  {
+   "id": "membrane_fluidity",
+   "name": "Membrane fluidity",
+   "parent": "phospholipid_bilayer",
+   "etymology": "Latin fluere 'to flow'",
+   "function": "Lateral mobility of lipids and proteins in the bilayer, described by the fluid mosaic model.",
+   "images": []
+  },
+  {
+   "id": "membrane_proteins",
+   "name": "Membrane proteins",
+   "parent": "plasma_membrane",
+   "etymology": "Greek proteios 'of first importance'",
+   "function": "Proteins embedded in or attached to the membrane that do most of its work.",
+   "images": []
+  },
+  {
+   "id": "integral_protein",
+   "name": "Integral membrane protein",
+   "parent": "membrane_proteins",
+   "etymology": "Latin integer 'whole'",
+   "function": "Protein inserted into the bilayer, often crossing it with alpha helices.",
+   "images": []
+  },
+  {
+   "id": "peripheral_protein",
+   "name": "Peripheral membrane protein",
+   "parent": "membrane_proteins",
+   "etymology": "Greek peripheria 'circumference'",
+   "function": "Protein bound to the membrane surface without entering the bilayer.",
+   "images": []
+  },
+  {
+   "id": "glycocalyx",
+   "name": "Glycocalyx",
+   "parent": "membrane_proteins",
+   "etymology": "Greek glykys + kalyx 'cup, husk'",
+   "function": "Sugar coat on the outer surface made of glycoproteins and glycolipids; protects and mediates recognition.",
+   "images": []
+  },
+  {
+   "id": "gpcr_receptor",
+   "name": "G protein-coupled receptor",
+   "parent": "membrane_proteins",
+   "etymology": "Greek receptor from Latin recipere 'to receive'",
+   "function": "Seven-pass receptor that activates a G protein when a ligand binds.",
+   "images": []
+  },
+  {
+   "id": "rtk_receptor",
+   "name": "Receptor tyrosine kinase",
+   "parent": "membrane_proteins",
+   "etymology": "Greek tyros 'cheese' (tyrosine) + kinein 'to move'",
+   "function": "Receptor that dimerises and phosphorylates itself on tyrosines when a growth factor binds.",
+   "images": []
+  },
+  {
+   "id": "ion_channel_receptor",
+   "name": "Ligand-gated ion channel",
+   "parent": "membrane_proteins",
+   "etymology": "Latin ligare 'to bind'",
+   "function": "Channel that opens when a messenger such as acetylcholine binds, giving a fast response.",
+   "images": []
+  },
+  {
+   "id": "integrin",
+   "name": "Integrin",
+   "parent": "membrane_proteins",
+   "etymology": "Latin integrare 'to make whole'",
+   "function": "Heterodimeric adhesion receptor linking the extracellular matrix to the actin cytoskeleton.",
+   "images": []
+  },
+  {
+   "id": "cadherin",
+   "name": "Cadherin",
+   "parent": "membrane_proteins",
+   "etymology": "Latin adhaerere 'to stick' + 'calcium'",
+   "function": "Calcium-dependent adhesion protein that joins neighbouring cells.",
+   "images": []
+  },
+  {
+   "id": "aquaporin",
+   "name": "Aquaporin",
+   "parent": "membrane_proteins",
+   "etymology": "Latin aqua 'water' + porus 'passage'",
+   "function": "Channel protein through which water crosses the membrane rapidly.",
+   "images": []
+  },
+  {
+   "id": "membrane_transport_proteins",
+   "name": "Membrane transport proteins",
+   "parent": "plasma_membrane",
+   "etymology": "Latin transportare",
+   "function": "Proteins that carry specific substances across the bilayer.",
+   "images": []
+  },
+  {
+   "id": "simple_diffusion",
+   "name": "Simple diffusion",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Latin diffundere 'to spread out'",
+   "function": "Small non-polar molecules such as O2, CO2 and ethanol cross the bilayer down their gradient without help.",
+   "images": []
+  },
+  {
+   "id": "channel_protein",
+   "name": "Channel protein",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Old French chanel",
+   "function": "Pore that lets ions or water flow passively down their gradient; may be gated.",
+   "images": []
+  },
+  {
+   "id": "voltage_gated_channel",
+   "name": "Voltage-gated channel",
+   "parent": "channel_protein",
+   "etymology": "Italian voltaico after Volta",
+   "function": "Channel opened by a change of membrane potential, for example Na+ channels in nerves.",
+   "images": []
+  },
+  {
+   "id": "leak_channel",
+   "name": "Leak channel",
+   "parent": "channel_protein",
+   "etymology": "Old English hlec 'leaky'",
+   "function": "Always-open K+ channel that sets the resting membrane potential.",
+   "images": []
+  },
+  {
+   "id": "carrier_protein",
+   "name": "Carrier protein",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Old French carier",
+   "function": "Transporter that binds a solute, changes shape and releases it on the other side.",
+   "images": []
+  },
+  {
+   "id": "glut_transporter",
+   "name": "GLUT glucose transporter",
+   "parent": "carrier_protein",
+   "etymology": "Latin glucose from Greek gleukos 'sweet wine'",
+   "function": "Facilitated-diffusion carrier for glucose; GLUT4 is moved to the surface by insulin.",
+   "images": []
+  },
+  {
+   "id": "sglt_transporter",
+   "name": "SGLT sodium-glucose transporter",
+   "parent": "carrier_protein",
+   "etymology": "Greek glykys + Latin sodium",
+   "function": "Symporter that uses the sodium gradient to take up glucose against its gradient.",
+   "images": []
+  },
+  {
+   "id": "sodium_potassium_pump",
+   "name": "Sodium-potassium pump (Na+/K+-ATPase)",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Latin natrium 'soda' + kalium 'potash'",
+   "function": "Primary active transporter that uses one ATP to move 3 Na+ out and 2 K+ in; sets up the gradients most other transport uses.",
+   "images": []
+  },
+  {
+   "id": "calcium_pump",
+   "name": "Calcium pump (SERCA and PMCA)",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Latin calx 'lime'",
+   "function": "ATPase that clears Ca2+ from the cytosol into the ER or out of the cell.",
+   "images": []
+  },
+  {
+   "id": "proton_pump",
+   "name": "Proton pump (V-type ATPase)",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Greek proton 'first'",
+   "function": "ATP-driven pump that acidifies lysosomes and vesicles.",
+   "images": []
+  },
+  {
+   "id": "symporter",
+   "name": "Symporter",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Greek syn 'together' + phoros 'carrying'",
+   "function": "Secondary active transporter that moves two solutes the same way, one downhill, one uphill.",
+   "images": []
+  },
+  {
+   "id": "antiporter",
+   "name": "Antiporter",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Greek anti 'against'",
+   "function": "Secondary active transporter that moves two solutes in opposite directions, for example Na+/Ca2+ exchanger.",
+   "images": []
+  },
+  {
+   "id": "osmosis",
+   "name": "Osmosis",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Greek osmos 'push'",
+   "function": "Net movement of water across a membrane toward the side with more solute.",
+   "images": []
+  },
+  {
+   "id": "vesicular_transport",
+   "name": "Vesicular transport",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Latin vesicula 'small bladder'",
+   "function": "Bulk movement of material in membrane-bound vesicles.",
+   "images": []
+  },
+  {
+   "id": "endocytosis",
+   "name": "Endocytosis",
+   "parent": "vesicular_transport",
+   "etymology": "Greek endon 'within' + kytos",
+   "function": "Uptake of material by membrane budding inward.",
+   "images": []
+  },
+  {
+   "id": "phagocytosis",
+   "name": "Phagocytosis",
+   "parent": "endocytosis",
+   "etymology": "Greek phagein 'to eat'",
+   "function": "Engulfing of large particles or microbes into a phagosome.",
+   "images": []
+  },
+  {
+   "id": "pinocytosis",
+   "name": "Pinocytosis",
+   "parent": "endocytosis",
+   "etymology": "Greek pinein 'to drink'",
+   "function": "Uptake of fluid and dissolved material in small vesicles.",
+   "images": []
+  },
+  {
+   "id": "receptor_mediated_endocytosis",
+   "name": "Receptor-mediated endocytosis",
+   "parent": "endocytosis",
+   "etymology": "Latin recipere",
+   "function": "Selective uptake of ligands such as LDL through clathrin-coated pits.",
+   "images": []
+  },
+  {
+   "id": "clathrin_coat",
+   "name": "Clathrin coat",
+   "parent": "endocytosis",
+   "etymology": "Latin clathri 'lattice'",
+   "function": "Triskelion proteins that form a cage on budding vesicles.",
+   "images": []
+  },
+  {
+   "id": "exocytosis",
+   "name": "Exocytosis",
+   "parent": "vesicular_transport",
+   "etymology": "Greek exo 'outside' + kytos",
+   "function": "Fusion of vesicles with the plasma membrane to release contents or insert membrane proteins.",
+   "images": []
+  },
+  {
+   "id": "transcytosis",
+   "name": "Transcytosis",
+   "parent": "vesicular_transport",
+   "etymology": "Latin trans 'across'",
+   "function": "Carrying of a vesicle across a cell, for example across a capillary endothelium.",
+   "images": []
+  },
+  {
+   "id": "membrane_potential_topic",
+   "name": "Membrane potential",
+   "parent": "plasma_membrane",
+   "etymology": "Latin potentia 'power'",
+   "function": "Voltage across the plasma membrane, inside negative at rest.",
+   "images": []
+  },
+  {
+   "id": "resting_potential",
+   "name": "Resting potential",
+   "parent": "membrane_potential_topic",
+   "etymology": "Latin restare 'to remain'",
+   "function": "About -70 mV in a neuron, set mainly by K+ leak channels and the Na+/K+ pump.",
+   "images": []
+  },
+  {
+   "id": "concentration_gradient",
+   "name": "Concentration gradient",
+   "parent": "membrane_potential_topic",
+   "etymology": "Latin concentrare + gradus 'step'",
+   "function": "Difference in solute concentration across a membrane that stores potential energy.",
+   "images": []
+  },
+  {
+   "id": "electrochemical_gradient",
+   "name": "Electrochemical gradient",
+   "parent": "membrane_potential_topic",
+   "etymology": "Greek elektron 'amber'",
+   "function": "Combined chemical and electrical driving force on an ion.",
+   "images": []
+  },
+  {
+   "id": "nuclear_envelope",
+   "name": "Nuclear envelope",
+   "parent": "nucleus",
+   "etymology": "Latin nucleus + involvere 'to wrap'",
+   "function": "Double membrane around the nucleus, continuous with the endoplasmic reticulum.",
+   "images": []
+  },
+  {
+   "id": "outer_nuclear_membrane",
+   "name": "Outer nuclear membrane",
+   "parent": "nuclear_envelope",
+   "etymology": "Latin externus",
+   "function": "Outer membrane of the envelope, studded with ribosomes and continuous with the rough ER.",
+   "images": []
+  },
+  {
+   "id": "inner_nuclear_membrane",
+   "name": "Inner nuclear membrane",
+   "parent": "nuclear_envelope",
+   "etymology": "Latin internus",
+   "function": "Inner membrane that anchors the nuclear lamina and chromatin.",
+   "images": []
+  },
+  {
+   "id": "nuclear_pore",
+   "name": "Nuclear pore complex",
+   "parent": "nuclear_envelope",
+   "etymology": "Greek poros 'passage'",
+   "function": "Large protein channel that gates traffic of proteins and RNA between nucleus and cytoplasm.",
+   "images": []
+  },
+  {
+   "id": "nuclear_lamina",
+   "name": "Nuclear lamina",
+   "parent": "nuclear_envelope",
+   "etymology": "Latin lamina 'thin plate'",
+   "function": "Meshwork of lamin filaments under the inner membrane that gives the nucleus shape and organises chromatin.",
+   "images": []
+  },
+  {
+   "id": "nucleolus",
+   "name": "Nucleolus",
+   "parent": "nucleus",
+   "etymology": "Latin nucleolus 'little kernel'",
+   "function": "Dense region where ribosomal RNA is made and ribosome subunits are assembled.",
+   "images": []
+  },
+  {
+   "id": "chromatin",
+   "name": "Chromatin",
+   "parent": "nucleus",
+   "etymology": "Greek chroma 'colour'",
+   "function": "DNA packaged with histone proteins.",
+   "images": []
+  },
+  {
+   "id": "euchromatin",
+   "name": "Euchromatin",
+   "parent": "chromatin",
+   "etymology": "Greek eu 'good, true' + chromatin",
+   "function": "Loosely packed, gene-rich chromatin that can be transcribed.",
+   "images": []
+  },
+  {
+   "id": "heterochromatin",
+   "name": "Heterochromatin",
+   "parent": "chromatin",
+   "etymology": "Greek heteros 'other'",
+   "function": "Tightly packed chromatin, mostly silent.",
+   "images": []
+  },
+  {
+   "id": "nucleosome",
+   "name": "Nucleosome",
+   "parent": "chromatin",
+   "etymology": "Latin nucleus + Greek soma 'body'",
+   "function": "147 base pairs of DNA wound around a histone octamer; first level of packaging.",
+   "images": []
+  },
+  {
+   "id": "histone",
+   "name": "Histone",
+   "parent": "chromatin",
+   "etymology": "Greek histos 'web, tissue'",
+   "function": "Small basic protein around which DNA winds; its tails carry regulatory marks.",
+   "images": []
+  },
+  {
+   "id": "chromosome",
+   "name": "Chromosome",
+   "parent": "nucleus",
+   "etymology": "Greek chroma + soma 'body'",
+   "function": "One long DNA molecule with its proteins; 46 in human cells.",
+   "images": []
+  },
+  {
+   "id": "centromere",
+   "name": "Centromere",
+   "parent": "chromosome",
+   "etymology": "Greek kentron 'centre' + meros 'part'",
+   "function": "Constriction where sister chromatids join and the kinetochore forms.",
+   "images": []
+  },
+  {
+   "id": "telomere",
+   "name": "Telomere",
+   "parent": "chromosome",
+   "etymology": "Greek telos 'end' + meros",
+   "function": "Repeat sequence capping chromosome ends; shortens with each division.",
+   "images": []
+  },
+  {
+   "id": "kinetochore",
+   "name": "Kinetochore",
+   "parent": "chromosome",
+   "etymology": "Greek kinein 'to move' + choros 'place'",
+   "function": "Protein complex on the centromere that attaches to spindle microtubules.",
+   "images": []
+  },
+  {
+   "id": "endoplasmic_reticulum",
+   "name": "Endoplasmic reticulum",
+   "parent": "endomembrane_system",
+   "etymology": "Greek endon + plasma, Latin reticulum 'little net'",
+   "function": "Continuous membrane network making proteins and lipids and storing calcium.",
+   "images": []
+  },
+  {
+   "id": "rough_er",
+   "name": "Rough endoplasmic reticulum",
+   "parent": "endoplasmic_reticulum",
+   "etymology": "Old English ruh",
+   "function": "ER studded with ribosomes; makes secreted and membrane proteins.",
+   "images": []
+  },
+  {
+   "id": "smooth_er",
+   "name": "Smooth endoplasmic reticulum",
+   "parent": "endoplasmic_reticulum",
+   "etymology": "Old English smoth",
+   "function": "ER without ribosomes; makes lipids, detoxifies drugs and stores calcium.",
+   "images": []
+  },
+  {
+   "id": "sarcoplasmic_reticulum",
+   "name": "Sarcoplasmic reticulum",
+   "parent": "endoplasmic_reticulum",
+   "etymology": "Greek sarx 'flesh'",
+   "function": "Specialised smooth ER of muscle cells that stores and releases Ca2+ for contraction.",
+   "images": []
+  },
+  {
+   "id": "signal_recognition_particle",
+   "name": "Signal recognition particle",
+   "parent": "endoplasmic_reticulum",
+   "etymology": "Latin signum",
+   "function": "Ribonucleoprotein that guides ribosomes making secretory proteins to the ER.",
+   "images": []
+  },
+  {
+   "id": "translocon",
+   "name": "Translocon (Sec61)",
+   "parent": "endoplasmic_reticulum",
+   "etymology": "Latin translocare 'to move across'",
+   "function": "Channel in the ER membrane that threads new proteins into the lumen.",
+   "images": []
+  },
+  {
+   "id": "chaperone_bip",
+   "name": "Chaperone BiP",
+   "parent": "endoplasmic_reticulum",
+   "etymology": "French chaperon 'protector'",
+   "function": "Lumen protein that helps new proteins fold and flags misfolded ones.",
+   "images": []
+  },
+  {
+   "id": "er_lumen",
+   "name": "ER lumen",
+   "parent": "endoplasmic_reticulum",
+   "etymology": "Latin lumen 'light, opening'",
+   "function": "Interior space of the ER where proteins fold and are modified.",
+   "images": []
+  },
+  {
+   "id": "golgi_apparatus",
+   "name": "Golgi apparatus",
+   "parent": "endomembrane_system",
+   "etymology": "Camillo Golgi, Italian histologist",
+   "function": "Stack of flattened sacs that modifies, sorts and packages proteins and lipids.",
+   "images": []
+  },
+  {
+   "id": "cis_golgi",
+   "name": "Cis-Golgi network",
+   "parent": "golgi_apparatus",
+   "etymology": "Latin cis 'on this side'",
+   "function": "Entry face receiving vesicles from the ER.",
+   "images": []
+  },
+  {
+   "id": "medial_golgi",
+   "name": "Medial Golgi",
+   "parent": "golgi_apparatus",
+   "etymology": "Latin medius 'middle'",
+   "function": "Middle cisternae where many sugar chains are trimmed and added.",
+   "images": []
+  },
+  {
+   "id": "trans_golgi",
+   "name": "Trans-Golgi network",
+   "parent": "golgi_apparatus",
+   "etymology": "Latin trans 'across'",
+   "function": "Exit face that sorts cargo into vesicles for the membrane, lysosomes or secretion.",
+   "images": []
+  },
+  {
+   "id": "golgi_cisterna",
+   "name": "Golgi cisterna",
+   "parent": "golgi_apparatus",
+   "etymology": "Latin cisterna 'reservoir'",
+   "function": "One flattened membrane sac of the Golgi stack.",
+   "images": []
+  },
+  {
+   "id": "glycosylation",
+   "name": "Glycosylation",
+   "parent": "golgi_apparatus",
+   "etymology": "Greek glykys + lysis",
+   "function": "Attachment of sugar chains to proteins and lipids in the ER and Golgi.",
+   "images": []
+  },
+  {
+   "id": "secretory_vesicle",
+   "name": "Secretory vesicle",
+   "parent": "endomembrane_system",
+   "etymology": "Latin secernere 'to separate'",
+   "function": "Vesicle that carries products from the Golgi to the plasma membrane for release.",
+   "images": []
+  },
+  {
+   "id": "coat_copii",
+   "name": "COPII vesicle",
+   "parent": "secretory_vesicle",
+   "etymology": "Coat protein complex II",
+   "function": "Vesicle that carries cargo from the ER forward to the Golgi.",
+   "images": []
+  },
+  {
+   "id": "coat_copi",
+   "name": "COPI vesicle",
+   "parent": "secretory_vesicle",
+   "etymology": "Coat protein complex I",
+   "function": "Vesicle that returns proteins from the Golgi back to the ER.",
+   "images": []
+  },
+  {
+   "id": "lysosome",
+   "name": "Lysosome",
+   "parent": "endomembrane_system",
+   "etymology": "Greek lysis 'loosening' + soma",
+   "function": "Acidic organelle (pH about 4.5) with hydrolases that digests material.",
+   "images": []
+  },
+  {
+   "id": "lysosomal_enzymes",
+   "name": "Acid hydrolases",
+   "parent": "lysosome",
+   "etymology": "Greek hydor 'water' + lysis",
+   "function": "Enzymes that break down proteins, lipids, sugars and nucleic acids at acidic pH.",
+   "images": []
+  },
+  {
+   "id": "phagolysosome",
+   "name": "Phagolysosome",
+   "parent": "lysosome",
+   "etymology": "Greek phagein + lysosome",
+   "function": "Fusion product of a phagosome and a lysosome in which microbes are killed.",
+   "images": []
+  },
+  {
+   "id": "autophagosome",
+   "name": "Autophagosome",
+   "parent": "endomembrane_system",
+   "etymology": "Greek autos 'self' + phagein",
+   "function": "Double-membrane vesicle that engulfs damaged organelles and fuses with a lysosome.",
+   "images": []
+  },
+  {
+   "id": "endosome",
+   "name": "Endosome",
+   "parent": "endomembrane_system",
+   "etymology": "Greek endon + soma",
+   "function": "Sorting compartment between the surface and the lysosome; early, late and recycling types.",
+   "images": []
+  },
+  {
+   "id": "peroxisome",
+   "name": "Peroxisome",
+   "parent": "endomembrane_system",
+   "etymology": "Latin per 'very' + oxygen",
+   "function": "Organelle that breaks down very long-chain fatty acids and detoxifies hydrogen peroxide with catalase.",
+   "images": []
+  },
+  {
+   "id": "catalase",
+   "name": "Catalase",
+   "parent": "peroxisome",
+   "etymology": "Greek katalysis 'dissolution'",
+   "function": "Enzyme that turns hydrogen peroxide into water and oxygen.",
+   "images": []
+  },
+  {
+   "id": "vacuole",
+   "name": "Vacuole",
+   "parent": "endomembrane_system",
+   "etymology": "Latin vacuus 'empty'",
+   "function": "Large fluid-filled sac in plants and fungi that stores solutes and maintains turgor.",
+   "images": []
+  },
+  {
+   "id": "mitochondrion",
+   "name": "Mitochondrion",
+   "parent": "energy_organelles",
+   "etymology": "Greek mitos 'thread' + chondrion 'granule'",
+   "function": "Organelle that makes most ATP by oxidative phosphorylation; has its own DNA.",
+   "images": []
+  },
+  {
+   "id": "outer_mito_membrane",
+   "name": "Outer mitochondrial membrane",
+   "parent": "mitochondrion",
+   "etymology": "Latin externus",
+   "function": "Porous membrane with porins, permeable to molecules up to about 5 kDa.",
+   "images": []
+  },
+  {
+   "id": "inner_mito_membrane",
+   "name": "Inner mitochondrial membrane",
+   "parent": "mitochondrion",
+   "etymology": "Latin internus",
+   "function": "Folded, tight membrane that holds the respiratory chain and ATP synthase.",
+   "images": []
+  },
+  {
+   "id": "cristae",
+   "name": "Cristae",
+   "parent": "mitochondrion",
+   "etymology": "Latin crista 'crest'",
+   "function": "Folds of the inner membrane that increase its area for ATP production.",
+   "images": []
+  },
+  {
+   "id": "intermembrane_space",
+   "name": "Intermembrane space",
+   "parent": "mitochondrion",
+   "etymology": "Latin inter 'between'",
+   "function": "Gap between the two membranes where protons accumulate.",
+   "images": []
+  },
+  {
+   "id": "mito_matrix",
+   "name": "Mitochondrial matrix",
+   "parent": "mitochondrion",
+   "etymology": "Latin matrix 'womb, source'",
+   "function": "Innermost compartment with the citric acid cycle enzymes, mtDNA and ribosomes.",
+   "images": []
+  },
+  {
+   "id": "mtdna",
+   "name": "Mitochondrial DNA",
+   "parent": "mitochondrion",
+   "etymology": "Greek mitos + DNA",
+   "function": "Small circular genome of 37 genes inherited from the mother.",
+   "images": []
+  },
+  {
+   "id": "electron_transport_chain",
+   "name": "Electron transport chain",
+   "parent": "mitochondrion",
+   "etymology": "Greek elektron 'amber'",
+   "function": "Complexes I to IV in the inner membrane that pass electrons and pump protons.",
+   "images": []
+  },
+  {
+   "id": "atp_synthase",
+   "name": "ATP synthase",
+   "parent": "mitochondrion",
+   "etymology": "Greek synthesis 'putting together'",
+   "function": "Rotary enzyme that makes ATP as protons flow back into the matrix.",
+   "images": []
+  },
+  {
+   "id": "proton_gradient",
+   "name": "Proton gradient",
+   "parent": "mitochondrion",
+   "etymology": "Greek proton 'first'",
+   "function": "Higher H+ concentration in the intermembrane space; stores the energy that drives ATP synthase.",
+   "images": []
+  },
+  {
+   "id": "citric_acid_cycle",
+   "name": "Citric acid cycle",
+   "parent": "mitochondrion",
+   "etymology": "Latin citrus",
+   "function": "Matrix pathway that oxidises acetyl-CoA to CO2 and yields NADH, FADH2 and GTP.",
+   "images": []
+  },
+  {
+   "id": "beta_oxidation",
+   "name": "Beta oxidation",
+   "parent": "mitochondrion",
+   "etymology": "Greek beta",
+   "function": "Pathway in the matrix that cleaves fatty acids into acetyl-CoA.",
+   "images": []
+  },
+  {
+   "id": "cytochrome_c",
+   "name": "Cytochrome c",
+   "parent": "mitochondrion",
+   "etymology": "Greek kytos + chroma",
+   "function": "Small carrier between complexes III and IV; released into the cytosol in apoptosis.",
+   "images": []
+  },
+  {
+   "id": "chloroplast",
+   "name": "Chloroplast",
+   "parent": "energy_organelles",
+   "etymology": "Greek chloros 'green' + plastos 'formed'",
+   "function": "Plant organelle where photosynthesis converts light into sugar.",
+   "images": []
+  },
+  {
+   "id": "thylakoid",
+   "name": "Thylakoid",
+   "parent": "chloroplast",
+   "etymology": "Greek thylakos 'sack'",
+   "function": "Membrane disc in the chloroplast that holds the light reactions.",
+   "images": []
+  },
+  {
+   "id": "stroma",
+   "name": "Stroma",
+   "parent": "chloroplast",
+   "etymology": "Greek stroma 'bed'",
+   "function": "Fluid in the chloroplast where the Calvin cycle fixes CO2.",
+   "images": []
+  },
+  {
+   "id": "cytosol",
+   "name": "Cytosol",
+   "parent": "cytoplasm",
+   "etymology": "Greek kytos + Latin solutus 'dissolved'",
+   "function": "Gel-like fluid of the cytoplasm where glycolysis and protein synthesis occur.",
+   "images": []
+  },
+  {
+   "id": "glycolysis",
+   "name": "Glycolysis",
+   "parent": "cytosol",
+   "etymology": "Greek glykys 'sweet' + lysis",
+   "function": "Ten-step cytosolic breakdown of glucose to pyruvate yielding 2 ATP and 2 NADH.",
+   "images": []
+  },
+  {
+   "id": "fatty_acid_synthesis",
+   "name": "Fatty acid synthesis",
+   "parent": "cytosol",
+   "etymology": "English 'fat' from Old English fætt",
+   "function": "Cytosolic build-up of fatty acids from acetyl-CoA.",
+   "images": []
+  },
+  {
+   "id": "pentose_phosphate",
+   "name": "Pentose phosphate pathway",
+   "parent": "cytosol",
+   "etymology": "Greek pente 'five'",
+   "function": "Cytosolic pathway making NADPH and ribose sugars.",
+   "images": []
+  },
+  {
+   "id": "ribosome",
+   "name": "Ribosome",
+   "parent": "cytoplasm",
+   "etymology": "Ribose + Greek soma",
+   "function": "Ribonucleoprotein machine that translates mRNA into protein.",
+   "images": []
+  },
+  {
+   "id": "small_subunit",
+   "name": "Small ribosomal subunit (40S)",
+   "parent": "ribosome",
+   "etymology": "Latin sub 'under' + unus 'one'",
+   "function": "Reads the mRNA and decodes codons.",
+   "images": []
+  },
+  {
+   "id": "large_subunit",
+   "name": "Large ribosomal subunit (60S)",
+   "parent": "ribosome",
+   "etymology": "Old French large 'broad'",
+   "function": "Forms the peptide bonds.",
+   "images": []
+  },
+  {
+   "id": "polysome",
+   "name": "Polysome",
+   "parent": "ribosome",
+   "etymology": "Greek polys 'many' + soma",
+   "function": "Several ribosomes translating one mRNA at the same time.",
+   "images": []
+  },
+  {
+   "id": "inclusion",
+   "name": "Cytoplasmic inclusions",
+   "parent": "cytoplasm",
+   "etymology": "Latin includere 'to shut in'",
+   "function": "Stored material not bounded by a membrane.",
+   "images": []
+  },
+  {
+   "id": "glycogen_granule",
+   "name": "Glycogen granule",
+   "parent": "inclusion",
+   "etymology": "Greek glykys + gennan 'to produce'",
+   "function": "Branched glucose store in liver and muscle.",
+   "images": []
+  },
+  {
+   "id": "lipid_droplet",
+   "name": "Lipid droplet",
+   "parent": "inclusion",
+   "etymology": "Greek lipos",
+   "function": "Fat storage organelle with a phospholipid monolayer.",
+   "images": []
+  },
+  {
+   "id": "lipofuscin",
+   "name": "Lipofuscin",
+   "parent": "inclusion",
+   "etymology": "Greek lipos + Latin fuscus 'dark'",
+   "function": "Brown wear-and-tear pigment that builds up in old cells.",
+   "images": []
+  },
+  {
+   "id": "proteasome",
+   "name": "Proteasome",
+   "parent": "cytoplasm",
+   "etymology": "Greek proteios + soma",
+   "function": "Barrel-shaped complex that degrades ubiquitin-tagged proteins.",
+   "images": []
+  },
+  {
+   "id": "ubiquitin",
+   "name": "Ubiquitin",
+   "parent": "cytoplasm",
+   "etymology": "Latin ubique 'everywhere'",
+   "function": "Small tag that marks proteins for destruction.",
+   "images": []
+  },
+  {
+   "id": "microfilament",
+   "name": "Microfilament (actin filament)",
+   "parent": "cytoskeleton",
+   "etymology": "Greek mikros 'small' + Latin filum 'thread'",
+   "function": "7 nm polar filament of actin that gives the cell cortex strength and drives crawling and contraction.",
+   "images": []
+  },
+  {
+   "id": "actin",
+   "name": "Actin",
+   "parent": "microfilament",
+   "etymology": "Latin agere 'to do'",
+   "function": "Globular protein that polymerises into filaments, treadmilling at the plus end.",
+   "images": []
+  },
+  {
+   "id": "myosin",
+   "name": "Myosin",
+   "parent": "microfilament",
+   "etymology": "Greek mys 'muscle'",
+   "function": "Motor protein that walks on actin; builds muscle thick filaments.",
+   "images": []
+  },
+  {
+   "id": "cell_cortex",
+   "name": "Cell cortex",
+   "parent": "microfilament",
+   "etymology": "Latin cortex 'bark'",
+   "function": "Actin network under the plasma membrane that shapes the cell surface.",
+   "images": []
+  },
+  {
+   "id": "lamellipodium",
+   "name": "Lamellipodium",
+   "parent": "microfilament",
+   "etymology": "Latin lamella 'thin plate' + Greek pous 'foot'",
+   "function": "Broad actin-rich sheet at the leading edge of a moving cell.",
+   "images": []
+  },
+  {
+   "id": "filopodium",
+   "name": "Filopodium",
+   "parent": "microfilament",
+   "etymology": "Latin filum + Greek pous",
+   "function": "Thin finger-like actin protrusion that probes the surroundings.",
+   "images": []
+  },
+  {
+   "id": "stress_fibre",
+   "name": "Stress fibre",
+   "parent": "microfilament",
+   "etymology": "Old English strǣc 'strong effort'",
+   "function": "Bundle of actin and myosin that pulls on adhesions.",
+   "images": []
+  },
+  {
+   "id": "contractile_ring",
+   "name": "Contractile ring",
+   "parent": "microfilament",
+   "etymology": "Latin contrahere 'to draw together'",
+   "function": "Actin-myosin ring that pinches the cell in two at the end of mitosis.",
+   "images": []
+  },
+  {
+   "id": "intermediate_filament",
+   "name": "Intermediate filament",
+   "parent": "cytoskeleton",
+   "etymology": "Latin intermedius 'between'",
+   "function": "10 nm rope-like filament that gives mechanical strength; type depends on the cell.",
+   "images": []
+  },
+  {
+   "id": "keratin",
+   "name": "Keratin",
+   "parent": "intermediate_filament",
+   "etymology": "Greek keras 'horn'",
+   "function": "Intermediate filament of epithelial cells, hair and nails.",
+   "images": []
+  },
+  {
+   "id": "vimentin",
+   "name": "Vimentin",
+   "parent": "intermediate_filament",
+   "etymology": "Latin vimen 'flexible twig'",
+   "function": "Intermediate filament of fibroblasts and other connective-tissue cells.",
+   "images": []
+  },
+  {
+   "id": "desmin",
+   "name": "Desmin",
+   "parent": "intermediate_filament",
+   "etymology": "Greek desmos 'bond'",
+   "function": "Intermediate filament that links Z-discs in muscle cells.",
+   "images": []
+  },
+  {
+   "id": "neurofilament",
+   "name": "Neurofilament",
+   "parent": "intermediate_filament",
+   "etymology": "Greek neuron 'nerve'",
+   "function": "Intermediate filament of axons that sets their calibre.",
+   "images": []
+  },
+  {
+   "id": "lamin",
+   "name": "Lamin",
+   "parent": "intermediate_filament",
+   "etymology": "Latin lamina",
+   "function": "Intermediate filament of the nuclear lamina.",
+   "images": []
+  },
+  {
+   "id": "microtubule",
+   "name": "Microtubule",
+   "parent": "cytoskeleton",
+   "etymology": "Greek mikros + Latin tubulus 'small tube'",
+   "function": "25 nm hollow tube of tubulin that forms tracks for transport and the mitotic spindle.",
+   "images": []
+  },
+  {
+   "id": "tubulin",
+   "name": "Tubulin",
+   "parent": "microtubule",
+   "etymology": "Latin tubulus",
+   "function": "Alpha and beta tubulin dimers that make up microtubules.",
+   "images": []
+  },
+  {
+   "id": "dynamic_instability",
+   "name": "Dynamic instability",
+   "parent": "microtubule",
+   "etymology": "Greek dynamis 'power'",
+   "function": "Switching of microtubule ends between growth and rapid shrinkage.",
+   "images": []
+  },
+  {
+   "id": "kinesin",
+   "name": "Kinesin",
+   "parent": "cytoskeleton",
+   "etymology": "Greek kinein 'to move'",
+   "function": "Motor that carries cargo toward the plus end of microtubules, away from the nucleus.",
+   "images": []
+  },
+  {
+   "id": "dynein",
+   "name": "Dynein",
+   "parent": "cytoskeleton",
+   "etymology": "Greek dynamis",
+   "function": "Motor that carries cargo toward the minus end, toward the nucleus; also drives cilia.",
+   "images": []
+  },
+  {
+   "id": "centrosome",
+   "name": "Centrosome",
+   "parent": "dynein",
+   "etymology": "Greek kentron + soma",
+   "function": "Main microtubule-organising centre, with two centrioles in a pericentriolar matrix.",
+   "images": []
+  },
+  {
+   "id": "centriole",
+   "name": "Centriole",
+   "parent": "dynein",
+   "etymology": "Greek kentron",
+   "function": "Barrel of nine microtubule triplets; duplicates once per cycle.",
+   "images": []
+  },
+  {
+   "id": "gamma_tubulin",
+   "name": "Gamma-tubulin ring complex",
+   "parent": "dynein",
+   "etymology": "Greek gamma",
+   "function": "Template at the minus end that nucleates microtubules.",
+   "images": []
+  },
+  {
+   "id": "mitotic_spindle",
+   "name": "Mitotic spindle",
+   "parent": "dynein",
+   "etymology": "Greek mitos 'thread'",
+   "function": "Microtubule apparatus that separates the chromosomes.",
+   "images": []
+  },
+  {
+   "id": "cilium",
+   "name": "Cilium",
+   "parent": "dynein",
+   "etymology": "Latin cilium 'eyelash'",
+   "function": "Hair-like extension with a 9+2 microtubule core that beats to move fluid.",
+   "images": []
+  },
+  {
+   "id": "flagellum",
+   "name": "Flagellum",
+   "parent": "dynein",
+   "etymology": "Latin flagellum 'whip'",
+   "function": "Long cilium-like tail that propels a sperm cell.",
+   "images": []
+  },
+  {
+   "id": "axoneme",
+   "name": "Axoneme",
+   "parent": "dynein",
+   "etymology": "Greek axon 'axis' + nema 'thread'",
+   "function": "Microtubule core of a cilium or flagellum.",
+   "images": []
+  },
+  {
+   "id": "basal_body",
+   "name": "Basal body",
+   "parent": "dynein",
+   "etymology": "Latin basis",
+   "function": "Centriole-like anchor at the base of a cilium.",
+   "images": []
+  },
+  {
+   "id": "tight_junction",
+   "name": "Tight junction (zonula occludens)",
+   "parent": "cell_junctions",
+   "etymology": "Latin occludere 'to close up'",
+   "function": "Seals neighbouring epithelial cells and keeps the apical and basolateral membranes distinct.",
+   "images": []
+  },
+  {
+   "id": "claudin",
+   "name": "Claudin",
+   "parent": "tight_junction",
+   "etymology": "Latin claudere 'to close'",
+   "function": "Core protein strands of the tight junction that set its tightness.",
+   "images": []
+  },
+  {
+   "id": "occludin",
+   "name": "Occludin",
+   "parent": "tight_junction",
+   "etymology": "Latin occludere",
+   "function": "Tight junction protein regulating permeability.",
+   "images": []
+  },
+  {
+   "id": "adherens_junction",
+   "name": "Adherens junction",
+   "parent": "cell_junctions",
+   "etymology": "Latin adhaerere",
+   "function": "Cadherin-based junction linked to actin that holds cells together.",
+   "images": []
+  },
+  {
+   "id": "catenin",
+   "name": "Catenin",
+   "parent": "adherens_junction",
+   "etymology": "Latin catena 'chain'",
+   "function": "Adapter that links cadherins to actin.",
+   "images": []
+  },
+  {
+   "id": "desmosome",
+   "name": "Desmosome",
+   "parent": "cell_junctions",
+   "etymology": "Greek desmos 'bond' + soma",
+   "function": "Spot weld that joins cell to cell via cadherins and intermediate filaments; strong in skin and heart.",
+   "images": []
+  },
+  {
+   "id": "desmoglein",
+   "name": "Desmoglein",
+   "parent": "desmosome",
+   "etymology": "Greek desmos 'bond' + glia 'glue'",
+   "function": "Desmosomal cadherin; autoantibodies cause pemphigus.",
+   "images": []
+  },
+  {
+   "id": "hemidesmosome",
+   "name": "Hemidesmosome",
+   "parent": "cell_junctions",
+   "etymology": "Greek hemi 'half'",
+   "function": "Anchors the basal cell surface to the basement membrane via integrin and keratin.",
+   "images": []
+  },
+  {
+   "id": "gap_junction_cell",
+   "name": "Gap junction",
+   "parent": "cell_junctions",
+   "etymology": "Old Norse gap 'chasm'",
+   "function": "Channel of connexins that links the cytoplasm of two cells for ions and small molecules.",
+   "images": []
+  },
+  {
+   "id": "connexon",
+   "name": "Connexon",
+   "parent": "gap_junction_cell",
+   "etymology": "Latin connectere 'to join'",
+   "function": "Ring of six connexin proteins forming half a gap junction.",
+   "images": []
+  },
+  {
+   "id": "focal_adhesion",
+   "name": "Focal adhesion",
+   "parent": "cell_junctions",
+   "etymology": "Latin focus 'hearth'",
+   "function": "Integrin-based attachment of the cell to the extracellular matrix through actin.",
+   "images": []
+  },
+  {
+   "id": "collagen",
+   "name": "Collagen",
+   "parent": "extracellular_matrix",
+   "etymology": "Greek kolla 'glue' + gennan",
+   "function": "Most abundant protein of the body; triple helix that gives tensile strength.",
+   "images": []
+  },
+  {
+   "id": "elastin",
+   "name": "Elastin",
+   "parent": "extracellular_matrix",
+   "etymology": "Greek elastos 'ductile'",
+   "function": "Rubber-like protein of arteries, lungs and skin that recoils after stretch.",
+   "images": []
+  },
+  {
+   "id": "fibronectin",
+   "name": "Fibronectin",
+   "parent": "extracellular_matrix",
+   "etymology": "Latin fibra + nexus 'bond'",
+   "function": "Adhesive glycoprotein that links cells to collagen via integrins.",
+   "images": []
+  },
+  {
+   "id": "laminin",
+   "name": "Laminin",
+   "parent": "extracellular_matrix",
+   "etymology": "Latin lamina",
+   "function": "Main adhesive protein of the basement membrane.",
+   "images": []
+  },
+  {
+   "id": "basement_membrane",
+   "name": "Basement membrane",
+   "parent": "extracellular_matrix",
+   "etymology": "Latin basis",
+   "function": "Thin sheet of laminin, collagen IV and perlecan under epithelia.",
+   "images": []
+  },
+  {
+   "id": "proteoglycan",
+   "name": "Proteoglycan",
+   "parent": "extracellular_matrix",
+   "etymology": "Greek proteios + glykys",
+   "function": "Core protein with glycosaminoglycan chains that traps water and resists compression.",
+   "images": []
+  },
+  {
+   "id": "hyaluronan",
+   "name": "Hyaluronan",
+   "parent": "extracellular_matrix",
+   "etymology": "Greek hyalos 'glass'",
+   "function": "Huge unbranched polysaccharide that hydrates cartilage and joint fluid.",
+   "images": []
+  },
+  {
+   "id": "carbohydrate",
+   "name": "Carbohydrate",
+   "parent": "biomolecules",
+   "etymology": "Latin carbo 'coal' + hydrate",
+   "function": "Sugars and their polymers; fuel, storage and surface tags.",
+   "images": []
+  },
+  {
+   "id": "monosaccharide",
+   "name": "Monosaccharide",
+   "parent": "carbohydrate",
+   "etymology": "Greek monos 'single' + sakcharon 'sugar'",
+   "function": "Single sugar such as glucose, fructose or galactose.",
+   "images": []
+  },
+  {
+   "id": "disaccharide",
+   "name": "Disaccharide",
+   "parent": "carbohydrate",
+   "etymology": "Greek di 'two'",
+   "function": "Two sugars joined, such as sucrose, lactose and maltose.",
+   "images": []
+  },
+  {
+   "id": "polysaccharide",
+   "name": "Polysaccharide",
+   "parent": "carbohydrate",
+   "etymology": "Greek polys 'many'",
+   "function": "Long sugar chain: glycogen, starch, cellulose.",
+   "images": []
+  },
+  {
+   "id": "glycosidic_bond",
+   "name": "Glycosidic bond",
+   "parent": "carbohydrate",
+   "etymology": "Greek glykys",
+   "function": "Covalent link between two sugar units.",
+   "images": []
+  },
+  {
+   "id": "lipid",
+   "name": "Lipid",
+   "parent": "biomolecules",
+   "etymology": "Greek lipos 'fat'",
+   "function": "Water-insoluble molecules: fats, phospholipids, steroids.",
+   "images": []
+  },
+  {
+   "id": "triglyceride",
+   "name": "Triglyceride",
+   "parent": "lipid",
+   "etymology": "Greek tri 'three' + glykeros 'sweet' (glycerol) + English -ide",
+   "function": "Glycerol with three fatty acids; main energy store.",
+   "images": []
+  },
+  {
+   "id": "fatty_acid",
+   "name": "Fatty acid",
+   "parent": "lipid",
+   "etymology": "Latin acidus 'sour'",
+   "function": "Hydrocarbon chain with a carboxyl group; saturated or unsaturated.",
+   "images": []
+  },
+  {
+   "id": "steroid",
+   "name": "Steroid",
+   "parent": "lipid",
+   "etymology": "Greek stereos 'solid'",
+   "function": "Four-ring lipid, e.g. cholesterol and sex hormones.",
+   "images": []
+  },
+  {
+   "id": "protein",
+   "name": "Protein",
+   "parent": "biomolecules",
+   "etymology": "Greek proteios 'of first importance'",
+   "function": "Chain of amino acids that folds into a functional shape; enzymes, structure, signals, transport.",
+   "images": []
+  },
+  {
+   "id": "amino_acid",
+   "name": "Amino acid",
+   "parent": "protein",
+   "etymology": "Latin ammonia + acidus",
+   "function": "Building block with an amino group, a carboxyl group and a side chain; 20 are used in proteins.",
+   "images": []
+  },
+  {
+   "id": "peptide_bond",
+   "name": "Peptide bond",
+   "parent": "protein",
+   "etymology": "Greek peptos 'digested'",
+   "function": "Covalent amide bond joining amino acids.",
+   "images": []
+  },
+  {
+   "id": "primary_structure",
+   "name": "Primary structure",
+   "parent": "protein",
+   "etymology": "Latin primus",
+   "function": "Amino acid sequence of a protein.",
+   "images": []
+  },
+  {
+   "id": "secondary_structure",
+   "name": "Secondary structure",
+   "parent": "protein",
+   "etymology": "Latin secundus",
+   "function": "Local folds: alpha helix and beta sheet, held by hydrogen bonds.",
+   "images": []
+  },
+  {
+   "id": "tertiary_structure",
+   "name": "Tertiary structure",
+   "parent": "protein",
+   "etymology": "Latin tertius",
+   "function": "Full three-dimensional fold of one chain.",
+   "images": []
+  },
+  {
+   "id": "quaternary_structure",
+   "name": "Quaternary structure",
+   "parent": "protein",
+   "etymology": "Latin quartus",
+   "function": "Assembly of several chains, such as haemoglobin with four.",
+   "images": []
+  },
+  {
+   "id": "enzyme",
+   "name": "Enzyme",
+   "parent": "protein",
+   "etymology": "Greek en 'in' + zyme 'leaven'",
+   "function": "Protein catalyst that speeds a reaction by lowering its activation energy.",
+   "images": []
+  },
+  {
+   "id": "active_site",
+   "name": "Active site",
+   "parent": "protein",
+   "etymology": "Latin activus",
+   "function": "Pocket of an enzyme where the substrate binds.",
+   "images": []
+  },
+  {
+   "id": "chaperone",
+   "name": "Molecular chaperone",
+   "parent": "protein",
+   "etymology": "French chaperon",
+   "function": "Protein that helps others fold and prevents aggregation; includes Hsp70 and Hsp60.",
+   "images": []
+  },
+  {
+   "id": "nucleic_acid",
+   "name": "Nucleic acid",
+   "parent": "biomolecules",
+   "etymology": "Latin nucleus + acidus",
+   "function": "Polymers of nucleotides that store and pass on information.",
+   "images": []
+  },
+  {
+   "id": "nucleotide",
+   "name": "Nucleotide",
+   "parent": "nucleic_acid",
+   "etymology": "Latin nucleus",
+   "function": "Base plus sugar plus phosphate; the unit of DNA and RNA and the form of ATP.",
+   "images": []
+  },
+  {
+   "id": "dna",
+   "name": "DNA (deoxyribonucleic acid)",
+   "parent": "nucleic_acid",
+   "etymology": "Greek deoxy 'without oxygen' + ribose",
+   "function": "Double helix that stores the genetic information.",
+   "images": []
+  },
+  {
+   "id": "rna",
+   "name": "RNA (ribonucleic acid)",
+   "parent": "nucleic_acid",
+   "etymology": "Ribose + nucleic acid",
+   "function": "Single-stranded nucleic acid with roles in coding, regulation and catalysis.",
+   "images": []
+  },
+  {
+   "id": "atp",
+   "name": "ATP (adenosine triphosphate)",
+   "parent": "nucleic_acid",
+   "etymology": "Latin adeps 'fat' + Greek tri",
+   "function": "Main energy currency; hydrolysis of the terminal phosphate releases about 30 kJ/mol.",
+   "images": []
+  },
+  {
+   "id": "base_pair",
+   "name": "Base pair",
+   "parent": "nucleic_acid",
+   "etymology": "Greek basis 'foundation'",
+   "function": "A with T (or U) and G with C, linked by hydrogen bonds.",
+   "images": []
+  },
+  {
+   "id": "replication",
+   "name": "DNA replication",
+   "parent": "gene_expression",
+   "etymology": "Latin replicare 'to fold back'",
+   "function": "Copying of the genome in S phase; semi-conservative and bidirectional.",
+   "images": []
+  },
+  {
+   "id": "origin_of_replication",
+   "name": "Origin of replication",
+   "parent": "replication",
+   "etymology": "Latin origo 'source'",
+   "function": "Site where unwinding starts; human cells use tens of thousands.",
+   "images": []
+  },
+  {
+   "id": "helicase",
+   "name": "Helicase",
+   "parent": "replication",
+   "etymology": "Greek helix 'spiral'",
+   "function": "Enzyme that unwinds the double helix.",
+   "images": []
+  },
+  {
+   "id": "dna_polymerase",
+   "name": "DNA polymerase",
+   "parent": "replication",
+   "etymology": "Greek polys + meros",
+   "function": "Enzyme that adds nucleotides to the 3' end, proofreading as it goes.",
+   "images": []
+  },
+  {
+   "id": "okazaki_fragment",
+   "name": "Okazaki fragment",
+   "parent": "replication",
+   "etymology": "Reiji Okazaki, Japanese biologist",
+   "function": "Short piece of the lagging strand made discontinuously.",
+   "images": []
+  },
+  {
+   "id": "ligase",
+   "name": "DNA ligase",
+   "parent": "replication",
+   "etymology": "Latin ligare 'to bind'",
+   "function": "Enzyme that seals gaps between fragments.",
+   "images": []
+  },
+  {
+   "id": "primase",
+   "name": "Primase",
+   "parent": "replication",
+   "etymology": "Latin primus",
+   "function": "Enzyme that lays down the RNA primer.",
+   "images": []
+  },
+  {
+   "id": "topoisomerase",
+   "name": "Topoisomerase",
+   "parent": "replication",
+   "etymology": "Greek topos 'place' + isos 'equal'",
+   "function": "Relieves supercoiling ahead of the fork by cutting and rejoining DNA.",
+   "images": []
+  },
+  {
+   "id": "dna_repair",
+   "name": "DNA repair",
+   "parent": "gene_expression",
+   "etymology": "Latin reparare",
+   "function": "Systems that fix damage: mismatch, base excision, nucleotide excision and double-strand break repair.",
+   "images": []
+  },
+  {
+   "id": "transcription",
+   "name": "Transcription",
+   "parent": "gene_expression",
+   "etymology": "Latin transcribere 'to copy over'",
+   "function": "Copying of a gene into RNA in the nucleus.",
+   "images": []
+  },
+  {
+   "id": "promoter",
+   "name": "Promoter",
+   "parent": "transcription",
+   "etymology": "Latin promovere 'to move forward'",
+   "function": "DNA sequence where RNA polymerase and transcription factors bind to start a gene.",
+   "images": []
+  },
+  {
+   "id": "rna_polymerase_ii",
+   "name": "RNA polymerase II",
+   "parent": "transcription",
+   "etymology": "Greek polys + meros",
+   "function": "Enzyme that transcribes protein-coding genes into pre-mRNA.",
+   "images": []
+  },
+  {
+   "id": "transcription_factor",
+   "name": "Transcription factor",
+   "parent": "transcription",
+   "etymology": "Latin factor 'maker'",
+   "function": "Protein that binds DNA and turns genes on or off.",
+   "images": []
+  },
+  {
+   "id": "enhancer",
+   "name": "Enhancer",
+   "parent": "transcription",
+   "etymology": "Old French enhauncer",
+   "function": "DNA element, often far away, that boosts transcription of a gene.",
+   "images": []
+  },
+  {
+   "id": "tata_box",
+   "name": "TATA box",
+   "parent": "transcription",
+   "etymology": "Base letters T A T A",
+   "function": "Promoter element where TBP binds about 30 base pairs upstream.",
+   "images": []
+  },
+  {
+   "id": "pre_mrna_processing",
+   "name": "RNA processing",
+   "parent": "gene_expression",
+   "etymology": "Latin processus",
+   "function": "Changes that turn pre-mRNA into mRNA: 5' cap, splicing and poly-A tail.",
+   "images": []
+  },
+  {
+   "id": "five_prime_cap",
+   "name": "5' cap",
+   "parent": "pre_mrna_processing",
+   "etymology": "Old English cæppe",
+   "function": "7-methylguanosine that protects mRNA and helps ribosome binding.",
+   "images": []
+  },
+  {
+   "id": "splicing",
+   "name": "Splicing",
+   "parent": "pre_mrna_processing",
+   "etymology": "Middle Dutch splissen",
+   "function": "Removal of introns and joining of exons by the spliceosome.",
+   "images": []
+  },
+  {
+   "id": "spliceosome",
+   "name": "Spliceosome",
+   "parent": "pre_mrna_processing",
+   "etymology": "Greek soma",
+   "function": "snRNA-protein machine that performs splicing.",
+   "images": []
+  },
+  {
+   "id": "intron",
+   "name": "Intron",
+   "parent": "pre_mrna_processing",
+   "etymology": "Latin intra 'within'",
+   "function": "Non-coding stretch removed from pre-mRNA.",
+   "images": []
+  },
+  {
+   "id": "exon",
+   "name": "Exon",
+   "parent": "pre_mrna_processing",
+   "etymology": "Coined from 'expressed region'",
+   "function": "Stretch that stays in the mature mRNA.",
+   "images": []
+  },
+  {
+   "id": "poly_a_tail",
+   "name": "Poly-A tail",
+   "parent": "pre_mrna_processing",
+   "etymology": "Greek polys + A",
+   "function": "String of adenines added at the 3' end that stabilises mRNA.",
+   "images": []
+  },
+  {
+   "id": "alternative_splicing",
+   "name": "Alternative splicing",
+   "parent": "pre_mrna_processing",
+   "etymology": "Latin alternare 'to do by turns'",
+   "function": "Joining exons in different ways so that one gene makes several proteins.",
+   "images": []
+  },
+  {
+   "id": "rna_types",
+   "name": "Types of RNA",
+   "parent": "gene_expression",
+   "etymology": "Greek typos 'impression'",
+   "function": "Functional classes of RNA.",
+   "images": []
+  },
+  {
+   "id": "mrna",
+   "name": "Messenger RNA",
+   "parent": "rna_types",
+   "etymology": "Latin nuntius",
+   "function": "Carries the coding message to the ribosome.",
+   "images": []
+  },
+  {
+   "id": "trna",
+   "name": "Transfer RNA",
+   "parent": "rna_types",
+   "etymology": "Latin transferre",
+   "function": "Adapter that brings an amino acid matched to a codon.",
+   "images": []
+  },
+  {
+   "id": "rrna",
+   "name": "Ribosomal RNA",
+   "parent": "rna_types",
+   "etymology": "Ribosome",
+   "function": "Structural and catalytic core of the ribosome.",
+   "images": []
+  },
+  {
+   "id": "mirna",
+   "name": "MicroRNA",
+   "parent": "rna_types",
+   "etymology": "Greek mikros",
+   "function": "Small RNA that silences mRNAs.",
+   "images": []
+  },
+  {
+   "id": "translation",
+   "name": "Translation",
+   "parent": "gene_expression",
+   "etymology": "Latin translatio 'carrying over'",
+   "function": "Reading of mRNA by ribosomes to make a protein.",
+   "images": []
+  },
+  {
+   "id": "codon",
+   "name": "Codon",
+   "parent": "translation",
+   "etymology": "Latin codex 'book'",
+   "function": "Three bases that code for one amino acid or a stop.",
+   "images": []
+  },
+  {
+   "id": "anticodon",
+   "name": "Anticodon",
+   "parent": "translation",
+   "etymology": "Greek anti",
+   "function": "Three bases on tRNA that pair with a codon.",
+   "images": []
+  },
+  {
+   "id": "initiation",
+   "name": "Initiation",
+   "parent": "translation",
+   "etymology": "Latin initium 'beginning'",
+   "function": "Ribosome assembles at the AUG start codon with methionine tRNA.",
+   "images": []
+  },
+  {
+   "id": "elongation",
+   "name": "Elongation",
+   "parent": "translation",
+   "etymology": "Latin elongare",
+   "function": "Ribosome adds amino acids one at a time moving along the mRNA.",
+   "images": []
+  },
+  {
+   "id": "termination",
+   "name": "Termination",
+   "parent": "translation",
+   "etymology": "Latin terminus 'end'",
+   "function": "Release factor recognises a stop codon and frees the protein.",
+   "images": []
+  },
+  {
+   "id": "genetic_code",
+   "name": "Genetic code",
+   "parent": "translation",
+   "etymology": "Greek genesis",
+   "function": "Rules assigning 64 codons to 20 amino acids and stop.",
+   "images": []
+  },
+  {
+   "id": "epigenetics",
+   "name": "Epigenetic regulation",
+   "parent": "gene_expression",
+   "etymology": "Greek epi 'upon' + genetic",
+   "function": "Heritable changes in gene activity without a change in DNA sequence.",
+   "images": []
+  },
+  {
+   "id": "dna_methylation",
+   "name": "DNA methylation",
+   "parent": "epigenetics",
+   "etymology": "Greek methy 'wine' (methyl)",
+   "function": "Addition of methyl groups to cytosine in CpG sites; usually silences genes.",
+   "images": []
+  },
+  {
+   "id": "histone_acetylation",
+   "name": "Histone acetylation",
+   "parent": "epigenetics",
+   "etymology": "Latin acetum 'vinegar'",
+   "function": "Acetyl groups on histone tails open chromatin and activate genes.",
+   "images": []
+  },
+  {
+   "id": "ligand",
+   "name": "Ligand",
+   "parent": "cell_signalling",
+   "etymology": "Latin ligare 'to bind'",
+   "function": "Molecule that binds a receptor to start a response.",
+   "images": []
+  },
+  {
+   "id": "first_messenger",
+   "name": "First messenger",
+   "parent": "cell_signalling",
+   "etymology": "Old English fyrst",
+   "function": "Extracellular signal such as a hormone, neurotransmitter or growth factor.",
+   "images": []
+  },
+  {
+   "id": "hormone",
+   "name": "Hormone",
+   "parent": "first_messenger",
+   "etymology": "Greek hormaein 'to set in motion'",
+   "function": "Chemical signal carried by blood to distant target cells.",
+   "images": []
+  },
+  {
+   "id": "neurotransmitter",
+   "name": "Neurotransmitter",
+   "parent": "first_messenger",
+   "etymology": "Greek neuron + Latin transmittere",
+   "function": "Chemical released at a synapse to signal the next cell.",
+   "images": []
+  },
+  {
+   "id": "growth_factor",
+   "name": "Growth factor",
+   "parent": "first_messenger",
+   "etymology": "Old English growan",
+   "function": "Protein that promotes cell growth and division, e.g. EGF.",
+   "images": []
+  },
+  {
+   "id": "cytokine",
+   "name": "Cytokine",
+   "parent": "first_messenger",
+   "etymology": "Greek kytos + kinein",
+   "function": "Small immune signalling protein such as interleukin or TNF.",
+   "images": []
+  },
+  {
+   "id": "signalling_modes",
+   "name": "Modes of signalling",
+   "parent": "cell_signalling",
+   "etymology": "Latin modus 'measure'",
+   "function": "Distances over which a signal works.",
+   "images": []
+  },
+  {
+   "id": "endocrine_signalling",
+   "name": "Endocrine signalling",
+   "parent": "signalling_modes",
+   "etymology": "Greek endon + krinein 'to separate'",
+   "function": "Hormones travel in the blood to distant targets.",
+   "images": []
+  },
+  {
+   "id": "paracrine_signalling",
+   "name": "Paracrine signalling",
+   "parent": "signalling_modes",
+   "etymology": "Greek para 'beside'",
+   "function": "Signal acts on nearby cells.",
+   "images": []
+  },
+  {
+   "id": "autocrine_signalling",
+   "name": "Autocrine signalling",
+   "parent": "signalling_modes",
+   "etymology": "Greek autos 'self'",
+   "function": "Cell responds to its own signal.",
+   "images": []
+  },
+  {
+   "id": "juxtacrine_signalling",
+   "name": "Juxtacrine signalling",
+   "parent": "signalling_modes",
+   "etymology": "Latin juxta 'next to'",
+   "function": "Signal needs direct contact, as in Notch.",
+   "images": []
+  },
+  {
+   "id": "synaptic_signalling",
+   "name": "Synaptic signalling",
+   "parent": "signalling_modes",
+   "etymology": "Greek synapsis 'junction'",
+   "function": "Neurotransmitter crosses the narrow cleft between a neuron and its target.",
+   "images": []
+  },
+  {
+   "id": "intracellular_receptor",
+   "name": "Intracellular receptor",
+   "parent": "cell_signalling",
+   "etymology": "Latin intra 'within'",
+   "function": "Receptor inside the cell, usually for steroid hormones, that acts as a transcription factor.",
+   "images": []
+  },
+  {
+   "id": "g_protein",
+   "name": "G protein",
+   "parent": "cell_signalling",
+   "etymology": "Guanine nucleotide-binding protein",
+   "function": "Heterotrimer (alpha, beta, gamma) that switches on when GDP is exchanged for GTP.",
+   "images": []
+  },
+  {
+   "id": "gs_protein",
+   "name": "Gs protein",
+   "parent": "g_protein",
+   "etymology": "Stimulatory G protein",
+   "function": "Activates adenylyl cyclase and raises cAMP.",
+   "images": []
+  },
+  {
+   "id": "gi_protein",
+   "name": "Gi protein",
+   "parent": "g_protein",
+   "etymology": "Inhibitory G protein",
+   "function": "Inhibits adenylyl cyclase and lowers cAMP.",
+   "images": []
+  },
+  {
+   "id": "gq_protein",
+   "name": "Gq protein",
+   "parent": "g_protein",
+   "etymology": "G protein subtype q",
+   "function": "Activates phospholipase C, producing IP3 and DAG.",
+   "images": []
+  },
+  {
+   "id": "second_messenger",
+   "name": "Second messenger",
+   "parent": "cell_signalling",
+   "etymology": "Latin secundus",
+   "function": "Small intracellular molecule that amplifies a signal.",
+   "images": []
+  },
+  {
+   "id": "camp",
+   "name": "cAMP",
+   "parent": "second_messenger",
+   "etymology": "Cyclic adenosine monophosphate",
+   "function": "Made by adenylyl cyclase; activates protein kinase A.",
+   "images": []
+  },
+  {
+   "id": "adenylyl_cyclase",
+   "name": "Adenylyl cyclase",
+   "parent": "second_messenger",
+   "etymology": "Latin adeps 'fat'",
+   "function": "Membrane enzyme that turns ATP into cAMP.",
+   "images": []
+  },
+  {
+   "id": "pka",
+   "name": "Protein kinase A",
+   "parent": "second_messenger",
+   "etymology": "Greek kinein",
+   "function": "cAMP-dependent kinase that phosphorylates many target proteins.",
+   "images": []
+  },
+  {
+   "id": "plc",
+   "name": "Phospholipase C",
+   "parent": "second_messenger",
+   "etymology": "Greek phos + lipos + lysis 'loosening'",
+   "function": "Enzyme that cuts PIP2 into IP3 and DAG.",
+   "images": []
+  },
+  {
+   "id": "ip3",
+   "name": "IP3 (inositol trisphosphate)",
+   "parent": "second_messenger",
+   "etymology": "Greek inos 'fibre'",
+   "function": "Opens calcium channels on the ER.",
+   "images": []
+  },
+  {
+   "id": "dag",
+   "name": "DAG (diacylglycerol)",
+   "parent": "second_messenger",
+   "etymology": "Greek di + acyl + glycerol",
+   "function": "Membrane lipid that activates protein kinase C.",
+   "images": []
+  },
+  {
+   "id": "pkc",
+   "name": "Protein kinase C",
+   "parent": "second_messenger",
+   "etymology": "Greek kinein",
+   "function": "Calcium- and DAG-dependent kinase.",
+   "images": []
+  },
+  {
+   "id": "calcium_signal",
+   "name": "Calcium signal",
+   "parent": "second_messenger",
+   "etymology": "Latin calx",
+   "function": "Rise in cytosolic Ca2+ from about 100 nM to 1 microM that triggers contraction, secretion and gene expression.",
+   "images": []
+  },
+  {
+   "id": "calmodulin",
+   "name": "Calmodulin",
+   "parent": "second_messenger",
+   "etymology": "Calcium-modulated protein",
+   "function": "Calcium sensor that activates kinases and phosphatases.",
+   "images": []
+  },
+  {
+   "id": "cgmp",
+   "name": "cGMP",
+   "parent": "second_messenger",
+   "etymology": "Cyclic guanosine monophosphate",
+   "function": "Second messenger of nitric oxide, relaxing smooth muscle.",
+   "images": []
+  },
+  {
+   "id": "kinase_cascade",
+   "name": "Kinase cascade",
+   "parent": "cell_signalling",
+   "etymology": "Greek kinein",
+   "function": "Chain of kinases that each activate the next and amplify the signal.",
+   "images": []
+  },
+  {
+   "id": "mapk_pathway",
+   "name": "MAPK pathway",
+   "parent": "kinase_cascade",
+   "etymology": "Mitogen-activated protein kinase",
+   "function": "Ras-Raf-MEK-ERK cascade sending growth signals to the nucleus.",
+   "images": []
+  },
+  {
+   "id": "pi3k_akt",
+   "name": "PI3K-Akt pathway",
+   "parent": "kinase_cascade",
+   "etymology": "Phosphoinositide 3-kinase",
+   "function": "Survival and growth pathway activated by insulin and growth factors.",
+   "images": []
+  },
+  {
+   "id": "ras",
+   "name": "Ras",
+   "parent": "kinase_cascade",
+   "etymology": "Rat sarcoma",
+   "function": "Small GTPase that switches on MAPK; mutated in many cancers.",
+   "images": []
+  },
+  {
+   "id": "phosphorylation",
+   "name": "Phosphorylation",
+   "parent": "kinase_cascade",
+   "etymology": "Greek phos 'light' + pherein 'to carry'",
+   "function": "Addition of a phosphate by a kinase that switches a protein on or off.",
+   "images": []
+  },
+  {
+   "id": "phosphatase",
+   "name": "Phosphatase",
+   "parent": "cell_signalling",
+   "etymology": "Greek phos",
+   "function": "Enzyme that removes phosphate groups and reverses kinase action.",
+   "images": []
+  },
+  {
+   "id": "jak_stat",
+   "name": "JAK-STAT pathway",
+   "parent": "phosphatase",
+   "etymology": "Janus kinase",
+   "function": "Cytokine pathway that carries a signal straight to the nucleus.",
+   "images": []
+  },
+  {
+   "id": "nfkb_pathway",
+   "name": "NF-kappa B pathway",
+   "parent": "phosphatase",
+   "etymology": "Nuclear factor kappa B",
+   "function": "Inflammation and survival pathway released by degradation of IκB.",
+   "images": []
+  },
+  {
+   "id": "interphase",
+   "name": "Interphase",
+   "parent": "cell_cycle_topic",
+   "etymology": "Latin inter 'between' + Greek phasis 'appearance'",
+   "function": "Long period between divisions: G1, S and G2.",
+   "images": []
+  },
+  {
+   "id": "g1_phase",
+   "name": "G1 phase",
+   "parent": "interphase",
+   "etymology": "Gap 1",
+   "function": "Growth and decision to divide.",
+   "images": []
+  },
+  {
+   "id": "s_phase",
+   "name": "S phase",
+   "parent": "interphase",
+   "etymology": "Synthesis",
+   "function": "DNA replication.",
+   "images": []
+  },
+  {
+   "id": "g2_phase",
+   "name": "G2 phase",
+   "parent": "interphase",
+   "etymology": "Gap 2",
+   "function": "Preparation for mitosis and a check for damage.",
+   "images": []
+  },
+  {
+   "id": "g0_phase",
+   "name": "G0 phase",
+   "parent": "interphase",
+   "etymology": "Gap 0",
+   "function": "Resting state; neurons and many cells remain there permanently.",
+   "images": []
+  },
+  {
+   "id": "mitosis",
+   "name": "Mitosis",
+   "parent": "cell_cycle_topic",
+   "etymology": "Greek mitos 'thread'",
+   "function": "Division of the nucleus that gives two identical daughter nuclei.",
+   "images": []
+  },
+  {
+   "id": "prophase",
+   "name": "Prophase",
+   "parent": "mitosis",
+   "etymology": "Greek pro 'before'",
+   "function": "Chromosomes condense and the spindle starts to form.",
+   "images": []
+  },
+  {
+   "id": "prometaphase",
+   "name": "Prometaphase",
+   "parent": "mitosis",
+   "etymology": "Greek pro + meta",
+   "function": "Nuclear envelope breaks down and spindle fibres attach to kinetochores.",
+   "images": []
+  },
+  {
+   "id": "metaphase",
+   "name": "Metaphase",
+   "parent": "mitosis",
+   "etymology": "Greek meta 'after, between'",
+   "function": "Chromosomes line up at the equator.",
+   "images": []
+  },
+  {
+   "id": "anaphase",
+   "name": "Anaphase",
+   "parent": "mitosis",
+   "etymology": "Greek ana 'up, back'",
+   "function": "Sister chromatids are pulled apart to opposite poles.",
+   "images": []
+  },
+  {
+   "id": "telophase",
+   "name": "Telophase",
+   "parent": "mitosis",
+   "etymology": "Greek telos 'end'",
+   "function": "Nuclei reform and the chromosomes decondense.",
+   "images": []
+  },
+  {
+   "id": "cytokinesis",
+   "name": "Cytokinesis",
+   "parent": "mitosis",
+   "etymology": "Greek kytos + kinesis 'movement'",
+   "function": "Division of the cytoplasm by the contractile ring.",
+   "images": []
+  },
+  {
+   "id": "meiosis",
+   "name": "Meiosis",
+   "parent": "cell_cycle_topic",
+   "etymology": "Greek meiosis 'lessening'",
+   "function": "Two divisions that make four haploid gametes with crossing over.",
+   "images": []
+  },
+  {
+   "id": "crossing_over",
+   "name": "Crossing over",
+   "parent": "meiosis",
+   "etymology": "Old English crossian",
+   "function": "Exchange of segments between homologous chromosomes in prophase I.",
+   "images": []
+  },
+  {
+   "id": "homologous_pair",
+   "name": "Homologous chromosomes",
+   "parent": "meiosis",
+   "etymology": "Greek homologos 'agreeing'",
+   "function": "Maternal and paternal copies of the same chromosome.",
+   "images": []
+  },
+  {
+   "id": "cell_cycle_control",
+   "name": "Cell cycle control",
+   "parent": "cell_cycle_topic",
+   "etymology": "Old French contre-rolle 'duplicate register'",
+   "function": "Molecular system that drives and checks the cycle.",
+   "images": []
+  },
+  {
+   "id": "cyclin",
+   "name": "Cyclin",
+   "parent": "cell_cycle_control",
+   "etymology": "Greek kyklos 'circle'",
+   "function": "Protein whose levels rise and fall and activate Cdks.",
+   "images": []
+  },
+  {
+   "id": "cdk",
+   "name": "Cyclin-dependent kinase",
+   "parent": "cell_cycle_control",
+   "etymology": "Greek kinein",
+   "function": "Kinase that drives the cycle when bound to cyclin.",
+   "images": []
+  },
+  {
+   "id": "g1_checkpoint",
+   "name": "G1/S checkpoint",
+   "parent": "cell_cycle_control",
+   "etymology": "Persian shah 'king' via chess",
+   "function": "Restriction point deciding whether the cell commits to divide.",
+   "images": []
+  },
+  {
+   "id": "g2_checkpoint",
+   "name": "G2/M checkpoint",
+   "parent": "cell_cycle_control",
+   "etymology": "Persian shah 'king' via chess",
+   "function": "Blocks mitosis if DNA is damaged or incomplete.",
+   "images": []
+  },
+  {
+   "id": "spindle_checkpoint",
+   "name": "Spindle assembly checkpoint",
+   "parent": "cell_cycle_control",
+   "etymology": "Persian shah 'king' via chess",
+   "function": "Delays anaphase until all chromosomes are attached.",
+   "images": []
+  },
+  {
+   "id": "p53",
+   "name": "p53",
+   "parent": "cell_cycle_control",
+   "etymology": "Protein of 53 kDa",
+   "function": "Tumour suppressor that stops the cycle or triggers apoptosis after DNA damage.",
+   "images": []
+  },
+  {
+   "id": "rb_protein",
+   "name": "Retinoblastoma protein (Rb)",
+   "parent": "cell_cycle_control",
+   "etymology": "Latin retina",
+   "function": "Brake on the G1/S transition released by Cdk phosphorylation.",
+   "images": []
+  },
+  {
+   "id": "oncogene",
+   "name": "Oncogene",
+   "parent": "cell_cycle_topic",
+   "etymology": "Greek onkos 'mass' + gene",
+   "function": "Overactive gene that drives uncontrolled growth.",
+   "images": []
+  },
+  {
+   "id": "apoptosis",
+   "name": "Apoptosis",
+   "parent": "cell_death_topic",
+   "etymology": "Greek apo 'away' + ptosis 'falling'",
+   "function": "Programmed, tidy cell death without inflammation.",
+   "images": []
+  },
+  {
+   "id": "caspase",
+   "name": "Caspase",
+   "parent": "apoptosis",
+   "etymology": "Cysteine-aspartic protease",
+   "function": "Protease cascade that dismantles the cell.",
+   "images": []
+  },
+  {
+   "id": "bcl2_family",
+   "name": "Bcl-2 family",
+   "parent": "apoptosis",
+   "etymology": "B-cell lymphoma 2",
+   "function": "Proteins that guard (Bcl-2) or promote (Bax) mitochondrial membrane permeabilisation.",
+   "images": []
+  },
+  {
+   "id": "intrinsic_pathway",
+   "name": "Intrinsic apoptosis pathway",
+   "parent": "apoptosis",
+   "etymology": "Latin intrinsecus 'inwardly'",
+   "function": "Triggered by stress; cytochrome c release activates caspase-9.",
+   "images": []
+  },
+  {
+   "id": "extrinsic_pathway",
+   "name": "Extrinsic apoptosis pathway",
+   "parent": "apoptosis",
+   "etymology": "Latin extrinsecus",
+   "function": "Triggered by death ligands such as FasL binding death receptors; activates caspase-8.",
+   "images": []
+  },
+  {
+   "id": "apoptotic_body",
+   "name": "Apoptotic body",
+   "parent": "apoptosis",
+   "etymology": "Greek apo",
+   "function": "Membrane-bound fragment that phagocytes remove.",
+   "images": []
+  },
+  {
+   "id": "necrosis",
+   "name": "Necrosis",
+   "parent": "cell_death_topic",
+   "etymology": "Greek nekros 'corpse'",
+   "function": "Uncontrolled death from injury with swelling and inflammation.",
+   "images": []
+  },
+  {
+   "id": "necroptosis",
+   "name": "Necroptosis",
+   "parent": "cell_death_topic",
+   "etymology": "Greek nekros + ptosis",
+   "function": "Programmed necrosis driven by RIPK3 and MLKL.",
+   "images": []
+  },
+  {
+   "id": "pyroptosis",
+   "name": "Pyroptosis",
+   "parent": "cell_death_topic",
+   "etymology": "Greek pyr 'fire'",
+   "function": "Inflammatory death through inflammasomes and gasdermin pores.",
+   "images": []
+  },
+  {
+   "id": "autophagy",
+   "name": "Autophagy",
+   "parent": "cell_death_topic",
+   "etymology": "Greek autos + phagein",
+   "function": "Recycling of the cell's own components through lysosomes.",
+   "images": []
+  },
+  {
+   "id": "senescence",
+   "name": "Senescence",
+   "parent": "cell_death_topic",
+   "etymology": "Latin senescere 'to grow old'",
+   "function": "Permanent cell cycle arrest, for instance after telomere shortening.",
+   "images": []
+  },
+  {
+   "id": "stress_response",
+   "name": "Cellular stress response",
+   "parent": "cell_death_topic",
+   "etymology": "Latin strictus 'drawn tight'",
+   "function": "Pathways that cope with damage.",
+   "images": []
+  },
+  {
+   "id": "heat_shock_response",
+   "name": "Heat shock response",
+   "parent": "stress_response",
+   "etymology": "Old English hætu",
+   "function": "Hsp70 and Hsp90 rise and protect proteins at high temperature.",
+   "images": []
+  },
+  {
+   "id": "unfolded_protein_response",
+   "name": "Unfolded protein response",
+   "parent": "stress_response",
+   "etymology": "Old English fealdan",
+   "function": "ER stress program that slows translation and raises chaperones.",
+   "images": []
+  },
+  {
+   "id": "oxidative_stress",
+   "name": "Oxidative stress",
+   "parent": "stress_response",
+   "etymology": "Greek oxys 'sharp'",
+   "function": "Damage by reactive oxygen species when antioxidants cannot keep up.",
+   "images": []
+  },
+  {
+   "id": "reactive_oxygen_species",
+   "name": "Reactive oxygen species",
+   "parent": "stress_response",
+   "etymology": "Latin reactio",
+   "function": "Superoxide, hydrogen peroxide and hydroxyl radicals made mainly in mitochondria.",
+   "images": []
+  },
+  {
+   "id": "prokaryote",
+   "name": "Prokaryotic cell",
+   "parent": "cell_types",
+   "etymology": "Greek pro 'before' + karyon 'nut'",
+   "function": "Cell without nucleus, such as bacteria; 1 to 5 micrometres.",
+   "images": []
+  },
+  {
+   "id": "eukaryote",
+   "name": "Eukaryotic cell",
+   "parent": "cell_types",
+   "etymology": "Greek eu 'true' + karyon",
+   "function": "Cell with nucleus and organelles; 10 to 100 micrometres.",
+   "images": []
+  },
+  {
+   "id": "epithelial_cell",
+   "name": "Epithelial cell",
+   "parent": "eukaryote",
+   "etymology": "Greek epi + thele 'nipple'",
+   "function": "Sheet-forming cell with polarity and tight junctions.",
+   "images": []
+  },
+  {
+   "id": "fibroblast",
+   "name": "Fibroblast",
+   "parent": "eukaryote",
+   "etymology": "Latin fibra + Greek blastos 'germ'",
+   "function": "Connective tissue cell that makes collagen.",
+   "images": []
+  },
+  {
+   "id": "neuron",
+   "name": "Neuron",
+   "parent": "eukaryote",
+   "etymology": "Greek neuron 'nerve'",
+   "function": "Excitable cell that conducts electrical signals.",
+   "images": []
+  },
+  {
+   "id": "muscle_cell",
+   "name": "Muscle cell",
+   "parent": "eukaryote",
+   "etymology": "Latin musculus 'little mouse'",
+   "function": "Cell with sarcomeres that contracts.",
+   "images": []
+  },
+  {
+   "id": "red_blood_cell",
+   "name": "Red blood cell",
+   "parent": "eukaryote",
+   "etymology": "Old English read",
+   "function": "Biconcave cell with no nucleus that carries oxygen on haemoglobin.",
+   "images": []
+  },
+  {
+   "id": "white_blood_cell",
+   "name": "White blood cell",
+   "parent": "eukaryote",
+   "etymology": "Old English hwit",
+   "function": "Immune cell such as a neutrophil or lymphocyte.",
+   "images": []
+  },
+  {
+   "id": "stem_cell",
+   "name": "Stem cell",
+   "parent": "eukaryote",
+   "etymology": "Old English stemn",
+   "function": "Cell that renews itself and can give rise to specialised cells.",
+   "images": []
+  },
+  {
+   "id": "gamete",
+   "name": "Gamete",
+   "parent": "eukaryote",
+   "etymology": "Greek gamete 'wife'",
+   "function": "Haploid sex cell: sperm or egg.",
+   "images": []
+  },
+  {
+   "id": "cancer_cell",
+   "name": "Cancer cell",
+   "parent": "eukaryote",
+   "etymology": "Latin cancer 'crab'",
+   "function": "Cell with unlimited growth, loss of checkpoints and invasion.",
+   "images": []
+  },
+  {
+   "id": "microscopy",
+   "name": "Microscopy",
+   "parent": "cell_methods",
+   "etymology": "Greek mikros + skopein 'to look'",
+   "function": "Techniques to see cells.",
+   "images": []
+  },
+  {
+   "id": "light_microscope",
+   "name": "Light microscope",
+   "parent": "microscopy",
+   "etymology": "Old English leoht",
+   "function": "Resolves down to about 200 nm.",
+   "images": []
+  },
+  {
+   "id": "electron_microscope",
+   "name": "Electron microscope",
+   "parent": "microscopy",
+   "etymology": "Greek elektron",
+   "function": "Uses electrons to resolve nanometres and show organelles.",
+   "images": []
+  },
+  {
+   "id": "fluorescence_microscopy",
+   "name": "Fluorescence microscopy",
+   "parent": "microscopy",
+   "etymology": "Latin fluere",
+   "function": "Labels molecules with dyes or GFP to track them in cells.",
+   "images": []
+  },
+  {
+   "id": "confocal_microscope",
+   "name": "Confocal microscope",
+   "parent": "microscopy",
+   "etymology": "Latin con 'together' + focus",
+   "function": "Optical sections with a pinhole to cut out blur.",
+   "images": []
+  },
+  {
+   "id": "cell_culture",
+   "name": "Cell culture",
+   "parent": "cell_methods",
+   "etymology": "Latin cultura 'growing'",
+   "function": "Growing cells in dishes.",
+   "images": []
+  },
+  {
+   "id": "centrifugation",
+   "name": "Centrifugation",
+   "parent": "cell_methods",
+   "etymology": "Latin centrum + fugere 'to flee'",
+   "function": "Spinning to separate organelles by size and density.",
+   "images": []
+  },
+  {
+   "id": "western_blot",
+   "name": "Western blot",
+   "parent": "cell_methods",
+   "etymology": "After Southern blot",
+   "function": "Detects a specific protein with antibodies.",
+   "images": []
+  },
+  {
+   "id": "pcr",
+   "name": "PCR",
+   "parent": "cell_methods",
+   "etymology": "Polymerase chain reaction",
+   "function": "Exponential copying of a DNA segment.",
+   "images": []
+  },
+  {
+   "id": "flow_cytometry",
+   "name": "Flow cytometry",
+   "parent": "cell_methods",
+   "etymology": "Greek kytos + metron",
+   "function": "Counts and sorts cells labelled with fluorescent antibodies.",
+   "images": []
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "rough_er",
+   "to": "golgi_apparatus",
+   "name": "Protein export from the ER",
+   "etymology": "Latin exportare 'to carry out'",
+   "function": "Folded secretory proteins leave the ER in COPII vesicles and reach the cis-Golgi.",
+   "images": []
+  },
+  {
+   "id": "e2",
+   "from": "golgi_apparatus",
+   "to": "secretory_vesicle",
+   "name": "Packaging for secretion",
+   "etymology": "Latin pactum 'agreement'",
+   "function": "Sorted cargo buds off the trans-Golgi into secretory vesicles.",
+   "images": []
+  },
+  {
+   "id": "e3",
+   "from": "secretory_vesicle",
+   "to": "exocytosis",
+   "name": "Release at the surface",
+   "etymology": "Latin superficies",
+   "function": "Vesicles fuse with the plasma membrane and release their content.",
+   "images": []
+  },
+  {
+   "id": "e4",
+   "from": "golgi_apparatus",
+   "to": "lysosome",
+   "name": "Delivery of lysosomal enzymes",
+   "etymology": "Latin deliberare",
+   "function": "Mannose-6-phosphate tagged enzymes travel from the trans-Golgi to the lysosome.",
+   "images": []
+  },
+  {
+   "id": "e5",
+   "from": "coat_copi",
+   "to": "rough_er",
+   "name": "Retrieval to the ER",
+   "etymology": "Latin retrahere",
+   "function": "Escaped ER proteins are returned in COPI vesicles.",
+   "images": []
+  },
+  {
+   "id": "e6",
+   "from": "signal_recognition_particle",
+   "to": "translocon",
+   "name": "Docking at the ER",
+   "etymology": "Old French docque",
+   "function": "The SRP delivers the ribosome to the Sec61 channel.",
+   "images": []
+  },
+  {
+   "id": "e7",
+   "from": "translocon",
+   "to": "er_lumen",
+   "name": "Threading into the lumen",
+   "etymology": "Old English thraed",
+   "function": "New secretory proteins pass through the channel into the ER lumen.",
+   "images": []
+  },
+  {
+   "id": "e8",
+   "from": "chaperone_bip",
+   "to": "glycosylation",
+   "name": "Folding before sugar processing",
+   "etymology": "Latin glycosylation",
+   "function": "Correctly folded proteins continue to glycosylation in the Golgi.",
+   "images": []
+  },
+  {
+   "id": "e9",
+   "from": "receptor_mediated_endocytosis",
+   "to": "endosome",
+   "name": "Uptake into endosomes",
+   "etymology": "Greek endon",
+   "function": "Coated vesicles lose their clathrin coat and fuse with early endosomes.",
+   "images": []
+  },
+  {
+   "id": "e10",
+   "from": "endosome",
+   "to": "lysosome",
+   "name": "Maturation toward the lysosome",
+   "etymology": "Latin maturus 'ripe'",
+   "function": "Late endosomes fuse with lysosomes to digest cargo.",
+   "images": []
+  },
+  {
+   "id": "e11",
+   "from": "phagocytosis",
+   "to": "phagolysosome",
+   "name": "Digestion of engulfed particles",
+   "etymology": "Latin digerere",
+   "function": "Phagosomes fuse with lysosomes.",
+   "images": []
+  },
+  {
+   "id": "e12",
+   "from": "autophagosome",
+   "to": "lysosome",
+   "name": "Fusion for recycling",
+   "etymology": "Latin fusio",
+   "function": "Autophagosomes deliver damaged organelles for breakdown.",
+   "images": []
+  },
+  {
+   "id": "e13",
+   "from": "ubiquitin",
+   "to": "proteasome",
+   "name": "Tagging for destruction",
+   "etymology": "Old Norse tag",
+   "function": "Poly-ubiquitinated proteins are fed into the proteasome.",
+   "images": []
+  },
+  {
+   "id": "e14",
+   "from": "lysosomal_enzymes",
+   "to": "autophagy",
+   "name": "Breakdown of recycled material",
+   "etymology": "Greek autos",
+   "function": "Lysosomal hydrolases digest what autophagy delivers.",
+   "images": []
+  },
+  {
+   "id": "e15",
+   "from": "glycolysis",
+   "to": "mito_matrix",
+   "name": "Pyruvate into the mitochondrion",
+   "etymology": "Greek pyr 'fire' + Latin uva 'grape'",
+   "function": "Pyruvate from glycolysis is converted to acetyl-CoA in the matrix.",
+   "images": []
+  },
+  {
+   "id": "e16",
+   "from": "mito_matrix",
+   "to": "citric_acid_cycle",
+   "name": "Pyruvate oxidation to acetyl-CoA",
+   "etymology": "Latin oxidare",
+   "function": "Pyruvate is converted to acetyl-CoA in the matrix, which feeds the citric acid cycle.",
+   "images": []
+  },
+  {
+   "id": "e17",
+   "from": "beta_oxidation",
+   "to": "citric_acid_cycle",
+   "name": "Acetyl-CoA supply",
+   "etymology": "Latin acetum",
+   "function": "Fatty-acid derived acetyl-CoA enters the citric acid cycle.",
+   "images": []
+  },
+  {
+   "id": "e18",
+   "from": "citric_acid_cycle",
+   "to": "electron_transport_chain",
+   "name": "NADH and FADH2 donation",
+   "etymology": "Greek elektron",
+   "function": "The reduced carriers hand electrons to the chain.",
+   "images": []
+  },
+  {
+   "id": "e19",
+   "from": "electron_transport_chain",
+   "to": "proton_gradient",
+   "name": "Proton pumping",
+   "etymology": "Greek proton",
+   "function": "Electron flow pumps protons into the intermembrane space.",
+   "images": []
+  },
+  {
+   "id": "e20",
+   "from": "proton_gradient",
+   "to": "atp_synthase",
+   "name": "Proton motive force",
+   "etymology": "Latin motivus",
+   "function": "Protons flowing back through ATP synthase drive ATP production.",
+   "images": []
+  },
+  {
+   "id": "e21",
+   "from": "atp_synthase",
+   "to": "atp",
+   "name": "ATP production",
+   "etymology": "Greek synthesis",
+   "function": "ATP synthase makes ATP from ADP and phosphate.",
+   "images": []
+  },
+  {
+   "id": "e22",
+   "from": "atp",
+   "to": "sodium_potassium_pump",
+   "name": "Energy supply for the pump",
+   "etymology": "Greek energeia",
+   "function": "ATP hydrolysis drives the Na+/K+ pump.",
+   "images": []
+  },
+  {
+   "id": "e23",
+   "from": "atp",
+   "to": "calcium_pump",
+   "name": "Energy supply for calcium clearance",
+   "etymology": "Latin calx",
+   "function": "ATP drives SERCA and PMCA.",
+   "images": []
+  },
+  {
+   "id": "e24",
+   "from": "cytochrome_c",
+   "to": "caspase",
+   "name": "Apoptosome activation",
+   "etymology": "Greek apo",
+   "function": "Cytochrome c in the cytosol activates caspase-9.",
+   "images": []
+  },
+  {
+   "id": "e25",
+   "from": "sodium_potassium_pump",
+   "to": "concentration_gradient",
+   "name": "Building the sodium gradient",
+   "etymology": "Latin gradus",
+   "function": "The pump keeps Na+ low and K+ high in the cell.",
+   "images": []
+  },
+  {
+   "id": "e26",
+   "from": "concentration_gradient",
+   "to": "sglt_transporter",
+   "name": "Driving glucose uptake",
+   "etymology": "Latin conducere",
+   "function": "The sodium gradient drives SGLT symport.",
+   "images": []
+  },
+  {
+   "id": "e27",
+   "from": "leak_channel",
+   "to": "resting_potential",
+   "name": "Setting the resting voltage",
+   "etymology": "Old English hlec",
+   "function": "K+ efflux through leak channels sets the resting potential.",
+   "images": []
+  },
+  {
+   "id": "e28",
+   "from": "sodium_potassium_pump",
+   "to": "resting_potential",
+   "name": "Contribution to resting voltage",
+   "etymology": "Latin contribuere",
+   "function": "The pump's net outward current adds a few mV.",
+   "images": []
+  },
+  {
+   "id": "e29",
+   "from": "voltage_gated_channel",
+   "to": "resting_potential",
+   "name": "Opening on depolarisation",
+   "etymology": "Latin polus",
+   "function": "Voltage-gated channels open when the potential rises, creating action potentials.",
+   "images": []
+  },
+  {
+   "id": "e30",
+   "from": "aquaporin",
+   "to": "osmosis",
+   "name": "Water pathway",
+   "etymology": "Latin aqua",
+   "function": "Water crosses the membrane through aquaporins during osmosis.",
+   "images": []
+  },
+  {
+   "id": "e31",
+   "from": "glut_transporter",
+   "to": "glycolysis",
+   "name": "Glucose supply",
+   "etymology": "Greek gleukos",
+   "function": "Glucose enters through GLUT and feeds glycolysis.",
+   "images": []
+  },
+  {
+   "id": "e32",
+   "from": "gpcr_receptor",
+   "to": "g_protein",
+   "name": "Receptor activation of G protein",
+   "etymology": "Latin activus",
+   "function": "The occupied receptor makes the G protein swap GDP for GTP.",
+   "images": []
+  },
+  {
+   "id": "e33",
+   "from": "gs_protein",
+   "to": "adenylyl_cyclase",
+   "name": "Stimulation",
+   "etymology": "Latin stimulus",
+   "function": "Gs-alpha switches on adenylyl cyclase.",
+   "images": []
+  },
+  {
+   "id": "e34",
+   "from": "gi_protein",
+   "to": "adenylyl_cyclase",
+   "name": "Inhibition",
+   "etymology": "Latin inhibere",
+   "function": "Gi-alpha switches off adenylyl cyclase.",
+   "images": []
+  },
+  {
+   "id": "e35",
+   "from": "adenylyl_cyclase",
+   "to": "camp",
+   "name": "cAMP synthesis",
+   "etymology": "Greek synthesis",
+   "function": "The enzyme makes cAMP from ATP.",
+   "images": []
+  },
+  {
+   "id": "e36",
+   "from": "camp",
+   "to": "pka",
+   "name": "Activating protein kinase A",
+   "etymology": "Latin activus",
+   "function": "cAMP binds the regulatory subunits and frees the catalytic ones.",
+   "images": []
+  },
+  {
+   "id": "e37",
+   "from": "gq_protein",
+   "to": "plc",
+   "name": "Activating phospholipase C",
+   "etymology": "Latin activus",
+   "function": "Gq-alpha switches on PLC-beta.",
+   "images": []
+  },
+  {
+   "id": "e38",
+   "from": "plc",
+   "to": "ip3",
+   "name": "PIP2 cleavage to IP3",
+   "etymology": "Latin cleave",
+   "function": "PLC splits PIP2 into IP3 and DAG.",
+   "images": []
+  },
+  {
+   "id": "e39",
+   "from": "plc",
+   "to": "dag",
+   "name": "PIP2 cleavage to DAG",
+   "etymology": "Old English cleofan",
+   "function": "The other product of PIP2 splitting.",
+   "images": []
+  },
+  {
+   "id": "e40",
+   "from": "ip3",
+   "to": "smooth_er",
+   "name": "Calcium release from the ER",
+   "etymology": "Latin calx",
+   "function": "IP3 opens IP3 receptors on the ER, raising cytosolic Ca2+.",
+   "images": []
+  },
+  {
+   "id": "e41",
+   "from": "smooth_er",
+   "to": "calcium_signal",
+   "name": "Store releases calcium",
+   "etymology": "Latin calx",
+   "function": "Ca2+ from the ER forms the cytosolic signal.",
+   "images": []
+  },
+  {
+   "id": "e42",
+   "from": "calcium_signal",
+   "to": "calmodulin",
+   "name": "Sensing by calmodulin",
+   "etymology": "Latin sentire",
+   "function": "Ca2+ binds calmodulin, which activates kinases and phosphatases.",
+   "images": []
+  },
+  {
+   "id": "e43",
+   "from": "dag",
+   "to": "pkc",
+   "name": "Activating protein kinase C",
+   "etymology": "Latin activus",
+   "function": "DAG and Ca2+ recruit and activate PKC.",
+   "images": []
+  },
+  {
+   "id": "e44",
+   "from": "rtk_receptor",
+   "to": "ras",
+   "name": "Growth factor signal to Ras",
+   "etymology": "Old English growan",
+   "function": "Activated RTKs recruit adaptors that switch on Ras.",
+   "images": []
+  },
+  {
+   "id": "e45",
+   "from": "ras",
+   "to": "mapk_pathway",
+   "name": "Ras starts the MAPK cascade",
+   "etymology": "Greek kinein",
+   "function": "Active Ras activates Raf, MEK and ERK in turn.",
+   "images": []
+  },
+  {
+   "id": "e46",
+   "from": "mapk_pathway",
+   "to": "transcription_factor",
+   "name": "Signal to the nucleus",
+   "etymology": "Latin nucleus",
+   "function": "ERK enters the nucleus and phosphorylates transcription factors.",
+   "images": []
+  },
+  {
+   "id": "e47",
+   "from": "rtk_receptor",
+   "to": "pi3k_akt",
+   "name": "Survival signal",
+   "etymology": "Latin supervivere",
+   "function": "RTKs activate PI3K, producing PIP3 and recruiting Akt.",
+   "images": []
+  },
+  {
+   "id": "e48",
+   "from": "pi3k_akt",
+   "to": "bcl2_family",
+   "name": "Blocking apoptosis",
+   "etymology": "Greek apo",
+   "function": "Akt phosphorylates and inhibits pro-apoptotic Bcl-2 family members.",
+   "images": []
+  },
+  {
+   "id": "e49",
+   "from": "intracellular_receptor",
+   "to": "transcription_factor",
+   "name": "Hormone acts on genes",
+   "etymology": "Greek hormaein",
+   "function": "Steroid-bound receptors bind DNA and change transcription.",
+   "images": []
+  },
+  {
+   "id": "e50",
+   "from": "ion_channel_receptor",
+   "to": "resting_potential",
+   "name": "Fast synaptic change",
+   "etymology": "Greek synapsis",
+   "function": "Opening of a ligand-gated channel shifts the membrane potential within milliseconds.",
+   "images": []
+  },
+  {
+   "id": "e51",
+   "from": "phosphatase",
+   "to": "kinase_cascade",
+   "name": "Switching the signal off",
+   "etymology": "Latin cascata",
+   "function": "Phosphatases remove phosphate and end the cascade.",
+   "images": []
+  },
+  {
+   "id": "e52",
+   "from": "integrin",
+   "to": "focal_adhesion",
+   "name": "Cell adhesion to matrix",
+   "etymology": "Latin adhaerere",
+   "function": "Integrins cluster into focal adhesions linking to actin.",
+   "images": []
+  },
+  {
+   "id": "e53",
+   "from": "integrin",
+   "to": "fibronectin",
+   "name": "Binding the matrix",
+   "etymology": "Old English bindan",
+   "function": "Integrins bind RGD motifs of fibronectin.",
+   "images": []
+  },
+  {
+   "id": "e54",
+   "from": "integrin",
+   "to": "collagen",
+   "name": "Binding collagen",
+   "etymology": "Greek kolla",
+   "function": "Some integrins bind collagen.",
+   "images": []
+  },
+  {
+   "id": "e55",
+   "from": "cadherin",
+   "to": "catenin",
+   "name": "Link to the actin cytoskeleton",
+   "etymology": "Latin catena",
+   "function": "Cadherins bind catenins that connect to actin.",
+   "images": []
+  },
+  {
+   "id": "e56",
+   "from": "catenin",
+   "to": "actin",
+   "name": "Anchoring in the cell",
+   "etymology": "Old English ancor",
+   "function": "Catenins anchor the junction to actin filaments.",
+   "images": []
+  },
+  {
+   "id": "e57",
+   "from": "fibroblast",
+   "to": "collagen",
+   "name": "Secretion of collagen",
+   "etymology": "Latin secernere",
+   "function": "Fibroblasts synthesise and secrete procollagen.",
+   "images": []
+  },
+  {
+   "id": "e58",
+   "from": "dna",
+   "to": "rna_polymerase_ii",
+   "name": "Template for transcription",
+   "etymology": "Latin templum",
+   "function": "RNA polymerase II reads the template DNA strand.",
+   "images": []
+  },
+  {
+   "id": "e59",
+   "from": "transcription_factor",
+   "to": "promoter",
+   "name": "Binding to the promoter",
+   "etymology": "Latin promovere",
+   "function": "Transcription factors recruit polymerase to the promoter.",
+   "images": []
+  },
+  {
+   "id": "e60",
+   "from": "enhancer",
+   "to": "promoter",
+   "name": "Boosting transcription",
+   "etymology": "Old French enhauncer",
+   "function": "Looping brings enhancer-bound factors to the promoter.",
+   "images": []
+  },
+  {
+   "id": "e61",
+   "from": "rna_polymerase_ii",
+   "to": "mrna",
+   "name": "Producing the message",
+   "etymology": "Latin producere",
+   "function": "RNA polymerase II makes the pre-mRNA that becomes mRNA.",
+   "images": []
+  },
+  {
+   "id": "e62",
+   "from": "rna_polymerase_ii",
+   "to": "pre_mrna_processing",
+   "name": "Making the transcript",
+   "etymology": "Latin transcribere",
+   "function": "The new pre-mRNA is capped, spliced and polyadenylated.",
+   "images": []
+  },
+  {
+   "id": "e63",
+   "from": "splicing",
+   "to": "mrna",
+   "name": "Maturation of messenger RNA",
+   "etymology": "Latin maturus",
+   "function": "Spliced mRNA exits through the nuclear pore.",
+   "images": []
+  },
+  {
+   "id": "e64",
+   "from": "mrna",
+   "to": "nuclear_pore",
+   "name": "Export through the pore",
+   "etymology": "Latin exportare",
+   "function": "Mature mRNA is exported to the cytoplasm.",
+   "images": []
+  },
+  {
+   "id": "e65",
+   "from": "mrna",
+   "to": "translation",
+   "name": "Message read by ribosomes",
+   "etymology": "Latin legere",
+   "function": "The ribosome reads the mRNA codons.",
+   "images": []
+  },
+  {
+   "id": "e66",
+   "from": "trna",
+   "to": "translation",
+   "name": "Amino acid delivery",
+   "etymology": "Latin deliberare",
+   "function": "tRNAs bring amino acids matched to codons.",
+   "images": []
+  },
+  {
+   "id": "e67",
+   "from": "codon",
+   "to": "anticodon",
+   "name": "Codon-anticodon pairing",
+   "etymology": "Latin par 'equal'",
+   "function": "Base pairing decodes the genetic message.",
+   "images": []
+  },
+  {
+   "id": "e68",
+   "from": "translation",
+   "to": "rough_er",
+   "name": "Entry of secretory proteins",
+   "etymology": "Latin intrare",
+   "function": "Ribosomes making signal peptide proteins dock on the ER.",
+   "images": []
+  },
+  {
+   "id": "e69",
+   "from": "mirna",
+   "to": "mrna",
+   "name": "Silencing",
+   "etymology": "Latin silentium",
+   "function": "MicroRNA binds mRNA and blocks translation or triggers decay.",
+   "images": []
+  },
+  {
+   "id": "e70",
+   "from": "histone_acetylation",
+   "to": "euchromatin",
+   "name": "Opening chromatin",
+   "etymology": "Latin aperire",
+   "function": "Acetylation loosens nucleosomes and favours transcription.",
+   "images": []
+  },
+  {
+   "id": "e71",
+   "from": "dna_methylation",
+   "to": "heterochromatin",
+   "name": "Silencing genes",
+   "etymology": "Latin silere",
+   "function": "Methylated DNA is packed into silent heterochromatin.",
+   "images": []
+  },
+  {
+   "id": "e72",
+   "from": "histone",
+   "to": "nucleosome",
+   "name": "DNA wraps histones",
+   "etymology": "Old English wrappian",
+   "function": "DNA winds around the histone octamer.",
+   "images": []
+  },
+  {
+   "id": "e73",
+   "from": "helicase",
+   "to": "dna_polymerase",
+   "name": "Providing the template",
+   "etymology": "Latin templum",
+   "function": "Unwound single strands serve as templates for the polymerase.",
+   "images": []
+  },
+  {
+   "id": "e74",
+   "from": "dna_polymerase",
+   "to": "ligase",
+   "name": "Sealing the gaps",
+   "etymology": "Old English sǣlian",
+   "function": "Ligase joins Okazaki fragments after polymerase finishes.",
+   "images": []
+  },
+  {
+   "id": "e75",
+   "from": "cyclin",
+   "to": "cdk",
+   "name": "Activating Cdk",
+   "etymology": "Latin activus",
+   "function": "Cyclin binding turns on the kinase.",
+   "images": []
+  },
+  {
+   "id": "e76",
+   "from": "cdk",
+   "to": "rb_protein",
+   "name": "Phosphorylating Rb",
+   "etymology": "Greek phos",
+   "function": "Cdk4/6 phosphorylate Rb, releasing E2F.",
+   "images": []
+  },
+  {
+   "id": "e77",
+   "from": "rb_protein",
+   "to": "g1_checkpoint",
+   "name": "Gatekeeping G1/S",
+   "etymology": "Old English geat",
+   "function": "Rb holds the cell before S phase until growth signals arrive.",
+   "images": []
+  },
+  {
+   "id": "e78",
+   "from": "p53",
+   "to": "cdk",
+   "name": "Stopping the cycle after damage",
+   "etymology": "Old English stoppian",
+   "function": "p53 induces p21, which inhibits Cdks.",
+   "images": []
+  },
+  {
+   "id": "e79",
+   "from": "p53",
+   "to": "apoptosis",
+   "name": "Triggering death when damage is severe",
+   "etymology": "Old English drepan",
+   "function": "p53 induces Bax and other pro-apoptotic genes.",
+   "images": []
+  },
+  {
+   "id": "e80",
+   "from": "mapk_pathway",
+   "to": "cyclin",
+   "name": "Growth signals drive the cycle",
+   "etymology": "Greek kyklos",
+   "function": "MAPK signals switch on cyclin D.",
+   "images": []
+  },
+  {
+   "id": "e81",
+   "from": "centrosome",
+   "to": "mitotic_spindle",
+   "name": "Spindle formation",
+   "etymology": "Latin spina",
+   "function": "Two centrosomes organise the spindle poles.",
+   "images": []
+  },
+  {
+   "id": "e82",
+   "from": "kinetochore",
+   "to": "mitotic_spindle",
+   "name": "Chromosome attachment",
+   "etymology": "Latin attachiare",
+   "function": "Spindle microtubules capture kinetochores.",
+   "images": []
+  },
+  {
+   "id": "e83",
+   "from": "mitotic_spindle",
+   "to": "anaphase",
+   "name": "Chromatid separation",
+   "etymology": "Latin separare",
+   "function": "Spindle shortening pulls chromatids apart.",
+   "images": []
+  },
+  {
+   "id": "e84",
+   "from": "contractile_ring",
+   "to": "cytokinesis",
+   "name": "Pinching the cell",
+   "etymology": "Latin cytokinesis",
+   "function": "The actin-myosin ring constricts the cell in two.",
+   "images": []
+  },
+  {
+   "id": "e85",
+   "from": "spindle_checkpoint",
+   "to": "anaphase",
+   "name": "Permission to proceed",
+   "etymology": "Latin permissio",
+   "function": "The checkpoint allows anaphase only when all kinetochores are attached.",
+   "images": []
+  },
+  {
+   "id": "e86",
+   "from": "telomere",
+   "to": "senescence",
+   "name": "Shortening limits division",
+   "etymology": "Greek telos",
+   "function": "Critical telomere shortening triggers senescence.",
+   "images": []
+  },
+  {
+   "id": "e87",
+   "from": "oncogene",
+   "to": "cell_cycle_control",
+   "name": "Escape from control",
+   "etymology": "Old French escaper",
+   "function": "Mutated oncogenes drive the cycle without signals.",
+   "images": []
+  },
+  {
+   "id": "e88",
+   "from": "bcl2_family",
+   "to": "cytochrome_c",
+   "name": "Mitochondrial permeabilisation",
+   "etymology": "Latin permeare",
+   "function": "Bax and Bak make pores that release cytochrome c.",
+   "images": []
+  },
+  {
+   "id": "e89",
+   "from": "caspase",
+   "to": "apoptotic_body",
+   "name": "Dismantling the cell",
+   "etymology": "Old French desmanteler",
+   "function": "Executioner caspases cut proteins and DNA, producing apoptotic bodies.",
+   "images": []
+  },
+  {
+   "id": "e90",
+   "from": "apoptotic_body",
+   "to": "phagocytosis",
+   "name": "Clearance by phagocytes",
+   "etymology": "Latin clarus",
+   "function": "Phosphatidylserine on the surface marks bodies for engulfment.",
+   "images": []
+  },
+  {
+   "id": "e91",
+   "from": "phosphatidylserine",
+   "to": "apoptotic_body",
+   "name": "Eat-me signal",
+   "etymology": "Old English etan",
+   "function": "PS flips to the outer leaflet during apoptosis.",
+   "images": []
+  },
+  {
+   "id": "e92",
+   "from": "reactive_oxygen_species",
+   "to": "oxidative_stress",
+   "name": "Damage when in excess",
+   "etymology": "Latin excedere",
+   "function": "ROS beyond antioxidant defences damage lipids, proteins and DNA.",
+   "images": []
+  },
+  {
+   "id": "e93",
+   "from": "electron_transport_chain",
+   "to": "reactive_oxygen_species",
+   "name": "Leak of electrons",
+   "etymology": "Old English leccan",
+   "function": "Electrons escaping the chain form superoxide.",
+   "images": []
+  },
+  {
+   "id": "e94",
+   "from": "catalase",
+   "to": "reactive_oxygen_species",
+   "name": "Detoxification",
+   "etymology": "Latin toxicum",
+   "function": "Catalase removes hydrogen peroxide.",
+   "images": []
+  },
+  {
+   "id": "e95",
+   "from": "unfolded_protein_response",
+   "to": "chaperone_bip",
+   "name": "Raising chaperones",
+   "etymology": "Latin attollere",
+   "function": "ER stress increases BiP production.",
+   "images": []
+  },
+  {
+   "id": "e96",
+   "from": "heat_shock_response",
+   "to": "chaperone",
+   "name": "Heat shock proteins",
+   "etymology": "Old English hætu",
+   "function": "Hsp70 and Hsp90 refold damaged proteins.",
+   "images": []
+  },
+  {
+   "id": "e97",
+   "from": "kinesin",
+   "to": "microtubule",
+   "name": "Walking toward the plus end",
+   "etymology": "Old English wealcan",
+   "function": "Kinesin carries vesicles outward along microtubules.",
+   "images": []
+  },
+  {
+   "id": "e98",
+   "from": "dynein",
+   "to": "microtubule",
+   "name": "Walking toward the minus end",
+   "etymology": "Greek dynamis",
+   "function": "Dynein carries cargo toward the centre.",
+   "images": []
+  },
+  {
+   "id": "e99",
+   "from": "myosin",
+   "to": "actin",
+   "name": "Sliding on filaments",
+   "etymology": "Old English slidan",
+   "function": "Myosin heads pull on actin to contract.",
+   "images": []
+  },
+  {
+   "id": "e100",
+   "from": "integrin",
+   "to": "stress_fibre",
+   "name": "Force transmission",
+   "etymology": "Latin transmittere",
+   "function": "Integrins link stress fibres to the matrix.",
+   "images": []
+  },
+  {
+   "id": "e101",
+   "from": "tight_junction",
+   "to": "phospholipid_bilayer",
+   "name": "Separating apical and basolateral lipids",
+   "etymology": "Latin separare",
+   "function": "The junction acts as a fence that stops lipids and proteins mixing between surfaces.",
+   "images": []
+  }
+ ]
+}
