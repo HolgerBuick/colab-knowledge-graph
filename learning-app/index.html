@@ -78,10 +78,10 @@ button.d{color:var(--dng)}
 .qh select{width:auto;max-width:100%;padding:6px 10px;font-size:14px}
 blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--ac);background:var(--acl);border-radius:0 8px 8px 0;font-style:italic}
 .qo{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;line-height:1.35}
-.qo.ok{background:var(--ok);border-color:var(--okb)}.qo.no{background:var(--bad);border-color:var(--badb)}
+.qo:disabled{color:var(--tx);opacity:1}.qo.ok{background:var(--ok);border-color:var(--okb)}.qo.no{background:var(--bad);border-color:var(--badb)}
 .qf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
 .tabs{display:none;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{flex:1;border:0;border-radius:0;min-height:52px;background:transparent}
+.tabs button{flex:1;border:0;border-radius:0;min-height:52px;background:transparent;font-size:13px;padding:6px 2px;white-space:nowrap}
 .tabs button.on{color:var(--ac);font-weight:600;box-shadow:inset 0 3px 0 var(--ac)}
 dialog{border:1px solid var(--bd);border-radius:16px;padding:18px;width:min(720px,calc(100vw - 20px));max-height:90vh;max-height:90dvh;overflow:auto;background:var(--card);color:var(--tx);box-shadow:0 20px 60px #0005}
 dialog::backdrop{background:#0007}
@@ -91,7 +91,13 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 .li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
 .li>div:first-child{min-width:0;overflow-wrap:anywhere}.li .row{flex-wrap:nowrap;flex:none}
 #err{color:var(--dng);margin-top:8px;white-space:pre-wrap}
+.deck{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}.deck.cur{border-color:var(--ac)}
+.deck h3{margin:0 0 6px;font-size:17px}.deck .stats{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.bar{height:10px;border-radius:5px;background:var(--acl);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--okb)}
+.lp{height:6px;border-radius:3px;background:var(--acl);overflow:hidden;margin:4px 0 10px}.lp i{display:block;height:100%;background:var(--ac)}
+.fdb{margin-top:12px}.fdb.ok{border-left:4px solid var(--okb);padding-left:10px}.fdb.no{border-left:4px solid var(--badb);padding-left:10px}
 @media(max-width:800px){
+ .wide-only{display:none}
  #pOutline{width:100%;border-right:0}#pDetail{display:none}
  #app.detail #pOutline{display:none}#app.detail #pDetail{display:block}
  .tabs{display:flex}.tr{min-height:46px}.ta{height:46px;width:44px}
@@ -111,13 +117,13 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 <div id="panes">
   <section id="pOutline">
     <div class="ph"><h1 id="title">Knowledge graph</h1><div class="b">
-      <button id="sv" style="display:none" aria-label="Auto-save status"></button><button id="bOpen" title="Expand all" aria-label="Expand all">⊞</button><button id="bShut" title="Collapse all" aria-label="Collapse all">⊟</button><button id="bRand" title="Quiz (whole graph)" aria-label="Quiz (whole graph)">🎲</button><button id="bCards" title="Flashcards" aria-label="Flashcards">🃏</button>
+      <button id="sv" style="display:none" aria-label="Auto-save status"></button><button id="bOpen" title="Expand all" aria-label="Expand all">⊞</button><button id="bShut" title="Collapse all" aria-label="Collapse all">⊟</button><button id="bRand" title="Quiz (whole graph)" aria-label="Quiz (whole graph)">🎲</button><button id="bCards" title="Flashcards" aria-label="Flashcards">🃏</button><button id="bToday" class="wide-only" title="Today" aria-label="Today">🏠</button><button id="bLearn" class="wide-only" title="Learn" aria-label="Learn">🎓</button>
     </div></div>
     <div id="tree"></div>
   </section>
   <section id="pDetail"><div id="crumbs">Overview</div><div id="detail"></div></section>
 </div>
-<nav class="tabs"><button data-tab="o" class="on">☰ Outline</button><button data-tab="d">📖 Details</button></nav>
+<nav class="tabs"><button data-tab="t">🏠 Today</button><button data-tab="o" class="on">☰ Outline</button><button data-tab="d">📖 Details</button><button data-tab="l">🎓 Learn</button></nav>
 </div>
 
 <div id="toast" role="status"></div>
@@ -332,7 +338,7 @@ function load(d,noSave){
 }
 
 /* ---------- Navigation ---------- */
-const goTab=t=>{$('#app').classList.toggle('detail',t==='d');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t))};
+const goTab=t=>{$('#app').classList.toggle('detail',t!=='o');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t))};
 const link=(id,t)=>`<span class="lk" data-go="${esc(id)}">${esc(t||id)}</span>`;
 const nm=id=>N[id]?N[id].name:String(id);
 const plink=id=>N[id]?link(id,N[id].name):`<span class="hint">${esc(id)} · not loaded</span>`;
@@ -653,11 +659,15 @@ function drawCard(){
              :`<div class="rt"><button class="p" data-act="cflip">Show answer</button></div>`)+
     `<p class="hint" style="text-align:center">${cs.queue.length} left in this session</p>`;
 }
-function rateCard(ok){
-  if(!cs||!cs.queue.length)return;
-  const c=cs.queue.shift(),pc=P().cards,s=pc[c.key]||{b:0,due:0,seen:0};
+/* one place that moves a card between Leitner boxes (used by flashcards and by the learn session) */
+function gradeCard(c,ok){
+  const pc=P().cards,s=pc[c.key]||{b:0,due:0,seen:0};
   s.seen++;s.b=ok?(s.b===0?2:Math.min(5,s.b+1)):1;s.due=Date.now()+GAP[s.b]*DAY;
   pc[c.key]=s;saveProg();
+}
+function rateCard(ok){
+  if(!cs||!cs.queue.length)return;
+  const c=cs.queue.shift();gradeCard(c,ok);
   if(!ok)cs.queue.push(c);else cs.known++;
   cs.shown=false;drawCard();
 }
@@ -680,6 +690,112 @@ document.addEventListener('change',e=>{
   if(e.target.id!=='cscope')return;
   cardScope=e.target.value;try{localStorage.setItem('wg_cscope',cardScope)}catch(err){}
   startCards();
+});
+
+/* ---------- Today and the unified learn session ---------- */
+/* Counts cards of any saved dataset without opening it. Same rule as cardList(): a structure gets a card when it has a
+   function, an etymology, substructures or connections; every connection gets one. */
+function deckInfo(title){
+  const g=lib[title]&&lib[title].data;if(!g)return null;
+  const par=new Set(g.nodes.filter(n=>n.parent).map(n=>n.parent)),con=new Set();
+  g.edges.forEach(e=>{con.add(e.from);con.add(e.to)});
+  const keys=g.nodes.filter(n=>n.function||n.etymology||par.has(n.id)||con.has(n.id)).map(n=>'n:'+n.id).concat(g.edges.map(e=>'e:'+e.id));
+  const pc=(prog[title]&&prog[title].cards)||{},now=Date.now();
+  let due=0,fresh=0,mastered=0,next=Infinity;
+  keys.forEach(k=>{const s=pc[k];if(!s){fresh++;due++}else{if(s.due<=now)due++;else next=Math.min(next,s.due);if(s.b>=5)mastered++}});
+  return {title,total:keys.length,due,fresh,review:due-fresh,mastered,learned:keys.length-fresh,next};
+}
+const inWords=ms=>{const h=Math.round(ms/36e5);return h<1?'less than an hour':h<24?'about '+h+' hour'+(h>1?'s':''):'about '+Math.round(h/24)+' day'+(h>=36?'s':'')};
+function showToday(){
+  selE=null;ed=null;
+  const titles=Object.keys(lib).sort((a,b)=>(b===curTitle)-(a===curTitle));
+  const infos=titles.map(deckInfo).filter(Boolean),totalDue=infos.reduce((s,i)=>s+i.due,0);
+  $('#crumbs').textContent='Today';
+  $('#detail').innerHTML='<h2>Today</h2><p class="hint">'+(totalDue?totalDue+' card'+(totalDue>1?'s':'')+' to study'+(infos.length>1?' in '+infos.length+' datasets':''):'Nothing due. Come back later, or browse and explore.')+'</p>'+
+    infos.map(i=>`<div class="deck${i.title===curTitle?' cur':''}"><h3>${esc(i.title)}${i.title===curTitle?' <span class="tag">open</span>':''}</h3>`+
+      `<div class="stats">${i.due?`<span class="tag">${i.review} to review</span><span class="tag">${i.fresh} new</span>`:'<span class="tag">All caught up ✓</span>'}</div>`+
+      `<div class="bar" title="${i.mastered} of ${i.total} cards mastered"><i style="width:${i.total?Math.round(i.mastered/i.total*100):0}%"></i></div>`+
+      `<span class="hint">${i.learned} of ${i.total} cards started · ${i.mastered} mastered${!i.due&&i.next<Infinity?' · next card in '+inWords(i.next-Date.now()):''}</span>`+
+      `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Learn${i.due?' ('+Math.min(i.due,20)+')':''}</button><button data-open="${esc(i.title)}">☰ Browse</button></div></div>`).join('')+
+    (infos.length?'':'<p class="hint">No datasets yet.</p>')+
+    `<div class="row"><button data-act="cprog">📈 Progress</button><button data-m="lib">📚 Library</button><button data-m="cat">🌐 Dataset catalog</button></div>`;
+  goTab('t');$('#pDetail').scrollTop=0;
+  lastDetail={k:'t'};pushView(lastDetail);
+}
+function openDeck(title,thenLearn){
+  if(title!==curTitle&&lib[title]){if(!load(clone(lib[title].data),true))return}
+  if(thenLearn)showLearn();else goTab('o');
+}
+let ls=null;
+/* question for one card, so a due card can be answered as a multiple-choice question; null when none can be made */
+function questionFor(c){
+  let qs;
+  if(c.kind==='n')qs=questions(c.id);
+  else{const e=E[c.id];qs=e?questions(e.from).filter(x=>x.correct===e.name&&x.q.startsWith('What is the connection')):[]}
+  return qs.length?qs[Math.random()*qs.length|0]:null;
+}
+function showLearn(){
+  selE=null;ed=null;
+  $('#crumbs').textContent='Learn';
+  $('#detail').innerHTML='<h2>Learn</h2><div id="lbox"></div>';
+  startLearn();goTab('l');$('#pDetail').scrollTop=0;
+  lastDetail={k:'l'};pushView(lastDetail);
+}
+/* One session: up to 20 due cards. Cards you have seen before come as a question, new cards and retries as a flashcard. */
+function startLearn(){
+  const all=cardList(cardScopeNow()),now=Date.now(),pc=P().cards;
+  const due=all.filter(c=>!pc[c.key]||pc[c.key].due<=now);
+  const rev=shuffle(due.filter(c=>pc[c.key])).slice(0,14),fresh=shuffle(due.filter(c=>!pc[c.key])).slice(0,20-Math.min(14,due.filter(c=>pc[c.key]).length));
+  const queue=shuffle([...rev,...fresh]).map(c=>({...c,tries:0,retry:false}));
+  ls={queue,total:queue.length,done:0,firstTry:0,all:all.length,due:due.length,step:null};
+  drawLearn();
+}
+function learnStep(){
+  const c=ls.queue[0],q=(!c.retry&&P().cards[c.key])?questionFor(c):null;
+  if(q){const opts=shuffle([q.correct,...q.w]);ls.step={mode:'q',q,opts,ok:opts.indexOf(q.correct),picked:-1}}
+  else ls.step={mode:'c',shown:false};
+}
+function drawLearn(){
+  const box=$('#lbox');if(!box)return;
+  const has=!!(selId&&N[selId]),sc=cardScopeNow();
+  const o=[['all','Whole graph']];if(has)o.push(['branch','This item + substructures'],['node','This item only']);
+  const head=`<div class="qh"><span class="hint">${esc(curTitle)} · ${ls.due} due</span><select id="lscope" aria-label="Learn scope">${o.map(([k,t])=>`<option value="${k}"${k===sc?' selected':''}>${t}</option>`).join('')}</select></div>`;
+  if(!ls.all){box.innerHTML=head+'<p class="hint">No cards in this scope yet.</p>';return}
+  if(!ls.queue.length){
+    box.innerHTML=head+`<div class="fc"><h2>${ls.total?'Session complete ✓':'Nothing due ✓'}</h2><p>${ls.total?`${ls.done} card${ls.done>1?'s':''} studied, ${ls.firstTry} right the first time.`:'All cards in this scope are scheduled for later.'}</p><p class="hint">Cards you know return after longer breaks; missed cards come back sooner.</p><div class="row">${ls.due>ls.total?'<button class="p" data-act="lagain">Study more</button>':''}<button data-act="today">🏠 Today</button><button data-act="cprog">📈 Progress</button></div></div>`;
+    return;
+  }
+  if(!ls.step)learnStep();
+  const c=ls.queue[0],st=ls.step,bar=`<div class="lp"><i style="width:${Math.round(ls.done/ls.total*100)}%"></i></div><p class="hint" style="margin:0">${ls.done} of ${ls.total} done</p>`;
+  if(st.mode==='q'){
+    const ans=st.picked>=0;
+    box.innerHTML=head+bar+`<div class="fc"><p style="margin-top:0">${st.q.q}</p>`+
+      st.opts.map((x,i)=>`<button class="qo${ans?(i===st.ok?' ok':(i===st.picked?' no':'')):''}" data-lopt="${i}"${ans?' disabled':''}>${esc(x)}</button>`).join('')+
+      (ans?`<div class="fdb ${st.picked===st.ok?'ok':'no'}"><b>${st.picked===st.ok?'✓ Correct':'✗ Not quite'}</b>${cardBack(c)}</div><div class="rt"><button class="p" data-act="lnext">Next ➔</button></div>`:'')+`</div>`;
+  }else{
+    box.innerHTML=head+bar+`<div class="fc">${cardFront(c)}${st.shown?`<div class="fb">${cardBack(c)}</div>`:''}</div>`+
+      (st.shown?`<div class="rt"><button class="no" data-act="lbad">✗ Didn't know</button><button class="yes" data-act="lgood">✓ Knew it</button></div>`:`<div class="rt"><button class="p" data-act="lflip">Show answer</button></div>`);
+  }
+}
+function learnAnswer(btn){
+  if(!ls||!ls.queue.length||!ls.step||ls.step.mode!=='q'||ls.step.picked>=0)return;
+  const st=ls.step,i=+btn.dataset.lopt,ok=i===st.ok,c=ls.queue[0];
+  st.picked=i;
+  {const pq=P().quiz;pq.total++;if(ok)pq.right++}
+  gradeCard(c,ok);               /* saves card and quiz progress together */
+  c.graded=true;drawLearn();
+}
+/* finish the current card: ok = it counts as done; otherwise it goes to the back of the queue as a flashcard */
+function learnNext(ok){
+  const c=ls.queue.shift();
+  if(ok){ls.done++;if(c.tries===0)ls.firstTry++}
+  else{c.tries++;c.retry=true;c.graded=false;ls.queue.push(c)}
+  ls.step=null;drawLearn();
+}
+document.addEventListener('change',e=>{
+  if(e.target.id!=='lscope')return;
+  cardScope=e.target.value;try{localStorage.setItem('wg_cscope',cardScope)}catch(err){}
+  startLearn();
 });
 
 /* ---------- Editing ---------- */
@@ -744,7 +860,11 @@ const ACT={
   cancel:()=>{ed=null;selE?showEdge(selE):selId?showNode(selId):clearDetail()},
   next:nextQ,sug:openSug,
   cflip:()=>{if(cs){cs.shown=true;drawCard()}},cgood:()=>rateCard(true),cbad:()=>rateCard(false),
-  crestart:()=>startCards(),cstart:showCards,cprog:showProgress,
+  crestart:()=>startCards(),cstart:showCards,cprog:showProgress,today:showToday,lagain:()=>startLearn(),
+  lflip:()=>{if(ls&&ls.step&&ls.step.mode==='c'){ls.step.shown=true;drawLearn()}},
+  lgood:()=>{if(!ls||!ls.queue.length||!ls.step||ls.step.mode!=='c')return;gradeCard(ls.queue[0],true);learnNext(true)},
+  lbad:()=>{if(!ls||!ls.queue.length||!ls.step||ls.step.mode!=='c')return;gradeCard(ls.queue[0],false);learnNext(false)},
+  lnext:()=>{if(ls&&ls.queue.length&&ls.step&&ls.step.mode==='q'&&ls.step.picked>=0)learnNext(ls.step.picked===ls.step.ok)},
   pexp:exportProgress,pcopy:copyProgress,pimp:()=>{$('#perr').textContent='';$('#dProg').showModal()},
   preset:async()=>{if(await ask('Reset all flashcard and quiz progress for "'+curTitle+'"?','Reset')){delete prog[curTitle];saveProg();showProgress()}}
 };
@@ -1053,6 +1173,8 @@ $('#bOpen').onclick=()=>{collapsed.clear();renderTree()};
 $('#bShut').onclick=()=>{collapsed=new Set(Object.keys(kids));renderTree()};
 $('#bRand').onclick=need(()=>{quizScope='all';showQuiz()});
 $('#bCards').onclick=need(showCards);
+$('#bToday').onclick=need(showToday);
+$('#bLearn').onclick=need(showLearn);
 
 /* broken-image fallback (error events don't bubble, so capture) */
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.closest('.fg'))i.closest('.fg').classList.add('bad')},true);
@@ -1080,10 +1202,13 @@ document.addEventListener('click',e=>{
   }
   if(x=t.closest('[data-sug]'))return pickSug(+x.dataset.sug);
   if(x=t.closest('[data-opt]'))return answer(x);
+  if(x=t.closest('[data-lopt]'))return learnAnswer(x);
+  if(x=t.closest('[data-learn]'))return openDeck(x.dataset.learn,true);
+  if(x=t.closest('[data-open]'))return openDeck(x.dataset.open,false);
   if(x=t.closest('[data-act]'))return ACT[x.dataset.act]?.();
   if(x=t.closest('[data-go]'))return selectNode(x.dataset.go);
   if(x=t.closest('[data-edge]'))return showEdge(x.dataset.edge);
-  if(x=t.closest('[data-tab]')){const tb=x.dataset.tab;goTab(tb);pushView(tb==='o'?{k:'o'}:(lastDetail||{k:'o'}));return}
+  if(x=t.closest('[data-tab]')){const tb=x.dataset.tab;if(tb==='t')return need(showToday)();if(tb==='l')return need(showLearn)();goTab(tb);pushView(tb==='o'?{k:'o'}:(lastDetail||{k:'o'}));return}
   if(x=t.closest('[data-m]')){dlg.menu.close();return MENU[x.dataset.m]()}
   if(t.closest('[data-limp]')){dlg.lib.close();MENU.data();return}
   if(t.closest('[data-wel]')){MENU.data();return}
@@ -1122,6 +1247,8 @@ function restoreView(v){
     else if(v&&v.k==='q')showQuiz();
     else if(v&&v.k==='f')showCards();
     else if(v&&v.k==='p')showProgress();
+    else if(v&&v.k==='t')showToday();
+    else if(v&&v.k==='l')showLearn();
     else{goTab('o');curView={k:'o'};return}
     curView=v;
   }finally{restoring=false}
@@ -1173,7 +1300,7 @@ function showEmpty(){
 (async()=>{
   await initStore();
   const t=lib[last]?last:Object.keys(lib)[0];
-  if(t)load(clone(lib[t].data),true);else showEmpty();
+  if(t){load(clone(lib[t].data),true);showToday()}else showEmpty();
   backupReminder();setupSW();setupInstall();
   document.documentElement.dataset.ready='1';
 })();

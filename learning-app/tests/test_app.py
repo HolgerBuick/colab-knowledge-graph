@@ -49,7 +49,9 @@ with sync_playwright() as pw:
     boxes=sorted({c['b'] for c in cards.values()})
     check('boxes plausible (1 for the retried, then 2)',boxes==[2] or boxes==[1,2] or boxes==[2,3],boxes)
     # reload: nothing due
-    kv(pg,'last'); pg.reload(); pg.wait_for_selector('html[data-ready]'); pg.click('#bCards')
+    kv(pg,'last'); pg.reload(); pg.wait_for_selector('html[data-ready]')
+    check('after reload the app starts on Today',pg.inner_text('#crumbs')=='Today')
+    pg.click('[data-tab=o]'); pg.click('#bCards')
     check('after reload nothing due','Nothing due' in pg.inner_text('#fbox'),pg.inner_text('#fbox')[:80])
     # quiz answer persisted
     pg.click('[data-tab=o]'); pg.click('#tree .tr >> nth=0')

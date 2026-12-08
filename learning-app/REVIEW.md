@@ -54,7 +54,7 @@ Die Basis trägt: kompakt, sauber gegen eingeschleusten HTML-Text geschützt, au
 | Phase | Inhalt |
 |---|---|
 | 1 ✅ | Stille Datenverluste beheben (Validator meldet, Verbindungen bleiben), Speicherfehler anzeigen, Fortschritt exportieren und importieren, Bibliothek in IndexedDB — **umgesetzt am 2026-12-08, siehe Abschnitt 9** |
-| 2 | Einheitliche Lernsitzung, Startseite "Heute", untere Navigation |
+| 2 ✅ | Einheitliche Lernsitzung, Startseite "Heute", untere Navigation — **umgesetzt am 2026-12-08, siehe Masterplan §40** |
 | 3 | Mehrdatei-Schichten, Synonyme, bessere Suche, bessere Antwortmöglichkeiten |
 | 4 | Modulaufbau, optional gehostete Web-App |
 

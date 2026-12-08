@@ -51,6 +51,6 @@ Siehe `REVIEW.md` (Befunde, Redesign-Vorschlag, Reihenfolge).
 ## Nächste Schritte (Vorschlag)
 
 1. Nervensystem-Datensatz gegen ein Lehrbuch prüfen und Bilder ergänzen; weitere Themen (Muskeln, Skelett, Herz-Kreislauf) als eigene Dateien.
-2. Phase 2: einheitliche Lernsitzung, Startseite „Heute“, untere Navigation.
+2. Phase 2 ist umgesetzt (Startseite „Today“, einheitliche Lernsitzung „Learn“, untere Leiste); auf dem Handy ausprobieren und Rückmeldung einarbeiten.
 3. Kleine Schemaentscheidungen: optionales `type`, `synonyms` für die Suche.
 4. Phase 3: mehrere Dateien eines großen Themas gemeinsam laden (offene Verweise werden dann aufgelöst).

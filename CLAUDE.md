@@ -1,6 +1,6 @@
 # CLAUDE.md — Übergabe und Arbeitsregeln
 
-Claude Code liest diese Datei beim Start automatisch. Sie ist die **aktuelle Kurzfassung**. Die lange Entstehungsgeschichte steht in `MASTER_DEVELOPMENT_PLAN.md` (Abschnitte 1 bis 39), Details zur Lern-App in `learning-app/KONZEPT.md` und `learning-app/REVIEW.md`.
+Claude Code liest diese Datei beim Start automatisch. Sie ist die **aktuelle Kurzfassung**. Die lange Entstehungsgeschichte steht in `MASTER_DEVELOPMENT_PLAN.md` (Abschnitte 1 bis 40), Details zur Lern-App in `learning-app/KONZEPT.md` und `learning-app/REVIEW.md`.
 
 Stand: 2026-12-08 (nach Umbau der Bibliothek; Commit siehe `git log`).
 
@@ -25,6 +25,7 @@ Stand: 2026-12-08 (nach Umbau der Bibliothek; Commit siehe `git log`).
 - **Fortschritt** je Graphtitel: `prog[title]={cards:{'n:<id>'|'e:<id>':{b,due,seen}}, quiz:{right,total}}`. Export/Import als `wg-progress`-Datei; beim Zusammenführen gewinnt pro Karte der Eintrag mit mehr `seen`.
 - **Kein eingebauter Datensatz mehr (Entscheidung vom 2026-12-08).** `index.html` enthält keine Daten; die App startet leer (`showEmpty()`, Startansicht mit Import-Knopf). Datensätze sind JSON-Dateien (`learning-app/datasets/*.json`) und kommen über ☰ → „Import dataset" in die Bibliothek (`importTexts`, `addDataset`). Gleicher Titel: Ersetzen (alte Kopie bleibt als „<Titel> (backup <Datum>)", Fortschritt wird mitkopiert), beide behalten oder überspringen. **Was auf dem Handy liegt, gehört dem Nutzer; keine automatische Zusammenführung** mit neuen Versionen (bewusst, wegen Konflikten mit eigenen Änderungen und Bilderlinks). Menüpunkte ohne geöffneten Datensatz zeigen nur einen Hinweis (`need()`).
 - **Katalog und Web-App (2026-12-08):** `datasets/index.json` listet die Datensätze; ☰ → „Dataset catalog" (`openCatalog`, `addFromCatalog`) lädt sie von der eigenen Adresse und nutzt `importTexts`. `manifest.webmanifest`, `icons/`, `sw.js` machen die App installierbar und offline-fähig (Service Worker nur unter http/https, nie bei `file://`). Neue Version meldet das Band `#upd`; dafür muss `stamp_sw.py` nach Änderungen laufen. Test: `test_catalog.py`. **Quelle des Katalogs:** als Web-Seite geöffnet von der eigenen Adresse (`datasets/`), als lokale Datei direkt von `raw.githubusercontent.com/HolgerBuick/colab-knowledge-graph/main/learning-app/datasets/` (`GH_BASE`; CORS ist dort offen). Auch im Import-Dialog gibt es „From GitHub catalog". **Installationshilfe:** Band `#inst` (nur im Browser, nicht in der installierten App und nicht bei `file://`) mit „How?" → Dialog `#dInst` mit Schritten für Android, iPhone und Computer, echter Knopf „Install now" wenn der Browser `beforeinstallprompt` liefert; Schließen merkt sich `kv instHint`; Menüeintrag „Install app" bleibt erreichbar.
+- **Phase 2 (2026-12-08):** Startseite **Today** (`showToday`, `deckInfo`): zeigt je gespeichertem Datensatz fällige/neue Karten, Fortschrittsbalken und „Learn"; die App startet damit, sobald ein Datensatz da ist (leere Bibliothek: Importbildschirm). **Einheitliche Lernsitzung** (`showLearn`, `startLearn`, `learnStep`, `learnAnswer`, `learnNext`, `gradeCard`): bis zu 20 fällige Karten gemischt; schon gesehene Karten kommen als Multiple-Choice-Frage (`questionFor`), neue Karten und Wiederholungen als Karteikarte; Antworten zählen für Karte (Leitner) und Quiz-Statistik zugleich; falsch beantwortete Karten kommen am Ende der Sitzung wieder. Untere Leiste: Today · Outline · Details · Learn (auf breiten Bildschirmen Knöpfe 🏠 🎓 im Kopf). Quiz (🎲) und Karteikarten (🃏) bleiben als eigene Modi. Test: `test_learn.py`.
 - `html[data-ready]` wird gesetzt, wenn der Start fertig ist (Tests warten darauf).
 
 ## 4. Datenmodell und Regeln (wichtig, hier gab es Fehler)
@@ -54,6 +55,7 @@ python3 learning-app/tests/test_nervous_system.py
 python3 learning-app/tests/test_library.py
 python3 learning-app/tests/test_catalog.py
 python3 learning-app/tests/test_cardiovascular.py
+python3 learning-app/tests/test_learn.py
 python3 learning-app/datasets/build_dataset.py
 python3 learning-app/datasets/build_catalog.py   # Katalog index.json nach jedem Datensatz-Neubau
 python3 learning-app/stamp_sw.py                 # nach JEDER Aenderung an index.html/Manifest/Symbolen
@@ -80,7 +82,7 @@ Vorschlag in dieser Reihenfolge:
 
 0. **Schritt 2 und 3 (Katalog, PWA) sind gebaut und lokal getestet** (Masterplan §37). Offen: GitHub Pages einschalten (Branch `main`, `/ (root)`), dann auf der echten Adresse und dem Handy prüfen. Ursprünglicher Plan: Katalog (`datasets/index.json`, Abruf von der eigenen Adresse, Speichern auf dem Gerät) und Startseite; dann PWA mit Service Worker (Offline, „Neue Version"-Hinweis), Manifest und Symbol. Auf Pages-Adresse und echtem Handy testen; hier nur gegen GitHub prüfbar.
 1. **Holger lernt einige Tage** mit dem Datensatz und meldet Fehler. Dann korrigieren und Datensatz nachbessern; prüfen, ob die Bilder auf dem Handy laden.
-2. **Phase 2:** einheitliche Lernsitzung (Quiz und Karten zusammen), Startseite „Heute" (fällige Karten, Fortschritt), untere Navigation.
+2. **Phase 2 ist gebaut** (Masterplan §40: Today, einheitliche Lernsitzung, untere Navigation). Offen davon: auf dem echten Handy ausprobieren (Bedienung, Länge der Sitzung, Schriftgrößen); mögliche Verfeinerungen: Tagesziel/Serie, „Vorlernen" wenn nichts fällig ist, Sitzungslänge einstellbar.
 3. **Phase 3:** Mehrdatei-Themen mit globalen IDs, Synonyme und bessere Suche, optionales `type` an Kanten.
 4. **Phase 4:** Modulaufbau, optional gehostete Web-App (GitHub Pages) und Installierbarkeit (PWA).
 5. Wissensdatenbank (pausiert): Validator-Regeln für `part_of`/`has_part`, Agent-Prompt, Nucleus-Pull-Request, Literatur-Adapter live testen, Abfrageskript (damit große Graphen nie komplett in einen Chat müssen). Siehe `MASTER_DEVELOPMENT_PLAN.md` Abschnitte 26–34 und `learning-app/REVIEW.md` Abschnitt 10.
@@ -88,6 +90,6 @@ Vorschlag in dieser Reihenfolge:
 ## 9. Start einer neuen Sitzung
 
 1. `git pull`, diese Datei lesen, bei Bedarf `learning-app/KONZEPT.md` und `learning-app/REVIEW.md`.
-2. Alle sieben Testdateien (Abschnitt 6) laufen lassen, um den Ausgangszustand zu bestätigen. Falls Playwright fehlt: `pip install playwright`, dann den passenden Browser verlinken (`ln -s /opt/pw-browsers/chromium_headless_shell-1243 /opt/pw-browsers/chromium_headless_shell-<Nummer aus der Fehlermeldung>`). Ein Test (`test_offline_images`) bleibt beim ersten Lauf manchmal hängen; einfach wiederholen.
+2. Alle acht Testdateien (Abschnitt 6) laufen lassen, um den Ausgangszustand zu bestätigen. Falls Playwright fehlt: `pip install playwright`, dann den passenden Browser verlinken (`ln -s /opt/pw-browsers/chromium_headless_shell-1243 /opt/pw-browsers/chromium_headless_shell-<Nummer aus der Fehlermeldung>`). Ein Test (`test_offline_images`) bleibt beim ersten Lauf manchmal hängen; einfach wiederholen.
 3. Holger kurz sagen, was als Nächstes ansteht, und direkt anfangen; nur bei echten Weggabelungen fragen.
 4. Am Ende Masterplan um einen kurzen Abschnitt ergänzen (Datum, was geändert, was offen).
