@@ -98,6 +98,7 @@ blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--ac);backgro
 dialog{border:1px solid var(--bd);border-radius:16px;padding:18px;width:min(720px,calc(100vw - 20px));max-height:90vh;max-height:90dvh;overflow:auto;background:var(--card);color:var(--tx);box-shadow:0 20px 60px #0005}
 dialog::backdrop{background:#0007}
 dialog h3{margin:0 0 10px}
+dialog .sgrp{border:1px solid var(--bd);border-radius:12px;padding:6px 12px 12px;margin-top:10px}.sgrp>b{font-size:13px}.adv{margin-top:10px}.adv summary{cursor:pointer;color:var(--ac)}
 dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 .menu .mh{margin:14px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.menu .mh:first-child{margin-top:0}
 .mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mg button{width:100%;min-height:46px;text-align:left;font-size:14px;padding:6px 10px}.mg .full{grid-column:1/-1}
@@ -212,15 +213,26 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
   <div class="row"><button class="p" id="instNow" hidden>Install now</button><button data-close>Close</button></div></dialog>
 
 <dialog id="dSrs"><h3>Study settings</h3>
-  <p class="hint" style="margin-top:0">Spaced repetition as in Anki: new cards pass learning steps, then the gaps between reviews grow each time you answer Good. Again sends a card back to relearning.</p>
-  <label>Daily goal (answers per day)</label><input id="s_goal" type="number" min="1" max="9999" inputmode="numeric">
-  <label>New cards per day</label><input id="s_new" type="number" min="0" max="9999" inputmode="numeric">
-  <label>Maximum reviews per day</label><input id="s_rev" type="number" min="0" max="9999" inputmode="numeric">
-  <label>Learning steps in minutes (separated by spaces)</label><input id="s_steps" inputmode="text">
-  <label>Relearning steps in minutes (after a lapse)</label><input id="s_relearn" inputmode="text">
-  <label>Graduating interval (days, after the last step)</label><input id="s_grad" type="number" min="1" max="365" inputmode="numeric">
-  <label>Easy interval (days, answer Easy on a new card)</label><input id="s_easy" type="number" min="1" max="365" inputmode="numeric">
-  <label>Starting ease (percent)</label><input id="s_ease" type="number" min="130" max="400" inputmode="numeric">
+  <div class="sgrp"><b>1 · How you learn</b>
+    <label for="s_mode">Learning method (used by 🎓 Learn)</label><select id="s_mode"></select>
+    <p class="hint" id="s_modeinfo"></p>
+  </div>
+  <div class="sgrp"><b>2 · Each day</b>
+    <label>Daily goal (answers per day)</label><input id="s_goal" type="number" min="1" max="9999" inputmode="numeric">
+    <label>New cards per day</label><input id="s_new" type="number" min="0" max="9999" inputmode="numeric">
+    <label>Maximum reviews per day</label><input id="s_rev" type="number" min="0" max="9999" inputmode="numeric">
+  </div>
+  <div class="sgrp"><b>3 · Spacing of repetitions</b>
+    <p class="hint">Applies to <u>both</u> flashcards and questions: every card has one schedule, whichever way you answer it. With a flashcard you rate yourself (Again, Hard, Good, Easy). With a question a wrong answer counts as Again, a right one you rate Hard, Good or Easy.</p>
+    <div class="row" style="margin-top:6px"><button data-preset="relaxed">🌿 Relaxed</button><button data-preset="standard">⚖️ Standard</button><button data-preset="exam">🔥 Exam soon</button></div>
+    <details class="adv"><summary>Advanced timing</summary>
+      <label>Learning steps in minutes (new cards, separated by spaces)</label><input id="s_steps" inputmode="text">
+      <label>Relearning steps in minutes (after you forgot a card)</label><input id="s_relearn" inputmode="text">
+      <label>Graduating interval (days, after the last step)</label><input id="s_grad" type="number" min="1" max="365" inputmode="numeric">
+      <label>Easy interval (days, when you rate a new card Easy)</label><input id="s_easy" type="number" min="1" max="365" inputmode="numeric">
+      <label>Starting ease (percent; higher = longer gaps)</label><input id="s_ease" type="number" min="130" max="400" inputmode="numeric">
+    </details>
+  </div>
   <div id="s_err" style="color:var(--dng);margin-top:8px"></div>
   <div class="row"><button class="p" id="bSrs">Save</button><button id="bSrsDef">Defaults</button><button data-close>Close</button></div></dialog>
 
@@ -1087,7 +1099,23 @@ function showLearn(ahead,only){
 /* One session: up to 20 due cards. Cards in review come as a question; new and learning cards as a flashcard. */
 /* what a learn session asks: 'mix' = new cards as flashcards, then questions; 'cards' = flashcards only; 'quiz' = multiple-choice questions only */
 let learnMode='mix';try{learnMode=localStorage.getItem('wg_lmode')||'mix'}catch(e){}
-const LMODES=[['mix','Cards + questions'],['cards','Flashcards only'],['quiz','Questions only']];
+const LMODES=[['mix','Cards + questions'],['cards','Flashcards only'],['quiz','Questions only'],['type','Type the answer']];
+const LMODE_INFO={mix:'New cards come as flashcards; once you have seen them they come back as multiple-choice questions.',cards:'Every card is a flashcard: you think of the answer, flip, and rate yourself.',quiz:'Every card is a multiple-choice question, new ones too.',type:'You see the function (and picture) and type the name of the structure. Small typing slips are accepted. Connections come as questions.'};
+const normTxt=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+/* a typed name counts when it equals the name (or the name without its bracket) or is within a small typing slip */
+function typedOk(typed,name){
+  const x=normTxt(typed);if(!x)return false;
+  const alts=[name,name.replace(/\(.*?\)/g,' '),...(name.match(/\((.*?)\)/g)||[]).map(s=>s.slice(1,-1))].map(normTxt).filter(Boolean);
+  return alts.some(a=>a===x||lev(a,x)<=(a.length>=8?2:a.length>=4?1:0));
+}
+/* the function text of a structure with its own name blanked out */
+function maskName(n){
+  let f=n.function;
+  const words=normTxt(n.name.replace(/\(.*?\)/g,' ')).split(' ').filter(w=>w.length>3);
+  words.forEach(w=>{f=f.replace(new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\w*','gi'),'_____')});
+  return f;
+}
 function startLearn(){
   const all=cardList(cardScopeNow()),b=learnAhead?buildAhead(all):buildQueue(all);
   const queue=b.queue.map(c=>markImgFront({...c,tries:0,retry:false,again:false}));
@@ -1098,9 +1126,11 @@ function learnStep(){
   const c=ls.queue[0],s=P().cards[c.key],isRev=!!s&&normCard(s).st==='review';
   /* mix: a card is first shown as a flashcard; when it comes back (after a rating) or is already in review, it is asked as a question */
   const wantQ=learnMode==='quiz'||(learnMode==='mix'&&(isRev||c.retry));
-  const q=wantQ?questionFor(c):null;
+  const typed=learnMode==='type'&&c.kind==='n'&&N[c.id]&&N[c.id].function;
+  const q=!typed&&(wantQ||learnMode==='type')?questionFor(c):null;
   ls.cur=snapState(c,{queue:ls.queue.map(x=>({...x})),done:ls.done,firstTry:ls.firstTry,missed:[...ls.missed.entries()].map(([k,v])=>[k,{...v}])});
-  if(q){const opts=shuffle([q.correct,...q.w]);ls.step={mode:'q',q,opts,ok:opts.indexOf(q.correct),picked:-1}}
+  if(typed){ls.step={mode:'t',picked:-1,ok:0,right:false,typed:''}}
+  else if(q){const opts=shuffle([q.correct,...q.w]);ls.step={mode:'q',q,opts,ok:opts.indexOf(q.correct),picked:-1}}
   else ls.step={mode:'c',shown:false};
 }
 function drawLearn(){
@@ -1115,7 +1145,15 @@ function drawLearn(){
   }
   if(!ls.step)learnStep();
   const c=ls.queue[0],st=ls.step,bar=`<div class="lp"><i style="width:${Math.round(ls.done/ls.total*100)}%"></i></div><p class="hint" style="margin:0">${ls.done} of ${ls.total} done</p>`;
-  if(st.mode==='q'){
+  if(st.mode==='t'){
+    const n=N[c.id],ans=st.picked>=0,right=st.right,pv=ans?previewLabels(P().cards[c.key]):[];
+    const after=ans?`<div class="fdb ${right?'ok':'no'}"><b>${right?'✓ Correct':'✗ Not quite'}</b> <span class="hint">${st.typed?'You typed: '+esc(st.typed):'No answer'}</span><h2 style="margin:6px 0">${esc(n.name)}</h2>${cardBack({...c,imgFront:false})}</div>`+
+      (right?`<div class="rt4"><button data-lrate="2"><span>Hard</span><small>${pv[1]}</small></button><button class="yes" data-lrate="3"><span>Good</span><small>${pv[2]}</small></button><button data-lrate="4"><span>Easy</span><small>${pv[3]}</small></button></div><div class="rt"><button data-act="lshow">📍 In outline</button></div>`
+        :`<div class="rt"><button data-act="lshow">📍 In outline</button><button class="p" data-act="lnext">Next ➔</button></div>`):'';
+    box.innerHTML=head+bar+`<div class="fc">${n.images&&n.images[0]?figHtml(n.images[0]):''}<p style="margin-top:0"><b>Type the name of this structure</b></p><p>${esc(maskName(n))}</p>${n.parent?`<span class="tag">Part of ${esc(nm(n.parent))}</span>`:''}`+
+      (ans?'':`<input id="ltype" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer" style="margin-top:10px"><div class="rt"><button class="p" data-act="ltcheck">Check</button><button data-act="ltskip">I don't know</button></div>`)+after+`</div>`+(ans?'':undoBtn(ls.undo));
+    if(!ans){const inp=$('#ltype');if(inp){inp.onkeydown=e=>{if(e.key==='Enter')ACT.ltcheck()}}}
+  }else if(st.mode==='q'){
     const ans=st.picked>=0,right=st.picked===st.ok;
     let after='';
     if(ans){
@@ -1133,6 +1171,15 @@ function drawLearn(){
   hydrateImgs();
 }
 /* a wrong answer counts as Again at once; a right one waits for Hard / Good / Easy */
+function learnType(skip){
+  if(!ls||!ls.queue.length||!ls.step||ls.step.mode!=='t'||ls.step.picked>=0)return;
+  const st=ls.step,c=ls.queue[0],v=skip?'':($('#ltype')||{value:''}).value.trim();
+  if(!skip&&!v)return;
+  st.typed=v;st.right=!skip&&typedOk(v,N[c.id].name);st.picked=0;
+  {const pq=P().quiz;pq.total++;if(st.right)pq.right++}
+  if(!st.right){c.nu=gradeCard(c,1)}else saveProg();
+  drawLearn();
+}
 function learnAnswer(btn){
   if(!ls||!ls.queue.length||!ls.step||ls.step.mode!=='q'||ls.step.picked>=0)return;
   const st=ls.step,i=+btn.dataset.lopt,ok=i===st.ok,c=ls.queue[0];
@@ -1144,7 +1191,7 @@ function learnAnswer(btn){
 function learnRate(r){
   if(!ls||!ls.queue.length||!ls.step)return;
   const c=ls.queue[0];
-  if(ls.step.mode==='q'&&ls.step.picked<0)return;
+  if(ls.step.mode!=='c'&&ls.step.picked<0)return;
   if(ls.step.mode==='c'&&!ls.step.shown)return;
   learnAdvance(c,gradeCard(c,r),r);
 }
@@ -1247,6 +1294,7 @@ const ACT={
   },
   lshow:()=>{if(!ls||!ls.queue.length)return;const c=ls.queue[0];c.kind==='n'?selectNode(c.id):showEdge(c.id)},
   crestart:()=>startCards(),cstart:showCards,cprog:showProgress,today:showToday,lagain:()=>startLearn(),
+  ltcheck:()=>learnType(false),ltskip:()=>learnType(true),
   lflip:()=>{if(ls&&ls.step&&ls.step.mode==='c'){ls.step.shown=true;drawLearn()}},
   lnext:()=>{if(ls&&ls.queue.length&&ls.step&&ls.step.mode==='q'&&ls.step.picked>=0&&ls.step.picked!==ls.step.ok)learnNext()},
   undo:()=>{
@@ -1586,7 +1634,12 @@ $('#instNow').onclick=async()=>{
   try{await e.prompt();const c=await e.userChoice;if(c&&c.outcome==='accepted'){dlg.inst.close()}}catch(err){}
 };
 /* ---------- Study settings ---------- */
+const PRESETS={relaxed:{newPerDay:10,revPerDay:100,ease:2.5},standard:{newPerDay:20,revPerDay:200,ease:2.5},exam:{newPerDay:40,revPerDay:400,ease:2.0}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-preset]');if(!b)return;const q=PRESETS[b.dataset.preset];$('#s_new').value=q.newPerDay;$('#s_rev').value=q.revPerDay;$('#s_ease').value=Math.round(q.ease*100);$('#s_steps').value='1 10';$('#s_relearn').value='10';$('#s_grad').value=1;$('#s_easy').value=4;toast('Values filled in. Tap Save to keep them.')});
+document.addEventListener('change',e=>{if(e.target.id==='s_mode')$('#s_modeinfo').textContent=LMODE_INFO[e.target.value]||''});
 function openSrs(){
+  document.querySelector('.adv').open=false;
+  $('#s_mode').innerHTML=LMODES.map(([k,t])=>`<option value="${k}"${k===learnMode?' selected':''}>${t}</option>`).join('');$('#s_modeinfo').textContent=LMODE_INFO[learnMode]||'';
   $('#s_goal').value=srs.goal;$('#s_new').value=srs.newPerDay;$('#s_rev').value=srs.revPerDay;$('#s_steps').value=srs.steps.join(' ');$('#s_relearn').value=srs.relearn.join(' ');
   $('#s_grad').value=srs.grad;$('#s_easy').value=srs.easyIvl;$('#s_ease').value=Math.round(srs.ease*100);$('#s_err').textContent='';
   $('#dSrs').showModal();
@@ -1598,6 +1651,7 @@ $('#bSrs').onclick=async()=>{
   if(bad(steps)||bad(re)){$('#s_err').textContent='Steps must be one or more numbers of minutes between 1 and 1440, for example "1 10".';return}
   srs=sanitizeSrs({goal:$('#s_goal').value,newPerDay:$('#s_new').value,revPerDay:$('#s_rev').value,steps,relearn:re,grad:$('#s_grad').value,easyIvl:$('#s_easy').value,ease:+$('#s_ease').value/100});
   await kvSet('srs',srs);
+  learnMode=$('#s_mode').value;try{localStorage.setItem('wg_lmode',learnMode)}catch(err){}
   $('#dSrs').close();toast('Study settings saved.');
 };
 $('#bSrsDef').onclick=()=>{srs={...SRS_DEF};kvSet('srs',srs);openSrs()};

@@ -1164,3 +1164,8 @@ Auf Holgers Wunsch („Mach einfach alles“) umgesetzt: Gliederungsfilter, eige
 ## 54. Today-Zähler klickbar, Datensatz Zellbiologie (2026-12-08)
 
 Auf Today sind die Zähler (new / learning / to review) und „study list“ jetzt Knöpfe; „open“ ist nur Text. Neuer Datensatz Cell Biology (Membran und Transport, Organellen, Zytoskelett, Verbindungen, Biomoleküle, Genexpression, Signalwege, Zellzyklus, Zelltod, Zelltypen, Methoden). Offen: fachliche Prüfung gegen ein Lehrbuch, Bilder über „Suggest images“.
+
+
+## 55. Einstellungen übersichtlicher, Lernart „Type the answer“ (2026-12-08)
+
+Einstellungsdialog in drei Gruppen mit Erklärung, dass die Abstände für Karten und Fragen gemeinsam gelten; Voreinstellungen; Feinwerte eingeklappt; Lernart auch im Dialog wählbar. Neue Lernart: Namen eintippen. Ideen offen: Lückentext, Wahr/Falsch, Paare zuordnen, Wegfolge ordnen, Rückrichtung (Funktion → Name als Karte), Bild beschriften.

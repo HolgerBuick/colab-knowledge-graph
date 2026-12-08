@@ -80,7 +80,7 @@ with sync_playwright() as pw:
     else: check('a review question appeared',False)
     # ---- learn modes: cards + questions, flashcards only, questions only
     pg.evaluate("Object.keys(P().cards).forEach(k=>delete P().cards[k]);saveProg();showLearn()"); pg.wait_for_selector('#lbox .fc')
-    check('mode menu offers three ways to learn',pg.locator('#lmode option').count()==3)
+    check('mode menu offers the ways to learn',pg.locator('#lmode option').count()==4)
     check('mix: a new card is a flashcard first',pg.evaluate("ls.step.mode")=='c')
     pg.click('[data-act=lflip]'); pg.click('[data-lrate="3"]')
     seen=[]
@@ -123,10 +123,10 @@ with sync_playwright() as pw:
     pt=pg.inner_text('#detail').lower(); check('progress shows learning/young/mature and lapses','young' in pt and 'mature' in pt and 'lapse' in pt,pt[:200])
     # ---- settings dialog
     pg.evaluate("openSrs()")
-    pg.fill('#s_new','7'); pg.fill('#s_steps','2 20'); pg.fill('#s_grad','2'); pg.click('#bSrs')
+    pg.click('.adv>summary'); pg.fill('#s_new','7'); pg.fill('#s_steps','2 20'); pg.fill('#s_grad','2'); pg.click('#bSrs')
     pg.wait_for_timeout(300)
     s=kv(pg,'srs'); check('settings saved',s and s['newPerDay']==7 and s['steps']==[2,20] and s['grad']==2,s)
-    pg.evaluate("openSrs()"); pg.fill('#s_steps','abc'); pg.click('#bSrs')
+    pg.evaluate("openSrs()"); pg.click('.adv>summary'); pg.fill('#s_steps','abc'); pg.click('#bSrs')
     check('invalid steps are rejected with a message','minutes' in pg.inner_text('#s_err'))
     pg.evaluate("document.querySelector('#dSrs').close()")
     kv(pg,'last'); pg.wait_for_timeout(500); pg.reload(); ready(pg)
