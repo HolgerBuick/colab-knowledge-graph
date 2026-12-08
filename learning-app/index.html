@@ -100,6 +100,8 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 #selbar{display:none;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--ac);background:var(--acl);font-size:14px}
 #pOutline.selmode #selbar{display:flex}#selbar span{flex:1;min-width:140px}#selbar button{min-height:36px;padding:2px 12px}
 #bSel.on{background:var(--ac);color:var(--acx)}
+.rt4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.rt4 button{min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;padding:4px 2px}
+.rt4 small{font-weight:400;color:var(--mut);font-size:12px}.rt4 .no{background:var(--bad);border-color:var(--badb)}.rt4 .yes{background:var(--ok);border-color:var(--okb)}
 .deck{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}.deck.cur{border-color:var(--ac)}
 .deck h3{margin:0 0 6px;font-size:17px}.deck .stats{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
 .bar{height:10px;border-radius:5px;background:var(--acl);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--okb)}
@@ -138,7 +140,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 
 <div id="toast" role="status"></div>
 <dialog id="dMenu"><h3>Menu</h3><div class="menu">
-  <button data-m="cards">🃏 Flashcards</button><button data-m="chk">🩺 Data check</button><button data-m="img" id="mImg">🖼 Offline images</button><button data-m="imgclear">🗑 Clear offline images</button><button data-m="prog">📈 Progress</button><button data-m="lib">📚 Library</button><button data-m="inst" id="mInst" style="display:none">📲 Install app</button><button data-m="cat">🌐 Dataset catalog</button><button data-m="data">📂 Import dataset</button><button data-m="prompt">✨ AI prompt generator</button><button data-m="exp">⬇ Export JSON</button><button data-m="copy">📋 Copy JSON</button><button data-m="link" id="mLink">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" style="display:none">✖ Unlink file</button>
+  <button data-m="cards">🃏 Flashcards</button><button data-m="srs">⚙ Study settings</button><button data-m="chk">🩺 Data check</button><button data-m="img" id="mImg">🖼 Offline images</button><button data-m="imgclear">🗑 Clear offline images</button><button data-m="prog">📈 Progress</button><button data-m="lib">📚 Library</button><button data-m="inst" id="mInst" style="display:none">📲 Install app</button><button data-m="cat">🌐 Dataset catalog</button><button data-m="data">📂 Import dataset</button><button data-m="prompt">✨ AI prompt generator</button><button data-m="exp">⬇ Export JSON</button><button data-m="copy">📋 Copy JSON</button><button data-m="link" id="mLink">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" style="display:none">✖ Unlink file</button>
   <button data-m="addN">＋ Add structure</button><button data-m="addE">＋ Add connection</button>
 </div><div class="row"><button data-close>Close</button></div></dialog>
 
@@ -167,6 +169,18 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
   <p id="instWhy" class="hint" style="margin-top:0">Installed, the app opens like a normal app, starts without internet, and keeps your datasets, progress and images on this device.</p>
   <div id="instSteps"></div>
   <div class="row"><button class="p" id="instNow" hidden>Install now</button><button data-close>Close</button></div></dialog>
+
+<dialog id="dSrs"><h3>Study settings</h3>
+  <p class="hint" style="margin-top:0">Spaced repetition as in Anki: new cards pass learning steps, then the gaps between reviews grow each time you answer Good. Again sends a card back to relearning.</p>
+  <label>New cards per day</label><input id="s_new" type="number" min="0" max="9999" inputmode="numeric">
+  <label>Maximum reviews per day</label><input id="s_rev" type="number" min="0" max="9999" inputmode="numeric">
+  <label>Learning steps in minutes (separated by spaces)</label><input id="s_steps" inputmode="text">
+  <label>Relearning steps in minutes (after a lapse)</label><input id="s_relearn" inputmode="text">
+  <label>Graduating interval (days, after the last step)</label><input id="s_grad" type="number" min="1" max="365" inputmode="numeric">
+  <label>Easy interval (days, answer Easy on a new card)</label><input id="s_easy" type="number" min="1" max="365" inputmode="numeric">
+  <label>Starting ease (percent)</label><input id="s_ease" type="number" min="130" max="400" inputmode="numeric">
+  <div id="s_err" style="color:var(--dng);margin-top:8px"></div>
+  <div class="row"><button class="p" id="bSrs">Save</button><button id="bSrsDef">Defaults</button><button data-close>Close</button></div></dialog>
 
 <dialog id="dCat"><h3>Dataset catalog</h3><div id="catList"><p class="hint">Loading…</p></div><div class="row"><button data-close>Close</button></div></dialog>
 
@@ -248,6 +262,15 @@ async function kvAll(){
   return new Promise((res,rej)=>{const out={},c=d.transaction('kv').objectStore('kv').openCursor();c.onsuccess=()=>{const cur=c.result;if(cur){out[cur.key]=cur.value;cur.continue()}else res(out)};c.onerror=()=>rej(c.error)});
 }
 const kvGet=async k=>{try{const d=await kvOpen();return await new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result??null);q.onerror=()=>rej(q.error)})}catch(e){return null}};
+function sanitizeSrs(o){
+  const s={...SRS_DEF},n=(v,lo,hi,d)=>Number.isFinite(+v)&&+v>=lo&&+v<=hi?+v:d,list=(a,d)=>Array.isArray(a)&&a.length&&a.every(x=>Number.isFinite(+x)&&+x>0&&+x<=1440)?a.map(Number):d;
+  if(o&&typeof o==='object'){
+    s.newPerDay=Math.round(n(o.newPerDay,0,9999,s.newPerDay));s.revPerDay=Math.round(n(o.revPerDay,0,9999,s.revPerDay));
+    s.steps=list(o.steps,s.steps);s.relearn=list(o.relearn,s.relearn);
+    s.grad=Math.round(n(o.grad,1,365,s.grad));s.easyIvl=Math.round(n(o.easyIvl,1,365,s.easyIvl));s.ease=n(o.ease,1.3,4,s.ease);
+  }
+  return s;
+}
 async function initStore(){
   let all=null;
   try{all=await kvAll()}catch(e){kvMode='ls'}
@@ -270,6 +293,7 @@ async function initStore(){
   lib={};
   for(const k of Object.keys(all))if(k.startsWith('g:')&&all[k]&&all[k].data&&Array.isArray(all[k].data.nodes))lib[k.slice(2)]=all[k];
   prog=all.prog||{};last=all.last||'';lastExport=all.lastExport||0;
+  srs=sanitizeSrs(all.srs);
   firstUse=all.firstUse||Date.now();if(!all.firstUse)await kvSet('firstUse',firstUse);
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 }
@@ -626,7 +650,76 @@ window.addEventListener('online',()=>prefetchImages());
 let prog={};
 const saveProg=()=>kvSet('prog',prog);
 const P=()=>{const o=(prog[curTitle]??={});o.cards??={};o.quiz??={right:0,total:0};return o};
-const DAY=864e5,GAP=[0,0,1,3,7,21]; /* days until a card is due again, by box 1..5 */
+/* ---- Spaced repetition (the scheme used by Anki): new cards go through learning steps, then review intervals grow by an
+   ease factor; a forgotten card lapses into relearning. Ratings: 1 Again, 2 Hard, 3 Good, 4 Easy. ---- */
+const DAY=864e5,MIN=6e4;
+const SRS_DEF={newPerDay:20,revPerDay:200,steps:[1,10],relearn:[10],grad:1,easyIvl:4,ease:2.5,easyBonus:1.3,hardMul:1.2,lapseMul:0,minEase:1.3,maxIvl:3650,aheadMin:20};
+let srs={...SRS_DEF},FUZZ=true;
+/* the study day starts at 4 am, so a late evening session still counts for the same day */
+const dayStart=()=>{const d=new Date(Date.now()-4*36e5);d.setHours(0,0,0,0);return d.getTime()+4*36e5};
+const dueDay=ivl=>dayStart()+DAY*Math.max(1,ivl);
+const fuzz=n=>{if(!FUZZ||n<3)return n;const r=n<7?.15:n<30?.08:.05,d=Math.max(1,Math.round(n*r));return n-d+Math.floor(Math.random()*(2*d+1))};
+/* cards saved by the earlier Leitner version (b, due, seen) are converted on first use */
+function normCard(c){
+  if(!c)return{st:'new',step:0,ivl:0,ease:srs.ease,lapses:0,due:0,seen:0,b:0};
+  if(c.st)return c;
+  const b=c.b|0;
+  if(b<=1)return{st:'learn',step:0,ivl:0,ease:srs.ease,lapses:0,due:c.due||0,seen:c.seen|0,b:1};
+  return{st:'review',step:0,ivl:[0,0,1,3,7,21][Math.min(5,b)],ease:srs.ease,lapses:0,due:c.due||0,seen:c.seen|0,b};
+}
+/* a rough maturity (0 new, 1 learning, 2 to 5 growing review intervals) for old files */
+const boxOf=c=>c.st==='new'?0:c.st!=='review'?1:c.ivl>=21?5:c.ivl>=7?4:c.ivl>=3?3:2;
+function schedule(card,r,now=Date.now()){
+  const c={...normCard(card)},S=srs,mins=m=>now+Math.round(m*MIN);
+  c.seen=(c.seen|0)+1;
+  if(c.st==='new'||c.st==='learn'||c.st==='relearn'){
+    const re=c.st==='relearn',steps=re?S.relearn:S.steps;
+    if(c.st==='new'){c.st='learn';c.step=0}
+    const grad=ivl=>{c.st='review';c.ivl=Math.min(S.maxIvl,Math.max(1,ivl));c.step=0;c.due=dueDay(c.ivl)};
+    if(r===1){c.step=0;c.due=mins(steps[0])}
+    else if(r===2){const m=(c.step===0&&steps.length>1)?(steps[0]+steps[1])/2:steps[Math.min(c.step,steps.length-1)];c.due=mins(m)}
+    else if(r===3){if(c.step+1>=steps.length)grad(re?c.ivl:S.grad);else{c.step++;c.due=mins(steps[c.step])}}
+    else grad(re?c.ivl+1:S.easyIvl);
+  }else{
+    const ivl=c.ivl;
+    if(r===1){c.lapses=(c.lapses|0)+1;c.ease=Math.max(S.minEase,c.ease-.2);c.st='relearn';c.step=0;c.ivl=Math.max(1,Math.round(ivl*S.lapseMul));c.due=mins(S.relearn[0])}
+    else{
+      const hard=Math.max(ivl+1,Math.round(ivl*S.hardMul)),good=Math.max(hard+1,Math.round(ivl*c.ease)),easy=Math.max(good+1,Math.round(ivl*c.ease*S.easyBonus));
+      const n=Math.min(S.maxIvl,fuzz(r===2?hard:r===3?good:easy));
+      if(r===2)c.ease=Math.max(S.minEase,c.ease-.15);
+      if(r===4)c.ease+=.15;
+      c.ivl=n;c.due=dueDay(n);
+    }
+  }
+  c.b=boxOf(c);return c;
+}
+/* label for the time until the next showing, as on the Anki buttons: 1m, 10m, 1d, 4d, 2.5mo */
+function ivlLabel(c,now){
+  if(c.st==='review'){const d=c.ivl;return d<30?d+'d':d<365?(Math.round(d/3)/10)+'mo':(Math.round(d/36.5)/10)+'y'}
+  const m=Math.max(1,Math.round((c.due-now)/MIN));return m<60?m+'m':Math.round(m/60)+'h';
+}
+function previewLabels(stored){
+  const now=Date.now(),f=FUZZ;FUZZ=false;
+  try{return [1,2,3,4].map(r=>ivlLabel(schedule(stored,r,now),now))}finally{FUZZ=f}
+}
+/* how many new cards and reviews are still allowed today (limits are per dataset) */
+function dayRec(p){const k=new Date(dayStart()).toDateString();if(!p.day||p.day.k!==k)p.day={k,n:0,r:0,xn:0};return p.day}
+function quota(title){
+  const p=prog[title],k=new Date(dayStart()).toDateString(),d=p&&p.day&&p.day.k===k?p.day:{n:0,r:0,xn:0};
+  return{new:Math.max(0,srs.newPerDay+(d.xn|0)-(d.n|0)),rev:Math.max(0,srs.revPerDay-(d.r|0))};
+}
+/* sorts the cards of a scope into learning cards due soon, due reviews and new cards, within today's limits */
+function buildQueue(all,cap=20){
+  const now=Date.now(),pc=P().cards,q=quota(curTitle),learn=[],rev=[],fresh=[];
+  all.forEach(c=>{
+    const s=pc[c.key],n=s?normCard(s):null;
+    if(!n||n.st==='new')fresh.push(c);
+    else if(n.st==='review'){if(n.due<=now)rev.push(c)}
+    else if(n.due<=now+srs.aheadMin*MIN)learn.push(c);
+  });
+  const r=shuffle(rev).slice(0,q.rev),f=shuffle(fresh).slice(0,q.new),pool=[...learn,...r,...f];
+  return{queue:shuffle(pool).slice(0,cap),due:pool.length,cappedNew:fresh.length>f.length,cappedRev:rev.length>r.length};
+}
 /* the study list: structures the user picked to learn (per dataset, saved with the progress) */
 let selMode=false;
 const hasList=title=>{const s=prog[title]&&prog[title].study;return !!(s&&Array.isArray(s.ids)&&s.ids.length)};
@@ -702,10 +795,8 @@ function showCards(){
   lastDetail={k:'f'};pushView(lastDetail);
 }
 function startCards(){
-  const all=cardList(cardScopeNow()),now=Date.now(),pc=P().cards;
-  const due=all.filter(c=>!pc[c.key]||pc[c.key].due<=now);
-  const queue=[...shuffle(due.filter(c=>pc[c.key])),...shuffle(due.filter(c=>!pc[c.key]))].slice(0,20);
-  cs={queue,total:queue.length,known:0,shown:false,all:all.length,due:due.length};
+  const all=cardList(cardScopeNow()),b=buildQueue(all);
+  cs={queue:b.queue,total:b.queue.length,known:0,shown:false,all:all.length,due:b.due};
   drawCard();
 }
 function drawCard(){
@@ -715,38 +806,50 @@ function drawCard(){
   const head=`<div class="qh"><span class="hint">${cs.all} cards · ${cs.due} due</span><select id="cscope" aria-label="Flashcard scope">${o.map(([k,t])=>`<option value="${k}"${k===sc?' selected':''}>${t}</option>`).join('')}</select></div>`;
   if(!cs.all){box.innerHTML=head+'<p class="hint">No cards in this scope yet. Cards need a function, etymology, substructures or connections.</p>';return}
   if(!cs.queue.length){
-    box.innerHTML=head+`<div class="fc"><h2>${cs.total?'Session complete ✓':'Nothing due ✓'}</h2><p class="hint">${cs.total?`You reviewed ${cs.total} card${cs.total>1?'s':''}.`:'All cards in this scope are scheduled for later.'} Cards you know return after longer breaks.</p><div class="row"><button class="p" data-act="crestart">Study again</button><button data-act="cprog">📈 Progress</button></div></div>`;
+    box.innerHTML=head+`<div class="fc"><h2>${cs.total?'Session complete ✓':'Nothing due ✓'}</h2><p class="hint">${cs.total?`You reviewed ${cs.total} card${cs.total>1?'s':''}.`:'No more cards are due today in this scope.'} Cards you know return after longer breaks.</p><div class="row"><button class="p" data-act="crestart">Study again</button><button data-act="cprog">📈 Progress</button></div></div>`;
     return;
   }
   const c=cs.queue[0];
   box.innerHTML=head+`<div class="fc">${cardFront(c)}${cs.shown?`<div class="fb">${cardBack(c)}</div>`:''}</div>`+
-    (cs.shown?`<div class="rt"><button class="no" data-act="cbad">✗ Didn't know</button><button class="yes" data-act="cgood">✓ Knew it</button></div>`
-             :`<div class="rt"><button class="p" data-act="cflip">Show answer</button></div>`)+
+    (cs.shown?rateBar(c,'data-crate'):`<div class="rt"><button class="p" data-act="cflip">Show answer</button></div>`)+
     `<p class="hint" style="text-align:center">${cs.queue.length} left in this session</p>`;
 }
-/* one place that moves a card between Leitner boxes (used by flashcards and by the learn session) */
-function gradeCard(c,ok){
-  const pc=P().cards,s=pc[c.key]||{b:0,due:0,seen:0};
-  s.seen++;s.b=ok?(s.b===0?2:Math.min(5,s.b+1)):1;s.due=Date.now()+GAP[s.b]*DAY;
-  pc[c.key]=s;saveProg();
+/* the four answer buttons, each with the time until the card comes back */
+function rateBar(c,attr){
+  const pv=previewLabels(P().cards[c.key]);
+  const b=(r,tx,cls)=>`<button class="${cls}" ${attr}="${r}"><span>${tx}</span><small>${pv[r-1]}</small></button>`;
+  return `<div class="rt4">${b(1,'Again','no')}${b(2,'Hard','')}${b(3,'Good','yes')}${b(4,'Easy','')}</div>`;
 }
-function rateCard(ok){
+/* the one place that moves a card through the schedule (flashcards and the learn session); r = 1 Again, 2 Hard, 3 Good, 4 Easy */
+function gradeCard(c,r){
+  if(r===true)r=3;else if(r===false)r=1;
+  const p=P(),old=normCard(p.cards[c.key]),nu=schedule(old,r),d=dayRec(p);
+  if(old.st==='new')d.n++;else if(old.st==='review')d.r++;
+  p.cards[c.key]=nu;saveProg();return nu;
+}
+const inLearning=c=>c.st==='learn'||c.st==='relearn';
+function rateCard(r){
   if(!cs||!cs.queue.length)return;
-  const c=cs.queue.shift();gradeCard(c,ok);
-  if(!ok)cs.queue.push(c);else cs.known++;
+  const c=cs.queue.shift(),nu=gradeCard(c,r);
+  if(inLearning(nu))cs.queue.splice(Math.min(3,cs.queue.length),0,c);else cs.known++;
   cs.shown=false;drawCard();
 }
 function showProgress(){
   selE=null;ed=null;
-  const all=cardList('all'),pc=P().cards,now=Date.now(),qz=P().quiz;
-  const cnt=[0,0,0,0,0,0];let due=0;
-  all.forEach(c=>{const s=pc[c.key];cnt[s?s.b:0]++;if(!s||s.due<=now)due++});
-  const lbl=['New','Box 1 · learning','Box 2','Box 3','Box 4','Box 5 · mastered'],max=Math.max(1,...cnt);
+  const all=cardList('all'),pc=P().cards,qz=P().quiz,di=deckInfo(curTitle);
+  const cnt=[0,0,0,0];let lapses=0,es=0,en=0;
+  all.forEach(c=>{
+    const n=normCard(pc[c.key]);
+    if(n.st==='new')cnt[0]++;else if(n.st!=='review')cnt[1]++;else{cnt[n.ivl>=21?3:2]++;es+=n.ease;en++}
+    lapses+=n.lapses|0;
+  });
+  const lbl=['New','Learning','Young (under 21 days)','Mature (21 days or more)'],max=Math.max(1,...cnt);
   $('#crumbs').textContent='Progress';
-  $('#detail').innerHTML=`<h2>Progress</h2><p class="hint">${esc(curTitle)}: ${all.length} flashcards, ${due} due now.</p>`+
-    `<div class="sec"><b>Flashcards</b>${cnt.map((n,i)=>`<div class="pb"><span>${lbl[i]}</span><i style="width:${Math.round(n/max*60)}%"></i><em>${n}</em></div>`).join('')}</div>`+
+  $('#detail').innerHTML=`<h2>Progress</h2><p class="hint">${esc(curTitle)}: ${all.length} flashcards, ${di.due} due today (${di.fresh} new, ${di.learning} learning, ${di.review} to review).</p>`+
+    `<div class="sec"><b>Flashcards</b>${cnt.map((n,i)=>`<div class="pb"><span>${lbl[i]}</span><i style="width:${Math.round(n/max*60)}%"></i><em>${n}</em></div>`).join('')}`+
+    `<span class="hint">${lapses} lapse${lapses===1?'':'s'}${en?' · average ease '+Math.round(es/en*100)+'%':''}</span></div>`+
     `<div class="sec"><b>Quiz</b>${qz.total?`${qz.right} of ${qz.total} answers correct (${Math.round(qz.right/qz.total*100)}%)`:'<span class="hint">No quiz answers yet.</span>'}</div>`+
-    `<div class="row"><button class="p" data-act="cstart">🃏 Study flashcards</button><button class="d" data-act="preset">Reset progress</button></div>`+
+    `<div class="row"><button class="p" data-act="cstart">🃏 Study flashcards</button><button data-m="srs">⚙ Study settings</button><button class="d" data-act="preset">Reset progress</button></div>`+
     `<div class="sec"><b>Backup</b><span class="hint">Progress lives on this device only. Export it to keep it safe or to move it to another device.</span><div class="row"><button data-act="pexp">⬇ Export progress</button><button data-act="pcopy">📋 Copy</button><button data-act="pimp">⬆ Import</button></div></div>`;
   goTab('d');$('#pDetail').scrollTop=0;
   lastDetail={k:'p'};pushView(lastDetail);
@@ -770,10 +873,17 @@ function deckInfo(title){
     const s=new Set(prog[title].study.ids),ok=new Set(g.edges.filter(e=>s.has(e.from)&&s.has(e.to)).map(e=>'e:'+e.id));
     keys=keys.filter(k=>k[0]==='n'?s.has(k.slice(2)):ok.has(k));
   }
-  const pc=(prog[title]&&prog[title].cards)||{},now=Date.now();
-  let due=0,fresh=0,mastered=0,next=Infinity;
-  keys.forEach(k=>{const s=pc[k];if(!s){fresh++;due++}else{if(s.due<=now)due++;else next=Math.min(next,s.due);if(s.b>=5)mastered++}});
-  return {title,total:keys.length,due,fresh,review:due-fresh,mastered,learned:keys.length-fresh,next,listed};
+  const pc=(prog[title]&&prog[title].cards)||{},now=Date.now(),qt=quota(title);
+  let fresh=0,learn=0,rev=0,mature=0,started=0,next=Infinity;
+  keys.forEach(k=>{
+    const s=pc[k],n=s?normCard(s):null;
+    if(!n||n.st==='new'){fresh++;return}
+    started++;
+    if(n.st==='review'){if(n.ivl>=21)mature++;if(n.due<=now)rev++;else next=Math.min(next,n.due)}
+    else if(n.due<=now+srs.aheadMin*MIN)learn++;else next=Math.min(next,n.due);
+  });
+  const f=Math.min(fresh,qt.new),r=Math.min(rev,qt.rev),due=learn+r+f;
+  return {title,total:keys.length,due,fresh:f,learning:learn,review:r,mastered:mature,learned:started,next,listed,capped:fresh>f||rev>r};
 }
 const inWords=ms=>{const h=Math.round(ms/36e5);return h<1?'less than an hour':h<24?'about '+h+' hour'+(h>1?'s':''):'about '+Math.round(h/24)+' day'+(h>=36?'s':'')};
 function showToday(){
@@ -783,9 +893,9 @@ function showToday(){
   $('#crumbs').textContent='Today';
   $('#detail').innerHTML='<h2>Today</h2><p class="hint">'+(totalDue?totalDue+' card'+(totalDue>1?'s':'')+' to study'+(infos.length>1?' in '+infos.length+' datasets':''):'Nothing due. Come back later, or browse and explore.')+'</p>'+
     infos.map(i=>`<div class="deck${i.title===curTitle?' cur':''}"><h3>${esc(i.title)}${i.title===curTitle?' <span class="tag">open</span>':''}${i.listed?' <span class="tag">study list</span>':''}</h3>`+
-      `<div class="stats">${i.due?`<span class="tag">${i.review} to review</span><span class="tag">${i.fresh} new</span>`:'<span class="tag">All caught up ✓</span>'}</div>`+
-      `<div class="bar" title="${i.mastered} of ${i.total} cards mastered"><i style="width:${i.total?Math.round(i.mastered/i.total*100):0}%"></i></div>`+
-      `<span class="hint">${i.learned} of ${i.total} cards started · ${i.mastered} mastered${!i.due&&i.next<Infinity?' · next card in '+inWords(i.next-Date.now()):''}</span>`+
+      `<div class="stats">${i.due?`<span class="tag">${i.fresh} new</span><span class="tag">${i.learning} learning</span><span class="tag">${i.review} to review</span>`:`<span class="tag">${i.capped?'Daily limit reached ✓':'All caught up ✓'}</span>`}</div>`+
+      `<div class="bar" title="${i.mastered} of ${i.total} cards mature"><i style="width:${i.total?Math.round(i.mastered/i.total*100):0}%"></i></div>`+
+      `<span class="hint">${i.learned} of ${i.total} cards started · ${i.mastered} mature${!i.due&&i.next<Infinity?' · next card in '+inWords(i.next-Date.now()):''}</span>`+
       `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Learn${i.due?' ('+Math.min(i.due,20)+')':''}</button><button data-open="${esc(i.title)}">☰ Browse</button></div></div>`).join('')+
     (infos.length?'':'<p class="hint">No datasets yet.</p>')+
     `<div class="row"><button data-act="cprog">📈 Progress</button><button data-m="lib">📚 Library</button><button data-m="cat">🌐 Dataset catalog</button></div>`;
@@ -811,17 +921,15 @@ function showLearn(){
   startLearn();goTab('l');$('#pDetail').scrollTop=0;
   lastDetail={k:'l'};pushView(lastDetail);
 }
-/* One session: up to 20 due cards. Cards you have seen before come as a question, new cards and retries as a flashcard. */
+/* One session: up to 20 due cards. Cards in review come as a question; new and learning cards as a flashcard. */
 function startLearn(){
-  const all=cardList(cardScopeNow()),now=Date.now(),pc=P().cards;
-  const due=all.filter(c=>!pc[c.key]||pc[c.key].due<=now);
-  const rev=shuffle(due.filter(c=>pc[c.key])).slice(0,14),fresh=shuffle(due.filter(c=>!pc[c.key])).slice(0,20-Math.min(14,due.filter(c=>pc[c.key]).length));
-  const queue=shuffle([...rev,...fresh]).map(c=>({...c,tries:0,retry:false}));
-  ls={queue,total:queue.length,done:0,firstTry:0,all:all.length,due:due.length,step:null,missed:new Map()};
+  const all=cardList(cardScopeNow()),b=buildQueue(all);
+  const queue=b.queue.map(c=>({...c,tries:0,retry:false,again:false}));
+  ls={queue,total:queue.length,done:0,firstTry:0,all:all.length,due:b.due,cappedNew:b.cappedNew,step:null,missed:new Map()};
   drawLearn();
 }
 function learnStep(){
-  const c=ls.queue[0],q=(!c.retry&&P().cards[c.key])?questionFor(c):null;
+  const c=ls.queue[0],s=P().cards[c.key],q=(!c.retry&&s&&normCard(s).st==='review')?questionFor(c):null;
   if(q){const opts=shuffle([q.correct,...q.w]);ls.step={mode:'q',q,opts,ok:opts.indexOf(q.correct),picked:-1}}
   else ls.step={mode:'c',shown:false};
 }
@@ -832,34 +940,53 @@ function drawLearn(){
   const head=`<div class="qh"><span class="hint">${esc(curTitle)} · ${ls.due} due</span><select id="lscope" aria-label="Learn scope">${o.map(([k,t])=>`<option value="${k}"${k===sc?' selected':''}>${t}</option>`).join('')}</select></div>`;
   if(!ls.all){box.innerHTML=head+'<p class="hint">No cards in this scope yet.</p>';return}
   if(!ls.queue.length){
-    box.innerHTML=head+`<div class="fc"><h2>${ls.total?'Session complete ✓':'Nothing due ✓'}</h2><p>${ls.total?`${ls.done} card${ls.done>1?'s':''} studied, ${ls.firstTry} right the first time.`:'All cards in this scope are scheduled for later.'}</p><p class="hint">Cards you know return after longer breaks; missed cards come back sooner.</p>${ls.missed.size?'<div class="sec"><b>Look these up</b>'+[...ls.missed.values()].map(c=>c.kind==='n'?link(c.id,nm(c.id)):elink(c.id,E[c.id]?E[c.id].name:c.id)).join(' · ')+'</div>':''}<div class="row">${ls.due>ls.total?'<button class="p" data-act="lagain">Study more</button>':''}<button data-act="today">🏠 Today</button><button data-act="cprog">📈 Progress</button></div></div>`;
+    box.innerHTML=head+`<div class="fc"><h2>${ls.total?'Session complete ✓':'Nothing due ✓'}</h2><p>${ls.total?`${ls.done} card${ls.done>1?'s':''} studied, ${ls.firstTry} right the first time.`:'No more cards are due today in this scope.'}</p><p class="hint">Cards you know return after longer breaks; missed cards come back sooner.</p>${ls.missed.size?'<div class="sec"><b>Look these up</b>'+[...ls.missed.values()].map(c=>c.kind==='n'?link(c.id,nm(c.id)):elink(c.id,E[c.id]?E[c.id].name:c.id)).join(' · ')+'</div>':''}<div class="row">${ls.due>ls.total?'<button class="p" data-act="lagain">Study more</button>':''}${ls.cappedNew?'<button data-act="morenew">＋ 20 more new cards today</button>':''}<button data-act="today">🏠 Today</button><button data-act="cprog">📈 Progress</button></div></div>`;
     return;
   }
   if(!ls.step)learnStep();
   const c=ls.queue[0],st=ls.step,bar=`<div class="lp"><i style="width:${Math.round(ls.done/ls.total*100)}%"></i></div><p class="hint" style="margin:0">${ls.done} of ${ls.total} done</p>`;
   if(st.mode==='q'){
-    const ans=st.picked>=0;
+    const ans=st.picked>=0,right=st.picked===st.ok;
+    let after='';
+    if(ans){
+      const pv=previewLabels(P().cards[c.key]);
+      after=`<div class="fdb ${right?'ok':'no'}"><b>${right?'✓ Correct':'✗ Not quite'}</b>${cardBack(c)}</div>`+
+        (right?`<div class="rt4"><button data-lrate="2"><span>Hard</span><small>${pv[1]}</small></button><button class="yes" data-lrate="3"><span>Good</span><small>${pv[2]}</small></button><button data-lrate="4"><span>Easy</span><small>${pv[3]}</small></button></div><div class="rt"><button data-act="lshow">📍 In outline</button></div>`
+               :`<div class="rt"><button data-act="lshow">📍 In outline</button><button class="p" data-act="lnext">Next ➔</button></div>`);
+    }
     box.innerHTML=head+bar+`<div class="fc"><p style="margin-top:0">${st.q.q}</p>`+
-      st.opts.map((x,i)=>`<button class="qo${ans?(i===st.ok?' ok':(i===st.picked?' no':'')):''}" data-lopt="${i}"${ans?' disabled':''}>${esc(x)}</button>`).join('')+
-      (ans?`<div class="fdb ${st.picked===st.ok?'ok':'no'}"><b>${st.picked===st.ok?'✓ Correct':'✗ Not quite'}</b>${cardBack(c)}</div><div class="rt"><button data-act="lshow">📍 In outline</button><button class="p" data-act="lnext">Next ➔</button></div>`:'')+`</div>`;
+      st.opts.map((x,i)=>`<button class="qo${ans?(i===st.ok?' ok':(i===st.picked?' no':'')):''}" data-lopt="${i}"${ans?' disabled':''}>${esc(x)}</button>`).join('')+after+`</div>`;
   }else{
     box.innerHTML=head+bar+`<div class="fc">${cardFront(c)}${st.shown?`<div class="fb">${cardBack(c)}</div>`:''}</div>`+
-      (st.shown?`<div class="rt"><button class="no" data-act="lbad">✗ Didn't know</button><button class="yes" data-act="lgood">✓ Knew it</button></div><div class="rt"><button data-act="lshow">📍 Show in outline</button></div>`:`<div class="rt"><button class="p" data-act="lflip">Show answer</button></div>`);
+      (st.shown?rateBar(c,'data-lrate')+`<div class="rt"><button data-act="lshow">📍 Show in outline</button></div>`:`<div class="rt"><button class="p" data-act="lflip">Show answer</button></div>`);
   }
 }
+/* a wrong answer counts as Again at once; a right one waits for Hard / Good / Easy */
 function learnAnswer(btn){
   if(!ls||!ls.queue.length||!ls.step||ls.step.mode!=='q'||ls.step.picked>=0)return;
   const st=ls.step,i=+btn.dataset.lopt,ok=i===st.ok,c=ls.queue[0];
   st.picked=i;
   {const pq=P().quiz;pq.total++;if(ok)pq.right++}
-  gradeCard(c,ok);               /* saves card and quiz progress together */
-  c.graded=true;drawLearn();
+  if(!ok){c.nu=gradeCard(c,1)}else saveProg();
+  drawLearn();
 }
-/* finish the current card: ok = it counts as done; otherwise it goes to the back of the queue as a flashcard */
-function learnNext(ok){
-  const c=ls.queue.shift();
-  if(ok){ls.done++;if(c.tries===0)ls.firstTry++}
-  else{c.tries++;c.retry=true;c.graded=false;ls.queue.push(c);ls.missed.set(c.key,c)}
+function learnRate(r){
+  if(!ls||!ls.queue.length||!ls.step)return;
+  const c=ls.queue[0];
+  if(ls.step.mode==='q'&&ls.step.picked<0)return;
+  if(ls.step.mode==='c'&&!ls.step.shown)return;
+  learnAdvance(c,gradeCard(c,r),r);
+}
+function learnNext(){   /* after a wrong answer: the card was already graded Again */
+  const c=ls.queue[0];if(!c||!c.nu)return;
+  const nu=c.nu;c.nu=null;learnAdvance(c,nu,1);
+}
+/* a card leaves the queue once it is back in review; cards in (re)learning come again after a few others */
+function learnAdvance(c,nu,r){
+  ls.queue.shift();
+  if(r===1){c.again=true;ls.missed.set(c.key,c)}
+  if(inLearning(nu)){c.retry=true;c.tries++;ls.queue.splice(Math.min(3,ls.queue.length),0,c)}
+  else{ls.done++;if(!c.again)ls.firstTry++}
   ls.step=null;drawLearn();
 }
 document.addEventListener('change',e=>{
@@ -929,7 +1056,7 @@ const ACT={
   'save-n':saveNode,'save-e':saveEdge,'del-n':delNode,'del-e':delEdge,
   cancel:()=>{ed=null;selE?showEdge(selE):selId?showNode(selId):clearDetail()},
   next:nextQ,sug:openSug,
-  cflip:()=>{if(cs){cs.shown=true;drawCard()}},cgood:()=>rateCard(true),cbad:()=>rateCard(false),
+  cflip:()=>{if(cs){cs.shown=true;drawCard()}},
   'learn-here':()=>{if(!selId)return;cardScope='branch';try{localStorage.setItem('wg_cscope','branch')}catch(e){}showLearn()},
   'study-toggle':()=>{if(!selId)return;const on=toggleBranch(selId);toast(on?'Added to your study list.':'Removed from your study list.');renderTree();showNode(selId)},
   selall:()=>{saveStudy(new Set(data.nodes.map(n=>n.id)));renderTree();selUpdate()},
@@ -942,9 +1069,8 @@ const ACT={
   lshow:()=>{if(!ls||!ls.queue.length)return;const c=ls.queue[0];c.kind==='n'?selectNode(c.id):showEdge(c.id)},
   crestart:()=>startCards(),cstart:showCards,cprog:showProgress,today:showToday,lagain:()=>startLearn(),
   lflip:()=>{if(ls&&ls.step&&ls.step.mode==='c'){ls.step.shown=true;drawLearn()}},
-  lgood:()=>{if(!ls||!ls.queue.length||!ls.step||ls.step.mode!=='c')return;gradeCard(ls.queue[0],true);learnNext(true)},
-  lbad:()=>{if(!ls||!ls.queue.length||!ls.step||ls.step.mode!=='c')return;gradeCard(ls.queue[0],false);learnNext(false)},
-  lnext:()=>{if(ls&&ls.queue.length&&ls.step&&ls.step.mode==='q'&&ls.step.picked>=0)learnNext(ls.step.picked===ls.step.ok)},
+  lnext:()=>{if(ls&&ls.queue.length&&ls.step&&ls.step.mode==='q'&&ls.step.picked>=0&&ls.step.picked!==ls.step.ok)learnNext()},
+  morenew:()=>{dayRec(P()).xn+=20;saveProg();startLearn()},
   pexp:exportProgress,pcopy:copyProgress,pimp:()=>{$('#perr').textContent='';$('#dProg').showModal()},
   preset:async()=>{if(await ask('Reset all flashcard and quiz progress for "'+curTitle+'"?','Reset')){delete prog[curTitle];saveProg();showProgress()}}
 };
@@ -1072,9 +1198,11 @@ function mergeProgress(inc){
     if(!o||typeof o!=='object')continue;
     const cur=(prog[title]??={});cur.cards??={};cur.quiz??={right:0,total:0};
     for(const [k,c] of Object.entries(o.cards||{})){
-      if(!c||!Number.isFinite(c.b)||!Number.isFinite(c.due))continue;
+      if(!c||!Number.isFinite(c.due)||!(Number.isFinite(c.b)||['learn','relearn','review'].includes(c.st)))continue;
       const old=cur.cards[k];
-      if(!old||(c.seen|0)>(old.seen|0)){cur.cards[k]={b:Math.min(5,Math.max(1,c.b|0)),due:c.due,seen:c.seen|0};cards++}
+      if(!old||(c.seen|0)>(old.seen|0)){
+        const n=normCard(c.st?c:{b:Math.min(5,Math.max(1,c.b|0)),due:c.due,seen:c.seen|0});
+        cur.cards[k]={st:n.st,step:n.step|0,ivl:Math.max(0,+n.ivl||0),ease:Math.min(5,Math.max(1.3,+n.ease||srs.ease)),lapses:n.lapses|0,due:c.due,seen:c.seen|0,b:boxOf(n)};cards++}
     }
     if(o.study&&Array.isArray(o.study.ids)&&!hasList(title))cur.study={ids:o.study.ids.filter(i=>typeof i==='string')};
     const q=o.quiz;
@@ -1236,11 +1364,27 @@ $('#instNow').onclick=async()=>{
   const e=instEvt;instEvt=null;$('#instNow').hidden=true;
   try{await e.prompt();const c=await e.userChoice;if(c&&c.outcome==='accepted'){dlg.inst.close()}}catch(err){}
 };
+/* ---------- Study settings ---------- */
+function openSrs(){
+  $('#s_new').value=srs.newPerDay;$('#s_rev').value=srs.revPerDay;$('#s_steps').value=srs.steps.join(' ');$('#s_relearn').value=srs.relearn.join(' ');
+  $('#s_grad').value=srs.grad;$('#s_easy').value=srs.easyIvl;$('#s_ease').value=Math.round(srs.ease*100);$('#s_err').textContent='';
+  $('#dSrs').showModal();
+}
+const parseSteps=s=>s.trim().split(/[\s,]+/).filter(Boolean).map(Number);
+$('#bSrs').onclick=async()=>{
+  const steps=parseSteps($('#s_steps').value),re=parseSteps($('#s_relearn').value);
+  const bad=a=>!a.length||a.some(x=>!(x>0&&x<=1440));
+  if(bad(steps)||bad(re)){$('#s_err').textContent='Steps must be one or more numbers of minutes between 1 and 1440, for example "1 10".';return}
+  srs=sanitizeSrs({newPerDay:$('#s_new').value,revPerDay:$('#s_rev').value,steps,relearn:re,grad:$('#s_grad').value,easyIvl:$('#s_easy').value,ease:+$('#s_ease').value/100});
+  await kvSet('srs',srs);
+  $('#dSrs').close();toast('Study settings saved.');
+};
+$('#bSrsDef').onclick=()=>{srs={...SRS_DEF};kvSet('srs',srs);openSrs()};
 /* nothing to work on until a dataset is open */
 const need=fn=>(...a)=>{if(!curTitle){toast('Import a dataset first (☰ → Import dataset).');return}return fn(...a)};
 const MENU={
   lib:openLib,
-  cat:openCatalog,inst:showInstall,
+  cat:openCatalog,inst:showInstall,srs:openSrs,
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();dlg.prompt.showModal()},
   cards:need(showCards),chk:need(showCheck),prog:need(showProgress),img:need(()=>prefetchImages(true)),
@@ -1285,6 +1429,8 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-sug]'))return pickSug(+x.dataset.sug);
   if(x=t.closest('[data-opt]'))return answer(x);
   if(x=t.closest('[data-lopt]'))return learnAnswer(x);
+  if(x=t.closest('[data-lrate]'))return learnRate(+x.dataset.lrate);
+  if(x=t.closest('[data-crate]'))return rateCard(+x.dataset.crate);
   if(x=t.closest('[data-learn]'))return openDeck(x.dataset.learn,true);
   if(x=t.closest('[data-open]'))return openDeck(x.dataset.open,false);
   if(x=t.closest('[data-act]'))return ACT[x.dataset.act]?.();

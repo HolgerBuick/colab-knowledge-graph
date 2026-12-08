@@ -57,7 +57,7 @@ with sync_playwright() as pw:
     pg.click('[data-tab=o]'); pg.click('#bCards')
     n=0
     while pg.query_selector('[data-act=cflip]') and n<30:
-        pg.click('[data-act=cflip]'); pg.click('[data-act=cgood]'); n+=1
+        pg.click('[data-act=cflip]'); pg.click('[data-crate="3"]'); n+=1
     check('flashcards run through with open references',pg.query_selector('[data-act=crestart]') is not None,n)
     exported=pg.evaluate("JSON.stringify(data)")
     check('export keeps the open connection','heart_ext' in exported)
@@ -98,7 +98,7 @@ with sync_playwright() as pw:
     ctx,pg,logs=fresh(b); pg.goto(URL); ready(pg); fixture(pg)
     pg.click('[data-tab=o]'); pg.click('#bCards'); n=0
     while pg.query_selector('[data-act=cflip]') and n<60:
-        pg.click('[data-act=cflip]'); pg.click('[data-act=cgood]'); n+=1
+        pg.click('[data-act=cflip]'); pg.click('[data-crate="3"]'); n+=1
     txt=pg.evaluate("progressText()")
     j=json.loads(txt)
     check('progress file has type, version and cards',j['type']=='wg-progress' and j['version']==1 and len(j['progress']['Brain – Example']['cards'])==11)

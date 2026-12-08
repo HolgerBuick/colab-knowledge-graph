@@ -48,15 +48,15 @@ with sync_playwright() as pw:
     st=pg.evaluate("({n:ls.queue.length,modes:ls.queue.map(c=>!!P().cards[c.key])})")
     check('new cards: all in the session, none seen before',st['n']==pg.evaluate("Math.min(20,deckInfo('Alpha set').total)") and not any(st['modes']),st)
     check('new card is a flashcard (Show answer)',pg.locator('[data-act=lflip]').count()==1)
-    pg.click('[data-act=lflip]'); check('answer is shown with rating buttons',pg.locator('[data-act=lgood]').count()==1 and pg.locator('[data-act=lbad]').count()==1)
+    pg.click('[data-act=lflip]'); check('answer is shown with rating buttons',pg.locator('[data-lrate="3"]').count()==1 and pg.locator('[data-lrate="1"]').count()==1)
     before=pg.evaluate("ls.queue.length"); key=pg.evaluate("ls.queue[0].key")
-    pg.click('[data-act=lgood]')
+    pg.click('[data-lrate="3"]')
     c=pg.evaluate("P().cards[%s]"%json.dumps(key))
-    check('knew it: card moves to box 2, due in a day, not shown again today',c['b']==2 and c['seen']==1 and c['due']>0 and pg.evaluate("ls.queue.length")==before-1 and pg.evaluate("ls.done")==1,c)
+    check('Good on a new card: next learning step (10 min), comes back this session',c['st']=='learn' and c['step']==1 and c['seen']==1 and 5*6e4<c['due']-pg.evaluate("Date.now()")<=10*6e4+2000 and pg.evaluate("ls.queue.length")==before and pg.evaluate("ls.done")==0 and pg.evaluate("ls.queue.some(c=>c.key==%s&&c.retry)"%json.dumps(key)),c)
     key2=pg.evaluate("ls.queue[0].key")
-    pg.click('[data-act=lflip]'); pg.click('[data-act=lbad]')
+    pg.click('[data-act=lflip]'); pg.click('[data-lrate="1"]')
     c2=pg.evaluate("P().cards[%s]"%json.dumps(key2))
-    check("didn't know: card goes to box 1 and comes back in this session",c2['b']==1 and pg.evaluate("ls.queue.some(c=>c.key==%s&&c.retry)"%json.dumps(key2)) and pg.evaluate("ls.done")==1,c2)
+    check("Again on a new card: back to step 1 (1 min), comes back this session",c2['st']=='learn' and c2['step']==0 and pg.evaluate("ls.queue.some(c=>c.key==%s&&c.retry)"%json.dumps(key2)) and pg.evaluate("ls.done")==0,c2)
     check('progress is saved',kv(pg,'prog') is not None)
 
     # ---- make everything due, then learn: seen cards come as questions
@@ -80,7 +80,7 @@ with sync_playwright() as pw:
             if not pg.locator('[data-lopt]').first.is_disabled(): check('options locked after answering',False)
             pg.click('[data-act=lnext]')
         elif pg.locator('[data-act=lflip]').count():
-            pg.click('[data-act=lflip]'); pg.click('[data-act=lgood]'); cards+=1
+            pg.click('[data-act=lflip]'); pg.click('[data-lrate="3"]'); cards+=1
     check('session finishes',pg.locator('#lbox [data-act=today]').count()==1 and guard<80,guard)
     qz=pg.evaluate("P().quiz")
     check('quiz statistics count the answers from the session',qz['total']-quiz0['total']==right+wrong and qz['right']-quiz0['right']==right,(qz,quiz0,right,wrong))
@@ -93,9 +93,9 @@ with sync_playwright() as pw:
     pg.click('[data-act=today]')
     check('Today button in the summary opens Today',pg.inner_text('#crumbs')=='Today')
     # fully learned deck shows caught-up state
-    pg.evaluate("Object.values(P().cards).forEach(s=>{s.due=Date.now()+5*864e5;s.b=5});saveProg();showToday()")
+    pg.evaluate("Object.values(P().cards).forEach(s=>{s.st='review';s.ivl=30;s.ease=2.5;s.step=0;s.due=Date.now()+5*864e5;s.b=5});saveProg();showToday()")
     t=pg.locator('.deck').first.inner_text()
-    check('caught-up deck: no Learn button, shows mastered and next time','All caught up' in t and pg.locator('[data-learn="Alpha set"]').is_disabled() and 'mastered' in t and 'next card in' in t,t[:200])
+    check('caught-up deck: no Learn button, shows mastered and next time','All caught up' in t and pg.locator('[data-learn="Alpha set"]').is_disabled() and 'mature' in t and 'next card in' in t,t[:200])
 
     # ---- Today is the start page after a restart; back button restores views
     kv(pg,'last'); pg.reload(); ready(pg)

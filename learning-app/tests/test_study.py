@@ -100,8 +100,8 @@ with sync_playwright() as pw:
             pg.click('[data-lopt="%d"]'%ev(pg,"ls.step.ok")); pg.click('[data-act=lnext]')
         elif pg.locator('[data-act=lflip]').count():
             pg.click('[data-act=lflip]')
-            if not missed_done: pg.click('[data-act=lbad]'); missed_done=True
-            else: pg.click('[data-act=lgood]')
+            if not missed_done: pg.click('[data-lrate="1"]'); missed_done=True
+            else: pg.click('[data-lrate="3"]')
     check('the missed card comes back and the summary lists what to look up','look these up' in pg.inner_text('#lbox').lower() and pg.locator('#lbox .lk').count()>=1,pg.inner_text('#lbox')[-300:])
     pg.locator('#lbox .lk').first.click()
     check('a look-up link opens the structure',ev(pg,"selId") is not None or ev(pg,"selE") is not None)

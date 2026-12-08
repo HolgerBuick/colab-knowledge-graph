@@ -36,18 +36,18 @@ with sync_playwright() as pw:
     pg.screenshot(path='/tmp/card_back.png')
     # first card wrong -> requeued
     left0=int(pg.inner_text('#fbox p.hint').split()[0])
-    pg.click('[data-act=cbad]')
+    pg.click('[data-crate="1"]')
     left1=int(pg.inner_text('#fbox p.hint').split()[0])
     check('wrong card requeued (queue length unchanged)',left0==left1,(left0,left1))
     n=0
     while pg.query_selector('[data-act=cflip]') and n<60:
-        pg.click('[data-act=cflip]');pg.click('[data-act=cgood]');n+=1
+        pg.click('[data-act=cflip]');pg.click('[data-crate="3"]');n+=1
     check('session completes',pg.query_selector('[data-act=crestart]') is not None,n)
     saved=kv(pg,'prog')
     cards=saved['Brain – Example']['cards']
     check('11 cards saved',len(cards)==11,len(cards))
     boxes=sorted({c['b'] for c in cards.values()})
-    check('boxes plausible (1 for the retried, then 2)',boxes==[2] or boxes==[1,2] or boxes==[2,3],boxes)
+    check('cards are in learning or already graduated',all(c['st'] in ('learn','review') for c in cards.values()),boxes)
     # reload: nothing due
     kv(pg,'last'); pg.reload(); pg.wait_for_selector('html[data-ready]')
     check('after reload the app starts on Today',pg.inner_text('#crumbs')=='Today')
@@ -61,7 +61,7 @@ with sync_playwright() as pw:
     # progress view
     pg.click('#bMenu'); pg.click('[data-m=prog]')
     pt=pg.inner_text('#detail')
-    check('progress view shows boxes and quiz','box 2' in pt.lower() and 'answers correct' in pt,pt.replace('\n',' | ')[:160])
+    check('progress view shows boxes and quiz','learning' in pt.lower() and 'mature' in pt.lower() and 'answers correct' in pt,pt.replace('\n',' | ')[:160])
     pg.screenshot(path='/tmp/progress.png')
     # scope select with selected node: branch
     pg.click('[data-tab=o]'); pg.click('#tree .tr >> nth=0'); pg.click('[data-tab=o]'); pg.click('#bCards')

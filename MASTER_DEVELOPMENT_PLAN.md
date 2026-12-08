@@ -1088,3 +1088,9 @@ Rückmeldung von Holger nach dem Ausprobieren (sinngemäß): Das Navigieren in d
 - **Brücke:** „🎓 Learn this" auf jeder Strukturseite; in der Lernsitzung „📍 In outline" springt zur Struktur; die Zusammenfassung nennt unter „Look these up" die verfehlten Karten als Links.
 - Tests: `test_study.py` neu; `test_catalog.py` wartet vor `reload` (Dialog-Schließen löst `history.back()` aus, das kollidierte mit dem Reload).
 - Nicht geprüft: Bedienung auf dem echten Handy (Tippflächen, Größe der Auswahlleiste). Bewusst offen: Auswahl per Suche, mehrere benannte Listen, Verbindungen schon bei einem gewählten Ende.
+
+## 42. Spaced Repetition nach Anki-Art (2026-12-08)
+
+**Geändert:** Das Leitner-System (5 Boxen) ist durch ein Anki-ähnliches Verfahren ersetzt (`schedule()` in `learning-app/index.html`). Neue Karten durchlaufen Lernschritte (1 und 10 Minuten), danach wachsen die Abstände mit der Leichtigkeit (Start 250 %); „Again“ bei einer Wiederholung zählt als Lapse und schickt die Karte in Relearning. Vier Knöpfe (Again, Hard, Good, Easy) mit Zeitvorschau wie bei Anki, in Karteikarten und Lernsitzung. Tageslimits (20 neue, 200 Wiederholungen), Lerntag ab 4 Uhr, „20 more new cards“ nach Erreichen des Limits. Einstellungen unter ☰ → Study settings. Today zeigt neu / lernend / zu wiederholen, Fortschritt zeigt New / Learning / Young / Mature, Lapses und mittlere Leichtigkeit. Alte Karten werden beim Lesen umgerechnet (Box 1 → Lernen, Box 2–5 → Wiederholung mit 1/3/7/21 Tagen); Fortschritts-Import behält Intervall, Leichtigkeit und Lapses. Test `test_srs.py`; vorhandene Tests angepasst.
+
+**Offen:** Auf dem echten Handy ausprobieren (Knopfgröße, Vorschau-Texte). Nicht umgesetzt: Anki-FSRS, Leech-Markierung, Tagesziel-Serie, Rückgängig-Knopf, eigene Intervall-Faktoren in den Einstellungen.
