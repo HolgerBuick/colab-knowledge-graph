@@ -105,6 +105,8 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 #pOutline .tools{display:flex;flex-wrap:wrap;gap:6px;padding:6px 12px;border-bottom:1px solid var(--bd);background:var(--card)}
 #pOutline .tools button{min-height:34px;padding:2px 10px;font-size:13px}.tools .sp{flex:1}
 .cnt{margin-left:6px;font-size:11px;color:var(--mut);background:var(--bd);border-radius:99px;padding:1px 7px;font-weight:400;vertical-align:1px}
+.inc{flex:none;margin:0 6px 0 auto;min-width:44px;text-align:center;font-size:12px;padding:6px 8px;border-radius:99px;border:1px solid var(--ac);color:var(--ac)}.inc.all{background:var(--acl)}
+#pOutline.selmode .cnt{display:none}
 #bStar.on{background:var(--ac);color:var(--acx)}
 .srow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}.srow .lk{flex:1;min-width:0}.srow button{min-height:36px;padding:2px 12px;flex:none}
 #bSel.on{background:var(--ac);color:var(--acx)}
@@ -414,10 +416,11 @@ const descN=id=>{let v=descMemo.get(id);if(v===undefined){v=0;(kids[id]||[]).for
 let rowSet=new Set(),treeVis=null;   /* treeVis: when set, the outline shows only the study list and the path to it */
 function treeRow(id){
   const n=N[id],k=(kids[id]||[]).filter(x=>!treeVis||treeVis.has(x)),open=treeVis?true:!collapsed.has(id);
-  const st=rowSet,ids=selMode?branchIds(id):null,on=selMode?ids.filter(i=>st.has(i)).length:0;
-  const mark=selMode?`<span class="ck" aria-label="${on===ids.length?'chosen':on?'partly chosen':'not chosen'}">${on===0?'☐':on===ids.length?'☑':'▣'}</span>`:'';
+  const st=rowSet,me=st.has(id),sub=selMode&&k.length?branchIds(id).slice(1):[],sOn=sub.filter(i=>st.has(i)).length;
+  const mark=selMode?`<span class="ck" aria-label="${me?'chosen':sOn?'some inside chosen':'not chosen'}">${me?'☑':sOn?'▣':'☐'}</span>`:'';
+  const inc=selMode&&k.length?`<span class="inc${sOn===sub.length?' all':''}" data-branch="${esc(id)}" role="button" aria-label="${sOn===sub.length?'Remove everything inside':'Add everything inside'}" title="${sOn===sub.length?'Remove everything inside':'Add everything inside'}">${sOn===sub.length?'−':'＋'}${sub.length}</span>`:'';
   const star=!selMode&&st.has(id)?'<span class="star" title="In your study list">★</span>':'';
-  return `<div class="tn"><div class="tr${selId===id?' sel':''}" data-go="${esc(id)}"><span class="ta"${k.length?` data-tog="${esc(id)}"`:''}>${k.length?(open?'▾':'▸'):'•'}</span>${mark}<span class="tl">${esc(n.name)}${star}${k.length?`<span class="cnt" title="Structures inside">${descN(id)}</span>`:''}</span></div>${k.length?`<div class="tc${open?' open':''}">${k.map(x=>treeRow(x)).join('')}</div>`:''}</div>`;
+  return `<div class="tn"><div class="tr${selId===id?' sel':''}" data-go="${esc(id)}"><span class="ta"${k.length?` data-tog="${esc(id)}"`:''}>${k.length?(open?'▾':'▸'):'•'}</span>${mark}<span class="tl">${esc(n.name)}${star}${k.length?`<span class="cnt" title="Structures inside">${descN(id)}</span>`:''}</span>${inc}</div>${k.length?`<div class="tc${open?' open':''}">${k.map(x=>treeRow(x)).join('')}</div>`:''}</div>`;
 }
 function renderTree(){
   descMemo.clear();
@@ -457,7 +460,7 @@ function showNode(id){
   $('#crumbs').innerHTML=chain.map(c=>link(c.id,c.name)).join(' › ');
   const ks=kids[id]||[],cons=data.edges.filter(e=>e.from===id||e.to===id);
   $('#detail').innerHTML=`<h2>${esc(n.name)}</h2><span class="tag">${n.parent&&N[n.parent]?'Substructure':'Top-level structure'}</span>
-<div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Learn this</button><button data-act="study-toggle">${studySet().has(id)?'★ In study list · remove':'☆ Add to study list'}</button></div>
+<div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Learn this</button><button data-act="study-toggle">${studySet().has(id)?'★ In study list · remove':'☆ Add to study list'}</button>${(kids[id]||[]).length?`<button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'− Remove with substructures':'＋ Add with substructures ('+(branchIds(id).length-1)+')'}</button>`:''}</div>
 <div class="row"><button data-act="edit-n">✎ Edit</button><button data-act="add-sub">＋ Substructure</button><button data-act="add-edge">＋ Connection</button></div>
 ${gallery(n)}
 <div class="sec"><b>Part of</b>${n.parent?plink(n.parent):'<span class="hint">— (top level)</span>'}</div>
@@ -796,7 +799,13 @@ const hasList=title=>{const s=prog[title]&&prog[title].study;return !!(s&&Array.
 const studySet=()=>new Set(((P().study||{}).ids||[]).filter(i=>N[i]));
 function saveStudy(set){P().study={ids:[...set]};saveProg()}
 const branchIds=id=>{const out=[],st=[id];while(st.length){const i=st.pop();out.push(i);(kids[i]||[]).forEach(k=>st.push(k))}return out};
-/* tapping a structure adds or removes it together with everything below it */
+/* tapping a structure adds or removes just that structure; toggleBranch does the same for everything below it too */
+function toggleOne(id){
+  const s=studySet(),on=!s.has(id);on?s.add(id):s.delete(id);
+  saveStudy(s);
+  if(!s.size&&cardScope==='list'){cardScope='all';try{localStorage.setItem('wg_cscope','all')}catch(e){}}
+  return on;
+}
 function toggleBranch(id){
   const s=studySet(),ids=branchIds(id),all=ids.every(i=>s.has(i));
   ids.forEach(i=>all?s.delete(i):s.add(i));
@@ -822,7 +831,7 @@ function showStudy(){
 function selUpdate(){
   const el=$('#selTx');if(!el)return;
   const n=studySet().size;
-  el.textContent=n?`${n} structure${n>1?'s':''} chosen · ${cardList('list').length} cards`:'Tap structures to choose what to learn. A tap includes everything below it.';
+  el.textContent=n?`${n} structure${n>1?'s':''} chosen · ${cardList('list').length} cards · ＋ adds everything inside`:'Tap a structure to choose it. Tap ＋ to add everything inside a structure.';
 }
 function setSelMode(on){
   selMode=on;$('#pOutline').classList.toggle('selmode',on);$('#bSel').classList.toggle('on',on);
@@ -1154,7 +1163,8 @@ const ACT={
   next:nextQ,sug:openSug,
   cflip:()=>{if(cs){cs.shown=true;drawCard()}},
   'learn-here':()=>{if(!selId)return;cardScope='branch';try{localStorage.setItem('wg_cscope','branch')}catch(e){}showLearn()},
-  'study-toggle':()=>{if(!selId)return;const on=toggleBranch(selId);toast(on?'Added to your study list.':'Removed from your study list.');renderTree();showNode(selId)},
+  'study-toggle':()=>{if(!selId)return;const on=toggleOne(selId);toast(on?'Added to your study list.':'Removed from your study list.');renderTree();showNode(selId)},
+  'study-branch':()=>{if(!selId)return;const on=toggleBranch(selId);toast(on?'Added with everything inside.':'Removed with everything inside.');renderTree();showNode(selId)},
   studymgr:()=>{setSelMode(false);showStudy()},
   studylearn:()=>{cardScope='list';try{localStorage.setItem('wg_cscope','list')}catch(e){}showLearn()},
   studyedit:()=>{goTab('o');setSelMode(true)},
@@ -1537,7 +1547,8 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-learn]'))return openDeck(x.dataset.learn,true);
   if(x=t.closest('[data-open]'))return openDeck(x.dataset.open,false);
   if(x=t.closest('[data-act]'))return ACT[x.dataset.act]?.();
-  if(selMode&&(x=t.closest('#tree .tr[data-go]'))){toggleBranch(x.dataset.go);renderTree();selUpdate();return}
+  if(selMode&&(x=t.closest('#tree [data-branch]'))){toggleBranch(x.dataset.branch);renderTree();selUpdate();return}
+  if(selMode&&(x=t.closest('#tree .tr[data-go]'))){toggleOne(x.dataset.go);renderTree();selUpdate();return}
   if(x=t.closest('[data-go]'))return selectNode(x.dataset.go);
   if(x=t.closest('[data-edge]'))return showEdge(x.dataset.edge);
   if(x=t.closest('[data-tab]')){const tb=x.dataset.tab;if(tb==='t')return need(showToday)();if(tb==='l')return need(showLearn)();goTab(tb);pushView(tb==='o'?{k:'o'}:(lastDetail||{k:'o'}));return}

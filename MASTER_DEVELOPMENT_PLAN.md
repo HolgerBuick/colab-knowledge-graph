@@ -1128,3 +1128,9 @@ Karteikarten von Strukturen mit Bild zeigen in etwa jeder zweiten Runde das Bild
 **Geändert:** Menü in fünf Gruppen mit Überschriften und zwei Spalten, Alltägliches (Lernen) oben, Seltenes (Backup, Werkzeuge) unten; „Quiz“ im Menü ergänzt. Gliederung: Titelzeile und eigene Werkzeugzeile mit beschrifteten Knöpfen; im Baum Zahlenkreise mit der Anzahl der Unterstrukturen, damit große Zweige auf einen Blick erkennbar sind. Test `test_study_manage.py` an die Zahlenkreise angepasst.
 
 **Ideen für später:** Baum mit Suchfeld und Filter („nur Strukturen mit Bild / ohne Funktion“), Details-Seite in einklappbare Abschnitte gliedern, Today mit Knopf „Study list“.
+
+## 48. Studienliste: einzelne Struktur wählen (2026-12-08)
+
+**Fehler (von Holger gemeldet):** Im Auswahlmodus wählte ein Tipp auf eine Struktur (z. B. Heart) immer alle Unterstrukturen mit; die Struktur allein ließ sich nicht wählen.
+
+**Geändert:** Tipp auf die Zeile wählt nur diese Struktur. An Zeilen mit Unterstrukturen steht ein Knopf „＋n“ (n = Zahl darunter), der alles darunter hinzufügt oder wieder entfernt. Strukturseite hat „Add to study list“ (nur diese) und „Add with substructures (n)“. Markierung: ☑ gewählt, ▣ nur etwas darunter gewählt. Tests `test_study.py` und `test_study_manage.py` angepasst.

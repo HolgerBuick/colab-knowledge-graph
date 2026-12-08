@@ -25,7 +25,7 @@ with sync_playwright() as pw:
     pg.evaluate("openMenu&&0") if False else None
     pg.evaluate("showStudy()"); check('empty list page explains how to choose','empty' in pg.inner_text('#detail').lower() and pg.locator('[data-act=studyedit]').count()==1)
     pg.click('[data-tab=o]')
-    pg.evaluate("document.querySelector('#bOpen').click()"); pg.click('#bSel'); pg.click('.tr[data-go=a]'); pg.click('.tr[data-go=c]'); pg.click('[data-act=studymgr]')
+    pg.evaluate("document.querySelector('#bOpen').click()"); pg.click('#bSel'); pg.click('.tr[data-go=a]'); check('a tap chooses only the structure itself',sorted(pg.evaluate('[...studySet()]'))==['a']); pg.click('[data-branch=a]'); pg.click('.tr[data-go=c]'); pg.click('[data-act=studymgr]')
     t=pg.inner_text('#detail'); check('list page shows the chosen structures (heart branch + liver)',all(x in t for x in ['Heart','Atrium','Ventricle','Liver']) and 'Lungs' not in t,t[:200])
     check('selection mode left when the list opens',ev(pg,"selMode")==False)
     pg.click('[data-unstudy="a1"]')
