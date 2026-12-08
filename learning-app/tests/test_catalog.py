@@ -90,7 +90,7 @@ with sync_playwright() as pw:
     check('install: "Install now" opens the browser prompt',True)
     pg.click('#dInst [data-close]')
     pg.click('#instX'); pg.wait_for_function("document.querySelector('#inst').hidden")
-    pg.evaluate("kvGet('instHint')"); pg.reload(); ready(pg); pg.wait_for_timeout(300)
+    pg.evaluate("kvGet('instHint')"); pg.wait_for_timeout(500); pg.reload(); ready(pg)   # closing a dialog goes back in history; let that settle first; pg.wait_for_timeout(300)
     check('install: dismissed banner stays hidden',pg.evaluate("document.querySelector('#inst').hidden"))
     pg.click('#bMenu'); pg.click('#dMenu [data-m="inst"]')
     pg.wait_for_selector('#dInst[open]'); check('install: help reachable from the menu any time',True)
@@ -127,14 +127,14 @@ with sync_playwright() as pw:
 
     # service worker, offline start
     pg.evaluate("navigator.serviceWorker.ready.then(()=>1)")
-    pg.reload(); ready(pg)
+    pg.wait_for_timeout(500); pg.reload(); ready(pg)   # closing a dialog goes back in history; let that settle first
     pg.wait_for_function("!!navigator.serviceWorker.controller")
     check('sw: page controlled by the service worker',True)
     keys=pg.evaluate("caches.keys()")
     check('sw: app shell cached',any(k.startswith('wg-shell-') for k in keys),keys)
     pg.evaluate("openCatalog()"); pg.wait_for_selector('#catList .li'); pg.click('#dCat [data-close]')  # fills the data cache
     ctx.set_offline(True)
-    pg.reload(); ready(pg)
+    pg.wait_for_timeout(500); pg.reload(); ready(pg)   # closing a dialog goes back in history; let that settle first
     check('offline: app starts and shows the saved dataset',pg.evaluate("document.querySelector('#title').textContent")=='Human Nervous System')
     pg.evaluate("openCatalog()"); pg.wait_for_selector('#catList .li')
     check('offline: last seen catalog still listed','Human Nervous System' in pg.inner_text('#catList'))
