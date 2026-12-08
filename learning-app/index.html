@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4f6bed">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Knowledge &amp; Study App</title>
 <meta name="claude:search" content="A study app for anatomy and physiology. Browse an outline tree of structures, read details such as function and etymology, practise with multiple-choice quizzes and spaced-repetition flashcards, and track your progress. Works on phones. Loads and exports JSON datasets. Similar to a flashcard and mind-map study tool.">
 <style>
@@ -23,7 +26,7 @@ button.d{color:var(--dng)}
 .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .hint{color:var(--mut)}.pad{padding:14px}
 .top{display:flex;gap:8px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--bd)}
-#warn{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;background:var(--bad);border-bottom:1px solid var(--badb);font-size:14px}#warn[hidden]{display:none}#warn span{flex:1}#warn button{min-height:32px;padding:2px 10px}
+#warn{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;background:var(--bad);border-bottom:1px solid var(--badb);font-size:14px}#warn[hidden]{display:none}#upd{display:flex;gap:10px;align-items:center;padding:9px 12px;background:var(--acl);border-bottom:1px solid var(--ac);font-size:14px}#upd[hidden]{display:none}#upd span{flex:1}#upd button{min-height:32px;padding:2px 10px}#warn span{flex:1}#warn button{min-height:32px;padding:2px 10px}
 #sugg{position:relative;flex:1}
 #list{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px #0003;z-index:20;max-height:50vh;overflow:auto;display:none}
 #list div{padding:11px 12px;cursor:pointer}#list div:hover{background:var(--acl)}
@@ -103,6 +106,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
   <button id="bMenu" aria-label="Menu">☰</button>
 </header>
 <div id="warn" role="alert" hidden><span id="warnTx"></span><button id="warnX" aria-label="Dismiss">✕</button></div>
+<div id="upd" role="status" hidden><span>A new version of the app is ready.</span><button class="p" id="updGo">Update</button><button id="updX" aria-label="Later">✕</button></div>
 <div id="panes">
   <section id="pOutline">
     <div class="ph"><h1 id="title">Knowledge graph</h1><div class="b">
@@ -117,7 +121,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 
 <div id="toast" role="status"></div>
 <dialog id="dMenu"><h3>Menu</h3><div class="menu">
-  <button data-m="cards">🃏 Flashcards</button><button data-m="chk">🩺 Data check</button><button data-m="img" id="mImg">🖼 Offline images</button><button data-m="imgclear">🗑 Clear offline images</button><button data-m="prog">📈 Progress</button><button data-m="lib">📚 Library</button><button data-m="data">📂 Import dataset</button><button data-m="prompt">✨ AI prompt generator</button><button data-m="exp">⬇ Export JSON</button><button data-m="copy">📋 Copy JSON</button><button data-m="link" id="mLink">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" style="display:none">✖ Unlink file</button>
+  <button data-m="cards">🃏 Flashcards</button><button data-m="chk">🩺 Data check</button><button data-m="img" id="mImg">🖼 Offline images</button><button data-m="imgclear">🗑 Clear offline images</button><button data-m="prog">📈 Progress</button><button data-m="lib">📚 Library</button><button data-m="cat">🌐 Dataset catalog</button><button data-m="data">📂 Import dataset</button><button data-m="prompt">✨ AI prompt generator</button><button data-m="exp">⬇ Export JSON</button><button data-m="copy">📋 Copy JSON</button><button data-m="link" id="mLink">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" style="display:none">✖ Unlink file</button>
   <button data-m="addN">＋ Add structure</button><button data-m="addE">＋ Add connection</button>
 </div><div class="row"><button data-close>Close</button></div></dialog>
 
@@ -141,6 +145,8 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
   <div id="perr" style="color:var(--dng);margin-top:8px"></div>
   <div class="row"><button id="bPImp" class="p">Import</button><button data-close>Close</button></div>
 </dialog>
+
+<dialog id="dCat"><h3>Dataset catalog</h3><div id="catList"><p class="hint">Loading…</p></div><div class="row"><button data-close>Close</button></div></dialog>
 
 <dialog id="dLib"><h3>Library</h3><div id="libList"></div><div class="row"><button data-close>Close</button></div></dialog>
 
@@ -336,7 +342,7 @@ function treeRow(id){
 }
 function renderTree(){
   const t=$('#tree'),st=t.scrollTop;
-  t.innerHTML=!curTitle?'<div class="pad"><h2 style="margin-top:8px">No dataset yet</h2><p class="hint">Import a dataset file (.json) to start learning. You can choose several files at once.</p><button class="p" data-wel>📂 Import dataset file(s)</button></div>':data.nodes.filter(n=>!n.parent||!N[n.parent]).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">No structures yet. Use ☰ → Add structure.</p>';
+  t.innerHTML=!curTitle?'<div class="pad"><h2 style="margin-top:8px">No dataset yet</h2><p class="hint">Import a dataset file (.json) to start learning. You can choose several files at once.</p><div class="row"><button class="p" data-wcat>🌐 Dataset catalog</button><button data-wel>📂 Import file(s)</button></div></div>':data.nodes.filter(n=>!n.parent||!N[n.parent]).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">No structures yet. Use ☰ → Add structure.</p>';
   t.scrollTop=st;
 }
 function clearDetail(){
@@ -822,12 +828,12 @@ async function linkFile(){
 function unlinkFile(){fh=null;permWait=false;clearTimeout(wt);idbSet(curTitle,null);setSv()}
 
 /* ---------- Library, load, export ---------- */
-const dlg={menu:$('#dMenu'),lib:$('#dLib'),data:$('#dData'),prompt:$('#dPrompt')};
+const dlg={menu:$('#dMenu'),lib:$('#dLib'),cat:$('#dCat'),data:$('#dData'),prompt:$('#dPrompt')};
 function openLib(){
   const k=Object.keys(lib);
   $('#libList').innerHTML=(k.length?k.map(t=>{const g=lib[t].data;
     return `<div class="li"><div><b>${esc(t)}</b>${t===curTitle?' <span class="tag">open</span>':''}<br><span class="hint">${g.nodes.length} structures · ${g.edges.length} connections</span></div><div class="row" style="margin:0"><button data-lload="${esc(t)}">Open</button><button class="d" data-ldel="${esc(t)}" aria-label="Delete">🗑</button></div></div>`}).join(''):'<p class="hint">No datasets yet. Import a dataset file to start.</p>')
-    +'<div class="row"><button class="p" data-limp>📂 Import dataset file(s)</button></div>';
+    +'<div class="row"><button class="p" data-lcat>🌐 Dataset catalog</button><button data-limp>📂 Import file(s)</button></div>';
   dlg.lib.showModal();
 }
 let dlCap=null;
@@ -940,10 +946,64 @@ $('#bLoad').onclick=()=>{
   if(!$('#paste').value.trim()){$('#err').textContent='Paste JSON first, or choose a file above.';return}
   importTexts([{name:'Pasted text',text:$('#paste').value}]);
 };
+/* ---------- Catalog (needs the web version: a page opened from a file cannot fetch the catalog) ---------- */
+let catItems=[];
+const webVersion=()=>location.protocol==='http:'||location.protocol==='https:';
+async function openCatalog(){
+  const box=$('#catList');dlg.cat.showModal();
+  if(!webVersion()){box.innerHTML='<p>The catalog is only available in the web version of the app.</p><p class="hint">This page was opened from a file. Open the app from its web address (and install it from the browser menu), or import dataset files with ☰ → Import dataset.</p>';return}
+  box.innerHTML='<p class="hint">Loading…</p>';
+  try{
+    const r=await fetch('datasets/index.json',{cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const c=await r.json();
+    if(!c||!Array.isArray(c.datasets))throw new Error('unexpected format');
+    catItems=c.datasets.filter(e=>e&&typeof e.title==='string'&&typeof e.file==='string'&&/^[\w.-]+\.json$/.test(e.file));
+    renderCatalog();
+  }catch(e){
+    box.innerHTML='<p>Could not load the catalog'+(navigator.onLine===false?' (you are offline)':'')+'.</p><p class="hint">'+esc(e.message)+'. Datasets you already saved stay available in ☰ → Library.</p>';
+  }
+}
+function renderCatalog(){
+  $('#catList').innerHTML=catItems.length?catItems.map((e,i)=>{
+    const inLib=!!lib[e.title];
+    return `<div class="li"><div><b>${esc(e.title)}</b>${inLib?' <span class="tag">in library</span>':''}<br><span class="hint">${+e.structures||0} structures · ${+e.connections||0} connections${e.language?' · '+esc(e.language):''}${e.bytes?' · '+Math.round(e.bytes/1024)+' KB':''}</span>${e.description?'<div class="hint" style="margin-top:4px">'+esc(e.description)+'</div>':''}</div><div class="row" style="margin:0"><button class="p" data-cadd="${i}">${inLib?'Get again':'Add'}</button></div></div>`}).join(''):'<p class="hint">The catalog is empty.</p>';
+}
+async function addFromCatalog(i,btn){
+  const e=catItems[i];if(!e)return;
+  btn.disabled=true;btn.textContent='Loading…';
+  try{
+    const r=await fetch('datasets/'+e.file,{cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const text=await r.text();
+    await importTexts([{name:e.file,text}]);
+    if(dlg.cat.open)renderCatalog();
+    if(!$('#err').textContent)dlg.cat.close();
+  }catch(err){
+    btn.disabled=false;btn.textContent='Add';
+    $('#catList').insertAdjacentHTML('afterbegin','<p style="color:var(--dng)">Could not get "'+esc(e.title)+'": '+esc(err.message)+(navigator.onLine===false?' (you are offline)':'')+'</p>');
+  }
+}
+/* ---------- Installable app: service worker with an update notice ---------- */
+function setupSW(){
+  if(!('serviceWorker' in navigator)||!webVersion())return;
+  let reloading=false;
+  const hadCtl=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl&&!reloading){reloading=true;location.reload()}});
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    const offer=w=>{if(!w)return;$('#upd').hidden=false;$('#updGo').onclick=()=>w.postMessage('skip')};
+    if(reg.waiting&&navigator.serviceWorker.controller)offer(reg.waiting);
+    reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)offer(w)})});
+    reg.update().catch(()=>{});
+    window.__reg=reg;
+  }).catch(()=>{});
+}
+$('#updX').onclick=()=>{$('#upd').hidden=true};
 /* nothing to work on until a dataset is open */
 const need=fn=>(...a)=>{if(!curTitle){toast('Import a dataset first (☰ → Import dataset).');return}return fn(...a)};
 const MENU={
   lib:openLib,
+  cat:openCatalog,
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();dlg.prompt.showModal()},
   cards:need(showCards),chk:need(showCheck),prog:need(showProgress),img:need(()=>prefetchImages(true)),
@@ -991,6 +1051,9 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-m]')){dlg.menu.close();return MENU[x.dataset.m]()}
   if(t.closest('[data-limp]')){dlg.lib.close();MENU.data();return}
   if(t.closest('[data-wel]')){MENU.data();return}
+  if(t.closest('[data-lcat]')){dlg.lib.close();MENU.cat();return}
+  if(t.closest('[data-wcat]')){MENU.cat();return}
+  if(x=t.closest('[data-cadd]')){addFromCatalog(+x.dataset.cadd,x);return}
   if(x=t.closest('[data-lload]')){if(load(clone(lib[x.dataset.lload].data),true))dlg.lib.close();return}
   if(x=t.closest('[data-ldel]')){
     const k=x.dataset.ldel;ask('Delete "'+k+'" from the library? Your learning progress for it is kept.','Delete').then(ok=>{if(ok){delete lib[k];kvDel('g:'+k);if(k===curTitle){const nx=Object.keys(lib)[0];if(nx)load(clone(lib[nx].data),true);else{showEmpty();kvDel('last')}}openLib()}});return;
@@ -1075,7 +1138,7 @@ function showEmpty(){
   await initStore();
   const t=lib[last]?last:Object.keys(lib)[0];
   if(t)load(clone(lib[t].data),true);else showEmpty();
-  backupReminder();
+  backupReminder();setupSW();
   document.documentElement.dataset.ready='1';
 })();
 </script>

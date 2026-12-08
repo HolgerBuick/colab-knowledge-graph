@@ -1046,3 +1046,12 @@ In Colab, reload the latest notebook from GitHub, run normal production initiali
 - Offen, hängt von Holger ab: Repository öffentlich stellen und GitHub Pages einschalten. Danach Katalog/Startseite mit Datensätzen und installierbare Web-App (PWA). Das Repository ist derzeit privat; die Chat-Vorschau (Artefakt) wurde nicht neu veröffentlicht, weil sie ohne eingebauten Datensatz leer und ohne Internet wäre.
 - Holger öffnet die App bisher über den Datei-Explorer (unsicherer Speicher). Echtes Android-Gerät, Wikimedia-Abruf und Pages-Adresse sind ungeprüft.
 
+
+## 37. Lern-App: Katalog und installierbare Web-App (Schritt 2 und 3) — 2026-12-08
+
+- Das Repository ist inzwischen **öffentlich**. Ob GitHub Pages läuft, ist von der Arbeitsumgebung aus nicht prüfbar (Proxy sperrt `*.github.io` und die Pages-Schnittstelle). Alles wurde deshalb gegen einen lokalen Webserver getestet.
+- **Katalog:** `learning-app/datasets/index.json` (gebaut mit `python3 learning-app/datasets/build_catalog.py`, listet jede `*.json` im Ordner mit Titel, Anzahl, Größe, Beschreibung). Die App holt ihn von der eigenen Adresse (☰ → „Dataset catalog", auch auf dem leeren Startbildschirm und in der Bibliothek). „Add" lädt die Datei und nutzt denselben Import wie Dateien (Gleicher-Titel-Auswahl mit Sicherung bleibt). Als lokale Datei geöffnet erklärt die App, dass der Katalog nur in der Web-Version geht.
+- **Installierbare Web-App (PWA):** `manifest.webmanifest`, Symbole in `learning-app/icons/`, `sw.js` (App-Hülle aus dem Cache, Katalog und Datensätze zuerst aus dem Netz, sonst letzte Kopie). Neue Version: Hinweisband „Update"; erst nach Tippen wird umgeschaltet, Daten bleiben erhalten.
+- **Wichtig bei jeder Änderung an `index.html`, Manifest oder Symbolen:** `python3 learning-app/stamp_sw.py` ausführen (trägt einen Hash in `sw.js` ein; sonst melden Geräte keine neue Version). Der Test `test_catalog.py` prüft das.
+- Neuer Test `learning-app/tests/test_catalog.py` (Katalog, Offline-Start, Update-Hinweis, Fehlerfall).
+- Offen: Pages einschalten (Branch `main`, Ordner `/ (root)`; App dann unter `https://holgerbuick.github.io/colab-knowledge-graph/learning-app/`), echte Installation und Offline-Start auf dem Android-Handy prüfen. Die Katalog-Adresse ist relativ, funktioniert also unter jeder Adresse.

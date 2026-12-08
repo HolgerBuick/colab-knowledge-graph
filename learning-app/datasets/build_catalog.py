@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""Schreibt datasets/index.json: den Katalog aller Datensaetze (*.json in diesem Ordner ausser index.json).
+Aufruf: python3 learning-app/datasets/build_catalog.py   (nach jedem Neubau eines Datensatzes)"""
+import json, sys, hashlib
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+def main():
+    entries, errs = [], []
+    for p in sorted(HERE.glob('*.json')):
+        if p.name == 'index.json': continue
+        try:
+            d = json.loads(p.read_text(encoding='utf-8'))
+            m = d['meta']; title = m['title'].strip()
+            if not title or not isinstance(d['nodes'], list) or not isinstance(d['edges'], list): raise ValueError('meta/nodes/edges fehlen')
+        except Exception as e:
+            errs.append(f'{p.name}: {e}'); continue
+        entries.append({'title': title, 'file': p.name, 'language': m.get('language', ''), 'description': m.get('description', ''),
+                        'structures': len(d['nodes']), 'connections': len(d['edges']), 'bytes': p.stat().st_size,
+                        'sha1': hashlib.sha1(p.read_bytes()).hexdigest()[:12]})
+    titles = [e['title'] for e in entries]
+    errs += [f'doppelter Titel: {t}' for t in set(titles) if titles.count(t) > 1]
+    if errs:
+        print('\n'.join('ERROR ' + e for e in errs)); sys.exit(1)
+    (HERE / 'index.json').write_text(json.dumps({'version': 1, 'datasets': entries}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    print(f'ok: {len(entries)} Datensatz/Datensaetze -> index.json')
+if __name__ == '__main__': main()

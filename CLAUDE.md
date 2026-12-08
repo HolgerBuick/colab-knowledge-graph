@@ -24,6 +24,7 @@ Stand: 2026-12-08 (nach Umbau der Bibliothek; Commit siehe `git log`).
 - **Speicher:** IndexedDB `wg_main`/Store `kv` mit den Schlüsseln `g:<Titel>` (Graph), `prog`, `last`, `lastExport`, `firstUse`, `migrated`. Alte localStorage-Daten werden einmal kopiert und nicht gelöscht. Fällt IndexedDB aus, nutzt die App localStorage und zeigt ein Warnband. Schreibfehler zeigen immer das rote Band `#warn`. Bilder: IndexedDB `wg_images`.
 - **Fortschritt** je Graphtitel: `prog[title]={cards:{'n:<id>'|'e:<id>':{b,due,seen}}, quiz:{right,total}}`. Export/Import als `wg-progress`-Datei; beim Zusammenführen gewinnt pro Karte der Eintrag mit mehr `seen`.
 - **Kein eingebauter Datensatz mehr (Entscheidung vom 2026-12-08).** `index.html` enthält keine Daten; die App startet leer (`showEmpty()`, Startansicht mit Import-Knopf). Datensätze sind JSON-Dateien (`learning-app/datasets/*.json`) und kommen über ☰ → „Import dataset" in die Bibliothek (`importTexts`, `addDataset`). Gleicher Titel: Ersetzen (alte Kopie bleibt als „<Titel> (backup <Datum>)", Fortschritt wird mitkopiert), beide behalten oder überspringen. **Was auf dem Handy liegt, gehört dem Nutzer; keine automatische Zusammenführung** mit neuen Versionen (bewusst, wegen Konflikten mit eigenen Änderungen und Bilderlinks). Menüpunkte ohne geöffneten Datensatz zeigen nur einen Hinweis (`need()`).
+- **Katalog und Web-App (2026-12-08):** `datasets/index.json` listet die Datensätze; ☰ → „Dataset catalog" (`openCatalog`, `addFromCatalog`) lädt sie von der eigenen Adresse und nutzt `importTexts`. `manifest.webmanifest`, `icons/`, `sw.js` machen die App installierbar und offline-fähig (Service Worker nur unter http/https, nie bei `file://`). Neue Version meldet das Band `#upd`; dafür muss `stamp_sw.py` nach Änderungen laufen. Test: `test_catalog.py`.
 - `html[data-ready]` wird gesetzt, wenn der Start fertig ist (Tests warten darauf).
 
 ## 4. Datenmodell und Regeln (wichtig, hier gab es Fehler)
@@ -49,7 +50,10 @@ python3 learning-app/tests/test_phase1.py
 python3 learning-app/tests/test_offline_images.py
 python3 learning-app/tests/test_nervous_system.py
 python3 learning-app/tests/test_library.py
+python3 learning-app/tests/test_catalog.py
 python3 learning-app/datasets/build_dataset.py
+python3 learning-app/datasets/build_catalog.py   # Katalog index.json nach jedem Datensatz-Neubau
+python3 learning-app/stamp_sw.py                 # nach JEDER Aenderung an index.html/Manifest/Symbolen
 ```
 
 - Tests nutzen Playwright mit Chromium (Handygröße 390×800), lesen `learning-app/index.html` direkt und enden mit `FAILED: none`. Die kleine Test-Karte liegt in `learning-app/tests/fixtures/brain_example.json`; die App selbst startet mit dem echten Datensatz.
@@ -71,7 +75,7 @@ Holger öffnet die App bisher als `index.html` über den Datei-Explorer des Hand
 
 Vorschlag in dieser Reihenfolge:
 
-0. **Schritt 2 und 3 des Umbaus** (nach öffentlichem Repository und Pages): Katalog (`datasets/index.json`, Abruf von der eigenen Adresse, Speichern auf dem Gerät) und Startseite; dann PWA mit Service Worker (Offline, „Neue Version"-Hinweis), Manifest und Symbol. Auf Pages-Adresse und echtem Handy testen; hier nur gegen GitHub prüfbar.
+0. **Schritt 2 und 3 (Katalog, PWA) sind gebaut und lokal getestet** (Masterplan §37). Offen: GitHub Pages einschalten (Branch `main`, `/ (root)`), dann auf der echten Adresse und dem Handy prüfen. Ursprünglicher Plan: Katalog (`datasets/index.json`, Abruf von der eigenen Adresse, Speichern auf dem Gerät) und Startseite; dann PWA mit Service Worker (Offline, „Neue Version"-Hinweis), Manifest und Symbol. Auf Pages-Adresse und echtem Handy testen; hier nur gegen GitHub prüfbar.
 1. **Holger lernt einige Tage** mit dem Datensatz und meldet Fehler. Dann korrigieren und Datensatz nachbessern; prüfen, ob die Bilder auf dem Handy laden.
 2. **Phase 2:** einheitliche Lernsitzung (Quiz und Karten zusammen), Startseite „Heute" (fällige Karten, Fortschritt), untere Navigation.
 3. **Phase 3:** Mehrdatei-Themen mit globalen IDs, Synonyme und bessere Suche, optionales `type` an Kanten.
