@@ -914,7 +914,7 @@ function drawCard(){
   const c=cs.queue[0];
   box.innerHTML=head+`<div class="fc">${cardFront(c)}${cs.shown?`<div class="fb">${backOf(c)}</div>`:''}</div>`+
     (cs.shown?rateBar(c,'data-crate'):`<div class="rt"><button class="p" data-act="cflip">Show answer</button></div>`)+
-    `<p class="hint" style="text-align:center">${cs.queue.length} left in this session</p>`;
+    `<p class="hint" style="text-align:center">${cs.queue.length} left in this session</p>`+(cs.shown?'':undoBtn(cs.undo));
   hydrateImgs();
 }
 /* the four answer buttons, each with the time until the card comes back */
@@ -931,8 +931,20 @@ function gradeCard(c,r){
   p.cards[c.key]=nu;saveProg();return nu;
 }
 const inLearning=c=>c.st==='learn'||c.st==='relearn';
+/* undo: a snapshot of one card's data and of the session taken before it is answered; "Undo" puts both back */
+const cp=o=>o==null?o:JSON.parse(JSON.stringify(o));
+function snapState(c,sess){const p=P();return{key:c.key,card:cp(p.cards[c.key]),day:cp(p.day),quiz:cp(p.quiz),sess}}
+function restoreData(s){
+  const p=P();
+  if(s.card)p.cards[s.key]=s.card;else delete p.cards[s.key];
+  if(s.day)p.day=s.day;else delete p.day;
+  if(s.quiz)p.quiz=s.quiz;
+  saveProg();
+}
+const undoBtn=has=>has?`<div class="rt"><button data-act="undo">↶ Undo last answer</button></div>`:'';
 function rateCard(r){
   if(!cs||!cs.queue.length)return;
+  cs.undo=snapState(cs.queue[0],{queue:cs.queue.map(x=>({...x})),known:cs.known});
   const c=cs.queue.shift(),nu=gradeCard(c,r);
   if(inLearning(nu))cs.queue.splice(Math.min(3,cs.queue.length),0,c);else cs.known++;
   cs.shown=false;drawCard();
@@ -1042,6 +1054,7 @@ function learnStep(){
   /* mix: a card is first shown as a flashcard; when it comes back (after a rating) or is already in review, it is asked as a question */
   const wantQ=learnMode==='quiz'||(learnMode==='mix'&&(isRev||c.retry));
   const q=wantQ?questionFor(c):null;
+  ls.cur=snapState(c,{queue:ls.queue.map(x=>({...x})),done:ls.done,firstTry:ls.firstTry,missed:[...ls.missed.entries()].map(([k,v])=>[k,{...v}])});
   if(q){const opts=shuffle([q.correct,...q.w]);ls.step={mode:'q',q,opts,ok:opts.indexOf(q.correct),picked:-1}}
   else ls.step={mode:'c',shown:false};
 }
@@ -1067,10 +1080,10 @@ function drawLearn(){
                :`<div class="rt"><button data-act="lshow">📍 In outline</button><button class="p" data-act="lnext">Next ➔</button></div>`);
     }
     box.innerHTML=head+bar+`<div class="fc"><p style="margin-top:0">${st.q.q}</p>`+
-      st.opts.map((x,i)=>`<button class="qo${ans?(i===st.ok?' ok':(i===st.picked?' no':'')):''}" data-lopt="${i}"${ans?' disabled':''}>${esc(x)}</button>`).join('')+after+`</div>`;
+      st.opts.map((x,i)=>`<button class="qo${ans?(i===st.ok?' ok':(i===st.picked?' no':'')):''}" data-lopt="${i}"${ans?' disabled':''}>${esc(x)}</button>`).join('')+after+`</div>`+(ans?'':undoBtn(ls.undo));
   }else{
     box.innerHTML=head+bar+`<div class="fc">${cardFront(c)}${st.shown?`<div class="fb">${backOf(c)}</div>`:''}</div>`+
-      (st.shown?rateBar(c,'data-lrate')+`<div class="rt"><button data-act="lshow">📍 Show in outline</button></div>`:`<div class="rt"><button class="p" data-act="lflip">Show answer</button></div>`);
+      (st.shown?rateBar(c,'data-lrate')+`<div class="rt"><button data-act="lshow">📍 Show in outline</button></div>`:`<div class="rt"><button class="p" data-act="lflip">Show answer</button></div>`+(st.shown?'':undoBtn(ls.undo)));
   }
   hydrateImgs();
 }
@@ -1096,6 +1109,7 @@ function learnNext(){   /* after a wrong answer: the card was already graded Aga
 }
 /* a card leaves the queue once it is back in review; cards in (re)learning come again after a few others */
 function learnAdvance(c,nu,r){
+  ls.undo=ls.cur;
   ls.queue.shift();
   if(r===1){c.again=true;ls.missed.set(c.key,c)}
   if(inLearning(nu)){c.retry=true;c.tries++;ls.queue.splice(Math.min(3,ls.queue.length),0,c)}
@@ -1190,6 +1204,15 @@ const ACT={
   crestart:()=>startCards(),cstart:showCards,cprog:showProgress,today:showToday,lagain:()=>startLearn(),
   lflip:()=>{if(ls&&ls.step&&ls.step.mode==='c'){ls.step.shown=true;drawLearn()}},
   lnext:()=>{if(ls&&ls.queue.length&&ls.step&&ls.step.mode==='q'&&ls.step.picked>=0&&ls.step.picked!==ls.step.ok)learnNext()},
+  undo:()=>{
+    if(ls&&ls.undo&&document.querySelector('#lbox')){
+      const u=ls.undo,s=u.sess;restoreData(u);
+      ls.queue=s.queue.map(x=>({...x}));ls.done=s.done;ls.firstTry=s.firstTry;ls.missed=new Map(s.missed.map(([k,v])=>[k,{...v}]));
+      ls.undo=null;ls.step=null;drawLearn();return}
+    if(cs&&cs.undo&&document.querySelector('#fbox')){
+      const u=cs.undo,s=u.sess;restoreData(u);
+      cs.queue=s.queue.map(x=>({...x}));cs.known=s.known;cs.undo=null;cs.shown=false;drawCard()}
+  },
   morenew:()=>{dayRec(P()).xn+=20;saveProg();startLearn()},
   pexp:exportProgress,pcopy:copyProgress,pimp:()=>{$('#perr').textContent='';$('#dProg').showModal()},
   preset:async()=>{if(await ask('Reset all flashcard and quiz progress for "'+curTitle+'"?','Reset')){delete prog[curTitle];saveProg();showProgress()}}

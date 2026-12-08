@@ -1150,3 +1150,7 @@ Karteikarten von Strukturen mit Bild zeigen in etwa jeder zweiten Runde das Bild
 ## 51. Lernen: Karten und Multiple Choice zusammen (2026-12-08)
 
 **Anlass:** Holger: Der Learn-Knopf führte nur zu den Karteikarten, nicht zu Multiple Choice; beides sei Lernen. **Ursache:** Fragen kamen nur für Karten im Status `review`; wer neu anfängt, sah nur Karteikarten. **Geändert:** Neue Karten erscheinen zuerst als Karteikarte, danach (Wiederkehr nach der Bewertung oder in der Wiederholung) als Frage. Zusätzlich Auswahl „How to learn“ in der Lernsitzung: Cards + questions / Flashcards only / Questions only. Tests angepasst (`test_learn`, `test_study`), neue Prüfungen in `test_srs.py`.
+
+## 52. Rückgängig-Knopf beim Lernen (2026-12-08)
+
+**Anlass:** Holger bat um Verbesserungsvorschläge. Ein Fehltipp auf dem Handy (Again statt Good) verfälscht sonst den Lernplan. **Geändert:** „↶ Undo last answer“ in der Lernsitzung und im Karteikarten-Modus (eine Stufe zurück: Karte, Tageszähler, Quiz-Statistik und Warteschlange werden wiederhergestellt). Test in `test_srs.py`. **Weitere Vorschläge (nicht gebaut):** Tagesziel und Serie, „Vorlernen“ wenn nichts fällig ist, Suchfeld und Filter im Baum, Einklapp-Abschnitte auf der Detailseite, Dunkelmodus, eigene Notizen je Struktur, Eselsbrücken-Feld, Bilder-Beschriftungsaufgaben, Fortschritts-Verlauf (Kalender).
