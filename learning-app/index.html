@@ -26,7 +26,7 @@ button.d{color:var(--dng)}
 .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .hint{color:var(--mut)}.pad{padding:14px}
 .top{display:flex;gap:8px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--bd)}
-#warn{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;background:var(--bad);border-bottom:1px solid var(--badb);font-size:14px}#warn[hidden]{display:none}#upd{display:flex;gap:10px;align-items:center;padding:9px 12px;background:var(--acl);border-bottom:1px solid var(--ac);font-size:14px}#upd[hidden]{display:none}#upd span{flex:1}#upd button{min-height:32px;padding:2px 10px}#warn span{flex:1}#warn button{min-height:32px;padding:2px 10px}
+#warn{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;background:var(--bad);border-bottom:1px solid var(--badb);font-size:14px}#warn[hidden]{display:none}#upd{display:flex;gap:10px;align-items:center;padding:9px 12px;background:var(--acl);border-bottom:1px solid var(--ac);font-size:14px}#upd[hidden]{display:none}#inst{display:flex;gap:8px;align-items:center;padding:9px 12px;background:var(--acl);border-bottom:1px solid var(--ac);font-size:14px}#inst[hidden]{display:none}#inst span{flex:1}#inst button{min-height:32px;padding:2px 10px}.steps{margin:8px 0 0;padding-left:20px}.steps li{margin:6px 0}#upd span{flex:1}#upd button{min-height:32px;padding:2px 10px}#warn span{flex:1}#warn button{min-height:32px;padding:2px 10px}
 #sugg{position:relative;flex:1}
 #list{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px #0003;z-index:20;max-height:50vh;overflow:auto;display:none}
 #list div{padding:11px 12px;cursor:pointer}#list div:hover{background:var(--acl)}
@@ -107,6 +107,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 </header>
 <div id="warn" role="alert" hidden><span id="warnTx"></span><button id="warnX" aria-label="Dismiss">✕</button></div>
 <div id="upd" role="status" hidden><span>A new version of the app is ready.</span><button class="p" id="updGo">Update</button><button id="updX" aria-label="Later">✕</button></div>
+<div id="inst" role="status" hidden><span>📲 Install this app on your device to use it offline.</span><button class="p" id="instHow">How?</button><button id="instX" aria-label="Hide">✕</button></div>
 <div id="panes">
   <section id="pOutline">
     <div class="ph"><h1 id="title">Knowledge graph</h1><div class="b">
@@ -121,7 +122,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 
 <div id="toast" role="status"></div>
 <dialog id="dMenu"><h3>Menu</h3><div class="menu">
-  <button data-m="cards">🃏 Flashcards</button><button data-m="chk">🩺 Data check</button><button data-m="img" id="mImg">🖼 Offline images</button><button data-m="imgclear">🗑 Clear offline images</button><button data-m="prog">📈 Progress</button><button data-m="lib">📚 Library</button><button data-m="cat">🌐 Dataset catalog</button><button data-m="data">📂 Import dataset</button><button data-m="prompt">✨ AI prompt generator</button><button data-m="exp">⬇ Export JSON</button><button data-m="copy">📋 Copy JSON</button><button data-m="link" id="mLink">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" style="display:none">✖ Unlink file</button>
+  <button data-m="cards">🃏 Flashcards</button><button data-m="chk">🩺 Data check</button><button data-m="img" id="mImg">🖼 Offline images</button><button data-m="imgclear">🗑 Clear offline images</button><button data-m="prog">📈 Progress</button><button data-m="lib">📚 Library</button><button data-m="inst" id="mInst" style="display:none">📲 Install app</button><button data-m="cat">🌐 Dataset catalog</button><button data-m="data">📂 Import dataset</button><button data-m="prompt">✨ AI prompt generator</button><button data-m="exp">⬇ Export JSON</button><button data-m="copy">📋 Copy JSON</button><button data-m="link" id="mLink">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" style="display:none">✖ Unlink file</button>
   <button data-m="addN">＋ Add structure</button><button data-m="addE">＋ Add connection</button>
 </div><div class="row"><button data-close>Close</button></div></dialog>
 
@@ -146,6 +147,11 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
   <div class="row"><button id="bPImp" class="p">Import</button><button data-close>Close</button></div>
 </dialog>
 
+<dialog id="dInst"><h3>Install the app</h3>
+  <p id="instWhy" class="hint" style="margin-top:0">Installed, the app opens like a normal app, starts without internet, and keeps your datasets, progress and images on this device.</p>
+  <div id="instSteps"></div>
+  <div class="row"><button class="p" id="instNow" hidden>Install now</button><button data-close>Close</button></div></dialog>
+
 <dialog id="dCat"><h3>Dataset catalog</h3><div id="catList"><p class="hint">Loading…</p></div><div class="row"><button data-close>Close</button></div></dialog>
 
 <dialog id="dLib"><h3>Library</h3><div id="libList"></div><div class="row"><button data-close>Close</button></div></dialog>
@@ -156,7 +162,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
   <label>…or paste JSON here</label>
   <textarea id="paste" placeholder='{"meta":{...},"nodes":[...],"edges":[...]}'></textarea>
   <div id="err"></div>
-  <div class="row"><button id="bLoad" class="p">Import pasted JSON</button><button id="bCur">Paste current dataset</button><button data-close>Close</button></div>
+  <div class="row"><button class="p" data-lcat>🌐 From GitHub catalog</button><button id="bLoad">Import pasted JSON</button><button id="bCur">Paste current dataset</button><button data-close>Close</button></div>
 </dialog>
 
 <dialog id="dDup"><p id="dupMsg" style="margin-top:0"></p>
@@ -828,7 +834,7 @@ async function linkFile(){
 function unlinkFile(){fh=null;permWait=false;clearTimeout(wt);idbSet(curTitle,null);setSv()}
 
 /* ---------- Library, load, export ---------- */
-const dlg={menu:$('#dMenu'),lib:$('#dLib'),cat:$('#dCat'),data:$('#dData'),prompt:$('#dPrompt')};
+const dlg={inst:$('#dInst'),menu:$('#dMenu'),lib:$('#dLib'),cat:$('#dCat'),data:$('#dData'),prompt:$('#dPrompt')};
 function openLib(){
   const k=Object.keys(lib);
   $('#libList').innerHTML=(k.length?k.map(t=>{const g=lib[t].data;
@@ -946,15 +952,18 @@ $('#bLoad').onclick=()=>{
   if(!$('#paste').value.trim()){$('#err').textContent='Paste JSON first, or choose a file above.';return}
   importTexts([{name:'Pasted text',text:$('#paste').value}]);
 };
-/* ---------- Catalog (needs the web version: a page opened from a file cannot fetch the catalog) ---------- */
-let catItems=[];
+/* ---------- Catalog ---------- */
+let catItems=[],catBase='datasets/';
+/* Online the catalog comes from the address the app was loaded from (the installed copy keeps using it).
+   Opened from a file, there is no such address, so it comes straight from GitHub. */
+const GH_BASE='https://raw.githubusercontent.com/HolgerBuick/colab-knowledge-graph/main/learning-app/datasets/';
 const webVersion=()=>location.protocol==='http:'||location.protocol==='https:';
 async function openCatalog(){
   const box=$('#catList');dlg.cat.showModal();
-  if(!webVersion()){box.innerHTML='<p>The catalog is only available in the web version of the app.</p><p class="hint">This page was opened from a file. Open the app from its web address (and install it from the browser menu), or import dataset files with ☰ → Import dataset.</p>';return}
+  catBase=webVersion()?'datasets/':GH_BASE;
   box.innerHTML='<p class="hint">Loading…</p>';
   try{
-    const r=await fetch('datasets/index.json',{cache:'no-store'});
+    const r=await fetch(catBase+'index.json',{cache:'no-store'});
     if(!r.ok)throw new Error('HTTP '+r.status);
     const c=await r.json();
     if(!c||!Array.isArray(c.datasets))throw new Error('unexpected format');
@@ -973,7 +982,7 @@ async function addFromCatalog(i,btn){
   const e=catItems[i];if(!e)return;
   btn.disabled=true;btn.textContent='Loading…';
   try{
-    const r=await fetch('datasets/'+e.file,{cache:'no-store'});
+    const r=await fetch(catBase+e.file,{cache:'no-store'});
     if(!r.ok)throw new Error('HTTP '+r.status);
     const text=await r.text();
     await importTexts([{name:e.file,text}]);
@@ -999,11 +1008,38 @@ function setupSW(){
   }).catch(()=>{});
 }
 $('#updX').onclick=()=>{$('#upd').hidden=true};
+/* ---------- Install help (shown in the browser, not in the installed app) ---------- */
+let instEvt=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function instSteps(){
+  const ua=navigator.userAgent;
+  if(/iPhone|iPad|iPod/.test(ua))return '<p><b>iPhone / iPad (Safari)</b></p><ol class="steps"><li>Tap the <b>Share</b> button (square with an arrow).</li><li>Choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Then open the app from your home screen.</li></ol><p class="hint">Use Safari; other browsers on iPhone may not offer this.</p>';
+  if(/Android/.test(ua))return '<p><b>Android (Chrome)</b></p><ol class="steps"><li>Tap the <b>⋮ menu</b> at the top right of the browser.</li><li>Choose <b>Install app</b> (or <b>Add to Home screen</b>).</li><li>Confirm with <b>Install</b>. Then open the app from your home screen or app list.</li></ol><p class="hint">Other browsers (Firefox, Samsung Internet) have a similar entry in their menu.</p>';
+  return '<p><b>Computer (Chrome, Edge)</b></p><ol class="steps"><li>Click the <b>install icon</b> at the right end of the address bar, or open the <b>⋮ menu</b>.</li><li>Choose <b>Install Knowledge &amp; Study App</b>.</li></ol>';
+}
+function showInstall(){
+  $('#instSteps').innerHTML=instSteps();$('#instNow').hidden=!instEvt;dlg.inst.showModal();
+}
+async function instHide(save){$('#inst').hidden=true;if(save)await kvSet('instHint',1)}
+async function setupInstall(){
+  if(!webVersion()||isStandalone())return;
+  $('#mInst').style.display='';
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e});
+  window.addEventListener('appinstalled',()=>{instHide(true);$('#mInst').style.display='none';if(dlg.inst.open)dlg.inst.close()});
+  if(!(await kvGet('instHint')))$('#inst').hidden=false;
+}
+$('#instHow').onclick=showInstall;
+$('#instX').onclick=()=>instHide(true);
+$('#instNow').onclick=async()=>{
+  if(!instEvt)return;
+  const e=instEvt;instEvt=null;$('#instNow').hidden=true;
+  try{await e.prompt();const c=await e.userChoice;if(c&&c.outcome==='accepted'){dlg.inst.close()}}catch(err){}
+};
 /* nothing to work on until a dataset is open */
 const need=fn=>(...a)=>{if(!curTitle){toast('Import a dataset first (☰ → Import dataset).');return}return fn(...a)};
 const MENU={
   lib:openLib,
-  cat:openCatalog,
+  cat:openCatalog,inst:showInstall,
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();dlg.prompt.showModal()},
   cards:need(showCards),chk:need(showCheck),prog:need(showProgress),img:need(()=>prefetchImages(true)),
@@ -1051,7 +1087,7 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-m]')){dlg.menu.close();return MENU[x.dataset.m]()}
   if(t.closest('[data-limp]')){dlg.lib.close();MENU.data();return}
   if(t.closest('[data-wel]')){MENU.data();return}
-  if(t.closest('[data-lcat]')){dlg.lib.close();MENU.cat();return}
+  if(t.closest('[data-lcat]')){dlg.lib.close();dlg.data.close();MENU.cat();return}
   if(t.closest('[data-wcat]')){MENU.cat();return}
   if(x=t.closest('[data-cadd]')){addFromCatalog(+x.dataset.cadd,x);return}
   if(x=t.closest('[data-lload]')){if(load(clone(lib[x.dataset.lload].data),true))dlg.lib.close();return}
@@ -1138,7 +1174,7 @@ function showEmpty(){
   await initStore();
   const t=lib[last]?last:Object.keys(lib)[0];
   if(t)load(clone(lib[t].data),true);else showEmpty();
-  backupReminder();setupSW();
+  backupReminder();setupSW();setupInstall();
   document.documentElement.dataset.ready='1';
 })();
 </script>

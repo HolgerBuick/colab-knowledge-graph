@@ -40,13 +40,66 @@ check('catalog is up to date with the dataset files',json.loads((APP/'datasets/i
 
 with sync_playwright() as pw:
     b=pw.chromium.launch()
-    # 1) opened from a file: catalog explains itself
+    # 1) opened from a file: the catalog comes straight from GitHub (mocked here, the test has no need for the network)
+    GH='https://raw.githubusercontent.com/HolgerBuick/colab-knowledge-graph/main/learning-app/datasets/'
+    gh_hits=[]
+    def gh(route):
+        u=route.request.url; gh_hits.append(u)
+        f=APP/'datasets'/u.rsplit('/',1)[1]
+        route.fulfill(status=200,body=f.read_text(encoding='utf-8'),headers={'access-control-allow-origin':'*','content-type':'text/plain'})
     ctx=b.new_context(viewport={'width':390,'height':800}); pg=ctx.new_page(); je=[]
+    pg.route(GH+'*',gh)
     pg.on('pageerror',lambda e:je.append(str(e))); pg.goto(FILE_URL); ready(pg)
-    pg.click('[data-wcat]'); pg.wait_for_selector('#dCat[open]')
-    check('file: catalog says it needs the web version','web version' in pg.inner_text('#catList'))
+    check('file: no install banner (cannot be installed from a file)',pg.evaluate("document.querySelector('#inst').hidden"))
+    pg.click('[data-wcat]'); pg.wait_for_selector('#catList .li')
+    check('file: catalog loaded from GitHub',gh_hits[0]==GH+'index.json' and 'Human Nervous System' in pg.inner_text('#catList'),gh_hits)
+    pg.click('[data-cadd="0"]'); pg.wait_for_function("document.querySelector('#title').textContent==='Human Nervous System'")
+    check('file: dataset added from GitHub',gh_hits[-1]==GH+'nervous-system.json' and pg.evaluate("data.nodes.length")==488,gh_hits)
     check('file: no service worker registration attempted',pg.evaluate("!navigator.serviceWorker.controller"))
     check('file: no JS errors',not je,je)
+    ctx.close()
+    # GitHub unreachable
+    ctx=b.new_context(viewport={'width':390,'height':800}); pg=ctx.new_page(); je=[]
+    pg.route(GH+'*',lambda r:r.abort()); pg.on('pageerror',lambda e:je.append(str(e))); pg.goto(FILE_URL); ready(pg)
+    pg.click('[data-wcat]'); pg.wait_for_function("document.querySelector('#catList').textContent.includes('Could not load')")
+    check('file: unreachable GitHub gives a clear message','Could not load the catalog' in pg.inner_text('#catList'))
+    pg.click('#dCat [data-close]'); pg.click('[data-wel]'); pg.wait_for_selector('#dData[open]')
+    check('file: import dialog offers the GitHub catalog',pg.locator('#dData [data-lcat]').count()==1)
+    check('file: no JS errors (unreachable)',not je,je)
+    ctx.close()
+
+    # install help
+    AND='Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36'
+    IOS='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
+    ctx=b.new_context(viewport={'width':390,'height':800},user_agent=AND); pg=ctx.new_page(); je=[]
+    pg.on('pageerror',lambda e:je.append(str(e))); pg.goto(URL); ready(pg)
+    pg.wait_for_function("!document.querySelector('#inst').hidden")
+    check('install: banner shown on first visit in the browser',True)
+    pg.click('#instHow'); pg.wait_for_selector('#dInst[open]')
+    st=pg.inner_text('#instSteps')
+    check('install: Android steps (menu, Install app)','Android' in st and 'Install app' in st,st[:80])
+    check('install: no "Install now" without a browser prompt',pg.evaluate("document.querySelector('#instNow').hidden"))
+    pg.click('#dInst [data-close]')
+    pg.evaluate("""()=>{window.__prompted=0;const e=new Event('beforeinstallprompt');e.prompt=async()=>{window.__prompted++};e.userChoice=Promise.resolve({outcome:'dismissed'});window.dispatchEvent(e)}""")
+    pg.click('#instHow'); pg.wait_for_selector('#dInst[open]')
+    check('install: "Install now" appears when the browser offers it',not pg.evaluate("document.querySelector('#instNow').hidden"))
+    pg.click('#instNow'); pg.wait_for_function("window.__prompted===1")
+    check('install: "Install now" opens the browser prompt',True)
+    pg.click('#dInst [data-close]')
+    pg.click('#instX'); pg.wait_for_function("document.querySelector('#inst').hidden")
+    pg.evaluate("kvGet('instHint')"); pg.reload(); ready(pg); pg.wait_for_timeout(300)
+    check('install: dismissed banner stays hidden',pg.evaluate("document.querySelector('#inst').hidden"))
+    pg.click('#bMenu'); pg.click('#dMenu [data-m="inst"]')
+    pg.wait_for_selector('#dInst[open]'); check('install: help reachable from the menu any time',True)
+    check('install: no JS errors',not je,je); ctx.close()
+    ctx=b.new_context(viewport={'width':390,'height':800},user_agent=IOS); pg=ctx.new_page(); pg.goto(URL); ready(pg)
+    pg.evaluate("MENU.inst()"); pg.wait_for_selector('#dInst[open]')
+    check('install: iPhone steps (Share, Add to Home Screen)','Add to Home Screen' in pg.inner_text('#instSteps'))
+    ctx.close()
+    ctx=b.new_context(viewport={'width':390,'height':800}); pg=ctx.new_page()
+    pg.add_init_script("const _m=window.matchMedia.bind(window);window.matchMedia=q=>q.includes('display-mode: standalone')?{matches:true,media:q,addEventListener(){},removeEventListener(){}}:_m(q)")
+    pg.goto(URL); ready(pg); pg.wait_for_timeout(300)
+    check('install: no banner and no menu entry inside the installed app',pg.evaluate("document.querySelector('#inst').hidden&&getComputedStyle(document.querySelector('#mInst')).display==='none'"))
     ctx.close()
 
     # 2) web version

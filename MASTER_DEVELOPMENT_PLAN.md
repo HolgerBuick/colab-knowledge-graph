@@ -1055,3 +1055,10 @@ In Colab, reload the latest notebook from GitHub, run normal production initiali
 - **Wichtig bei jeder Änderung an `index.html`, Manifest oder Symbolen:** `python3 learning-app/stamp_sw.py` ausführen (trägt einen Hash in `sw.js` ein; sonst melden Geräte keine neue Version). Der Test `test_catalog.py` prüft das.
 - Neuer Test `learning-app/tests/test_catalog.py` (Katalog, Offline-Start, Update-Hinweis, Fehlerfall).
 - Offen: Pages einschalten (Branch `main`, Ordner `/ (root)`; App dann unter `https://holgerbuick.github.io/colab-knowledge-graph/learning-app/`), echte Installation und Offline-Start auf dem Android-Handy prüfen. Die Katalog-Adresse ist relativ, funktioniert also unter jeder Adresse.
+
+## 38. Lern-App: Installationshilfe und Katalog auch aus der lokalen Datei — 2026-12-08
+
+- Holger hat die Installation auf Android bestätigt (Pages, Installation, Offline-Start, Bilder offline funktionieren).
+- **Installationshilfe:** Beim ersten Öffnen im Browser (nicht installiert, nicht `file://`) erscheint ein Band „Install this app" mit „How?". Der Dialog nennt die Schritte je nach Gerät (Android Chrome, iPhone Safari, Computer) und bietet „Install now", wenn der Browser die Installation anbietet. Schließen wird gemerkt; über ☰ → „Install app" jederzeit erreichbar; in der installierten App unsichtbar.
+- **Datensätze von GitHub aus der App:** Der Katalog lädt jetzt auch dann, wenn die App als lokale Datei geöffnet ist, direkt von GitHub (`raw.githubusercontent.com`, CORS offen). Zusätzlich Knopf „From GitHub catalog" im Import-Dialog. Dateiimport bleibt gleichberechtigt daneben.
+- Tests in `test_catalog.py` erweitert (GitHub-Quelle gemockt, Banner, Android/iPhone-Schritte, „Install now", installierter Modus). Nicht geprüft: das Verhalten auf iPhone, echter Installationsdialog (nur simuliert).
