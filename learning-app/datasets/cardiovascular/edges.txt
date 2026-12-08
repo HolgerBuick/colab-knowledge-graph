@@ -1,0 +1,272 @@
+# from > to | name | etymology | function
+# Only real connections between separate structures. "Part of" belongs in the tree.
+
+# --- Path of blood through the heart (right side)
+superior_vena_cava > right_atrium | Venous return from the upper body | Latin vena 'vein' | Brings deoxygenated blood from head, neck, arms and chest to the right atrium.
+inferior_vena_cava > right_atrium | Venous return from the lower body | Latin vena | Brings deoxygenated blood from the abdomen and legs to the right atrium.
+coronary_sinus > right_atrium | Cardiac venous drainage | Latin corona | Returns the heart's own venous blood to the right atrium.
+right_atrium > tricuspid_valve | Atrial emptying | Latin atrium | Blood passes through the open valve down a pressure gradient in diastole.
+tricuspid_valve > right_ventricle | Right ventricular filling | Latin ventriculus | Blood enters the right ventricle; the valve closes when the ventricle contracts.
+right_ventricle > pulmonary_valve | Right ventricular ejection | Latin eicere | The ventricle opens the valve and pushes blood into the pulmonary trunk.
+pulmonary_valve > pulmonary_trunk | Pulmonary outflow | Latin pulmo | Blood leaves the heart toward the lungs.
+right_pulmonary_artery > pulmonary_veins | Right lung gas exchange | Latin pulmo | Blood crosses the lung capillaries, takes up oxygen and gives off carbon dioxide.
+left_pulmonary_artery > pulmonary_veins | Left lung gas exchange | Latin pulmo | Blood crosses the lung capillaries, takes up oxygen and gives off carbon dioxide.
+
+# --- Path of blood through the heart (left side)
+pulmonary_veins > left_atrium | Pulmonary venous return | Latin pulmo | Oxygenated blood enters the left atrium.
+left_atrium > mitral_valve | Left atrial emptying | Latin atrium | Blood flows through the open mitral valve.
+mitral_valve > left_ventricle | Left ventricular filling | Latin ventriculus | Blood enters the left ventricle; the valve closes at the start of systole.
+left_ventricle > aortic_valve | Left ventricular ejection | Latin eicere | The ventricle opens the valve and pushes blood into the aorta at high pressure.
+aortic_valve > ascending_aorta | Systemic outflow | Greek systema | Blood leaves the heart for the body.
+chordae_tendineae > mitral_valve | Tension on the mitral leaflets | Latin chorda | Hold the leaflets closed against ventricular pressure.
+chordae_tendineae > tricuspid_valve | Tension on the tricuspid cusps | Latin chorda | Hold the cusps closed in systole.
+papillary_muscles_rv > chordae_tendineae | Right-side papillary traction | Latin papilla | Contract with the ventricle to keep tension on the chords.
+papillary_muscles_lv > chordae_tendineae | Left-side papillary traction | Latin papilla | Contract with the ventricle to keep tension on the chords.
+mitral_valve > s1 | Mitral closure sound | Latin primus | Closure of the mitral valve contributes the first heart sound.
+tricuspid_valve > s1 | Tricuspid closure sound | Latin primus | Closure of the tricuspid valve contributes the first heart sound.
+aortic_valve > s2 | Aortic closure sound | Latin secundus | Closure of the aortic valve produces the aortic component (A2) of the second heart sound.
+pulmonary_valve > s2 | Pulmonary closure sound | Latin secundus | Closure of the pulmonary valve produces the pulmonary component (P2) of the second heart sound.
+aortic_valve > dicrotic_notch | Valve closure artefact | Greek dis + krotos | Closing of the aortic valve and recoil cause a small notch in the aortic pressure curve.
+
+# --- Coronary blood supply
+aortic_sinuses > left_coronary_artery | Left coronary origin | Latin corona | Blood enters the left coronary artery from the left aortic sinus, mainly in diastole.
+aortic_sinuses > right_coronary_artery | Right coronary origin | Latin corona | Blood enters the right coronary artery from the right aortic sinus.
+lad_artery > great_cardiac_vein | Anterior myocardial perfusion | Latin myocardium | After passing the anterior wall capillaries, blood is collected by the great cardiac vein.
+posterior_descending_artery > middle_cardiac_vein | Inferior myocardial perfusion | Latin posterior | Blood crosses the inferior wall capillaries and drains to the middle cardiac vein.
+acute_marginal_artery > small_cardiac_vein | Right ventricular perfusion | Latin acutus | Blood crosses the right ventricular wall and drains to the small cardiac vein.
+great_cardiac_vein > coronary_sinus | Anterior venous drainage | Latin magnus | Empties into the coronary sinus.
+middle_cardiac_vein > coronary_sinus | Posterior venous drainage | Latin medius | Empties into the coronary sinus.
+small_cardiac_vein > coronary_sinus | Right-sided venous drainage | Latin parvus | Empties into the coronary sinus.
+sa_nodal_artery > sa_node | Pacemaker blood supply | Latin sinus | Supplies the sinoatrial node.
+av_nodal_artery > av_node | AV node blood supply | Latin atrium | Supplies the atrioventricular node.
+
+# --- Electrical conduction
+sa_node > bachmann_bundle | Atrial impulse spread, left | Latin sinus | The impulse spreads quickly to the left atrium.
+sa_node > internodal_tracts | Atrial impulse spread, right | Latin inter + nodus | The impulse reaches the AV node through preferential atrial routes.
+bachmann_bundle > left_atrium | Left atrial activation | Latin sinister | Activates the left atrial muscle so both atria contract together.
+internodal_tracts > av_node | Impulse arrival at the AV node | Latin inter + nodus | Delivers the impulse to the only gateway to the ventricles.
+av_node > av_bundle | AV delay and transmission | Latin atrium + ventriculus | After a 0.1 s delay the impulse passes to the bundle of His.
+av_bundle > purkinje_fibres | Ventricular impulse distribution through the bundle branches | Latin fasciculus | The bundle splits into the right and left bundle branches, which carry the impulse to the Purkinje network.
+right_bundle_branch > moderator_band | Right branch crossing the ventricle | Latin moderare | Carries the impulse across the right ventricle to the anterior papillary muscle.
+right_bundle_branch > purkinje_fibres | Right ventricular activation | Greek en 'in' + Latin ventriculus | Delivers the impulse to the Purkinje network of the right ventricle.
+left_anterior_fascicle > purkinje_fibres | Anterior left ventricular activation | Latin fasciculus | Delivers the impulse to the anterolateral left ventricle.
+left_posterior_fascicle > purkinje_fibres | Posterior left ventricular activation | Latin fasciculus | Delivers the impulse to the posteroinferior left ventricle.
+purkinje_fibres > myocardium | Ventricular muscle activation | Greek mys 'muscle' + kardia | Spreads excitation from endocardium to epicardium so the ventricles contract nearly together.
+gap_junction > cardiomyocyte | Cell-to-cell coupling | Old Norse gap | Passes ions from cell to cell so excitation spreads like a wave.
+pacemaker_cell > pacemaker_potential | Spontaneous depolarisation | Latin passus + macian | Pacemaker cells generate the slow diastolic depolarisation that sets heart rate.
+funny_current > t_type_calcium | Early diastolic depolarisation hands on | Latin transire | The funny current brings the membrane to the T-type activation voltage.
+t_type_calcium > nodal_upstroke | Approach to threshold | Latin limen 'threshold' | The T-type current brings the cell to the L-type threshold.
+l_type_calcium_channel > ryanodine_receptor | Trigger calcium | Latin calx 'lime' | Small Ca2+ entry opens the ryanodine receptor.
+ryanodine_receptor > troponin_c | Calcium released to myofilaments | Latin calx | The large Ca2+ release binds troponin C and unmasks the actin binding sites.
+troponin_c > cardiac_sarcomere | Cross-bridge activation | Greek tropos | Calcium-bound troponin allows actin-myosin cycling and shortening.
+cardiac_sarcoplasmic_reticulum > ryanodine_receptor | Calcium store feeds release | Greek sarx | The sarcoplasmic reticulum is the source of most of the activator calcium.
+serca > cardiac_sarcoplasmic_reticulum | Calcium reuptake | Latin calx | Pumps Ca2+ back into the store, ending the contraction and refilling the store.
+phospholamban > serca | Brake on calcium reuptake | Greek phos + lambanein | Unphosphorylated phospholamban slows SERCA; phosphorylation lifts the brake.
+beta1_receptor > funny_current | Raises pacemaker current | Greek beta | Noradrenaline raises cAMP, which opens HCN channels and speeds the pacemaker.
+m2_receptor > funny_current | Lowers pacemaker current | Latin muscarinus | Acetylcholine lowers cAMP and slows the pacemaker; K+ channels also hyperpolarise the cell.
+beta1_receptor > l_type_calcium_channel | Raises calcium entry | Greek beta | Phosphorylation increases Ca2+ entry and contractility.
+beta1_receptor > phospholamban | Phosphorylates phospholamban | Greek beta | Speeds relaxation so filling time is not lost at higher rates.
+phase_0 > qrs_complex | Depolarisation on the ECG | Greek phasis | The ventricular upstroke is seen as the QRS complex.
+phase_2 > st_segment | Plateau on the ECG | Old French plat | The plateau is seen as the isoelectric ST segment.
+phase_3 > t_wave | Repolarisation on the ECG | Latin re + polus | Ventricular repolarisation is seen as the T wave.
+sa_node > p_wave | Atrial depolarisation on the ECG | Latin sinus | The spread of excitation through the atria is seen as the P wave.
+av_node > pr_interval | AV delay on the ECG | Latin atrium + ventriculus | The conduction delay at the AV node makes up most of the PR interval.
+
+# --- Cardiac cycle
+atrial_systole > isovolumetric_contraction | Cycle: atrial kick to ventricular contraction | Greek systole | After atrial contraction the ventricle starts to contract with all valves closed.
+isovolumetric_contraction > rapid_ejection | Cycle: valve opening | Latin eicere | When ventricular pressure exceeds aortic pressure the valves open.
+rapid_ejection > reduced_ejection | Cycle: ejection slows | Latin reducere | Ejection slows as pressures equalise.
+reduced_ejection > isovolumetric_relaxation | Cycle: valve closure | Latin relaxare | The semilunar valves close and the ventricle relaxes.
+isovolumetric_relaxation > rapid_filling | Cycle: AV valve opening | Old English fyllan | When ventricular pressure falls below atrial pressure the AV valves open.
+rapid_filling > diastasis | Cycle: filling slows | Greek diastasis | Pressures equalise and filling slows.
+diastasis > atrial_systole | Cycle: next beat | Greek systole | The next SA node impulse starts the next atrial contraction.
+isovolumetric_relaxation > dicrotic_notch | Relaxation notch | Greek dis + krotos | The brief rise in aortic pressure follows valve closure.
+
+# --- Cardiac output and pressure
+preload > stroke_volume | Frank-Starling mechanism | Latin prae + Old English hlād | More filling gives a stronger beat.
+contractility > stroke_volume | Inotropic effect | Greek is 'fibre' + tropos | Stronger contraction ejects more blood and leaves a lower end-systolic volume.
+afterload > stroke_volume | Opposing ejection | Old English æfter | Higher pressure to be overcome lowers stroke volume.
+stroke_volume > cardiac_output | Volume per beat | Old English strācian | Stroke volume times heart rate makes cardiac output.
+heart_rate > cardiac_output | Beats per minute | Latin rata | Heart rate times stroke volume makes cardiac output.
+cardiac_output > blood_pressure | Flow times resistance | Latin pressio | Mean arterial pressure equals cardiac output times total peripheral resistance.
+total_peripheral_resistance > blood_pressure | Resistance raises pressure | Greek peripheria | Higher resistance at a given output raises pressure.
+arterioles > total_peripheral_resistance | Main resistance vessels | Latin arteriola | The radius of arterioles sets most of the resistance.
+poiseuille_law > total_peripheral_resistance | Radius to the fourth power | Jean Poiseuille | A small change in arteriolar radius changes resistance a great deal.
+vascular_smooth_muscle > arterioles | Vessel tone | Latin musculus | Smooth muscle contraction narrows the arteriole.
+venous_return > preload | Filling sets preload | Latin venire | Blood returning to the heart sets the end-diastolic volume.
+blood_volume > venous_return | Volume sets return | Latin volumen | Higher blood volume raises mean filling pressure and venous return.
+skeletal_muscle_pump > venous_return | Muscle pump | Latin musculus | Leg muscle contraction squeezes the veins and assists return.
+respiratory_pump > venous_return | Breathing pump | Latin respirare | Inspiration lowers chest pressure and draws blood into the thorax.
+venous_valves > venous_return | One-way flow | Latin valva | Valves turn the squeeze of the muscle pump into forward flow.
+
+# --- Arterial pathways
+ascending_aorta > aortic_arch | Aortic continuation | Latin ascendere | Blood continues over the arch.
+aortic_arch > descending_thoracic_aorta | Aortic continuation | Latin arcus | Blood continues down the chest.
+descending_thoracic_aorta > abdominal_aorta | Aortic continuation | Greek thorax | Blood crosses the diaphragm.
+abdominal_aorta > coeliac_trunk | Foregut supply | Greek koilia | Supplies stomach, liver and spleen.
+abdominal_aorta > superior_mesenteric_artery | Midgut supply | Greek mesos + enteron | Supplies the small intestine and right colon.
+abdominal_aorta > inferior_mesenteric_artery | Hindgut supply | Latin inferior | Supplies the left colon and rectum.
+abdominal_aorta > renal_artery | Renal supply | Latin ren | Delivers about 20 percent of cardiac output to the kidneys.
+abdominal_aorta > gonadal_arteries | Gonadal supply | Greek gone | Supplies the testes or ovaries.
+abdominal_aorta > common_iliac_artery | Pelvic and leg supply | Latin ilia | Terminal division into the two iliac arteries.
+brachiocephalic_trunk > right_subclavian_artery | Right arm supply | Greek brachion + kephale | Gives the right arm and right vertebral artery.
+brachiocephalic_trunk > right_common_carotid | Right head supply | Greek karos | Gives the right carotid artery.
+right_subclavian_artery > axillary_artery | Arm supply | Latin axilla | Becomes the axillary artery at the first rib.
+left_subclavian_artery > axillary_artery | Arm supply | Latin axilla | Becomes the axillary artery at the first rib.
+axillary_artery > brachial_artery | Arm supply | Greek brachion | Continues as the brachial artery.
+brachial_artery > radial_artery | Lateral forearm supply | Latin radius | Divides at the elbow into radial and ulnar arteries.
+brachial_artery > ulnar_artery | Medial forearm supply | Latin ulna | Divides at the elbow into radial and ulnar arteries.
+radial_artery > palmar_arches | Deep palmar supply | Latin palma | Supplies the deep palmar arch.
+ulnar_artery > palmar_arches | Superficial palmar supply | Latin palma | Supplies the superficial palmar arch.
+right_subclavian_artery > vertebral_artery | Posterior brain supply | Latin vertebra | Gives the vertebral artery.
+left_subclavian_artery > vertebral_artery | Posterior brain supply | Latin vertebra | Gives the vertebral artery.
+vertebral_artery > basilar_artery | Union of vertebral arteries | Greek basis | The two vertebral arteries merge into the basilar artery.
+basilar_artery > posterior_cerebral | Posterior cerebral supply | Latin posterior | Divides into the two posterior cerebral arteries.
+right_common_carotid > carotid_sinus | Carotid bifurcation | Latin sinus | The carotid sinus lies at the origin of the internal carotid artery.
+left_common_carotid > carotid_sinus | Carotid bifurcation | Latin sinus | The carotid sinus lies at the origin of the internal carotid artery.
+right_common_carotid > internal_carotid | Brain supply | Latin internus | Divides into internal and external carotid arteries.
+right_common_carotid > external_carotid | Face and scalp supply | Latin externus | Divides into internal and external carotid arteries.
+internal_carotid > anterior_cerebral | Anterior cerebral supply | Latin cerebrum | Terminal branch supplying the medial hemisphere.
+internal_carotid > middle_cerebral | Lateral cerebral supply | Latin medius | Largest terminal branch.
+internal_carotid > posterior_communicating | Anterior-posterior link | Latin communicare | Joins the carotid and vertebrobasilar systems.
+posterior_communicating > posterior_cerebral | Anterior-posterior link | Latin communicare | Completes the posterior side of the circle of Willis.
+anterior_cerebral > anterior_communicating | Left-right link | Latin communicare | Completes the anterior side of the circle of Willis.
+common_iliac_artery > internal_iliac_artery | Pelvic supply | Latin internus | Divides into internal and external iliac arteries.
+common_iliac_artery > external_iliac_artery | Leg supply | Latin externus | Divides into internal and external iliac arteries.
+external_iliac_artery > femoral_artery | Thigh supply | Latin femur | Continues under the inguinal ligament.
+femoral_artery > popliteal_artery | Knee supply | Latin poples | Continues through the adductor hiatus.
+popliteal_artery > anterior_tibial | Anterior leg supply | Latin tibia | Divides into anterior and posterior tibial arteries.
+popliteal_artery > posterior_tibial | Posterior leg supply | Latin tibia | Divides into anterior and posterior tibial arteries.
+posterior_tibial > fibular_artery | Lateral leg supply | Latin fibula | Gives the fibular artery.
+anterior_tibial > dorsalis_pedis | Foot supply | Latin dorsum + pes | Continues onto the top of the foot.
+internal_iliac_artery > umbilical_arteries | Fetal return to the placenta | Latin umbilicus | In the fetus, the internal iliac arteries continue as the umbilical arteries.
+
+# --- Microcirculation and veins
+elastic_arteries > muscular_arteries | Conducting to distributing arteries | Latin arteria | Blood moves from the large stretching arteries to the muscular distributing arteries.
+muscular_arteries > arterioles | Distributing to resistance vessels | Latin musculus | Blood enters the resistance vessels.
+arterioles > metarterioles | Entry to the capillary bed | Greek meta | Blood moves toward the capillaries.
+metarterioles > capillaries | Capillary feed | Latin capillaris | Feeds the true capillaries.
+precapillary_sphincters > capillaries | Gate to the capillary bed | Greek sphinkter | Open or close the entry to individual capillaries.
+arterioles > venules | Shunt bypassing capillaries | Greek anastomosis | In skin, blood bypasses the capillaries to lose heat.
+capillaries > venules | Exchange then collection | Latin venula | Blood leaves the exchange vessels into the venules.
+venules > veins | Return towards the heart | Latin vena | Blood collects in progressively larger veins.
+capillary_hydrostatic_pressure > capillary_exchange | Filtration | Greek hydor + statikos | Pushes fluid out of the capillary, mainly at the arterial end.
+plasma_oncotic_pressure > capillary_exchange | Reabsorption | Greek onkos | Draws fluid back into the capillary, mainly at the venous end.
+capillary_exchange > oedema | Excess filtration | Greek oidema | When filtration exceeds drainage, tissue fluid collects.
+capillary_exchange > lymphatic_capillaries | Fluid not reabsorbed drains | Latin lympha | About 3 L a day of filtered fluid is taken up by lymphatics.
+internal_jugular_vein > brachiocephalic_veins | Head and neck return | Latin jugulum | Joins the subclavian vein to form the brachiocephalic vein.
+subclavian_vein > brachiocephalic_veins | Arm return | Latin sub + clavis | Joins the internal jugular vein to form the brachiocephalic vein.
+external_jugular_vein > subclavian_vein | Superficial neck return | Latin jugulum | Drains into the subclavian vein.
+hemiazygos_veins > azygos_vein | Left chest wall return | Greek hemi | Crosses to the azygos vein.
+cephalic_vein > subclavian_vein | Lateral arm return | Greek kephale | Drains superficial arm blood into the axillary and subclavian veins.
+basilic_vein > brachial_veins | Medial arm return | Greek basilikos | Joins the deep brachial veins.
+brachial_veins > subclavian_vein | Deep arm return | Latin brachium | Continues as the axillary and subclavian veins.
+median_cubital_vein > cephalic_vein | Superficial arm link | Latin cubitum | Shunts blood between the superficial veins.
+median_cubital_vein > basilic_vein | Superficial arm link | Latin cubitum | Shunts blood between the superficial veins.
+great_saphenous_vein > femoral_vein | Superficial leg return | Arabic safin | Joins the femoral vein at the saphenofemoral junction.
+small_saphenous_vein > popliteal_vein | Calf return | Arabic safin | Joins the popliteal vein behind the knee.
+anterior_tibial_vein > popliteal_vein | Deep leg return | Latin tibia | Joins the popliteal vein.
+posterior_tibial_vein > popliteal_vein | Deep leg return | Latin tibia | Joins the popliteal vein.
+popliteal_vein > femoral_vein | Deep leg return | Latin poples | Continues as the femoral vein.
+femoral_vein > external_iliac_vein | Leg return | Latin femur | Continues as the external iliac vein.
+external_iliac_vein > common_iliac_vein | Leg return | Latin externus | Joins the internal iliac vein.
+internal_iliac_vein > common_iliac_vein | Pelvic return | Latin internus | Joins the external iliac vein.
+perforating_veins > femoral_vein | Superficial to deep drainage | Latin perforare | Direct blood from superficial to deep veins.
+superior_mesenteric_vein > hepatic_portal_vein | Small intestine portal return | Greek mesos + enteron | Carries absorbed nutrients to the portal vein.
+splenic_vein > hepatic_portal_vein | Spleen portal return | Greek splen | Carries blood from the spleen to the portal vein.
+inferior_mesenteric_vein > splenic_vein | Colon portal return | Latin inferior | Drains into the splenic vein.
+hepatic_portal_vein > sinusoidal_capillaries | Liver processing | Latin porta | Portal blood is filtered through the liver sinusoids.
+sinusoidal_capillaries > hepatic_veins | Liver outflow | Latin sinus | Blood leaves the liver through the hepatic veins.
+renal_artery > fenestrated_capillaries | Glomerular filtration | Latin fenestra | Blood is filtered through fenestrated glomerular capillaries.
+fenestrated_capillaries > renal_veins | Renal outflow | Latin fenestra | Blood leaves the kidney in the renal veins.
+lacteals > lymphatic_vessels | Fat absorption | Latin lacteus | Absorbed fat travels in the lymph.
+lymphatic_capillaries > lymphatic_vessels | Lymph collection | Latin lympha | Fluid flows into collecting vessels.
+lymphatic_vessels > lymph_nodes | Lymph filtration | Latin nodus | Lymph is filtered and monitored by immune cells.
+lymph_nodes > thoracic_duct | Left lymph return | Latin ductus | Most lymph is collected by the thoracic duct.
+lymph_nodes > right_lymphatic_duct | Right upper lymph return | Latin ductus | The right arm and head drain here.
+cisterna_chyli > thoracic_duct | Lymph passes upward | Greek chylos | The thoracic duct begins here.
+thoracic_duct > subclavian_vein | Lymph returns to blood | Latin ductus | Empties at the left venous angle.
+right_lymphatic_duct > subclavian_vein | Lymph returns to blood | Latin ductus | Empties at the right venous angle.
+
+# --- Fetal circulation
+umbilical_vein > ductus_venosus | Oxygenated placental blood bypasses the liver | Latin ductus | About half of the umbilical blood skips the liver.
+ductus_venosus > inferior_vena_cava | Placental blood to the heart | Latin venosus | Placental blood joins the vena cava.
+right_atrium > foramen_ovale | Right-to-left atrial shunt | Latin ovum | Blood bypasses the lungs through this opening.
+foramen_ovale > left_atrium | Right-to-left atrial shunt | Latin ovum | Oxygenated blood reaches the left side and the head.
+pulmonary_trunk > ductus_arteriosus | Pulmonary bypass | Latin ductus | Blood bypasses the high-resistance lungs.
+ductus_arteriosus > aortic_arch | Pulmonary bypass | Latin arteriosus | Blood joins the aorta beyond the head vessels.
+
+# --- Neural reflexes and receptors
+carotid_sinus > carotid_sinus_nerve | Carotid pressure signal | Latin sinus | Stretch of the carotid sinus wall changes the firing rate.
+aortic_arch > aortic_depressor_nerve | Aortic pressure signal | Latin arcus | Stretch of the aortic arch changes the firing rate.
+carotid_sinus_nerve > nts | Afferent limb (glossopharyngeal nerve) | Latin afferre 'to carry to' | Carries carotid pressure signals to the medulla.
+aortic_depressor_nerve > nts | Afferent limb (vagus nerve) | Latin afferre | Carries aortic pressure signals to the medulla.
+nts > cardioinhibitory_centre | Excites vagal neurons | Latin inhibere | Raised pressure increases the parasympathetic drive to the heart.
+nts > cardioacceleratory_centre | Inhibits sympathetic neurons | Latin accelerare | Raised pressure reduces the sympathetic drive through an inhibitory interneuron.
+cardioinhibitory_centre > cardiac_vagal_fibres | Vagal outflow | Latin vagus | Parasympathetic efferent to the heart.
+cardioacceleratory_centre > sympathetic_cardiac_nerves | Sympathetic outflow to the heart | Greek sympathes | Sympathetic efferents raise heart rate and contractility.
+cardioacceleratory_centre > sympathetic_vasomotor_nerves | Sympathetic outflow to vessels | Latin motor | Sets resting vascular tone.
+cardiac_vagal_fibres > sa_node | Vagal slowing of heart rate | Latin vagus | Acetylcholine hyperpolarises and slows the SA node.
+cardiac_vagal_fibres > av_node | Vagal slowing of conduction | Latin vagus | Acetylcholine prolongs the AV delay.
+sympathetic_cardiac_nerves > sa_node | Sympathetic speeding of heart rate | Greek sympathes | Noradrenaline steepens the pacemaker potential.
+sympathetic_cardiac_nerves > av_node | Sympathetic speeding of conduction | Greek sympathes | Noradrenaline shortens the AV delay.
+sympathetic_cardiac_nerves > myocardium | Sympathetic contractility | Greek sympathes | Noradrenaline strengthens contraction.
+sympathetic_cardiac_nerves > beta1_receptor | Noradrenaline signal | Greek beta | Acts on cardiac beta-1 receptors.
+cardiac_vagal_fibres > m2_receptor | Acetylcholine signal | Latin muscarinus | Acts on nodal M2 receptors.
+sympathetic_vasomotor_nerves > perivascular_nerves | Peripheral release | Greek peri | Terminals lie in the vessel adventitia.
+perivascular_nerves > alpha1_receptor | Noradrenaline on vessels | Greek alpha | Acts on vascular alpha-1 receptors.
+alpha1_receptor > vascular_smooth_muscle | Vasoconstriction | Latin vas + constringere 'to tighten' | Contracts smooth muscle and raises resistance.
+beta2_receptor > vascular_smooth_muscle | Vasodilation in muscle | Greek beta | Relaxes smooth muscle in skeletal muscle and coronary vessels.
+adrenaline > beta2_receptor | Circulating adrenaline | Greek epi + nephros | Dilates muscle vessels.
+adrenaline > beta1_receptor | Circulating adrenaline | Greek epi + nephros | Raises heart rate and contractility.
+adrenaline > alpha1_receptor | Circulating adrenaline at high dose | Greek epi + nephros | Constricts skin and gut vessels.
+chemoreceptors > cardioacceleratory_centre | Hypoxia raises sympathetic tone | Greek chemeia | Low oxygen increases the sympathetic drive.
+atrial_receptors > natriuretic_peptides | Stretch releases ANP | Latin atrium | Atrial stretch triggers release of atrial natriuretic peptide.
+atrial_receptors > nts | Low-pressure volume signal | Latin atrium | Reports filling of the central veins and atria.
+blood_pressure > baroreceptors | Pressure sensing | Greek baros | Stretch of the arterial wall activates baroreceptors.
+
+# --- Hormonal regulation (RAAS and others)
+blood_pressure > juxtaglomerular_cells | Low pressure releases renin | Latin juxta + glomus | Low renal perfusion, low sodium or sympathetic activity stimulates renin release.
+juxtaglomerular_cells > renin | Renin release | Latin ren | Releases the first enzyme of the cascade.
+renin > angiotensinogen | Cleaves angiotensinogen | Latin ren | Splits the plasma precursor into angiotensin I.
+angiotensinogen > angiotensin_i | Cleavage product | Greek aggeion | Gives the inactive decapeptide.
+angiotensin_i > angiotensin_ii | Conversion by ACE | Latin convertere | ACE removes two amino acids to form angiotensin II.
+angiotensin_ii > at1_receptor | Receptor binding | Greek aggeion | Acts through AT1 receptors.
+at1_receptor > vascular_smooth_muscle | Vasoconstriction | Latin constringere | Contracts arterioles and raises pressure.
+at1_receptor > aldosterone | Aldosterone release | Greek stereos | Stimulates the adrenal cortex.
+angiotensin_ii > adh | ADH release | Greek anti + dia + ouron | Stimulates release of vasopressin and thirst.
+aldosterone > blood_volume | Sodium and water retention | Latin natrium | The kidney retains sodium and water, raising volume.
+adh > blood_volume | Water retention | Greek anti + dia + ouron | The kidney retains water, raising volume.
+natriuretic_peptides > blood_volume | Sodium and water loss | Latin natrium | The kidney excretes sodium and water, lowering volume.
+metabolic_vasodilators > arterioles | Active tissue vasodilation | Greek metabole | Relax arterioles in working tissue.
+myogenic_response > arterioles | Stretch response | Greek mys + genes | Stretch makes arterioles contract, keeping flow steady.
+nitric_oxide > vascular_smooth_muscle | Endothelial vasodilation | Greek nitron | Raises cGMP in muscle cells and relaxes them.
+endothelin_1 > vascular_smooth_muscle | Endothelial vasoconstriction | Greek endon | Contracts the vessel.
+endothelium > nitric_oxide | Shear-stress release | Greek endon + thele | Endothelium makes nitric oxide in response to flow.
+endothelium > endothelin_1 | Constrictor release | Greek endon + thele | Endothelium releases endothelin-1 on injury or stress.
+prostacyclin > platelets | Anti-aggregation | prostaglandin + cyclic | Prevents platelets from sticking to healthy endothelium.
+
+# --- Blood cells, oxygen and clotting
+haematopoietic_stem_cell > megakaryocyte | Platelet lineage | Greek megas + karyon | Differentiates into megakaryocytes.
+megakaryocyte > platelets | Platelet shedding | Greek thrombos | Fragments off into platelets.
+haematopoietic_stem_cell > reticulocyte | Red cell lineage | Latin reticulum | Matures into reticulocytes.
+reticulocyte > erythrocytes | Maturation | Greek erythros | Matures into mature red cells in the blood within a day or two.
+erythropoietin > bone_marrow | Stimulates red cell production | Greek erythros + poiein | Raises red cell output when oxygen is low.
+thrombopoietin > megakaryocyte | Stimulates platelet production | Greek thrombos + poiein | Raises megakaryocyte numbers.
+haemoglobin_group > oxygen_dissociation_curve | Cooperative binding | Greek haima + Latin globus | Each bound oxygen raises the affinity of the rest, giving the S-shaped curve.
+bpg_23 > haemoglobin_a | Lowers oxygen affinity | Latin bis | Binds deoxy-haemoglobin and shifts the curve right.
+bohr_effect > oxygen_dissociation_curve | Right shift in active tissue | Christian Bohr | Acid and carbon dioxide shift the curve right, releasing oxygen.
+carboxyhaemoglobin > oxygen_dissociation_curve | Left shift with carbon monoxide | Latin carbo | Carbon monoxide shifts the curve left and blocks oxygen release.
+haldane_effect > co2_transport | Deoxygenation promotes carbon dioxide uptake | John Scott Haldane | Deoxygenated blood carries more carbon dioxide.
+carbonic_anhydrase > co2_transport | Bicarbonate formation | Greek hydor | Speeds the conversion of carbon dioxide to bicarbonate.
+tissue_factor > extrinsic_pathway | Initiation of clotting | Latin textus | Tissue factor exposed on injury binds factor VII.
+extrinsic_pathway > common_pathway | Activates factor X | Latin extrinsecus | Leads to the common pathway.
+intrinsic_pathway > common_pathway | Activates factor X | Latin intrinsecus | Leads to the common pathway.
+common_pathway > thrombin | Thrombin generation | Greek thrombos | Prothrombin is converted to thrombin.
+thrombin > fibrinogen | Fibrin formation | Latin fibra | Thrombin cleaves fibrinogen to fibrin monomers.
+fibrinogen > fibrin | Fibrin formation | Latin fibra | Fibrinogen is the source of the clot mesh.
+thrombin > platelets | Platelet activation | Greek thrombos | Thrombin is a strong platelet activator.
+von_willebrand_factor > platelet_plug | Platelet anchoring | Erik von Willebrand | Anchors platelets to damaged vessel wall.
+platelets > platelet_plug | Plug formation | Old French plate | Platelets stick, change shape and aggregate.
+tpa > plasmin | Plasmin activation | Latin plasma | Converts plasminogen to plasmin.
+plasmin > fibrin | Clot dissolution | Latin plasma | Digests fibrin into soluble fragments.

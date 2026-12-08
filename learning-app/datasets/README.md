@@ -24,3 +24,12 @@ Der Bauer **bricht ab**, wenn etwas nicht stimmt: doppelte Namen oder IDs, unbek
 - Etymologien und Funktionen sind aus meinem Fachwissen geschrieben und **nicht gegen ein Lehrbuch geprüft**. Bitte beim Lernen auf Fehler achten; Korrekturen sind in der App über „Edit" oder in den Textquellen möglich.
 - Manche Gliederungen sind Lehrbuchkonventionen (z. B. Substantia nigra unter Mittelhirn, nicht unter Basalganglien; Hypophyse unter ZNS). Überschneidende Zuordnungen stehen im Funktionstext.
 - Faserbahnen stehen doppelt: als Struktur im Rückenmark-Baum (z. B. Lateral corticospinal tract) und als Verbindung zwischen Ursprung und Ziel.
+
+## cardiovascular-system.json — Human Cardiovascular System
+
+445 Strukturen und 246 Verbindungen, auf Englisch, mit Herkunft der Namen (Etymologie) und Funktion. Quellen in `cardiovascular/`.
+
+- **Gliederung:** Herz (Hülle, Wand, Kammern, Klappen, Herzkranzgefäße, Reizleitungssystem), Blutgefäße (Wandschichten, Typen, Arterien, Venen, Pfortader, Gehirnvenen), Blut (Plasma, Zellen, Hämoglobin, Gastransport, Blutbildung, Gerinnung, Blutgruppen), Kreislaufwege (auch fetal), Lymphe, Herzphysiologie (Zelltypen, Aktionspotenziale, Kalziumkopplung, Herzzyklus, Herztöne), EKG, Hämodynamik, Regulation (Nerven, Hormone, lokal).
+- **Verbindungen:** Blutfluss, Reizleitung, Phasen des Herzzyklus, Reflexbögen, RAAS, Gerinnung, Ursache-Wirkung-Beziehungen zwischen Größen wie Vorlast, Schlagvolumen, Herzzeitvolumen und Blutdruck.
+- Gebaut mit `python3 learning-app/datasets/build_dataset.py cardiovascular`, danach `python3 learning-app/datasets/build_catalog.py`.
+- **Nicht gegen ein Lehrbuch geprüft.** Zahlenwerte und Herkunftsangaben sind aus Fachwissen; bitte beim Lernen auf Fehler achten.

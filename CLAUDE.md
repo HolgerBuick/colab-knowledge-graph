@@ -1,6 +1,6 @@
 # CLAUDE.md — Übergabe und Arbeitsregeln
 
-Claude Code liest diese Datei beim Start automatisch. Sie ist die **aktuelle Kurzfassung**. Die lange Entstehungsgeschichte steht in `MASTER_DEVELOPMENT_PLAN.md` (Abschnitte 1 bis 37), Details zur Lern-App in `learning-app/KONZEPT.md` und `learning-app/REVIEW.md`.
+Claude Code liest diese Datei beim Start automatisch. Sie ist die **aktuelle Kurzfassung**. Die lange Entstehungsgeschichte steht in `MASTER_DEVELOPMENT_PLAN.md` (Abschnitte 1 bis 39), Details zur Lern-App in `learning-app/KONZEPT.md` und `learning-app/REVIEW.md`.
 
 Stand: 2026-12-08 (nach Umbau der Bibliothek; Commit siehe `git log`).
 
@@ -35,11 +35,13 @@ Stand: 2026-12-08 (nach Umbau der Bibliothek; Commit siehe `git log`).
 - Keine erfundenen Bild-URLs. Bilder nur aus echten, geprüften Quellen oder über „Suggest images".
 - Vokabular noch offen: optionales `type` an Kanten (Teil von / Lage / Verbindung), `synonyms` für die Suche. Brücke zur Wissensdatenbank: `parent` ↔ `part_of`.
 
-## 5. Datensatz „Human Nervous System"
+## 5. Datensätze (Quellen als Textdateien)
+
+Zwei Datensätze: **Human Nervous System** (`nervous_system/`, 488 Strukturen, 159 Verbindungen) und **Human Cardiovascular System** (`cardiovascular/`, 445 Strukturen, 246 Verbindungen: Herz, Gefäße, Blut, Reizleitung, Herzzyklus, EKG, Hämodynamik, Gerinnung, Regulation). Beschreibung unten gilt für beide; Aufruf `python3 learning-app/datasets/build_dataset.py [nervous_system|cardiovascular]` (ohne Namen: beide).
 
 - Quelle: `learning-app/datasets/nervous_system/*.txt` (eine Struktur pro Zeile `id | Name | Etymologie | Funktion`, Einrückung = Unterstruktur, `@ parent_id` hängt Zeilen unter einen Eltern-Knoten, `edges.txt` für Verbindungen `von > nach | Name | Etymologie | Funktion`).
-- `python3 learning-app/datasets/build_dataset.py` prüft und schreibt `nervous-system.json` (488 Strukturen, 159 Verbindungen). Der Bauer bricht bei Fehlern ab. Die Datei wird in der App importiert, nicht eingebettet.
-- Inhalte sind aus Fachwissen geschrieben und **nicht gegen ein Lehrbuch geprüft**. Fehler, die Holger meldet, in den Textquellen korrigieren, neu bauen, einbetten, testen.
+- `build_dataset.py` prüft und schreibt `nervous-system.json` bzw. `cardiovascular-system.json`. Der Bauer bricht bei Fehlern ab. Danach `build_catalog.py` laufen lassen, damit der Katalog (`index.json`) stimmt. Die Dateien werden in der App importiert, nicht eingebettet. Neuer Datensatz: Eintrag in `DATASETS` in `build_dataset.py`, Quellordner anlegen, Test nach dem Muster `test_cardiovascular.py`.
+- Inhalte beider Datensätze sind aus Fachwissen geschrieben und **nicht gegen ein Lehrbuch geprüft**. Fehler, die Holger meldet, in den Textquellen korrigieren, neu bauen, einbetten, testen.
 - Neue Themen (Muskeln, Skelett, Herz-Kreislauf) als eigene Quellordner nach demselben Muster anlegen.
 
 ## 6. Befehle
@@ -51,6 +53,7 @@ python3 learning-app/tests/test_offline_images.py
 python3 learning-app/tests/test_nervous_system.py
 python3 learning-app/tests/test_library.py
 python3 learning-app/tests/test_catalog.py
+python3 learning-app/tests/test_cardiovascular.py
 python3 learning-app/datasets/build_dataset.py
 python3 learning-app/datasets/build_catalog.py   # Katalog index.json nach jedem Datensatz-Neubau
 python3 learning-app/stamp_sw.py                 # nach JEDER Aenderung an index.html/Manifest/Symbolen
@@ -85,6 +88,6 @@ Vorschlag in dieser Reihenfolge:
 ## 9. Start einer neuen Sitzung
 
 1. `git pull`, diese Datei lesen, bei Bedarf `learning-app/KONZEPT.md` und `learning-app/REVIEW.md`.
-2. Alle sechs Testdateien (Abschnitt 6) laufen lassen, um den Ausgangszustand zu bestätigen. Falls Playwright fehlt: `pip install playwright`, dann den passenden Browser verlinken (`ln -s /opt/pw-browsers/chromium_headless_shell-1243 /opt/pw-browsers/chromium_headless_shell-<Nummer aus der Fehlermeldung>`). Ein Test (`test_offline_images`) bleibt beim ersten Lauf manchmal hängen; einfach wiederholen.
+2. Alle sieben Testdateien (Abschnitt 6) laufen lassen, um den Ausgangszustand zu bestätigen. Falls Playwright fehlt: `pip install playwright`, dann den passenden Browser verlinken (`ln -s /opt/pw-browsers/chromium_headless_shell-1243 /opt/pw-browsers/chromium_headless_shell-<Nummer aus der Fehlermeldung>`). Ein Test (`test_offline_images`) bleibt beim ersten Lauf manchmal hängen; einfach wiederholen.
 3. Holger kurz sagen, was als Nächstes ansteht, und direkt anfangen; nur bei echten Weggabelungen fragen.
 4. Am Ende Masterplan um einen kurzen Abschnitt ergänzen (Datum, was geändert, was offen).

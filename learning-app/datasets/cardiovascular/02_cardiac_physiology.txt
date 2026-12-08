@@ -1,0 +1,74 @@
+@ cardiac_physiology
+cardiac_cells | Cardiac cell types | Greek kardia + Latin cellula 'small room' | Specialised muscle cells with different electrical and mechanical roles.
+  cardiomyocyte | Cardiomyocyte (working myocyte) | Greek mys 'muscle' + kytos 'cell' | Striated, branched, usually single-nucleus cell that contracts to pump blood; depends on aerobic metabolism.
+  pacemaker_cell | Pacemaker cell | Latin passus 'step' + Old English macian 'to make' | Cell with unstable resting potential that depolarises spontaneously; found in the SA and AV nodes.
+  intercalated_disc | Intercalated disc | Latin intercalare 'to insert' | Cell-to-cell junction joining myocytes end to end; holds gap junctions and desmosomes.
+  gap_junction | Gap junction | Old Norse gap 'chasm' | Connexin channels that pass current between cells so the heart works as a functional syncytium.
+  t_tubule | T-tubule | Latin tubulus 'small tube' | Membrane invagination at the Z-disc that carries the action potential deep into the cell.
+  cardiac_sarcoplasmic_reticulum | Sarcoplasmic reticulum | Greek sarx 'flesh' + plasma + Latin reticulum 'little net' | Calcium store; releases calcium through ryanodine receptors during excitation.
+  cardiac_sarcomere | Cardiac sarcomere | Greek sarx + meros 'part' | Contractile unit of actin and myosin between two Z-discs.
+membrane_potentials | Cardiac action potentials | Latin potentia 'power' | The shapes of the electrical signal differ between nodal and working cells.
+  pacemaker_potential | Pacemaker potential | Latin potentia | Slow diastolic depolarisation (phase 4) in nodal cells that brings the membrane to threshold.
+    funny_current | Funny current (If) | 'Funny' because it activates on hyperpolarisation, unlike most channels | Mixed Na+/K+ inward current through HCN channels that starts the diastolic depolarisation.
+    t_type_calcium | T-type calcium current | Transient (fast inactivating) | Small inward Ca2+ current late in phase 4 that reaches the threshold.
+    nodal_upstroke | Nodal upstroke (phase 0) | Latin nodus 'knot' | Slow rise carried by L-type Ca2+ channels; this is why nodal conduction is slow.
+  ventricular_action_potential | Ventricular action potential | Latin ventriculus | Long plateau potential (about 250 to 300 ms) that gives the sustained contraction.
+    phase_0 | Phase 0: rapid depolarisation | Greek phasis 'appearance' | Fast Na+ entry through voltage-gated channels; potential rises to about +30 mV.
+    phase_1 | Phase 1: early repolarisation | Greek phasis | Na+ channels inactivate and transient K+ outward current produces a small notch.
+    phase_2 | Phase 2: plateau | Old French plat 'flat' | Inward L-type Ca2+ current balances outward K+ current; calcium enters to trigger contraction.
+    phase_3 | Phase 3: repolarisation | Latin re 'again' + polus 'pole' | Ca2+ channels close and delayed rectifier K+ current restores the negative potential.
+    phase_4 | Phase 4: resting potential | Latin potentia | About -90 mV held by the inward rectifier K+ current; Na+/K+ ATPase restores ion gradients.
+  refractory_periods | Refractory periods | Latin refractarius 'stubborn' | The time after excitation during which a new action potential is blocked or weakened.
+    absolute_refractory | Absolute refractory period | Latin absolutus 'complete' | No stimulus can start a new action potential; lasts through the plateau, so the heart cannot be tetanised.
+    relative_refractory | Relative refractory period | Latin relativus | Only a stronger-than-normal stimulus can start an action potential.
+excitation_contraction | Excitation-contraction coupling | Latin excitare 'to rouse' + contrahere 'to draw together' | The chain that turns the electrical signal into a contraction.
+  l_type_calcium_channel | L-type calcium channel (DHPR) | Long-lasting; dihydropyridine receptor | Opens during the plateau and lets a small amount of Ca2+ in.
+  ryanodine_receptor | Ryanodine receptor (RyR2) | Plant alkaloid ryanodine | Sarcoplasmic reticulum channel that releases a large pulse of Ca2+ when triggered by entering Ca2+.
+  calcium_induced_release | Calcium-induced calcium release | Latin calx 'lime' | Small calcium entry triggers large calcium release; the basis of cardiac contraction.
+  troponin_c | Troponin C | Greek tropos 'turn' + Latin -in | Binds Ca2+ and moves tropomyosin so myosin can bind actin.
+  serca | SERCA pump | Sarco(endo)plasmic reticulum Ca2+ ATPase | Pumps Ca2+ back into the sarcoplasmic reticulum; sets the speed of relaxation.
+  ncx | Sodium-calcium exchanger (NCX) | Latin natrium 'sodium' | Removes Ca2+ across the cell membrane in exchange for three Na+.
+  phospholamban | Phospholamban | Greek phos 'light' + lambanein 'to take' | Brake on SERCA; phosphorylation by beta-adrenergic signalling releases the brake and speeds relaxation.
+pump_function | Pump function | Middle English pumpe | Quantities that describe how much blood the heart moves.
+  heart_rate | Heart rate | Latin rata 'fixed amount' | Beats per minute; resting adult 60 to 100.
+  stroke_volume | Stroke volume | Old English strācian 'to strike' + Latin volumen 'roll' | Blood ejected by one ventricle per beat; about 70 mL at rest.
+  end_diastolic_volume | End-diastolic volume | Greek diastole 'expansion' | Volume in the ventricle at the end of filling; about 120 mL.
+  end_systolic_volume | End-systolic volume | Greek systole 'contraction' | Volume left after ejection; about 50 mL.
+  ejection_fraction | Ejection fraction | Latin eicere 'to throw out' | Stroke volume divided by end-diastolic volume; normally 55 to 70 percent.
+  cardiac_output | Cardiac output | English out + put | Heart rate times stroke volume; about 5 L/min at rest, over 20 L/min in athletes at peak.
+  cardiac_index | Cardiac index | Latin index 'pointer' | Cardiac output per square metre of body surface; normally 2.5 to 4 L/min/m2.
+  cardiac_reserve | Cardiac reserve | Latin reservare 'to keep back' | Capacity to raise output above resting level, up to four to five times.
+  preload | Preload | Latin prae 'before' + Old English hlād 'load' | Ventricular wall stretch at the end of filling; mostly the end-diastolic volume.
+  afterload | Afterload | Old English æfter 'behind' + hlād 'load' | The pressure the ventricle must overcome to eject; mainly arterial pressure.
+  contractility | Contractility | Latin contrahere | Intrinsic strength of contraction at a given preload; raised by sympathetic stimulation.
+  frank_starling | Frank-Starling law | Otto Frank, Ernest Starling | More filling stretches the sarcomeres and gives a stronger beat, matching the outputs of both ventricles.
+  ventricular_pressure_volume_loop | Pressure-volume loop | Latin pressio 'a pressing' | Plot of ventricular pressure against volume over a cycle; the enclosed area is the stroke work.
+cardiac_cycle | Cardiac cycle | Greek kyklos 'circle' | One full sequence of filling and ejection, about 0.8 s at 75 beats per minute.
+  atrial_systole | Atrial systole | Greek systole | Atria contract and add the last 10 to 20 percent of ventricular filling.
+  isovolumetric_contraction | Isovolumetric contraction | Greek isos 'equal' + Latin volumen 'roll' | All valves closed; ventricular pressure rises without change in volume.
+  rapid_ejection | Rapid ejection | Latin eicere | Semilunar valves open; most of the stroke volume leaves the ventricle.
+  reduced_ejection | Reduced ejection | Latin reducere 'to lead back' | Ejection slows as pressure in ventricle and aorta nearly equalise.
+  isovolumetric_relaxation | Isovolumetric relaxation | Latin relaxare 'to loosen' | All valves closed; pressure falls without change in volume; marked by the dicrotic notch.
+  rapid_filling | Rapid filling | Old English fyllan | AV valves open and blood flows from atrium to ventricle by a pressure gradient.
+  diastasis | Diastasis | Greek diastasis 'separation' | Slow late filling; shortens most when heart rate rises.
+  dicrotic_notch | Dicrotic notch (incisura) | Greek dis 'twice' + krotos 'beat' | Brief rise in aortic pressure after valve closure.
+  heart_sounds | Heart sounds | Latin sonus 'sound' | Sounds created by valve closure and blood movement; heard with a stethoscope.
+    s1 | First heart sound (S1) | Latin primus | 'Lub'; closure of the mitral and tricuspid valves at the start of systole.
+    s2 | Second heart sound (S2) | Latin secundus | 'Dub'; closure of the aortic and pulmonary valves at the start of diastole; splits on inspiration.
+    s3 | Third heart sound (S3) | Latin tertius | Low sound during rapid filling; normal in young people, a sign of volume overload when pathological.
+    s4 | Fourth heart sound (S4) | Latin quartus | Sound of atrial contraction into a stiff ventricle.
+@ ecg_topic
+ecg_waves | ECG waves and intervals | Latin intervallum 'space between ramparts' | The labelled deflections of one cardiac cycle.
+  p_wave | P wave | Letter assigned by Willem Einthoven | Atrial depolarisation; normally under 120 ms and upright in lead II.
+  pr_interval | PR interval | Letter assignments | From the start of atrial depolarisation to the start of ventricular depolarisation; 120 to 200 ms, mostly AV node delay.
+  qrs_complex | QRS complex | Letters assigned by Einthoven | Ventricular depolarisation; under 120 ms; atrial repolarisation is hidden within it.
+  st_segment | ST segment | Letters | Isoelectric period when the ventricles are fully depolarised (the plateau).
+  t_wave | T wave | Letter | Ventricular repolarisation; normally upright because epicardium repolarises first.
+  qt_interval | QT interval | Letters | Total ventricular electrical activity (depolarisation and repolarisation); corrected for heart rate.
+  u_wave | U wave | Letter | Small wave after the T wave, possibly from the repolarisation of the Purkinje fibres or papillary muscles.
+ecg_leads | ECG leads | Old English lædan 'to guide' | Different viewing angles of the same electrical process.
+  limb_leads | Standard limb leads (I, II, III) | Latin limbus 'edge' | Bipolar leads between the arms and left leg; they form Einthoven's triangle.
+  augmented_leads | Augmented limb leads (aVR, aVL, aVF) | Latin augere 'to increase' | Unipolar leads that view the heart from the right arm, left arm and left foot.
+  precordial_leads | Precordial leads (V1 to V6) | Latin prae 'in front of' + cor 'heart' | Chest leads across the horizontal plane from the right of the sternum to the left axilla.
+  einthoven_triangle | Einthoven's triangle | Willem Einthoven, Dutch physiologist (1860-1927) | Imaginary equilateral triangle around the heart used to explain the limb leads.
+  cardiac_axis | Mean electrical axis | Latin axis 'axle' | Overall direction of ventricular depolarisation in the frontal plane; normally -30 to +90 degrees.

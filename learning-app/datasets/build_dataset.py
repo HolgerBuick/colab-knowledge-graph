@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Builds datasets/nervous-system.json from the text sources in datasets/nervous_system/
-Run: python3 learning-app/datasets/build_dataset.py   (the JSON file is imported into the app; nothing is embedded in index.html)
+"""Builds the dataset JSON files from the text sources in the dataset folders next to this script.
+Run: python3 learning-app/datasets/build_dataset.py [name ...]   (no name = build all; names: nervous_system, cardiovascular)
+The JSON files are imported into the app (or served through the catalog); nothing is embedded in index.html
 
 Text format (one structure per line, two spaces of indentation per level):
   @ parent_id            following unindented lines become children of parent_id ('@ -' = top level)
@@ -11,9 +12,14 @@ Containment ("is part of") belongs in the tree, never in edges.
 import json, re, sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
-SRC=HERE/'nervous_system'
-OUT=HERE/'nervous-system.json'
-TITLE='Human Nervous System'
+DATASETS={
+ 'nervous_system':('nervous-system.json','Human Nervous System','Structures of the human central and peripheral nervous system with etymology, function and the main pathways.'),
+ 'cardiovascular':('cardiovascular-system.json','Human Cardiovascular System','Heart, blood vessels, blood and their regulation: anatomy, blood flow, electrical conduction, cardiac cycle, haemodynamics, clotting and control of blood pressure, with etymology and function.'),
+}
+SRC=OUT=TITLE=DESC=None
+def select(name):
+    global SRC,OUT,TITLE,DESC
+    f,TITLE,DESC=DATASETS[name]; SRC=HERE/name; OUT=HERE/f
 BAD_EDGE_NAME=re.compile(r'^(contains?|consists? of|part of|includes?|is part of|comprises?|has part|enth[aä]lt|besteht aus|teil von)\b',re.I)
 
 def parse_tree():
@@ -59,7 +65,7 @@ def parse_edges(ids,anc):
         edges.append({'id':f'e{len(edges)+1}','from':a,'to':b,'name':name,'etymology':ety,'function':fn,'images':[]})
     return edges,errs
 
-def main():
+def run():
     nodes,errs=parse_tree()
     ids={n['id'] for n in nodes}; par={n['id']:n['parent'] for n in nodes}
     for n in nodes:
@@ -76,8 +82,14 @@ def main():
         if len(v)>1: errs.append(f'duplicate name "{k}": {v}')
     if errs:
         print('\n'.join('ERROR '+e for e in errs)); sys.exit(1)
-    data={'meta':{'title':TITLE,'language':'English','description':'Structures of the human central and peripheral nervous system with etymology, function and the main pathways.'},'nodes':nodes,'edges':edges}
+    data={'meta':{'title':TITLE,'language':'English','description':DESC},'nodes':nodes,'edges':edges}
     OUT.write_text(json.dumps(data,ensure_ascii=False,indent=1),encoding='utf-8')
     top=sum(1 for n in nodes if not n['parent'])
     print(f'ok: {len(nodes)} structures ({top} top level), {len(edges)} connections -> {OUT.name} ({OUT.stat().st_size//1024} KB)')
+def main():
+    names=sys.argv[1:] or list(DATASETS)
+    for n in names:
+        if n not in DATASETS: print('unknown dataset',n,'- choose from',', '.join(DATASETS)); sys.exit(2)
+    for n in names:
+        select(n); print(n+': ',end=''); run()
 if __name__=='__main__': main()
