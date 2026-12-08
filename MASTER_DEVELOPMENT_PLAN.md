@@ -1094,3 +1094,9 @@ Rückmeldung von Holger nach dem Ausprobieren (sinngemäß): Das Navigieren in d
 **Geändert:** Das Leitner-System (5 Boxen) ist durch ein Anki-ähnliches Verfahren ersetzt (`schedule()` in `learning-app/index.html`). Neue Karten durchlaufen Lernschritte (1 und 10 Minuten), danach wachsen die Abstände mit der Leichtigkeit (Start 250 %); „Again“ bei einer Wiederholung zählt als Lapse und schickt die Karte in Relearning. Vier Knöpfe (Again, Hard, Good, Easy) mit Zeitvorschau wie bei Anki, in Karteikarten und Lernsitzung. Tageslimits (20 neue, 200 Wiederholungen), Lerntag ab 4 Uhr, „20 more new cards“ nach Erreichen des Limits. Einstellungen unter ☰ → Study settings. Today zeigt neu / lernend / zu wiederholen, Fortschritt zeigt New / Learning / Young / Mature, Lapses und mittlere Leichtigkeit. Alte Karten werden beim Lesen umgerechnet (Box 1 → Lernen, Box 2–5 → Wiederholung mit 1/3/7/21 Tagen); Fortschritts-Import behält Intervall, Leichtigkeit und Lapses. Test `test_srs.py`; vorhandene Tests angepasst.
 
 **Offen:** Auf dem echten Handy ausprobieren (Knopfgröße, Vorschau-Texte). Nicht umgesetzt: Anki-FSRS, Leech-Markierung, Tagesziel-Serie, Rückgängig-Knopf, eigene Intervall-Faktoren in den Einstellungen.
+
+## 43. Bilder im Lernbereich (2026-12-08)
+
+**Geändert:** Bilder aus den Strukturen und Verbindungen erscheinen jetzt im Lernen: auf der Rückseite der Karteikarten (Lernsitzung und Karteikarten-Modus) und als neue Frage „Which structure is shown in this image?“ (Lernsitzung, Quiz). Bildunterschriften werden in Fragen nicht gezeigt. Test `test_learn_images.py`.
+
+**Offen:** Die mitgelieferten Datensätze haben noch keine Bilder (über „Suggest images“ hinzufügen, auf dem Handy testen). Mögliche Erweiterungen: Bild auf der Kartenvorderseite („Was ist das?“), Beschriftungsaufgaben mit Bildmarkierungen.

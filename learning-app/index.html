@@ -52,6 +52,7 @@ button.d{color:var(--dng)}
 #detail ul{margin:0;padding-left:20px}#detail li{margin:3px 0}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .fg{position:relative;margin:0;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--card)}
+.qfig{margin:0 0 10px}.qfig img{height:200px}
 .fg img{display:block;width:100%;height:180px;object-fit:contain;background:#fff;cursor:zoom-in}
 .fg figcaption{padding:6px 10px;font-size:13px;line-height:1.35}
 .ib{display:none;padding:28px 10px;text-align:center;color:var(--mut);font-size:13px}
@@ -506,6 +507,8 @@ $('#bSug').onclick=sugSearch;
 $('#sq').addEventListener('keydown',e=>{if(e.key==='Enter')sugSearch()});
 
 /* ---------- Quiz ---------- */
+/* a picture for a question or card: the same figure as in the gallery, without a caption (the caption could give the answer away) */
+const figHtml=(im,cls='')=>`<figure class="fg qfig ${cls}"><img data-u="${esc(im.url)}" alt="Image" referrerpolicy="no-referrer" data-img="1"><div class="ib">Image could not be loaded<br>(it needs the internet once, or save it with ☰ → Offline images)</div></figure>`;
 function questions(id){
   const n=N[id],qs=[],others=data.nodes.filter(x=>x.id!==id);
   /* wrong answers: up to two close relatives of the correct structure (siblings, parent, grandparent kin), the rest random */
@@ -521,7 +524,8 @@ function questions(id){
     const close=[...sib,...kin],v=[...close.slice(0,2),...far,...close.slice(2)];
     return v.length>=3?v.slice(0,3):null;
   };
-  const add=(q,correct,w)=>{if(w)qs.push({q,correct,w})};
+  const add=(q,correct,w,img)=>{if(w)qs.push({q,correct,w,img:!!img})};
+  if((n.images||[]).length)add(figHtml(n.images[0])+'Which structure is shown in this image?',n.name,wrong(others,n.name,undefined,n),true);
   if(n.function)add(`Which structure matches this function?<blockquote>${esc(n.function)}</blockquote>`,n.name,wrong(others.filter(x=>x.function),n.name,undefined,n));
   if(n.etymology)add(`Which term has this origin?<blockquote>${esc(n.etymology)}</blockquote>`,n.name,wrong(others.filter(x=>x.etymology),n.name,undefined,n));
   if(n.parent&&N[n.parent]){const p=N[n.parent];add(`Which larger structure does <b>${esc(n.name)}</b> belong to?`,p.name,wrong(others.filter(x=>x.id!==p.id),p.name,undefined,p))}
@@ -566,6 +570,7 @@ function nextQ(){
   curQ={ok:opts.indexOf(q.correct),done:false};
   box.innerHTML=`<p>${q.q}</p>`+opts.map((o,i)=>`<button class="qo" data-opt="${i}">${esc(o)}</button>`).join('')+
     `<div class="qf"><span class="hint" id="qs">${scoreText()}</span><button class="p" data-act="next">Next question ➔</button></div>`;
+  hydrateImgs();
 }
 function showQuiz(){
   selE=null;ed=null;
@@ -775,6 +780,7 @@ function cardBack(c){
     const n=N[c.id];if(!n)return '';
     const ks=kids[c.id]||[],cons=data.edges.filter(e=>e.from===c.id||e.to===c.id);
     if(n.function)out.push(csec('Function',esc(n.function)));
+    if((n.images||[]).length)out.push(figHtml(n.images[0]));
     if(n.etymology)out.push(csec('Etymology',esc(n.etymology)));
     if(ks.length)out.push(csec('Consists of',ks.slice(0,12).map(k=>esc(N[k].name)).join(', ')+(ks.length>12?' …':'')));
     if(cons.length)out.push(csec('Connections',cons.slice(0,8).map(e=>esc(e.name)+' ('+(e.from===c.id?'→ '+esc(nm(e.to)):'← '+esc(nm(e.from)))+')').join('; ')));
@@ -783,6 +789,7 @@ function cardBack(c){
     out.push(csec('Connects',esc(nm(e.from))+' → '+esc(nm(e.to))));
     if(e.function)out.push(csec('Function',esc(e.function)));
     if(e.etymology)out.push(csec('Etymology',esc(e.etymology)));
+    if((e.images||[]).length)out.push(figHtml(e.images[0]));
   }
   /* nodes without any detail get no card; connections always have at least their endpoints */
   return c.kind==='n'&&!out.length?'':out.join('');
@@ -813,6 +820,7 @@ function drawCard(){
   box.innerHTML=head+`<div class="fc">${cardFront(c)}${cs.shown?`<div class="fb">${cardBack(c)}</div>`:''}</div>`+
     (cs.shown?rateBar(c,'data-crate'):`<div class="rt"><button class="p" data-act="cflip">Show answer</button></div>`)+
     `<p class="hint" style="text-align:center">${cs.queue.length} left in this session</p>`;
+  hydrateImgs();
 }
 /* the four answer buttons, each with the time until the card comes back */
 function rateBar(c,attr){
@@ -912,7 +920,10 @@ function questionFor(c){
   let qs;
   if(c.kind==='n')qs=questions(c.id);
   else{const e=E[c.id];qs=e?questions(e.from).filter(x=>x.correct===e.name&&x.q.startsWith('What is the connection')):[]}
-  return qs.length?qs[Math.random()*qs.length|0]:null;
+  if(!qs.length)return null;
+  const im=qs.filter(x=>x.img);   /* a structure with a picture is asked about it in about every other round */
+  if(im.length&&Math.random()<.5)return im[0];
+  const rest=qs.filter(x=>!x.img);return (rest.length?rest:qs)[Math.random()*(rest.length||qs.length)|0];
 }
 function showLearn(){
   selE=null;ed=null;
@@ -960,6 +971,7 @@ function drawLearn(){
     box.innerHTML=head+bar+`<div class="fc">${cardFront(c)}${st.shown?`<div class="fb">${cardBack(c)}</div>`:''}</div>`+
       (st.shown?rateBar(c,'data-lrate')+`<div class="rt"><button data-act="lshow">📍 Show in outline</button></div>`:`<div class="rt"><button class="p" data-act="lflip">Show answer</button></div>`);
   }
+  hydrateImgs();
 }
 /* a wrong answer counts as Again at once; a right one waits for Hard / Good / Easy */
 function learnAnswer(btn){
