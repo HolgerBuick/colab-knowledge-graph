@@ -5,6 +5,8 @@
 **Primary repository:** `HolgerBuick/colab-knowledge-graph`  
 **Purpose:** Keep the long-term vision, binding architectural decisions, current state, and near-term development priorities in one place.
 
+> **Neue Sitzung in Claude Code? Zuerst `CLAUDE.md` lesen** (Wurzelverzeichnis, wird automatisch geladen): aktuelle Kurzfassung, Arbeitsregeln, Befehle, Stand. Dieses Dokument ist die lange Entstehungsgeschichte. Seit 2026-12-08 hat die Lern-App (`learning-app/`) Vorrang, die Wissensdatenbank (Abschnitte 1–31) ruht. Siehe Abschnitte 32–35.
+
 > This document consolidates the strategic decisions and project history available from prior ChatGPT conversations, including the independent Claude Code review and the Gemini review. It is a working synthesis, not a claim that every historical chat or every source file has been exhaustively audited. Items whose current implementation has not been rechecked are explicitly marked for verification.
 
 ---
@@ -1027,3 +1029,11 @@ In Colab, reload the latest notebook from GitHub, run normal production initiali
 - Beispielgraph und „Load example" entfernt; die App startet mit dem eingebauten Datensatz „Human Nervous System" (488 Strukturen, 159 Verbindungen, Englisch, ohne Bilder). Quelle: `learning-app/datasets/nervous_system/*.txt`, gebaut und geprüft mit `learning-app/datasets/build_dataset.py`.
 - Datencheck erkennt „enthält" als Verbindung. Analyse zu Hierarchie versus Verbindungen: `learning-app/REVIEW.md` Abschnitt 10. Offen für KG2: Validator-Regeln für `part_of`/`has_part`, Agent-Prompt, Abbildung `parent` ↔ `part_of`.
 - Tests: `learning-app/tests/` (vier Dateien) laufen durch. Fachliche Prüfung des Datensatzes gegen ein Lehrbuch steht aus.
+
+## 35. Übergabe an Claude Code — 2026-12-08
+
+- Neu: `CLAUDE.md` im Wurzelverzeichnis. Claude Code liest sie beim Start automatisch. Inhalt: Arbeitsweise mit Holger (Deutsch, kurz, handytauglich, fertige geprüfte Ergebnisse), die zwei getrennten Anwendungen, Aufbau der Lern-App, Datenmodell-Regeln, Datensatz-Quellformat, Testbefehle, bekannte Grenzen, Stand und nächste Schritte.
+- Dieses Dokument (`MASTER_DEVELOPMENT_PLAN.md`) bleibt die lange Historie. `CLAUDE.md` ist die aktuelle Kurzfassung und wird bei jeder größeren Änderung mitgepflegt.
+- Weitere Unterlagen: `learning-app/KONZEPT.md` (Konzept), `learning-app/REVIEW.md` (Review, Phasenplan in Abschnitt 6, Hierarchie versus Verbindungen in Abschnitt 10), `learning-app/datasets/README.md` (Datensatz-Format und Regeln).
+- Offen und ungeprüft: echtes Android-Gerät, echter Bild-Abruf von Wikimedia (Arbeitsumgebung hat keinen Zugriff), fachliche Prüfung des Nervensystem-Datensatzes, Phase 2 (einheitliche Lernsitzung, Startseite „Heute", untere Navigation).
+- Veröffentlichte Chat-Vorschau der Lern-App: Slug `198d6a45-9b5e-472d-b5cf-597fbbc4f4aa`. Sie ist nur eine Vorschau im Claude-Chat; maßgeblich ist `learning-app/index.html` im Repository.
