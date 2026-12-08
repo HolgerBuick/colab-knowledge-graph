@@ -1120,3 +1120,11 @@ Rückmeldung von Holger nach dem Ausprobieren (sinngemäß): Das Navigieren in d
 ## 46. Bild auf der Kartenvorderseite (2026-12-08)
 
 Karteikarten von Strukturen mit Bild zeigen in etwa jeder zweiten Runde das Bild zuerst („Which structure is this?“); die Rückseite zeigt dann den Namen samt Funktion und Herkunft. Gilt für Karteikarten-Modus und Lernsitzung (neue und lernende Karten). Test in `test_learn_images.py`. Offen: Verbindungen (Kanten) mit Bild bleiben bei Bild nur auf der Rückseite.
+
+## 47. Übersichtlichere Oberfläche (2026-12-08)
+
+**Anlass:** Das Menü hatte 17 Einträge in einer Liste, die Kopfzeile des Gliederungsbaums neun Symbolknöpfe in einer Reihe.
+
+**Geändert:** Menü in fünf Gruppen mit Überschriften und zwei Spalten, Alltägliches (Lernen) oben, Seltenes (Backup, Werkzeuge) unten; „Quiz“ im Menü ergänzt. Gliederung: Titelzeile und eigene Werkzeugzeile mit beschrifteten Knöpfen; im Baum Zahlenkreise mit der Anzahl der Unterstrukturen, damit große Zweige auf einen Blick erkennbar sind. Test `test_study_manage.py` an die Zahlenkreise angepasst.
+
+**Ideen für später:** Baum mit Suchfeld und Filter („nur Strukturen mit Bild / ohne Funktion“), Details-Seite in einklappbare Abschnitte gliedern, Today mit Knopf „Study list“.

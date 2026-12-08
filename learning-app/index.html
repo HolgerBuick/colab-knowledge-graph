@@ -89,7 +89,8 @@ dialog{border:1px solid var(--bd);border-radius:16px;padding:18px;width:min(720p
 dialog::backdrop{background:#0007}
 dialog h3{margin:0 0 10px}
 dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
-.menu button{display:block;width:100%;text-align:left;margin-bottom:8px}
+.menu .mh{margin:14px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.menu .mh:first-child{margin-top:0}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mg button{width:100%;min-height:46px;text-align:left;font-size:14px;padding:6px 10px}.mg .full{grid-column:1/-1}
 .li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
 .li>div:first-child{min-width:0;overflow-wrap:anywhere}.li .row{flex-wrap:nowrap;flex:none}
 #err{color:var(--dng);margin-top:8px;white-space:pre-wrap}
@@ -101,6 +102,9 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 .star{color:#d49b00;margin-left:4px;font-size:13px}
 #selbar{display:none;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--ac);background:var(--acl);font-size:14px}
 #pOutline.selmode #selbar{display:flex}#selbar span{flex:1;min-width:140px}#selbar button{min-height:36px;padding:2px 12px}
+#pOutline .tools{display:flex;flex-wrap:wrap;gap:6px;padding:6px 12px;border-bottom:1px solid var(--bd);background:var(--card)}
+#pOutline .tools button{min-height:34px;padding:2px 10px;font-size:13px}.tools .sp{flex:1}
+.cnt{margin-left:6px;font-size:11px;color:var(--mut);background:var(--bd);border-radius:99px;padding:1px 7px;font-weight:400;vertical-align:1px}
 #bStar.on{background:var(--ac);color:var(--acx)}
 .srow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}.srow .lk{flex:1;min-width:0}.srow button{min-height:36px;padding:2px 12px;flex:none}
 #bSel.on{background:var(--ac);color:var(--acx)}
@@ -132,8 +136,11 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 <div id="panes">
   <section id="pOutline">
     <div class="ph"><h1 id="title">Knowledge graph</h1><div class="b">
-      <button id="sv" style="display:none" aria-label="Auto-save status"></button><button id="bSel" title="Choose what to learn" aria-label="Choose what to learn">☑</button><button id="bStar" title="Show only my study list" aria-label="Show only my study list">★</button><button id="bOpen" title="Expand all" aria-label="Expand all">⊞</button><button id="bShut" title="Collapse all" aria-label="Collapse all">⊟</button><button id="bRand" title="Quiz (whole graph)" aria-label="Quiz (whole graph)">🎲</button><button id="bCards" title="Flashcards" aria-label="Flashcards">🃏</button><button id="bToday" class="wide-only" title="Today" aria-label="Today">🏠</button><button id="bLearn" class="wide-only" title="Learn" aria-label="Learn">🎓</button>
+      <button id="sv" style="display:none" aria-label="Auto-save status"></button><button id="bToday" class="wide-only" title="Today" aria-label="Today">🏠</button><button id="bLearn" class="wide-only" title="Learn" aria-label="Learn">🎓</button>
     </div></div>
+    <div class="tools" role="toolbar" aria-label="Outline tools">
+      <button id="bSel" title="Choose what to learn" aria-label="Choose what to learn">☑ Choose</button><button id="bStar" title="Show only my study list" aria-label="Show only my study list">★ List</button><button id="bCards" title="Flashcards" aria-label="Flashcards">🃏</button><button id="bRand" title="Quiz (whole graph)" aria-label="Quiz (whole graph)">🎲</button><span class="sp"></span><button id="bOpen" title="Expand all" aria-label="Expand all">⊞</button><button id="bShut" title="Collapse all" aria-label="Collapse all">⊟</button>
+    </div>
     <div id="tree"></div>
     <div id="selbar"><span id="selTx"></span><button data-act="studymgr">List</button><button data-act="selall">All</button><button data-act="selnone">None</button><button class="p" data-act="seldone">Done</button></div>
   </section>
@@ -144,8 +151,22 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 
 <div id="toast" role="status"></div>
 <dialog id="dMenu"><h3>Menu</h3><div class="menu">
-  <button data-m="cards">🃏 Flashcards</button><button data-m="study">★ My study list</button><button data-m="srs">⚙ Study settings</button><button data-m="chk">🩺 Data check</button><button data-m="img" id="mImg">🖼 Offline images</button><button data-m="imgclear">🗑 Clear offline images</button><button data-m="prog">📈 Progress</button><button data-m="lib">📚 Library</button><button data-m="inst" id="mInst" style="display:none">📲 Install app</button><button data-m="cat">🌐 Dataset catalog</button><button data-m="data">📂 Import dataset</button><button data-m="prompt">✨ AI prompt generator</button><button data-m="exp">⬇ Export JSON</button><button data-m="copy">📋 Copy JSON</button><button data-m="link" id="mLink">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" style="display:none">✖ Unlink file</button>
-  <button data-m="addN">＋ Add structure</button><button data-m="addE">＋ Add connection</button>
+  <div class="mh">Learn</div><div class="mg">
+    <button data-m="study">★ My study list</button><button data-m="prog">📈 Progress</button>
+    <button data-m="cards">🃏 Flashcards</button><button data-m="quiz">🎲 Quiz</button>
+    <button data-m="srs" class="full">⚙ Study settings (daily limits, steps)</button></div>
+  <div class="mh">Datasets</div><div class="mg">
+    <button data-m="lib">📚 Library</button><button data-m="cat">🌐 Catalog</button>
+    <button data-m="data" class="full">📂 Import dataset (file or paste)</button></div>
+  <div class="mh">Edit</div><div class="mg">
+    <button data-m="addN">＋ Structure</button><button data-m="addE">＋ Connection</button>
+    <button data-m="prompt" class="full">✨ AI prompt generator</button></div>
+  <div class="mh">Backup</div><div class="mg">
+    <button data-m="exp">⬇ Export JSON</button><button data-m="copy">📋 Copy JSON</button>
+    <button data-m="link" id="mLink" class="full">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" class="full" style="display:none">✖ Unlink file</button></div>
+  <div class="mh">Images and tools</div><div class="mg">
+    <button data-m="img" id="mImg">🖼 Offline images</button><button data-m="imgclear">🗑 Clear images</button>
+    <button data-m="chk">🩺 Data check</button><button data-m="inst" id="mInst" style="display:none">📲 Install app</button></div>
 </div><div class="row"><button data-close>Close</button></div></dialog>
 
 <dialog id="dImg"><img id="zimg" alt="" data-close><p id="zcap"></p><div class="row"><a id="zopen" class="lk" target="_blank" rel="noopener">Open original ↗</a><button data-close>Close</button></div></dialog>
@@ -388,15 +409,18 @@ function gallery(o){
   const im=o.images||[];if(!im.length)return `<div class="sec"><b>Images</b><span class="hint">No image yet.</span> <button data-act="sug" style="margin-left:6px">🖼 Suggest images</button></div>`;
   return `<div class="sec"><b>Images</b><div class="gal">`+im.map((i,k)=>`<figure class="fg"><button class="xd" data-delimg="${k}" aria-label="Remove image" title="Remove image">✕</button><img data-u="${esc(i.url)}" alt="${esc(i.caption||o.name)}" referrerpolicy="no-referrer" data-img="1"><div class="ib">Image could not be loaded<br><a class="lk" href="${esc(i.url)}" target="_blank" rel="noopener">Open link ↗</a></div><figcaption>${esc(i.caption)}${i.credit?` <span class="hint">· ${esc(i.credit)}</span>`:''}</figcaption></figure>`).join('')+`</div></div>`;
 }
+const descMemo=new Map();
+const descN=id=>{let v=descMemo.get(id);if(v===undefined){v=0;(kids[id]||[]).forEach(k=>{v+=1+descN(k)});descMemo.set(id,v)}return v};
 let rowSet=new Set(),treeVis=null;   /* treeVis: when set, the outline shows only the study list and the path to it */
 function treeRow(id){
   const n=N[id],k=(kids[id]||[]).filter(x=>!treeVis||treeVis.has(x)),open=treeVis?true:!collapsed.has(id);
   const st=rowSet,ids=selMode?branchIds(id):null,on=selMode?ids.filter(i=>st.has(i)).length:0;
   const mark=selMode?`<span class="ck" aria-label="${on===ids.length?'chosen':on?'partly chosen':'not chosen'}">${on===0?'☐':on===ids.length?'☑':'▣'}</span>`:'';
   const star=!selMode&&st.has(id)?'<span class="star" title="In your study list">★</span>':'';
-  return `<div class="tn"><div class="tr${selId===id?' sel':''}" data-go="${esc(id)}"><span class="ta"${k.length?` data-tog="${esc(id)}"`:''}>${k.length?(open?'▾':'▸'):'•'}</span>${mark}<span class="tl">${esc(n.name)}${star}</span></div>${k.length?`<div class="tc${open?' open':''}">${k.map(x=>treeRow(x)).join('')}</div>`:''}</div>`;
+  return `<div class="tn"><div class="tr${selId===id?' sel':''}" data-go="${esc(id)}"><span class="ta"${k.length?` data-tog="${esc(id)}"`:''}>${k.length?(open?'▾':'▸'):'•'}</span>${mark}<span class="tl">${esc(n.name)}${star}${k.length?`<span class="cnt" title="Structures inside">${descN(id)}</span>`:''}</span></div>${k.length?`<div class="tc${open?' open':''}">${k.map(x=>treeRow(x)).join('')}</div>`:''}</div>`;
 }
 function renderTree(){
+  descMemo.clear();
   const t=$('#tree'),st=t.scrollTop;
   rowSet=curTitle?studySet():new Set();
   treeVis=null;
@@ -1461,7 +1485,7 @@ $('#bSrsDef').onclick=()=>{srs={...SRS_DEF};kvSet('srs',srs);openSrs()};
 const need=fn=>(...a)=>{if(!curTitle){toast('Import a dataset first (☰ → Import dataset).');return}return fn(...a)};
 const MENU={
   lib:openLib,
-  cat:openCatalog,inst:showInstall,srs:openSrs,study:showStudy,
+  cat:openCatalog,inst:showInstall,srs:openSrs,study:need(showStudy),quiz:need(()=>{quizScope='all';showQuiz()}),
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();dlg.prompt.showModal()},
   cards:need(showCards),chk:need(showCheck),prog:need(showProgress),img:need(()=>prefetchImages(true)),

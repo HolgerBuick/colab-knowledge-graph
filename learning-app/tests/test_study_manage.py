@@ -34,7 +34,7 @@ with sync_playwright() as pw:
     # outline filter
     pg.click('[data-act=studytree]'); pg.wait_for_selector('#tree .tr')
     names=pg.locator('#tree .tl').all_inner_texts()
-    check('outline shows only the list and the path to it',sorted(n.replace('★','').strip() for n in names)==['Body','Heart','Liver','Ventricle'],names)
+    check('outline shows only the list and the path to it',sorted(''.join(ch for ch in n if not ch.isdigit()).replace('★','').strip() for n in names)==['Body','Heart','Liver','Ventricle'],names)
     check('star button is highlighted',pg.evaluate("document.querySelector('#bStar').classList.contains('on')"))
     pg.click('#bStar'); names=pg.locator('#tree .tl').all_inner_texts()
     check('star button switches the filter off again',len(names)>=4 and any('Lungs' in n for n in pg.locator('#tree .tl').all_inner_texts()) or ev(pg,"treeOnly")==False)
