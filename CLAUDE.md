@@ -2,7 +2,7 @@
 
 Claude Code liest diese Datei beim Start automatisch. Sie ist die **aktuelle Kurzfassung**. Die lange Entstehungsgeschichte steht in `MASTER_DEVELOPMENT_PLAN.md` (Abschnitte 1 bis 34), Details zur Lern-App in `learning-app/KONZEPT.md` und `learning-app/REVIEW.md`.
 
-Stand: 2026-12-08 (Commit `1e37a2b` und neuer).
+Stand: 2026-12-08 (nach Umbau der Bibliothek; Commit siehe `git log`).
 
 ## 1. Mit wem du arbeitest
 
@@ -20,10 +20,10 @@ Stand: 2026-12-08 (Commit `1e37a2b` und neuer).
 ## 3. Lern-App: Aufbau
 
 - **Eine einzige Datei `learning-app/index.html`** (Vanilla JS, kein Build-Schritt, läuft offline). Globaler Zustand: `data, N, E, kids, selId, selE, curTitle, lib, prog, cs`.
-- Funktionen: Gliederungsbaum, Detailansicht, Quiz aus dem Graphen (`questions()`; falsche Antworten teils aus der Nachbarschaft), Karteikarten nach Leitner (`cardList()`, Boxen 1–5, Abstände `GAP=[0,0,1,3,7,21]` Tage, Sitzung höchstens 20 Karten), Fortschritt, Bildvorschläge von Wikimedia Commons mit Offline-Speicher, Bearbeiten, Suche, KI-Prompt-Generator, Import/Export.
+- Funktionen: Gliederungsbaum, Detailansicht, Quiz aus dem Graphen (`questions()`; falsche Antworten teils aus der Nachbarschaft), Karteikarten nach Leitner (`cardList()`, Boxen 1–5, Abstände `GAP=[0,0,1,3,7,21]` Tage, Sitzung höchstens 20 Karten), Fortschritt, Bildvorschläge von Wikimedia Commons mit Offline-Speicher, Bearbeiten, Suche, KI-Prompt-Generator, Import (mehrere Dateien) und Export.
 - **Speicher:** IndexedDB `wg_main`/Store `kv` mit den Schlüsseln `g:<Titel>` (Graph), `prog`, `last`, `lastExport`, `firstUse`, `migrated`. Alte localStorage-Daten werden einmal kopiert und nicht gelöscht. Fällt IndexedDB aus, nutzt die App localStorage und zeigt ein Warnband. Schreibfehler zeigen immer das rote Band `#warn`. Bilder: IndexedDB `wg_images`.
 - **Fortschritt** je Graphtitel: `prog[title]={cards:{'n:<id>'|'e:<id>':{b,due,seen}}, quiz:{right,total}}`. Export/Import als `wg-progress`-Datei; beim Zusammenführen gewinnt pro Karte der Eintrag mit mehr `seen`.
-- **Eingebauter Datensatz:** In `index.html` zwischen `/*DATASET-START*/` und `/*DATASET-END*/` steht `const BUILTIN=…`. **Nie von Hand ändern**, immer über `datasets/build_dataset.py --embed` erzeugen. Beim ersten Start wird er geladen; eigene gespeicherte Kopie hat danach Vorrang (Bibliothek → „Restore original").
+- **Kein eingebauter Datensatz mehr (Entscheidung vom 2026-12-08).** `index.html` enthält keine Daten; die App startet leer (`showEmpty()`, Startansicht mit Import-Knopf). Datensätze sind JSON-Dateien (`learning-app/datasets/*.json`) und kommen über ☰ → „Import dataset" in die Bibliothek (`importTexts`, `addDataset`). Gleicher Titel: Ersetzen (alte Kopie bleibt als „<Titel> (backup <Datum>)", Fortschritt wird mitkopiert), beide behalten oder überspringen. **Was auf dem Handy liegt, gehört dem Nutzer; keine automatische Zusammenführung** mit neuen Versionen (bewusst, wegen Konflikten mit eigenen Änderungen und Bilderlinks). Menüpunkte ohne geöffneten Datensatz zeigen nur einen Hinweis (`need()`).
 - `html[data-ready]` wird gesetzt, wenn der Start fertig ist (Tests warten darauf).
 
 ## 4. Datenmodell und Regeln (wichtig, hier gab es Fehler)
@@ -37,7 +37,7 @@ Stand: 2026-12-08 (Commit `1e37a2b` und neuer).
 ## 5. Datensatz „Human Nervous System"
 
 - Quelle: `learning-app/datasets/nervous_system/*.txt` (eine Struktur pro Zeile `id | Name | Etymologie | Funktion`, Einrückung = Unterstruktur, `@ parent_id` hängt Zeilen unter einen Eltern-Knoten, `edges.txt` für Verbindungen `von > nach | Name | Etymologie | Funktion`).
-- `python3 learning-app/datasets/build_dataset.py` prüft und schreibt `nervous-system.json` (488 Strukturen, 159 Verbindungen). Mit `--embed` zusätzlich in `index.html`. Der Bauer bricht bei Fehlern ab.
+- `python3 learning-app/datasets/build_dataset.py` prüft und schreibt `nervous-system.json` (488 Strukturen, 159 Verbindungen). Der Bauer bricht bei Fehlern ab. Die Datei wird in der App importiert, nicht eingebettet.
 - Inhalte sind aus Fachwissen geschrieben und **nicht gegen ein Lehrbuch geprüft**. Fehler, die Holger meldet, in den Textquellen korrigieren, neu bauen, einbetten, testen.
 - Neue Themen (Muskeln, Skelett, Herz-Kreislauf) als eigene Quellordner nach demselben Muster anlegen.
 
@@ -48,7 +48,8 @@ python3 learning-app/tests/test_app.py
 python3 learning-app/tests/test_phase1.py
 python3 learning-app/tests/test_offline_images.py
 python3 learning-app/tests/test_nervous_system.py
-python3 learning-app/datasets/build_dataset.py --embed
+python3 learning-app/tests/test_library.py
+python3 learning-app/datasets/build_dataset.py
 ```
 
 - Tests nutzen Playwright mit Chromium (Handygröße 390×800), lesen `learning-app/index.html` direkt und enden mit `FAILED: none`. Die kleine Test-Karte liegt in `learning-app/tests/fixtures/brain_example.json`; die App selbst startet mit dem echten Datensatz.
@@ -64,10 +65,13 @@ python3 learning-app/datasets/build_dataset.py --embed
 
 ## 8. Stand und nächste Schritte
 
-Erledigt: Phase 1 (keine stillen Datenverluste, Datencheck, sichtbare Speicherfehler, IndexedDB mit Migration, Fortschritt Export/Import, Sicherungshinweis nach 14 Tagen), Offline-Bilder, Karteikarten und Fortschritt, Nervensystem-Datensatz eingebaut, Beispielgraph entfernt, Datencheck für „enthält als Kante".
+Erledigt: Phase 1 (keine stillen Datenverluste, Datencheck, sichtbare Speicherfehler, IndexedDB mit Migration, Fortschritt Export/Import, Sicherungshinweis nach 14 Tagen), Offline-Bilder, Karteikarten und Fortschritt, Nervensystem-Datensatz (als JSON-Datei), Beispielgraph entfernt, Datencheck für „enthält als Kante", **Bibliothek umgebaut (kein eingebauter Datensatz, Import mehrerer Dateien, Sicherung beim Ersetzen)**.
+
+Holger öffnet die App bisher als `index.html` über den Datei-Explorer des Handys (unsicher: Speicher kann dort verloren gehen). Sein Plan: Repository öffentlich stellen, GitHub Pages einschalten (Branch `main`, Ordner `/ (root)`), dann Startseite mit Katalog der Datensätze und installierbare Web-App (PWA, offline). Bis er das bestätigt, ist das Repository **privat** (Abruf über `raw.githubusercontent.com` liefert 404). Eine echte Android-App (APK) ist bewusst später, falls der Browser-Speicher nicht reicht; die HTML ließe sich einpacken.
 
 Vorschlag in dieser Reihenfolge:
 
+0. **Schritt 2 und 3 des Umbaus** (nach öffentlichem Repository und Pages): Katalog (`datasets/index.json`, Abruf von der eigenen Adresse, Speichern auf dem Gerät) und Startseite; dann PWA mit Service Worker (Offline, „Neue Version"-Hinweis), Manifest und Symbol. Auf Pages-Adresse und echtem Handy testen; hier nur gegen GitHub prüfbar.
 1. **Holger lernt einige Tage** mit dem Datensatz und meldet Fehler. Dann korrigieren und Datensatz nachbessern; prüfen, ob die Bilder auf dem Handy laden.
 2. **Phase 2:** einheitliche Lernsitzung (Quiz und Karten zusammen), Startseite „Heute" (fällige Karten, Fortschritt), untere Navigation.
 3. **Phase 3:** Mehrdatei-Themen mit globalen IDs, Synonyme und bessere Suche, optionales `type` an Kanten.

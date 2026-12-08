@@ -5,7 +5,7 @@
 **Primary repository:** `HolgerBuick/colab-knowledge-graph`  
 **Purpose:** Keep the long-term vision, binding architectural decisions, current state, and near-term development priorities in one place.
 
-> **Neue Sitzung in Claude Code? Zuerst `CLAUDE.md` lesen** (Wurzelverzeichnis, wird automatisch geladen): aktuelle Kurzfassung, Arbeitsregeln, Befehle, Stand. Dieses Dokument ist die lange Entstehungsgeschichte. Seit 2026-12-08 hat die Lern-App (`learning-app/`) Vorrang, die Wissensdatenbank (Abschnitte 1–31) ruht. Siehe Abschnitte 32–35.
+> **Neue Sitzung in Claude Code? Zuerst `CLAUDE.md` lesen** (Wurzelverzeichnis, wird automatisch geladen): aktuelle Kurzfassung, Arbeitsregeln, Befehle, Stand. Dieses Dokument ist die lange Entstehungsgeschichte. Seit 2026-12-08 hat die Lern-App (`learning-app/`) Vorrang, die Wissensdatenbank (Abschnitte 1–31) ruht. Siehe Abschnitte 32–36.
 
 > This document consolidates the strategic decisions and project history available from prior ChatGPT conversations, including the independent Claude Code review and the Gemini review. It is a working synthesis, not a claim that every historical chat or every source file has been exhaustively audited. Items whose current implementation has not been rechecked are explicitly marked for verification.
 
@@ -1037,3 +1037,12 @@ In Colab, reload the latest notebook from GitHub, run normal production initiali
 - Weitere Unterlagen: `learning-app/KONZEPT.md` (Konzept), `learning-app/REVIEW.md` (Review, Phasenplan in Abschnitt 6, Hierarchie versus Verbindungen in Abschnitt 10), `learning-app/datasets/README.md` (Datensatz-Format und Regeln).
 - Offen und ungeprüft: echtes Android-Gerät, echter Bild-Abruf von Wikimedia (Arbeitsumgebung hat keinen Zugriff), fachliche Prüfung des Nervensystem-Datensatzes, Phase 2 (einheitliche Lernsitzung, Startseite „Heute", untere Navigation).
 - Veröffentlichte Chat-Vorschau der Lern-App: Slug `198d6a45-9b5e-472d-b5cf-597fbbc4f4aa`. Sie ist nur eine Vorschau im Claude-Chat; maßgeblich ist `learning-app/index.html` im Repository.
+
+## 36. Lern-App: Bibliothek umgebaut, kein eingebauter Datensatz — 2026-12-08
+
+- Entscheidung mit Holger: Datensätze sind **extern** (JSON-Dateien), nicht in `index.html` eingebaut. Gründe: später viele Datensätze, doppelte Einträge („built in" und eigene Kopie) verwirrten, die Datei wurde um etwa 170 KB größer.
+- Umgesetzt: App startet leer; ☰ → „Import dataset" nimmt mehrere Dateien auf einmal; ein Eintrag je Datensatz in der Bibliothek; bei gleichem Titel Auswahl „Replace, keep a backup" / „Keep both" / „Skip"; Löschen des geöffneten Datensatzes öffnet einen anderen oder den Leerzustand; ungültige Dateien werden mit Dateinamen gemeldet, gültige trotzdem importiert. `build_dataset.py` hat kein `--embed` mehr. Neue Testdatei `learning-app/tests/test_library.py`; die anderen vier Testdateien angepasst.
+- Bewusst **keine automatische Zusammenführung** zwischen einem neuen Original und der eigenen bearbeiteten Kopie (Konflikte bei geänderter Struktur und Bilderlinks). Neue Version = neue Datei oder Ersetzen mit Sicherung. Möglicher späterer Knopf „Bilder übernehmen" (Zuordnung über die Struktur-ID).
+- Offen, hängt von Holger ab: Repository öffentlich stellen und GitHub Pages einschalten. Danach Katalog/Startseite mit Datensätzen und installierbare Web-App (PWA). Das Repository ist derzeit privat; die Chat-Vorschau (Artefakt) wurde nicht neu veröffentlicht, weil sie ohne eingebauten Datensatz leer und ohne Internet wäre.
+- Holger öffnet die App bisher über den Datei-Explorer (unsicherer Speicher). Echtes Android-Gerät, Wikimedia-Abruf und Pages-Adresse sind ungeprüft.
+

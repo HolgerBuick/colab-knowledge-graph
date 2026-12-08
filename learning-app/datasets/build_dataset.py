@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds datasets/nervous-system.json from the text sources in datasets/nervous_system/
-and (optionally) embeds it into index.html. Run: python3 learning-app/datasets/build_dataset.py [--embed]
+Run: python3 learning-app/datasets/build_dataset.py   (the JSON file is imported into the app; nothing is embedded in index.html)
 
 Text format (one structure per line, two spaces of indentation per level):
   @ parent_id            following unindented lines become children of parent_id ('@ -' = top level)
@@ -80,12 +80,4 @@ def main():
     OUT.write_text(json.dumps(data,ensure_ascii=False,indent=1),encoding='utf-8')
     top=sum(1 for n in nodes if not n['parent'])
     print(f'ok: {len(nodes)} structures ({top} top level), {len(edges)} connections -> {OUT.name} ({OUT.stat().st_size//1024} KB)')
-    if '--embed' in sys.argv:
-        html=HERE.parent/'index.html'; s=html.read_text(encoding='utf-8')
-        a,b='/*DATASET-START*/','/*DATASET-END*/'
-        i,j=s.index(a),s.index(b)
-        # the closing script tag must not appear inside the data
-        payload=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
-        s=s[:i+len(a)]+'\nconst BUILTIN='+payload+';\n'+s[j:]
-        html.write_text(s,encoding='utf-8'); print('embedded into index.html')
 if __name__=='__main__': main()

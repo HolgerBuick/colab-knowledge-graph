@@ -1,4 +1,4 @@
-"""Tests with the real built-in dataset (Human Nervous System). Run: python3 tests/test_nervous_system.py"""
+"""Tests with the real dataset (Human Nervous System), imported from datasets/nervous-system.json. Run: python3 tests/test_nervous_system.py"""
 import json
 from playwright.sync_api import sync_playwright
 from pathlib import Path
@@ -18,10 +18,12 @@ with sync_playwright() as pw:
     logs=[]; pg.on('pageerror',lambda e:logs.append('pageerror: '+str(e)))
     pg.goto(URL); pg.wait_for_selector('html[data-ready]')
 
-    check('starts with the built-in dataset',pg.inner_text('#title')=='Human Nervous System')
+    check('app starts empty',pg.inner_text('#title')=='Study app')
+    pg.click('[data-wel]'); pg.set_input_files('#file',str(JSON_FILE)); pg.wait_for_function("document.querySelector('#title').textContent==='Human Nervous System'")
+    check('importing the dataset file opens it',pg.inner_text('#title')=='Human Nervous System')
     d=pg.evaluate("({n:data.nodes.length,e:data.edges.length})")
     check('all structures and connections are loaded',d=={'n':len(ref['nodes']),'e':len(ref['edges'])},d)
-    check('embedded copy equals datasets/nervous-system.json',pg.evaluate("JSON.stringify(BUILTIN)")==json.dumps(ref,ensure_ascii=False,separators=(',',':')).replace('</','<\\/').replace('<\\/','</'))
+    check('imported copy equals datasets/nervous-system.json',pg.evaluate("JSON.stringify({nodes:data.nodes.map(n=>[n.id,n.name,n.parent||null,n.etymology,n.function]),edges:data.edges.map(e=>[e.from,e.to,e.name,e.etymology,e.function])})")==json.dumps({'nodes':[[n['id'],n['name'],n.get('parent') or None,n.get('etymology',''),n.get('function','')] for n in ref['nodes']],'edges':[[e['from'],e['to'],e['name'],e.get('etymology',''),e.get('function','')] for e in ref['edges']]},ensure_ascii=False,separators=(',',':')))
     check('data check finds nothing in the real dataset',pg.evaluate("dataIssues()")==[] or all('no details' in t for t in pg.evaluate("dataIssues()")),pg.evaluate("dataIssues()"))
     check('no load notice',pg.evaluate("loadNotes.length")==0)
 
@@ -59,28 +61,22 @@ with sync_playwright() as pw:
     pg.click('[data-tab=o]'); pg.fill('#q','vagus'); pg.wait_for_selector('#list div')
     check('search finds the vagus nerve',any('Vagus' in t for t in pg.eval_on_selector_all('#list div','e=>e.map(x=>x.textContent)')))
 
-    # built-in entry in the library, edit, restore
+    # library lists the dataset once; edits stay in the saved copy
     check('menu has no "Load example"','Load example' not in pg.evaluate("document.querySelector('#dMenu').innerText"))
     pg.fill('#q',''); pg.keyboard.press('Escape')
     pg.evaluate("data.nodes[0].function='My own edit';persist()"); kv(pg,'last')
     pg.click('#bMenu'); pg.click('[data-m=lib]')
     txt=pg.inner_text('#libList')
-    check('library shows the built-in dataset',"Human Nervous System" in txt and 'built in' in txt,txt.replace('\n',' | ')[:200])
-    check('button says Restore original once a saved copy exists','Restore original' in txt)
-    pg.click('[data-lbuiltin]')
-    check('restore asks first',pg.is_visible('#dAsk'))
-    pg.click('#askNo')
-    check('declined restore keeps the edit',pg.evaluate("data.nodes[0].function")=='My own edit')
-    pg.click('[data-lbuiltin]'); pg.click('#askYes')
-    check('restore brings the original text back',pg.evaluate("data.nodes[0].function")!='My own edit')
+    check('library shows the dataset exactly once, without a built-in entry',txt.count('Human Nervous System')==1 and 'built in' not in txt and 'Restore' not in txt,txt.replace('\n',' | ')[:200])
+    pg.click('[data-close]:visible')
 
     # a persisted copy survives a restart and wins over the built-in one
     pg.evaluate("data.nodes[1].function='Kept after restart';persist()"); kv(pg,'last')
     pg.reload(); pg.wait_for_selector('html[data-ready]')
-    check('own copy is used after restart',pg.evaluate("N[data.nodes[1].id].function")=='Kept after restart')
+    check('own copy is used after restart',pg.evaluate("N[data.nodes[1].id].function")=='Kept after restart' and pg.inner_text('#title')=='Human Nervous System')
 
     # containment modelled as a connection is reported by the data check
-    r=pg.evaluate("""()=>{const d=clone(BUILTIN);d.meta.title='Probe';
+    r=pg.evaluate("""()=>{const d=clone(data);d.meta.title='Probe';
       d.edges.push({id:'x1',from:'cerebrum',to:'frontal_lobe',name:'Anything',function:'x'});
       d.edges.push({id:'x2',from:'brain',to:'cns',name:'contains',function:'x'});
       d.edges.push({id:'x3',from:'thalamus',to:'hypothalamus',name:'Includes the area',function:'x'});

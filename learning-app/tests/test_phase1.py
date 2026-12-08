@@ -7,7 +7,7 @@ URL=(Path(__file__).resolve().parent.parent/'index.html').as_uri()
 errs=[]
 FIXTURE=(Path(__file__).resolve().parent/'fixtures'/'brain_example.json').read_text(encoding='utf-8')
 def fixture(pg):
-    """The small 11-card test graph (the app itself starts with the built-in nervous system)."""
+    """The small 11-card test graph (the app itself starts empty until a dataset is imported)."""
     pg.evaluate("load(JSON.parse(%s))"%json.dumps(FIXTURE))
 def check(name,cond,extra=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))
@@ -66,8 +66,10 @@ with sync_playwright() as pw:
     # ---- 2. storage failure is visible
     ctx,pg,logs=fresh(b); pg.goto(URL); ready(pg)
     check('no warning at start',not pg.is_visible('#warn'))
-    check('built-in graph starts without a notice toast',"Loaded with" not in pg.evaluate("document.body.innerText"))
-    check('built-in graph has no data-check findings',pg.evaluate('dataIssues(false).length')==0,pg.evaluate('dataIssues(false)'))
+    check('fresh start shows the empty state',pg.inner_text('#title')=='Study app' and 'No dataset yet' in pg.inner_text('#tree'))
+    fixture(pg)
+    check('test graph starts without a notice toast',"Loaded with" not in pg.evaluate("document.body.innerText"))
+    check('test graph has no data-check findings',pg.evaluate('dataIssues(false).length')==0,pg.evaluate('dataIssues(false)'))
     pg.evaluate("(()=>{IDBObjectStore.prototype.put=function(){throw new DOMException('quota','QuotaExceededError')}})()")
     pg.evaluate("persist()")
     pg.wait_for_selector('#warn:not([hidden])',timeout=3000)
@@ -123,7 +125,7 @@ with sync_playwright() as pw:
     ctx,pg,logs=fresh(b); pg.goto(URL); ready(pg)
     check('no reminder for a fresh install',not pg.is_visible('#warn'))
     pg.evaluate("kvSet('firstUse',Date.now()-20*864e5)"); kv(pg,'last')
-    pg.evaluate("persist()"); kv(pg,'last')
+    fixture(pg); kv(pg,'last')
     pg.reload(); ready(pg)
     check('reminder after 14 days without export',pg.is_visible('#warn') and 'Backup tip' in pg.inner_text('#warnTx'),pg.inner_text('#warnTx'))
     pg.evaluate("markExport()"); kv(pg,'last')
@@ -137,9 +139,10 @@ with sync_playwright() as pw:
     ctx.add_init_script("Object.defineProperty(window,'indexedDB',{value:undefined,configurable:true})")
     pg.goto(URL); ready(pg)
     check('fallback warns that main storage is blocked',pg.is_visible('#warn') and 'older' in pg.inner_text('#warnTx'),pg.inner_text('#warnTx'))
+    fixture(pg)
     pg.evaluate("data.nodes[0].function='kept';persist()")
     lsl=pg.evaluate("JSON.parse(localStorage.getItem('wg_lib')||'{}')")
-    check('edits still persist through the fallback',lsl.get('Human Nervous System',{}).get('data',{}).get('nodes',[{}])[0].get('function')=='kept',list(lsl)[:2])
+    check('edits still persist through the fallback',lsl.get('Brain – Example',{}).get('data',{}).get('nodes',[{}])[0].get('function')=='kept',list(lsl)[:2])
     check('no JS errors (fallback)',not logs,logs); ctx.close()
 
     b.close()

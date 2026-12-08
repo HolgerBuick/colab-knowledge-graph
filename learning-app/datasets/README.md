@@ -7,7 +7,7 @@ Das Nervensystem des Menschen: 488 Strukturen und 159 Verbindungen, auf Englisch
 - **Gliederung:** Nervensystem → Zentrales (Gehirn, Rückenmark, Hirnhäute, Ventrikel, Hypophyse) und Peripheres Nervensystem (Hirnnerven, Spinalnerven und Plexus, vegetatives und enterisches System, Sinnesrezeptoren), dazu Nervengewebe (Neuron, Synapse, Glia, Faserarten).
 - **Enthält / Teil von** steht nur im Feld `parent` (Baum). **Verbindungen** (`edges`) sind echte Bahnen zwischen getrennten Strukturen, zum Beispiel „Optic radiation" von LGN zu V1.
 - **Keine Bilder.** Bilder kann man in der App über „Suggest images" ergänzen (Wikimedia Commons).
-- Der Datensatz ist auch **in `index.html` eingebaut** und wird beim ersten Start automatisch geladen. Bibliothek → „Restore original" holt die Originalfassung zurück.
+- Der Datensatz ist **nicht** in `index.html` eingebaut. Die App startet leer; die JSON-Datei wird über ☰ → „Import dataset" geladen (mehrere Dateien auf einmal möglich). Ist ein Titel schon in der Bibliothek, fragt die App: ersetzen (die alte Kopie bleibt als „… (backup Datum)" erhalten), beide behalten oder überspringen.
 
 ## So wird er gebaut
 
@@ -15,7 +15,6 @@ Quelle sind Textdateien in `nervous_system/` (eine Struktur pro Zeile, Einrücku
 
 ```
 python3 learning-app/datasets/build_dataset.py            # prüft und schreibt nervous-system.json
-python3 learning-app/datasets/build_dataset.py --embed    # schreibt zusätzlich in index.html
 ```
 
 Der Bauer **bricht ab**, wenn etwas nicht stimmt: doppelte Namen oder IDs, unbekannte Eltern oder Endpunkte, Verbindungen zwischen einer Struktur und ihrem eigenen Teil oder Ganzen, Verbindungen, deren Name nach „enthält / Teil von" klingt, Strukturen ohne Funktion.

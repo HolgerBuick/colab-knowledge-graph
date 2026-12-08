@@ -28,8 +28,8 @@ Getestet im Browser (Chromium, Handygröße): Karten durchspielen, Fortschritt n
 
 ## Datensatz und Start (seit 2026-12-08, Abend)
 
-- Der **Beispielgraph und der Button „Load example" sind entfernt.** Die App startet mit dem **eingebauten Datensatz „Human Nervous System"** (488 Strukturen, 159 Verbindungen). Siehe `datasets/README.md`.
-- Bibliothek (☰ → Library) zeigt ihn als „built in". „Restore original" holt die Originalfassung zurück, eigene Änderungen liegen getrennt in der Bibliothek.
+- Der **Beispielgraph und der Button „Load example" sind entfernt.** Datensätze sind **nicht mehr in die App eingebaut**: Die App startet leer und lädt JSON-Dateien über ☰ → „Import dataset" (mehrere Dateien auf einmal). Der erste Datensatz ist „Human Nervous System" (488 Strukturen, 159 Verbindungen), siehe `datasets/README.md`.
+- Bibliothek (☰ → Library): ein Eintrag je Datensatz. Gleicher Titel beim Import → Ersetzen (alte Kopie bleibt als „… (backup Datum)", samt Lernfortschritt), beide behalten oder überspringen. Was auf dem Handy liegt, gehört dem Nutzer; es gibt keine automatische Zusammenführung mit neuen Versionen.
 - Große Graphen starten eingeklappt (ab der dritten Ebene).
 - **Quiz:** Falsche Antworten kommen jetzt teils aus der Nachbarschaft (Geschwister, Verwandte), nicht nur zufällig.
 - **Datencheck** meldet zusätzlich Verbindungen, die in Wahrheit „enthält / Teil von" ausdrücken (zwei Fälle: Anfang und Ende sind schon ineinander verschachtelt, oder der Name klingt danach).
