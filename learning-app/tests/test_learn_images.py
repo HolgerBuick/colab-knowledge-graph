@@ -33,12 +33,22 @@ with sync_playwright() as pw:
         pg.click('[data-act=lflip]'); pg.click('[data-lrate="4"]')
     pg.evaluate("ls.queue=ls.queue.filter(c=>c.key==='n:n0');ls.step=null;drawLearn()")
     pg.click('[data-act=lflip]'); pg.wait_for_selector('#lbox figure img')
-    check('flashcard back in the learn session shows the picture',pg.evaluate("document.querySelector('#lbox figure img').getAttribute('src')").startswith('data:'))
+    pg.wait_for_function("document.querySelector('#lbox figure img')&&document.querySelector('#lbox figure img').getAttribute('src')")
+    check('flashcard in the learn session shows the picture',pg.evaluate("document.querySelector('#lbox figure img').getAttribute('src')").startswith('data:'))
     # review question with a picture
     pg.evaluate("P().cards['n:n0']=normCard({st:'review',ivl:5,ease:2.5,due:0,seen:3,b:2,step:0,lapses:0});Math.random=()=>0.1;startLearn()")
     pg.wait_for_selector('#lbox .fc')
     pg.evaluate("ls.queue=ls.queue.filter(c=>c.key==='n:n0');ls.step=null;drawLearn()")
     check('review question shows the picture',pg.locator('#lbox .qfig img').count()==1 and 'Which structure is shown' in pg.inner_text('#lbox'))
+    # picture-first flashcard: picture and question on the front, name on the back
+    pg.evaluate("Math.random=()=>0.1;showCards()"); 
+    pg.evaluate("cs.queue=cs.queue.filter(c=>c.key==='n:n0').map(markImgFront);cs.shown=false;drawCard()")
+    fr=pg.inner_text('#fbox .fc'); check('picture-first card: front shows picture and asks which structure, name hidden',pg.locator('#fbox .fc figure img').count()==1 and 'Which structure is this?' in fr and 'Part 0' not in fr,fr)
+    pg.click('[data-act=cflip]'); bk=pg.inner_text('#fbox .fc')
+    check('back reveals the name and keeps one picture',('Part 0' in bk) and pg.locator('#fbox .fc figure img').count()==1,bk)
+    pg.evaluate("Math.random=()=>0.9;showCards();cs.queue=cs.queue.filter(c=>c.key==='n:n0');cs.queue.forEach(markImgFront);drawCard()")
+    check('otherwise the name is on the front',pg.locator('#fbox .fc figure img').count()==0 and 'Part 0' in pg.inner_text('#fbox .fc'))
+    pg.evaluate("Math.random=()=>0.01")
     # quiz renders picture
     pg.evaluate("quizScope='node';selId='n0';showQuiz()")
     ok=False

@@ -1116,3 +1116,7 @@ Rückmeldung von Holger nach dem Ausprobieren (sinngemäß): Das Navigieren in d
 **Geändert:** Eigene Seite „My study list“ (Menü ☰, Knopf „List“ im Auswahlmodus) mit allen gewählten Strukturen, ✕ pro Eintrag, Liste leeren, direkt lernen, im Baum weiterwählen. Stern-Knopf ★ im Gliederungskopf: Baum zeigt nur die Liste mit den Wegen dorthin. Kopfzeile des Gliederungsbereichs bricht jetzt um, damit auf schmalen und breiten Bildschirmen alle Knöpfe erreichbar bleiben.
 
 **Offen:** auf dem Handy ausprobieren (zweizeilige Kopfzeile); mögliche Erweiterungen: mehrere Listen je Datensatz, Liste teilen/exportieren.
+
+## 46. Bild auf der Kartenvorderseite (2026-12-08)
+
+Karteikarten von Strukturen mit Bild zeigen in etwa jeder zweiten Runde das Bild zuerst („Which structure is this?“); die Rückseite zeigt dann den Namen samt Funktion und Herkunft. Gilt für Karteikarten-Modus und Lernsitzung (neue und lernende Karten). Test in `test_learn_images.py`. Offen: Verbindungen (Kanten) mit Bild bleiben bei Bild nur auf der Rückseite.

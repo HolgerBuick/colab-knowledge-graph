@@ -826,7 +826,11 @@ function cardList(scope){
   data.edges.forEach(e=>{if(scope==='all'||(scope==='list'?(set.has(e.from)&&set.has(e.to)):(set.has(e.from)||set.has(e.to))))out.push({key:'e:'+e.id,kind:'e',id:e.id})});
   return out.filter(c=>cardBack(c));
 }
+/* a structure with a picture is shown picture-first in about every other round ("Which structure is this?") */
+const markImgFront=c=>{c.imgFront=c.kind==='n'&&!!(N[c.id]&&(N[c.id].images||[]).length)&&Math.random()<.5;return c};
+const backOf=c=>(c.imgFront?`<h2>${esc(nm(c.id))}</h2>`:'')+cardBack(c);
 function cardFront(c){
+  if(c.imgFront)return figHtml(N[c.id].images[0])+'<h2 style="margin-top:4px">Which structure is this?</h2><span class="tag">Name it, then show the answer</span>';
   if(c.kind==='n'){const n=N[c.id];return `<h2>${esc(n.name)}</h2><span class="tag">${n.parent?'Part of '+esc(nm(n.parent)):'Top-level structure'}</span>`}
   const e=E[c.id];return `<h2>${esc(e.name)}</h2><span class="tag">Connection / pathway</span>`;
 }
@@ -836,7 +840,7 @@ function cardBack(c){
     const n=N[c.id];if(!n)return '';
     const ks=kids[c.id]||[],cons=data.edges.filter(e=>e.from===c.id||e.to===c.id);
     if(n.function)out.push(csec('Function',esc(n.function)));
-    if((n.images||[]).length)out.push(figHtml(n.images[0]));
+    if((n.images||[]).length&&!c.imgFront)out.push(figHtml(n.images[0]));
     if(n.etymology)out.push(csec('Etymology',esc(n.etymology)));
     if(ks.length)out.push(csec('Consists of',ks.slice(0,12).map(k=>esc(N[k].name)).join(', ')+(ks.length>12?' …':'')));
     if(cons.length)out.push(csec('Connections',cons.slice(0,8).map(e=>esc(e.name)+' ('+(e.from===c.id?'→ '+esc(nm(e.to)):'← '+esc(nm(e.from)))+')').join('; ')));
@@ -859,7 +863,7 @@ function showCards(){
 }
 function startCards(){
   const all=cardList(cardScopeNow()),b=buildQueue(all);
-  cs={queue:b.queue,total:b.queue.length,known:0,shown:false,all:all.length,due:b.due};
+  cs={queue:b.queue.map(markImgFront),total:b.queue.length,known:0,shown:false,all:all.length,due:b.due};
   drawCard();
 }
 function drawCard(){
@@ -873,7 +877,7 @@ function drawCard(){
     return;
   }
   const c=cs.queue[0];
-  box.innerHTML=head+`<div class="fc">${cardFront(c)}${cs.shown?`<div class="fb">${cardBack(c)}</div>`:''}</div>`+
+  box.innerHTML=head+`<div class="fc">${cardFront(c)}${cs.shown?`<div class="fb">${backOf(c)}</div>`:''}</div>`+
     (cs.shown?rateBar(c,'data-crate'):`<div class="rt"><button class="p" data-act="cflip">Show answer</button></div>`)+
     `<p class="hint" style="text-align:center">${cs.queue.length} left in this session</p>`;
   hydrateImgs();
@@ -991,7 +995,7 @@ function showLearn(){
 /* One session: up to 20 due cards. Cards in review come as a question; new and learning cards as a flashcard. */
 function startLearn(){
   const all=cardList(cardScopeNow()),b=buildQueue(all);
-  const queue=b.queue.map(c=>({...c,tries:0,retry:false,again:false}));
+  const queue=b.queue.map(c=>markImgFront({...c,tries:0,retry:false,again:false}));
   ls={queue,total:queue.length,done:0,firstTry:0,all:all.length,due:b.due,cappedNew:b.cappedNew,step:null,missed:new Map()};
   drawLearn();
 }
@@ -1017,14 +1021,14 @@ function drawLearn(){
     let after='';
     if(ans){
       const pv=previewLabels(P().cards[c.key]);
-      after=`<div class="fdb ${right?'ok':'no'}"><b>${right?'✓ Correct':'✗ Not quite'}</b>${cardBack(c)}</div>`+
+      after=`<div class="fdb ${right?'ok':'no'}"><b>${right?'✓ Correct':'✗ Not quite'}</b>${cardBack({...c,imgFront:false})}</div>`+
         (right?`<div class="rt4"><button data-lrate="2"><span>Hard</span><small>${pv[1]}</small></button><button class="yes" data-lrate="3"><span>Good</span><small>${pv[2]}</small></button><button data-lrate="4"><span>Easy</span><small>${pv[3]}</small></button></div><div class="rt"><button data-act="lshow">📍 In outline</button></div>`
                :`<div class="rt"><button data-act="lshow">📍 In outline</button><button class="p" data-act="lnext">Next ➔</button></div>`);
     }
     box.innerHTML=head+bar+`<div class="fc"><p style="margin-top:0">${st.q.q}</p>`+
       st.opts.map((x,i)=>`<button class="qo${ans?(i===st.ok?' ok':(i===st.picked?' no':'')):''}" data-lopt="${i}"${ans?' disabled':''}>${esc(x)}</button>`).join('')+after+`</div>`;
   }else{
-    box.innerHTML=head+bar+`<div class="fc">${cardFront(c)}${st.shown?`<div class="fb">${cardBack(c)}</div>`:''}</div>`+
+    box.innerHTML=head+bar+`<div class="fc">${cardFront(c)}${st.shown?`<div class="fb">${backOf(c)}</div>`:''}</div>`+
       (st.shown?rateBar(c,'data-lrate')+`<div class="rt"><button data-act="lshow">📍 Show in outline</button></div>`:`<div class="rt"><button class="p" data-act="lflip">Show answer</button></div>`);
   }
   hydrateImgs();
