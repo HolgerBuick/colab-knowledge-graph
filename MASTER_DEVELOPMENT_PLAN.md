@@ -1108,3 +1108,11 @@ Rückmeldung von Holger nach dem Ausprobieren (sinngemäß): Das Navigieren in d
 **Geändert:** `IMG_SRC` in `index.html`, Quellenauswahl im Bilddialog, Quellenname unter jedem Vorschaubild, Ausfall einer Quelle blockiert die anderen nicht. Test `test_image_sources.py` (Mocks).
 
 **Offen:** Echte Antworten der drei APIs auf dem Handy prüfen (CORS bei Openverse-Vorschaubildern und Offline-Speichern, Trefferqualität bei Fachbegriffen). Lizenzen vor dem Weitergeben eines Datensatzes prüfen; `credit` enthält die Angaben.
+
+## 45. Studienliste verwalten (2026-12-08)
+
+**Anlass:** Holger war unsicher, ob er die Liste verwalten (Einträge entfernen) und im Zusammenhang mit dem Gliederungsbaum sehen kann. Vorher ging nur: Auswahlmodus im Baum (ganze Zweige an/aus), Stern im Baum.
+
+**Geändert:** Eigene Seite „My study list“ (Menü ☰, Knopf „List“ im Auswahlmodus) mit allen gewählten Strukturen, ✕ pro Eintrag, Liste leeren, direkt lernen, im Baum weiterwählen. Stern-Knopf ★ im Gliederungskopf: Baum zeigt nur die Liste mit den Wegen dorthin. Kopfzeile des Gliederungsbereichs bricht jetzt um, damit auf schmalen und breiten Bildschirmen alle Knöpfe erreichbar bleiben.
+
+**Offen:** auf dem Handy ausprobieren (zweizeilige Kopfzeile); mögliche Erweiterungen: mehrere Listen je Datensatz, Liste teilen/exportieren.

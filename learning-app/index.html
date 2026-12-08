@@ -34,7 +34,7 @@ button.d{color:var(--dng)}
 #pOutline{width:340px;flex:none;background:var(--card);border-right:1px solid var(--bd);display:flex;flex-direction:column;min-height:0}
 .ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--bd)}
 .ph h1{font-size:17px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ph .b{display:flex;gap:6px;flex:none}.ph button{padding:4px 10px;min-height:36px}
+.ph .b{display:flex;gap:4px;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end}.ph button{padding:4px 8px;min-height:36px}
 #tree{flex:1;overflow:auto;padding:6px 8px;-webkit-overflow-scrolling:touch}
 .tr{display:flex;align-items:center;border-radius:8px;cursor:pointer;min-height:40px}
 .tr:hover{background:var(--acl)}.tr.sel{background:var(--acl);color:var(--ac);font-weight:600}
@@ -101,6 +101,8 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 .star{color:#d49b00;margin-left:4px;font-size:13px}
 #selbar{display:none;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--ac);background:var(--acl);font-size:14px}
 #pOutline.selmode #selbar{display:flex}#selbar span{flex:1;min-width:140px}#selbar button{min-height:36px;padding:2px 12px}
+#bStar.on{background:var(--ac);color:var(--acx)}
+.srow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}.srow .lk{flex:1;min-width:0}.srow button{min-height:36px;padding:2px 12px;flex:none}
 #bSel.on{background:var(--ac);color:var(--acx)}
 .rt4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.rt4 button{min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;padding:4px 2px}
 .rt4 small{font-weight:400;color:var(--mut);font-size:12px}.rt4 .no{background:var(--bad);border-color:var(--badb)}.rt4 .yes{background:var(--ok);border-color:var(--okb)}
@@ -130,10 +132,10 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 <div id="panes">
   <section id="pOutline">
     <div class="ph"><h1 id="title">Knowledge graph</h1><div class="b">
-      <button id="sv" style="display:none" aria-label="Auto-save status"></button><button id="bSel" title="Choose what to learn" aria-label="Choose what to learn">☑</button><button id="bOpen" title="Expand all" aria-label="Expand all">⊞</button><button id="bShut" title="Collapse all" aria-label="Collapse all">⊟</button><button id="bRand" title="Quiz (whole graph)" aria-label="Quiz (whole graph)">🎲</button><button id="bCards" title="Flashcards" aria-label="Flashcards">🃏</button><button id="bToday" class="wide-only" title="Today" aria-label="Today">🏠</button><button id="bLearn" class="wide-only" title="Learn" aria-label="Learn">🎓</button>
+      <button id="sv" style="display:none" aria-label="Auto-save status"></button><button id="bSel" title="Choose what to learn" aria-label="Choose what to learn">☑</button><button id="bStar" title="Show only my study list" aria-label="Show only my study list">★</button><button id="bOpen" title="Expand all" aria-label="Expand all">⊞</button><button id="bShut" title="Collapse all" aria-label="Collapse all">⊟</button><button id="bRand" title="Quiz (whole graph)" aria-label="Quiz (whole graph)">🎲</button><button id="bCards" title="Flashcards" aria-label="Flashcards">🃏</button><button id="bToday" class="wide-only" title="Today" aria-label="Today">🏠</button><button id="bLearn" class="wide-only" title="Learn" aria-label="Learn">🎓</button>
     </div></div>
     <div id="tree"></div>
-    <div id="selbar"><span id="selTx"></span><button data-act="selall">All</button><button data-act="selnone">None</button><button class="p" data-act="seldone">Done</button></div>
+    <div id="selbar"><span id="selTx"></span><button data-act="studymgr">List</button><button data-act="selall">All</button><button data-act="selnone">None</button><button class="p" data-act="seldone">Done</button></div>
   </section>
   <section id="pDetail"><div id="crumbs">Overview</div><div id="detail"></div></section>
 </div>
@@ -142,7 +144,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 
 <div id="toast" role="status"></div>
 <dialog id="dMenu"><h3>Menu</h3><div class="menu">
-  <button data-m="cards">🃏 Flashcards</button><button data-m="srs">⚙ Study settings</button><button data-m="chk">🩺 Data check</button><button data-m="img" id="mImg">🖼 Offline images</button><button data-m="imgclear">🗑 Clear offline images</button><button data-m="prog">📈 Progress</button><button data-m="lib">📚 Library</button><button data-m="inst" id="mInst" style="display:none">📲 Install app</button><button data-m="cat">🌐 Dataset catalog</button><button data-m="data">📂 Import dataset</button><button data-m="prompt">✨ AI prompt generator</button><button data-m="exp">⬇ Export JSON</button><button data-m="copy">📋 Copy JSON</button><button data-m="link" id="mLink">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" style="display:none">✖ Unlink file</button>
+  <button data-m="cards">🃏 Flashcards</button><button data-m="study">★ My study list</button><button data-m="srs">⚙ Study settings</button><button data-m="chk">🩺 Data check</button><button data-m="img" id="mImg">🖼 Offline images</button><button data-m="imgclear">🗑 Clear offline images</button><button data-m="prog">📈 Progress</button><button data-m="lib">📚 Library</button><button data-m="inst" id="mInst" style="display:none">📲 Install app</button><button data-m="cat">🌐 Dataset catalog</button><button data-m="data">📂 Import dataset</button><button data-m="prompt">✨ AI prompt generator</button><button data-m="exp">⬇ Export JSON</button><button data-m="copy">📋 Copy JSON</button><button data-m="link" id="mLink">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" style="display:none">✖ Unlink file</button>
   <button data-m="addN">＋ Add structure</button><button data-m="addE">＋ Add connection</button>
 </div><div class="row"><button data-close>Close</button></div></dialog>
 
@@ -386,9 +388,9 @@ function gallery(o){
   const im=o.images||[];if(!im.length)return `<div class="sec"><b>Images</b><span class="hint">No image yet.</span> <button data-act="sug" style="margin-left:6px">🖼 Suggest images</button></div>`;
   return `<div class="sec"><b>Images</b><div class="gal">`+im.map((i,k)=>`<figure class="fg"><button class="xd" data-delimg="${k}" aria-label="Remove image" title="Remove image">✕</button><img data-u="${esc(i.url)}" alt="${esc(i.caption||o.name)}" referrerpolicy="no-referrer" data-img="1"><div class="ib">Image could not be loaded<br><a class="lk" href="${esc(i.url)}" target="_blank" rel="noopener">Open link ↗</a></div><figcaption>${esc(i.caption)}${i.credit?` <span class="hint">· ${esc(i.credit)}</span>`:''}</figcaption></figure>`).join('')+`</div></div>`;
 }
-let rowSet=new Set();
+let rowSet=new Set(),treeVis=null;   /* treeVis: when set, the outline shows only the study list and the path to it */
 function treeRow(id){
-  const n=N[id],k=kids[id]||[],open=!collapsed.has(id);
+  const n=N[id],k=(kids[id]||[]).filter(x=>!treeVis||treeVis.has(x)),open=treeVis?true:!collapsed.has(id);
   const st=rowSet,ids=selMode?branchIds(id):null,on=selMode?ids.filter(i=>st.has(i)).length:0;
   const mark=selMode?`<span class="ck" aria-label="${on===ids.length?'chosen':on?'partly chosen':'not chosen'}">${on===0?'☐':on===ids.length?'☑':'▣'}</span>`:'';
   const star=!selMode&&st.has(id)?'<span class="star" title="In your study list">★</span>':'';
@@ -397,7 +399,11 @@ function treeRow(id){
 function renderTree(){
   const t=$('#tree'),st=t.scrollTop;
   rowSet=curTitle?studySet():new Set();
-  t.innerHTML=!curTitle?'<div class="pad"><h2 style="margin-top:8px">No dataset yet</h2><p class="hint">Import a dataset file (.json) to start learning. You can choose several files at once.</p><div class="row"><button class="p" data-wcat>🌐 Dataset catalog</button><button data-wel>📂 Import file(s)</button></div></div>':data.nodes.filter(n=>!n.parent||!N[n.parent]).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">No structures yet. Use ☰ → Add structure.</p>';
+  treeVis=null;
+  if(treeOnly&&rowSet.size){treeVis=new Set();rowSet.forEach(id=>{for(let i=id;i&&N[i]&&!treeVis.has(i);i=N[i].parent)treeVis.add(i)})}
+  else if(treeOnly){treeOnly=false}
+  $('#bStar').classList.toggle('on',!!treeVis);
+  t.innerHTML=!curTitle?'<div class="pad"><h2 style="margin-top:8px">No dataset yet</h2><p class="hint">Import a dataset file (.json) to start learning. You can choose several files at once.</p><div class="row"><button class="p" data-wcat>🌐 Dataset catalog</button><button data-wel>📂 Import file(s)</button></div></div>':data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">No structures yet. Use ☰ → Add structure.</p>';
   t.scrollTop=st;
 }
 function clearDetail(){
@@ -761,7 +767,7 @@ function buildQueue(all,cap=20){
   return{queue:shuffle(pool).slice(0,cap),due:pool.length,cappedNew:fresh.length>f.length,cappedRev:rev.length>r.length};
 }
 /* the study list: structures the user picked to learn (per dataset, saved with the progress) */
-let selMode=false;
+let selMode=false,treeOnly=false;
 const hasList=title=>{const s=prog[title]&&prog[title].study;return !!(s&&Array.isArray(s.ids)&&s.ids.length)};
 const studySet=()=>new Set(((P().study||{}).ids||[]).filter(i=>N[i]));
 function saveStudy(set){P().study={ids:[...set]};saveProg()}
@@ -773,6 +779,21 @@ function toggleBranch(id){
   saveStudy(s);
   if(!s.size&&cardScope==='list'){cardScope='all';try{localStorage.setItem('wg_cscope','all')}catch(e){}}
   return !all;
+}
+/* the study list as a page: see what is in it, remove single structures, clear it, or choose more */
+function showStudy(){
+  selE=null;ed=null;
+  const s=studySet(),rows=[];
+  const walk=(id,d)=>{if(s.has(id))rows.push([id,d]);(kids[id]||[]).forEach(k=>walk(k,s.has(id)?d+1:d))};
+  data.nodes.filter(n=>!n.parent||!N[n.parent]).forEach(n=>walk(n.id,0));
+  $('#crumbs').textContent='Study list';
+  $('#detail').innerHTML=`<h2>★ My study list</h2>`+(s.size
+    ?`<p class="hint">${s.size} structure${s.size>1?'s':''} · ${cardList('list').length} cards. Learn, flashcards and quiz can use this list (choose “My study list” in their scope menu). ✕ removes only that one structure.</p>`
+     +`<div class="row"><button class="p" data-act="studylearn">🎓 Learn this list</button><button data-act="studyedit">☑ Choose in outline</button><button data-act="studytree">${treeOnly?'☰ Show whole outline':'★ Outline: only my list'}</button><button class="d" data-act="studyclear">Clear list</button></div>`
+     +`<div class="sec"><b>Chosen structures</b>${rows.map(([id,d])=>`<div class="srow" style="padding-left:${Math.min(d,6)*14}px">${link(id,nm(id))}<button data-unstudy="${esc(id)}" aria-label="Remove ${esc(nm(id))} from the list">✕</button></div>`).join('')}</div>`
+    :`<p class="hint">Your list is empty, so Learn, flashcards and quiz use the whole dataset. Choose structures to focus on exactly what you want to learn: tap ☑ in the outline, or “Add to study list” on a structure page.</p><div class="row"><button class="p" data-act="studyedit">☑ Choose in outline</button></div>`);
+  goTab('d');$('#pDetail').scrollTop=0;
+  lastDetail={k:'s'};pushView(lastDetail);
 }
 function selUpdate(){
   const el=$('#selTx');if(!el)return;
@@ -1106,6 +1127,11 @@ const ACT={
   cflip:()=>{if(cs){cs.shown=true;drawCard()}},
   'learn-here':()=>{if(!selId)return;cardScope='branch';try{localStorage.setItem('wg_cscope','branch')}catch(e){}showLearn()},
   'study-toggle':()=>{if(!selId)return;const on=toggleBranch(selId);toast(on?'Added to your study list.':'Removed from your study list.');renderTree();showNode(selId)},
+  studymgr:()=>{setSelMode(false);showStudy()},
+  studylearn:()=>{cardScope='list';try{localStorage.setItem('wg_cscope','list')}catch(e){}showLearn()},
+  studyedit:()=>{goTab('o');setSelMode(true)},
+  studytree:()=>{treeOnly=!treeOnly;renderTree();showStudy();goTab('o')},
+  studyclear:async()=>{if(await ask('Remove all structures from your study list?','Clear')){saveStudy(new Set());if(cardScope==='list'){cardScope='all';try{localStorage.setItem('wg_cscope','all')}catch(e){}}treeOnly=false;renderTree();showStudy();toast('Study list cleared.')}},
   selall:()=>{saveStudy(new Set(data.nodes.map(n=>n.id)));renderTree();selUpdate()},
   selnone:()=>{saveStudy(new Set());if(cardScope==='list'){cardScope='all';try{localStorage.setItem('wg_cscope','all')}catch(e){}}renderTree();selUpdate()},
   seldone:()=>{
@@ -1431,7 +1457,7 @@ $('#bSrsDef').onclick=()=>{srs={...SRS_DEF};kvSet('srs',srs);openSrs()};
 const need=fn=>(...a)=>{if(!curTitle){toast('Import a dataset first (☰ → Import dataset).');return}return fn(...a)};
 const MENU={
   lib:openLib,
-  cat:openCatalog,inst:showInstall,srs:openSrs,
+  cat:openCatalog,inst:showInstall,srs:openSrs,study:showStudy,
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();dlg.prompt.showModal()},
   cards:need(showCards),chk:need(showCheck),prog:need(showProgress),img:need(()=>prefetchImages(true)),
@@ -1446,6 +1472,7 @@ $('#bShut').onclick=()=>{collapsed=new Set(Object.keys(kids));renderTree()};
 $('#bRand').onclick=need(()=>{quizScope='all';showQuiz()});
 $('#bCards').onclick=need(showCards);
 $('#bToday').onclick=need(showToday);
+$('#bStar').onclick=need(()=>{if(!studySet().size){toast('Your study list is empty. Tap ☑ to choose structures.');return}treeOnly=!treeOnly;goTab('o');renderTree()});
 $('#bSel').onclick=need(()=>{goTab('o');setSelMode(!selMode)});
 $('#bLearn').onclick=need(showLearn);
 
@@ -1475,6 +1502,7 @@ document.addEventListener('click',e=>{
   }
   if(x=t.closest('[data-sug]'))return pickSug(+x.dataset.sug);
   if(x=t.closest('[data-opt]'))return answer(x);
+  if(x=t.closest('[data-unstudy]')){const s=studySet();s.delete(x.dataset.unstudy);saveStudy(s);if(!s.size&&cardScope==='list'){cardScope='all';try{localStorage.setItem('wg_cscope','all')}catch(e){}}renderTree();showStudy();return}
   if(x=t.closest('[data-lopt]'))return learnAnswer(x);
   if(x=t.closest('[data-lrate]'))return learnRate(+x.dataset.lrate);
   if(x=t.closest('[data-crate]'))return rateCard(+x.dataset.crate);
@@ -1523,6 +1551,7 @@ function restoreView(v){
     else if(v&&v.k==='q')showQuiz();
     else if(v&&v.k==='f')showCards();
     else if(v&&v.k==='p')showProgress();
+    else if(v&&v.k==='s')showStudy();
     else if(v&&v.k==='t')showToday();
     else if(v&&v.k==='l')showLearn();
     else{goTab('o');curView={k:'o'};return}
