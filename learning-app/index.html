@@ -1028,6 +1028,9 @@ function showLearn(){
   lastDetail={k:'l'};pushView(lastDetail);
 }
 /* One session: up to 20 due cards. Cards in review come as a question; new and learning cards as a flashcard. */
+/* what a learn session asks: 'mix' = new cards as flashcards, then questions; 'cards' = flashcards only; 'quiz' = multiple-choice questions only */
+let learnMode='mix';try{learnMode=localStorage.getItem('wg_lmode')||'mix'}catch(e){}
+const LMODES=[['mix','Cards + questions'],['cards','Flashcards only'],['quiz','Questions only']];
 function startLearn(){
   const all=cardList(cardScopeNow()),b=buildQueue(all);
   const queue=b.queue.map(c=>markImgFront({...c,tries:0,retry:false,again:false}));
@@ -1035,7 +1038,10 @@ function startLearn(){
   drawLearn();
 }
 function learnStep(){
-  const c=ls.queue[0],s=P().cards[c.key],q=(!c.retry&&s&&normCard(s).st==='review')?questionFor(c):null;
+  const c=ls.queue[0],s=P().cards[c.key],isRev=!!s&&normCard(s).st==='review';
+  /* mix: a card is first shown as a flashcard; when it comes back (after a rating) or is already in review, it is asked as a question */
+  const wantQ=learnMode==='quiz'||(learnMode==='mix'&&(isRev||c.retry));
+  const q=wantQ?questionFor(c):null;
   if(q){const opts=shuffle([q.correct,...q.w]);ls.step={mode:'q',q,opts,ok:opts.indexOf(q.correct),picked:-1}}
   else ls.step={mode:'c',shown:false};
 }
@@ -1043,7 +1049,7 @@ function drawLearn(){
   const box=$('#lbox');if(!box)return;
   const has=!!(selId&&N[selId]),sc=cardScopeNow();
   const o=scopeOptions(has);
-  const head=`<div class="qh"><span class="hint">${esc(curTitle)} · ${ls.due} due</span><select id="lscope" aria-label="Learn scope">${o.map(([k,t])=>`<option value="${k}"${k===sc?' selected':''}>${t}</option>`).join('')}</select></div>`;
+  const head=`<div class="qh"><span class="hint">${esc(curTitle)} · ${ls.due} due</span><select id="lscope" aria-label="Learn scope">${o.map(([k,t])=>`<option value="${k}"${k===sc?' selected':''}>${t}</option>`).join('')}</select></div><div class="qh" style="margin-top:6px"><span class="hint">How to learn</span><select id="lmode" aria-label="Learn mode">${LMODES.map(([k,t])=>`<option value="${k}"${k===learnMode?' selected':''}>${t}</option>`).join('')}</select></div>`;
   if(!ls.all){box.innerHTML=head+'<p class="hint">No cards in this scope yet.</p>';return}
   if(!ls.queue.length){
     box.innerHTML=head+`<div class="fc"><h2>${ls.total?'Session complete ✓':'Nothing due ✓'}</h2><p>${ls.total?`${ls.done} card${ls.done>1?'s':''} studied, ${ls.firstTry} right the first time.`:'No more cards are due today in this scope.'}</p><p class="hint">Cards you know return after longer breaks; missed cards come back sooner.</p>${ls.missed.size?'<div class="sec"><b>Look these up</b>'+[...ls.missed.values()].map(c=>c.kind==='n'?link(c.id,nm(c.id)):elink(c.id,E[c.id]?E[c.id].name:c.id)).join(' · ')+'</div>':''}<div class="row">${ls.due>ls.total?'<button class="p" data-act="lagain">Study more</button>':''}${ls.cappedNew?'<button data-act="morenew">＋ 20 more new cards today</button>':''}<button data-act="today">🏠 Today</button><button data-act="cprog">📈 Progress</button></div></div>`;
@@ -1097,6 +1103,7 @@ function learnAdvance(c,nu,r){
   ls.step=null;drawLearn();
 }
 document.addEventListener('change',e=>{
+  if(e.target.id==='lmode'){learnMode=e.target.value;try{localStorage.setItem('wg_lmode',learnMode)}catch(err){}startLearn();return}
   if(e.target.id!=='lscope')return;
   cardScope=e.target.value;try{localStorage.setItem('wg_cscope',cardScope)}catch(err){}
   startLearn();

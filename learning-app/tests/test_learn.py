@@ -76,9 +76,10 @@ with sync_playwright() as pw:
                 check('wrong answer: card falls back to box 1',pg.evaluate("P().cards[%s].b"%json.dumps(k))==1)
             else:
                 pg.click('[data-lopt="%d"]'%ok); right+=1
-                if right==1: check('right answer: card rises one box, green feedback',pg.evaluate("P().cards[%s].b"%json.dumps(k))==min(5,b0+1) and pg.locator('.fdb.ok').count()==1)
+                if right==1: check('right answer: green feedback and Hard/Good/Easy to choose',pg.locator('.fdb.ok').count()==1 and pg.locator('[data-lrate]').count()==3)
             if not pg.locator('[data-lopt]').first.is_disabled(): check('options locked after answering',False)
-            pg.click('[data-act=lnext]')
+            if guard%3==0: pg.click('[data-act=lnext]')
+            else: pg.click('[data-lrate="3"]')
         elif pg.locator('[data-act=lflip]').count():
             pg.click('[data-act=lflip]'); pg.click('[data-lrate="3"]'); cards+=1
     check('session finishes',pg.locator('#lbox [data-act=today]').count()==1 and guard<80,guard)

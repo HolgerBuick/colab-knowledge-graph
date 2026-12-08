@@ -31,6 +31,7 @@ with sync_playwright() as pw:
     pg.on('pageerror',lambda e:je.append(str(e)))
     pg.goto(URL); ready(pg); pg.click('[data-wel]'); pg.set_input_files('#file',str(f)); pg.wait_for_function("document.querySelector('#title').textContent==='Heart test'")
 
+    pg.wait_for_timeout(800)
     # ---- connections: one tap to the structure at the other end
     pg.evaluate("selectNode('a1')")
     txt=pg.inner_text('#detail')
@@ -101,7 +102,7 @@ with sync_playwright() as pw:
     while pg.locator('#lbox [data-act=today]').count()==0 and guard<60:
         guard+=1
         if pg.locator('[data-lopt]').count():
-            pg.click('[data-lopt="%d"]'%ev(pg,"ls.step.ok")); pg.click('[data-act=lnext]')
+            pg.click('[data-lopt="%d"]'%ev(pg,"ls.step.ok")); pg.click('[data-lrate="3"]')
         elif pg.locator('[data-act=lflip]').count():
             pg.click('[data-act=lflip]')
             if not missed_done: pg.click('[data-lrate="1"]'); missed_done=True

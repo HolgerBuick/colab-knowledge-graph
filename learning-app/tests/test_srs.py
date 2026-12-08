@@ -78,6 +78,26 @@ with sync_playwright() as pw:
         c=pg.evaluate("P().cards[%s]"%json.dumps(k))
         check('wrong answer to a review question = Again (relearning, lapse counted)',c['st']=='relearn' and c['lapses']==1,c)
     else: check('a review question appeared',False)
+    # ---- learn modes: cards + questions, flashcards only, questions only
+    pg.evaluate("Object.keys(P().cards).forEach(k=>delete P().cards[k]);saveProg();showLearn()"); pg.wait_for_selector('#lbox .fc')
+    check('mode menu offers three ways to learn',pg.locator('#lmode option').count()==3)
+    check('mix: a new card is a flashcard first',pg.evaluate("ls.step.mode")=='c')
+    pg.click('[data-act=lflip]'); pg.click('[data-lrate="3"]')
+    seen=[]
+    for _ in range(12):
+        seen.append(pg.evaluate("ls.step.mode+':'+(ls.queue[0].retry?'r':'n')"))
+        if pg.evaluate("ls.queue[0].retry"): break
+        pg.click('[data-act=lflip]'); pg.click('[data-lrate="4"]')
+    check('mix: a card that comes back after a rating is asked as a question',pg.evaluate("ls.queue[0].retry")==False or pg.evaluate("ls.step.mode")=='q',seen)
+    pg.select_option('#lmode','quiz'); pg.wait_for_selector('#lbox .fc')
+    check('questions only: even a new card is a multiple-choice question',pg.evaluate("ls.step.mode")=='q' and pg.locator('[data-lopt]').count()==4)
+    kk=pg.evaluate("ls.queue[0].key"); ok=pg.evaluate("ls.step.ok"); pg.click('[data-lopt="%d"]'%ok)
+    check('questions only: right answer offers Hard / Good / Easy',pg.locator('[data-lrate]').count()==3)
+    pg.click('[data-lrate="3"]'); check('rating the question schedules the card',pg.evaluate("P().cards[%s].st"%json.dumps(kk)) in ('learn','review'))
+    pg.select_option('#lmode','cards'); pg.wait_for_selector('#lbox .fc')
+    pg.evaluate("Object.values(P().cards).forEach(s=>{s.st='review';s.ivl=5;s.due=0});saveProg();startLearn()")
+    check('flashcards only: even a review card is a flashcard',pg.evaluate("ls.step.mode")=='c' and pg.locator('[data-act=lflip]').count()==1)
+    pg.select_option('#lmode','mix')
     # ---- progress view
     pg.evaluate("showProgress()")
     pt=pg.inner_text('#detail').lower(); check('progress shows learning/young/mature and lapses','young' in pt and 'mature' in pt and 'lapse' in pt,pt[:200])

@@ -1146,3 +1146,7 @@ Karteikarten von Strukturen mit Bild zeigen in etwa jeder zweiten Runde das Bild
 ## 50. Detailseite neu geordnet (2026-12-08)
 
 **Anlass:** Holger: Das Muster der Details-Seite ergebe wenig Sinn. Vorher kamen nach dem Titel drei Knopfreihen (auch Bearbeiten), dann Bilder, „Part of“, „Consists of“, Etymologie und erst weit unten die Funktion. **Geändert:** Inhalt zuerst (Funktion, Etymologie, Bilder, Bestandteile als Chips, Verbindungen), Bearbeiten-Knöpfe ans Ende, „Part of“ als eine Zeile unter dem Titel (der Pfad steht schon oben), leere Etymologie ausgeblendet. Gleiche Logik für Verbindungsseiten. **Offen:** Rückfrage, ob mit „Details“ genau diese Seite gemeint war.
+
+## 51. Lernen: Karten und Multiple Choice zusammen (2026-12-08)
+
+**Anlass:** Holger: Der Learn-Knopf führte nur zu den Karteikarten, nicht zu Multiple Choice; beides sei Lernen. **Ursache:** Fragen kamen nur für Karten im Status `review`; wer neu anfängt, sah nur Karteikarten. **Geändert:** Neue Karten erscheinen zuerst als Karteikarte, danach (Wiederkehr nach der Bewertung oder in der Wiederholung) als Frage. Zusätzlich Auswahl „How to learn“ in der Lernsitzung: Cards + questions / Flashcards only / Questions only. Tests angepasst (`test_learn`, `test_study`), neue Prüfungen in `test_srs.py`.
