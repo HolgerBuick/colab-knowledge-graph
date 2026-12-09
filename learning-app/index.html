@@ -24,6 +24,8 @@ button{padding:9px 14px;min-height:40px;border:1px solid var(--bd);border-radius
 button:hover{border-color:var(--ac);color:var(--ac)}
 button.p{background:var(--ac);border-color:var(--ac);color:var(--acx)}
 /* picker */.pk .pkl{border:1px solid var(--bd);border-radius:10px;background:var(--card);margin-top:4px;max-height:280px;overflow:auto}.pk .pkl button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bd);border-radius:0;min-height:44px}.pk .pkl button span{display:block;font-size:12px}
+#title{cursor:pointer}#title::after{content:' ▾';color:var(--mut)}
+.sbar{margin:6px 0 10px}.sbar select{margin-bottom:6px}.sbrow{display:flex;gap:6px}.sbrow input{flex:1;min-width:0}.sbar .pkl{border:1px solid var(--bd);border-radius:10px;background:var(--card);margin-top:4px;max-height:280px;overflow:auto}.sbar .pkl button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bd);border-radius:0;min-height:44px}.sbar .pkl button span{display:block;font-size:12px}
 button.pgb{display:block;width:100%;text-align:left;margin:4px 0;white-space:normal}button.pgb.sel{border-color:var(--ac);background:var(--acl)}button.pgb.ok{background:var(--ok);border-color:var(--okb)}button.pgb.no{background:var(--bad);border-color:var(--badb)}
 button.p:hover{color:var(--acx);opacity:.9}
 button.d{color:var(--dng)}
@@ -413,7 +415,7 @@ function index(){
   data.nodes.forEach(n=>N[n.id]=n);data.edges.forEach(e=>E[e.id]=e);
   data.nodes.forEach(n=>{if(n.parent)(kids[n.parent]??=[]).push(n.id)});
 }
-function load(d,noSave){
+function load(d,noSave,keep){
   loadNotes=validate(d);
   data=d;curTitle=d.meta.title;collapsed=new Set();ed=null;
   fh=null;setSv();
@@ -423,7 +425,7 @@ function load(d,noSave){
     collapsed=new Set(d.nodes.filter(n=>(kids[n.id]||[]).length&&dep(n.id)>=2).map(n=>n.id))}
   {const t=curTitle;idbGet(t).then(h=>{if(h&&curTitle===t){fh=h;setSv('wait');checkPerm(!noSave)}})}
   if(selMode){selMode=false;$('#pOutline').classList.remove('selmode');$('#bSel').classList.remove('on')}
-  $('#title').textContent=curTitle;renderTree();clearDetail();
+  $('#title').textContent=curTitle;renderTree();if(keep){selId=selE=null;ed=null}else clearDetail();
   clearTimeout(pfT);pfT=setTimeout(prefetchImages,800);
   {const n=dataIssues(false).length;if(n)toast('Loaded with '+n+' note'+(n>1?'s':'')+'. See ☰ → Data check.')}
   return true;
@@ -717,7 +719,7 @@ function nextQ(){
 function showQuiz(){
   selE=null;ed=null;
   $('#crumbs').textContent='Quiz';
-  $('#detail').innerHTML='<h2>Quiz</h2><p class="hint">Questions from across the graph. Use the dropdown to narrow the scope.</p>'+qboxHtml();
+  $('#detail').innerHTML='<h2>Quiz</h2>'+scopeBarHtml()+qboxHtml();
   nextQ();goTab('d');$('#pDetail').scrollTop=0;
   lastDetail={k:'q'};pushView(lastDetail);
 }
@@ -984,7 +986,7 @@ function cardBack(c){
 function showCards(){
   selE=null;ed=null;
   $('#crumbs').textContent='Flashcards';
-  $('#detail').innerHTML='<h2>Flashcards</h2><div id="fbox"></div>';
+  $('#detail').innerHTML='<h2>Flashcards</h2>'+scopeBarHtml()+'<div id="fbox"></div>';
   startCards();goTab('d');$('#pDetail').scrollTop=0;
   lastDetail={k:'f'};pushView(lastDetail);
 }
@@ -1106,16 +1108,22 @@ function showToday(){
       `<div class="stats">${i.due?`${[['new',i.fresh,'new'],['learning',i.learning,'learning'],['review',i.review,'to review']].map(([k,n,l])=>n?`<button class="tag" data-lonly="${esc(i.title)}|${k}">${n} ${l}</button>`:`<span class="tag off">${n} ${l}</span>`).join('')}`:`<span class="tag">${i.capped?'Daily limit reached ✓':'All caught up ✓'}</span>`}</div>`+
       `<div class="bar" title="${i.mastered} of ${i.total} cards mature"><i style="width:${i.total?Math.round(i.mastered/i.total*100):0}%"></i></div>`+
       `<span class="hint">${i.learned} of ${i.total} cards started · ${i.mastered} mature${!i.due&&i.next<Infinity?' · next card in '+inWords(i.next-Date.now()):''}</span>`+
-      `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Learn${i.due?' ('+Math.min(i.due,20)+')':''}</button>${!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Study ahead (${Math.min(i.ahead,20)})</button>`:''}<button data-open="${esc(i.title)}">☰ Browse</button></div></div>`).join('')+
+      `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Learn${i.due?' ('+Math.min(i.due,20)+')':''}</button>${!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Study ahead (${Math.min(i.ahead,20)})</button>`:''}<button data-open="${esc(i.title)}">☰ Browse</button></div><div class="row">${[['cards','🃏 Flashcards'],['quiz','🎲 Quiz'],['practice','🎮 Practice']].map(([k,l])=>`<button data-deckact="${esc(i.title)}|${k}">${l}</button>`).join('')}</div></div>`).join('')+
     (infos.length?'':'<p class="hint">No datasets yet.</p>')+
     `<div class="row"><button data-act="cprog">📈 Progress</button><button data-m="practice">🎮 Practice</button><button data-m="lib">📚 Library</button><button data-m="cat">🌐 Dataset catalog</button></div>`;
   goTab('t');$('#pDetail').scrollTop=0;
   lastDetail={k:'t'};pushView(lastDetail);
 }
-function openDeck(title,thenLearn,only){
-  if(title!==curTitle&&lib[title]){if(!load(clone(lib[title].data),true))return}
-  if(thenLearn)showLearn(false,only);else goTab('o');
+/* open another dataset without touching the screen the user is on; the caller then shows what they asked for */
+function switchTo(title){
+  if(title===curTitle||!lib[title])return true;
+  return !!load(clone(lib[title].data),true,true);
 }
+function openDeck(title,thenLearn,only){
+  if(!switchTo(title))return;
+  if(thenLearn)showLearn(false,only);else{goTab('o');pushView({k:'o'})}
+}
+const DECK_ACT={cards:()=>showCards(),quiz:()=>{quizScope='all';showQuiz()},practice:()=>showPractice()};
 let ls=null;
 /* question for one card, so a due card can be answered as a multiple-choice question; null when none can be made */
 function questionFor(c){
@@ -1132,7 +1140,7 @@ function showLearn(ahead,only){
   learnAhead=!!ahead;learnOnly=only||'';
   selE=null;ed=null;
   $('#crumbs').textContent='Learn';
-  $('#detail').innerHTML='<h2>Learn</h2><div id="lbox"></div>';
+  $('#detail').innerHTML='<h2>Learn</h2>'+scopeBarHtml()+'<div id="lbox"></div>';
   startLearn();goTab('l');$('#pDetail').scrollTop=0;
   lastDetail={k:'l'};pushView(lastDetail);
 }
@@ -1787,8 +1795,7 @@ function showPractice(g){
 function drawPractice(){
   const sc=cardScopeNow(),o=scopeOptions(!!(selId&&N[selId])),P_=pg_;
   $('#crumbs').textContent='Practice';
-  const items=pickItems(data.nodes,[]);
-  const head='<h2>🎮 Practice</h2>'+pickFld('Practise this structure and what is inside it','p_item',selId&&N[selId]?selId:'',items,'Type a structure name…')+'<div class="qh"><span class="hint">Scope</span><select id="pscope" aria-label="Practice scope">'+o.map(([k,t])=>`<option value="${k}"${k===sc?' selected':''}>${t}</option>`).join('')+'</select></div>';
+  const head='<h2>🎮 Practice</h2>'+scopeBarHtml()+'<div class="qh"><span class="hint">Scope</span><select id="pscope" aria-label="Practice scope">'+o.map(([k,t])=>`<option value="${k}"${k===sc?' selected':''}>${t}</option>`).join('')+'</select></div>';
   let h=head;
   if(P_.g==='menu'){
     h+=(P_.msg?`<p class="hint">${esc(P_.msg)}</p>`:'')+'<p class="hint">Short games for revision. They do not change your card schedule.</p>'+
@@ -1805,7 +1812,6 @@ function drawPractice(){
       `<div class="row"><button class="p" data-pg="start-path">${fin?'Play again':'New path'}</button><button data-pg="menu">Back</button></div>`;
   }
   $('#detail').innerHTML=h;
-  wirePick('p_item',items,null,v=>{selId=v;cardScope='branch';try{localStorage.setItem('wg_cscope','branch')}catch(e){}showPractice(pg_&&pg_.g==='menu'?undefined:pg_.g)});
 }
 document.addEventListener('change',e=>{
   if(e.target.id!=='pscope')return;
@@ -1830,6 +1836,44 @@ document.addEventListener('click',e=>{
     if(id===pg_.ch[pg_.next]){pg_.next++;drawPractice()}else{pg_.miss++;pg_.bad=id;flash()}
   }
 });
+/* ---------- Common choice of dataset, structure and scope (Learn, Flashcards, Quiz, Practice) ---------- */
+function scopeBarHtml(){
+  const titles=Object.keys(lib),cur=selId&&N[selId]?N[selId].name:'';
+  return '<div class="sbar">'+(titles.length>1?`<select id="sb_ds" aria-label="Dataset">${titles.map(t=>`<option value="${esc(t)}"${t===curTitle?' selected':''}>${esc(t)}</option>`).join('')}</select>`:`<div class="hint">${esc(curTitle)}</div>`)+
+    `<div class="sbrow"><input id="sb_t" autocomplete="off" placeholder="Structure (optional): type to search…" value="${esc(cur)}" aria-label="Structure">${cur?'<button id="sb_x" aria-label="Clear structure" title="Back to the whole dataset">✕</button>':''}</div><div id="sb_l" class="pkl" hidden></div></div>`;
+}
+function rerenderView(){
+  const k=curView&&curView.k;
+  if(k==='q')showQuiz();else if(k==='f')showCards();else if(k==='l')showLearn(learnAhead,learnOnly);
+  else if(k==='g')showPractice(pg_&&pg_.g!=='menu'?pg_.g:undefined);
+}
+function sbList(){
+  const t=$('#sb_t'),l=$('#sb_l');if(!t||!l)return;
+  const q=t.value.trim().toLowerCase();let rows='';
+  if(!q||(selId&&N[selId]&&q===N[selId].name.toLowerCase()))rows='<div class="hint pad">Type a name to search. Everything inside the structure is included.</div>';
+  else{
+    const m=data.nodes.map(x=>({id:x.id,name:x.name,path:pathOf(x)})).filter(i=>i.name.toLowerCase().includes(q)||i.path.toLowerCase().includes(q)).sort((a,b)=>(b.name.toLowerCase().startsWith(q)-a.name.toLowerCase().startsWith(q))||a.name.localeCompare(b.name));
+    rows=m.slice(0,8).map(i=>`<button type="button" data-sbpick="${esc(i.id)}"><b>${esc(i.name)}</b>${i.path?`<span class="hint">in ${esc(i.path)}</span>`:''}</button>`).join('')||'<div class="hint pad">No match.</div>';
+    if(m.length>8)rows+=`<div class="hint pad">${m.length-8} more — keep typing…</div>`;
+  }
+  l.innerHTML=rows;l.hidden=false;
+}
+function sbPick(id){
+  if(!N[id])return;
+  selId=id;selE=null;cardScope='branch';quizScope='branch';
+  try{localStorage.setItem('wg_cscope','branch');localStorage.setItem('wg_scope','branch')}catch(e){}
+  rerenderView();
+}
+document.addEventListener('focusin',e=>{if(e.target.id==='sb_t'){e.target.select();sbList()}});
+document.addEventListener('input',e=>{if(e.target.id==='sb_t')sbList()});
+document.addEventListener('focusout',e=>{if(e.target.id==='sb_t'){const l=$('#sb_l');if(l)l.hidden=true;e.target.value=selId&&N[selId]?N[selId].name:''}});
+document.addEventListener('mousedown',e=>{if(e.target.closest('#sb_l'))e.preventDefault()});
+document.addEventListener('keydown',e=>{if(e.target.id==='sb_t'&&e.key==='Enter'){e.preventDefault();const b=$('#sb_l [data-sbpick]');if(b)sbPick(b.dataset.sbpick)}});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-sbpick]');if(b)return sbPick(b.dataset.sbpick);
+  if(e.target.closest('#sb_x')){selId=selE=null;rerenderView()}
+});
+document.addEventListener('change',e=>{if(e.target.id==='sb_ds'){if(switchTo(e.target.value))rerenderView()}});
 const MENU={
   lib:openLib,
   cat:openCatalog,inst:showInstall,srs:openSrs,study:need(showStudy),practice:need(()=>showPractice()),theme:cycleTheme,upd:checkUpdate,fresh:reloadFresh,quiz:need(()=>{quizScope='all';showQuiz()}),
@@ -1842,6 +1886,7 @@ const MENU={
   addE:need(()=>editEdge({id:uid(),from:selId,to:'',name:'',etymology:'',function:''},true))
 };
 $('#bMenu').onclick=()=>dlg.menu.showModal();
+$('#title').onclick=()=>openLib();
 $('#bOpen').onclick=()=>{collapsed.clear();renderTree()};
 $('#bShut').onclick=()=>{collapsed=new Set(Object.keys(kids));renderTree()};
 $('#bRand').onclick=need(()=>{quizScope='all';showQuiz()});
@@ -1881,7 +1926,8 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-sug]'))return pickSug(+x.dataset.sug);
   if(x=t.closest('[data-opt]'))return answer(x);
   if(x=t.closest('[data-unstudy]')){const s=studySet();s.delete(x.dataset.unstudy);saveStudy(s);if(!s.size&&cardScope==='list'){cardScope='all';try{localStorage.setItem('wg_cscope','all')}catch(e){}}renderTree();showStudy();return}
-  if(x=t.closest('[data-ahead]')){const ti=x.dataset.ahead;if(ti!==curTitle&&lib[ti]){if(!load(clone(lib[ti].data),true))return}showLearn(true);return}
+  if(x=t.closest('[data-ahead]')){if(!switchTo(x.dataset.ahead))return;showLearn(true);return}
+  if(x=t.closest('[data-deckact]')){const[ti,k]=x.dataset.deckact.split('|');if(!switchTo(ti))return;DECK_ACT[k]();return}
   if(x=t.closest('[data-lopt]'))return learnAnswer(x);
   if(x=t.closest('[data-lrate]'))return learnRate(+x.dataset.lrate);
   if(x=t.closest('[data-crate]'))return rateCard(+x.dataset.crate);
@@ -1914,6 +1960,7 @@ let histReady=false,curView={k:'o'},lastDetail=null,restoring=false,exitUntil=0,
 const vkey=v=>JSON.stringify(v||null);
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',2000)}
 function pushView(v){
+  v={...v,t:curTitle};
   curView=v;
   if(!histReady||restoring)return;
   const st=history.state||{},same=vkey(st.v)===vkey(v);
@@ -1928,6 +1975,7 @@ function pushView(v){
 function restoreView(v){
   restoring=true;
   try{
+    if(v&&v.t&&v.t!==curTitle&&lib[v.t]&&!load(clone(lib[v.t].data),true,true))return;
     if(v&&v.k==='n'&&N[v.id])selectNode(v.id);
     else if(v&&v.k==='e'&&E[v.id])showEdge(v.id);
     else if(v&&v.k==='q')showQuiz();

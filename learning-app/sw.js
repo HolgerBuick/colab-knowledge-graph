@@ -1,6 +1,6 @@
 /* Service Worker der Lern-App: Offline-Betrieb und "Neue Version"-Hinweis.
    VERSION wird von stamp_sw.py aus den App-Dateien berechnet (nicht von Hand aendern). */
-const VERSION='stamp:28b9cb41f3';
+const VERSION='stamp:8def7ea0bf';
 const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png'];
 const SHELL_CACHE='wg-shell-'+VERSION, DATA_CACHE='wg-data';
 self.addEventListener('install',e=>{
