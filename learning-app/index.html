@@ -881,7 +881,7 @@ function buildQueue(all,cap=20){
 }
 /* the study list: structures the user picked to learn (per dataset, saved with the progress) */
 let selMode=false,treeOnly=false;
-const hasList=title=>{const s=prog[title]&&prog[title].study;return !!(s&&Array.isArray(s.ids)&&s.ids.length)};
+const hasList=title=>{const s=prog[title]&&prog[title].study;return !!(s&&Array.isArray(s.ids)&&s.ids.some(i=>title!==curTitle||N[i]))};
 const studySet=()=>new Set(((P().study||{}).ids||[]).filter(i=>N[i]));
 function saveStudy(set){P().study={ids:[...set]};saveProg()}
 const branchIds=id=>{const out=[],st=[id];while(st.length){const i=st.pop();out.push(i);(kids[i]||[]).forEach(k=>st.push(k))}return out};
@@ -1322,6 +1322,7 @@ async function delNode(){
   data.nodes.forEach(x=>{if(x.parent===n.id)x.parent=n.parent});
   data.nodes=data.nodes.filter(x=>x.id!==n.id);
   data.edges=data.edges.filter(e=>e.from!==n.id&&e.to!==n.id);
+  {const st=P().study;if(st&&Array.isArray(st.ids))st.ids=st.ids.filter(i=>i!==n.id);saveProg()}
   index();persist();renderTree();clearDetail();
 }
 async function delEdge(){
@@ -1487,7 +1488,7 @@ async function copyText(t,okMsg){
   catch(e){$('#err').textContent='';$('#paste').value=t;dlg.data.showModal();toast('Copy was blocked. Select the text and copy it by hand.');return false}
 }
 async function copyJSON(){if(await copyText(JSON.stringify(data,null,2),'JSON copied to the clipboard'))markExport()}
-const progressText=()=>JSON.stringify({type:'wg-progress',version:1,exported:new Date().toISOString(),progress:prog},null,2);
+const progressText=()=>JSON.stringify({type:'wg-progress',version:1,exported:new Date().toISOString(),progress:prog,history:hist},null,2);
 async function exportProgress(){if(await saveText('flashcard-progress.json',progressText()))markExport()}
 async function copyProgress(){if(await copyText(progressText(),'Progress copied to the clipboard'))markExport()}
 function mergeProgress(inc){
@@ -1506,7 +1507,13 @@ function mergeProgress(inc){
     const q=o.quiz;
     if(q&&Number.isFinite(q.total)&&q.total>cur.quiz.total){cur.quiz={right:Math.min(q.right|0,q.total|0),total:q.total|0};quiz++}
   }
-  saveProg();return{cards,quiz};
+  /* study history (answers per day): the larger count of the two wins, so nothing is double-counted or lost */
+  let days=0;
+  if(inc.history&&typeof inc.history==='object')for(const [k,v] of Object.entries(inc.history)){
+    if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&Number.isFinite(v)&&v>0&&v<100000&&v>(hist[k]|0)){hist[k]=v|0;days++}
+  }
+  if(days)kvSet('hist',hist);
+  saveProg();return{cards,quiz,days};
 }
 $('#pfile').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;

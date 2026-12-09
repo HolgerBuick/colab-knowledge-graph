@@ -49,7 +49,7 @@ Stand: 2026-12-09.
 ## 6. Befehle
 
 ```
-for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 18 Testdateien, jede endet mit "FAILED: none"
+for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 18 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
 python3 learning-app/datasets/build_dataset.py
 python3 learning-app/datasets/build_catalog.py
 python3 learning-app/stamp_sw.py        # nach JEDER Änderung an index.html/Manifest/Symbolen
@@ -68,10 +68,10 @@ python3 tools/validate_knowledge_graph_2.py GRAPH SCHEMA   # Wissensdatenbank
 ## 8. Offen / nächste Schritte
 
 1. Holger lernt mit den Datensätzen und meldet Fehler; Bilder (Wellcome, Commons) auf dem Handy bestätigen.
-2. Weitere Lernarten: Lückentext und Wahr/Falsch zuerst, dann Paare zuordnen, Weg ordnen, Rückrichtung.
-3. Lernverlauf (`hist`) in den Export aufnehmen.
+2. Weitere Lernarten: Paare zuordnen, Weg ordnen (Verbindungsketten), Rückrichtung (Funktion → Name ist da; Name → Funktion fehlt). Wahr/Falsch und Lückentext sind fertig (`questions()`, `kind:'tf'|'gap'`, Schalter `extraQ` in Study settings).
+3. Fachliche Prüfung der drei Datensätze (einige Funktionstexte sind sehr kurz, z. B. „Five pairs.“; als Lückentext/Wahr-Falsch wenig brauchbar).
 4. Phase 3: Mehrdatei-Themen mit globalen IDs, Synonyme/Suche, `type` an Kanten. Weitere Themen (Muskeln, Skelett) als eigene Quellordner.
-5. Android-APK nur falls der Browser-Speicher nicht reicht.
+5. Einstellungen (`srs`, Lernart) sind noch nicht im Export; Android-APK nur falls der Browser-Speicher nicht reicht.
 
 ## 9. Start einer neuen Sitzung
 

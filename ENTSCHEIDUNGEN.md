@@ -37,3 +37,5 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 
 ## Bedienung
 - **2026-12-09 Suchfeld statt Auswahlliste** bei „Part of“, „From“, „To“ (`pickFld`, `wirePick`): bei hunderten Strukturen war das Dropdown unbrauchbar. Tippen zeigt höchstens 8 Treffer mit Pfad („in Body › Heart“); der echte Wert steckt im versteckten Feld `#f_par`/`#f_from`/`#f_to`, unbekannter Text fällt beim Verlassen auf die letzte Wahl zurück (nie stilles „Top level“). Test: `test_picker.py`.
+- **2026-12-09 Wahr/Falsch und Lückentext als Fragearten** (nicht als eigene Lernart): sie erscheinen in „Cards + questions“, „Questions only“ und im Quiz, abschaltbar in Study settings (`extraQ`, localStorage `wg_xq`). Wahr/Falsch: falsche Aussage = Funktion einer nahen Struktur mit getauschtem Namen; Antworten stehen fest als „True, False“. Lückentext: ein Wort (≥ 7 Buchstaben) der Funktion, Ablenker aus Funktionstexten verwandter Strukturen, gleiche Groß-/Kleinschreibung, ähnliche Länge.
+- **2026-12-09 Lernverlauf (`hist`) im Fortschritts-Export** (`history`): beim Import gewinnt pro Tag der größere Wert.

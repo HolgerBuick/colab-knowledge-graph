@@ -46,6 +46,9 @@ with sync_playwright() as pw:
     # clear
     pg.evaluate("showStudy()"); pg.click('[data-act=studyclear]'); pg.wait_for_selector('#dAsk[open]'); pg.click('#askYes'); pg.wait_for_timeout(300)
     check('clear empties the list and resets the scope',ev(pg,"studySet().size")==0 and ev(pg,"cardScopeNow()")=='all' and 'empty' in pg.inner_text('#detail').lower())
+    pg.evaluate("studySet().size||0"); 
+    pg.evaluate("P().study={ids:['c']};saveProg();selectNode('c');void delNode()"); pg.click('#askYes'); pg.wait_for_timeout(300)
+    check('deleting a structure removes it from the study list and the list counts as empty',pg.evaluate("P().study.ids.length")==0 and pg.evaluate("hasList(curTitle)")==False,pg.evaluate("[P().study.ids,hasList(curTitle)]"))
     check('no script errors',not je,je)
     b.close()
 print('FAILED:',errs if errs else 'none')
