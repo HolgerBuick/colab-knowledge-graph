@@ -20,7 +20,7 @@ with sync_playwright() as pw:
     logs=[]
     pg.on('pageerror',lambda e:logs.append('pageerror: '+str(e)))
     pg.on('console',lambda m:logs.append('console.'+m.type+': '+m.text) if m.type=='error' else None)
-    pg.goto(URL); pg.wait_for_selector('html[data-ready]')
+    pg.goto(URL); pg.wait_for_selector('html[data-ready]'); pg.evaluate('extraQ=false')
     check('app starts empty with an import button',pg.inner_text('#title')=='Study app' and pg.is_visible('[data-wel]'),pg.inner_text('#title'))
     check('no sample-loading button in the menu',pg.evaluate("!document.querySelector('[data-m=reset]')"))
     fixture(pg)
@@ -49,7 +49,7 @@ with sync_playwright() as pw:
     boxes=sorted({c['b'] for c in cards.values()})
     check('cards are in learning or already graduated',all(c['st'] in ('learn','review') for c in cards.values()),boxes)
     # reload: nothing due
-    kv(pg,'last'); pg.reload(); pg.wait_for_selector('html[data-ready]')
+    kv(pg,'last'); pg.reload(); pg.wait_for_selector('html[data-ready]'); pg.evaluate('extraQ=false')
     check('after reload the app starts on Today',pg.inner_text('#crumbs')=='Today')
     pg.click('[data-tab=o]'); pg.click('#bCards')
     check('after reload nothing due','Nothing due' in pg.inner_text('#fbox'),pg.inner_text('#fbox')[:80])

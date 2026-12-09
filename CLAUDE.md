@@ -49,7 +49,7 @@ Stand: 2026-12-09.
 ## 6. Befehle
 
 ```
-for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 17 Testdateien, jede endet mit "FAILED: none"
+for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 18 Testdateien, jede endet mit "FAILED: none"
 python3 learning-app/datasets/build_dataset.py
 python3 learning-app/datasets/build_catalog.py
 python3 learning-app/stamp_sw.py        # nach JEDER Änderung an index.html/Manifest/Symbolen

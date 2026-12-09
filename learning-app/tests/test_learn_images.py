@@ -9,7 +9,7 @@ errs=[]
 def check(name,cond,extra=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))
     if not cond: errs.append(name)
-def ready(pg): pg.wait_for_selector('html[data-ready]')
+def ready(pg): pg.wait_for_selector('html[data-ready]'); pg.evaluate('extraQ=false')
 PNG="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
 nodes=[{"id":"r","name":"Root","function":"top"}]+[{"id":"n%d"%i,"name":"Part %d"%i,"parent":"r","function":"does thing %d"%i,"images":[{"url":PNG,"caption":"SECRETCAPTION%d"%i,"credit":"x"}] if i<3 else []} for i in range(8)]
 g={"meta":{"title":"Pics"},"nodes":nodes,"edges":[{"id":"e0","from":"n0","to":"n1","name":"link","function":"carries","images":[{"url":PNG,"caption":"c","credit":"x"}]}]}

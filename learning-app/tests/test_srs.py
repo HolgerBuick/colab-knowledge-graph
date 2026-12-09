@@ -9,7 +9,7 @@ errs=[]
 def check(name,cond,extra=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))
     if not cond: errs.append(name)
-def ready(pg): pg.wait_for_selector('html[data-ready]')
+def ready(pg): pg.wait_for_selector('html[data-ready]'); pg.evaluate('extraQ=false')
 def kv(pg,key): return pg.evaluate('kvGet(%s)'%json.dumps(key))
 def small(title,n=30):
     nodes=[{"id":"r","name":"Root","function":"top of "+title}]+[{"id":"n%d"%i,"name":"Part %d"%i,"parent":"r","function":"does thing %d"%i} for i in range(n)]

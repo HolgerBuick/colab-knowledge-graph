@@ -16,7 +16,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch()
     ctx=b.new_context(viewport={'width':390,'height':800},is_mobile=True); pg=ctx.new_page()
     logs=[]; pg.on('pageerror',lambda e:logs.append('pageerror: '+str(e)))
-    pg.goto(URL); pg.wait_for_selector('html[data-ready]')
+    pg.goto(URL); pg.wait_for_selector('html[data-ready]'); pg.evaluate('extraQ=false')
 
     check('app starts empty',pg.inner_text('#title')=='Study app')
     pg.click('[data-wel]'); pg.set_input_files('#file',str(JSON_FILE)); pg.wait_for_function("document.querySelector('#title').textContent==='Human Nervous System'")
@@ -37,7 +37,7 @@ with sync_playwright() as pw:
     # every structure can produce at least one quiz question or flashcard; questions are well-formed
     qs=pg.evaluate("""()=>{let total=0,noQ=0,broken=0;
       for(const n of data.nodes){const q=questions(n.id);total+=q.length;if(!q.length)noQ++;
-        for(const x of q){if(!x.correct||x.w.length!==3||new Set([x.correct,...x.w]).size!==4)broken++}}
+        for(const x of q){if(!x.correct||x.w.length!==(x.kind==='tf'?1:3)||new Set([x.correct,...x.w]).size!==(x.kind==='tf'?2:4))broken++}}
       return {total,noQ,broken}}""")
     check('quiz questions are well-formed (3 distinct wrong answers)',qs['broken']==0 and qs['total']>800,qs)
     check('almost every structure has a quiz question',qs['noQ']<=ref['nodes'].__len__()*0.08,qs)
@@ -72,7 +72,7 @@ with sync_playwright() as pw:
 
     # a persisted copy survives a restart and wins over the built-in one
     pg.evaluate("data.nodes[1].function='Kept after restart';persist()"); kv(pg,'last')
-    pg.reload(); pg.wait_for_selector('html[data-ready]')
+    pg.reload(); pg.wait_for_selector('html[data-ready]'); pg.evaluate('extraQ=false')
     check('own copy is used after restart',pg.evaluate("N[data.nodes[1].id].function")=='Kept after restart' and pg.inner_text('#title')=='Human Nervous System')
 
     # containment modelled as a connection is reported by the data check

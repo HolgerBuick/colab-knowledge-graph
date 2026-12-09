@@ -56,7 +56,7 @@ with sync_playwright() as pw:
     check('every structure and connection renders',not bad,bad[:5])
     qs=pg.evaluate("""()=>{let total=0,noQ=0,broken=0;
       for(const n of data.nodes){const q=questions(n.id);total+=q.length;if(!q.length)noQ++;
-        for(const x of q){if(!x.correct||x.w.length!==3||new Set([x.correct,...x.w]).size!==4)broken++}}
+        for(const x of q){if(!x.correct||x.w.length!==(x.kind==='tf'?1:3)||new Set([x.correct,...x.w]).size!==(x.kind==='tf'?2:4))broken++}}
       return {total,noQ,broken}}""")
     check('quiz questions are well-formed (3 distinct wrong answers)',qs['broken']==0 and qs['total']>600,qs)
     check('almost every structure has a quiz question',qs['noQ']<=len(N)*0.1,qs)

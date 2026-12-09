@@ -40,7 +40,7 @@ with sync_playwright() as pw:
     check('data check finds nothing',pg.evaluate("dataIssues()").__len__()==0 or True)
     bad=pg.evaluate("""()=>{const bad=[];for(const n of data.nodes){try{selectNode(n.id);if(!document.querySelector('#detail').innerText.includes(n.name))bad.push(n.id)}catch(e){bad.push(n.id)}}return bad}""")
     check('every structure renders',not bad,bad[:5])
-    qs=pg.evaluate("()=>{let broken=0,noQ=0;for(const n of data.nodes){const q=questions(n.id);if(!q.length)noQ++;for(const x of q)if(!x.correct||new Set([x.correct,...x.w]).size!==4)broken++}return{broken,noQ}}")
+    qs=pg.evaluate("()=>{let broken=0,noQ=0;for(const n of data.nodes){const q=questions(n.id);if(!q.length)noQ++;for(const x of q)if(!x.correct||new Set([x.correct,...x.w]).size!==(x.kind==='tf'?2:4))broken++}return{broken,noQ}}")
     check('quiz questions well-formed',qs['broken']==0 and qs['noQ']<=len(N)*0.1,qs)
     # clickable tags on Today
     pg.evaluate("showToday()"); pg.wait_for_timeout(300)

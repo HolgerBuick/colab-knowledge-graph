@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch()
     pg=b.new_context(viewport={'width':390,'height':800},is_mobile=True).new_page(); je=[]
     pg.on('pageerror',lambda e:je.append(str(e)))
-    pg.goto(URL); pg.wait_for_selector('html[data-ready]'); pg.click('[data-wel]'); pg.set_input_files('#file',str(f)); pg.wait_for_function("document.querySelector('#title').textContent==='Heart test'"); pg.wait_for_timeout(800)
+    pg.goto(URL); pg.wait_for_selector('html[data-ready]'); pg.evaluate('extraQ=false'); pg.click('[data-wel]'); pg.set_input_files('#file',str(f)); pg.wait_for_function("document.querySelector('#title').textContent==='Heart test'"); pg.wait_for_timeout(800)
     ev=pg.evaluate
     check('typed answers: exact, typo, bracket, wrong',ev("[typedOk('pericardium','Pericardium (outer sac)'),typedOk('pericardum','Pericardium (outer sac)'),typedOk('outer sac','Pericardium (outer sac)'),typedOk('liver','Lungs'),typedOk('','Lungs')]")==[True,True,True,False,False])
     check('name is blanked in the prompt','pericardium' not in ev("maskName(N.a)").lower(),ev("maskName(N.a)"))
