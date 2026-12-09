@@ -23,6 +23,7 @@ textarea{min-height:110px;resize:vertical;font:13px/1.4 ui-monospace,Consolas,mo
 button{padding:9px 14px;min-height:40px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);cursor:pointer;font:inherit}
 button:hover{border-color:var(--ac);color:var(--ac)}
 button.p{background:var(--ac);border-color:var(--ac);color:var(--acx)}
+/* picker */.pk .pkl{border:1px solid var(--bd);border-radius:10px;background:var(--card);margin-top:4px;max-height:280px;overflow:auto}.pk .pkl button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bd);border-radius:0;min-height:44px}.pk .pkl button span{display:block;font-size:12px}
 button.p:hover{color:var(--acx);opacity:.9}
 button.d{color:var(--dng)}
 .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -1221,25 +1222,53 @@ const fld=(l,id,v,ta)=>`<div class="sec"><b>${l}</b>${ta?`<textarea id="${id}" s
 const imgTxt=a=>(a||[]).map(i=>[i.url,i.caption,i.credit].join(' | ').replace(/( \| )+$/,'')).join('\n');
 const parseImgs=t=>normImgs(t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const [url,caption,credit]=l.split('|').map(x=>x.trim());return{url,caption,credit}}));
 const imgFld=o=>fld('Images (one per line: URL | caption | credit)','f_im',imgTxt(o.images),1);
-const sel=(l,id,v,o)=>`<div class="sec"><b>${l}</b><select id="${id}">${o.map(([k,t])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(t)}</option>`).join('')}</select></div>`;
+const pathOf=x=>{const a=[];let p=N[x.parent];while(p&&a.length<6){a.unshift(p.name);p=N[p.parent]}return a.join(' › ')};
+const pickItems=(list,extra)=>[...extra.map(id=>({id,name:id+' (not loaded)',path:''})),...list.map(x=>({id:x.id,name:x.name,path:pathOf(x)}))];
+/* Search-as-you-type picker instead of a long drop-down; the real value lives in the hidden input #id */
+const pickFld=(l,id,v,items,ph)=>{const c=items.find(i=>i.id===v);
+  return `<div class="sec"><b>${l}</b><div class="pk" id="${id}_w"><input type="hidden" id="${id}" value="${esc(v)}"><input id="${id}_t" autocomplete="off" placeholder="${esc(ph)}" value="${esc(v?(c?c.name:v):'')}" aria-label="${esc(l)}"><div class="pkl" hidden></div></div></div>`};
+function wirePick(id,items,top){
+  const h=$('#'+id),t=$('#'+id+'_t'),l=$('#'+id+'_w .pkl'),label=v=>{const x=items.find(i=>i.id===v);return v?(x?x.name:v):''};
+  const set=v=>{h.value=v;t.value=label(v);l.hidden=true};
+  const show=()=>{
+    const q=t.value.trim().toLowerCase();let rows='';
+    if(!q){rows=top?`<button type="button" data-v="">${esc(top)}</button>`:'';rows+='<div class="hint pad">Type a name to search…</div>'}
+    else{
+      const m=items.filter(i=>i.name.toLowerCase().includes(q)||i.path.toLowerCase().includes(q)).sort((a,b)=>(b.name.toLowerCase().startsWith(q)-a.name.toLowerCase().startsWith(q))||a.name.localeCompare(b.name));
+      rows=m.slice(0,8).map(i=>`<button type="button" data-v="${esc(i.id)}"><b>${esc(i.name)}</b>${i.path?`<span class="hint">in ${esc(i.path)}</span>`:''}</button>`).join('');
+      if(!m.length)rows='<div class="hint pad">No match.</div>';else if(m.length>8)rows+=`<div class="hint pad">${m.length-8} more — keep typing…</div>`;
+    }
+    l.innerHTML=rows;l.hidden=false};
+  const resolve=()=>{const q=t.value.trim().toLowerCase();
+    if(!q&&top!=null){set('');return}
+    const ex=items.filter(i=>i.name.toLowerCase()===q);
+    if(ex.length===1)set(ex[0].id);else set(h.value)};
+  t.addEventListener('focus',()=>{t.select();show()});
+  t.addEventListener('input',show);
+  t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=l.querySelector('button[data-v]');if(b&&!l.hidden&&t.value.trim())set(b.dataset.v);else resolve()}});
+  t.addEventListener('blur',()=>{resolve();l.hidden=true});
+  l.addEventListener('mousedown',e=>e.preventDefault());
+  l.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)set(b.dataset.v)});
+}
 function editNode(n,isNew){
   ed={n,isNew};
   const bad=new Set([n.id]);let ch=true;
   while(ch){ch=false;data.nodes.forEach(x=>{if(x.parent&&bad.has(x.parent)&&!bad.has(x.id)){bad.add(x.id);ch=true}})}
+  const pitems=pickItems(data.nodes.filter(x=>!bad.has(x.id)),n.parent&&!N[n.parent]?[n.parent]:[]);
   $('#detail').innerHTML=`<h2>${isNew?'New structure':'Edit structure'}</h2>`+fld('Name','f_name',n.name)+
-  sel('Part of','f_par',n.parent||'',[['','— (top level)'],...(n.parent&&!N[n.parent]?[[n.parent,n.parent+' (not loaded)']]:[]),...data.nodes.filter(x=>!bad.has(x.id)).map(x=>[x.id,x.name])])+
+  pickFld('Part of','f_par',n.parent||'',pitems,'Top level — or type to search…')+
   fld('Etymology','f_et',n.etymology,1)+fld('Function','f_fn',n.function,1)+fld('My note (mnemonic, own words)','f_note',n.note||'',1)+imgFld(n)+
   `<div class="row"><button class="p" data-act="save-n">Save</button><button data-act="cancel">Cancel</button>${isNew?'':'<button class="d" data-act="del-n">Delete</button>'}</div>`;
-  goTab('d');$('#f_name').focus();
+  wirePick('f_par',pitems,'— Top level (no parent)');goTab('d');$('#f_name').focus();
 }
 function editEdge(e,isNew){
   ed={n:e,isNew};
-  const opts=[['','— choose —'],...[...new Set([e.from,e.to].filter(id=>id&&!N[id]))].map(id=>[id,id+' (not loaded)']),...data.nodes.map(x=>[x.id,x.name])];
+  const opts=pickItems(data.nodes,[...new Set([e.from,e.to].filter(id=>id&&!N[id]))]);
   $('#detail').innerHTML=`<h2>${isNew?'New connection':'Edit connection'}</h2>`+fld('Name','f_name',e.name)+
-  sel('From','f_from',e.from||'',opts)+sel('To','f_to',e.to||'',opts)+
+  pickFld('From','f_from',e.from||'',opts,'Type to search…')+pickFld('To','f_to',e.to||'',opts,'Type to search…')+
   fld('Etymology','f_et',e.etymology,1)+fld('Function','f_fn',e.function,1)+fld('My note (mnemonic, own words)','f_note',e.note||'',1)+imgFld(e)+
   `<div class="row"><button class="p" data-act="save-e">Save</button><button data-act="cancel">Cancel</button>${isNew?'':'<button class="d" data-act="del-e">Delete</button>'}</div>`;
-  goTab('d');
+  wirePick('f_from',opts,null);wirePick('f_to',opts,null);goTab('d');if(isNew)$(e.from?'#f_to_t':'#f_from_t').focus();
 }
 function saveNode(){
   const n=ed.n,name=$('#f_name').value.trim();

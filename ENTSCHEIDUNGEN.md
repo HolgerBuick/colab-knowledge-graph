@@ -34,3 +34,6 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 
 ## Umgebung
 - Die Arbeitsumgebung erreicht GitHub, aber nicht Wikimedia, Wellcome, Crossref, Europe PMC oder `*.github.io`. Echte Bild-APIs sind deshalb nur mit Mocks getestet; Bestätigung kommt vom Handy.
+
+## Bedienung
+- **2026-12-09 Suchfeld statt Auswahlliste** bei „Part of“, „From“, „To“ (`pickFld`, `wirePick`): bei hunderten Strukturen war das Dropdown unbrauchbar. Tippen zeigt höchstens 8 Treffer mit Pfad („in Body › Heart“); der echte Wert steckt im versteckten Feld `#f_par`/`#f_from`/`#f_to`, unbekannter Text fällt beim Verlassen auf die letzte Wahl zurück (nie stilles „Top level“). Test: `test_picker.py`.

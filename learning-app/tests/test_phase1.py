@@ -49,7 +49,7 @@ with sync_playwright() as pw:
     dt=pg.inner_text('#detail')
     check('detail shows "not loaded" instead of crashing','not loaded' in dt,dt.replace('\n',' | ')[:200])
     pg.click('.dsec.ed>summary'); pg.click('[data-act=edit-n]')
-    opts=pg.eval_on_selector_all('#f_par option','o=>o.map(x=>x.textContent)')
+    opts=[pg.input_value('#f_par_t')]
     check('edit form offers the open parent',any('outside_skull' in o and 'not loaded' in o for o in opts),opts)
     pg.click('[data-act=save-n]')
     check('saving a node keeps the open parent',pg.evaluate("N.n1.parent")=='outside_skull',pg.evaluate("N.n1.parent"))
