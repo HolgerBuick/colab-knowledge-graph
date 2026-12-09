@@ -5,25 +5,25 @@ first_messenger | First messenger | Old English fyrst | Extracellular signal suc
   neurotransmitter | Neurotransmitter | Greek neuron + Latin transmittere | Chemical released at a synapse to signal the next cell.
   growth_factor | Growth factor | Old English growan | Protein that promotes cell growth and division, e.g. EGF.
   cytokine | Cytokine | Greek kytos + kinein | Small immune signalling protein such as interleukin or TNF.
-signalling_modes | Modes of signalling | Latin modus 'measure' | Distances over which a signal works.
+signalling_modes | Modes of signalling | Latin modus 'measure' | Ways a signal reaches its target, ordered by distance: autocrine, juxtacrine, paracrine, synaptic and endocrine.
   endocrine_signalling | Endocrine signalling | Greek endon + krinein 'to separate' | Hormones travel in the blood to distant targets.
-  paracrine_signalling | Paracrine signalling | Greek para 'beside' | Signal acts on nearby cells.
-  autocrine_signalling | Autocrine signalling | Greek autos 'self' | Cell responds to its own signal.
-  juxtacrine_signalling | Juxtacrine signalling | Latin juxta 'next to' | Signal needs direct contact, as in Notch.
+  paracrine_signalling | Paracrine signalling | Greek para 'beside' | A cell releases a signal that diffuses to and acts on nearby cells, for example growth factors in a tissue.
+  autocrine_signalling | Autocrine signalling | Greek autos 'self' | A cell responds to a signal it releases itself, which can reinforce its own state, as in some tumours.
+  juxtacrine_signalling | Juxtacrine signalling | Latin juxta 'next to' | Signalling that needs direct contact between neighbouring cells, such as Notch and its ligand on the adjacent cell.
   synaptic_signalling | Synaptic signalling | Greek synapsis 'junction' | Neurotransmitter crosses the narrow cleft between a neuron and its target.
 intracellular_receptor | Intracellular receptor | Latin intra 'within' | Receptor inside the cell, usually for steroid hormones, that acts as a transcription factor.
 g_protein | G protein | Guanine nucleotide-binding protein | Heterotrimer (alpha, beta, gamma) that switches on when GDP is exchanged for GTP.
-  gs_protein | Gs protein | Stimulatory G protein | Activates adenylyl cyclase and raises cAMP.
-  gi_protein | Gi protein | Inhibitory G protein | Inhibits adenylyl cyclase and lowers cAMP.
+  gs_protein | Gs protein | Stimulatory G protein | Stimulatory G protein; its alpha subunit activates adenylyl cyclase, which raises cAMP and activates protein kinase A.
+  gi_protein | Gi protein | Inhibitory G protein | Inhibitory G protein; its alpha subunit inhibits adenylyl cyclase, which lowers cAMP.
   gq_protein | Gq protein | G protein subtype q | Activates phospholipase C, producing IP3 and DAG.
 second_messenger | Second messenger | Latin secundus | Small intracellular molecule that amplifies a signal.
   camp | cAMP | Cyclic adenosine monophosphate | Made by adenylyl cyclase; activates protein kinase A.
-  adenylyl_cyclase | Adenylyl cyclase | Latin adeps 'fat' | Membrane enzyme that turns ATP into cAMP.
+  adenylyl_cyclase | Adenylyl cyclase | Latin adeps 'fat' | Membrane enzyme that converts ATP to the second messenger cAMP; activated by Gs and inhibited by Gi.
   pka | Protein kinase A | Greek kinein | cAMP-dependent kinase that phosphorylates many target proteins.
-  plc | Phospholipase C | Greek phos + lipos + lysis 'loosening' | Enzyme that cuts PIP2 into IP3 and DAG.
-  ip3 | IP3 (inositol trisphosphate) | Greek inos 'fibre' | Opens calcium channels on the ER.
+  plc | Phospholipase C | Greek phos + lipos + lysis 'loosening' | Enzyme that cuts the membrane lipid PIP2 into the two second messengers IP3 and diacylglycerol (DAG); activated by Gq.
+  ip3 | IP3 (inositol trisphosphate) | Greek inos 'fibre' | Water-soluble second messenger that binds receptors on the endoplasmic reticulum and releases stored calcium into the cytosol.
   dag | DAG (diacylglycerol) | Greek di + acyl + glycerol | Membrane lipid that activates protein kinase C.
-  pkc | Protein kinase C | Greek kinein | Calcium- and DAG-dependent kinase.
+  pkc | Protein kinase C | Greek kinein | Kinase activated by calcium and diacylglycerol; phosphorylates many target proteins and regulates growth and secretion.
   calcium_signal | Calcium signal | Latin calx | Rise in cytosolic Ca2+ from about 100 nM to 1 microM that triggers contraction, secretion and gene expression.
   calmodulin | Calmodulin | Calcium-modulated protein | Calcium sensor that activates kinases and phosphatases.
   cgmp | cGMP | Cyclic guanosine monophosphate | Second messenger of nitric oxide, relaxing smooth muscle.
@@ -36,15 +36,15 @@ phosphatase | Phosphatase | Greek phos | Enzyme that removes phosphate groups an
   jak_stat | JAK-STAT pathway | Janus kinase | Cytokine pathway that carries a signal straight to the nucleus.
   nfkb_pathway | NF-kappa B pathway | Nuclear factor kappa B | Inflammation and survival pathway released by degradation of IκB.
 @ cell_cycle_topic
-interphase | Interphase | Latin inter 'between' + Greek phasis 'appearance' | Long period between divisions: G1, S and G2.
-  g1_phase | G1 phase | Gap 1 | Growth and decision to divide.
-  s_phase | S phase | Synthesis | DNA replication.
+interphase | Interphase | Latin inter 'between' + Greek phasis 'appearance' | Long period between divisions, made of G1, S and G2, in which the cell grows and copies its DNA.
+  g1_phase | G1 phase | Gap 1 | First gap phase: the cell grows and carries out normal work, and a restriction point decides whether it commits to divide.
+  s_phase | S phase | Synthesis | Synthesis phase of interphase in which the cell replicates its whole genome so each chromosome has two sister chromatids.
   g2_phase | G2 phase | Gap 2 | Preparation for mitosis and a check for damage.
   g0_phase | G0 phase | Gap 0 | Resting state; neurons and many cells remain there permanently.
 mitosis | Mitosis | Greek mitos 'thread' | Division of the nucleus that gives two identical daughter nuclei.
   prophase | Prophase | Greek pro 'before' | Chromosomes condense and the spindle starts to form.
   prometaphase | Prometaphase | Greek pro + meta | Nuclear envelope breaks down and spindle fibres attach to kinetochores.
-  metaphase | Metaphase | Greek meta 'after, between' | Chromosomes line up at the equator.
+  metaphase | Metaphase | Greek meta 'after, between' | Phase of mitosis in which chromosomes line up at the cell equator (metaphase plate), each attached to spindle fibres from both poles.
   anaphase | Anaphase | Greek ana 'up, back' | Sister chromatids are pulled apart to opposite poles.
   telophase | Telophase | Greek telos 'end' | Nuclei reform and the chromosomes decondense.
   cytokinesis | Cytokinesis | Greek kytos + kinesis 'movement' | Division of the cytoplasm by the contractile ring.
@@ -62,7 +62,7 @@ cell_cycle_control | Cell cycle control | Old French contre-rolle 'duplicate reg
 oncogene | Oncogene | Greek onkos 'mass' + gene | Overactive gene that drives uncontrolled growth.
 @ cell_death_topic
 apoptosis | Apoptosis | Greek apo 'away' + ptosis 'falling' | Programmed, tidy cell death without inflammation.
-  caspase | Caspase | Cysteine-aspartic protease | Protease cascade that dismantles the cell.
+  caspase | Caspase | Cysteine-aspartic protease | Family of proteases, initiator and executioner, that cut cell proteins in a cascade and dismantle the cell during apoptosis.
   bcl2_family | Bcl-2 family | B-cell lymphoma 2 | Proteins that guard (Bcl-2) or promote (Bax) mitochondrial membrane permeabilisation.
   intrinsic_pathway | Intrinsic apoptosis pathway | Latin intrinsecus 'inwardly' | Triggered by stress; cytochrome c release activates caspase-9.
   extrinsic_pathway | Extrinsic apoptosis pathway | Latin extrinsecus | Triggered by death ligands such as FasL binding death receptors; activates caspase-8.
@@ -72,7 +72,7 @@ necroptosis | Necroptosis | Greek nekros + ptosis | Programmed necrosis driven b
 pyroptosis | Pyroptosis | Greek pyr 'fire' | Inflammatory death through inflammasomes and gasdermin pores.
 autophagy | Autophagy | Greek autos + phagein | Recycling of the cell's own components through lysosomes.
 senescence | Senescence | Latin senescere 'to grow old' | Permanent cell cycle arrest, for instance after telomere shortening.
-stress_response | Cellular stress response | Latin strictus 'drawn tight' | Pathways that cope with damage.
+stress_response | Cellular stress response | Latin strictus 'drawn tight' | Pathways such as heat shock, the unfolded protein response and DNA damage response that help a cell cope with damage or trigger death if it is too severe.
   heat_shock_response | Heat shock response | Old English hætu | Hsp70 and Hsp90 rise and protect proteins at high temperature.
   unfolded_protein_response | Unfolded protein response | Old English fealdan | ER stress program that slows translation and raises chaperones.
   oxidative_stress | Oxidative stress | Greek oxys 'sharp' | Damage by reactive oxygen species when antioxidants cannot keep up.
@@ -81,22 +81,22 @@ stress_response | Cellular stress response | Latin strictus 'drawn tight' | Path
 prokaryote | Prokaryotic cell | Greek pro 'before' + karyon 'nut' | Cell without nucleus, such as bacteria; 1 to 5 micrometres.
 eukaryote | Eukaryotic cell | Greek eu 'true' + karyon | Cell with nucleus and organelles; 10 to 100 micrometres.
   epithelial_cell | Epithelial cell | Greek epi + thele 'nipple' | Sheet-forming cell with polarity and tight junctions.
-  fibroblast | Fibroblast | Latin fibra + Greek blastos 'germ' | Connective tissue cell that makes collagen.
+  fibroblast | Fibroblast | Latin fibra + Greek blastos 'germ' | Connective tissue cell that makes collagen and other extracellular matrix, and is central to wound healing.
   neuron | Neuron | Greek neuron 'nerve' | Excitable cell that conducts electrical signals.
-  muscle_cell | Muscle cell | Latin musculus 'little mouse' | Cell with sarcomeres that contracts.
+  muscle_cell | Muscle cell | Latin musculus 'little mouse' | Cell filled with sarcomeres, the contractile units of actin and myosin, that shortens to produce force.
   red_blood_cell | Red blood cell | Old English read | Biconcave cell with no nucleus that carries oxygen on haemoglobin.
   white_blood_cell | White blood cell | Old English hwit | Immune cell such as a neutrophil or lymphocyte.
   stem_cell | Stem cell | Old English stemn | Cell that renews itself and can give rise to specialised cells.
-  gamete | Gamete | Greek gamete 'wife' | Haploid sex cell: sperm or egg.
+  gamete | Gamete | Greek gamete 'wife' | Haploid sex cell, sperm or egg, formed by meiosis; two gametes fuse at fertilisation to form a diploid zygote.
   cancer_cell | Cancer cell | Latin cancer 'crab' | Cell with unlimited growth, loss of checkpoints and invasion.
 @ cell_methods
-microscopy | Microscopy | Greek mikros + skopein 'to look' | Techniques to see cells.
-  light_microscope | Light microscope | Old English leoht | Resolves down to about 200 nm.
+microscopy | Microscopy | Greek mikros + skopein 'to look' | Family of techniques used to see cells, including light, fluorescence, confocal and electron microscopy.
+  light_microscope | Light microscope | Old English leoht | Uses visible light and glass lenses; resolves down to about 200 nm, enough to see cells and large organelles.
   electron_microscope | Electron microscope | Greek elektron | Uses electrons to resolve nanometres and show organelles.
   fluorescence_microscopy | Fluorescence microscopy | Latin fluere | Labels molecules with dyes or GFP to track them in cells.
   confocal_microscope | Confocal microscope | Latin con 'together' + focus | Optical sections with a pinhole to cut out blur.
-cell_culture | Cell culture | Latin cultura 'growing' | Growing cells in dishes.
+cell_culture | Cell culture | Latin cultura 'growing' | Growing cells outside the body in dishes with nutrient medium under controlled temperature and CO2; used to study cell function and test drugs.
 centrifugation | Centrifugation | Latin centrum + fugere 'to flee' | Spinning to separate organelles by size and density.
-western_blot | Western blot | After Southern blot | Detects a specific protein with antibodies.
-pcr | PCR | Polymerase chain reaction | Exponential copying of a DNA segment.
+western_blot | Western blot | After Southern blot | Separates proteins by gel electrophoresis, transfers them to a membrane and detects one specific protein with antibodies.
+pcr | PCR | Polymerase chain reaction | Polymerase chain reaction; copies a chosen DNA segment exponentially through cycles of heating, primer binding and DNA polymerase extension.
 flow_cytometry | Flow cytometry | Greek kytos + metron | Counts and sorts cells labelled with fluorescent antibodies.

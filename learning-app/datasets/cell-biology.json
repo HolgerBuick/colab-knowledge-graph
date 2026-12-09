@@ -554,7 +554,7 @@
    "name": "Chromatin",
    "parent": "nucleus",
    "etymology": "Greek chroma 'colour'",
-   "function": "DNA packaged with histone proteins.",
+   "function": "DNA wound around histone proteins into nucleosomes; its packing controls which genes can be read.",
    "images": []
   },
   {
@@ -570,7 +570,7 @@
    "name": "Heterochromatin",
    "parent": "chromatin",
    "etymology": "Greek heteros 'other'",
-   "function": "Tightly packed chromatin, mostly silent.",
+   "function": "Tightly packed, dark-staining chromatin that is mostly transcriptionally silent; found at the nuclear edge and at centromeres.",
    "images": []
   },
   {
@@ -698,7 +698,7 @@
    "name": "Cis-Golgi network",
    "parent": "golgi_apparatus",
    "etymology": "Latin cis 'on this side'",
-   "function": "Entry face receiving vesicles from the ER.",
+   "function": "Entry face of the Golgi apparatus; receives vesicles from the endoplasmic reticulum and sorts material that should return to it.",
    "images": []
   },
   {
@@ -994,7 +994,7 @@
    "name": "Small ribosomal subunit (40S)",
    "parent": "ribosome",
    "etymology": "Latin sub 'under' + unus 'one'",
-   "function": "Reads the mRNA and decodes codons.",
+   "function": "Smaller (40S) ribosomal subunit; binds the mRNA and checks codon-anticodon pairing during decoding.",
    "images": []
   },
   {
@@ -1002,7 +1002,7 @@
    "name": "Large ribosomal subunit (60S)",
    "parent": "ribosome",
    "etymology": "Old French large 'broad'",
-   "function": "Forms the peptide bonds.",
+   "function": "Larger (60S) ribosomal subunit; its peptidyl transferase activity (a ribozyme) forms the peptide bonds between amino acids.",
    "images": []
   },
   {
@@ -1018,7 +1018,7 @@
    "name": "Cytoplasmic inclusions",
    "parent": "cytoplasm",
    "etymology": "Latin includere 'to shut in'",
-   "function": "Stored material not bounded by a membrane.",
+   "function": "Stored material in the cytoplasm that is not enclosed by a membrane, such as glycogen granules, lipid droplets and pigment.",
    "images": []
   },
   {
@@ -1026,7 +1026,7 @@
    "name": "Glycogen granule",
    "parent": "inclusion",
    "etymology": "Greek glykys + gennan 'to produce'",
-   "function": "Branched glucose store in liver and muscle.",
+   "function": "Branched polymer of glucose stored in cytoplasmic granules, mainly in liver and muscle, and broken down when energy is needed.",
    "images": []
   },
   {
@@ -1170,7 +1170,7 @@
    "name": "Lamin",
    "parent": "intermediate_filament",
    "etymology": "Latin lamina",
-   "function": "Intermediate filament of the nuclear lamina.",
+   "function": "Intermediate filament protein that forms the nuclear lamina under the inner nuclear membrane and gives the nucleus its shape.",
    "images": []
   },
   {
@@ -1266,7 +1266,7 @@
    "name": "Axoneme",
    "parent": "dynein",
    "etymology": "Greek axon 'axis' + nema 'thread'",
-   "function": "Microtubule core of a cilium or flagellum.",
+   "function": "Core of a cilium or flagellum: nine outer microtubule doublets around a central pair, bent by dynein motors to beat the structure.",
    "images": []
   },
   {
@@ -1314,7 +1314,7 @@
    "name": "Catenin",
    "parent": "adherens_junction",
    "etymology": "Latin catena 'chain'",
-   "function": "Adapter that links cadherins to actin.",
+   "function": "Adapter protein that links the cytoplasmic tail of cadherins to the actin cytoskeleton at adherens junctions.",
    "images": []
   },
   {
@@ -1458,7 +1458,7 @@
    "name": "Glycosidic bond",
    "parent": "carbohydrate",
    "etymology": "Greek glykys",
-   "function": "Covalent link between two sugar units.",
+   "function": "Covalent bond between the anomeric carbon of one sugar and a hydroxyl group of another; it joins sugars into disaccharides and polysaccharides.",
    "images": []
   },
   {
@@ -1514,7 +1514,7 @@
    "name": "Peptide bond",
    "parent": "protein",
    "etymology": "Greek peptos 'digested'",
-   "function": "Covalent amide bond joining amino acids.",
+   "function": "Covalent amide bond between the carboxyl group of one amino acid and the amino group of the next; it forms the protein backbone.",
    "images": []
   },
   {
@@ -1522,7 +1522,7 @@
    "name": "Primary structure",
    "parent": "protein",
    "etymology": "Latin primus",
-   "function": "Amino acid sequence of a protein.",
+   "function": "Linear order of amino acids in a polypeptide chain; it determines all higher levels of folding.",
    "images": []
   },
   {
@@ -1538,7 +1538,7 @@
    "name": "Tertiary structure",
    "parent": "protein",
    "etymology": "Latin tertius",
-   "function": "Full three-dimensional fold of one chain.",
+   "function": "Complete three-dimensional fold of a single polypeptide chain, held by side-chain interactions, hydrogen bonds and disulfide bridges.",
    "images": []
   },
   {
@@ -1642,7 +1642,7 @@
    "name": "Helicase",
    "parent": "replication",
    "etymology": "Greek helix 'spiral'",
-   "function": "Enzyme that unwinds the double helix.",
+   "function": "Enzyme that unwinds the DNA double helix at the replication fork by breaking the hydrogen bonds between the strands, using ATP.",
    "images": []
   },
   {
@@ -1666,7 +1666,7 @@
    "name": "DNA ligase",
    "parent": "replication",
    "etymology": "Latin ligare 'to bind'",
-   "function": "Enzyme that seals gaps between fragments.",
+   "function": "Enzyme that seals the nick between neighbouring DNA fragments, for example Okazaki fragments on the lagging strand.",
    "images": []
   },
   {
@@ -1674,7 +1674,7 @@
    "name": "Primase",
    "parent": "replication",
    "etymology": "Latin primus",
-   "function": "Enzyme that lays down the RNA primer.",
+   "function": "RNA polymerase that lays down the short RNA primer from which DNA polymerase can begin synthesis.",
    "images": []
   },
   {
@@ -1698,7 +1698,7 @@
    "name": "Transcription",
    "parent": "gene_expression",
    "etymology": "Latin transcribere 'to copy over'",
-   "function": "Copying of a gene into RNA in the nucleus.",
+   "function": "Copying of a gene into RNA by RNA polymerase, in the nucleus of a eukaryotic cell; the first step of gene expression.",
    "images": []
   },
   {
@@ -1778,7 +1778,7 @@
    "name": "Intron",
    "parent": "pre_mrna_processing",
    "etymology": "Latin intra 'within'",
-   "function": "Non-coding stretch removed from pre-mRNA.",
+   "function": "Non-coding stretch inside a gene that is transcribed into pre-mRNA but removed by splicing before translation.",
    "images": []
   },
   {
@@ -1786,7 +1786,7 @@
    "name": "Exon",
    "parent": "pre_mrna_processing",
    "etymology": "Coined from 'expressed region'",
-   "function": "Stretch that stays in the mature mRNA.",
+   "function": "Stretch of a gene that stays in the mature mRNA after splicing and, for the most part, codes for protein.",
    "images": []
   },
   {
@@ -1810,7 +1810,7 @@
    "name": "Types of RNA",
    "parent": "gene_expression",
    "etymology": "Greek typos 'impression'",
-   "function": "Functional classes of RNA.",
+   "function": "Functional classes of RNA, including messenger, transfer, ribosomal and regulatory RNAs such as microRNA.",
    "images": []
   },
   {
@@ -1818,7 +1818,7 @@
    "name": "Messenger RNA",
    "parent": "rna_types",
    "etymology": "Latin nuntius",
-   "function": "Carries the coding message to the ribosome.",
+   "function": "Messenger RNA; carries the coding sequence copied from a gene to the ribosome, where it is translated into protein.",
    "images": []
   },
   {
@@ -1842,7 +1842,7 @@
    "name": "MicroRNA",
    "parent": "rna_types",
    "etymology": "Greek mikros",
-   "function": "Small RNA that silences mRNAs.",
+   "function": "Small non-coding RNA of about 22 nucleotides that binds target mRNAs and silences them by blocking translation or promoting breakdown.",
    "images": []
   },
   {
@@ -1866,7 +1866,7 @@
    "name": "Anticodon",
    "parent": "translation",
    "etymology": "Greek anti",
-   "function": "Three bases on tRNA that pair with a codon.",
+   "function": "Three bases on a tRNA that pair with a matching mRNA codon at the ribosome, so the correct amino acid is added.",
    "images": []
   },
   {
@@ -1978,7 +1978,7 @@
    "name": "Modes of signalling",
    "parent": "cell_signalling",
    "etymology": "Latin modus 'measure'",
-   "function": "Distances over which a signal works.",
+   "function": "Ways a signal reaches its target, ordered by distance: autocrine, juxtacrine, paracrine, synaptic and endocrine.",
    "images": []
   },
   {
@@ -1994,7 +1994,7 @@
    "name": "Paracrine signalling",
    "parent": "signalling_modes",
    "etymology": "Greek para 'beside'",
-   "function": "Signal acts on nearby cells.",
+   "function": "A cell releases a signal that diffuses to and acts on nearby cells, for example growth factors in a tissue.",
    "images": []
   },
   {
@@ -2002,7 +2002,7 @@
    "name": "Autocrine signalling",
    "parent": "signalling_modes",
    "etymology": "Greek autos 'self'",
-   "function": "Cell responds to its own signal.",
+   "function": "A cell responds to a signal it releases itself, which can reinforce its own state, as in some tumours.",
    "images": []
   },
   {
@@ -2010,7 +2010,7 @@
    "name": "Juxtacrine signalling",
    "parent": "signalling_modes",
    "etymology": "Latin juxta 'next to'",
-   "function": "Signal needs direct contact, as in Notch.",
+   "function": "Signalling that needs direct contact between neighbouring cells, such as Notch and its ligand on the adjacent cell.",
    "images": []
   },
   {
@@ -2042,7 +2042,7 @@
    "name": "Gs protein",
    "parent": "g_protein",
    "etymology": "Stimulatory G protein",
-   "function": "Activates adenylyl cyclase and raises cAMP.",
+   "function": "Stimulatory G protein; its alpha subunit activates adenylyl cyclase, which raises cAMP and activates protein kinase A.",
    "images": []
   },
   {
@@ -2050,7 +2050,7 @@
    "name": "Gi protein",
    "parent": "g_protein",
    "etymology": "Inhibitory G protein",
-   "function": "Inhibits adenylyl cyclase and lowers cAMP.",
+   "function": "Inhibitory G protein; its alpha subunit inhibits adenylyl cyclase, which lowers cAMP.",
    "images": []
   },
   {
@@ -2082,7 +2082,7 @@
    "name": "Adenylyl cyclase",
    "parent": "second_messenger",
    "etymology": "Latin adeps 'fat'",
-   "function": "Membrane enzyme that turns ATP into cAMP.",
+   "function": "Membrane enzyme that converts ATP to the second messenger cAMP; activated by Gs and inhibited by Gi.",
    "images": []
   },
   {
@@ -2098,7 +2098,7 @@
    "name": "Phospholipase C",
    "parent": "second_messenger",
    "etymology": "Greek phos + lipos + lysis 'loosening'",
-   "function": "Enzyme that cuts PIP2 into IP3 and DAG.",
+   "function": "Enzyme that cuts the membrane lipid PIP2 into the two second messengers IP3 and diacylglycerol (DAG); activated by Gq.",
    "images": []
   },
   {
@@ -2106,7 +2106,7 @@
    "name": "IP3 (inositol trisphosphate)",
    "parent": "second_messenger",
    "etymology": "Greek inos 'fibre'",
-   "function": "Opens calcium channels on the ER.",
+   "function": "Water-soluble second messenger that binds receptors on the endoplasmic reticulum and releases stored calcium into the cytosol.",
    "images": []
   },
   {
@@ -2122,7 +2122,7 @@
    "name": "Protein kinase C",
    "parent": "second_messenger",
    "etymology": "Greek kinein",
-   "function": "Calcium- and DAG-dependent kinase.",
+   "function": "Kinase activated by calcium and diacylglycerol; phosphorylates many target proteins and regulates growth and secretion.",
    "images": []
   },
   {
@@ -2218,7 +2218,7 @@
    "name": "Interphase",
    "parent": "cell_cycle_topic",
    "etymology": "Latin inter 'between' + Greek phasis 'appearance'",
-   "function": "Long period between divisions: G1, S and G2.",
+   "function": "Long period between divisions, made of G1, S and G2, in which the cell grows and copies its DNA.",
    "images": []
   },
   {
@@ -2226,7 +2226,7 @@
    "name": "G1 phase",
    "parent": "interphase",
    "etymology": "Gap 1",
-   "function": "Growth and decision to divide.",
+   "function": "First gap phase: the cell grows and carries out normal work, and a restriction point decides whether it commits to divide.",
    "images": []
   },
   {
@@ -2234,7 +2234,7 @@
    "name": "S phase",
    "parent": "interphase",
    "etymology": "Synthesis",
-   "function": "DNA replication.",
+   "function": "Synthesis phase of interphase in which the cell replicates its whole genome so each chromosome has two sister chromatids.",
    "images": []
   },
   {
@@ -2282,7 +2282,7 @@
    "name": "Metaphase",
    "parent": "mitosis",
    "etymology": "Greek meta 'after, between'",
-   "function": "Chromosomes line up at the equator.",
+   "function": "Phase of mitosis in which chromosomes line up at the cell equator (metaphase plate), each attached to spindle fibres from both poles.",
    "images": []
   },
   {
@@ -2418,7 +2418,7 @@
    "name": "Caspase",
    "parent": "apoptosis",
    "etymology": "Cysteine-aspartic protease",
-   "function": "Protease cascade that dismantles the cell.",
+   "function": "Family of proteases, initiator and executioner, that cut cell proteins in a cascade and dismantle the cell during apoptosis.",
    "images": []
   },
   {
@@ -2498,7 +2498,7 @@
    "name": "Cellular stress response",
    "parent": "cell_death_topic",
    "etymology": "Latin strictus 'drawn tight'",
-   "function": "Pathways that cope with damage.",
+   "function": "Pathways such as heat shock, the unfolded protein response and DNA damage response that help a cell cope with damage or trigger death if it is too severe.",
    "images": []
   },
   {
@@ -2562,7 +2562,7 @@
    "name": "Fibroblast",
    "parent": "eukaryote",
    "etymology": "Latin fibra + Greek blastos 'germ'",
-   "function": "Connective tissue cell that makes collagen.",
+   "function": "Connective tissue cell that makes collagen and other extracellular matrix, and is central to wound healing.",
    "images": []
   },
   {
@@ -2578,7 +2578,7 @@
    "name": "Muscle cell",
    "parent": "eukaryote",
    "etymology": "Latin musculus 'little mouse'",
-   "function": "Cell with sarcomeres that contracts.",
+   "function": "Cell filled with sarcomeres, the contractile units of actin and myosin, that shortens to produce force.",
    "images": []
   },
   {
@@ -2610,7 +2610,7 @@
    "name": "Gamete",
    "parent": "eukaryote",
    "etymology": "Greek gamete 'wife'",
-   "function": "Haploid sex cell: sperm or egg.",
+   "function": "Haploid sex cell, sperm or egg, formed by meiosis; two gametes fuse at fertilisation to form a diploid zygote.",
    "images": []
   },
   {
@@ -2626,7 +2626,7 @@
    "name": "Microscopy",
    "parent": "cell_methods",
    "etymology": "Greek mikros + skopein 'to look'",
-   "function": "Techniques to see cells.",
+   "function": "Family of techniques used to see cells, including light, fluorescence, confocal and electron microscopy.",
    "images": []
   },
   {
@@ -2634,7 +2634,7 @@
    "name": "Light microscope",
    "parent": "microscopy",
    "etymology": "Old English leoht",
-   "function": "Resolves down to about 200 nm.",
+   "function": "Uses visible light and glass lenses; resolves down to about 200 nm, enough to see cells and large organelles.",
    "images": []
   },
   {
@@ -2666,7 +2666,7 @@
    "name": "Cell culture",
    "parent": "cell_methods",
    "etymology": "Latin cultura 'growing'",
-   "function": "Growing cells in dishes.",
+   "function": "Growing cells outside the body in dishes with nutrient medium under controlled temperature and CO2; used to study cell function and test drugs.",
    "images": []
   },
   {
@@ -2682,7 +2682,7 @@
    "name": "Western blot",
    "parent": "cell_methods",
    "etymology": "After Southern blot",
-   "function": "Detects a specific protein with antibodies.",
+   "function": "Separates proteins by gel electrophoresis, transfers them to a membrane and detects one specific protein with antibodies.",
    "images": []
   },
   {
@@ -2690,7 +2690,7 @@
    "name": "PCR",
    "parent": "cell_methods",
    "etymology": "Polymerase chain reaction",
-   "function": "Exponential copying of a DNA segment.",
+   "function": "Polymerase chain reaction; copies a chosen DNA segment exponentially through cycles of heating, primer binding and DNA polymerase extension.",
    "images": []
   },
   {

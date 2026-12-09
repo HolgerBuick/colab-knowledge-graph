@@ -41,7 +41,7 @@ Stand: 2026-12-09.
 
 ## 5. Datensätze
 
-**Human Nervous System** (488 Strukturen, 159 Verbindungen), **Human Cardiovascular System** (445/246), **Cell Biology** (337/101). Inhalte aus Fachwissen, **nicht gegen ein Lehrbuch geprüft**; von Holger gemeldete Fehler in den Textquellen korrigieren.
+**Human Nervous System** (488 Strukturen, 159 Verbindungen), **Human Cardiovascular System** (445/246), **Cell Biology** (337/101), **Human Skeletal System** (337/54; Verbindungen = Gelenke und Knochenbildungswege). Inhalte aus Fachwissen, **nicht gegen ein Lehrbuch geprüft**; von Holger gemeldete Fehler in den Textquellen korrigieren.
 
 - Quelle: `learning-app/datasets/<name>/*.txt` (eine Struktur pro Zeile `id | Name | Etymologie | Funktion`, Einrückung = Unterstruktur, `@ parent_id`, `edges.txt` mit `von > nach | Name | Etymologie | Funktion`).
 - `python3 learning-app/datasets/build_dataset.py [name]` prüft und schreibt die JSON (bricht bei Fehlern ab); danach `build_catalog.py` für `index.json`. Neuer Datensatz: Eintrag in `DATASETS`, Quellordner, Test nach dem Muster `test_cardiovascular.py`.
@@ -49,7 +49,7 @@ Stand: 2026-12-09.
 ## 6. Befehle
 
 ```
-for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 18 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
+for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 20 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
 python3 learning-app/datasets/build_dataset.py
 python3 learning-app/datasets/build_catalog.py
 python3 learning-app/stamp_sw.py        # nach JEDER Änderung an index.html/Manifest/Symbolen
@@ -67,11 +67,11 @@ python3 tools/validate_knowledge_graph_2.py GRAPH SCHEMA   # Wissensdatenbank
 
 ## 8. Offen / nächste Schritte
 
-1. Holger lernt mit den Datensätzen und meldet Fehler; Bilder (Wellcome, Commons) auf dem Handy bestätigen.
-2. Weitere Lernarten: Paare zuordnen, Weg ordnen (Verbindungsketten), Rückrichtung (Funktion → Name ist da; Name → Funktion fehlt). Wahr/Falsch und Lückentext sind fertig (`questions()`, `kind:'tf'|'gap'`, Schalter `extraQ` in Study settings).
-3. Fachliche Prüfung der drei Datensätze (einige Funktionstexte sind sehr kurz, z. B. „Five pairs.“; als Lückentext/Wahr-Falsch wenig brauchbar).
-4. Phase 3: Mehrdatei-Themen mit globalen IDs, Synonyme/Suche, `type` an Kanten. Weitere Themen (Muskeln, Skelett) als eigene Quellordner.
-5. Einstellungen (`srs`, Lernart) sind noch nicht im Export; Android-APK nur falls der Browser-Speicher nicht reicht.
+1. Holger lernt mit den Datensätzen und meldet Fehler; Bilder (Wellcome, Commons) und die neuen Spiele auf dem Handy bestätigen.
+2. Praxis-Spiele (`showPractice`: „Match pairs“, „Order the path“, ☰ → Practice games) ändern den Kartenplan nicht; mögliche Erweiterung: Ergebnisse in den Verlauf (`hist`) zählen.
+3. Fachliche Prüfung der vier Datensätze gegen ein Lehrbuch (alles aus Fachwissen). Kurze Funktionstexte wurden am 2026-12-09 auf volle Sätze erweitert; Verbindungstexte sind teils noch kurz.
+4. Phase 3: Mehrdatei-Themen mit globalen IDs, Synonyme/Suche, `type` an Kanten. Weitere Themen: Muskeln, Atmung, Verdauung als eigene Quellordner (Muster: `datasets/skeletal/`, Test `test_skeletal.py`).
+5. Android-APK nur falls der Browser-Speicher nicht reicht.
 
 ## 9. Start einer neuen Sitzung
 

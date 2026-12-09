@@ -54,6 +54,12 @@ with sync_playwright() as pw:
     check('export contains the study history',ex and sum(ex.values())>=11,ex)
     r=pg.evaluate("(()=>{const k=dayKey(Date.now()-5*86400000);const before=hist[k]|0;const r=mergeProgress({type:'wg-progress',progress:{},history:{[k]:7,'bad':3,'2020-01-01':-4}});const a=hist[k];const r2=mergeProgress({type:'wg-progress',progress:{},history:{[k]:2}});return[before,r.days,a,hist[k],hist.bad,hist['2020-01-01']]})()")
     check('import: larger count wins, smaller and invalid ignored',r==[0,1,7,7,None,None],r)
+    r=pg.evaluate("(()=>{const o=JSON.parse(progressText()).settings;return[typeof o.srs.goal,o.learnMode,o.extraQ]})()")
+    check('export contains study settings',r[0]=='number' and r[1]=='mix',r)
+    pg.evaluate('extraQ=true')
+    r=pg.evaluate("(()=>{const a=mergeProgress({type:'wg-progress',progress:{},settings:{srs:{goal:33},learnMode:'type',extraQ:false}});const g1=srs.goal,m1=learnMode;const b=mergeProgress({type:'wg-progress',progress:{},settings:{srs:{goal:5},learnMode:'cards',extraQ:true}});return[a.sett,g1,m1,b.sett,srs.goal,learnMode]})()")
+    check('settings import: applied on defaults, not over your own choices',r==[True,33,'type',False,33,'type'],r)
+    pg.evaluate("srs={...SRS_DEF};learnMode='mix';extraQ=false")
     pg.evaluate("showProgress()"); check('calendar has 28 days',pg.locator('.cal i').count()==28)
     # study ahead
     pg.evaluate("""(()=>{const p=P();const c=cardList('all').slice(0,3);c.forEach(x=>{p.cards[x.key]={st:'review',step:0,ivl:5,ease:2.5,lapses:0,due:Date.now()+86400000,seen:3,b:2}});

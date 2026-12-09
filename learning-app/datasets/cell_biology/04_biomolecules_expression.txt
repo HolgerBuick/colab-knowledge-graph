@@ -3,17 +3,17 @@ carbohydrate | Carbohydrate | Latin carbo 'coal' + hydrate | Sugars and their po
   monosaccharide | Monosaccharide | Greek monos 'single' + sakcharon 'sugar' | Single sugar such as glucose, fructose or galactose.
   disaccharide | Disaccharide | Greek di 'two' | Two sugars joined, such as sucrose, lactose and maltose.
   polysaccharide | Polysaccharide | Greek polys 'many' | Long sugar chain: glycogen, starch, cellulose.
-  glycosidic_bond | Glycosidic bond | Greek glykys | Covalent link between two sugar units.
+  glycosidic_bond | Glycosidic bond | Greek glykys | Covalent bond between the anomeric carbon of one sugar and a hydroxyl group of another; it joins sugars into disaccharides and polysaccharides.
 lipid | Lipid | Greek lipos 'fat' | Water-insoluble molecules: fats, phospholipids, steroids.
   triglyceride | Triglyceride | Greek tri 'three' + glykeros 'sweet' (glycerol) + English -ide | Glycerol with three fatty acids; main energy store.
   fatty_acid | Fatty acid | Latin acidus 'sour' | Hydrocarbon chain with a carboxyl group; saturated or unsaturated.
   steroid | Steroid | Greek stereos 'solid' | Four-ring lipid, e.g. cholesterol and sex hormones.
 protein | Protein | Greek proteios 'of first importance' | Chain of amino acids that folds into a functional shape; enzymes, structure, signals, transport.
   amino_acid | Amino acid | Latin ammonia + acidus | Building block with an amino group, a carboxyl group and a side chain; 20 are used in proteins.
-  peptide_bond | Peptide bond | Greek peptos 'digested' | Covalent amide bond joining amino acids.
-  primary_structure | Primary structure | Latin primus | Amino acid sequence of a protein.
+  peptide_bond | Peptide bond | Greek peptos 'digested' | Covalent amide bond between the carboxyl group of one amino acid and the amino group of the next; it forms the protein backbone.
+  primary_structure | Primary structure | Latin primus | Linear order of amino acids in a polypeptide chain; it determines all higher levels of folding.
   secondary_structure | Secondary structure | Latin secundus | Local folds: alpha helix and beta sheet, held by hydrogen bonds.
-  tertiary_structure | Tertiary structure | Latin tertius | Full three-dimensional fold of one chain.
+  tertiary_structure | Tertiary structure | Latin tertius | Complete three-dimensional fold of a single polypeptide chain, held by side-chain interactions, hydrogen bonds and disulfide bridges.
   quaternary_structure | Quaternary structure | Latin quartus | Assembly of several chains, such as haemoglobin with four.
   enzyme | Enzyme | Greek en 'in' + zyme 'leaven' | Protein catalyst that speeds a reaction by lowering its activation energy.
   active_site | Active site | Latin activus | Pocket of an enzyme where the substrate binds.
@@ -27,14 +27,14 @@ nucleic_acid | Nucleic acid | Latin nucleus + acidus | Polymers of nucleotides t
 @ gene_expression
 replication | DNA replication | Latin replicare 'to fold back' | Copying of the genome in S phase; semi-conservative and bidirectional.
   origin_of_replication | Origin of replication | Latin origo 'source' | Site where unwinding starts; human cells use tens of thousands.
-  helicase | Helicase | Greek helix 'spiral' | Enzyme that unwinds the double helix.
+  helicase | Helicase | Greek helix 'spiral' | Enzyme that unwinds the DNA double helix at the replication fork by breaking the hydrogen bonds between the strands, using ATP.
   dna_polymerase | DNA polymerase | Greek polys + meros | Enzyme that adds nucleotides to the 3' end, proofreading as it goes.
   okazaki_fragment | Okazaki fragment | Reiji Okazaki, Japanese biologist | Short piece of the lagging strand made discontinuously.
-  ligase | DNA ligase | Latin ligare 'to bind' | Enzyme that seals gaps between fragments.
-  primase | Primase | Latin primus | Enzyme that lays down the RNA primer.
+  ligase | DNA ligase | Latin ligare 'to bind' | Enzyme that seals the nick between neighbouring DNA fragments, for example Okazaki fragments on the lagging strand.
+  primase | Primase | Latin primus | RNA polymerase that lays down the short RNA primer from which DNA polymerase can begin synthesis.
   topoisomerase | Topoisomerase | Greek topos 'place' + isos 'equal' | Relieves supercoiling ahead of the fork by cutting and rejoining DNA.
 dna_repair | DNA repair | Latin reparare | Systems that fix damage: mismatch, base excision, nucleotide excision and double-strand break repair.
-transcription | Transcription | Latin transcribere 'to copy over' | Copying of a gene into RNA in the nucleus.
+transcription | Transcription | Latin transcribere 'to copy over' | Copying of a gene into RNA by RNA polymerase, in the nucleus of a eukaryotic cell; the first step of gene expression.
   promoter | Promoter | Latin promovere 'to move forward' | DNA sequence where RNA polymerase and transcription factors bind to start a gene.
   rna_polymerase_ii | RNA polymerase II | Greek polys + meros | Enzyme that transcribes protein-coding genes into pre-mRNA.
   transcription_factor | Transcription factor | Latin factor 'maker' | Protein that binds DNA and turns genes on or off.
@@ -44,18 +44,18 @@ pre_mrna_processing | RNA processing | Latin processus | Changes that turn pre-m
   five_prime_cap | 5' cap | Old English cæppe | 7-methylguanosine that protects mRNA and helps ribosome binding.
   splicing | Splicing | Middle Dutch splissen | Removal of introns and joining of exons by the spliceosome.
   spliceosome | Spliceosome | Greek soma | snRNA-protein machine that performs splicing.
-  intron | Intron | Latin intra 'within' | Non-coding stretch removed from pre-mRNA.
-  exon | Exon | Coined from 'expressed region' | Stretch that stays in the mature mRNA.
+  intron | Intron | Latin intra 'within' | Non-coding stretch inside a gene that is transcribed into pre-mRNA but removed by splicing before translation.
+  exon | Exon | Coined from 'expressed region' | Stretch of a gene that stays in the mature mRNA after splicing and, for the most part, codes for protein.
   poly_a_tail | Poly-A tail | Greek polys + A | String of adenines added at the 3' end that stabilises mRNA.
   alternative_splicing | Alternative splicing | Latin alternare 'to do by turns' | Joining exons in different ways so that one gene makes several proteins.
-rna_types | Types of RNA | Greek typos 'impression' | Functional classes of RNA.
-  mrna | Messenger RNA | Latin nuntius | Carries the coding message to the ribosome.
+rna_types | Types of RNA | Greek typos 'impression' | Functional classes of RNA, including messenger, transfer, ribosomal and regulatory RNAs such as microRNA.
+  mrna | Messenger RNA | Latin nuntius | Messenger RNA; carries the coding sequence copied from a gene to the ribosome, where it is translated into protein.
   trna | Transfer RNA | Latin transferre | Adapter that brings an amino acid matched to a codon.
   rrna | Ribosomal RNA | Ribosome | Structural and catalytic core of the ribosome.
-  mirna | MicroRNA | Greek mikros | Small RNA that silences mRNAs.
+  mirna | MicroRNA | Greek mikros | Small non-coding RNA of about 22 nucleotides that binds target mRNAs and silences them by blocking translation or promoting breakdown.
 translation | Translation | Latin translatio 'carrying over' | Reading of mRNA by ribosomes to make a protein.
   codon | Codon | Latin codex 'book' | Three bases that code for one amino acid or a stop.
-  anticodon | Anticodon | Greek anti | Three bases on tRNA that pair with a codon.
+  anticodon | Anticodon | Greek anti | Three bases on a tRNA that pair with a matching mRNA codon at the ribosome, so the correct amino acid is added.
   initiation | Initiation | Latin initium 'beginning' | Ribosome assembles at the AUG start codon with methionine tRNA.
   elongation | Elongation | Latin elongare | Ribosome adds amino acids one at a time moving along the mRNA.
   termination | Termination | Latin terminus 'end' | Release factor recognises a stop codon and frees the protein.
