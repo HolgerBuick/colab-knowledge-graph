@@ -1174,3 +1174,7 @@ Einstellungsdialog in drei Gruppen mit Erklärung, dass die Abstände für Karte
 ## 56. Bildquelle Openverse ersetzt durch Wellcome Collection (2026-12-09)
 
 Openverse lieferte auf Holgers Handy nichts. Ersatz: Wellcome Collection (`api.wellcomecollection.org/catalogue/v2/images`, kein Schlüssel; nur Bilder mit offener Lizenz). Antwortform nur mit Mocks getestet; Wikimedia und Wikidata funktionieren laut Holger. Offen: Wellcome auf dem Handy bestätigen; weitere Kandidaten NIH Open-i (Lizenz je Artikel), Wikipedia-Titelbilder.
+
+## 57. Wellcome-Bilder und Kurzfassung der CLAUDE.md (2026-12-09)
+
+Wellcome-Treffer zeigten kein Bild: Die Antwort liefert als `thumbnail.url` die `info.json`-Adresse. Die App baut jetzt aus der IIIF-Basis die Bildadressen (`/full/!320,320/0/default.jpg`, `/full/!800,800/0/default.jpg`); Test in `test_image_sources.py`. Auf dem Handy noch zu bestätigen. `CLAUDE.md` von 23 KB auf etwa die Hälfte gekürzt (Feature-Chroniken stehen hier im Masterplan). Holger erlaubt dauerhaft, getestete Änderungen selbst nach `main` zu bringen (Fast-Forward, kein Force-Push).
