@@ -17,7 +17,7 @@ Stand: 2026-12-09.
 1. **Lern-App** in `learning-app/` — **hat Vorrang**. Handy-App für Anatomie und Physiologie, Nachfolger von PhysioApp 4 (`PhysioApp4_original.html`, unverändert, nur Referenz).
 2. **Wissensdatenbank** (Knowledge Graph 2.0: Aussagen mit Quellen) — pausiert. Dateien: `schemas/`, `data/`, `tools/`, `tests/`, `docs/`, `Knowledge_Graph_2_Starter*`, Notebook (Archiv). Siehe Archiv `docs/archiv/MASTERPLAN_wissensdatenbank_1-31.md` und `learning-app/REVIEW.md` Abschnitt 10.
 
-3. **Pokémon Garden** in `pokemon-garden/` — Kinderspiel (eine Datei `index.html`, offline, iPad-Touch), unabhängig von den anderen beiden; siehe dortige `README.md`. Test: Playwright-Skript wie in Abschnitt 6, Einstieg über `window.PG`.
+Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Repository `HolgerBuick/Pokemonlabyrint` umgezogen und gehört nicht mehr hierher.
 
 ## 3. Lern-App: Aufbau
 
