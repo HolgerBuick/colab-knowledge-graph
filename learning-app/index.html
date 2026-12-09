@@ -933,7 +933,7 @@ function setSelMode(on){
 function scopeOptions(has){
   const o=[['all','Whole graph']];
   if(hasList(curTitle))o.push(['list','My study list ('+studySet().size+')']);
-  if(has)o.push(['branch','This item + substructures'],['node','This item only']);
+  if(has){const t=nm(selId),c=t.length>26?t.slice(0,25)+'…':t;o.push(['branch',c+' + substructures'],['node',c+' only'])}
   return o;
 }
 let cardScope='all',cs=null;
@@ -1265,9 +1265,9 @@ const pickItems=(list,extra)=>[...extra.map(id=>({id,name:id+' (not loaded)',pat
 /* Search-as-you-type picker instead of a long drop-down; the real value lives in the hidden input #id */
 const pickFld=(l,id,v,items,ph)=>{const c=items.find(i=>i.id===v);
   return `<div class="sec"><b>${l}</b><div class="pk" id="${id}_w"><input type="hidden" id="${id}" value="${esc(v)}"><input id="${id}_t" autocomplete="off" placeholder="${esc(ph)}" value="${esc(v?(c?c.name:v):'')}" aria-label="${esc(l)}"><div class="pkl" hidden></div></div></div>`};
-function wirePick(id,items,top){
+function wirePick(id,items,top,onset){
   const h=$('#'+id),t=$('#'+id+'_t'),l=$('#'+id+'_w .pkl'),label=v=>{const x=items.find(i=>i.id===v);return v?(x?x.name:v):''};
-  const set=v=>{h.value=v;t.value=label(v);l.hidden=true};
+  const set=v=>{const ch=h.value!==v;h.value=v;t.value=label(v);l.hidden=true;if(ch&&onset)onset(v)};
   const show=()=>{
     const q=t.value.trim().toLowerCase();let rows='';
     if(!q){rows=top?`<button type="button" data-v="">${esc(top)}</button>`:'';rows+='<div class="hint pad">Type a name to search…</div>'}
@@ -1787,7 +1787,8 @@ function showPractice(g){
 function drawPractice(){
   const sc=cardScopeNow(),o=scopeOptions(!!(selId&&N[selId])),P_=pg_;
   $('#crumbs').textContent='Practice';
-  const head='<h2>🎮 Practice</h2><div class="qh"><span class="hint">Scope</span><select id="pscope" aria-label="Practice scope">'+o.map(([k,t])=>`<option value="${k}"${k===sc?' selected':''}>${t}</option>`).join('')+'</select></div>';
+  const items=pickItems(data.nodes,[]);
+  const head='<h2>🎮 Practice</h2>'+pickFld('Practise this structure and what is inside it','p_item',selId&&N[selId]?selId:'',items,'Type a structure name…')+'<div class="qh"><span class="hint">Scope</span><select id="pscope" aria-label="Practice scope">'+o.map(([k,t])=>`<option value="${k}"${k===sc?' selected':''}>${t}</option>`).join('')+'</select></div>';
   let h=head;
   if(P_.g==='menu'){
     h+=(P_.msg?`<p class="hint">${esc(P_.msg)}</p>`:'')+'<p class="hint">Short games for revision. They do not change your card schedule.</p>'+
@@ -1804,6 +1805,7 @@ function drawPractice(){
       `<div class="row"><button class="p" data-pg="start-path">${fin?'Play again':'New path'}</button><button data-pg="menu">Back</button></div>`;
   }
   $('#detail').innerHTML=h;
+  wirePick('p_item',items,null,v=>{selId=v;cardScope='branch';try{localStorage.setItem('wg_cscope','branch')}catch(e){}showPractice(pg_&&pg_.g==='menu'?undefined:pg_.g)});
 }
 document.addEventListener('change',e=>{
   if(e.target.id!=='pscope')return;

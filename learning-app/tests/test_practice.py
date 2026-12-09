@@ -56,6 +56,16 @@ with sync_playwright() as pw:
     # scope without chains
     pg.evaluate("cardScope='node';selectNode('e');showPractice('path')")
     check('no chain in scope: friendly message, no crash',pg.locator('[data-pg=start-path]').count()==1 or 'path' in pg.inner_text('#detail').lower())
+    # choose the item inside the practice page, no need to go back to the outline
+    pg.evaluate("selId=null;cardScope='all';showPractice()")
+    check('picker is on the practice page',pg.locator('#p_item_t').count()==1 and pg.input_value('#p_item_t')=='')
+    pg.click('#p_item_t'); pg.fill('#p_item_t','visual'); pg.click('#p_item_w .pkl button[data-v=d]')
+    check('picking sets the item and switches the scope to item + substructures',pg.evaluate("selId")=='d' and pg.evaluate("cardScope")=='branch' and pg.input_value('#p_item_t')=='Visual cortex')
+    labs=pg.locator('#pscope option').all_inner_texts()
+    check('scope options name the item',any('Visual cortex' in x for x in labs),labs)
+    pg.click('#p_item_t'); pg.fill('#p_item_t','retina'); pg.click('#p_item_w .pkl button[data-v=a]')
+    check('the item can be changed again',pg.evaluate("selId")=='a' and pg.input_value('#p_item_t')=='Retina')
+    pg.evaluate("showPractice('path')"); check('item is kept when a game starts',pg.input_value('#p_item_t')=='Retina')
     check('Today has a Practice button',pg.evaluate("showToday(),document.querySelectorAll('#detail [data-m=practice]').length")==1)
     check('no script errors',not je,je)
     b.close()
