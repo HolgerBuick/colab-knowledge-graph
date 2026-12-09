@@ -189,7 +189,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 <dialog id="dImg"><img id="zimg" alt="" data-close><p id="zcap"></p><div class="row"><a id="zopen" class="lk" target="_blank" rel="noopener">Open original ↗</a><button data-close>Close</button></div></dialog>
 
 <dialog id="dSug"><h3 id="sugT">Image suggestions</h3>
-  <div class="row" style="margin-top:0"><input id="sq" placeholder="Search term (editable)" style="flex:1;min-width:0"><button id="bSug" class="p">Search</button></div>
+  <div class="row" style="margin-top:0"><input id="sq" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search term (edit to search again)" style="flex:1;min-width:0"></div>
   <p class="hint" style="font-size:12px;margin:6px 0 0">Tap an image to attach it – the link, author and licence are saved with the entry. Please check the licence before you share a dataset.</p>
   <label style="margin-top:6px">Source</label><select id="sSrc"><option value="all">All sources (Wikidata, Commons, Wellcome)</option><option value="wikidata">Wikidata (best match, few results)</option><option value="commons">Wikimedia Commons</option><option value="wellcome">Wellcome Collection (historic anatomy drawings)</option></select>
   <div id="sgrid"></div><div id="sstat" class="hint"></div>
@@ -606,9 +606,10 @@ function pickSug(i){
   persist();$('#dSug').close();
   selE?showEdge(selE):showNode(selId);
 }
-$('#bSug').onclick=sugSearch;
 $('#sSrc').onchange=e=>{imgSrc=e.target.value;try{localStorage.setItem('wg_imgsrc',imgSrc)}catch(err){}sugSearch()};
-$('#sq').addEventListener('keydown',e=>{if(e.key==='Enter')sugSearch()});
+let sugTimer=0;
+$('#sq').addEventListener('input',()=>{clearTimeout(sugTimer);sugTimer=setTimeout(sugSearch,700)});
+$('#sq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(sugTimer);sugSearch()}});
 
 /* ---------- Quiz ---------- */
 /* a picture for a question or card: the same figure as in the gallery, without a caption (the caption could give the answer away) */
