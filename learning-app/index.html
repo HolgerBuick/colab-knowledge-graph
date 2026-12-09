@@ -576,7 +576,7 @@ const IMG_SRC={
     const j=await jget('https://api.wellcomecollection.org/catalogue/v2/images?pageSize=24&query='+encodeURIComponent(term));
     const OKL=/^(pdm|cc0|cc-by|cc-by-sa)$/;
     return(j.results||[]).filter(x=>x.id&&x.thumbnail&&x.thumbnail.url&&OKL.test((x.thumbnail.license||{}).id||'')).map(x=>{
-      const th=x.thumbnail.url,big=th.replace(/\/full\/[^/]+\//,'/full/!800,800/'),w=x.source||{};
+      const base=x.thumbnail.url.replace(/\/(info\.json|full\/.*)$/,'').replace(/\/$/,''),th=base+'/full/!320,320/0/default.jpg',big=base+'/full/!800,800/0/default.jpg',w=x.source||{};
       return{thumb:th,url:big,caption:cleanCap(w.title||term),
         credit:cleanCap(['Wellcome Collection',x.thumbnail.license.label,w.id?'https://wellcomecollection.org/works/'+w.id:''].filter(Boolean).join(', '),240)};
     })}}

@@ -21,7 +21,7 @@ def wd(r):
     if 'wbsearchentities' in u: calls.append('wdsearch'); r.fulfill(status=200,headers=CORS,body=json.dumps({'search':[{'id':'Q1'}]}))
     else: calls.append('wdget'); r.fulfill(status=200,headers=CORS,body=json.dumps({'entities':{'Q1':{'labels':{'en':{'value':'brain'}},'claims':{'P18':[{'mainsnak':{'datavalue':{'value':'Human brain.jpg'}}},{'mainsnak':{'datavalue':{'value':'Brain.tif'}}}]}}}}))
 def ov(r):
-    calls.append('wellcome'); r.fulfill(status=200,headers=CORS,body=json.dumps({'results':[{'id':'w1','thumbnail':{'url':'https://iiif.wellcomecollection.org/image/V1/full/!200,200/0/default.jpg','license':{'id':'pdm','label':'Public Domain Mark'}},'source':{'id':'abc','title':'Brain | drawing','type':'Work'}},{'id':'w2','thumbnail':{'url':'https://iiif.wellcomecollection.org/image/V2/full/!200,200/0/default.jpg','license':{'id':'in-copyright','label':'In copyright'}},'source':{'id':'x','title':'closed'}}]}))
+    calls.append('wellcome'); r.fulfill(status=200,headers=CORS,body=json.dumps({'results':[{'id':'w1','thumbnail':{'url':'https://iiif.wellcomecollection.org/image/V1/info.json','license':{'id':'pdm','label':'Public Domain Mark'}},'source':{'id':'abc','title':'Brain | drawing','type':'Work'}},{'id':'w2','thumbnail':{'url':'https://iiif.wellcomecollection.org/image/V2/full/!200,200/0/default.jpg','license':{'id':'in-copyright','label':'In copyright'}},'source':{'id':'x','title':'closed'}}]}))
 with sync_playwright() as pw:
     b=pw.chromium.launch()
     pg=b.new_context(viewport={'width':390,'height':800},is_mobile=True).new_page(); je=[]
@@ -40,6 +40,7 @@ with sync_playwright() as pw:
     check('Commons result has author and licence',any(x['src']=='commons' and 'Ann' in x['credit'] and 'CC BY-SA' in x['credit'] for x in its))
     ovr=[x for x in its if x['src']=='wellcome']
     check('Wellcome: one hit (in-copyright dropped), licence and link in the credit, no | characters',len(ovr)==1 and 'Public Domain' in ovr[0]['credit'] and 'wellcomecollection.org/works/abc' in ovr[0]['credit'] and '|' not in ovr[0]['credit']+ovr[0]['caption'],ovr)
+    check('Wellcome: thumb and big are real image URLs built from the info.json base',ovr[0]['thumb']=='https://iiif.wellcomecollection.org/image/V1/full/!320,320/0/default.jpg' and ovr[0]['url'].endswith('/image/V1/full/!800,800/0/default.jpg'),ovr)
     check('source name shown under each picture',pg.locator('#sgrid .sgb em').count()==len(its))
     # attach an Wellcome picture
     idx=[i for i,x in enumerate(its) if x['src']=='wellcome'][0]
