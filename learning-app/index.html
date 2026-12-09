@@ -190,7 +190,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 <dialog id="dSug"><h3 id="sugT">Image suggestions</h3>
   <div class="row" style="margin-top:0"><input id="sq" placeholder="Search term (editable)" style="flex:1;min-width:0"><button id="bSug" class="p">Search</button></div>
   <p class="hint" style="font-size:12px;margin:6px 0 0">Tap an image to attach it – the link, author and licence are saved with the entry. Please check the licence before you share a dataset.</p>
-  <label style="margin-top:6px">Source</label><select id="sSrc"><option value="all">All sources (Wikidata, Commons, Openverse)</option><option value="wikidata">Wikidata (best match, few results)</option><option value="commons">Wikimedia Commons</option><option value="openverse">Openverse (CC pictures from many sites)</option></select>
+  <label style="margin-top:6px">Source</label><select id="sSrc"><option value="all">All sources (Wikidata, Commons, Wellcome)</option><option value="wikidata">Wikidata (best match, few results)</option><option value="commons">Wikimedia Commons</option><option value="wellcome">Wellcome Collection (historic anatomy drawings)</option></select>
   <div id="sgrid"></div><div id="sstat" class="hint"></div>
   <div class="row"><button data-close>Close</button></div></dialog>
 
@@ -571,20 +571,21 @@ const IMG_SRC={
       });
     });
     return out}},
-  /* Openverse: openly licensed pictures from Flickr, museums, Wikimedia and more; licence and author come with each hit */
-  openverse:{label:'Openverse',async run(term){
-    const j=await jget('https://api.openverse.org/v1/images/?format=json&page_size=24&mature=false&q='+encodeURIComponent(term));
-    return(j.results||[]).filter(x=>x.id&&x.thumbnail&&!/^(tiff?|pdf|bmp)$/i.test(x.filetype||'')).map(x=>{
-      const lic=x.license?('CC '+String(x.license).toUpperCase()+(x.license_version?' '+x.license_version:'')):'',by=x.creator||'';
-      return{thumb:x.thumbnail,url:x.thumbnail,caption:cleanCap(x.title||term),
-        credit:cleanCap(['Openverse'+(x.source?' / '+x.source:''),by,lic,x.foreign_landing_url].filter(Boolean).join(', '),240)};
+  /* Wellcome Collection: historic anatomical and medical illustrations (open licences only); no key needed */
+  wellcome:{label:'Wellcome Collection',async run(term){
+    const j=await jget('https://api.wellcomecollection.org/catalogue/v2/images?pageSize=24&query='+encodeURIComponent(term));
+    const OKL=/^(pdm|cc0|cc-by|cc-by-sa)$/;
+    return(j.results||[]).filter(x=>x.id&&x.thumbnail&&x.thumbnail.url&&OKL.test((x.thumbnail.license||{}).id||'')).map(x=>{
+      const th=x.thumbnail.url,big=th.replace(/\/full\/[^/]+\//,'/full/!800,800/'),w=x.source||{};
+      return{thumb:th,url:big,caption:cleanCap(w.title||term),
+        credit:cleanCap(['Wellcome Collection',x.thumbnail.license.label,w.id?'https://wellcomecollection.org/works/'+w.id:''].filter(Boolean).join(', '),240)};
     })}}
 };
 let imgSrc='all';try{imgSrc=localStorage.getItem('wg_imgsrc')||'all'}catch(e){}
 async function sugSearch(){
   const term=$('#sq').value.trim();if(!term)return;
   const my=++sugTok,st=$('#sstat'),grid=$('#sgrid');
-  const keys=IMG_SRC[imgSrc]?[imgSrc]:['wikidata','commons','openverse'];
+  const keys=IMG_SRC[imgSrc]?[imgSrc]:['wikidata','commons','wellcome'];
   grid.innerHTML='';st.textContent='Searching…';sugItems=[];
   const res=await Promise.allSettled(keys.map(k=>IMG_SRC[k].run(term)));
   if(my!==sugTok)return;

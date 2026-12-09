@@ -1,4 +1,4 @@
-"""Image suggestions from Wikidata, Wikimedia Commons and Openverse (all mocked: the work environment cannot reach them).
+"""Image suggestions from Wikidata, Wikimedia Commons and Wellcome (all mocked: the work environment cannot reach them).
 Run: python3 tests/test_image_sources.py"""
 import json
 from playwright.sync_api import sync_playwright
@@ -21,38 +21,38 @@ def wd(r):
     if 'wbsearchentities' in u: calls.append('wdsearch'); r.fulfill(status=200,headers=CORS,body=json.dumps({'search':[{'id':'Q1'}]}))
     else: calls.append('wdget'); r.fulfill(status=200,headers=CORS,body=json.dumps({'entities':{'Q1':{'labels':{'en':{'value':'brain'}},'claims':{'P18':[{'mainsnak':{'datavalue':{'value':'Human brain.jpg'}}},{'mainsnak':{'datavalue':{'value':'Brain.tif'}}}]}}}}))
 def ov(r):
-    calls.append('openverse'); r.fulfill(status=200,headers=CORS,body=json.dumps({'results':[{'id':'abc','title':'Brain | scan','thumbnail':'https://api.openverse.org/v1/images/abc/thumb/','creator':'Bob','license':'by','license_version':'2.0','source':'flickr','filetype':'jpg','foreign_landing_url':'https://flickr.com/p/1'},{'id':'tif','title':'x','thumbnail':'https://api.openverse.org/v1/images/tif/thumb/','filetype':'tiff'}]}))
+    calls.append('wellcome'); r.fulfill(status=200,headers=CORS,body=json.dumps({'results':[{'id':'w1','thumbnail':{'url':'https://iiif.wellcomecollection.org/image/V1/full/!200,200/0/default.jpg','license':{'id':'pdm','label':'Public Domain Mark'}},'source':{'id':'abc','title':'Brain | drawing','type':'Work'}},{'id':'w2','thumbnail':{'url':'https://iiif.wellcomecollection.org/image/V2/full/!200,200/0/default.jpg','license':{'id':'in-copyright','label':'In copyright'}},'source':{'id':'x','title':'closed'}}]}))
 with sync_playwright() as pw:
     b=pw.chromium.launch()
     pg=b.new_context(viewport={'width':390,'height':800},is_mobile=True).new_page(); je=[]
     pg.on('pageerror',lambda e:je.append(str(e)))
     pg.route('https://commons.wikimedia.org/w/api.php**',commons)
     pg.route('https://www.wikidata.org/w/api.php**',wd)
-    pg.route('https://api.openverse.org/v1/images/?**',ov)
-    for pat in ['https://upload.wikimedia.org/**','https://commons.wikimedia.org/wiki/**','https://api.openverse.org/v1/images/*/thumb/']:
+    pg.route('https://api.wellcomecollection.org/catalogue/v2/images**',ov)
+    for pat in ['https://upload.wikimedia.org/**','https://commons.wikimedia.org/wiki/**','https://iiif.wellcomecollection.org/**']:
         pg.route(pat,lambda r:r.fulfill(status=200,body=PNG,headers={'content-type':'image/png','access-control-allow-origin':'*'}))
     pg.goto(URL); pg.wait_for_selector('html[data-ready]')
     pg.click('[data-wel]'); pg.set_input_files('#file',[str(BRAIN)]); pg.wait_for_function("document.querySelector('#title').textContent.length>0")
     pg.wait_for_timeout(800); pg.evaluate("selectNode('a')"); pg.wait_for_selector('[data-act=sug]'); pg.click('[data-act=sug]'); pg.wait_for_selector('#sgrid .sgb')
     its=pg.evaluate("sugItems")
-    check('all three sources queried',set(calls)>={'commons','wdsearch','wdget','openverse'},calls)
+    check('all three sources queried',set(calls)>={'commons','wdsearch','wdget','wellcome'},calls)
     check('Wikidata result first (P18 only, no .tif)',its[0]['src']=='wikidata' and 'Human_brain.jpg' in its[0]['url'] and sum(1 for x in its if x['src']=='wikidata')==1,[x['src'] for x in its])
     check('Commons result has author and licence',any(x['src']=='commons' and 'Ann' in x['credit'] and 'CC BY-SA' in x['credit'] for x in its))
-    ovr=[x for x in its if x['src']=='openverse']
-    check('Openverse: one hit (tiff dropped), licence, author and landing page in the credit, no | characters',len(ovr)==1 and 'CC BY 2.0' in ovr[0]['credit'] and 'Bob' in ovr[0]['credit'] and 'flickr.com' in ovr[0]['credit'] and '|' not in ovr[0]['credit']+ovr[0]['caption'],ovr)
+    ovr=[x for x in its if x['src']=='wellcome']
+    check('Wellcome: one hit (in-copyright dropped), licence and link in the credit, no | characters',len(ovr)==1 and 'Public Domain' in ovr[0]['credit'] and 'wellcomecollection.org/works/abc' in ovr[0]['credit'] and '|' not in ovr[0]['credit']+ovr[0]['caption'],ovr)
     check('source name shown under each picture',pg.locator('#sgrid .sgb em').count()==len(its))
-    # attach an Openverse picture
-    idx=[i for i,x in enumerate(its) if x['src']=='openverse'][0]
+    # attach an Wellcome picture
+    idx=[i for i,x in enumerate(its) if x['src']=='wellcome'][0]
     pg.click('[data-sug="%d"]'%idx); pg.wait_for_timeout(300)
     im=pg.evaluate("(selId?N[selId]:null).images")
-    check('picture is attached with credit',len(im)==1 and im[0]['url'].startswith('https://api.openverse.org/') and 'Openverse' in im[0]['credit'],im)
+    check('picture is attached with credit',len(im)==1 and '!800,800' in im[0]['url'] and 'Wellcome' in im[0]['credit'],im)
     # single source and failing source
     calls.clear()
-    pg.evaluate('openSug()'); pg.wait_for_selector('#sgrid .sgb'); pg.wait_for_timeout(500); calls.clear(); pg.select_option('#sSrc','openverse'); pg.wait_for_timeout(500)
-    check('single source: only Openverse is asked',calls==['openverse'],calls)
-    pg.unroute('https://api.openverse.org/v1/images/?**'); pg.route('https://api.openverse.org/v1/images/?**',lambda r:r.abort())
+    pg.evaluate('openSug()'); pg.wait_for_selector('#sgrid .sgb'); pg.wait_for_timeout(500); calls.clear(); pg.select_option('#sSrc','wellcome'); pg.wait_for_timeout(500)
+    check('single source: only Wellcome is asked',calls==['wellcome'],calls)
+    pg.unroute('https://api.wellcomecollection.org/catalogue/v2/images**'); pg.route('https://api.wellcomecollection.org/catalogue/v2/images**',lambda r:r.abort())
     pg.select_option('#sSrc','all'); pg.wait_for_timeout(800)
-    check('one source down: others still shown with a note','Not reachable: Openverse' in pg.inner_text('#sstat') and pg.locator('#sgrid .sgb').count()>=2,pg.inner_text('#sstat'))
+    check('one source down: others still shown with a note','Not reachable: Wellcome' in pg.inner_text('#sstat') and pg.locator('#sgrid .sgb').count()>=2,pg.inner_text('#sstat'))
     check('no script errors',not je,je)
     b.close()
 print('FAILED:',errs if errs else 'none')

@@ -1169,3 +1169,8 @@ Auf Today sind die Zähler (new / learning / to review) und „study list“ jet
 ## 55. Einstellungen übersichtlicher, Lernart „Type the answer“ (2026-12-08)
 
 Einstellungsdialog in drei Gruppen mit Erklärung, dass die Abstände für Karten und Fragen gemeinsam gelten; Voreinstellungen; Feinwerte eingeklappt; Lernart auch im Dialog wählbar. Neue Lernart: Namen eintippen. Ideen offen: Lückentext, Wahr/Falsch, Paare zuordnen, Wegfolge ordnen, Rückrichtung (Funktion → Name als Karte), Bild beschriften.
+
+
+## 56. Bildquelle Openverse ersetzt durch Wellcome Collection (2026-12-09)
+
+Openverse lieferte auf Holgers Handy nichts. Ersatz: Wellcome Collection (`api.wellcomecollection.org/catalogue/v2/images`, kein Schlüssel; nur Bilder mit offener Lizenz). Antwortform nur mit Mocks getestet; Wikimedia und Wikidata funktionieren laut Holger. Offen: Wellcome auf dem Handy bestätigen; weitere Kandidaten NIH Open-i (Lizenz je Artikel), Wikipedia-Titelbilder.
