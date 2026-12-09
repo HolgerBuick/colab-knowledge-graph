@@ -8,7 +8,7 @@ Zwei getrennte Anwendungen in einem Repository:
 ## Für Claude Code und neue Sitzungen
 
 - **`CLAUDE.md`** — aktuelle Kurzfassung und Arbeitsregeln (wird automatisch gelesen).
-- **`MASTER_DEVELOPMENT_PLAN.md`** — lange Entstehungsgeschichte und Entscheidungen (Abschnitte 1–36).
+- **`ENTSCHEIDUNGEN.md`** — Entscheidungen und ihre Gründe; lange Chronik in `docs/archiv/` (nur gezielt lesen).
 - `learning-app/KONZEPT.md`, `learning-app/REVIEW.md` — Konzept und Review der Lern-App.
 
 ## Tests der Lern-App

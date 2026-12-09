@@ -1,6 +1,6 @@
 # CLAUDE.md — Übergabe und Arbeitsregeln
 
-Claude Code liest diese Datei beim Start automatisch. Sie ist die **aktuelle Kurzfassung**. Die Entstehungsgeschichte jeder Funktion steht in `MASTER_DEVELOPMENT_PLAN.md` (Abschnitte 1 bis 56, hier mit „§“ zitiert), Details in `learning-app/KONZEPT.md` und `learning-app/REVIEW.md`.
+Claude Code liest diese Datei beim Start automatisch. Sie ist die **aktuelle Kurzfassung**. Gründe für Entscheidungen: `ENTSCHEIDUNGEN.md` (hier ergänzen). Lange Chronik: `docs/archiv/MASTERPLAN_*.md` — **nie ganz lesen, nur gezielt mit `grep`** (§ = Abschnittsnummer dort). Details: `learning-app/KONZEPT.md`, `learning-app/REVIEW.md`.
 
 Stand: 2026-12-09.
 
@@ -15,7 +15,7 @@ Stand: 2026-12-09.
 ## 2. Zwei getrennte Anwendungen
 
 1. **Lern-App** in `learning-app/` — **hat Vorrang**. Handy-App für Anatomie und Physiologie, Nachfolger von PhysioApp 4 (`PhysioApp4_original.html`, unverändert, nur Referenz).
-2. **Wissensdatenbank** (Knowledge Graph 2.0: Aussagen mit Quellen) — pausiert. Dateien: `schemas/`, `data/`, `tools/`, `tests/`, `docs/`, `Knowledge_Graph_2_Starter*`, Notebook (Archiv). Siehe Masterplan §26–34 und `learning-app/REVIEW.md` Abschnitt 10.
+2. **Wissensdatenbank** (Knowledge Graph 2.0: Aussagen mit Quellen) — pausiert. Dateien: `schemas/`, `data/`, `tools/`, `tests/`, `docs/`, `Knowledge_Graph_2_Starter*`, Notebook (Archiv). Siehe Archiv `docs/archiv/MASTERPLAN_wissensdatenbank_1-31.md` und `learning-app/REVIEW.md` Abschnitt 10.
 
 ## 3. Lern-App: Aufbau
 
@@ -77,4 +77,4 @@ python3 tools/validate_knowledge_graph_2.py GRAPH SCHEMA   # Wissensdatenbank
 
 1. `git pull`, diese Datei lesen, Tests laufen lassen (Abschnitt 6).
 2. Holger kurz sagen, was ansteht, und anfangen; nur bei echten Weggabelungen fragen.
-3. Am Ende Masterplan um einen kurzen Abschnitt ergänzen (Datum, was geändert, was offen) und diese Datei aktuell halten.
+3. Am Ende neue Entscheidungen in `ENTSCHEIDUNGEN.md` ergänzen und diese Datei aktuell halten (keine Chronik mehr führen; Git-Log genügt).
