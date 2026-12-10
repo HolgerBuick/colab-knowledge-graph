@@ -6,6 +6,8 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-09: Pokémon Garden ausgelagert; einheitliche Auswahlleiste und Today-Knöpfe; Skeletal-Datensatz; Praxis-Spiele.
 - 2026-12-10: CLAUDE.md gekürzt, Aufbau-Details nach `learning-app/ARCHITEKTUR.md`, diese Datei angelegt.
 
+- 2026-12-10: Bilderspeicher (Browser oder Ordner/SD-Karte, unbenutzte Bilder entfernen); vier neue Lernmethoden. Beides auf dem Handy noch ungeprüft.
+
 ## Offen / nächste Schritte
 
 1. Holger lernt mit den Datensätzen und meldet Fehler; Bilder (Wellcome, Commons) und die neuen Spiele auf dem Handy bestätigen.

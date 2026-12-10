@@ -55,3 +55,7 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - Schlüssel eines Bildes ist seine Web-Adresse; eine Datei pro Bild für alle Datensätze. Dadurch keine Vermischung, und ein gelöschter, später wieder importierter Datensatz findet seine Bilder.
 - Ordner statt Browser nur auf Wunsch (nicht Standard): die Erlaubnis muss nach einem Neustart oft neu erteilt werden, und eine entfernte SD-Karte soll die App nicht kaputt machen (Fallback: Bild aus dem Web).
 - Verwaiste Bilder bleiben bewusst liegen, bis „Remove unused images“ sie entfernt. Beim Wechsel Ordner → Browser bleiben Dateien ohne bekannte Adresse im Ordner (Adresse nicht rekonstruierbar); fremde Dateien im Ordner werden nie angefasst.
+
+## 2026-12-10 · Weitere Lernmethoden als Fragefilter
+- Vier neue Methoden (Name the structure, Describe it, Relations, Pictures only) sind nur Filter auf die vorhandenen Fragen und Karten. Der Kartenplan bleibt einer pro Karte, egal wie sie gefragt wird. Karten ohne passende Frage fallen auf die Karteikarte zurück; bei „Pictures only“ und „Describe it“ werden Karten ohne Bild bzw. Funktionstext gar nicht erst aufgenommen.
+- Erwogen, aber nicht gebaut: „Odd one out“ und Reihenfolge-Aufgaben in der Lernsitzung (Reihenfolge gibt es bereits als Spiel unter Practice).

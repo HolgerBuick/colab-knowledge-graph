@@ -627,7 +627,7 @@ $('#sq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();c
 /* ---------- Quiz ---------- */
 /* a picture for a question or card: the same figure as in the gallery, without a caption (the caption could give the answer away) */
 const figHtml=(im,cls='')=>`<figure class="fg qfig ${cls}"><img data-u="${esc(im.url)}" alt="Image" referrerpolicy="no-referrer" data-img="1"><div class="ib">Image could not be loaded<br>(it needs the internet once, or save it with ☰ → Offline images)</div></figure>`;
-function questions(id){
+function questions(id,forceExtra){
   const n=N[id],qs=[],others=data.nodes.filter(x=>x.id!==id);
   /* wrong answers: up to two close relatives of the correct structure (siblings, parent, grandparent kin), the rest random */
   const rank=(a,b)=>{
@@ -642,35 +642,35 @@ function questions(id){
     const close=[...sib,...kin],v=[...close.slice(0,2),...far,...close.slice(2)];
     return v.length>=3?v.slice(0,3):null;
   };
-  const add=(q,correct,w,img)=>{if(w)qs.push({q,correct,w,img:!!img})};
-  if((n.images||[]).length)add(figHtml(n.images[0])+'Which structure is shown in this image?',n.name,wrong(others,n.name,undefined,n),true);
-  if(n.function)add(`Which structure matches this function?<blockquote>${esc(n.function)}</blockquote>`,n.name,wrong(others.filter(x=>x.function),n.name,undefined,n));
-  if(n.etymology)add(`Which term has this origin?<blockquote>${esc(n.etymology)}</blockquote>`,n.name,wrong(others.filter(x=>x.etymology),n.name,undefined,n));
-  if(n.parent&&N[n.parent]){const p=N[n.parent];add(`Which larger structure does <b>${esc(n.name)}</b> belong to?`,p.name,wrong(others.filter(x=>x.id!==p.id),p.name,undefined,p))}
+  const add=(q,correct,w,img,t)=>{if(w)qs.push({q,correct,w,img:!!img,t})};   /* t: img | name | desc | rel | tf | gap, used by the learning methods */
+  if((n.images||[]).length)add(figHtml(n.images[0])+'Which structure is shown in this image?',n.name,wrong(others,n.name,undefined,n),true,'img');
+  if(n.function)add(`Which structure matches this function?<blockquote>${esc(n.function)}</blockquote>`,n.name,wrong(others.filter(x=>x.function),n.name,undefined,n),false,'name');
+  if(n.etymology)add(`Which term has this origin?<blockquote>${esc(n.etymology)}</blockquote>`,n.name,wrong(others.filter(x=>x.etymology),n.name,undefined,n),false,'name');
+  if(n.parent&&N[n.parent]){const p=N[n.parent];add(`Which larger structure does <b>${esc(n.name)}</b> belong to?`,p.name,wrong(others.filter(x=>x.id!==p.id),p.name,undefined,p),false,'rel')}
   data.edges.forEach(e=>{
     if(e.from!==id&&e.to!==id)return;
     const out=e.from===id,o=N[out?e.to:e.from];if(!o)return;
     const ends=out?`from <b>${esc(n.name)}</b> to <b>${esc(o.name)}</b>`:`from <b>${esc(o.name)}</b> to <b>${esc(n.name)}</b>`;
-    add(`What is the connection ${ends} called?`,e.name,wrong(data.edges.filter(x=>x.id!==e.id),e.name));
-    add(out?`The connection <b>${esc(e.name)}</b> leads from <b>${esc(n.name)}</b> to which structure?`:`<b>${esc(n.name)}</b> receives <b>${esc(e.name)}</b> from which structure?`,o.name,wrong(data.nodes.filter(x=>x.id!==o.id),o.name,undefined,o));
+    add(`What is the connection ${ends} called?`,e.name,wrong(data.edges.filter(x=>x.id!==e.id),e.name),false,'rel');
+    add(out?`The connection <b>${esc(e.name)}</b> leads from <b>${esc(n.name)}</b> to which structure?`:`<b>${esc(n.name)}</b> receives <b>${esc(e.name)}</b> from which structure?`,o.name,wrong(data.nodes.filter(x=>x.id!==o.id),o.name,undefined,o),false,'rel');
   });
   /* True / false and fill-the-gap: extra question kinds that use the same texts (switch in Study settings) */
-  if(!extraQ)return qs;
+  if(!extraQ&&!forceExtra)return qs;
   const pick1=(arr,focus)=>{const a=shuffle([...arr]);a.sort((x,y)=>rank(x,focus)-rank(y,focus));return a[0]||null};
   const base=nm=>nm.replace(/\(.*?\)/g,' ').replace(/\s+/g,' ').trim();
   const swap=(txt,from,to)=>{const b=base(from.name);return b?txt.replace(new RegExp('\\b'+b.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi'),()=>base(to)):txt};
   if(n.function){
     const t=Math.random()<.5,o=t?null:pick1(others.filter(x=>x.function),n);
-    if(t||o)qs.push({kind:'tf',img:false,q:'True or false?<blockquote><b>'+esc(n.name)+'</b>: '+esc(t?n.function:swap(o.function,o,n.name))+'</blockquote>',correct:t?'True':'False',w:[t?'False':'True'],fixed:true});
+    if(t||o)qs.push({kind:'tf',img:false,q:'True or false?<blockquote><b>'+esc(n.name)+'</b>: '+esc(t?n.function:swap(o.function,o,n.name))+'</blockquote>',correct:t?'True':'False',w:[t?'False':'True'],fixed:true,t:'tf'});
   }
   if(n.function){
     const clip=t=>t.length>130?t.slice(0,130).replace(/\s+\S*$/,'')+'…':t;
     const w=wrong(others.filter(x=>x.function),clip(n.function),x=>clip(x.function),n);
-    if(w)qs.push({kind:'rev',img:false,q:'Which description fits <b>'+esc(n.name)+'</b>?',correct:clip(n.function),w});
+    if(w)qs.push({kind:'rev',t:'desc',img:false,q:'Which description fits <b>'+esc(n.name)+'</b>?',correct:clip(n.function),w});
   }
   if(n.parent&&N[n.parent]){
     const p=N[n.parent],t=Math.random()<.5,o=t?null:pick1(others.filter(x=>x.id!==p.id&&x.id!==n.parent),p);
-    if(t||o)qs.push({kind:'tf',img:false,q:'True or false?<blockquote><b>'+esc(n.name)+'</b> is part of <b>'+esc((t?p:o).name)+'</b>.</blockquote>',correct:t?'True':'False',w:[t?'False':'True'],fixed:true});
+    if(t||o)qs.push({kind:'tf',img:false,q:'True or false?<blockquote><b>'+esc(n.name)+'</b> is part of <b>'+esc((t?p:o).name)+'</b>.</blockquote>',correct:t?'True':'False',w:[t?'False':'True'],fixed:true,t:'rel'});
   }
   if(n.function){
     const STOP=new Set('between,through,during,because,therefore,however,whereas,without,within,towards,against,another,several,various,certain,usually,mainly,mostly,called,located,involved,responsible,important,different,together,something,provides,produces,controls,carries'.split(','));
@@ -684,7 +684,7 @@ function questions(id){
       pool.forEach(w=>{const k=w.toLowerCase();if(d.length>=3||seen.has(k)||mset.has(k)||STOP.has(k)||(w[0]===w[0].toLowerCase())!==low||Math.abs(w.length-w0.length)>4)return;seen.add(k);d.push(w)});
       if(d.length===3){
         const re=new RegExp('\\b'+w0.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','g');
-        qs.push({kind:'gap',img:false,q:'Which word fills the gap?<blockquote>'+esc(n.function).replace(re,'_____')+'</blockquote><span class="hint">About: '+esc(n.name)+'</span>',correct:w0,w:d});
+        qs.push({kind:'gap',t:'gap',img:false,q:'Which word fills the gap?<blockquote>'+esc(n.function).replace(re,'_____')+'</blockquote><span class="hint">About: '+esc(n.name)+'</span>',correct:w0,w:d});
       }
     }
   }
@@ -1267,8 +1267,10 @@ let ls=null;
 /* question for one card, so a due card can be answered as a multiple-choice question; null when none can be made */
 function questionFor(c){
   let qs;
-  if(c.kind==='n')qs=questions(c.id);
-  else{const e=E[c.id];qs=e?questions(e.from).filter(x=>x.correct===e.name&&x.q.startsWith('What is the connection')):[]}
+  const flt=LFILTER[learnMode],force=!!flt;
+  if(c.kind==='n')qs=questions(c.id,force);
+  else{const e=E[c.id];qs=e?questions(e.from,force).filter(x=>x.correct===e.name&&x.q.startsWith('What is the connection')):[]}
+  if(flt)qs=qs.filter(flt);
   if(!qs.length)return null;
   const im=qs.filter(x=>x.img);   /* a structure with a picture is asked about it in about every other round */
   if(im.length&&Math.random()<.5)return im[0];
@@ -1286,8 +1288,19 @@ function showLearn(ahead,only){
 /* One session: up to 20 due cards. Cards in review come as a question; new and learning cards as a flashcard. */
 /* what a learn session asks: 'mix' = new cards as flashcards, then questions; 'cards' = flashcards only; 'quiz' = multiple-choice questions only */
 let learnMode='mix';try{learnMode=localStorage.getItem('wg_lmode')||'mix'}catch(e){}
-const LMODES=[['mix','Cards + questions'],['cards','Flashcards only'],['quiz','Questions only'],['type','Type the answer']];
-const LMODE_INFO={mix:'New cards come as flashcards; once you have seen them they come back as questions (multiple choice, true or false, fill the gap).',cards:'Every card is a flashcard: you think of the answer, flip, and rate yourself.',quiz:'Every card is a question (multiple choice, true or false, fill the gap), new ones too.',type:'You see the function (and picture) and type the name of the structure. Small typing slips are accepted. Connections come as questions.'};
+const LMODES=[['mix','Cards + questions'],['cards','Flashcards only'],['quiz','Questions only'],['type','Type the answer'],['name','Name the structure'],['desc','Describe it'],['rel','Relations: belongs to / leads to'],['pic','Pictures only']];
+/* the four question methods: which questions they ask (by tag t), and which cards they use */
+const LFILTER={name:q=>q.t==='img'||q.t==='name',desc:q=>q.t==='desc',rel:q=>q.t==='rel',pic:q=>q.t==='img'};
+const modeCardOk=c=>{
+  if(!LFILTER[learnMode])return true;
+  const n=c.kind==='n'?N[c.id]:null;
+  if(learnMode==='rel')return c.kind==='e'||!!(n&&(n.parent||data.edges.some(e=>e.from===n.id||e.to===n.id)));
+  if(!n)return false;
+  if(learnMode==='pic')return (n.images||[]).length>0;
+  if(learnMode==='desc')return !!n.function;
+  return !!(n.function||n.etymology||(n.images||[]).length);
+};
+const LMODE_INFO={mix:'New cards come as flashcards; once you have seen them they come back as questions (multiple choice, true or false, fill the gap).',cards:'Every card is a flashcard: you think of the answer, flip, and rate yourself.',quiz:'Every card is a question (multiple choice, true or false, fill the gap), new ones too.',name:'Multiple choice: which structure is this? You get the picture, the function or the origin of the name and pick the right name.',desc:'Multiple choice the other way round: you see a name and pick the right description of its function.',rel:'Multiple choice about how things fit together: which larger structure something belongs to, where a connection leads, what a connection is called.',pic:'Only structures that have a picture: which structure is shown in this image? Add pictures with Suggest images.',type:'You see the function (and picture) and type the name of the structure. Small typing slips are accepted. Connections come as questions.'};
 const normTxt=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
 function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
 /* a typed name counts when it equals the name (or the name without its bracket) or is within a small typing slip */
@@ -1304,7 +1317,7 @@ function maskName(n){
   return f;
 }
 function startLearn(){
-  const all=cardList(cardScopeNow()),b=learnAhead?buildAhead(all):buildQueue(all);
+  const all=cardList(cardScopeNow()).filter(modeCardOk),b=learnAhead?buildAhead(all):buildQueue(all);
   const queue=b.queue.map(c=>markImgFront({...c,tries:0,retry:false,again:false}));
   ls={queue,total:queue.length,done:0,firstTry:0,all:all.length,due:b.due,cappedNew:b.cappedNew,step:null,missed:new Map()};
   drawLearn();
@@ -1312,7 +1325,7 @@ function startLearn(){
 function learnStep(){
   const c=ls.queue[0],s=P().cards[c.key],isRev=!!s&&normCard(s).st==='review';
   /* mix: a card is first shown as a flashcard; when it comes back (after a rating) or is already in review, it is asked as a question */
-  const wantQ=learnMode==='quiz'||(learnMode==='mix'&&(isRev||c.retry));
+  const wantQ=learnMode==='quiz'||!!LFILTER[learnMode]||(learnMode==='mix'&&(isRev||c.retry));
   const typed=learnMode==='type'&&c.kind==='n'&&N[c.id]&&N[c.id].function;
   const q=!typed&&(wantQ||learnMode==='type')?questionFor(c):null;
   ls.cur=snapState(c,{queue:ls.queue.map(x=>({...x})),done:ls.done,firstTry:ls.firstTry,missed:[...ls.missed.entries()].map(([k,v])=>[k,{...v}])});
@@ -1325,7 +1338,7 @@ function drawLearn(){
   const has=!!(selId&&N[selId]),sc=cardScopeNow();
   const o=scopeOptions(has);
   const head=`<div class="qh"><span class="hint">${esc(curTitle)} · ${learnAhead?'studying ahead · ':''}${ls.due} ${learnAhead?'coming up':'due'}</span><select id="lscope" aria-label="Learn scope">${o.map(([k,t])=>`<option value="${k}"${k===sc?' selected':''}>${t}</option>`).join('')}</select></div><div class="qh" style="margin-top:6px"><span class="hint">How to learn</span><select id="lmode" aria-label="Learn mode">${LMODES.map(([k,t])=>`<option value="${k}"${k===learnMode?' selected':''}>${t}</option>`).join('')}</select></div>`;
-  if(!ls.all){box.innerHTML=head+'<p class="hint">No cards in this scope yet.</p>';return}
+  if(!ls.all){box.innerHTML=head+'<p class="hint">'+(LFILTER[learnMode]?'No cards for this way of learning in this scope yet ('+(LMODES.find(m=>m[0]===learnMode)||[])[1]+'). Try another scope or another method.':'No cards in this scope yet.')+'</p>';return}
   if(!ls.queue.length){
     box.innerHTML=head+`<div class="fc"><h2>${ls.total?'Session complete ✓':'Nothing due ✓'}</h2><p>${ls.total?`${ls.done} card${ls.done>1?'s':''} studied, ${ls.firstTry} right the first time.`:'No more cards are due today in this scope.'}</p><p class="hint">Cards you know return after longer breaks; missed cards come back sooner.</p>${ls.missed.size?'<div class="sec"><b>Look these up</b>'+[...ls.missed.values()].map(c=>c.kind==='n'?link(c.id,nm(c.id)):elink(c.id,E[c.id]?E[c.id].name:c.id)).join(' · ')+'</div>':''}<div class="row">${ls.due>ls.total?'<button class="p" data-act="lagain">Study more</button>':''}${(!ls.total&&!learnAhead&&(deckInfo(curTitle)||{}).ahead)?'<button data-ahead="'+esc(curTitle)+'">⏩ Study ahead</button>':''}${ls.cappedNew?'<button data-act="morenew">＋ 20 more new cards today</button>':''}<button data-act="today">🏠 Today</button><button data-act="cprog">📈 Progress</button></div></div>`;
     return;
