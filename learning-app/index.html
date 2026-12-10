@@ -102,7 +102,7 @@ blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--ac);backgro
 dialog{border:1px solid var(--bd);border-radius:16px;padding:18px;width:min(720px,calc(100vw - 20px));max-height:90vh;max-height:90dvh;overflow:auto;background:var(--card);color:var(--tx);box-shadow:0 20px 60px #0005}
 dialog::backdrop{background:#0007}
 dialog h3{margin:0 0 10px}
-dialog .sgrp{border:1px solid var(--bd);border-radius:12px;padding:6px 12px 12px;margin-top:10px}.sgrp>b{font-size:13px}.adv{margin-top:10px}.adv summary{cursor:pointer;color:var(--ac)}
+dialog .sgrp,dialog .box{border:1px solid var(--bd);border-radius:12px;padding:6px 12px 12px;margin-top:10px}.sgrp>b,.box>b{font-size:13px}.adv{margin-top:10px}.adv summary{cursor:pointer;color:var(--ac)}
 dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 .menu .mh{margin:14px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.menu .mh:first-child{margin-top:0}
 .mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mg button{width:100%;min-height:46px;text-align:left;font-size:14px;padding:6px 10px}.mg .full{grid-column:1/-1}
@@ -184,11 +184,20 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
     <button data-m="exp">⬇ Export JSON</button><button data-m="copy">📋 Copy JSON</button>
     <button data-m="link" id="mLink" class="full">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" class="full" style="display:none">✖ Unlink file</button></div>
   <div class="mh">Images and tools</div><div class="mg">
-    <button data-m="img" id="mImg">🖼 Offline images</button><button data-m="imgclear">🗑 Clear images</button>
+    <button data-m="img" id="mImg">🖼 Offline images</button><button data-m="imgst">📁 Image storage (SD card)</button>
+    <button data-m="imgclear">🗑 Clear all images</button>
     <button data-m="chk">🩺 Data check</button><button data-m="theme" id="mTheme">🌓 Theme: Auto</button><button data-m="inst" id="mInst" style="display:none">📲 Install app</button>
     <button data-m="upd">🔄 Check for updates</button><button data-m="fresh">♻ Reload app files</button></div>
 </div><div class="row"><button data-close>Close</button></div></dialog>
 
+<dialog id="dImgSt"><h3>Image storage</h3>
+  <p id="ist_now"></p><p class="hint" id="ist_stat"></p>
+  <div class="row"><button class="p" id="ist_dir">📁 Choose folder / SD card</button><button id="ist_perm" hidden>🔓 Allow access</button><button id="ist_db">Use browser storage</button></div>
+  <p class="hint" id="ist_help"></p>
+  <div class="box"><b>Unused images</b>
+    <p class="hint">A picture is kept under its web address, once. If you delete a dataset, its pictures stay, so they are there again when you import it again. This removes the pictures that no dataset in your library uses.</p>
+    <button id="ist_clean">🧹 Remove unused images</button></div>
+  <div class="row"><button data-close>Close</button></div></dialog>
 <dialog id="dImg"><img id="zimg" alt="" data-close><p id="zcap"></p><div class="row"><a id="zopen" class="lk" target="_blank" rel="noopener">Open original ↗</a><button data-close>Close</button></div></dialog>
 
 <dialog id="dSug"><h3 id="sugT">Image suggestions</h3>
@@ -737,12 +746,64 @@ function answer(btn){
   $('#qs').textContent=scoreText();
 }
 
-/* ---------- Offline images (IndexedDB) ---------- */
+/* ---------- Offline images ----------
+   A picture is stored under its web address, once, however many datasets use it. So datasets never mix up pictures, and a dataset
+   that is deleted and imported again finds its pictures again. Pictures nobody uses stay until "Remove unused images".
+   Place: browser storage (IndexedDB, default) or a folder chosen by the user (e.g. on the SD card; file name = hash of the address). */
 let imgDb=null;
-const imgOpen=()=>imgDb||(imgDb=new Promise((res,rej)=>{const r=indexedDB.open('wg_images',1);r.onupgradeneeded=()=>r.result.createObjectStore('b');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
-const imgGet=async u=>{try{const d=await imgOpen();return await new Promise((res,rej)=>{const q=d.transaction('b').objectStore('b').get(u);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error)})}catch(e){return null}};
-const imgPut=async(u,v)=>{try{const d=await imgOpen();await new Promise((res,rej)=>{const t=d.transaction('b','readwrite');t.objectStore('b').put(v,u);t.oncomplete=res;t.onerror=()=>rej(t.error)});return true}catch(e){return false}};
-const imgClear=async()=>{try{const d=await imgOpen();await new Promise((res,rej)=>{const t=d.transaction('b','readwrite');t.objectStore('b').clear();t.oncomplete=res;t.onerror=()=>rej(t.error)});return true}catch(e){return false}};
+const imgOpen=()=>imgDb||(imgDb=new Promise((res,rej)=>{const r=indexedDB.open('wg_images',2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('b'))d.createObjectStore('b');if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+const idbReq=q=>new Promise((res,rej)=>{q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+const idbDone=t=>new Promise((res,rej)=>{t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)});
+function cyrb53(s,seed){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
+const hashUrl=u=>[0,1].map(k=>cyrb53(u,k).toString(16).padStart(14,'0')).join('');
+const IMG_FEXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/svg+xml':'svg','image/avif':'avif'};
+const IMG={mode:'db',dir:null,need:false,idx:new Map()};   /* idx: hash -> file name in the folder */
+const dirPerm=async ask=>{if(!IMG.dir)return false;try{let p=await IMG.dir.queryPermission({mode:'readwrite'});if(p!=='granted'&&ask)p=await IMG.dir.requestPermission({mode:'readwrite'});return p==='granted'}catch(e){return false}};
+async function dirScan(){IMG.idx.clear();for await(const [n,h] of IMG.dir.entries()){const m=h.kind==='file'&&n.match(/^([0-9a-f]{28})\.\w+$/);if(m)IMG.idx.set(m[1],n)}}
+const IMGB={
+  db:{
+    async get(u){const d=await imgOpen();return (await idbReq(d.transaction('b').objectStore('b').get(u)))||null},
+    async put(u,v){const d=await imgOpen();const t=d.transaction('b','readwrite');t.objectStore('b').put({blob:v.blob,ts:v.ts||Date.now()},u);await idbDone(t)},
+    async has(u){const d=await imgOpen();return (await idbReq(d.transaction('b').objectStore('b').count(u)))>0},
+    async list(){const d=await imgOpen();return new Promise((res,rej)=>{const out=[],c=d.transaction('b').objectStore('b').openCursor();c.onsuccess=()=>{const k=c.result;if(k){out.push({u:k.key,h:hashUrl(k.key),size:(k.value&&k.value.blob&&k.value.blob.size)||0});k.continue()}else res(out)};c.onerror=()=>rej(c.error)})},
+    async read(e){return this.get(e.u)},
+    async del(e){const d=await imgOpen();const t=d.transaction('b','readwrite');t.objectStore('b').delete(e.u);await idbDone(t)},
+    async clear(){const d=await imgOpen();const t=d.transaction('b','readwrite');t.objectStore('b').clear();await idbDone(t)}
+  },
+  dir:{
+    async get(u){if(!IMG.dir||IMG.need)return null;const n=IMG.idx.get(hashUrl(u));if(!n)return null;try{const f=await (await IMG.dir.getFileHandle(n)).getFile();return {blob:f,ts:f.lastModified}}catch(e){return null}},
+    async put(u,v){
+      if(!IMG.dir||IMG.need)throw new Error('folder not allowed');
+      const h=hashUrl(u),name=h+'.'+(IMG_FEXT[v.blob.type]||'img');
+      const w=await (await IMG.dir.getFileHandle(name,{create:true})).createWritable();await w.write(v.blob);await w.close();
+      const old=IMG.idx.get(h);if(old&&old!==name){try{await IMG.dir.removeEntry(old)}catch(e){}}
+      IMG.idx.set(h,name);
+    },
+    async has(u){return !!IMG.dir&&!IMG.need&&IMG.idx.has(hashUrl(u))},
+    async list(){
+      const out=[...IMG.idx].map(([h,name])=>({h,name,size:0}));
+      for(let k=0;k<out.length;k+=30)await Promise.all(out.slice(k,k+30).map(async e=>{try{e.size=(await (await IMG.dir.getFileHandle(e.name)).getFile()).size}catch(x){}}));
+      return out;
+    },
+    async read(e){const f=await (await IMG.dir.getFileHandle(e.name)).getFile();return {blob:f,ts:f.lastModified}},
+    async del(e){try{await IMG.dir.removeEntry(e.name)}catch(x){if(x&&x.name!=='NotFoundError')throw x}IMG.idx.delete(e.h)},
+    async clear(){for(const e of await this.list())await this.del(e)}
+  }
+};
+async function imgInit(){
+  try{
+    const d=await imgOpen();
+    const mode=await idbReq(d.transaction('meta').objectStore('meta').get('mode')),h=await idbReq(d.transaction('meta').objectStore('meta').get('dir'));
+    if(mode==='dir'&&h){IMG.dir=h;IMG.mode='dir';IMG.need=!(await dirPerm(false));if(!IMG.need){try{await dirScan()}catch(e){IMG.need=true}}}
+  }catch(e){IMG.mode='db'}
+}
+const imgReady=imgInit();
+const imgBack=async()=>{await imgReady;return IMGB[IMG.mode]};
+const imgMeta=async(k,v)=>{const d=await imgOpen();const t=d.transaction('meta','readwrite');t.objectStore('meta').put(v,k);await idbDone(t)};
+const imgGet=async u=>{try{return await (await imgBack()).get(u)}catch(e){return null}};
+const imgHas=async u=>{try{return await (await imgBack()).has(u)}catch(e){return false}};
+const imgPut=async(u,v)=>{try{await (await imgBack()).put(u,v);return true}catch(e){return false}};
+const imgClear=async()=>{try{await (await imgBack()).clear();return true}catch(e){return false}};
 const objUrls=new Map();
 const objUrl=(u,blob)=>{let o=objUrls.get(u);if(!o){o=URL.createObjectURL(blob);objUrls.set(u,o)}return o};
 const imgUrls=()=>{const set=new Set();[...data.nodes,...data.edges].forEach(o=>(o.images||[]).forEach(i=>{if(/^https?:\/\//i.test(i.url))set.add(i.url)}));return [...set]};
@@ -750,6 +811,7 @@ async function hydrateImgs(){
   for(const im of document.querySelectorAll('img[data-img][data-u]')){
     if(im.getAttribute('src'))continue;
     const u=im.dataset.u,rec=await imgGet(u);
+    if(rec&&rec.blob)im.onerror=()=>{im.onerror=null;objUrls.delete(u);im.src=u};   /* file gone (SD card removed?): load from the web */
     im.src=rec&&rec.blob?objUrl(u,rec.blob):u; /* not cached yet: load from the web */
   }
 }
@@ -781,8 +843,9 @@ function setImgStat(){
 async function prefetchImages(manual){
   if(imgJob)return;
   if(navigator.onLine===false){if(manual)toast('You are offline. Images will be saved the next time you open the app online.');return}
+  await imgReady;if(IMG.mode==='dir'&&IMG.need){if(manual)toast('The image folder needs your permission first (☰ → Image storage → Allow access).');return}
   const urls=imgUrls(),todo=[];
-  for(const u of urls)if(!(await imgGet(u)))todo.push(u);
+  for(const u of urls)if(!(await imgHas(u)))todo.push(u);
   if(!todo.length){imgLast={total:urls.length,saved:urls.length,failed:0};setImgStat();if(manual)toast('All '+urls.length+' images are saved offline.');return}
   imgJob={total:urls.length,done:urls.length-todo.length,failed:0,saved:0};setImgStat();
   let i=0;
@@ -794,6 +857,82 @@ async function prefetchImages(manual){
   if(manual||imgLast.failed)toast(imgLast.failed?imgLast.failed+' image(s) could not be saved (blocked or offline).':'Images saved for offline use.');
 }
 window.addEventListener('online',()=>prefetchImages());
+
+
+/* ---------- Image storage dialog: place, moving, unused pictures ---------- */
+function libImgUrls(){
+  const set=new Set();
+  for(const t of Object.keys(lib)){const g=lib[t].data;if(!g)continue;[...(g.nodes||[]),...(g.edges||[])].forEach(o=>(o.images||[]).forEach(i=>{if(/^https?:\/\//i.test(i.url))set.add(i.url)}))}
+  return set;
+}
+const fmtMB=b=>b>=1e6?(b/1e6).toFixed(1)+' MB':Math.max(1,Math.round(b/1e3))+' KB';
+async function imgUnused(){
+  const b=await imgBack(),all=await b.list(),ref=new Set([...libImgUrls()].map(hashUrl));
+  return {all,unused:all.filter(e=>!ref.has(e.h))};
+}
+async function renderImgSt(){
+  await imgReady;
+  const sup=typeof window.showDirectoryPicker==='function',dirM=IMG.mode==='dir';
+  $('#ist_now').textContent=dirM?'📁 Folder “'+IMG.dir.name+'”':'🌐 Browser storage (inside this app)';
+  $('#ist_perm').hidden=!(dirM&&IMG.need);$('#ist_db').hidden=!dirM;$('#ist_dir').hidden=!sup;
+  $('#ist_dir').textContent=dirM?'📁 Choose another folder':'📁 Choose folder / SD card';
+  $('#ist_help').textContent=sup?'Tip for the SD card: in the picker tap the menu at the top left, choose the SD card, create a new folder (for example “Images”) and confirm “Use this folder”. Pictures that are already saved are moved there. After a restart Android may ask for access again; then tap “Allow access”.':'This browser cannot choose a folder. On Android it works in Chrome or Edge with the installed app (☰ → Install app).';
+  if(dirM&&IMG.need){$('#ist_stat').textContent='The folder needs your permission. Tap “Allow access”. Until then pictures are loaded from the web.';$('#ist_clean').disabled=true;return}
+  $('#ist_clean').disabled=false;
+  $('#ist_stat').textContent='Counting…';
+  try{const {all,unused}=await imgUnused();$('#ist_stat').textContent=all.length+' pictures ('+fmtMB(all.reduce((a,e)=>a+e.size,0))+'), '+unused.length+' of them not used by any dataset in your library.'}catch(e){$('#ist_stat').textContent='Could not read the storage.'}
+}
+function openImgSt(){$('#dImgSt').showModal();renderImgSt()}
+/* copy every picture from one place to the other, delete the source copy only after the new copy is safe */
+async function imgMove(from,to){
+  const urlOf=new Map([...libImgUrls()].map(u=>[hashUrl(u),u]));
+  let moved=0,left=0,failed=0;
+  for(const e of await from.list()){
+    const u=e.u||urlOf.get(e.h);
+    if(!u){left++;continue}   /* a folder file no dataset knows: its address is unknown, so it stays where it is */
+    try{if(!(await to.has(u))){const r=await from.read(e);if(!r||!r.blob)throw 0;await to.put(u,r)}await from.del(e);moved++}catch(x){failed++}
+  }
+  return {moved,left,failed};
+}
+function moveMsg(r){return r.moved+' pictures moved'+(r.failed?', '+r.failed+' could not be moved (they stay and are downloaded again when needed)':'')+(r.left?', '+r.left+' unknown files left in the folder':'')+'.'}
+$('#ist_dir').onclick=async()=>{
+  let h;try{h=await window.showDirectoryPicker({mode:'readwrite',id:'wg-images'})}catch(e){if(!e||e.name!=='AbortError')toast('The folder could not be chosen. Create a new folder on the SD card and choose exactly that one.');return}
+  await imgReady;const oldB=IMGB[IMG.mode],oldDir=IMG.dir,oldMode=IMG.mode,oldIdx=new Map(IMG.idx),oldNeed=IMG.need;
+  try{
+    if(oldMode==='dir'&&oldDir&&await oldDir.isSameEntry(h)){toast('That folder is already in use.');return}
+    IMG.dir=h;IMG.need=false;IMG.mode='dir';await dirScan();
+    let r=null;
+    if(oldMode==='db'){r=await imgMove(oldB,IMGB.dir)}
+    else{ /* folder to folder: read from the old one */
+      const urlOf=new Map([...libImgUrls()].map(u=>[hashUrl(u),u]));let moved=0,left=0,failed=0;
+      for(const [hh,name] of oldIdx){const u=urlOf.get(hh);if(!u){left++;continue}try{const f=await (await oldDir.getFileHandle(name)).getFile();await IMGB.dir.put(u,{blob:f,ts:f.lastModified});await oldDir.removeEntry(name);moved++}catch(x){failed++}}
+      r={moved,left,failed};
+    }
+    await imgMeta('dir',h);await imgMeta('mode','dir');
+    objUrls.clear();toast('Pictures are now stored in “'+h.name+'”. '+moveMsg(r));
+  }catch(e){IMG.dir=oldDir;IMG.mode=oldMode;IMG.idx=oldIdx;IMG.need=oldNeed;toast('Could not use that folder: '+(e&&e.message||e))}
+  renderImgSt();hydrateImgs();prefetchImages();
+};
+$('#ist_perm').onclick=async()=>{
+  if(await dirPerm(true)){try{await dirScan();IMG.need=false;toast('Access allowed.')}catch(e){toast('The folder cannot be read.')}}else toast('Access was not allowed.');
+  renderImgSt();hydrateImgs();
+};
+$('#ist_db').onclick=async()=>{
+  await imgReady;
+  if(IMG.need&&!(await dirPerm(true))){toast('Allow access to the folder first, so the pictures can be moved back.');return}
+  if(IMG.need){try{await dirScan();IMG.need=false}catch(e){toast('The folder cannot be read.');return}}
+  const r=await imgMove(IMGB.dir,IMGB.db);
+  IMG.mode='db';await imgMeta('mode','db');objUrls.clear();
+  toast('Pictures are now stored in the browser. '+moveMsg(r));
+  renderImgSt();hydrateImgs();
+};
+$('#ist_clean').onclick=async()=>{
+  const {unused}=await imgUnused();
+  if(!unused.length){toast('No unused pictures.');return}
+  if(!(await ask('Remove '+unused.length+' pictures ('+fmtMB(unused.reduce((a,e)=>a+e.size,0))+') that no dataset in your library uses? If you import such a dataset again, its pictures are downloaded again.','Remove')))return;
+  const b=await imgBack();let n=0;for(const e of unused){try{await b.del(e);n++}catch(x){}}
+  objUrls.clear();toast(n+' unused pictures removed.');renderImgSt();
+};
 
 /* ---------- Progress & flashcards ---------- */
 let prog={};
@@ -1880,7 +2019,8 @@ const MENU={
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();dlg.prompt.showModal()},
   cards:need(showCards),chk:need(showCheck),prog:need(showProgress),img:need(()=>prefetchImages(true)),
-  imgclear:async()=>{if(await ask('Delete all offline images from this device? They are downloaded again when needed.','Delete')){await imgClear();objUrls.clear();imgLast=null;setImgStat();toast('Offline images deleted.')}},
+  imgst:openImgSt,
+  imgclear:async()=>{await imgReady;if(await ask('Delete ALL offline images from '+(IMG.mode==='dir'?'the folder “'+IMG.dir.name+'”':'this device')+'? They are downloaded again when needed.','Delete')){await imgClear();objUrls.clear();imgLast=null;setImgStat();toast('Offline images deleted.')}},
   exp:need(exportJSON),copy:need(copyJSON),link:need(linkFile),unlink:unlinkFile,
   addN:need(()=>editNode({id:uid(),name:'',parent:selId,etymology:'',function:''},true)),
   addE:need(()=>editEdge({id:uid(),from:selId,to:'',name:'',etymology:'',function:''},true))

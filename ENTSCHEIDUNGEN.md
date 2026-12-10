@@ -43,3 +43,8 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - **2026-12-09 Einstellungen im Export** (`settings`): beim Import nur übernommen, wenn dieses Gerät noch die Standardwerte hat; nie über eigene Wahl.
 - **2026-12-09 Neuer Datensatz Skelett:** Verbindungen sind Gelenke (symmetrisch, Richtung nur technisch) und Entwicklungs-/Hormonwege; „Teil von“ steht im Baum. Funktionstexte der anderen Datensätze auf mindestens ein ganzer Satz erweitert, damit Lückentext und Wahr/Falsch brauchbar sind.
 - **2026-12-09 Auswahl- und Navigationslogik vereinheitlicht:** Früher legte nur „Learn“ oder „Browse“ auf Today fest, welcher Datensatz offen ist, und Spiele/Quiz/Karten nutzten einfach den zuletzt offenen. Jetzt: jede Lernseite hat dieselbe Leiste (Datensatz, Struktur, Bereich), Today bietet alle Aktionen je Datensatz, und Zurück stellt Ansicht **und** Datensatz wieder her. Ein Datensatzwechsel aus Today/Lernseiten behält die Ansicht (`keep`), damit Zurück nicht in der Gliederung landet.
+
+## 2026-12-10 · Bilderspeicher: Browser oder eigener Ordner (SD-Karte)
+- Schlüssel eines Bildes ist seine Web-Adresse; eine Datei pro Bild für alle Datensätze. Dadurch keine Vermischung, und ein gelöschter, später wieder importierter Datensatz findet seine Bilder.
+- Ordner statt Browser nur auf Wunsch (nicht Standard): die Erlaubnis muss nach einem Neustart oft neu erteilt werden, und eine entfernte SD-Karte soll die App nicht kaputt machen (Fallback: Bild aus dem Web).
+- Verwaiste Bilder: bleiben bewusst liegen, bis „Remove unused images“ sie entfernt. Beim Wechsel Ordner → Browser bleiben Dateien ohne bekannte Adresse im Ordner (Adresse nicht rekonstruierbar), fremde Dateien im Ordner werden nie angefasst.
