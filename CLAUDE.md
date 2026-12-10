@@ -24,6 +24,7 @@ Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Rep
 - **Eine einzige Datei `learning-app/index.html`** (Vanilla JS, kein Build, offline). Kein eingebauter Datensatz: JSON in `learning-app/datasets/`, Import über ☰. Was auf dem Handy liegt, gehört dem Nutzer (keine automatische Zusammenführung).
 - Speicher: IndexedDB (`wg_main`, `wg_images`), Fallback localStorage. PWA mit `sw.js`; **`stamp_sw.py` nach jeder Änderung an index.html/Manifest/Symbolen.**
 - Lernen: Today, einheitliche Lernsitzung, Spaced Repetition (Anki V2), Studienliste, Quiz/Karten/Practice, Bilder-Vorschläge.
+- **Stolperfallen (nicht vergessen):** Tests warten auf `html[data-ready]`; Tests klicken `#bCards`, `#bRand`, `#bSel`, `#bStar` und `[data-m=…]`, also Menüpunkte nie hinter einem Einklapp-Element verstecken; `FUZZ` ist in Tests abschaltbar; keine erfundenen Bild-URLs.
 - **Details (Funktionsnamen, Speicherschlüssel, Navigation, Bilderquellen, Tests): `learning-app/ARCHITEKTUR.md` — bei Bedarf gezielt mit `grep` lesen.**
 
 ## 4. Datenmodell und Regeln (wichtig, hier gab es Fehler)

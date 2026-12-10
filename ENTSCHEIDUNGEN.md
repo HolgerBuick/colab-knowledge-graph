@@ -46,3 +46,7 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 
 ## Repositories
 - **2026-12-09 Pokémon Garden ausgelagert:** Das Kinderspiel (`pokemon-garden/`) hat mit Lern-App und Wissensdatenbank nichts zu tun und liegt jetzt im eigenen Repository `HolgerBuick/Pokemonlabyrint` (Dateien im Hauptverzeichnis, alle Pfade relativ, daher unverändert lauffähig). Im Verlauf dieses Repositorys bleibt die alte Fassung erhalten (Commit 565ca24).
+
+## Arbeitsweise
+- **2026-12-10 Kurze CLAUDE.md, Details auslagern:** Nach Anthropics Hinweisen zu Kontext und langen Agenten-Aufgaben ist `CLAUDE.md` nur noch die Kurzfassung mit den Stolperfallen; Aufbau-Details stehen in `learning-app/ARCHITEKTUR.md` (gezielt mit `grep`), der Arbeitsstand in `STAND.md`. Spart Tokens in jeder Sitzung, ohne dass Regeln verloren gehen.
+- **2026-12-10 index.html vorerst nicht aufteilen:** Erwogen war `src/` plus Script, das wieder eine einzige `index.html` baut. Bei ~150 KB reicht gezieltes Lesen mit `grep` und Zeilenbereichen. Neu prüfen, wenn die Datei deutlich wächst (etwa über 250 KB) oder viele neue Funktionen anstehen.
