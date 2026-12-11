@@ -177,7 +177,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 <dialog id="dMenu"><h3>Menu</h3><div class="menu">
   <div class="mh">Learn</div><div class="mg">
     <button data-m="study">★ My study list</button><button data-m="prog">📈 Progress</button>
-    <button data-m="cards">🃏 Flashcards</button><button data-m="quiz">🎲 Quiz</button><button data-m="practice" class="full">🎮 Practice games (match pairs, order the path)</button>
+    <button data-m="cards">🃏 Flashcards</button><button data-m="quiz">🎲 Quiz</button><button data-m="practice" class="full">🎮 Practice games (pairs, path, speed round)</button>
     <button data-m="srs" class="full">⚙ Study settings (daily limits, steps)</button></div>
   <div class="mh">Datasets</div><div class="mg">
     <button data-m="lib">📚 Library</button><button data-m="cat">🌐 Catalog</button>
@@ -743,14 +743,14 @@ function nextQ(){
 function showQuiz(){
   selE=null;ed=null;
   $('#crumbs').textContent='Quiz';
-  $('#detail').innerHTML='<h2>Quiz</h2>'+scopeBarHtml()+qboxHtml();
+  $('#detail').innerHTML='<h2>Quiz</h2>'+scopeBarHtml('q')+qboxHtml();
   nextQ();goTab('d');$('#pDetail').scrollTop=0;
   lastDetail={k:'q'};pushView(lastDetail);
 }
 document.addEventListener('change',e=>{
   if(e.target.id!=='qscope')return;
   quizScope=e.target.value;try{localStorage.setItem('wg_scope',quizScope)}catch(err){}
-  nextQ();
+  nextQ();if(curView&&curView.k==='q')sbSync();
 });
 function answer(btn){
   if(!curQ||curQ.done)return;curQ.done=true;
@@ -1246,7 +1246,7 @@ function showProgress(){
 document.addEventListener('change',e=>{
   if(e.target.id!=='cscope')return;
   cardScope=e.target.value;try{localStorage.setItem('wg_cscope',cardScope)}catch(err){}
-  startCards();
+  startCards();sbSync();
 });
 
 /* ---------- Today and the unified learn session ---------- */
@@ -1451,7 +1451,7 @@ document.addEventListener('change',e=>{
   if(e.target.id==='lmode'){learnMode=e.target.value;try{localStorage.setItem('wg_lmode',learnMode)}catch(err){}startLearn();return}
   if(e.target.id!=='lscope')return;
   cardScope=e.target.value;try{localStorage.setItem('wg_cscope',cardScope)}catch(err){}
-  startLearn();
+  startLearn();sbSync();
 });
 
 /* ---------- Editing ---------- */
@@ -2118,8 +2118,13 @@ document.addEventListener('click',e=>{
   }
 });
 /* ---------- Common choice of dataset, structure and scope (Learn, Flashcards, Quiz, Practice) ---------- */
-function scopeBarHtml(){
-  const titles=Object.keys(lib),cur=selId&&N[selId]?N[selId].name:'';
+/* the structure field shows a name only while that structure is really the scope (not when "Whole graph" is chosen) */
+let sbKind='';
+const sbCur=()=>{const sc=sbKind==='q'?curScope():cardScopeNow();return selId&&N[selId]&&(sc==='branch'||sc==='node')?N[selId].name:''};
+function sbSync(){const el=document.querySelector('.sbar');if(el)el.outerHTML=scopeBarHtml(sbKind)}
+function scopeBarHtml(kind){
+  sbKind=kind||'';
+  const titles=Object.keys(lib),cur=sbCur();
   return '<div class="sbar">'+(titles.length>1?`<select id="sb_ds" aria-label="Dataset">${titles.map(t=>`<option value="${esc(t)}"${t===curTitle?' selected':''}>${esc(t)}</option>`).join('')}</select>`:`<div class="hint">${esc(curTitle)}</div>`)+
     `<div class="sbrow"><input id="sb_t" autocomplete="off" placeholder="Structure (optional): type to search…" value="${esc(cur)}" aria-label="Structure">${cur?'<button id="sb_x" aria-label="Clear structure" title="Back to the whole dataset">✕</button>':''}</div><div id="sb_l" class="pkl" hidden></div></div>`;
 }
@@ -2131,7 +2136,7 @@ function rerenderView(){
 function sbList(){
   const t=$('#sb_t'),l=$('#sb_l');if(!t||!l)return;
   const q=t.value.trim().toLowerCase();let rows='';
-  if(!q||(selId&&N[selId]&&q===N[selId].name.toLowerCase()))rows='<div class="hint pad">Type a name to search. Everything inside the structure is included.</div>';
+  if(!q||q===sbCur().toLowerCase())rows='<div class="hint pad">Type a name to search. Everything inside the structure is included.</div>';
   else{
     const m=data.nodes.map(x=>({id:x.id,name:x.name,path:pathOf(x)})).filter(i=>i.name.toLowerCase().includes(q)||i.path.toLowerCase().includes(q)).sort((a,b)=>(b.name.toLowerCase().startsWith(q)-a.name.toLowerCase().startsWith(q))||a.name.localeCompare(b.name));
     rows=m.slice(0,8).map(i=>`<button type="button" data-sbpick="${esc(i.id)}"><b>${esc(i.name)}</b>${i.path?`<span class="hint">in ${esc(i.path)}</span>`:''}</button>`).join('')||'<div class="hint pad">No match.</div>';
@@ -2147,7 +2152,7 @@ function sbPick(id){
 }
 document.addEventListener('focusin',e=>{if(e.target.id==='sb_t'){e.target.select();sbList()}});
 document.addEventListener('input',e=>{if(e.target.id==='sb_t')sbList()});
-document.addEventListener('focusout',e=>{if(e.target.id==='sb_t'){const l=$('#sb_l');if(l)l.hidden=true;e.target.value=selId&&N[selId]?N[selId].name:''}});
+document.addEventListener('focusout',e=>{if(e.target.id==='sb_t'){const l=$('#sb_l');if(l)l.hidden=true;e.target.value=sbCur()}});
 document.addEventListener('mousedown',e=>{if(e.target.closest('#sb_l'))e.preventDefault()});
 document.addEventListener('keydown',e=>{if(e.target.id==='sb_t'&&e.key==='Enter'){e.preventDefault();const b=$('#sb_l [data-sbpick]');if(b)sbPick(b.dataset.sbpick)}});
 document.addEventListener('click',e=>{

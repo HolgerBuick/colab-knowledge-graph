@@ -2,7 +2,7 @@
 
 Claude Code liest diese Datei beim Start automatisch. Sie ist die **aktuelle Kurzfassung**. Gründe für Entscheidungen: `ENTSCHEIDUNGEN.md` (hier ergänzen). Lange Chronik: `docs/archiv/MASTERPLAN_*.md` — **nie ganz lesen, nur gezielt mit `grep`** (§ = Abschnittsnummer dort). Details: `learning-app/KONZEPT.md`, `learning-app/REVIEW.md`.
 
-Stand: 2026-12-09.
+Stand: 2026-12-11.
 
 ## 1. Mit wem du arbeitest
 
@@ -44,7 +44,7 @@ Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Rep
 ## 6. Befehle
 
 ```
-for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 23 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
+for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 24 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
 python3 learning-app/datasets/build_dataset.py
 python3 learning-app/datasets/build_catalog.py
 python3 learning-app/stamp_sw.py        # nach JEDER Änderung an index.html/Manifest/Symbolen

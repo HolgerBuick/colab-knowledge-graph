@@ -59,3 +59,14 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 ## 2026-12-10 · Weitere Lernmethoden als Fragefilter
 - Vier neue Methoden (Name the structure, Describe it, Relations, Pictures only) sind nur Filter auf die vorhandenen Fragen und Karten. Der Kartenplan bleibt einer pro Karte, egal wie sie gefragt wird. Karten ohne passende Frage fallen auf die Karteikarte zurück; bei „Pictures only“ und „Describe it“ werden Karten ohne Bild bzw. Funktionstext gar nicht erst aufgenommen.
 - Erwogen, aber nicht gebaut: „Odd one out“ und Reihenfolge-Aufgaben in der Lernsitzung (Reihenfolge gibt es bereits als Spiel unter Practice).
+
+## 2026-12-11 · Gesamt-Review der Lern-App
+- **Gesamtsicherung statt Einzelexporte:** Eine Datei enthält alle Datensätze, den Fortschritt, den Verlauf und die Einstellungen; das ist die Absicherung gegen Handyverlust und Browser-Löschung. Beim Wiederherstellen werden identische Datensätze still übersprungen, geänderte über den bekannten Duplikat-Dialog erfragt (nie stilles Überschreiben, passt zu „was auf dem Handy liegt, gehört dem Nutzer“). Bilder sind nicht in der Sicherung (zu groß); sie kommen über ihre Web-Adresse wieder.
+- **Teilen nur, wo es geht:** Der Menüpunkt „Share backup“ erscheint nur, wenn der Browser Dateien teilen kann (Android-Chrome); sonst bleibt der normale Download.
+- **Erinnerungsband mit Knopf:** Die 14-Tage-Erinnerung hat jetzt „Back up now“, weil ein Hinweis ohne direkten Weg meist ignoriert wird.
+- **Schnellrunde ohne Kartenplan:** wie die anderen Spiele; nur der Bestwert wird gespeichert.
+- **Bereichsfeld zeigt einen Namen nur, wenn diese Struktur der Bereich ist:** Vorher stand dort die zuletzt angetippte Struktur, auch wenn „Whole dataset“ gewählt war, und das wirkte wie ein Filter.
+- **Bild-Fehlermeldung im Hintergrund nur einmal pro Sitzung:** Sie überdeckte andere Meldungen; Wiederholen geht über „Offline images“.
+- **Textgröße über eine CSS-Variable (`--fz`)** statt Browser-Zoom: wirkt nur auf Text, das Layout bleibt handytauglich.
+- **Keine Leistungsarbeit nötig:** Messung mit 337 Strukturen: Today 6 ms, Gliederung 2 ms, 20 Quizfragen 8 ms.
+- **Verbindungstexte erweitert:** 122 sehr kurze Funktionstexte (unter 40 Zeichen) in Herz-Kreislauf, Nervensystem und Zellbiologie auf 1–2 Sätze mit Lage, Mechanismus und klinischem Bezug gebracht (aus Fachwissen, nicht gegen ein Lehrbuch geprüft). Handy-Kopien ändern sich nicht von selbst: Katalog → „Get again“.

@@ -16,7 +16,7 @@ clarkes_nucleus > anterior_lobe | Dorsal spinocerebellar tract | Latin spina + c
 intermediate_zone > anterior_lobe | Ventral spinocerebellar tract | Latin spina + cerebellum | Doubly crossed route that reports spinal motor activity to the cerebellum.
 trigeminal_ganglion > principal_sensory_nucleus_v | Trigeminal touch pathway | Latin trigeminus 'triplet' | Discriminative touch from the face reaches the pons.
 trigeminal_ganglion > spinal_trigeminal_nucleus | Trigeminal pain and temperature pathway | Latin trigeminus 'triplet' | Pain and temperature fibres descend in the spinal trigeminal tract.
-principal_sensory_nucleus_v > vpm | Trigeminothalamic tract (touch) | Latin trigeminus + Greek thalamos | Face touch relayed to the thalamus.
+principal_sensory_nucleus_v > vpm | Trigeminothalamic tract (touch) | Latin trigeminus + Greek thalamos | Touch and pressure from the face run from the principal sensory nucleus, mostly crossing, to the VPM nucleus and on to the face area of the somatosensory cortex.
 spinal_trigeminal_nucleus > vpm | Trigeminothalamic tract (pain and temperature) | Latin trigeminus + Greek thalamos | Crossed pathway for face pain and temperature to the thalamus.
 vpm > postcentral_gyrus | Thalamocortical radiation of the face | Greek thalamos + Latin cortex | Relays face sensation to the lower part of the somatosensory cortex.
 nucleus_solitarius > vpm | Gustatory pathway | Latin gustare 'to taste' | Taste information relayed through the thalamus.
@@ -60,13 +60,13 @@ cerebellar_cortex > deep_cerebellar_nuclei | Purkinje cell projection | Jan Purk
 dentate_nucleus > vl | Dentatothalamic tract | Latin dentatus + Greek thalamos | Crosses in the superior peduncle; sends cerebellar output for movement planning to the thalamus.
 vl > precentral_gyrus | Thalamocortical motor projection | Greek thalamos + Latin cortex | Relays cerebellar output to the primary motor cortex.
 globose_nucleus > red_nucleus | Interposito-rubral fibres | Latin interponere 'to place between' | Cerebellar output for limb coordination via the superior peduncle.
-fastigial_nucleus > vestibular_nuclei | Fastigiobulbar fibres | Latin fastigium + bulbus | Cerebellar control of posture and gait.
+fastigial_nucleus > vestibular_nuclei | Fastigiobulbar fibres | Latin fastigium + bulbus | The fastigial nucleus, output of the vermis, projects to the vestibular nuclei and reticular formation and adjusts their spinal tracts for balance, posture and gait.
 flocculonodular_lobe > vestibular_nuclei | Flocculonodular projection to the vestibular nuclei | Latin flocculus + nodulus | Tunes the vestibulo-ocular reflex and balance.
 
 # --- Basal ganglia loops
 cerebral_cortex > striatum | Corticostriatal projection | Latin cortex + striatus | Excitatory (glutamate) input from nearly all cortical areas.
 striatum > gpi | Direct pathway | Latin directus 'straight' | Striatal D1 neurons inhibit GPi, which releases the thalamus and facilitates movement.
-striatum > gpe | Indirect pathway: striatum to GPe | Latin indirectus | Striatal D2 neurons inhibit GPe.
+striatum > gpe | Indirect pathway: striatum to GPe | Latin indirectus | Striatal neurons with D2 receptors inhibit the globus pallidus externus; dopamine damps them, so dopamine loss in Parkinson's disease overactivates this movement-suppressing route.
 gpe > subthalamic_nucleus | Indirect pathway: GPe to subthalamic nucleus | Latin indirectus | Reduced GPe inhibition disinhibits the subthalamic nucleus.
 subthalamic_nucleus > gpi | Indirect pathway: subthalamic excitation of GPi | Latin indirectus | Strengthens GPi inhibition of the thalamus and suppresses unwanted movement.
 gpi > va | Pallidothalamic tract | Latin pallidus + Greek thalamos | Tonic GABAergic inhibition of the thalamus (lenticular fasciculus and ansa lenticularis).
@@ -82,10 +82,10 @@ locus_coeruleus > cerebral_cortex | Noradrenergic projection | Latin 'blue place
 dorsal_raphe_nucleus > cerebral_cortex | Serotonergic projection | Greek raphe 'seam' | Modulates mood, sleep and impulse control.
 nucleus_basalis > cerebral_cortex | Cholinergic basal forebrain projection | Greek cholé 'bile' (acetylcholine) | Supports attention and memory; degenerates in Alzheimer's disease.
 septal_nuclei > hippocampal_formation | Septohippocampal pathway | Latin septum 'partition' | Cholinergic and GABAergic input that paces hippocampal theta rhythm.
-tuberomammillary_nucleus > cerebral_cortex | Histaminergic projection | Greek histos 'tissue' | Promotes wakefulness.
+tuberomammillary_nucleus > cerebral_cortex | Histaminergic projection | Greek histos 'tissue' | The brain's only histamine neurons project widely to the cortex and fire during waking; older antihistamines that block H1 receptors therefore cause drowsiness.
 lateral_hypothalamic_area > cerebral_cortex | Orexinergic projection | Greek orexis 'appetite' | Stabilises wakefulness; loss causes narcolepsy with cataplexy.
 reticular_formation > intralaminar_nuclei | Ascending reticular activating system | Latin reticulum 'little net' | Keeps the cortex awake through the thalamus.
-pedunculopontine_nucleus > thalamus | Cholinergic brainstem-to-thalamus projection | Latin pedunculus + pons | Supports arousal and REM sleep.
+pedunculopontine_nucleus > thalamus | Cholinergic brainstem-to-thalamus projection | Latin pedunculus + pons | Cholinergic neurons of the pedunculopontine nucleus excite thalamic relay neurons; active in waking and REM sleep, they help produce the alert, desynchronised EEG.
 intralaminar_nuclei > cerebral_cortex | Intralaminar thalamocortical projection | Latin intra + lamina | Diffuse arousal and attention signal to the cortex.
 thalamus > cerebral_cortex | Thalamocortical radiations | Greek thalamos + Latin cortex | Project thalamic relay signals to the cortex.
 cerebral_cortex > thalamus | Corticothalamic projection | Latin cortex + Greek thalamos | Layer VI feedback that regulates thalamic transmission.
@@ -94,17 +94,17 @@ cerebral_cortex > thalamus | Corticothalamic projection | Latin cortex + Greek t
 retinal_ganglion_cells > lgn | Retinogeniculate pathway | Latin rete + geniculatus | Optic nerve, chiasm and optic tract carry vision to the lateral geniculate nucleus.
 lgn > primary_visual_cortex | Optic radiation (geniculocalcarine tract) | Latin radiatio 'beaming out' | Passes through the retrolenticular internal capsule to V1; a lesion causes a field defect.
 primary_visual_cortex > visual_area_v2 | Striate-extrastriate projection | Latin striatus 'striped' | Passes visual features on to higher visual areas.
-retinal_ganglion_cells > superior_colliculus | Retinotectal pathway | Latin rete + tectum | Visual orienting of eyes and head.
+retinal_ganglion_cells > superior_colliculus | Retinotectal pathway | Latin rete + tectum | Some optic fibres bypass the lateral geniculate nucleus and end in the superior colliculus, which turns eyes and head reflexly toward sudden movement or light.
 retinal_ganglion_cells > pretectal_area | Retinopretectal pathway | Latin rete + prae + tectum | Afferent limb of the pupillary light reflex.
 pretectal_area > edinger_westphal_nucleus | Pretectal-Edinger-Westphal connection | Latin prae + tectum | Bilateral connection that makes both pupils constrict to light in one eye.
 edinger_westphal_nucleus > ciliary_ganglion | Parasympathetic fibres of the oculomotor nerve | Greek para + sympatheia | Efferent limb of the light reflex; constricts the pupil and accommodates the lens.
 retinal_ganglion_cells > suprachiasmatic_nucleus | Retinohypothalamic tract | Latin rete + Greek hypo + thalamos | Light signal that sets the circadian clock.
 suprachiasmatic_nucleus > pineal_gland | Circadian pathway to the pineal gland | Latin circa 'around' + dies 'day' | Multisynaptic route via hypothalamus, spinal cord and superior cervical ganglion; dark switches on melatonin release.
 superior_cervical_ganglion > pineal_gland | Sympathetic innervation of the pineal gland | Greek sympatheia | Noradrenaline at night drives melatonin synthesis.
-frontal_eye_field > superior_colliculus | Frontotectal pathway | Latin frons + tectum | Voluntary saccades.
+frontal_eye_field > superior_colliculus | Frontotectal pathway | Latin frons + tectum | The frontal eye field drives the superior colliculus (and brainstem gaze centres) to make voluntary saccades, quick eye movements to a chosen target.
 abducens_nucleus > oculomotor_nucleus | Medial longitudinal fasciculus (conjugate gaze) | Latin fasciculus | Coordinates the two eyes during horizontal gaze.
 vestibular_nuclei > abducens_nucleus | Vestibulo-ocular reflex pathway | Latin vestibulum + oculus | Moves the eyes opposite to head rotation to keep the image still.
-visual_area_v4 > inferior_temporal_gyrus | Ventral visual stream ('what') | Latin ventralis | Object, face and colour recognition.
+visual_area_v4 > inferior_temporal_gyrus | Ventral visual stream ('what') | Latin ventralis | Colour and shape information from V4 flows to the inferior temporal cortex, where neurons respond to whole objects and faces; damage causes visual agnosia.
 visual_area_v5 > superior_parietal_lobule | Dorsal visual stream ('where/how') | Latin dorsalis | Motion and spatial processing for guiding movement.
 
 # --- Auditory and vestibular pathways
@@ -112,7 +112,7 @@ inner_hair_cells > spiral_ganglion | Cochlear afferent synapses | Greek kochlias
 spiral_ganglion > cochlear_nuclei | Cochlear nerve fibres | Greek kochlias 'snail' | Carry the auditory signal into the brainstem.
 cochlear_nuclei > superior_olivary_complex | Trapezoid body | Greek trapezion 'small table' | Crossing fibres for binaural comparison and sound localisation.
 superior_olivary_complex > inferior_colliculus | Lateral lemniscus | Greek lemniskos 'ribbon' | Auditory pathway through the brainstem to the midbrain.
-inferior_colliculus > mgn | Brachium of the inferior colliculus | Latin brachium 'arm' | Relays hearing to the thalamus.
+inferior_colliculus > mgn | Brachium of the inferior colliculus | Latin brachium 'arm' | Auditory signals, already compared between the two ears in the brainstem, pass through the brachium to the medial geniculate nucleus and on to the auditory cortex.
 mgn > primary_auditory_cortex | Auditory radiation | Latin radiatio | Passes through the sublenticular internal capsule to Heschl's gyrus.
 vestibular_ganglion > vestibular_nuclei | Vestibular nerve fibres | Latin vestibulum | Carry head position and motion into the brainstem.
 
@@ -120,7 +120,7 @@ vestibular_ganglion > vestibular_nuclei | Vestibular nerve fibres | Latin vestib
 olfactory_epithelium > olfactory_bulb | Olfactory nerve fibres (CN I) | Latin olfacere 'to smell' | Receptor axons pass through the cribriform plate to the bulb.
 olfactory_bulb > piriform_cortex | Lateral olfactory tract | Latin olfacere + tractus | Direct route to the primary olfactory cortex, without thalamic relay.
 piriform_cortex > mediodorsal_nucleus | Olfactory thalamic relay | Latin pirum 'pear' | Passes smell on for conscious perception.
-mediodorsal_nucleus > orbitofrontal_cortex | Mediodorsal-orbitofrontal projection | Latin medialis + dorsalis | Conscious smell and flavour evaluation.
+mediodorsal_nucleus > orbitofrontal_cortex | Mediodorsal-orbitofrontal projection | Latin medialis + dorsalis | One route by which smell reaches awareness: relayed through the mediodorsal nucleus to the orbitofrontal cortex, odour joins taste as flavour and is judged pleasant or not.
 
 # --- Language and association pathways
 wernickes_area > brocas_area | Arcuate fasciculus | Latin arcuatus 'bow-shaped' | Links language comprehension and production; a lesion causes conduction aphasia.
@@ -128,20 +128,20 @@ temporal_pole > orbitofrontal_cortex | Uncinate fasciculus | Latin uncinatus 'ho
 frontal_lobe > parietal_lobe | Superior longitudinal fasciculus | Latin longitudinalis | Links frontal and parietal cortex; attention and language.
 frontal_lobe > occipital_lobe | Inferior fronto-occipital fasciculus | Latin frons + occiput | Long association bundle for visual and semantic processing.
 occipital_lobe > temporal_lobe | Inferior longitudinal fasciculus | Latin longitudinalis | Carries visual information to temporal cortex for recognition.
-mediodorsal_nucleus > prefrontal_cortex | Mediodorsal-prefrontal projection | Latin medialis + dorsalis | Memory, emotion and executive function.
+mediodorsal_nucleus > prefrontal_cortex | Mediodorsal-prefrontal projection | Latin medialis + dorsalis | Reciprocal loop between the mediodorsal nucleus and prefrontal cortex, also carrying amygdala input; it supports working memory, planning and emotional behaviour.
 
 # --- Limbic circuits
 hippocampal_formation > mammillary_bodies | Postcommissural fornix | Latin fornix 'arch' | Main hippocampal output; the first stage of the Papez circuit.
 mammillary_bodies > anterior_thalamic_nucleus | Mammillothalamic tract (of Vicq d'Azyr) | Latin mamilla + Greek thalamos; Felix Vicq d'Azyr | Second stage of the Papez circuit; lesions impair memory.
-anterior_thalamic_nucleus > cingulate_gyrus | Anterior thalamic radiation | Latin cingulum 'girdle' | Third stage of the Papez circuit.
+anterior_thalamic_nucleus > cingulate_gyrus | Anterior thalamic radiation | Latin cingulum 'girdle' | Third stage of the Papez circuit (hippocampus, mammillary body, anterior thalamus, cingulate gyrus, back to the hippocampus), important for memory and emotion.
 cingulate_gyrus > parahippocampal_gyrus | Cingulum bundle | Latin cingulum 'girdle' | Closes the Papez circuit back to the hippocampus.
 entorhinal_cortex > dentate_gyrus | Perforant pathway | Latin perforare 'to pierce' | Main input to the hippocampus; fibres pierce the subiculum.
 dentate_gyrus > ca3 | Mossy fibres | Latin muscosus 'mossy' | Granule cell axons with large synaptic boutons that excite CA3.
 ca3 > ca1 | Schaffer collaterals | Karoly Schaffer, Hungarian neurologist (1864-1939) | Excite CA1; classic site of long-term potentiation.
 ca1 > subiculum | CA1-subiculum projection | Latin subiculum | Passes processed information to the main output structure.
 subiculum > entorhinal_cortex | Hippocampal return projection | Latin subiculum | Sends hippocampal output back to the cortex.
-habenula > interpeduncular_nucleus | Fasciculus retroflexus | Latin fasciculus + retroflexus 'bent back' | Habenular output to the midbrain.
-septal_nuclei > habenula | Stria medullaris | Latin stria 'furrow' + medulla | Carries limbic input to the habenula.
+habenula > interpeduncular_nucleus | Fasciculus retroflexus | Latin fasciculus + retroflexus 'bent back' | The habenula sends its output down the fasciculus retroflexus to the interpeduncular nucleus; this pathway signals aversion and is involved in nicotine withdrawal.
+septal_nuclei > habenula | Stria medullaris | Latin stria 'furrow' + medulla | Fibres from the septal nuclei and other forebrain areas run along the medial edge of the thalamus to the habenula, linking the limbic system to the midbrain.
 basolateral_amygdala > central_amygdala | Intra-amygdaloid projection | Latin basis + lateralis | Passes learned threat associations to the output nucleus.
 central_amygdala > periaqueductal_gray | Amygdala-PAG fear output | Latin aquaeductus | Triggers freezing and defensive behaviour.
 amygdala > hypothalamus | Stria terminalis and ventral amygdalofugal pathway | Latin stria + terminus | Link emotion to autonomic and endocrine responses.
@@ -157,20 +157,20 @@ median_eminence > anterior_pituitary | Hypophyseal portal system | Greek hypophy
 # --- Autonomic pathways
 lateral_horn > sympathetic_trunk | Preganglionic sympathetic outflow | Greek pre + ganglion | Cholinergic fibres leave through the ventral root and white rami (T1-L2).
 lateral_horn > greater_splanchnic_nerve | Preganglionic fibres to the greater splanchnic nerve | Greek splanchna | Pass through the trunk without synapsing (T5-T9).
-lateral_horn > lesser_splanchnic_nerve | Preganglionic fibres to the lesser splanchnic nerve | Greek splanchna | T10-T11.
-lateral_horn > least_splanchnic_nerve | Preganglionic fibres to the least splanchnic nerve | Greek splanchna | T12.
-lateral_horn > lumbar_splanchnic_nerves | Preganglionic fibres to the lumbar splanchnic nerves | Greek splanchna | L1-L2.
+lateral_horn > lesser_splanchnic_nerve | Preganglionic fibres to the lesser splanchnic nerve | Greek splanchna | Preganglionic fibres from segments T10 and T11 pass through the sympathetic chain without synapsing and form the lesser splanchnic nerve.
+lateral_horn > least_splanchnic_nerve | Preganglionic fibres to the least splanchnic nerve | Greek splanchna | Preganglionic fibres from segment T12 pass through the sympathetic chain without synapsing and form the least splanchnic nerve to the renal plexus.
+lateral_horn > lumbar_splanchnic_nerves | Preganglionic fibres to the lumbar splanchnic nerves | Greek splanchna | Preganglionic fibres from L1 and L2 pass through the lumbar sympathetic chain without synapsing and leave it as the lumbar splanchnic nerves.
 greater_splanchnic_nerve > celiac_ganglion | Greater splanchnic synapse | Greek koilia 'belly' | Synapse onto postganglionic neurons for the foregut.
-lesser_splanchnic_nerve > superior_mesenteric_ganglion | Lesser splanchnic synapse | Greek mesenterion | Synapse for the midgut.
-least_splanchnic_nerve > aorticorenal_ganglion | Least splanchnic synapse | Latin aorta + ren | Synapse for the kidney.
-lumbar_splanchnic_nerves > inferior_mesenteric_ganglion | Lumbar splanchnic synapse | Greek mesenterion | Synapse for hindgut and pelvic organs.
+lesser_splanchnic_nerve > superior_mesenteric_ganglion | Lesser splanchnic synapse | Greek mesenterion | Synapse in the superior mesenteric ganglion; postganglionic fibres follow the superior mesenteric artery to the midgut (small intestine to proximal transverse colon).
+least_splanchnic_nerve > aorticorenal_ganglion | Least splanchnic synapse | Latin aorta + ren | Synapse in the aorticorenal ganglion; postganglionic fibres reach the kidney via the renal plexus, narrowing its vessels and raising renin release.
+lumbar_splanchnic_nerves > inferior_mesenteric_ganglion | Lumbar splanchnic synapse | Greek mesenterion | Synapse in the inferior mesenteric ganglion and hypogastric plexus; postganglionic fibres supply the hindgut, bladder and genital organs (for example ejaculation).
 greater_splanchnic_nerve > adrenal_medulla | Splanchnic input to the adrenal medulla | Greek splanchna | Preganglionic fibres that stimulate adrenaline release directly.
-stellate_ganglion > cardiac_plexus | Sympathetic cardiac nerves | Greek kardia 'heart' | Increase heart rate and contractility.
-cn10 > cardiac_plexus | Vagal cardiac branches | Latin vagus 'wandering' | Slow the heart rate.
+stellate_ganglion > cardiac_plexus | Sympathetic cardiac nerves | Greek kardia 'heart' | Sympathetic cardiac nerves from the cervical and upper thoracic ganglia, including the stellate, reach the cardiac plexus and raise heart rate, conduction speed and force.
+cn10 > cardiac_plexus | Vagal cardiac branches | Latin vagus 'wandering' | Vagal cardiac branches synapse in small ganglia on the heart and slow the rate and AV conduction; the right vagus acts mainly on the SA node, the left on the AV node.
 cn10 > terminal_ganglia | Vagal preganglionic fibres | Latin vagus | Cholinergic fibres to ganglia in the walls of thoracic and abdominal organs.
 nucleus_solitarius > dorsal_motor_nucleus_vagus | Baroreceptor reflex pathway | Greek baros 'weight' + Latin recipere | Rising blood pressure increases vagal outflow and lowers heart rate.
 nucleus_solitarius > nucleus_ambiguus | Cardiac vagal baroreflex pathway | Latin solitarius 'alone' | Cardio-inhibitory vagal neurons slow the heart.
-carotid_sinus > carotid_sinus_nerve | Baroreceptor afferent fibres | Greek baros 'weight' | Signal blood pressure to the brainstem.
+carotid_sinus > carotid_sinus_nerve | Baroreceptor afferent fibres | Greek baros 'weight' | Stretch receptors in the carotid sinus fire faster as pressure rises; the nerve carries this via the glossopharyngeal nerve to the solitary nucleus (baroreflex).
 carotid_body > carotid_sinus_nerve | Chemoreceptor afferent fibres | Greek chemeia | Signal low oxygen and high carbon dioxide.
 carotid_sinus_nerve > nucleus_solitarius | Glossopharyngeal afferent input | Greek glossa + pharynx | First central relay of the baroreceptor reflex.
 dorsal_motor_nucleus_vagus > cn10 | Visceral efferent fibres of the vagus | Latin efferre 'to carry out' | Parasympathetic outflow to heart, lungs and gut.
@@ -180,10 +180,10 @@ sacral_parasympathetic_nucleus > pelvic_splanchnic_nerves | Sacral parasympathet
 oculomotor_nucleus > cn3 | Efferent fibres of CN III | Latin efferre 'to carry out' | Somatic motor fibres to extraocular muscles.
 trochlear_nucleus > cn4 | Efferent fibres of CN IV | Latin efferre | Cross and exit dorsally to the superior oblique.
 trigeminal_motor_nucleus > cn5_v3 | Efferent fibres of the mandibular nerve | Latin efferre | Motor supply of the muscles of mastication.
-abducens_nucleus > cn6 | Efferent fibres of CN VI | Latin efferre | Motor supply of the lateral rectus.
+abducens_nucleus > cn6 | Efferent fibres of CN VI | Latin efferre | Motor neurons in the pons send axons as the abducens nerve to the lateral rectus, which turns the eye outward; a lesion causes double vision looking to that side.
 facial_motor_nucleus > cn7 | Efferent fibres of CN VII | Latin efferre | Motor supply of muscles of facial expression.
-superior_salivatory_nucleus > greater_petrosal_nerve | Parasympathetic fibres to lacrimal and nasal glands | Greek para + sympatheia | Tear and nasal secretion.
-superior_salivatory_nucleus > chorda_tympani | Parasympathetic fibres to salivary glands | Greek para + sympatheia | Submandibular and sublingual secretion.
+superior_salivatory_nucleus > greater_petrosal_nerve | Parasympathetic fibres to lacrimal and nasal glands | Greek para + sympatheia | Preganglionic fibres leave with the facial nerve as the greater petrosal nerve and synapse in the pterygopalatine ganglion, which drives the lacrimal and nasal glands.
+superior_salivatory_nucleus > chorda_tympani | Parasympathetic fibres to salivary glands | Greek para + sympatheia | Preganglionic fibres run in the chorda tympani and lingual nerve to the submandibular ganglion, which drives the submandibular and sublingual salivary glands.
 inferior_salivatory_nucleus > tympanic_nerve | Parasympathetic fibres to the parotid gland | Greek para + sympatheia | Parotid secretion via the lesser petrosal nerve and otic ganglion.
-hypoglossal_nucleus > cn12 | Efferent fibres of CN XII | Latin efferre | Motor supply of the tongue.
-nucleus_ambiguus > cn10 | Branchial motor fibres of the vagus | Greek branchia 'gills' | Motor supply of pharynx and larynx.
+hypoglossal_nucleus > cn12 | Efferent fibres of CN XII | Latin efferre | Motor neurons in the medulla supply all tongue muscles except palatoglossus; after a nerve lesion the protruded tongue deviates toward the weak side.
+nucleus_ambiguus > cn10 | Branchial motor fibres of the vagus | Greek branchia 'gills' | Motor neurons of the nucleus ambiguus supply the muscles of the soft palate, pharynx and larynx for swallowing and speech; damage causes hoarseness and dysphagia.

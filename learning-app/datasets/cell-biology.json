@@ -2799,7 +2799,7 @@
    "to": "phagolysosome",
    "name": "Digestion of engulfed particles",
    "etymology": "Latin digerere",
-   "function": "Phagosomes fuse with lysosomes.",
+   "function": "The phagosome around an engulfed particle fuses with lysosomes; acid hydrolases and, in immune cells, reactive oxygen species then digest and kill the contents.",
    "images": []
   },
   {
@@ -2898,7 +2898,7 @@
    "to": "sodium_potassium_pump",
    "name": "Energy supply for the pump",
    "etymology": "Greek energeia",
-   "function": "ATP hydrolysis drives the Na+/K+ pump.",
+   "function": "Each ATP split moves 3 Na+ out and 2 K+ in; this keeps the gradients for nerve signals and cotransport and uses a large share of the cell's energy.",
    "images": []
   },
   {
@@ -2907,7 +2907,7 @@
    "to": "calcium_pump",
    "name": "Energy supply for calcium clearance",
    "etymology": "Latin calx",
-   "function": "ATP drives SERCA and PMCA.",
+   "function": "ATP powers SERCA (back into the ER) and PMCA (out of the cell), keeping cytosolic calcium about 10,000 times lower than outside; this also lets muscle relax.",
    "images": []
   },
   {
@@ -2997,7 +2997,7 @@
    "to": "adenylyl_cyclase",
    "name": "Stimulation",
    "etymology": "Latin stimulus",
-   "function": "Gs-alpha switches on adenylyl cyclase.",
+   "function": "An activated receptor makes Gs-alpha swap GDP for GTP and switch on adenylyl cyclase until the GTP is split; cholera toxin keeps Gs permanently on.",
    "images": []
   },
   {
@@ -3006,7 +3006,7 @@
    "to": "adenylyl_cyclase",
    "name": "Inhibition",
    "etymology": "Latin inhibere",
-   "function": "Gi-alpha switches off adenylyl cyclase.",
+   "function": "Gi-alpha inhibits adenylyl cyclase so cAMP falls; its beta-gamma part can open potassium channels, as in the heart. Pertussis toxin blocks Gi.",
    "images": []
   },
   {
@@ -3015,7 +3015,7 @@
    "to": "camp",
    "name": "cAMP synthesis",
    "etymology": "Greek synthesis",
-   "function": "The enzyme makes cAMP from ATP.",
+   "function": "Adenylyl cyclase in the plasma membrane turns ATP into cyclic AMP; phosphodiesterases break it down again, so the signal stays short.",
    "images": []
   },
   {
@@ -3033,7 +3033,7 @@
    "to": "plc",
    "name": "Activating phospholipase C",
    "etymology": "Latin activus",
-   "function": "Gq-alpha switches on PLC-beta.",
+   "function": "Receptors such as alpha-1 adrenergic and M3 muscarinic activate Gq; its GTP-bound alpha subunit switches on phospholipase C-beta in the membrane.",
    "images": []
   },
   {
@@ -3042,7 +3042,7 @@
    "to": "ip3",
    "name": "PIP2 cleavage to IP3",
    "etymology": "Latin cleave",
-   "function": "PLC splits PIP2 into IP3 and DAG.",
+   "function": "Phospholipase C splits the membrane lipid PIP2; the soluble head, IP3, opens IP3 receptor channels in the endoplasmic reticulum and calcium floods the cytosol.",
    "images": []
   },
   {
@@ -3051,7 +3051,7 @@
    "to": "dag",
    "name": "PIP2 cleavage to DAG",
    "etymology": "Old English cleofan",
-   "function": "The other product of PIP2 splitting.",
+   "function": "The other product of PIP2 splitting is diacylglycerol, which stays in the membrane and, together with calcium, activates protein kinase C.",
    "images": []
   },
   {
@@ -3087,7 +3087,7 @@
    "to": "pkc",
    "name": "Activating protein kinase C",
    "etymology": "Latin activus",
-   "function": "DAG and Ca2+ recruit and activate PKC.",
+   "function": "PKC moves to the membrane when calcium rises and is fully activated by DAG there, then phosphorylates its targets; tumour-promoting phorbol esters mimic DAG.",
    "images": []
   },
   {
@@ -3186,7 +3186,7 @@
    "to": "collagen",
    "name": "Binding collagen",
    "etymology": "Greek kolla",
-   "function": "Some integrins bind collagen.",
+   "function": "Integrins such as alpha2-beta1 bind collagen and link the matrix to the actin cytoskeleton; platelets use it to stick to collagen exposed in a wound.",
    "images": []
   },
   {
@@ -3285,7 +3285,7 @@
    "to": "translation",
    "name": "Message read by ribosomes",
    "etymology": "Latin legere",
-   "function": "The ribosome reads the mRNA codons.",
+   "function": "Ribosomes read the mRNA from 5' to 3' in codons, starting at AUG; tRNAs bring the matching amino acids until a stop codon ends the protein.",
    "images": []
   },
   {
@@ -3348,7 +3348,7 @@
    "to": "nucleosome",
    "name": "DNA wraps histones",
    "etymology": "Old English wrappian",
-   "function": "DNA winds around the histone octamer.",
+   "function": "About 147 base pairs of DNA wrap almost twice around an octamer of histones (two each of H2A, H2B, H3, H4); histone H1 binds the linker DNA.",
    "images": []
   },
   {
@@ -3375,7 +3375,7 @@
    "to": "cdk",
    "name": "Activating Cdk",
    "etymology": "Latin activus",
-   "function": "Cyclin binding turns on the kinase.",
+   "function": "Cdks are inactive alone; binding their cyclin (plus an activating phosphate) switches them on. Cyclins rise and fall in waves, so each Cdk acts in its own phase.",
    "images": []
   },
   {
@@ -3384,7 +3384,7 @@
    "to": "rb_protein",
    "name": "Phosphorylating Rb",
    "etymology": "Greek phos",
-   "function": "Cdk4/6 phosphorylate Rb, releasing E2F.",
+   "function": "Cyclin D-Cdk4/6 and then cyclin E-Cdk2 phosphorylate Rb, which releases E2F; E2F switches on replication genes and the cell passes the restriction point.",
    "images": []
   },
   {
@@ -3402,7 +3402,7 @@
    "to": "cdk",
    "name": "Stopping the cycle after damage",
    "etymology": "Old English stoppian",
-   "function": "p53 induces p21, which inhibits Cdks.",
+   "function": "DNA damage stabilises p53, which switches on p21; p21 blocks cyclin-Cdk complexes and holds the cell in G1 for repair, or apoptosis follows.",
    "images": []
   },
   {
@@ -3420,7 +3420,7 @@
    "to": "cyclin",
    "name": "Growth signals drive the cycle",
    "etymology": "Greek kyklos",
-   "function": "MAPK signals switch on cyclin D.",
+   "function": "Growth factor signals through the Ras-MAPK pathway switch on the cyclin D gene, linking signals from outside to entry into the cell cycle.",
    "images": []
   },
   {
@@ -3546,7 +3546,7 @@
    "to": "reactive_oxygen_species",
    "name": "Detoxification",
    "etymology": "Latin toxicum",
-   "function": "Catalase removes hydrogen peroxide.",
+   "function": "Catalase, mainly in peroxisomes, splits hydrogen peroxide into water and oxygen very fast, protecting the cell from oxidative damage.",
    "images": []
   },
   {
@@ -3555,7 +3555,7 @@
    "to": "chaperone_bip",
    "name": "Raising chaperones",
    "etymology": "Latin attollere",
-   "function": "ER stress increases BiP production.",
+   "function": "When unfolded proteins pile up in the ER, the unfolded protein response (IRE1, PERK, ATF6) raises BiP and other chaperones to help proteins fold.",
    "images": []
   },
   {
@@ -3582,7 +3582,7 @@
    "to": "microtubule",
    "name": "Walking toward the minus end",
    "etymology": "Greek dynamis",
-   "function": "Dynein carries cargo toward the centre.",
+   "function": "Dynein uses ATP to walk toward the minus end of microtubules, usually toward the cell centre; it carries cargo back to the cell body in axons and positions the spindle.",
    "images": []
   },
   {
@@ -3591,7 +3591,7 @@
    "to": "actin",
    "name": "Sliding on filaments",
    "etymology": "Old English slidan",
-   "function": "Myosin heads pull on actin to contract.",
+   "function": "Myosin heads bind actin, pull in a power stroke as phosphate and ADP leave, and let go when new ATP binds; repeated cycles slide the filaments and shorten muscle.",
    "images": []
   },
   {
