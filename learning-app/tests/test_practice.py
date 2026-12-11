@@ -29,7 +29,7 @@ with sync_playwright() as pw:
     check('name-to-description question exists with 3 distinct wrong answers',rv and all(len(q['w'])==3 and q['correct'] not in q['w'] and 'Retina' in q['q'] for q in rv),rv[:1])
     # menu
     pg.click('#bMenu'); pg.click('[data-m=practice]'); pg.wait_for_selector('[data-pg=start-match]')
-    check('practice page opens with two games',pg.locator('[data-pg^=start]').count()==2)
+    check('practice page opens with three games',pg.locator('[data-pg^=start]').count()==3)
     pg.click('[data-pg=start-match]'); pg.wait_for_selector('[data-pg=m]')
     check('match: 5 pairs shown as names and descriptions',pg.locator('[data-pg=m][data-side=l]').count()==5 and pg.locator('[data-pg=m][data-side=r]').count()==5)
     check('descriptions do not contain the name of the structure',all('Retina' not in t for t in pg.locator('[data-side=r]').all_inner_texts()))
