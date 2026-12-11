@@ -17,23 +17,15 @@ Stand: 2026-12-11.
 1. **Lern-App** in `learning-app/` — **hat Vorrang**. Handy-App für Anatomie und Physiologie, Nachfolger von PhysioApp 4 (`PhysioApp4_original.html`, unverändert, nur Referenz).
 2. **Wissensdatenbank** (Knowledge Graph 2.0: Aussagen mit Quellen) — pausiert. Dateien: `schemas/`, `data/`, `tools/`, `tests/`, `docs/`, `Knowledge_Graph_2_Starter*`, Notebook (Archiv). Siehe Archiv `docs/archiv/MASTERPLAN_wissensdatenbank_1-31.md` und `learning-app/REVIEW.md` Abschnitt 10.
 
-3. **Pokémon Garden** in `pokemon-garden/` — altes Kinderspiel (eine Datei `index.html`, offline, iPad-Touch), unabhängig von den anderen beiden; Test über `window.PG`. **Abgelöst** durch **Harfimon** (3D-Lernspiel für das arabische Alphabet, three.js + esbuild) im eigenen Repository `HolgerBuick/Pokemonlabyrint` (dortige `README.md`; Test über `window.HM`, URL-Zusätze `?mute&nosw`). Holger muss dort einmal GitHub Pages einschalten (Settings › Pages › main / root); die Pages-API ist aus der Arbeitsumgebung gesperrt.
+Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Repository `HolgerBuick/Pokemonlabyrint` umgezogen und gehört nicht mehr hierher. Dort ist es seit 2026-12-11 durch **Harfimon** ersetzt (3D-Lernspiel für das arabische Alphabet; Beschreibung in der dortigen `README.md`).
 
-## 3. Lern-App: Aufbau
+## 3. Lern-App: Aufbau (Kurzfassung)
 
-- **Eine einzige Datei `learning-app/index.html`** (Vanilla JS, kein Build-Schritt, offline lauffähig). Globaler Zustand: `data, N, E, kids, selId, selE, curTitle, lib, prog, cs`. `html[data-ready]` wird gesetzt, wenn der Start fertig ist (Tests warten darauf).
-- **Kein eingebauter Datensatz.** Datensätze sind JSON-Dateien in `learning-app/datasets/`; sie kommen über ☰ → „Import dataset“ oder „Dataset catalog“ (`datasets/index.json`) in die Bibliothek (`importTexts`, `addDataset`, `openCatalog`). Gleicher Titel: Ersetzen (Sicherungskopie „<Titel> (backup <Datum>)“ mit Fortschritt), beide behalten oder überspringen. Was auf dem Handy liegt, gehört dem Nutzer: **keine automatische Zusammenführung** mit neuen Versionen.
-- **Speicher:** IndexedDB `wg_main`/Store `kv` mit den Schlüsseln `g:<Titel>`, `prog`, `last`, `lastExport`, `firstUse`, `migrated`, `srs`, `hist`, `instHint`; Bilder in IndexedDB `wg_images`. Fällt IndexedDB aus, nutzt die App localStorage mit Warnband; Schreibfehler zeigen das rote Band `#warn`. Einstellungen im localStorage: `wg_lmode`, `wg_imgsrc`, `wg_theme`.
-- **Fortschritt** je Titel: `prog[title]={cards:{'n:<id>'|'e:<id>':{st,step,ivl,ease,lapses,due,seen,b}}, quiz:{right,total}, day:{k,n,r,xn}, study:{ids}}`. Alte Leitner-Einträge rechnet `normCard()` um. Export/Import als `wg-progress`-Datei; beim Zusammenführen gewinnt pro Karte der Eintrag mit mehr `seen`.
-- **PWA (§37):** `manifest.webmanifest`, `icons/`, `sw.js` (nur unter http/https). Neue Version meldet Band `#upd`; ☰ „Check for updates“ / „Reload app files“. **`stamp_sw.py` muss nach jeder Änderung an index.html/Manifest/Symbolen laufen.** Katalogquelle: als Web-Seite die eigene Adresse, als lokale Datei `raw.githubusercontent.com/HolgerBuick/colab-knowledge-graph/main/learning-app/datasets/` (`GH_BASE`). Installationshilfe: Band `#inst` / Dialog `#dInst`.
-- **Heute und Lernsitzung (§40, §54):** Startseite Today (`showToday`, `deckInfo`) mit klickbaren Zählern (`data-lonly`, `data-slist`). Einheitliche Lernsitzung (`showLearn`, `startLearn`, `learnStep`, `learnAnswer`, `gradeCard`, `buildQueue`), höchstens 20 Karten, falsche kommen am Ende wieder. Untere Leiste: Today · Outline · Details · Learn. Quiz (🎲) und Karteikarten (🃏) bleiben eigene Modi.
-- **Spaced Repetition (§42):** Anki-V2-Verfahren in `schedule(card,rating)` (1 Again, 2 Hard, 3 Good, 4 Easy; Lernschritte 1 und 10 Min., Start-Leichtigkeit 250 %). Einstellungen `srs` (`sanitizeSrs`, ☰ „Study settings“, `#dSrs`, §55): Ziel, neue Karten/Tag, Wiederholungen/Tag, Schritte, Voreinstellungen (`data-preset`), Feinwerte im zugeklappten `.adv`. Lerntag beginnt um 4 Uhr (`dayStart`). `FUZZ` lässt sich in Tests abschalten.
-- **Vier Lernarten (`learnMode`, `LMODE_INFO`):** Cards + questions (Standard), Flashcards only, Questions only, **Type the answer** (`learnType`, `typedOk`, `maskName`). Knopf „↶ Undo last answer“ (`snapState`, `undo`, `restoreData`).
-- **Studienliste (§41, §45):** `prog[title].study`, `studySet`, `toggleOne`, `toggleBranch`, Seite „★ My study list“ (`showStudy`), Bereich „My study list“ in Learn/Karten/Quiz (`scopeOptions`, `cardList('list')`: Verbindungen nur, wenn beide Enden gewählt). Auswahlmodus im Baum (`#bSel`), Sternfilter `#bStar`.
-- **Auswahl und Navigation (2026-12-09):** Ein Datensatz ist "geöffnet" (`curTitle`). `switchTo(title)` wechselt ihn ohne die Ansicht zu ändern (`load(d,noSave,keep)`); Today-Karten haben Knöpfe Learn/Browse/Flashcards/Quiz/Practice (`data-deckact`, `DECK_ACT`). Learn, Flashcards, Quiz und Practice haben alle dieselbe Auswahlleiste `scopeBarHtml()` (Datensatz-Auswahl `#sb_ds`, Strukturen-Suchfeld `#sb_t` mit Liste `#sb_l`, ✕ `#sb_x`; Handler delegiert am document; `sbPick` setzt `selId` und Bereich "branch", `rerenderView` zeichnet die aktuelle Seite neu). Titel in der Kopfzeile öffnet die Bibliothek. Verlaufseinträge (`pushView`) tragen den Datensatz (`t`); `restoreView` wechselt bei Zurück auch den Datensatz. Test: `test_navigation.py`.
-- **Detailseiten (§50, §53):** Reihenfolge Titel + „Part of“, Lernknöpfe, Function, Etymology, Bilder, „Consists of“ (`.chips`), Verbindungen (`connRows`: „Leads to →“ / „Comes from ←“), Edit (zugeklappt: `.dsec.ed>summary` anklicken), Quiz. Verbindungsseite mit „Follow the path“ (`pathRows`).
-- **Extras (§53):** Gliederungsfilter (`#tq`, `#tf`), eigene Notiz `note`, Theme Auto/Hell/Dunkel, Verlauf `hist` (Tagesziel, Serie, Kalender), „⏩ Study ahead“. Menü ☰ in Gruppen (`.mh`/`.mg`); Tests klicken `#bCards`, `#bRand`, `#bSel`, `#bStar` und `[data-m=…]` (Menüpunkte nie hinter einem Einklapp-Element verstecken).
-- **Bilder (§43, §44):** `figHtml`, Frage „Which structure is shown in this image?“, Bild-Vorderseite bei Karten. „Suggest images“ fragt parallel `IMG_SRC` ab: `wikidata`, `commons`, `wellcome` (nur offene Lizenzen, Lizenz und Link im `credit`; Openverse wurde entfernt). **Wellcome liefert als `thumbnail.url` eine `info.json`-Adresse; die App baut daraus `…/full/!320,320/0/default.jpg` und `!800,800` (Fix vom 2026-12-09, auf dem Handy noch unbestätigt).** Keine erfundenen Bild-URLs; Pexels/Unsplash/Pixabay bewusst nicht.
+- **Eine einzige Datei `learning-app/index.html`** (Vanilla JS, kein Build, offline). Kein eingebauter Datensatz: JSON in `learning-app/datasets/`, Import über ☰. Was auf dem Handy liegt, gehört dem Nutzer (keine automatische Zusammenführung).
+- Speicher: IndexedDB (`wg_main`, `wg_images`), Fallback localStorage. PWA mit `sw.js`; **`stamp_sw.py` nach jeder Änderung an index.html/Manifest/Symbolen.**
+- Lernen: Today, einheitliche Lernsitzung, Spaced Repetition (Anki V2), Studienliste, Quiz/Karten/Practice, Bilder-Vorschläge.
+- **Stolperfallen (nicht vergessen):** Tests warten auf `html[data-ready]`; Tests klicken `#bCards`, `#bRand`, `#bSel`, `#bStar` und `[data-m=…]`, also Menüpunkte nie hinter einem Einklapp-Element verstecken; `FUZZ` ist in Tests abschaltbar; keine erfundenen Bild-URLs.
+- **Details (Funktionsnamen, Speicherschlüssel, Navigation, Bilderquellen, Tests): `learning-app/ARCHITEKTUR.md` — bei Bedarf gezielt mit `grep` lesen.**
 
 ## 4. Datenmodell und Regeln (wichtig, hier gab es Fehler)
 
@@ -52,7 +44,7 @@ Stand: 2026-12-11.
 ## 6. Befehle
 
 ```
-for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 21 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
+for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 24 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
 python3 learning-app/datasets/build_dataset.py
 python3 learning-app/datasets/build_catalog.py
 python3 learning-app/stamp_sw.py        # nach JEDER Änderung an index.html/Manifest/Symbolen
@@ -70,14 +62,10 @@ python3 tools/validate_knowledge_graph_2.py GRAPH SCHEMA   # Wissensdatenbank
 
 ## 8. Offen / nächste Schritte
 
-1. Holger lernt mit den Datensätzen und meldet Fehler; Bilder (Wellcome, Commons) und die neuen Spiele auf dem Handy bestätigen.
-2. Praxis-Spiele (`showPractice`: „Match pairs“, „Order the path“, ☰ → Practice games) ändern den Kartenplan nicht; mögliche Erweiterung: Ergebnisse in den Verlauf (`hist`) zählen.
-3. Fachliche Prüfung der vier Datensätze gegen ein Lehrbuch (alles aus Fachwissen). Kurze Funktionstexte wurden am 2026-12-09 auf volle Sätze erweitert; Verbindungstexte sind teils noch kurz.
-4. Phase 3: Mehrdatei-Themen mit globalen IDs, Synonyme/Suche, `type` an Kanten. Weitere Themen: Muskeln, Atmung, Verdauung als eigene Quellordner (Muster: `datasets/skeletal/`, Test `test_skeletal.py`).
-5. Android-APK nur falls der Browser-Speicher nicht reicht.
+Siehe `STAND.md` (aktueller Stand und offene Punkte).
 
 ## 9. Start einer neuen Sitzung
 
-1. `git pull`, diese Datei lesen, Tests laufen lassen (Abschnitt 6).
+1. `git pull`, diese Datei und `STAND.md` lesen, Tests laufen lassen (Abschnitt 6).
 2. Holger kurz sagen, was ansteht, und anfangen; nur bei echten Weggabelungen fragen.
-3. Am Ende neue Entscheidungen in `ENTSCHEIDUNGEN.md` ergänzen und diese Datei aktuell halten (keine Chronik mehr führen; Git-Log genügt).
+3. Am Ende neue Entscheidungen in `ENTSCHEIDUNGEN.md` ergänzen und `STAND.md` aktuell halten (keine Chronik mehr führen; Git-Log genügt).

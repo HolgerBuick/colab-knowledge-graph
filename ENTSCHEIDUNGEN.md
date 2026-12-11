@@ -44,10 +44,31 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - **2026-12-09 Neuer Datensatz Skelett:** Verbindungen sind Gelenke (symmetrisch, Richtung nur technisch) und Entwicklungs-/Hormonwege; „Teil von“ steht im Baum. Funktionstexte der anderen Datensätze auf mindestens ein ganzer Satz erweitert, damit Lückentext und Wahr/Falsch brauchbar sind.
 - **2026-12-09 Auswahl- und Navigationslogik vereinheitlicht:** Früher legte nur „Learn“ oder „Browse“ auf Today fest, welcher Datensatz offen ist, und Spiele/Quiz/Karten nutzten einfach den zuletzt offenen. Jetzt: jede Lernseite hat dieselbe Leiste (Datensatz, Struktur, Bereich), Today bietet alle Aktionen je Datensatz, und Zurück stellt Ansicht **und** Datensatz wieder her. Ein Datensatzwechsel aus Today/Lernseiten behält die Ansicht (`keep`), damit Zurück nicht in der Gliederung landet.
 
-## Kinderspiel Harfimon (Repository Pokemonlabyrint)
-- **2026-12-11 Neu begonnen statt Pokémon Garden erweitert** (Holgers Wunsch: arabisches Alphabet, hochwertiges 3D, für 5-Jährige). Eigene Fantasiewesen statt echter Pokémon (keine fremden Marken oder Figuren); jedes Wesen heißt wie ein arabisches Wort mit seinem Anfangsbuchstaben.
-- **three.js mit esbuild zu einer Datei `game.js` gebündelt:** kein Build beim Spielen, läuft auch von `file://`; alle Modelle aus Grundformen im Code, weil fremde 3D-Modelle und Bildquellen aus der Arbeitsumgebung nicht erreichbar und lizenzrechtlich heikel sind.
-- **Sprache über die Sprachausgabe des Geräts** (arabische Stimme bevorzugt), Hilfssprache Deutsch/Englisch/keine. Keine Tonaufnahmen, damit das Spiel klein bleibt und offline läuft.
-- **Bäume vor der Spielfigur werden ganz durchsichtig** (pro Instanz, `updateFade`), nicht nur ein Loch im Bild: Kinder verlieren sonst ihre Figur hinter Palmen.
-- **Scrollbare Tafeln mit 99 % deckendem Hintergrund:** Chromium blendete hinter einer undurchsichtigen, scrollbaren Tafel das WebGL-Bild aus (blaue Fläche); das kann auch Android-Chrome betreffen.
+## Repositories
+- **2026-12-09 Pokémon Garden ausgelagert:** Das Kinderspiel (`pokemon-garden/`) hat mit Lern-App und Wissensdatenbank nichts zu tun und liegt jetzt im eigenen Repository `HolgerBuick/Pokemonlabyrint` (Dateien im Hauptverzeichnis, alle Pfade relativ, daher unverändert lauffähig). Im Verlauf dieses Repositorys bleibt die alte Fassung erhalten (Commit 565ca24).
 
+## Arbeitsweise
+- **2026-12-10 Kurze CLAUDE.md, Details auslagern:** Nach Anthropics Hinweisen zu Kontext und langen Agenten-Aufgaben ist `CLAUDE.md` nur noch die Kurzfassung mit den Stolperfallen; Aufbau-Details stehen in `learning-app/ARCHITEKTUR.md` (gezielt mit `grep`), der Arbeitsstand in `STAND.md`. Spart Tokens in jeder Sitzung, ohne dass Regeln verloren gehen.
+- **2026-12-10 index.html vorerst nicht aufteilen:** Erwogen war `src/` plus Script, das wieder eine einzige `index.html` baut. Bei ~150 KB reicht gezieltes Lesen mit `grep` und Zeilenbereichen. Neu prüfen, wenn die Datei deutlich wächst (etwa über 250 KB) oder viele neue Funktionen anstehen.
+
+## 2026-12-10 · Bilderspeicher: Browser oder eigener Ordner (SD-Karte)
+- Schlüssel eines Bildes ist seine Web-Adresse; eine Datei pro Bild für alle Datensätze. Dadurch keine Vermischung, und ein gelöschter, später wieder importierter Datensatz findet seine Bilder.
+- Ordner statt Browser nur auf Wunsch (nicht Standard): die Erlaubnis muss nach einem Neustart oft neu erteilt werden, und eine entfernte SD-Karte soll die App nicht kaputt machen (Fallback: Bild aus dem Web).
+- Verwaiste Bilder bleiben bewusst liegen, bis „Remove unused images“ sie entfernt. Beim Wechsel Ordner → Browser bleiben Dateien ohne bekannte Adresse im Ordner (Adresse nicht rekonstruierbar); fremde Dateien im Ordner werden nie angefasst.
+
+## 2026-12-10 · Weitere Lernmethoden als Fragefilter
+- Vier neue Methoden (Name the structure, Describe it, Relations, Pictures only) sind nur Filter auf die vorhandenen Fragen und Karten. Der Kartenplan bleibt einer pro Karte, egal wie sie gefragt wird. Karten ohne passende Frage fallen auf die Karteikarte zurück; bei „Pictures only“ und „Describe it“ werden Karten ohne Bild bzw. Funktionstext gar nicht erst aufgenommen.
+- Erwogen, aber nicht gebaut: „Odd one out“ und Reihenfolge-Aufgaben in der Lernsitzung (Reihenfolge gibt es bereits als Spiel unter Practice).
+
+## 2026-12-11 · Gesamt-Review der Lern-App
+- **Gesamtsicherung statt Einzelexporte:** Eine Datei enthält alle Datensätze, den Fortschritt, den Verlauf und die Einstellungen; das ist die Absicherung gegen Handyverlust und Browser-Löschung. Beim Wiederherstellen werden identische Datensätze still übersprungen, geänderte über den bekannten Duplikat-Dialog erfragt (nie stilles Überschreiben, passt zu „was auf dem Handy liegt, gehört dem Nutzer“). Bilder sind nicht in der Sicherung (zu groß); sie kommen über ihre Web-Adresse wieder.
+- **Teilen nur, wo es geht:** Der Menüpunkt „Share backup“ erscheint nur, wenn der Browser Dateien teilen kann (Android-Chrome); sonst bleibt der normale Download.
+- **Erinnerungsband mit Knopf:** Die 14-Tage-Erinnerung hat jetzt „Back up now“, weil ein Hinweis ohne direkten Weg meist ignoriert wird.
+- **Schnellrunde ohne Kartenplan:** wie die anderen Spiele; nur der Bestwert wird gespeichert.
+- **Bereichsfeld zeigt einen Namen nur, wenn diese Struktur der Bereich ist:** Vorher stand dort die zuletzt angetippte Struktur, auch wenn „Whole dataset“ gewählt war, und das wirkte wie ein Filter.
+- **Bild-Fehlermeldung im Hintergrund nur einmal pro Sitzung:** Sie überdeckte andere Meldungen; Wiederholen geht über „Offline images“.
+- **Textgröße über eine CSS-Variable (`--fz`)** statt Browser-Zoom: wirkt nur auf Text, das Layout bleibt handytauglich.
+- **Quiz: nie eine zweite richtige Antwort.** Falsche Antworten dürfen die gefragte Struktur nicht enthalten (sonst wäre „Papillary muscle belongs to Heart“ auch richtig), keinen gleichen Funktions- oder Herkunftstext und kein gleiches Bild haben; bei Verbindungen nicht dasselbe Paar und nicht ein anderes Ziel derselben Verbindung. Anlass: Viele Strukturen teilen eine Herkunftsangabe (rund jede vierte, z. B. „Greek pyramis 'pyramid'“), und die Wahr/Falsch-Frage „X is part of Y“ konnte die übergeordnete Struktur nehmen und die wahre Aussage als falsch werten. Teile der gefragten Struktur (bei Bild- und „leads to“-Fragen nur halb falsch) werden gemieden, solange noch drei andere falsche Antworten übrig sind; in sehr kleinen Datensätzen dürfen sie vorkommen, damit überhaupt eine Frage entsteht. Nähe-Ablenker (Geschwister) bleiben, damit die Fragen fordernd bleiben. Gleiches gilt für „Match pairs“ (keine zwei gleichen Beschreibungen).
+- **Bereichsmenü „Whole dataset“ statt „Whole graph“:** überall sonst heißt es „dataset“.
+- **Keine Leistungsarbeit nötig:** Messung mit 337 Strukturen: Today 6 ms, Gliederung 2 ms, 20 Quizfragen 8 ms.
+- **Verbindungstexte erweitert:** 122 sehr kurze Funktionstexte (unter 40 Zeichen) in Herz-Kreislauf, Nervensystem und Zellbiologie auf 1–2 Sätze mit Lage, Mechanismus und klinischem Bezug gebracht (aus Fachwissen, nicht gegen ein Lehrbuch geprüft). Dazu schwache Herkunftsangaben der EKG-Wellen („Letter“) und der Zellzyklus-Phasen ausformuliert. Handy-Kopien ändern sich nicht von selbst: Katalog → „Get again“.

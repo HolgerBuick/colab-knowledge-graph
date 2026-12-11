@@ -17,7 +17,7 @@ Quelle sind Textdateien in `nervous_system/` (eine Struktur pro Zeile, Einrücku
 python3 learning-app/datasets/build_dataset.py            # prüft und schreibt nervous-system.json
 ```
 
-Der Bauer **bricht ab**, wenn etwas nicht stimmt: doppelte Namen oder IDs, unbekannte Eltern oder Endpunkte, Verbindungen zwischen einer Struktur und ihrem eigenen Teil oder Ganzen, Verbindungen, deren Name nach „enthält / Teil von" klingt, Strukturen ohne Funktion.
+Der Bauer **bricht ab**, wenn etwas nicht stimmt: doppelte Namen oder IDs, unbekannte Eltern oder Endpunkte, Verbindungen zwischen einer Struktur und ihrem eigenen Teil oder Ganzen, Verbindungen, deren Name nach „enthält / Teil von" klingt, Strukturen ohne Funktion. Sehr kurze Funktionstexte (unter 40 Zeichen) meldet er nur als Hinweis („hint“), ohne abzubrechen.
 
 ## Bekannte Grenzen
 

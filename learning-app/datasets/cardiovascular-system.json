@@ -1249,7 +1249,7 @@
    "id": "p_wave",
    "name": "P wave",
    "parent": "ecg_waves",
-   "etymology": "Letter assigned by Willem Einthoven",
+   "etymology": "Letter chosen by Willem Einthoven (1895), who named the ECG waves P, Q, R, S and T",
    "function": "Atrial depolarisation; normally under 120 ms and upright in lead II.",
    "images": []
   },
@@ -1257,7 +1257,7 @@
    "id": "pr_interval",
    "name": "PR interval",
    "parent": "ecg_waves",
-   "etymology": "Letter assignments",
+   "etymology": "Named from the P wave to the R wave (Einthoven's letters)",
    "function": "From the start of atrial depolarisation to the start of ventricular depolarisation; 120 to 200 ms, mostly AV node delay.",
    "images": []
   },
@@ -1265,7 +1265,7 @@
    "id": "qrs_complex",
    "name": "QRS complex",
    "parent": "ecg_waves",
-   "etymology": "Letters assigned by Einthoven",
+   "etymology": "Einthoven's letters Q, R and S for the three spikes of the complex",
    "function": "Ventricular depolarisation; under 120 ms; atrial repolarisation is hidden within it.",
    "images": []
   },
@@ -1273,7 +1273,7 @@
    "id": "st_segment",
    "name": "ST segment",
    "parent": "ecg_waves",
-   "etymology": "Letters",
+   "etymology": "Named from the end of S to the start of T (Einthoven's letters)",
    "function": "Isoelectric period when the ventricles are fully depolarised (the plateau).",
    "images": []
   },
@@ -1281,7 +1281,7 @@
    "id": "t_wave",
    "name": "T wave",
    "parent": "ecg_waves",
-   "etymology": "Letter",
+   "etymology": "Einthoven's letter T, the last of his five waves P to T",
    "function": "Ventricular repolarisation; normally upright because epicardium repolarises first.",
    "images": []
   },
@@ -1289,7 +1289,7 @@
    "id": "qt_interval",
    "name": "QT interval",
    "parent": "ecg_waves",
-   "etymology": "Letters",
+   "etymology": "Named from the start of Q to the end of T (Einthoven's letters)",
    "function": "Total ventricular electrical activity (depolarisation and repolarisation); corrected for heart rate.",
    "images": []
   },
@@ -1297,7 +1297,7 @@
    "id": "u_wave",
    "name": "U wave",
    "parent": "ecg_waves",
-   "etymology": "Letter",
+   "etymology": "U, the letter after T, for a small wave that sometimes follows it",
    "function": "Small wave after the T wave, possibly from the repolarisation of the Purkinje fibres or papillary muscles.",
    "images": []
   },
@@ -3690,7 +3690,7 @@
    "to": "ascending_aorta",
    "name": "Systemic outflow",
    "etymology": "Greek systema",
-   "function": "Blood leaves the heart for the body.",
+   "function": "In systole oxygen-rich blood passes from the left ventricle through the open aortic valve into the ascending aorta; the valve closes in diastole to stop backflow.",
    "images": []
   },
   {
@@ -3708,7 +3708,7 @@
    "to": "tricuspid_valve",
    "name": "Tension on the tricuspid cusps",
    "etymology": "Latin chorda",
-   "function": "Hold the cusps closed in systole.",
+   "function": "Cords from the papillary muscles keep the tricuspid cusps from turning back into the right atrium when the right ventricle contracts, so the valve stays closed.",
    "images": []
   },
   {
@@ -3825,7 +3825,7 @@
    "to": "coronary_sinus",
    "name": "Anterior venous drainage",
    "etymology": "Latin magnus",
-   "function": "Empties into the coronary sinus.",
+   "function": "Runs up the anterior interventricular groove beside the anterior interventricular (LAD) artery, curves left in the coronary groove and continues as the coronary sinus.",
    "images": []
   },
   {
@@ -3834,7 +3834,7 @@
    "to": "coronary_sinus",
    "name": "Posterior venous drainage",
    "etymology": "Latin medius",
-   "function": "Empties into the coronary sinus.",
+   "function": "Runs in the posterior interventricular groove beside the posterior interventricular artery and drains the back of both ventricles into the end of the coronary sinus.",
    "images": []
   },
   {
@@ -3843,7 +3843,7 @@
    "to": "coronary_sinus",
    "name": "Right-sided venous drainage",
    "etymology": "Latin parvus",
-   "function": "Empties into the coronary sinus.",
+   "function": "Follows the right marginal artery and the right coronary groove, draining the right atrium and the right ventricle's margin into the end of the coronary sinus.",
    "images": []
   },
   {
@@ -3852,7 +3852,7 @@
    "to": "sa_node",
    "name": "Pacemaker blood supply",
    "etymology": "Latin sinus",
-   "function": "Supplies the sinoatrial node.",
+   "function": "Usually a branch of the right coronary artery, in about 40% of people of the circumflex; it reaches the SA node near the opening of the superior vena cava.",
    "images": []
   },
   {
@@ -3861,7 +3861,7 @@
    "to": "av_node",
    "name": "AV node blood supply",
    "etymology": "Latin atrium",
-   "function": "Supplies the atrioventricular node.",
+   "function": "Usually comes from the right coronary artery at the crux on the back of the heart, which is why a heart attack of the inferior wall can cause AV block.",
    "images": []
   },
   {
@@ -4158,7 +4158,7 @@
    "to": "reduced_ejection",
    "name": "Cycle: ejection slows",
    "etymology": "Latin reducere",
-   "function": "Ejection slows as pressures equalise.",
+   "function": "After the pressure peak the ventricle starts to relax and outflow slows; blood keeps moving on its momentum until the aortic valve closes. The T wave falls here.",
    "images": []
   },
   {
@@ -4185,7 +4185,7 @@
    "to": "diastasis",
    "name": "Cycle: filling slows",
    "etymology": "Greek diastasis",
-   "function": "Pressures equalise and filling slows.",
+   "function": "When atrial and ventricular pressures have nearly equalised, filling slows to a trickle of venous return; diastasis gets shorter as the heart rate rises.",
    "images": []
   },
   {
@@ -4212,7 +4212,7 @@
    "to": "stroke_volume",
    "name": "Frank-Starling mechanism",
    "etymology": "Latin prae + Old English hlād",
-   "function": "More filling gives a stronger beat.",
+   "function": "More filling stretches the heart muscle fibres to a better actin-myosin overlap and higher calcium sensitivity, so the next beat is stronger and ejects more blood.",
    "images": []
   },
   {
@@ -4347,7 +4347,7 @@
    "to": "aortic_arch",
    "name": "Aortic continuation",
    "etymology": "Latin ascendere",
-   "function": "Blood continues over the arch.",
+   "function": "The ascending aorta rises behind the sternum and becomes the arch at the level of the sternal angle; its only branches are the two coronary arteries.",
    "images": []
   },
   {
@@ -4356,7 +4356,7 @@
    "to": "descending_thoracic_aorta",
    "name": "Aortic continuation",
    "etymology": "Latin arcus",
-   "function": "Blood continues down the chest.",
+   "function": "After giving off the vessels for head and arms, the arch curves back over the left main bronchus and continues as the descending aorta at T4.",
    "images": []
   },
   {
@@ -4365,7 +4365,7 @@
    "to": "abdominal_aorta",
    "name": "Aortic continuation",
    "etymology": "Greek thorax",
-   "function": "Blood crosses the diaphragm.",
+   "function": "The aorta passes behind the diaphragm through the aortic hiatus at T12 and continues as the abdominal aorta on the posterior abdominal wall.",
    "images": []
   },
   {
@@ -4374,7 +4374,7 @@
    "to": "coeliac_trunk",
    "name": "Foregut supply",
    "etymology": "Greek koilia",
-   "function": "Supplies stomach, liver and spleen.",
+   "function": "Short trunk from the front of the aorta at T12; its left gastric, common hepatic and splenic branches supply stomach, liver, gallbladder, pancreas, upper duodenum and spleen.",
    "images": []
   },
   {
@@ -4392,7 +4392,7 @@
    "to": "inferior_mesenteric_artery",
    "name": "Hindgut supply",
    "etymology": "Latin inferior",
-   "function": "Supplies the left colon and rectum.",
+   "function": "Leaves the aorta at L3 and supplies the hindgut: the left third of the transverse colon, the descending and sigmoid colon and the upper rectum.",
    "images": []
   },
   {
@@ -4410,7 +4410,7 @@
    "to": "gonadal_arteries",
    "name": "Gonadal supply",
    "etymology": "Greek gone",
-   "function": "Supplies the testes or ovaries.",
+   "function": "Thin paired arteries from the aorta at about L2; they are long because testes and ovaries develop high on the back wall of the abdomen and later descend.",
    "images": []
   },
   {
@@ -4437,7 +4437,7 @@
    "to": "right_common_carotid",
    "name": "Right head supply",
    "etymology": "Greek karos",
-   "function": "Gives the right carotid artery.",
+   "function": "Behind the right sternoclavicular joint the trunk divides into the right subclavian and right common carotid arteries; the left carotid comes straight from the arch.",
    "images": []
   },
   {
@@ -4464,7 +4464,7 @@
    "to": "brachial_artery",
    "name": "Arm supply",
    "etymology": "Greek brachion",
-   "function": "Continues as the brachial artery.",
+   "function": "At the lower border of teres major the axillary artery becomes the brachial artery, whose pulse at the elbow is used to measure blood pressure.",
    "images": []
   },
   {
@@ -4491,7 +4491,7 @@
    "to": "palmar_arches",
    "name": "Deep palmar supply",
    "etymology": "Latin palma",
-   "function": "Supplies the deep palmar arch.",
+   "function": "The radial artery passes through the anatomical snuffbox and between the first two metacarpals into the palm, where it forms most of the deep palmar arch.",
    "images": []
   },
   {
@@ -4500,7 +4500,7 @@
    "to": "palmar_arches",
    "name": "Superficial palmar supply",
    "etymology": "Latin palma",
-   "function": "Supplies the superficial palmar arch.",
+   "function": "The ulnar artery passes beside the pisiform (Guyon's canal) into the palm and forms most of the superficial palmar arch, which supplies the fingers.",
    "images": []
   },
   {
@@ -4509,7 +4509,7 @@
    "to": "vertebral_artery",
    "name": "Posterior brain supply",
    "etymology": "Latin vertebra",
-   "function": "Gives the vertebral artery.",
+   "function": "First branch of the subclavian; it climbs through the transverse foramina of C6 to C1 and the foramen magnum, then joins its partner to form the basilar artery.",
    "images": []
   },
   {
@@ -4518,7 +4518,7 @@
    "to": "vertebral_artery",
    "name": "Posterior brain supply",
    "etymology": "Latin vertebra",
-   "function": "Gives the vertebral artery.",
+   "function": "The left vertebral artery, first branch of the left subclavian, takes the same route through C6 to C1 and the foramen magnum to the basilar artery.",
    "images": []
   },
   {
@@ -4590,7 +4590,7 @@
    "to": "middle_cerebral",
    "name": "Lateral cerebral supply",
    "etymology": "Latin medius",
-   "function": "Largest terminal branch.",
+   "function": "Largest branch of the internal carotid; it runs in the lateral sulcus and supplies most of the lateral hemisphere, including face and arm areas and language areas.",
    "images": []
   },
   {
@@ -4644,7 +4644,7 @@
    "to": "femoral_artery",
    "name": "Thigh supply",
    "etymology": "Latin femur",
-   "function": "Continues under the inguinal ligament.",
+   "function": "The external iliac artery becomes the femoral artery under the inguinal ligament at the mid-inguinal point, where the femoral pulse is felt.",
    "images": []
   },
   {
@@ -4653,7 +4653,7 @@
    "to": "popliteal_artery",
    "name": "Knee supply",
    "etymology": "Latin poples",
-   "function": "Continues through the adductor hiatus.",
+   "function": "The femoral artery runs through the adductor canal and becomes the popliteal artery after passing through the adductor hiatus behind the knee.",
    "images": []
   },
   {
@@ -4680,7 +4680,7 @@
    "to": "fibular_artery",
    "name": "Lateral leg supply",
    "etymology": "Latin fibula",
-   "function": "Gives the fibular artery.",
+   "function": "Branches off just below the popliteus and runs along the fibula, supplying the lateral and posterior leg muscles and the fibula itself.",
    "images": []
   },
   {
@@ -4689,7 +4689,7 @@
    "to": "dorsalis_pedis",
    "name": "Foot supply",
    "etymology": "Latin dorsum + pes",
-   "function": "Continues onto the top of the foot.",
+   "function": "At the ankle, midway between the malleoli, it continues onto the top of the foot; the dorsalis pedis pulse is felt lateral to the extensor hallucis longus tendon.",
    "images": []
   },
   {
@@ -4716,7 +4716,7 @@
    "to": "arterioles",
    "name": "Distributing to resistance vessels",
    "etymology": "Latin musculus",
-   "function": "Blood enters the resistance vessels.",
+   "function": "Distributing arteries branch into arterioles, whose muscular walls give the most resistance; here blood pressure drops most and organ blood flow is set.",
    "images": []
   },
   {
@@ -4725,7 +4725,7 @@
    "to": "metarterioles",
    "name": "Entry to the capillary bed",
    "etymology": "Greek meta",
-   "function": "Blood moves toward the capillaries.",
+   "function": "Terminal arterioles give off metarterioles, short vessels with scattered smooth muscle that feed the capillary bed or let blood bypass it to the venules.",
    "images": []
   },
   {
@@ -4734,7 +4734,7 @@
    "to": "capillaries",
    "name": "Capillary feed",
    "etymology": "Latin capillaris",
-   "function": "Feeds the true capillaries.",
+   "function": "True capillaries branch off the metarterioles; precapillary sphincters at their entry open and close to control how much blood each part of the bed gets.",
    "images": []
   },
   {
@@ -4833,7 +4833,7 @@
    "to": "subclavian_vein",
    "name": "Superficial neck return",
    "etymology": "Latin jugulum",
-   "function": "Drains into the subclavian vein.",
+   "function": "Crosses the sternocleidomastoid under the skin and ends in the subclavian vein above the clavicle; it swells visibly when venous pressure is high.",
    "images": []
   },
   {
@@ -4842,7 +4842,7 @@
    "to": "azygos_vein",
    "name": "Left chest wall return",
    "etymology": "Greek hemi",
-   "function": "Crosses to the azygos vein.",
+   "function": "The hemiazygos veins drain the left posterior chest wall and cross behind the aorta at about T7 to T9 to join the azygos vein, which ends in the superior vena cava.",
    "images": []
   },
   {
@@ -4860,7 +4860,7 @@
    "to": "brachial_veins",
    "name": "Medial arm return",
    "etymology": "Greek basilikos",
-   "function": "Joins the deep brachial veins.",
+   "function": "The superficial basilic vein runs up the medial arm, pierces the deep fascia at mid-arm and unites with the brachial veins to form the axillary vein.",
    "images": []
   },
   {
@@ -4914,7 +4914,7 @@
    "to": "popliteal_vein",
    "name": "Deep leg return",
    "etymology": "Latin tibia",
-   "function": "Joins the popliteal vein.",
+   "function": "Paired deep veins with the anterior tibial artery drain the front of the leg, pass through the interosseous membrane and join the posterior tibial veins as the popliteal vein.",
    "images": []
   },
   {
@@ -4923,7 +4923,7 @@
    "to": "popliteal_vein",
    "name": "Deep leg return",
    "etymology": "Latin tibia",
-   "function": "Joins the popliteal vein.",
+   "function": "Deep veins of the sole and calf; contracting calf muscles squeeze them (calf muscle pump) and valves keep the blood moving up into the popliteal vein.",
    "images": []
   },
   {
@@ -4932,7 +4932,7 @@
    "to": "femoral_vein",
    "name": "Deep leg return",
    "etymology": "Latin poples",
-   "function": "Continues as the femoral vein.",
+   "function": "The popliteal vein, which also receives the small saphenous vein, passes through the adductor hiatus and becomes the femoral vein.",
    "images": []
   },
   {
@@ -4941,7 +4941,7 @@
    "to": "external_iliac_vein",
    "name": "Leg return",
    "etymology": "Latin femur",
-   "function": "Continues as the external iliac vein.",
+   "function": "After receiving the great saphenous vein in the groin, the femoral vein passes under the inguinal ligament, medial to the artery, as the external iliac vein.",
    "images": []
   },
   {
@@ -4950,7 +4950,7 @@
    "to": "common_iliac_vein",
    "name": "Leg return",
    "etymology": "Latin externus",
-   "function": "Joins the internal iliac vein.",
+   "function": "In front of the sacroiliac joint it unites with the internal iliac vein to form the common iliac vein; both common iliac veins form the inferior vena cava at L5.",
    "images": []
   },
   {
@@ -4959,7 +4959,7 @@
    "to": "common_iliac_vein",
    "name": "Pelvic return",
    "etymology": "Latin internus",
-   "function": "Joins the external iliac vein.",
+   "function": "Collects blood from the pelvic organs, buttock and perineum and joins the external iliac vein in front of the sacroiliac joint to form the common iliac vein.",
    "images": []
   },
   {
@@ -4995,7 +4995,7 @@
    "to": "splenic_vein",
    "name": "Colon portal return",
    "etymology": "Latin inferior",
-   "function": "Drains into the splenic vein.",
+   "function": "Drains the left colon and upper rectum and usually ends in the splenic vein behind the pancreas; the blood then reaches the liver through the portal vein.",
    "images": []
   },
   {
@@ -5040,7 +5040,7 @@
    "to": "lymphatic_vessels",
    "name": "Fat absorption",
    "etymology": "Latin lacteus",
-   "function": "Absorbed fat travels in the lymph.",
+   "function": "Absorbed fats are packed into chylomicrons, too large for blood capillaries; they enter the lacteals and travel as milky chyle in the lymph toward the cisterna chyli.",
    "images": []
   },
   {
@@ -5049,7 +5049,7 @@
    "to": "lymphatic_vessels",
    "name": "Lymph collection",
    "etymology": "Latin lympha",
-   "function": "Fluid flows into collecting vessels.",
+   "function": "Blind-ended lymph capillaries take up excess tissue fluid, proteins and cells through flap-like gaps and pass this lymph into larger vessels with valves.",
    "images": []
   },
   {
@@ -5076,7 +5076,7 @@
    "to": "right_lymphatic_duct",
    "name": "Right upper lymph return",
    "etymology": "Latin ductus",
-   "function": "The right arm and head drain here.",
+   "function": "Lymph from the right side of the head and neck, the right arm and the right chest passes its regional nodes and collects in the short right lymphatic duct.",
    "images": []
   },
   {
@@ -5085,7 +5085,7 @@
    "to": "thoracic_duct",
    "name": "Lymph passes upward",
    "etymology": "Greek chylos",
-   "function": "The thoracic duct begins here.",
+   "function": "The cisterna chyli, a sac at L1 to L2 collecting lymph from legs, pelvis and gut, continues upward through the aortic hiatus as the thoracic duct.",
    "images": []
   },
   {
@@ -5094,7 +5094,7 @@
    "to": "subclavian_vein",
    "name": "Lymph returns to blood",
    "etymology": "Latin ductus",
-   "function": "Empties at the left venous angle.",
+   "function": "Carries lymph from about three quarters of the body and empties at the left venous angle, where the left subclavian and internal jugular veins meet.",
    "images": []
   },
   {
@@ -5103,7 +5103,7 @@
    "to": "subclavian_vein",
    "name": "Lymph returns to blood",
    "etymology": "Latin ductus",
-   "function": "Empties at the right venous angle.",
+   "function": "Empties at the right venous angle, where the right subclavian and internal jugular veins meet, returning lymph from the right upper quarter of the body.",
    "images": []
   },
   {
@@ -5121,7 +5121,7 @@
    "to": "inferior_vena_cava",
    "name": "Placental blood to the heart",
    "etymology": "Latin venosus",
-   "function": "Placental blood joins the vena cava.",
+   "function": "Before birth much oxygen-rich placental blood bypasses the liver through the ductus venosus into the inferior vena cava; after birth it becomes the ligamentum venosum.",
    "images": []
   },
   {
@@ -5220,7 +5220,7 @@
    "to": "cardiac_vagal_fibres",
    "name": "Vagal outflow",
    "etymology": "Latin vagus",
-   "function": "Parasympathetic efferent to the heart.",
+   "function": "Vagal neurons of the medulla (mainly nucleus ambiguus) send parasympathetic fibres to the heart; their constant activity keeps the resting rate below the SA node's own.",
    "images": []
   },
   {
@@ -5238,7 +5238,7 @@
    "to": "sympathetic_vasomotor_nerves",
    "name": "Sympathetic outflow to vessels",
    "etymology": "Latin motor",
-   "function": "Sets resting vascular tone.",
+   "function": "Sympathetic neurons of the medulla drive the spinal outflow to vessels; this steady activity keeps arterioles partly constricted (vasomotor tone) and supports blood pressure.",
    "images": []
   },
   {
@@ -5256,7 +5256,7 @@
    "to": "av_node",
    "name": "Vagal slowing of conduction",
    "etymology": "Latin vagus",
-   "function": "Acetylcholine prolongs the AV delay.",
+   "function": "Acetylcholine slows conduction through the AV node and lengthens the delay (longer PR interval); strong vagal activity can block conduction briefly.",
    "images": []
   },
   {
@@ -5274,7 +5274,7 @@
    "to": "av_node",
    "name": "Sympathetic speeding of conduction",
    "etymology": "Greek sympathes",
-   "function": "Noradrenaline shortens the AV delay.",
+   "function": "Noradrenaline on beta-1 receptors speeds conduction through the AV node and shortens the delay (shorter PR interval), so the ventricles can follow fast atrial rates.",
    "images": []
   },
   {
@@ -5283,7 +5283,7 @@
    "to": "myocardium",
    "name": "Sympathetic contractility",
    "etymology": "Greek sympathes",
-   "function": "Noradrenaline strengthens contraction.",
+   "function": "Noradrenaline on beta-1 receptors raises calcium entry and storage in heart muscle cells, so each beat is stronger, relaxation is faster and stroke volume rises.",
    "images": []
   },
   {
@@ -5292,7 +5292,7 @@
    "to": "beta1_receptor",
    "name": "Noradrenaline signal",
    "etymology": "Greek beta",
-   "function": "Acts on cardiac beta-1 receptors.",
+   "function": "Noradrenaline from sympathetic nerve endings binds beta-1 receptors on nodal and muscle cells; via Gs, cAMP and protein kinase A it raises rate, conduction and force.",
    "images": []
   },
   {
@@ -5301,7 +5301,7 @@
    "to": "m2_receptor",
    "name": "Acetylcholine signal",
    "etymology": "Latin muscarinus",
-   "function": "Acts on nodal M2 receptors.",
+   "function": "Acetylcholine binds M2 receptors, mainly in the nodes and atria; via Gi it lowers cAMP and opens potassium channels, slowing the heart. Atropine blocks this.",
    "images": []
   },
   {
@@ -5310,7 +5310,7 @@
    "to": "perivascular_nerves",
    "name": "Peripheral release",
    "etymology": "Greek peri",
-   "function": "Terminals lie in the vessel adventitia.",
+   "function": "Postganglionic sympathetic fibres form a network in the outer layer (adventitia) of arteries and arterioles and release noradrenaline from their varicosities.",
    "images": []
   },
   {
@@ -5319,7 +5319,7 @@
    "to": "alpha1_receptor",
    "name": "Noradrenaline on vessels",
    "etymology": "Greek alpha",
-   "function": "Acts on vascular alpha-1 receptors.",
+   "function": "Noradrenaline binds alpha-1 receptors on vascular smooth muscle; via Gq, IP3 and calcium the muscle contracts, the vessel narrows and blood pressure rises.",
    "images": []
   },
   {
@@ -5346,7 +5346,7 @@
    "to": "beta2_receptor",
    "name": "Circulating adrenaline",
    "etymology": "Greek epi + nephros",
-   "function": "Dilates muscle vessels.",
+   "function": "At normal blood levels adrenaline acts mainly on beta-2 receptors: arterioles in skeletal muscle and the airways widen, which helps in exercise and stress.",
    "images": []
   },
   {
@@ -5355,7 +5355,7 @@
    "to": "beta1_receptor",
    "name": "Circulating adrenaline",
    "etymology": "Greek epi + nephros",
-   "function": "Raises heart rate and contractility.",
+   "function": "Like noradrenaline, adrenaline acts on cardiac beta-1 receptors and raises heart rate, conduction speed and force of contraction, so cardiac output rises.",
    "images": []
   },
   {
@@ -5364,7 +5364,7 @@
    "to": "alpha1_receptor",
    "name": "Circulating adrenaline at high dose",
    "etymology": "Greek epi + nephros",
-   "function": "Constricts skin and gut vessels.",
+   "function": "At high levels adrenaline also acts on alpha-1 receptors and constricts vessels of skin, gut and kidney; this raises blood pressure, as when it is given in anaphylaxis.",
    "images": []
   },
   {
@@ -5436,7 +5436,7 @@
    "to": "angiotensin_i",
    "name": "Cleavage product",
    "etymology": "Greek aggeion",
-   "function": "Gives the inactive decapeptide.",
+   "function": "Renin from the kidney cuts angiotensinogen, a plasma protein from the liver, into angiotensin I, an almost inactive 10-amino-acid peptide; this step sets the pace of the system.",
    "images": []
   },
   {
@@ -5454,7 +5454,7 @@
    "to": "at1_receptor",
    "name": "Receptor binding",
    "etymology": "Greek aggeion",
-   "function": "Acts through AT1 receptors.",
+   "function": "Angiotensin II acts through AT1 receptors to narrow vessels, release aldosterone and ADH, retain sodium and cause thirst; sartans such as losartan block this receptor.",
    "images": []
   },
   {
@@ -5472,7 +5472,7 @@
    "to": "aldosterone",
    "name": "Aldosterone release",
    "etymology": "Greek stereos",
-   "function": "Stimulates the adrenal cortex.",
+   "function": "AT1 receptors in the zona glomerulosa of the adrenal cortex trigger aldosterone release, which makes the kidney keep sodium and water and excrete potassium.",
    "images": []
   },
   {
@@ -5517,7 +5517,7 @@
    "to": "arterioles",
    "name": "Active tissue vasodilation",
    "etymology": "Greek metabole",
-   "function": "Relax arterioles in working tissue.",
+   "function": "Working tissue releases adenosine, CO2, H+, K+ and lactate and uses up oxygen; these relax local arterioles so blood flow matches metabolism (active hyperaemia).",
    "images": []
   },
   {
@@ -5544,7 +5544,7 @@
    "to": "vascular_smooth_muscle",
    "name": "Endothelial vasoconstriction",
    "etymology": "Greek endon",
-   "function": "Contracts the vessel.",
+   "function": "Endothelin-1 from the endothelium binds ETA receptors on smooth muscle and causes strong, long-lasting contraction; blockers such as bosentan treat pulmonary hypertension.",
    "images": []
   },
   {
@@ -5580,7 +5580,7 @@
    "to": "megakaryocyte",
    "name": "Platelet lineage",
    "etymology": "Greek megas + karyon",
-   "function": "Differentiates into megakaryocytes.",
+   "function": "Via the myeloid progenitor, marrow stem cells form megakaryocytes, giant cells that copy their DNA many times without dividing (polyploid nucleus).",
    "images": []
   },
   {
@@ -5589,7 +5589,7 @@
    "to": "platelets",
    "name": "Platelet shedding",
    "etymology": "Greek thrombos",
-   "function": "Fragments off into platelets.",
+   "function": "Megakaryocytes push long extensions (proplatelets) into marrow sinusoids, where blood flow breaks them into platelets; each cell yields thousands of platelets.",
    "images": []
   },
   {
@@ -5598,7 +5598,7 @@
    "to": "reticulocyte",
    "name": "Red cell lineage",
    "etymology": "Latin reticulum",
-   "function": "Matures into reticulocytes.",
+   "function": "Driven by erythropoietin, stem cells pass through erythroblast stages, expel their nucleus and become reticulocytes, which enter the blood and mature in about a day.",
    "images": []
   },
   {
@@ -5625,7 +5625,7 @@
    "to": "megakaryocyte",
    "name": "Stimulates platelet production",
    "etymology": "Greek thrombos + poiein",
-   "function": "Raises megakaryocyte numbers.",
+   "function": "Thrombopoietin from the liver drives megakaryocyte growth and maturation via the Mpl receptor; platelets remove it, so a low count leaves more free hormone.",
    "images": []
   },
   {
@@ -5697,7 +5697,7 @@
    "to": "common_pathway",
    "name": "Activates factor X",
    "etymology": "Latin extrinsecus",
-   "function": "Leads to the common pathway.",
+   "function": "Tissue factor with factor VIIa activates factor X and starts the common pathway; this is the main trigger of clotting in the body and is tested by the PT/INR.",
    "images": []
   },
   {
@@ -5706,7 +5706,7 @@
    "to": "common_pathway",
    "name": "Activates factor X",
    "etymology": "Latin intrinsecus",
-   "function": "Leads to the common pathway.",
+   "function": "Factor IXa with VIIIa (tenase) activates factor X on platelets and greatly amplifies clotting; tested by the aPTT. Haemophilia A and B lack factors VIII and IX.",
    "images": []
   },
   {
@@ -5715,7 +5715,7 @@
    "to": "thrombin",
    "name": "Thrombin generation",
    "etymology": "Greek thrombos",
-   "function": "Prothrombin is converted to thrombin.",
+   "function": "Factor Xa with Va (prothrombinase) converts prothrombin into thrombin, which turns fibrinogen into fibrin, activates platelets and amplifies its own formation.",
    "images": []
   },
   {
@@ -5769,7 +5769,7 @@
    "to": "plasmin",
    "name": "Plasmin activation",
    "etymology": "Latin plasma",
-   "function": "Converts plasminogen to plasmin.",
+   "function": "tPA from the endothelium converts plasminogen into plasmin, best when both are bound to fibrin; as a drug (alteplase) it dissolves clots in stroke and heart attack.",
    "images": []
   },
   {
@@ -5778,7 +5778,7 @@
    "to": "fibrin",
    "name": "Clot dissolution",
    "etymology": "Latin plasma",
-   "function": "Digests fibrin into soluble fragments.",
+   "function": "Plasmin cuts fibrin into soluble fragments, including D-dimers; a raised D-dimer shows that clots are forming and being broken down in the body.",
    "images": []
   }
  ]

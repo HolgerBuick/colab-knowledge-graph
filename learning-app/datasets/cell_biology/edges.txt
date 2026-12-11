@@ -13,7 +13,7 @@ chaperone_bip > glycosylation | Folding before sugar processing | Latin glycosyl
 # --- Endocytosis and degradation
 receptor_mediated_endocytosis > endosome | Uptake into endosomes | Greek endon | Coated vesicles lose their clathrin coat and fuse with early endosomes.
 endosome > lysosome | Maturation toward the lysosome | Latin maturus 'ripe' | Late endosomes fuse with lysosomes to digest cargo.
-phagocytosis > phagolysosome | Digestion of engulfed particles | Latin digerere | Phagosomes fuse with lysosomes.
+phagocytosis > phagolysosome | Digestion of engulfed particles | Latin digerere | The phagosome around an engulfed particle fuses with lysosomes; acid hydrolases and, in immune cells, reactive oxygen species then digest and kill the contents.
 autophagosome > lysosome | Fusion for recycling | Latin fusio | Autophagosomes deliver damaged organelles for breakdown.
 ubiquitin > proteasome | Tagging for destruction | Old Norse tag | Poly-ubiquitinated proteins are fed into the proteasome.
 lysosomal_enzymes > autophagy | Breakdown of recycled material | Greek autos | Lysosomal hydrolases digest what autophagy delivers.
@@ -25,8 +25,8 @@ citric_acid_cycle > electron_transport_chain | NADH and FADH2 donation | Greek e
 electron_transport_chain > proton_gradient | Proton pumping | Greek proton | Electron flow pumps protons into the intermembrane space.
 proton_gradient > atp_synthase | Proton motive force | Latin motivus | Protons flowing back through ATP synthase drive ATP production.
 atp_synthase > atp | ATP production | Greek synthesis | ATP synthase makes ATP from ADP and phosphate.
-atp > sodium_potassium_pump | Energy supply for the pump | Greek energeia | ATP hydrolysis drives the Na+/K+ pump.
-atp > calcium_pump | Energy supply for calcium clearance | Latin calx | ATP drives SERCA and PMCA.
+atp > sodium_potassium_pump | Energy supply for the pump | Greek energeia | Each ATP split moves 3 Na+ out and 2 K+ in; this keeps the gradients for nerve signals and cotransport and uses a large share of the cell's energy.
+atp > calcium_pump | Energy supply for calcium clearance | Latin calx | ATP powers SERCA (back into the ER) and PMCA (out of the cell), keeping cytosolic calcium about 10,000 times lower than outside; this also lets muscle relax.
 cytochrome_c > caspase | Apoptosome activation | Greek apo | Cytochrome c in the cytosol activates caspase-9.
 # --- Membrane transport and potential
 sodium_potassium_pump > concentration_gradient | Building the sodium gradient | Latin gradus | The pump keeps Na+ low and K+ high in the cell.
@@ -38,17 +38,17 @@ aquaporin > osmosis | Water pathway | Latin aqua | Water crosses the membrane th
 glut_transporter > glycolysis | Glucose supply | Greek gleukos | Glucose enters through GLUT and feeds glycolysis.
 # --- Signalling
 gpcr_receptor > g_protein | Receptor activation of G protein | Latin activus | The occupied receptor makes the G protein swap GDP for GTP.
-gs_protein > adenylyl_cyclase | Stimulation | Latin stimulus | Gs-alpha switches on adenylyl cyclase.
-gi_protein > adenylyl_cyclase | Inhibition | Latin inhibere | Gi-alpha switches off adenylyl cyclase.
-adenylyl_cyclase > camp | cAMP synthesis | Greek synthesis | The enzyme makes cAMP from ATP.
+gs_protein > adenylyl_cyclase | Stimulation | Latin stimulus | An activated receptor makes Gs-alpha swap GDP for GTP and switch on adenylyl cyclase until the GTP is split; cholera toxin keeps Gs permanently on.
+gi_protein > adenylyl_cyclase | Inhibition | Latin inhibere | Gi-alpha inhibits adenylyl cyclase so cAMP falls; its beta-gamma part can open potassium channels, as in the heart. Pertussis toxin blocks Gi.
+adenylyl_cyclase > camp | cAMP synthesis | Greek synthesis | Adenylyl cyclase in the plasma membrane turns ATP into cyclic AMP; phosphodiesterases break it down again, so the signal stays short.
 camp > pka | Activating protein kinase A | Latin activus | cAMP binds the regulatory subunits and frees the catalytic ones.
-gq_protein > plc | Activating phospholipase C | Latin activus | Gq-alpha switches on PLC-beta.
-plc > ip3 | PIP2 cleavage to IP3 | Latin cleave | PLC splits PIP2 into IP3 and DAG.
-plc > dag | PIP2 cleavage to DAG | Old English cleofan | The other product of PIP2 splitting.
+gq_protein > plc | Activating phospholipase C | Latin activus | Receptors such as alpha-1 adrenergic and M3 muscarinic activate Gq; its GTP-bound alpha subunit switches on phospholipase C-beta in the membrane.
+plc > ip3 | PIP2 cleavage to IP3 | Latin cleave | Phospholipase C splits the membrane lipid PIP2; the soluble head, IP3, opens IP3 receptor channels in the endoplasmic reticulum and calcium floods the cytosol.
+plc > dag | PIP2 cleavage to DAG | Old English cleofan | The other product of PIP2 splitting is diacylglycerol, which stays in the membrane and, together with calcium, activates protein kinase C.
 ip3 > smooth_er | Calcium release from the ER | Latin calx | IP3 opens IP3 receptors on the ER, raising cytosolic Ca2+.
 smooth_er > calcium_signal | Store releases calcium | Latin calx | Ca2+ from the ER forms the cytosolic signal.
 calcium_signal > calmodulin | Sensing by calmodulin | Latin sentire | Ca2+ binds calmodulin, which activates kinases and phosphatases.
-dag > pkc | Activating protein kinase C | Latin activus | DAG and Ca2+ recruit and activate PKC.
+dag > pkc | Activating protein kinase C | Latin activus | PKC moves to the membrane when calcium rises and is fully activated by DAG there, then phosphorylates its targets; tumour-promoting phorbol esters mimic DAG.
 rtk_receptor > ras | Growth factor signal to Ras | Old English growan | Activated RTKs recruit adaptors that switch on Ras.
 ras > mapk_pathway | Ras starts the MAPK cascade | Greek kinein | Active Ras activates Raf, MEK and ERK in turn.
 mapk_pathway > transcription_factor | Signal to the nucleus | Latin nucleus | ERK enters the nucleus and phosphorylates transcription factors.
@@ -59,7 +59,7 @@ ion_channel_receptor > resting_potential | Fast synaptic change | Greek synapsis
 phosphatase > kinase_cascade | Switching the signal off | Latin cascata | Phosphatases remove phosphate and end the cascade.
 integrin > focal_adhesion | Cell adhesion to matrix | Latin adhaerere | Integrins cluster into focal adhesions linking to actin.
 integrin > fibronectin | Binding the matrix | Old English bindan | Integrins bind RGD motifs of fibronectin.
-integrin > collagen | Binding collagen | Greek kolla | Some integrins bind collagen.
+integrin > collagen | Binding collagen | Greek kolla | Integrins such as alpha2-beta1 bind collagen and link the matrix to the actin cytoskeleton; platelets use it to stick to collagen exposed in a wound.
 cadherin > catenin | Link to the actin cytoskeleton | Latin catena | Cadherins bind catenins that connect to actin.
 catenin > actin | Anchoring in the cell | Old English ancor | Catenins anchor the junction to actin filaments.
 fibroblast > collagen | Secretion of collagen | Latin secernere | Fibroblasts synthesise and secrete procollagen.
@@ -71,23 +71,23 @@ rna_polymerase_ii > mrna | Producing the message | Latin producere | RNA polymer
 rna_polymerase_ii > pre_mrna_processing | Making the transcript | Latin transcribere | The new pre-mRNA is capped, spliced and polyadenylated.
 splicing > mrna | Maturation of messenger RNA | Latin maturus | Spliced mRNA exits through the nuclear pore.
 mrna > nuclear_pore | Export through the pore | Latin exportare | Mature mRNA is exported to the cytoplasm.
-mrna > translation | Message read by ribosomes | Latin legere | The ribosome reads the mRNA codons.
+mrna > translation | Message read by ribosomes | Latin legere | Ribosomes read the mRNA from 5' to 3' in codons, starting at AUG; tRNAs bring the matching amino acids until a stop codon ends the protein.
 trna > translation | Amino acid delivery | Latin deliberare | tRNAs bring amino acids matched to codons.
 codon > anticodon | Codon-anticodon pairing | Latin par 'equal' | Base pairing decodes the genetic message.
 translation > rough_er | Entry of secretory proteins | Latin intrare | Ribosomes making signal peptide proteins dock on the ER.
 mirna > mrna | Silencing | Latin silentium | MicroRNA binds mRNA and blocks translation or triggers decay.
 histone_acetylation > euchromatin | Opening chromatin | Latin aperire | Acetylation loosens nucleosomes and favours transcription.
 dna_methylation > heterochromatin | Silencing genes | Latin silere | Methylated DNA is packed into silent heterochromatin.
-histone > nucleosome | DNA wraps histones | Old English wrappian | DNA winds around the histone octamer.
+histone > nucleosome | DNA wraps histones | Old English wrappian | About 147 base pairs of DNA wrap almost twice around an octamer of histones (two each of H2A, H2B, H3, H4); histone H1 binds the linker DNA.
 helicase > dna_polymerase | Providing the template | Latin templum | Unwound single strands serve as templates for the polymerase.
 dna_polymerase > ligase | Sealing the gaps | Old English sǣlian | Ligase joins Okazaki fragments after polymerase finishes.
 # --- Cell cycle
-cyclin > cdk | Activating Cdk | Latin activus | Cyclin binding turns on the kinase.
-cdk > rb_protein | Phosphorylating Rb | Greek phos | Cdk4/6 phosphorylate Rb, releasing E2F.
+cyclin > cdk | Activating Cdk | Latin activus | Cdks are inactive alone; binding their cyclin (plus an activating phosphate) switches them on. Cyclins rise and fall in waves, so each Cdk acts in its own phase.
+cdk > rb_protein | Phosphorylating Rb | Greek phos | Cyclin D-Cdk4/6 and then cyclin E-Cdk2 phosphorylate Rb, which releases E2F; E2F switches on replication genes and the cell passes the restriction point.
 rb_protein > g1_checkpoint | Gatekeeping G1/S | Old English geat | Rb holds the cell before S phase until growth signals arrive.
-p53 > cdk | Stopping the cycle after damage | Old English stoppian | p53 induces p21, which inhibits Cdks.
+p53 > cdk | Stopping the cycle after damage | Old English stoppian | DNA damage stabilises p53, which switches on p21; p21 blocks cyclin-Cdk complexes and holds the cell in G1 for repair, or apoptosis follows.
 p53 > apoptosis | Triggering death when damage is severe | Old English drepan | p53 induces Bax and other pro-apoptotic genes.
-mapk_pathway > cyclin | Growth signals drive the cycle | Greek kyklos | MAPK signals switch on cyclin D.
+mapk_pathway > cyclin | Growth signals drive the cycle | Greek kyklos | Growth factor signals through the Ras-MAPK pathway switch on the cyclin D gene, linking signals from outside to entry into the cell cycle.
 centrosome > mitotic_spindle | Spindle formation | Latin spina | Two centrosomes organise the spindle poles.
 kinetochore > mitotic_spindle | Chromosome attachment | Latin attachiare | Spindle microtubules capture kinetochores.
 mitotic_spindle > anaphase | Chromatid separation | Latin separare | Spindle shortening pulls chromatids apart.
@@ -102,12 +102,12 @@ apoptotic_body > phagocytosis | Clearance by phagocytes | Latin clarus | Phospha
 phosphatidylserine > apoptotic_body | Eat-me signal | Old English etan | PS flips to the outer leaflet during apoptosis.
 reactive_oxygen_species > oxidative_stress | Damage when in excess | Latin excedere | ROS beyond antioxidant defences damage lipids, proteins and DNA.
 electron_transport_chain > reactive_oxygen_species | Leak of electrons | Old English leccan | Electrons escaping the chain form superoxide.
-catalase > reactive_oxygen_species | Detoxification | Latin toxicum | Catalase removes hydrogen peroxide.
-unfolded_protein_response > chaperone_bip | Raising chaperones | Latin attollere | ER stress increases BiP production.
+catalase > reactive_oxygen_species | Detoxification | Latin toxicum | Catalase, mainly in peroxisomes, splits hydrogen peroxide into water and oxygen very fast, protecting the cell from oxidative damage.
+unfolded_protein_response > chaperone_bip | Raising chaperones | Latin attollere | When unfolded proteins pile up in the ER, the unfolded protein response (IRE1, PERK, ATF6) raises BiP and other chaperones to help proteins fold.
 heat_shock_response > chaperone | Heat shock proteins | Old English hætu | Hsp70 and Hsp90 refold damaged proteins.
 # --- Cytoskeleton transport
 kinesin > microtubule | Walking toward the plus end | Old English wealcan | Kinesin carries vesicles outward along microtubules.
-dynein > microtubule | Walking toward the minus end | Greek dynamis | Dynein carries cargo toward the centre.
-myosin > actin | Sliding on filaments | Old English slidan | Myosin heads pull on actin to contract.
+dynein > microtubule | Walking toward the minus end | Greek dynamis | Dynein uses ATP to walk toward the minus end of microtubules, usually toward the cell centre; it carries cargo back to the cell body in axons and positions the spindle.
+myosin > actin | Sliding on filaments | Old English slidan | Myosin heads bind actin, pull in a power stroke as phosphate and ADP leave, and let go when new ATP binds; repeated cycles slide the filaments and shorten muscle.
 integrin > stress_fibre | Force transmission | Latin transmittere | Integrins link stress fibres to the matrix.
 tight_junction > phospholipid_bilayer | Separating apical and basolateral lipids | Latin separare | The junction acts as a fence that stops lipids and proteins mixing between surfaces.

@@ -80,7 +80,7 @@ with sync_playwright() as pw:
     else: check('a review question appeared',False)
     # ---- learn modes: cards + questions, flashcards only, questions only
     pg.evaluate("Object.keys(P().cards).forEach(k=>delete P().cards[k]);saveProg();showLearn()"); pg.wait_for_selector('#lbox .fc')
-    check('mode menu offers the ways to learn',pg.locator('#lmode option').count()==4)
+    check('mode menu offers the ways to learn',pg.locator('#lmode option').count()==8)
     check('mix: a new card is a flashcard first',pg.evaluate("ls.step.mode")=='c')
     pg.click('[data-act=lflip]'); pg.click('[data-lrate="3"]')
     seen=[]
