@@ -43,3 +43,11 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - **2026-12-09 Einstellungen im Export** (`settings`): beim Import nur übernommen, wenn dieses Gerät noch die Standardwerte hat; nie über eigene Wahl.
 - **2026-12-09 Neuer Datensatz Skelett:** Verbindungen sind Gelenke (symmetrisch, Richtung nur technisch) und Entwicklungs-/Hormonwege; „Teil von“ steht im Baum. Funktionstexte der anderen Datensätze auf mindestens ein ganzer Satz erweitert, damit Lückentext und Wahr/Falsch brauchbar sind.
 - **2026-12-09 Auswahl- und Navigationslogik vereinheitlicht:** Früher legte nur „Learn“ oder „Browse“ auf Today fest, welcher Datensatz offen ist, und Spiele/Quiz/Karten nutzten einfach den zuletzt offenen. Jetzt: jede Lernseite hat dieselbe Leiste (Datensatz, Struktur, Bereich), Today bietet alle Aktionen je Datensatz, und Zurück stellt Ansicht **und** Datensatz wieder her. Ein Datensatzwechsel aus Today/Lernseiten behält die Ansicht (`keep`), damit Zurück nicht in der Gliederung landet.
+
+## Kinderspiel Harfimon (Repository Pokemonlabyrint)
+- **2026-12-11 Neu begonnen statt Pokémon Garden erweitert** (Holgers Wunsch: arabisches Alphabet, hochwertiges 3D, für 5-Jährige). Eigene Fantasiewesen statt echter Pokémon (keine fremden Marken oder Figuren); jedes Wesen heißt wie ein arabisches Wort mit seinem Anfangsbuchstaben.
+- **three.js mit esbuild zu einer Datei `game.js` gebündelt:** kein Build beim Spielen, läuft auch von `file://`; alle Modelle aus Grundformen im Code, weil fremde 3D-Modelle und Bildquellen aus der Arbeitsumgebung nicht erreichbar und lizenzrechtlich heikel sind.
+- **Sprache über die Sprachausgabe des Geräts** (arabische Stimme bevorzugt), Hilfssprache Deutsch/Englisch/keine. Keine Tonaufnahmen, damit das Spiel klein bleibt und offline läuft.
+- **Bäume vor der Spielfigur werden ganz durchsichtig** (pro Instanz, `updateFade`), nicht nur ein Loch im Bild: Kinder verlieren sonst ihre Figur hinter Palmen.
+- **Scrollbare Tafeln mit 99 % deckendem Hintergrund:** Chromium blendete hinter einer undurchsichtigen, scrollbaren Tafel das WebGL-Bild aus (blaue Fläche); das kann auch Android-Chrome betreffen.
+

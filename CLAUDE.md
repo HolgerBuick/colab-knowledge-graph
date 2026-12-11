@@ -2,7 +2,7 @@
 
 Claude Code liest diese Datei beim Start automatisch. Sie ist die **aktuelle Kurzfassung**. Gründe für Entscheidungen: `ENTSCHEIDUNGEN.md` (hier ergänzen). Lange Chronik: `docs/archiv/MASTERPLAN_*.md` — **nie ganz lesen, nur gezielt mit `grep`** (§ = Abschnittsnummer dort). Details: `learning-app/KONZEPT.md`, `learning-app/REVIEW.md`.
 
-Stand: 2026-12-09.
+Stand: 2026-12-11.
 
 ## 1. Mit wem du arbeitest
 
@@ -17,7 +17,7 @@ Stand: 2026-12-09.
 1. **Lern-App** in `learning-app/` — **hat Vorrang**. Handy-App für Anatomie und Physiologie, Nachfolger von PhysioApp 4 (`PhysioApp4_original.html`, unverändert, nur Referenz).
 2. **Wissensdatenbank** (Knowledge Graph 2.0: Aussagen mit Quellen) — pausiert. Dateien: `schemas/`, `data/`, `tools/`, `tests/`, `docs/`, `Knowledge_Graph_2_Starter*`, Notebook (Archiv). Siehe Archiv `docs/archiv/MASTERPLAN_wissensdatenbank_1-31.md` und `learning-app/REVIEW.md` Abschnitt 10.
 
-3. **Pokémon Garden** in `pokemon-garden/` — Kinderspiel (eine Datei `index.html`, offline, iPad-Touch), unabhängig von den anderen beiden; siehe dortige `README.md`. Test: Playwright-Skript wie in Abschnitt 6, Einstieg über `window.PG`.
+3. **Pokémon Garden** in `pokemon-garden/` — altes Kinderspiel (eine Datei `index.html`, offline, iPad-Touch), unabhängig von den anderen beiden; Test über `window.PG`. **Abgelöst** durch **Harfimon** (3D-Lernspiel für das arabische Alphabet, three.js + esbuild) im eigenen Repository `HolgerBuick/Pokemonlabyrint` (dortige `README.md`; Test über `window.HM`, URL-Zusätze `?mute&nosw`). Holger muss dort einmal GitHub Pages einschalten (Settings › Pages › main / root); die Pages-API ist aus der Arbeitsumgebung gesperrt.
 
 ## 3. Lern-App: Aufbau
 
