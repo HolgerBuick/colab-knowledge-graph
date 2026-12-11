@@ -643,6 +643,13 @@ $('#sq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();c
 const figHtml=(im,cls='')=>`<figure class="fg qfig ${cls}"><img data-u="${esc(im.url)}" alt="Image" referrerpolicy="no-referrer" data-img="1"><div class="ib">Image could not be loaded<br>(it needs the internet once, or save it with ☰ → Offline images)</div></figure>`;
 function questions(id,forceExtra){
   const n=N[id],qs=[],others=data.nodes.filter(x=>x.id!==id);
+  /* never offer a second right answer: no wrong option may contain the structure or share its text or picture;
+     parts of it are avoided too (for pictures and "leads to") unless that leaves fewer than three wrong options */
+  const ancs=x=>{const s=new Set();for(let p=x&&x.parent,i=0;p&&N[p]&&i<80&&!s.has(p);p=N[p].parent,i++)s.add(p);return s};
+  const inside=(x,a)=>ancs(x).has(a);
+  const kinOf=t=>{const a=ancs(t);return x=>a.has(x.id)||inside(x,t.id)};
+  const same=(a,b)=>!!a&&!!b&&normTxt(a)===normTxt(b);
+  const nAnc=ancs(n),nKin=kinOf(n),ancNames=new Set([...nAnc].map(a=>N[a].name));
   /* wrong answers: up to two close relatives of the correct structure (siblings, parent, grandparent kin), the rest random */
   const rank=(a,b)=>{
     if(!a||!b)return 2;
@@ -657,16 +664,19 @@ function questions(id,forceExtra){
     return v.length>=3?v.slice(0,3):null;
   };
   const add=(q,correct,w,img,t)=>{if(w)qs.push({q,correct,w,img:!!img,t})};   /* t: img | name | desc | rel | tf | gap, used by the learning methods */
-  if((n.images||[]).length)add(figHtml(n.images[0])+'Which structure is shown in this image?',n.name,wrong(others,n.name,undefined,n),true,'img');
-  if(n.function)add(`Which structure matches this function?<blockquote>${esc(n.function)}</blockquote>`,n.name,wrong(others.filter(x=>x.function),n.name,undefined,n),false,'name');
-  if(n.etymology)add(`Which term has this origin?<blockquote>${esc(n.etymology)}</blockquote>`,n.name,wrong(others.filter(x=>x.etymology),n.name,undefined,n),false,'name');
-  if(n.parent&&N[n.parent]){const p=N[n.parent];add(`Which larger structure does <b>${esc(n.name)}</b> belong to?`,p.name,wrong(others.filter(x=>x.id!==p.id),p.name,undefined,p),false,'rel')}
+  if((n.images||[]).length){const u=n.images[0].url,pool=others.filter(x=>!nAnc.has(x.id)&&!(x.images||[]).some(i=>i.url===u));
+    add(figHtml(n.images[0])+'Which structure is shown in this image?',n.name,wrong(pool.filter(x=>!nKin(x)),n.name,undefined,n)||wrong(pool,n.name,undefined,n),true,'img')}
+  if(n.function)add(`Which structure matches this function?<blockquote>${esc(n.function)}</blockquote>`,n.name,wrong(others.filter(x=>x.function&&!same(x.function,n.function)),n.name,undefined,n),false,'name');
+  if(n.etymology)add(`Which term has this origin?<blockquote>${esc(n.etymology)}</blockquote>`,n.name,wrong(others.filter(x=>x.etymology&&!same(x.etymology,n.etymology)),n.name,undefined,n),false,'name');
+  if(n.parent&&N[n.parent]){const p=N[n.parent];add(`Which larger structure does <b>${esc(n.name)}</b> belong to?`,p.name,wrong(others.filter(x=>!nAnc.has(x.id)&&!ancNames.has(x.name)),p.name,undefined,p),false,'rel')}
   data.edges.forEach(e=>{
     if(e.from!==id&&e.to!==id)return;
     const out=e.from===id,o=N[out?e.to:e.from];if(!o)return;
     const ends=out?`from <b>${esc(n.name)}</b> to <b>${esc(o.name)}</b>`:`from <b>${esc(o.name)}</b> to <b>${esc(n.name)}</b>`;
-    add(`What is the connection ${ends} called?`,e.name,wrong(data.edges.filter(x=>x.id!==e.id),e.name),false,'rel');
-    add(out?`The connection <b>${esc(e.name)}</b> leads from <b>${esc(n.name)}</b> to which structure?`:`<b>${esc(n.name)}</b> receives <b>${esc(e.name)}</b> from which structure?`,o.name,wrong(data.nodes.filter(x=>x.id!==o.id),o.name,undefined,o),false,'rel');
+    add(`What is the connection ${ends} called?`,e.name,wrong(data.edges.filter(x=>x.id!==e.id&&!(x.from===e.from&&x.to===e.to)),e.name),false,'rel');
+    const oAnc=ancs(o),oKin=kinOf(o),alsoEnd=new Set(data.edges.filter(x=>x.name===e.name&&(out?x.from===id:x.to===id)).map(x=>out?x.to:x.from));
+    const pool=data.nodes.filter(x=>x.id!==o.id&&!oAnc.has(x.id)&&!alsoEnd.has(x.id));
+    add(out?`The connection <b>${esc(e.name)}</b> leads from <b>${esc(n.name)}</b> to which structure?`:`<b>${esc(n.name)}</b> receives <b>${esc(e.name)}</b> from which structure?`,o.name,wrong(pool.filter(x=>!oKin(x)),o.name,undefined,o)||wrong(pool,o.name,undefined,o),false,'rel');
   });
   /* True / false and fill-the-gap: extra question kinds that use the same texts (switch in Study settings) */
   if(!extraQ&&!forceExtra)return qs;
@@ -674,7 +684,7 @@ function questions(id,forceExtra){
   const base=nm=>nm.replace(/\(.*?\)/g,' ').replace(/\s+/g,' ').trim();
   const swap=(txt,from,to)=>{const b=base(from.name);return b?txt.replace(new RegExp('\\b'+b.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi'),()=>base(to)):txt};
   if(n.function){
-    const t=Math.random()<.5,o=t?null:pick1(others.filter(x=>x.function),n);
+    const t=Math.random()<.5,o=t?null:pick1(others.filter(x=>x.function&&!same(x.function,n.function)),n);
     if(t||o)qs.push({kind:'tf',img:false,q:'True or false?<blockquote><b>'+esc(n.name)+'</b>: '+esc(t?n.function:swap(o.function,o,n.name))+'</blockquote>',correct:t?'True':'False',w:[t?'False':'True'],fixed:true,t:'tf'});
   }
   if(n.function){
@@ -683,7 +693,7 @@ function questions(id,forceExtra){
     if(w)qs.push({kind:'rev',t:'desc',img:false,q:'Which description fits <b>'+esc(n.name)+'</b>?',correct:clip(n.function),w});
   }
   if(n.parent&&N[n.parent]){
-    const p=N[n.parent],t=Math.random()<.5,o=t?null:pick1(others.filter(x=>x.id!==p.id&&x.id!==n.parent),p);
+    const p=N[n.parent],t=Math.random()<.5,o=t?null:pick1(others.filter(x=>!nAnc.has(x.id)&&!ancNames.has(x.name)),p);
     if(t||o)qs.push({kind:'tf',img:false,q:'True or false?<blockquote><b>'+esc(n.name)+'</b> is part of <b>'+esc((t?p:o).name)+'</b>.</blockquote>',correct:t?'True':'False',w:[t?'False':'True'],fixed:true,t:'rel'});
   }
   if(n.function){
@@ -1103,7 +1113,7 @@ function setSelMode(on){
 }
 /* scope choices shared by the quiz, the flashcards and the learn session */
 function scopeOptions(has){
-  const o=[['all','Whole graph']];
+  const o=[['all','Whole dataset']];
   if(hasList(curTitle))o.push(['list','My study list ('+studySet().size+')']);
   if(has){const t=nm(selId),c=t.length>26?t.slice(0,25)+'…':t;o.push(['branch',c+' + substructures'],['node',c+' only'])}
   return o;
@@ -2023,8 +2033,8 @@ function practiceIds(){const sc=cardScopeNow();return sc==='list'?[...studySet()
 function clueOf(n){let t=maskName(n);if(t.length>110)t=t.slice(0,110).replace(/\s+\S*$/,'')+'…';return t}
 function newMatch(){
   const ids=practiceIds().filter(i=>N[i]&&N[i].function&&N[i].name.length<40);
-  const seen=new Set(),pick=[];
-  shuffle([...ids]).forEach(i=>{if(pick.length<5&&!seen.has(N[i].name)){seen.add(N[i].name);pick.push(i)}});
+  const seen=new Set(),pick=[];   /* no two names and no two descriptions alike, so every pair has one right partner */
+  shuffle([...ids]).forEach(i=>{const f='f:'+normTxt(N[i].function);if(pick.length<5&&!seen.has(N[i].name)&&!seen.has(f)){seen.add(N[i].name);seen.add(f);pick.push(i)}});
   if(pick.length<3)return null;
   return{g:'match',ids:pick,left:shuffle([...pick]),right:shuffle([...pick]),sel:null,done:new Set(),miss:0,bad:null};
 }
@@ -2118,7 +2128,7 @@ document.addEventListener('click',e=>{
   }
 });
 /* ---------- Common choice of dataset, structure and scope (Learn, Flashcards, Quiz, Practice) ---------- */
-/* the structure field shows a name only while that structure is really the scope (not when "Whole graph" is chosen) */
+/* the structure field shows a name only while that structure is really the scope (not when "Whole dataset" is chosen) */
 let sbKind='';
 const sbCur=()=>{const sc=sbKind==='q'?curScope():cardScopeNow();return selId&&N[selId]&&(sc==='branch'||sc==='node')?N[selId].name:''};
 function sbSync(){const el=document.querySelector('.sbar');if(el)el.outerHTML=scopeBarHtml(sbKind)}

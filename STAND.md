@@ -7,7 +7,7 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-10: CLAUDE.md gekürzt, Aufbau-Details nach `learning-app/ARCHITEKTUR.md`, diese Datei angelegt.
 
 - 2026-12-10: Bilderspeicher (Browser oder Ordner/SD-Karte, unbenutzte Bilder entfernen); vier neue Lernmethoden. Beides auf dem Handy noch ungeprüft.
-- 2026-12-11: Gesamt-Review: Sicherung von allem (Datei, Teilen, Wiederherstellen), Schnellrunde, 7-Tage-Vorschau, „Forgotten most often“ → Studienliste, Aussprache 🔊, Textgröße, bessere Suche, Quiz-Rückmeldung, Tastatur, Fehlerbehebungen (Namen mit `<`, Zählung Today, Serie bei Zeitumstellung, Karten nach Löschen); 122 Verbindungstexte erweitert. Test `test_review.py`. Auf dem Handy noch ungeprüft.
+- 2026-12-11: Gesamt-Review: Sicherung von allem (Datei, Teilen, Wiederherstellen), Schnellrunde, 7-Tage-Vorschau, „Forgotten most often“ → Studienliste, Aussprache 🔊, Textgröße, bessere Suche, Quiz-Rückmeldung, Tastatur, Fehlerbehebungen (Quizfragen mit zwei richtigen Antworten, Namen mit `<`, Zählung Today, Serie bei Zeitumstellung, Karten nach Löschen); 122 Verbindungstexte und schwache Herkunftsangaben verbessert. Test `test_review.py`. Auf dem Handy noch ungeprüft.
 
 ## Offen / nächste Schritte
 

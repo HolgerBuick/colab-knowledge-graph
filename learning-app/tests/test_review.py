@@ -165,5 +165,56 @@ with sync_playwright() as pw:
     with pg.expect_download() as dl2: pg.click('#warnGo')
     check('the button saves the backup and hides the band',dl2.value.suggested_filename.startswith('study-backup-') and not pg.is_visible('#warn'))
     check('no JS errors on the second device',not errs,errs)
+    # ---- quiz: never a second right answer among the options
+    Q={"meta":{"title":"Quiz check"},"nodes":[
+      {"id":"root","name":"Root","etymology":"Root word","function":"Holds everything."},
+      {"id":"ga","name":"Group A","parent":"root","etymology":"Group word A","function":"Holds the A parts."},
+      {"id":"a1","name":"Part A1","parent":"ga","etymology":"Latin pars 'part'","function":"First part of A.","images":[{"url":"https://example.org/same.png"}]},
+      {"id":"a1x","name":"Piece A1x","parent":"a1","etymology":"Piece word","function":"Small piece inside A1."},
+      {"id":"a2","name":"Part A2","parent":"ga","etymology":"Word A2","function":"Same function text for two parts."},
+      {"id":"gb","name":"Group B","parent":"root","etymology":"Group word B","function":"Holds the B parts."},
+      {"id":"b1","name":"Part B1","parent":"gb","etymology":"Latin pars 'part'","function":"Shared text for B1 and B3."},
+      {"id":"b2","name":"Part B2","parent":"gb","etymology":"Word B2","function":"Second part of B.","images":[{"url":"https://example.org/same.png"}]},
+      {"id":"b3","name":"Part B3","parent":"gb","etymology":"Word B3","function":"Shared text for B1 and B3."},
+      {"id":"gc","name":"Group C","parent":"root","etymology":"Group word C","function":"Holds the C parts."},
+      {"id":"c1","name":"Part C1","parent":"gc","etymology":"Word C1","function":"First part of C."},
+      {"id":"c2","name":"Part C2","parent":"gc","etymology":"Word C2","function":"Same function text for two parts."},
+      {"id":"gd","name":"Group D","parent":"root","etymology":"Group word D","function":"Holds one part only."},
+      {"id":"d1","name":"Lone D1","parent":"gd","etymology":"Word D1","function":"The only part of D."},
+      {"id":"d1x","name":"Tip D1x","parent":"d1","etymology":"Word D1x","function":"The only piece of D1."}],
+     "edges":[
+      {"id":"x1","from":"a1","to":"b1","name":"Link","function":"A1 to B1."},
+      {"id":"x2","from":"a1","to":"c1","name":"Link","function":"A1 to C1."},
+      {"id":"x3","from":"a1","to":"b2","name":"Other link","function":"A1 to B2."},
+      {"id":"x4","from":"a2","to":"b3","name":"Route one","function":"A2 to B3."},
+      {"id":"x5","from":"a2","to":"b3","name":"Route two","function":"A2 to B3 again."},
+      {"id":"x6","from":"b2","to":"c2","name":"Third link","function":"B2 to C2."},
+      {"id":"x7","from":"c1","to":"b3","name":"Fourth link","function":"C1 to B3."}]}
+    qf=tmp/'quiz.json'; qf.write_text(json.dumps(Q))
+    ctx3,pg3,errs3=start(b); imp(pg3,qf); pg3.wait_for_function("curTitle==='Quiz check'",timeout=5000)
+    r=pg3.evaluate("""()=>{const bad=[],seen={};const hit=(k,ok)=>{seen[k]=(seen[k]||0)+1;if(!ok)bad.push(k)};
+      for(let i=0;i<150;i++){
+        questions('a1',true).forEach(q=>{const o=[q.correct,...(q.w||[])];
+          if(q.q.startsWith('Which term has this origin'))hit('origin',!o.includes('Part B1'));
+          if(q.t==='img')hit('picture',!o.some(x=>['Part B2','Piece A1x','Group A','Root'].includes(x)));
+          if(q.q.includes('<b>Link</b> leads from'))hit('leads to',q.correct==='Part B1'?!o.some(x=>['Part C1','Group B','Root'].includes(x)):!o.some(x=>['Part B1','Group C','Root'].includes(x)))});
+        questions('b1',true).forEach(q=>{const o=[q.correct,...(q.w||[])];
+          if(q.q.includes('receives <b>Link</b> from'))hit('comes from',!o.some(x=>['Group A','Root','Piece A1x'].includes(x)));
+          if(q.q.startsWith('Which structure matches this function'))hit('function (sister structure)',!o.includes('Part B3'));
+          if(q.kind==='tf'&&q.t==='tf'&&q.correct==='False')hit('true/false function',!q.q.includes('Shared text for B1 and B3'))});
+        questions('d1x',true).forEach(q=>{
+          if(q.kind==='tf'&&q.t==='rel'&&q.correct==='False'){const m=q.q.match(/is part of <b>(.*?)<\\/b>/);hit('true/false part of',!(m&&['Group D','Root','Lone D1'].includes(m[1])))}});
+        questions('a1x',true).forEach(q=>{const o=[q.correct,...(q.w||[])];
+          if(q.q.startsWith('Which larger structure'))hit('belongs to',!o.some(x=>['Group A','Root'].includes(x)))});
+        questions('a2',true).forEach(q=>{const o=[q.correct,...(q.w||[])];
+          if(q.q.startsWith('Which structure matches this function'))hit('function',!o.includes('Part C2'));
+          if(q.q.startsWith('What is the connection'))hit('connection name',!(o.includes('Route one')&&o.includes('Route two')))});
+      }
+      return {bad:[...new Set(bad)],seen}}""")
+    for k in ['origin','picture','leads to','comes from','belongs to','true/false part of','function','function (sister structure)','true/false function','connection name']:
+        check('quiz never offers a second right answer: '+k,r['seen'].get(k,0)>0 and k not in r['bad'],r['seen'].get(k,0))
+    pairs_ok=pg3.evaluate("()=>{cardScope='all';for(let i=0;i<200;i++){const m=newMatch();if(!m)return false;const f=m.ids.map(id=>normTxt(N[id].function));if(new Set(f).size!==f.length)return false}return true}")
+    check('match pairs never shows two identical descriptions',pairs_ok)
+    check('no JS errors in the quiz check',not errs3,errs3)
     b.close()
 print('FAILED:',fails or 'none')

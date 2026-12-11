@@ -88,6 +88,9 @@ def run():
     OUT.write_text(json.dumps(data,ensure_ascii=False,indent=1),encoding='utf-8')
     top=sum(1 for n in nodes if not n['parent'])
     print(f'ok: {len(nodes)} structures ({top} top level), {len(edges)} connections -> {OUT.name} ({OUT.stat().st_size//1024} KB)')
+    # hint only (does not stop the build): very short texts teach little and make weak quiz questions
+    short=[n['name'] for n in nodes if len(n['function'])<40]+[e['from']+' > '+e['to'] for e in edges if len(e['function'])<40]
+    if short: print(f'   hint: {len(short)} function texts under 40 characters, e.g. '+'; '.join(short[:3]))
 def main():
     names=sys.argv[1:] or list(DATASETS)
     for n in names:
