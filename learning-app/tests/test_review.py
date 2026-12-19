@@ -215,6 +215,26 @@ with sync_playwright() as pw:
         check('quiz never offers a second right answer: '+k,r['seen'].get(k,0)>0 and k not in r['bad'],r['seen'].get(k,0))
     pairs_ok=pg3.evaluate("()=>{cardScope='all';for(let i=0;i<200;i++){const m=newMatch();if(!m)return false;const f=m.ids.map(id=>normTxt(N[id].function));if(new Set(f).size!==f.length)return false}return true}")
     check('match pairs never shows two identical descriptions',pairs_ok)
+    # ---- share the app: link dialog, share sheet, copy
+    pg3.evaluate("window.__sh=null;navigator.share=d=>{window.__sh=d;return Promise.resolve()};window.__cp=null;Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>{window.__cp=t;return Promise.resolve()}},configurable:true})")
+    pg3.evaluate("dlg.menu.showModal()"); pg3.click('[data-m=shareapp]'); pg3.wait_for_selector('#dShareApp[open]')
+    url=pg3.input_value('#saUrl')
+    check('share: the dialog shows the app address (Pages address when opened from a file)',url=='https://holgerbuick.github.io/colab-knowledge-graph/learning-app/',url)
+    pg3.click('#saShare'); pg3.wait_for_timeout(200)
+    sh=pg3.evaluate("window.__sh")
+    check('share: the phone share sheet gets title, text and link',sh and sh['url']==url and 'study app' in sh['text'],sh)
+    pg3.click('#saCopy'); pg3.wait_for_timeout(200)
+    check('share: copy puts the link on the clipboard',pg3.evaluate("window.__cp")==url and 'Link copied' in pg3.inner_text('#toast'))
+    pw4=ctx3.new_page()
+    def serve(r):
+        u=r.request.url
+        if u.startswith('http://study.test/app/'):
+            f=ROOT/(u.split('/app/',1)[1].split('?')[0] or 'index.html')
+            return r.fulfill(path=str(f)) if f.is_file() else r.fulfill(status=404)
+        return r.abort()
+    pw4.route('**/*',serve); pw4.goto('http://study.test/app/index.html'); pw4.wait_for_selector('html[data-ready]')
+    check('share: on the web the app shares its own address',pw4.evaluate("appUrl()")=='http://study.test/app/',pw4.evaluate("appUrl()"))
+    pw4.close()
     check('no JS errors in the quiz check',not errs3,errs3)
     b.close()
 print('FAILED:',fails or 'none')

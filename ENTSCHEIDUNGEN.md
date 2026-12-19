@@ -72,3 +72,7 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - **Bereichsmenü „Whole dataset“ statt „Whole graph“:** überall sonst heißt es „dataset“.
 - **Keine Leistungsarbeit nötig:** Messung mit 337 Strukturen: Today 6 ms, Gliederung 2 ms, 20 Quizfragen 8 ms.
 - **Verbindungstexte erweitert:** 122 sehr kurze Funktionstexte (unter 40 Zeichen) in Herz-Kreislauf, Nervensystem und Zellbiologie auf 1–2 Sätze mit Lage, Mechanismus und klinischem Bezug gebracht (aus Fachwissen, nicht gegen ein Lehrbuch geprüft). Dazu schwache Herkunftsangaben der EKG-Wellen („Letter“) und der Zellzyklus-Phasen ausformuliert. Handy-Kopien ändern sich nicht von selbst: Katalog → „Get again“.
+
+## 2026-12-19 · App teilen
+- ☰ → „Share this app with someone“ öffnet einen Dialog mit dem Link, „Share…“ (Teilen-Menü des Handys, nur wenn vorhanden) und „Copy link“. Geteilt wird nur der Link, nie eigene Datensätze oder Fortschritt (dafür gibt es die Sicherung); der Empfänger holt Datensätze aus dem Katalog.
+- Link = die eigene Web-Adresse der App; aus einer Datei, der Chat-Vorschau oder localhost geöffnet, gilt die GitHub-Pages-Adresse `https://holgerbuick.github.io/colab-knowledge-graph/learning-app/` (`APP_URL`). Kein QR-Code (bräuchte eine fremde Bibliothek oder viel eigenen Code).

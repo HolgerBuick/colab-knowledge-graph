@@ -185,6 +185,8 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
   <div class="mh">Edit</div><div class="mg">
     <button data-m="addN">＋ Structure</button><button data-m="addE">＋ Connection</button>
     <button data-m="prompt" class="full">✨ AI prompt generator</button></div>
+  <div class="mh">Share</div><div class="mg">
+    <button data-m="shareapp" class="full">🔗 Share this app with someone</button></div>
   <div class="mh">Backup</div><div class="mg">
     <button data-m="backup" class="full">💾 Back up everything (datasets, progress, settings)</button><button data-m="share" id="mShare" class="full" style="display:none">📤 Share a backup (Drive, mail, …)</button>
     <button data-m="exp">⬇ Export this dataset</button><button data-m="copy">📋 Copy JSON</button>
@@ -257,6 +259,10 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
   <div id="s_err" style="color:var(--dng);margin-top:8px"></div>
   <div class="row"><button class="p" id="bSrs">Save</button><button id="bSrsDef">Defaults</button><button data-close>Close</button></div></dialog>
 
+<dialog id="dShareApp"><h3>Share this app</h3>
+  <p class="hint" style="margin-top:0">Send this link. It opens the app in the browser; on Android tap ⋮ → “Install app” (or “Add to Home screen”) to keep it like an app. The app starts empty: datasets come from 🌐 Dataset catalog. Your own datasets and progress are not sent (for that use 💾 Back up everything).</p>
+  <input id="saUrl" readonly aria-label="Link to the app" style="width:100%">
+  <div class="row"><button class="p" id="saShare" hidden>📤 Share…</button><button id="saCopy">📋 Copy link</button><button data-close>Close</button></div></dialog>
 <dialog id="dCat"><h3>Dataset catalog</h3><div id="catList"><p class="hint">Loading…</p></div><div class="row"><button data-close>Close</button></div></dialog>
 
 <dialog id="dLib"><h3>Library</h3><div id="libList"></div><div class="row"><button data-close>Close</button></div></dialog>
@@ -1689,7 +1695,7 @@ async function linkFile(){
 function unlinkFile(){fh=null;permWait=false;clearTimeout(wt);idbSet(curTitle,null);setSv()}
 
 /* ---------- Library, load, export ---------- */
-const dlg={inst:$('#dInst'),menu:$('#dMenu'),lib:$('#dLib'),cat:$('#dCat'),data:$('#dData'),prompt:$('#dPrompt')};
+const dlg={share:$('#dShareApp'),inst:$('#dInst'),menu:$('#dMenu'),lib:$('#dLib'),cat:$('#dCat'),data:$('#dData'),prompt:$('#dPrompt')};
 function openLib(){
   const k=Object.keys(lib);
   $('#libList').innerHTML=(k.length?k.map(t=>{const g=lib[t].data;
@@ -1728,6 +1734,15 @@ async function backupAll(){
   if(await saveText(backupName(),backupText())){markExport();toast('Backup saved: '+backupName()+' (in your Downloads). Keep it somewhere safe, e.g. on Google Drive.')}
 }
 const canShareFiles=()=>{try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File(['{}'],'x.json',{type:'application/json'})]}))}catch(e){return false}};
+/* the app's own web address; opened from a file (or a preview) it falls back to the GitHub Pages address */
+const APP_URL='https://holgerbuick.github.io/colab-knowledge-graph/learning-app/';
+const appUrl=()=>webVersion()&&!/^(localhost|127\.|\[::1\])/.test(location.hostname)&&location.hostname?location.origin+location.pathname.replace(/index\.html$/,''):APP_URL;
+const SHARE_TXT='A free study app for anatomy and physiology: flashcards, quizzes and spaced repetition, works offline.';
+function openShareApp(){$('#saUrl').value=appUrl();$('#saShare').hidden=!navigator.share;dlg.share.showModal()}
+async function shareApp(){
+  try{await navigator.share({title:'Anatomy study app',text:SHARE_TXT,url:appUrl()})}
+  catch(e){if(!e||e.name!=='AbortError')toast('Sharing did not work here. Use “Copy link” instead.')}
+}
 async function shareBackup(){
   if(!Object.keys(lib).length){toast('There is nothing to back up yet.');return}
   try{await navigator.share({files:[new File([backupText()],backupName(),{type:'application/json'})],title:'Study app backup'});markExport()}
@@ -2176,7 +2191,7 @@ const MENU={
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();dlg.prompt.showModal()},
   cards:need(showCards),chk:need(showCheck),prog:need(showProgress),img:need(()=>prefetchImages(true)),
-  imgst:openImgSt,fz:cycleFz,backup:backupAll,share:shareBackup,
+  imgst:openImgSt,fz:cycleFz,backup:backupAll,share:shareBackup,shareapp:openShareApp,
   imgclear:async()=>{await imgReady;if(await ask('Delete ALL offline images from '+(IMG.mode==='dir'?'the folder “'+IMG.dir.name+'”':'this device')+'? They are downloaded again when needed.','Delete')){await imgClear();objUrls.clear();imgLast=null;setImgStat();toast('Offline images deleted.')}},
   exp:need(exportJSON),copy:need(copyJSON),link:need(linkFile),unlink:unlinkFile,
   addN:need(()=>editNode({id:uid(),name:'',parent:selId,etymology:'',function:''},true)),
@@ -2352,6 +2367,7 @@ function showEmpty(){
   if(t){load(clone(lib[t].data),true);showToday()}else showEmpty();
   backupReminder();setupSW();setupInstall();
   if(canShareFiles())$('#mShare').style.display='';
+  $('#saShare').onclick=shareApp;$('#saCopy').onclick=()=>copyText(appUrl(),'Link copied: '+appUrl());$('#saUrl').onfocus=e=>e.target.select();
   document.documentElement.dataset.ready='1';
 })();
 </script>
