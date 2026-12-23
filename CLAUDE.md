@@ -46,12 +46,12 @@ Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Rep
 - **Oberfläche:** `de.html` wird erzeugt, nie von Hand ändern: Texte in `i18n/de.txt`, dann `build_de.py` (bricht ab, wenn ein Text fehlt), dann `stamp_sw.py`. Nach jeder Änderung an `index.html` nötig.
 - **Datensätze:** `datasets/<name>/de.txt` (gleiche ids, `id | Name | Funktion | Zweitnamen`, Verbindungen in der Reihenfolge von `edges.txt`). Herkunftsangaben übersetzt `etym_de.py` mit `datasets/de_words.txt`; ein neues Wort dort ergänzen. Ergebnis: `datasets/de/*.json`. Der Schlüssel bleibt der englische Titel (`meta.title`), angezeigt wird `meta.label`.
 - **Fallbeispiele:** `datasets/cases/de.txt`, gleiche Reihenfolge wie die englischen.
-- Beide Seiten teilen einen Speicher; beim Umschalten (☰ → „App auf Deutsch“ / „App in English“) bleiben Lernstand, Notizen und eigene Texte. Gleicher deutscher Name, andere Sache: `HOMONYM` in `index.html`. Test: `test_german.py`.
+- Beide Seiten teilen einen Speicher; beim Umschalten (☰ → „App auf Deutsch“ / „App in English“) bleiben Lernstand, Notizen und eigene Texte. Gleicher deutscher Name, andere Sache: `HOMONYM` in `index.html`. Tests: `test_german.py`, `test_language_switch.py`.
 
 ## 6. Befehle
 
 ```
-for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 42 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
+for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 43 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
 python3 learning-app/datasets/build_dataset.py
 python3 learning-app/datasets/build_cases.py
 python3 learning-app/datasets/build_catalog.py

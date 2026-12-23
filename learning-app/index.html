@@ -739,7 +739,7 @@ function netAll(){
 const netOne=()=>({N,edges:data.edges});
 const manyDs=()=>Object.keys(lib).some(t=>t!==curTitle&&!isBackup(t));
 /* shown name of a dataset: the title is its key in the library and stays the same in every language */
-const dsN=t=>{const k=t.match(/^(.*)( \(backup \d{4}-.*)$/);if(k)return dsN(k[1])+k[2];const m=lib[t]&&lib[t].data.meta;if(m&&m.label)return m.label;const e=catItems.find(e=>e.title===t);return e&&e.label||t};
+const dsN=t=>{const k=t.match(/^(.*)( \(backup \d{4}-.*)$/);if(k)return dsN(k[1])+k[2];const m=lib[t]&&lib[t].data.meta;if(m&&m.label&&!(LANG==='en'&&catItems.some(e=>e.title===t)))return m.label;const e=catItems.find(e=>e.title===t);return e&&e.label||t};
 const dsShort=t=>LANG==='de'&&dsN(t)!==t?dsN(t).replace(/ des Menschen$/,''):t.replace(/^Human /,'').replace(/ System$/,'');
 /* attributes of a button that opens a point of the network, in its own dataset when it is not in the open one */
 const netGo=(G,i,kind)=>{const s=G.N[i].src;return !s||s[0].t===curTitle?`data-${kind}="${esc(i)}"`:`data-x${kind}="${esc(s[0].id)}" data-xt="${esc(s[0].t)}"`};
@@ -1559,7 +1559,7 @@ const inWords=ms=>{const h=Math.round(ms/36e5);return h<1?'less than an hour':h<
 const slim=i=>Object.keys(lib).length>3&&!i.learned&&i.title!==curTitle&&!i.listed;
 const slimDeck=i=>`<div class="deck slim"><div><h3>${esc(dsN(i.title))}${i.core?' <span class="tag">⭐ essentials</span>':''}</h3><span class="hint">${i.total} cards${i.fresh?' · '+i.fresh+' new today':i.capped?' · Daily limit reached ✓':''}</span></div><button data-open="${esc(i.title)}" aria-label="Browse ${esc(dsN(i.title))}">☰</button>${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 new</button>`:`<button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'} aria-label="Learn ${esc(dsN(i.title))}">🎓 Learn</button>`}</div>`;
 function showToday(){
-  if(!autoBusy&&catItems.some(e=>langOff(e)&&needsUpdate(e)))setTimeout(autoUpdate,300);   /* the change of language was interrupted: go on */
+  if(!autoBusy&&!(langSt&&langSt.fail)&&catItems.some(e=>langOff(e)&&turnable(e)))setTimeout(autoUpdate,300);   /* the change of language was interrupted: go on */
   selE=null;ed=null;
   const titles=Object.keys(lib).sort((a,b)=>(b===curTitle)-(a===curTitle));
   /* order: the open one, then datasets with cards to repeat, then other started ones, then new ones */
@@ -2291,7 +2291,7 @@ function mergeUpdate(old,base,neu){
 async function saveEntry(title,entry){
   const prev=lib[title];lib[title]=entry;
   if(!(await kvSet('g:'+title,entry))){lib[title]=prev;throw new Error('Could not save on this device, nothing was changed.')}
-  if(title===curTitle){const home=curView&&curView.k==='t';load(clone(entry.data),true);if(home)showToday()}
+  if(title===curTitle){const home=curView&&curView.k==='t';const v=curView,c=collapsed;load(clone(entry.data),true);if(home)showToday();else if(v&&'one'.includes(v.k)){collapsed=c;renderTree();restoreView(v)}}
 }
 async function updateDataset(title,neu,sha){
   validate(neu);const cur=lib[title],r=mergeUpdate(clone(cur.data),cur.src&&cur.src.base,neu);
@@ -2371,12 +2371,20 @@ let catItems=[],catBase='datasets/';
 const GH_BASE='https://raw.githubusercontent.com/HolgerBuick/colab-knowledge-graph/main/learning-app/datasets/';
 const webVersion=()=>location.protocol==='http:'||location.protocol==='https:';
 let caseSrc=null;
-async function loadIndex(){
+/* files once loaded stay on the device (same store as in sw.js), so changing the language back needs no download */
+const dstore=()=>window.caches&&webVersion()?caches.open('wg-data').catch(()=>null):Promise.resolve(null);
+const durl=f=>new URL(catBase+f,location.href).href;
+const keepFile=(f,b)=>{dstore().then(c=>c&&c.put(durl(f),new Response(b,{headers:{'Content-Type':'application/json'}}))).catch(()=>{})};
+/* a dead connection must not wait forever */
+const netOpt=ms=>({cache:'no-store',...(window.AbortSignal&&AbortSignal.timeout?{signal:AbortSignal.timeout(ms)}:{})});
+async function loadIndex(saved){
   catBase=webVersion()?'datasets/':GH_BASE;
-  const r=await fetch(catBase+'index.json',{cache:'no-store'});
+  const st=saved?await dstore():null,r=saved?st&&await st.match(durl('index.json')):await fetch(catBase+'index.json',netOpt(20000));
+  if(!r)throw new Error('no saved catalog');
   if(!r.ok)throw new Error('HTTP '+r.status);
-  const c=await r.json();
+  const tx=await r.text(),c=JSON.parse(tx);
   if(!c||!Array.isArray(c.datasets))throw new Error('unexpected format');
+  if(!saved)keepFile('index.json',tx);
   caseSrc=c.cases&&typeof c.cases.file==='string'&&/^[\w.-]+\/[\w.-]+\.json$/.test(c.cases.file)?c.cases:null;
   const f=x=>x&&typeof x.file==='string'&&/^(?:de\/)?[\w.-]+\.json$/.test(x.file);
   if(LANG==='de'&&c.cases&&f(c.cases.de))caseSrc=c.cases.de;
@@ -2384,12 +2392,12 @@ async function loadIndex(){
 }
 /* one dataset file; the fingerprint must match the catalog, so that an older saved copy never counts as the new version */
 async function fetchDataset(e){
-  const r=await fetch(catBase+e.file,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
+  const can=!!(e.sha1&&window.crypto&&crypto.subtle),
+    same=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-1',b))].map(x=>x.toString(16).padStart(2,'0')).join('').startsWith(e.sha1);
+  if(can)try{const c=await dstore(),m=c&&await c.match(durl(e.file));if(m){const b=await m.arrayBuffer();if(await same(b))return new TextDecoder().decode(b)}}catch(x){}
+  const r=await fetch(catBase+e.file,netOpt(60000));if(!r.ok)throw new Error('HTTP '+r.status);
   const b=await r.arrayBuffer();
-  if(e.sha1&&window.crypto&&crypto.subtle){
-    const h=[...new Uint8Array(await crypto.subtle.digest('SHA-1',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
-    if(!h.startsWith(e.sha1))throw new Error('the new version has not arrived yet, try again in a few minutes');
-  }
+  if(can){if(!await same(b))throw new Error('the new version has not arrived yet, try again in a few minutes');keepFile(e.file,b.slice(0))}
   return new TextDecoder().decode(b);
 }
 /* catalog datasets that are not on this device */
@@ -2455,35 +2463,74 @@ async function updateFromCatalog(items,btn){
    Datasets that did not come from the catalog are only offered: the app cannot tell own texts from old ones there. */
 let updCount=0,updDone=[],autoUpd=true;try{autoUpd=localStorage.getItem('wg_autoupd')!=='0'}catch(e){}
 document.addEventListener('change',e=>{if(e.target.id!=='autoUpd')return;autoUpd=e.target.checked;try{localStorage.setItem('wg_autoupd',autoUpd?'1':'0')}catch(err){}if(autoUpd)autoUpdate()});
-function updNote(){updCount=catItems.filter(needsUpdate).length;const el=$('#updn');if(el)el.innerHTML=updHtml()}
+function updNote(){updCount=catItems.filter(e=>needsUpdate(e)&&!(langOff(e)&&turnable(e))).length;const el=$('#updn');if(el)el.innerHTML=updHtml()}
 const freshSets=()=>Object.keys(lib).length?missing().filter(e=>!catSeen.includes(e.title)):[];
 function updHtml(){
   const f=freshSets();
-  return langHint()+(updDone.length?`<div class="box">✓ <b>Improved texts loaded</b> <span class="hint">${updDone.map(t=>esc(dsN(t))).join(', ')}</span> <button data-updok aria-label="Dismiss">OK</button></div>`:'')+
+  return langHint()+langBox()+(updDone.length?`<div class="box">✓ <b>Improved texts loaded</b> <span class="hint">${updDone.map(t=>esc(dsN(t))).join(', ')}</span> <button data-updok aria-label="Dismiss">OK</button></div>`:'')+
     (updCount?`<div class="box">🔄 <b>${updCount} dataset update${updCount>1?'s':''}</b> with improved texts. <button data-m="cat">Show</button></div>`:'')+
     (f.length?`<div class="box">✨ <b>${f.length} more dataset${f.length>1?'s':''}</b> <span class="hint">${f.map(e=>esc(dsShort(e.title))).join(', ')} (${sizeOf(f)})</span><div class="row" style="margin:8px 0 0"><button class="p" data-getall>⬇ Get ${f.length>1?'all':'it'}</button><button data-seen>Not now</button></div></div>`:'');
 }
 let autoBusy=false;
+/* a dataset whose texts may be replaced without asking: from the catalog, not turned back by hand, not linked to a file */
+const turnable=e=>{const x=lib[e.title];return !!(x&&x.src&&x.hold!==e.sha1&&needsUpdate(e)&&!(fh&&e.title===curTitle))};
+const atHome=()=>!!(curView&&curView.k==='t'&&!document.querySelector('dialog[open]'));
+/* change of language: progress {n,of} or {fail} */
+let langSt=null;
+function langBox(){
+  if(!langSt)return '';
+  if(langSt.fail)return '<div class="box" data-langst role="status">🌐 <b>Some datasets are still in the other language.</b> <span class="hint">The app needs the internet once for this.</span><div class="row" style="margin:8px 0 0"><button class="p" data-langretry>Try again</button></div></div>';
+  return '<div class="box" data-langst role="status">🌐 <b>The datasets are changing to English</b> <span class="hint">'+langSt.n+' / '+langSt.of+'</span><div class="goal" style="margin:8px 0 4px"><div class="bar"><i style="width:'+Math.max(4,Math.round(langSt.n/langSt.of*100))+'%"></i></div></div><span class="hint">You can already use the app.</span></div>';
+}
+/* all files at the same time; the open dataset only while nothing is being learned or edited, showToday() goes on with it later */
+async function turnLang(l){
+  let i=0,fail=0,wait=0;langSt={n:0,of:l.length};
+  if(atHome())showToday();else toast('The datasets are changing to English');
+  const free=e=>e.title!==curTitle||!!(curView&&'tone'.includes(curView.k)&&!ed&&!document.querySelector('dialog[open]'));
+  await Promise.all([1,2,3,4,5,6].map(async()=>{
+    while(i<l.length){
+      const e=l[i++];
+      try{
+        const j=parseDataset(await fetchDataset(e));
+        if(!langOff(e))continue;
+        if(!free(e)){wait++;continue}
+        await updateDataset(e.title,j,e.sha1);langSt.n++;updNote();
+      }catch(err){fail++}
+    }
+  }));
+  langSt=fail?{fail}:null;
+  if(!fail&&!wait)toast('All datasets are now in English.');
+}
 async function autoUpdate(){
-  const l=catItems.filter(e=>needsUpdate(e)&&(autoUpd||langOff(e)));
-  if(autoBusy||!l.length)return;autoBusy=true;const turn=l.some(langOff);if(turn)toast('The datasets change to this language…');
+  if(autoBusy)return;
+  const l=catItems.filter(e=>turnable(e)&&(autoUpd||langOff(e))),lo=l.filter(langOff).sort((a,b)=>(b.title===curTitle)-(a.title===curTitle));
+  if(!lo.length&&langSt){langSt=null;updNote()}
+  if(!l.length)return;autoBusy=true;
   try{
+    if(lo.length)await turnLang(lo);
     for(const e of l){
-      const x=lib[e.title];if(!x.src||x.hold===e.sha1||(fh&&e.title===curTitle))continue;
+      if(lo.includes(e))continue;
       let j;try{j=parseDataset(await fetchDataset(e))}catch(err){continue}
       if(!curView||curView.k!=='t'||document.querySelector('dialog[open]:not(#dCat)'))break;   /* never change texts in the middle of learning or editing; the next start tries again */
-      const turned=langOff(e);try{await updateDataset(e.title,j,e.sha1);if(!turned)updDone.push(e.title)}catch(err){}
+      if(!turnable(e))continue;
+      try{await updateDataset(e.title,j,e.sha1);updDone.push(e.title)}catch(err){}
     }
-  }finally{autoBusy=false;if(turn&&curView&&curView.k==='t'&&!document.querySelector('dialog[open]'))showToday();updNote();if(dlg.cat.open)renderCatalog()}
+  }finally{autoBusy=false;if(lo.length&&atHome())showToday();updNote();if(dlg.cat.open)renderCatalog()}
 }
+document.addEventListener('close',()=>{if(!autoBusy&&!(langSt&&langSt.fail)&&catItems.some(e=>e.title===curTitle&&langOff(e)&&turnable(e)))setTimeout(autoUpdate,600)},true);
 async function lookForDataUpdates(){
-  if(!webVersion()||navigator.onLine===false)return;
-  try{catSeen=await kvGet('catSeen')||[];if(!Array.isArray(catSeen))catSeen=[];await loadIndex()}catch(e){return}
+  if(!webVersion())return;
+  const other=Object.values(lib).filter(x=>x.src&&((x.data.meta||{}).language||'English')!==(LANG==='de'?'Deutsch':'English')).length,
+    stop=()=>{if(other&&(!catItems.length||catItems.some(e=>langOff(e)&&turnable(e)))){langSt={fail:1};updNote()}},
+    cases=async()=>{try{if(await loadCases()&&atHome())showToday()}catch(e){}};
+  /* the language was changed: first with the files already on the device */
+  if(other){langSt={n:0,of:other};updNote();try{await loadIndex(true);await Promise.all([autoUpdate(),cases()])}catch(e){}}
+  if(navigator.onLine===false){stop();return}
+  try{catSeen=await kvGet('catSeen')||[];if(!Array.isArray(catSeen))catSeen=[];await loadIndex()}catch(e){stop();return}
   if(!Object.keys(lib).length){const w=$('#welInfo');if(w)w.textContent=welInfo();return}
   await markSeen(Object.keys(lib).filter(x=>catItems.some(e=>e.title===x)));
   updNote();
-  try{if(await loadCases()&&curView&&curView.k==='t'&&!document.querySelector('dialog[open]'))showToday()}catch(e){}
-  await autoUpdate();
+  await Promise.all([autoUpdate(),cases()]);
 }
 async function addFromCatalog(i,btn){
   const e=catItems[i];if(!e)return;
@@ -3181,7 +3228,7 @@ function langHint(){
   try{if(LANG!=='en'||!webVersion()||!/^de\b/i.test(navigator.language||'')||localStorage.getItem('wg_lang'))return ''}catch(e){return ''}
   return '<div class="box" data-langhint lang="de">🇩🇪 <b>Die App gibt es auch auf Deutsch.</b> <span class="hint">Lernstand und Notizen bleiben erhalten.</span><div class="row" style="margin:8px 0 0"><button class="p" data-m="lang">Auf Deutsch umschalten</button><button data-keepen>Bei Englisch bleiben</button></div></div>';
 }
-function setLang(l){try{localStorage.setItem('wg_lang',l)}catch(e){}location.replace(pageFor(l))}
+function setLang(l){try{localStorage.setItem('wg_lang',l)}catch(e){}toast(l==='de'?'Deutsch …':'English …');setTimeout(()=>location.replace(pageFor(l)),30)}
 const MENU={lang:()=>setLang(LANG==='de'?'en':'de'),
   lib:openLib,
   cat:openCatalog,inst:showInstall,srs:openSrs,study:need(showStudy),practice:need(()=>showPractice()),cases:need(showCases),hear:need(showHear),roots:need(()=>showRoots()),conf:need(showConf),theme:cycleTheme,upd:checkUpdate,fresh:reloadFresh,quiz:need(()=>{quizScope='all';showQuiz()}),
@@ -3287,6 +3334,7 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-lcat]')){dlg.lib.close();dlg.data.close();MENU.cat();return}
   if(x=t.closest('[data-getall]')){getAll(x);return}
   if(t.closest('[data-seen]')){markSeen(catItems.map(e=>e.title)).then(updNote);toast('You find them any time in ☰ → Dataset catalog.');return}
+  if(t.closest('[data-langretry]')){langSt=null;updNote();lookForDataUpdates();return}
   if(t.closest('[data-keepen]')){try{localStorage.setItem('wg_lang','en')}catch(x){}document.querySelectorAll('[data-langhint]').forEach(x=>x.remove());return}
   if(t.closest('[data-updok]')){updDone=[];updNote();return}
   if(t.closest('[data-wcat]')){MENU.cat();return}
