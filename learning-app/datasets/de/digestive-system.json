@@ -1,0 +1,4089 @@
+{
+ "meta": {
+  "title": "Human Digestive System",
+  "label": "Verdauungssystem des Menschen",
+  "language": "Deutsch",
+  "description": "Mund, Speiseröhre, Magen, Darm, Leber, Galle und Bauchspeicheldrüse, Darmwand, Enzyme, Aufnahme, Hormone und Bewegung, Blutversorgung und häufige Krankheiten, mit Wortherkunft und Funktion."
+ },
+ "nodes": [
+  {
+   "id": "digestive_system",
+   "name": "Verdauungssystem",
+   "parent": null,
+   "etymology": "Lateinisch digerere 'trennen, ordnen'",
+   "function": "Zerlegt Nahrung in kleine Moleküle, bringt sie in Blut oder Lymphe und entsorgt den Rest; ein mehrere Meter langes Rohr vom Mund bis zum After mit seinen Drüsen.",
+   "images": [],
+   "en": "Digestive system",
+   "synonyms": [
+    "Verdauungstrakt",
+    "Magen-Darm-Trakt"
+   ]
+  },
+  {
+   "id": "mouth_throat",
+   "name": "Mund und Schlucken",
+   "parent": "digestive_system",
+   "etymology": "Altenglisch muth 'Mund'",
+   "function": "Nimmt Nahrung auf, zerkleinert sie, mischt sie mit Speichel und gibt sie an die Speiseröhre weiter.",
+   "images": [],
+   "en": "Mouth and swallowing"
+  },
+  {
+   "id": "oesophagus_stomach",
+   "name": "Speiseröhre und Magen",
+   "parent": "digestive_system",
+   "etymology": "Griechisch oisophagos 'Speiseröhre' + stomachos 'Kehle, Magen'",
+   "function": "Das Speiserohr und der Speicher, in dem Säure und Pepsin die Eiweißverdauung beginnen.",
+   "images": [],
+   "en": "Oesophagus and stomach"
+  },
+  {
+   "id": "intestines",
+   "name": "Dünndarm und Dickdarm",
+   "parent": "digestive_system",
+   "etymology": "Lateinisch intestinus 'innerlich'",
+   "function": "Hauptort von Verdauung und Aufnahme, danach Rückgewinnung von Wasser und Bildung des Stuhls.",
+   "images": [],
+   "en": "Small and large intestine"
+  },
+  {
+   "id": "liver_biliary",
+   "name": "Leber und Gallenwege",
+   "parent": "digestive_system",
+   "etymology": "Altenglisch lifer 'Leber' + lateinisch bilis 'Galle'",
+   "function": "Die größte Drüse mit den Gängen und dem Speicher für ihre Galle.",
+   "images": [],
+   "en": "Liver and biliary tract"
+  },
+  {
+   "id": "pancreas_group",
+   "name": "Bauchspeicheldrüse",
+   "parent": "digestive_system",
+   "etymology": "Griechisch pan 'alle' + kreas 'Fleisch'",
+   "function": "Drüse hinter dem Magen, die Verdauungsenzyme und Bikarbonat für den Darm und Hormone für das Blut bildet.",
+   "images": [],
+   "en": "Pancreas",
+   "synonyms": [
+    "Pankreas"
+   ]
+  },
+  {
+   "id": "gut_wall_peritoneum",
+   "name": "Darmwand und Bauchfell",
+   "parent": "digestive_system",
+   "etymology": "Altenglisch guttas 'Eingeweide' + griechisch peritonaion 'herumgespannt'",
+   "function": "Die gemeinsamen Schichten des Verdauungsrohrs, sein eigenes Nervensystem und die Haut, die den Bauchraum auskleidet.",
+   "images": [],
+   "en": "Gut wall and peritoneum"
+  },
+  {
+   "id": "digestion_enzymes",
+   "name": "Enzyme und Verdauungssäfte",
+   "parent": "digestive_system",
+   "etymology": "Griechisch en 'in' + zyme 'Sauerteig'",
+   "function": "Die Werkzeuge, die Kohlenhydrate, Eiweiße, Fette und Nukleinsäuren spalten.",
+   "images": [],
+   "en": "Enzymes and digestive juices"
+  },
+  {
+   "id": "absorption",
+   "name": "Aufnahme der Nährstoffe",
+   "parent": "digestive_system",
+   "etymology": "Lateinisch absorbere 'verschlingen'",
+   "function": "Wie Spaltprodukte, Wasser, Minerale und Vitamine durch die Darmschleimhaut gelangen.",
+   "images": [],
+   "en": "Absorption of nutrients",
+   "synonyms": [
+    "Resorption"
+   ]
+  },
+  {
+   "id": "gut_control",
+   "name": "Steuerung der Verdauung",
+   "parent": "digestive_system",
+   "etymology": "Mittellateinisch contrarotulus 'Gegenrolle, Register'",
+   "function": "Hormone, Nerven und Bewegungsmuster, die Säfte und Transport an die Mahlzeit anpassen.",
+   "images": [],
+   "en": "Control of digestion"
+  },
+  {
+   "id": "gut_vessels",
+   "name": "Gefäße des Verdauungssystems",
+   "parent": "digestive_system",
+   "etymology": "Lateinisch vascellum 'kleines Gefäß'",
+   "function": "Drei Arterien aus der Aorta und eine Vene, die alles Darmblut zuerst durch die Leber führt.",
+   "images": [],
+   "en": "Vessels of the digestive system"
+  },
+  {
+   "id": "digestive_disorders",
+   "name": "Erkrankungen der Verdauung",
+   "parent": "digestive_system",
+   "etymology": "Lateinisch dis- 'auseinander' + ordo 'Ordnung'",
+   "function": "Häufige Krankheiten, die zeigen, was jeder Teil normalerweise tut.",
+   "images": [],
+   "en": "Disorders of digestion"
+  },
+  {
+   "id": "oral_cavity",
+   "name": "Mundhöhle",
+   "parent": "mouth_throat",
+   "etymology": "Lateinisch os, oris 'Mund' + cavus 'hohl'",
+   "function": "Raum von den Lippen bis zum Rachen, in dem Nahrung gekaut, befeuchtet und geschmeckt wird.",
+   "images": [],
+   "en": "Oral cavity",
+   "synonyms": [
+    "Cavum oris"
+   ]
+  },
+  {
+   "id": "lips",
+   "name": "Lippen",
+   "parent": "oral_cavity",
+   "etymology": "Altenglisch lippa 'Lippe'",
+   "function": "Muskulöse Falten, die den Mund schließen, die Nahrung ertasten und beim Sprechen helfen.",
+   "images": [],
+   "en": "Lips"
+  },
+  {
+   "id": "cheeks",
+   "name": "Wangen",
+   "parent": "oral_cavity",
+   "etymology": "Altenglisch ceace 'Kiefer, Wange'",
+   "function": "Muskulöse Seitenwände, die die Nahrung zwischen den Zähnen halten.",
+   "images": [],
+   "en": "Cheeks"
+  },
+  {
+   "id": "gums",
+   "name": "Zahnfleisch (Gingiva)",
+   "parent": "oral_cavity",
+   "etymology": "Altenglisch goma 'Gaumen'",
+   "function": "Feste Schleimhaut um die Zahnhälse; dichtet sie gegen Keime ab.",
+   "images": [],
+   "en": "Gums (gingiva)",
+   "synonyms": [
+    "Gingiva"
+   ]
+  },
+  {
+   "id": "hard_palate",
+   "name": "Harter Gaumen",
+   "parent": "oral_cavity",
+   "etymology": "Lateinisch palatum 'Gaumen'",
+   "function": "Knöcherner vorderer Teil des Munddachs, gegen den die Zunge die Nahrung drückt.",
+   "images": [],
+   "en": "Hard palate",
+   "synonyms": [
+    "Palatum durum"
+   ]
+  },
+  {
+   "id": "soft_palate",
+   "name": "Weicher Gaumen",
+   "parent": "oral_cavity",
+   "etymology": "Lateinisch palatum 'Gaumen'",
+   "function": "Beweglicher, muskulöser hinterer Teil des Munddachs; verschließt beim Schlucken den Weg zur Nase.",
+   "images": [],
+   "en": "Soft palate",
+   "synonyms": [
+    "Gaumensegel",
+    "Palatum molle"
+   ]
+  },
+  {
+   "id": "uvula",
+   "name": "Gaumenzäpfchen",
+   "parent": "oral_cavity",
+   "etymology": "Lateinisch uvula 'kleine Traube'",
+   "function": "Kleiner Zapfen am Hinterrand des Munddachs; hilft, die Nase abzudichten.",
+   "images": [],
+   "en": "Uvula",
+   "synonyms": [
+    "Uvula"
+   ]
+  },
+  {
+   "id": "tongue",
+   "name": "Zunge",
+   "parent": "mouth_throat",
+   "etymology": "Altenglisch tunge 'Zunge'",
+   "function": "Muskulöses Organ, das die Nahrung bewegt, mischt und schmeckt und das Schlucken einleitet.",
+   "images": [],
+   "en": "Tongue",
+   "synonyms": [
+    "Lingua"
+   ]
+  },
+  {
+   "id": "filiform_papillae",
+   "name": "Fadenpapillen",
+   "parent": "tongue",
+   "etymology": "Lateinisch filum 'Faden' + papilla 'Brustwarze'",
+   "function": "Feine raue Fäden, die die Nahrung festhalten; sie tragen keine Geschmacksknospen.",
+   "images": [],
+   "en": "Filiform papillae",
+   "synonyms": [
+    "Papillae filiformes"
+   ]
+  },
+  {
+   "id": "fungiform_papillae",
+   "name": "Pilzpapillen",
+   "parent": "tongue",
+   "etymology": "Lateinisch fungus 'Pilz'",
+   "function": "Kleine rote Punkte, vor allem an Spitze und Rändern, mit je einigen Geschmacksknospen.",
+   "images": [],
+   "en": "Fungiform papillae",
+   "synonyms": [
+    "Papillae fungiformes"
+   ]
+  },
+  {
+   "id": "vallate_papillae",
+   "name": "Wallpapillen",
+   "parent": "tongue",
+   "etymology": "Lateinisch vallum 'Wall'",
+   "function": "Etwa acht bis zwölf große Papillen hinten in V-Form, jede in einem Graben mit vielen Geschmacksknospen.",
+   "images": [],
+   "en": "Vallate papillae",
+   "synonyms": [
+    "Papillae vallatae"
+   ]
+  },
+  {
+   "id": "taste_buds",
+   "name": "Geschmacksknospen",
+   "parent": "tongue",
+   "etymology": "Altfranzösisch taster 'berühren, schmecken'",
+   "function": "Gruppen von 50 bis 100 Sinneszellen für süß, salzig, sauer, bitter und umami, etwa alle zehn Tage erneuert.",
+   "images": [],
+   "en": "Taste buds"
+  },
+  {
+   "id": "frenulum",
+   "name": "Zungenbändchen",
+   "parent": "tongue",
+   "etymology": "Lateinisch frenulum 'kleiner Zügel'",
+   "function": "Falte, die die Unterseite mit dem Mundboden verbindet; ist sie zu kurz, behindert sie die Bewegung.",
+   "images": [],
+   "en": "Frenulum of the tongue",
+   "synonyms": [
+    "Frenulum linguae"
+   ]
+  },
+  {
+   "id": "teeth",
+   "name": "Zähne",
+   "parent": "mouth_throat",
+   "etymology": "Altenglisch toth 'Zahn'",
+   "function": "Zweiunddreißig harte Werkzeuge beim Erwachsenen, zwanzig beim Kind, die Nahrung schneiden und zermahlen.",
+   "images": [],
+   "en": "Teeth",
+   "synonyms": [
+    "Dentes"
+   ]
+  },
+  {
+   "id": "incisors",
+   "name": "Schneidezähne",
+   "parent": "teeth",
+   "etymology": "Lateinisch incidere 'einschneiden'",
+   "function": "Acht vordere Zähne mit scharfer Kante zum Abbeißen.",
+   "images": [],
+   "en": "Incisors",
+   "synonyms": [
+    "Incisivi"
+   ]
+  },
+  {
+   "id": "canines",
+   "name": "Eckzähne",
+   "parent": "teeth",
+   "etymology": "Lateinisch canis 'Hund'",
+   "function": "Vier spitze Zähne mit den längsten Wurzeln, zum Festhalten und Reißen.",
+   "images": [],
+   "en": "Canines",
+   "synonyms": [
+    "Canini"
+   ]
+  },
+  {
+   "id": "premolars",
+   "name": "Vordere Backenzähne",
+   "parent": "teeth",
+   "etymology": "Lateinisch prae 'vor' + mola 'Mühlstein'",
+   "function": "Acht Zähne mit meist zwei Höckern, die Nahrung zerdrücken; im Milchgebiss nicht vorhanden.",
+   "images": [],
+   "en": "Premolars",
+   "synonyms": [
+    "Prämolaren"
+   ]
+  },
+  {
+   "id": "molars",
+   "name": "Hintere Backenzähne",
+   "parent": "teeth",
+   "etymology": "Lateinisch mola 'Mühlstein'",
+   "function": "Mit den Weisheitszähnen zwölf breite Zähne hinten, die mit großer Kraft mahlen.",
+   "images": [],
+   "en": "Molars",
+   "synonyms": [
+    "Molaren",
+    "Mahlzähne"
+   ]
+  },
+  {
+   "id": "enamel",
+   "name": "Zahnschmelz",
+   "parent": "teeth",
+   "etymology": "Altfranzösisch esmail 'Glasur'",
+   "function": "Härteste Substanz des Körpers, über 95 Prozent Mineral; kann nicht nachwachsen, weil seine Zellen beim Zahndurchbruch verloren gehen.",
+   "images": [],
+   "en": "Enamel",
+   "synonyms": [
+    "Enamelum"
+   ]
+  },
+  {
+   "id": "dentine",
+   "name": "Dentin",
+   "parent": "teeth",
+   "etymology": "Lateinisch dens 'Zahn'",
+   "function": "Knochenähnliche Hauptmasse des Zahns mit feinen Kanälchen, die Schmerz bei Kaltem und Süßem leiten.",
+   "images": [],
+   "en": "Dentine",
+   "synonyms": [
+    "Zahnbein"
+   ]
+  },
+  {
+   "id": "dental_pulp",
+   "name": "Zahnpulpa",
+   "parent": "teeth",
+   "etymology": "Lateinisch pulpa 'Fleisch'",
+   "function": "Weicher Kern mit Gefäßen und Nerven; entzündet sich, wenn Karies tief geht.",
+   "images": [],
+   "en": "Dental pulp",
+   "synonyms": [
+    "Zahnmark"
+   ]
+  },
+  {
+   "id": "cementum",
+   "name": "Zahnzement",
+   "parent": "teeth",
+   "etymology": "Lateinisch caementum 'Bruchstein'",
+   "function": "Dünne knochenähnliche Schicht um die Wurzel, in der die Haltefasern verankert sind.",
+   "images": [],
+   "en": "Cementum",
+   "synonyms": [
+    "Cementum"
+   ]
+  },
+  {
+   "id": "periodontal_ligament",
+   "name": "Wurzelhaut",
+   "parent": "teeth",
+   "etymology": "Griechisch peri 'um herum' + odous 'Zahn'",
+   "function": "Kollagenfasern, die die Wurzel in ihrem Fach aufhängen, den Biss abfedern und seine Kraft messen.",
+   "images": [],
+   "en": "Periodontal ligament",
+   "synonyms": [
+    "Desmodont",
+    "Parodontalligament"
+   ]
+  },
+  {
+   "id": "salivary_glands",
+   "name": "Speicheldrüsen",
+   "parent": "mouth_throat",
+   "etymology": "Lateinisch saliva 'Speichel'",
+   "function": "Drei große Paare und viele kleine Drüsen, die 0,5 bis 1,5 Liter Speichel am Tag bilden.",
+   "images": [],
+   "en": "Salivary glands"
+  },
+  {
+   "id": "parotid_gland",
+   "name": "Ohrspeicheldrüse",
+   "parent": "salivary_glands",
+   "etymology": "Griechisch para 'neben' + ous, otos 'Ohr'",
+   "function": "Größtes Paar, vor dem Ohr; gibt dünnen, wässrigen, amylasereichen Saft ab. Schwillt bei Mumps an.",
+   "images": [],
+   "en": "Parotid gland",
+   "synonyms": [
+    "Glandula parotidea",
+    "Parotis"
+   ]
+  },
+  {
+   "id": "submandibular_gland",
+   "name": "Unterkieferspeicheldrüse",
+   "parent": "salivary_glands",
+   "etymology": "Lateinisch sub 'unter' + mandibula 'Kiefer'",
+   "function": "Paar unter dem Unterkiefer, das den meisten Ruhespeichel bildet; hier entstehen am häufigsten Steine.",
+   "images": [],
+   "en": "Submandibular gland",
+   "synonyms": [
+    "Glandula submandibularis"
+   ]
+  },
+  {
+   "id": "sublingual_gland",
+   "name": "Unterzungenspeicheldrüse",
+   "parent": "salivary_glands",
+   "etymology": "Lateinisch sub 'unter' + lingua 'Zunge'",
+   "function": "Kleinstes der großen Paare, im Mundboden; gibt vor allem Schleim ab.",
+   "images": [],
+   "en": "Sublingual gland",
+   "synonyms": [
+    "Glandula sublingualis"
+   ]
+  },
+  {
+   "id": "saliva",
+   "name": "Speichel",
+   "parent": "mouth_throat",
+   "etymology": "Lateinisch saliva 'Speichel'",
+   "function": "Befeuchtet und löst Nahrung, beginnt die Stärkeverdauung, schützt die Zähne mit Bikarbonat und Mineralen und bekämpft Keime.",
+   "images": [],
+   "en": "Saliva",
+   "synonyms": [
+    "Saliva"
+   ]
+  },
+  {
+   "id": "food_bolus",
+   "name": "Bissen (Bolus)",
+   "parent": "mouth_throat",
+   "etymology": "Griechisch bolos 'Klumpen, Scholle'",
+   "function": "Gekaute, glitschige Kugel aus Nahrung, bereit zum Schlucken.",
+   "images": [],
+   "en": "Food bolus"
+  },
+  {
+   "id": "swallowing",
+   "name": "Schluckakt (Deglutition)",
+   "parent": "mouth_throat",
+   "etymology": "Altenglisch swelgan 'schlucken'",
+   "function": "Eine willkürliche und zwei automatische Phasen, die den Bissen in unter zehn Sekunden zum Magen bringen.",
+   "images": [],
+   "en": "Swallowing (deglutition)"
+  },
+  {
+   "id": "oral_phase",
+   "name": "Orale Phase",
+   "parent": "swallowing",
+   "etymology": "Lateinisch os, oris 'Mund' + griechisch phasis 'Erscheinung'",
+   "function": "Die Zunge schiebt den Bissen am Gaumen nach hinten; der einzige Teil, der unserem Willen folgt.",
+   "images": [],
+   "en": "Oral phase"
+  },
+  {
+   "id": "pharyngeal_phase",
+   "name": "Pharyngeale Phase",
+   "parent": "swallowing",
+   "etymology": "Griechisch pharynx 'Kehle'",
+   "function": "Reflex von unter einer Sekunde: Nase und Kehlkopf werden verschlossen, die Atmung stoppt, und der Bissen wird nach unten gedrückt.",
+   "images": [],
+   "en": "Pharyngeal phase"
+  },
+  {
+   "id": "oesophageal_phase",
+   "name": "Ösophageale Phase",
+   "parent": "swallowing",
+   "etymology": "Griechisch oisophagos 'Speiseröhre'",
+   "function": "Eine Welle trägt den Bissen zum Magen, sogar im Liegen oder kopfüber.",
+   "images": [],
+   "en": "Oesophageal phase"
+  },
+  {
+   "id": "oesophagus",
+   "name": "Speiseröhre",
+   "parent": "oesophagus_stomach",
+   "etymology": "Griechisch oisophagos 'Speiseröhre'",
+   "function": "Muskelschlauch von etwa 25 cm hinter der Luftröhre; oben quergestreifte, unten glatte Muskulatur.",
+   "images": [],
+   "en": "Oesophagus",
+   "synonyms": [
+    "Ösophagus"
+   ]
+  },
+  {
+   "id": "upper_oesophageal_sphincter",
+   "name": "Oberer Speiseröhrenschließmuskel",
+   "parent": "oesophagus",
+   "etymology": "Griechisch sphinkter 'was fest bindet'",
+   "function": "Ring am Eingang, der Luft fernhält und sich beim Schlucken öffnet.",
+   "images": [],
+   "en": "Upper oesophageal sphincter",
+   "synonyms": [
+    "oberer Ösophagussphinkter"
+   ]
+  },
+  {
+   "id": "lower_oesophageal_sphincter",
+   "name": "Unterer Speiseröhrenschließmuskel",
+   "parent": "oesophagus",
+   "etymology": "Griechisch sphinkter 'was fest bindet'",
+   "function": "Zone erhöhter Spannung am Zwerchfell, die Säure unten hält; bei der Refluxkrankheit zu schwach.",
+   "images": [],
+   "en": "Lower oesophageal sphincter",
+   "synonyms": [
+    "unterer Ösophagussphinkter"
+   ]
+  },
+  {
+   "id": "stomach",
+   "name": "Magen",
+   "parent": "oesophagus_stomach",
+   "etymology": "Griechisch stomachos 'Kehle, Magen'",
+   "function": "Dehnbarer Sack für etwa 1 bis 1,5 Liter; speichert, knetet und säuert die Nahrung und gibt sie portionsweise ab.",
+   "images": [],
+   "en": "Stomach",
+   "synonyms": [
+    "Gaster",
+    "Ventriculus"
+   ]
+  },
+  {
+   "id": "cardia",
+   "name": "Kardia",
+   "parent": "stomach",
+   "etymology": "Griechisch kardia 'Herz' (er liegt in seiner Nähe)",
+   "function": "Bereich um den Eingang mit Drüsen, die schützenden Schleim bilden.",
+   "images": [],
+   "en": "Cardia",
+   "synonyms": [
+    "Mageneingang"
+   ]
+  },
+  {
+   "id": "gastric_fundus",
+   "name": "Magenfundus",
+   "parent": "stomach",
+   "etymology": "Lateinisch fundus 'Boden' (vom geöffneten Bauch aus gesehen)",
+   "function": "Kuppel unter dem linken Zwerchfell; entspannt sich, um Platz zu schaffen, und sammelt verschluckte Luft.",
+   "images": [],
+   "en": "Fundus of the stomach",
+   "synonyms": [
+    "Fundus gastricus"
+   ]
+  },
+  {
+   "id": "gastric_body",
+   "name": "Magenkörper",
+   "parent": "stomach",
+   "etymology": "Altenglisch bodig 'Stamm'",
+   "function": "Hauptteil mit den meisten Säure- und Enzymdrüsen; der Schrittmacher der Wellen liegt an der großen Krümmung.",
+   "images": [],
+   "en": "Body of the stomach",
+   "synonyms": [
+    "Corpus gastricum"
+   ]
+  },
+  {
+   "id": "gastric_antrum",
+   "name": "Antrum",
+   "parent": "stomach",
+   "etymology": "Griechisch antron 'Höhle'",
+   "function": "Muskulöser unterer Teil, der die Nahrung zu Teilchen unter etwa 2 mm zermahlt.",
+   "images": [],
+   "en": "Antrum",
+   "synonyms": [
+    "Antrum pyloricum"
+   ]
+  },
+  {
+   "id": "pylorus",
+   "name": "Pylorus",
+   "parent": "stomach",
+   "etymology": "Griechisch pyloros 'Torwächter'",
+   "function": "Muskelring am Ausgang, der mit jeder Welle nur kleine Mengen durchlässt.",
+   "images": [],
+   "en": "Pylorus",
+   "synonyms": [
+    "Pförtner",
+    "Magenpförtner"
+   ]
+  },
+  {
+   "id": "greater_curvature",
+   "name": "Große Magenkrümmung",
+   "parent": "stomach",
+   "etymology": "Lateinisch curvatura 'Biegung'",
+   "function": "Langer linker Rand, an dem das große Netz hängt.",
+   "images": [],
+   "en": "Greater curvature",
+   "synonyms": [
+    "Curvatura major"
+   ]
+  },
+  {
+   "id": "lesser_curvature",
+   "name": "Kleine Magenkrümmung",
+   "parent": "stomach",
+   "etymology": "Lateinisch curvatura 'Biegung'",
+   "function": "Kurzer rechter Rand, durch das kleine Netz mit der Leber verbunden; hier liegen oft Geschwüre.",
+   "images": [],
+   "en": "Lesser curvature",
+   "synonyms": [
+    "Curvatura minor"
+   ]
+  },
+  {
+   "id": "rugae",
+   "name": "Magenfalten",
+   "parent": "stomach",
+   "etymology": "Lateinisch ruga 'Runzel'",
+   "function": "Falten der Schleimhaut, die sich glätten, wenn sich der Magen füllt.",
+   "images": [],
+   "en": "Rugae",
+   "synonyms": [
+    "Rugae"
+   ]
+  },
+  {
+   "id": "oblique_muscle_layer",
+   "name": "Schräge Muskelschicht",
+   "parent": "stomach",
+   "etymology": "Lateinisch obliquus 'schräg'",
+   "function": "Zusätzliche innerste Muskelschicht, die kein anderer Darmteil hat; hilft beim Kneten.",
+   "images": [],
+   "en": "Oblique muscle layer",
+   "synonyms": [
+    "Fibrae obliquae"
+   ]
+  },
+  {
+   "id": "gastric_glands",
+   "name": "Magendrüsen und ihre Zellen",
+   "parent": "oesophagus_stomach",
+   "etymology": "Griechisch gaster 'Bauch'",
+   "function": "Schläuche in der Schleimhaut, die in kleine Gruben münden und etwa 2 Liter Saft am Tag bilden.",
+   "images": [],
+   "en": "Gastric glands and their cells"
+  },
+  {
+   "id": "parietal_cells",
+   "name": "Belegzellen",
+   "parent": "gastric_glands",
+   "etymology": "Lateinisch paries 'Wand'",
+   "function": "Pumpen mit einer Protonenpumpe Salzsäure und bilden den Intrinsic Factor für Vitamin B12.",
+   "images": [],
+   "en": "Parietal cells",
+   "synonyms": [
+    "Parietalzellen"
+   ]
+  },
+  {
+   "id": "chief_cells",
+   "name": "Hauptzellen",
+   "parent": "gastric_glands",
+   "etymology": "Altfranzösisch chief 'Kopf'",
+   "function": "Liegen am Grund der Drüsen und setzen Pepsinogen frei.",
+   "images": [],
+   "en": "Chief cells"
+  },
+  {
+   "id": "mucous_neck_cells",
+   "name": "Schleimzellen des Magens",
+   "parent": "gastric_glands",
+   "etymology": "Lateinisch mucus 'Schleim'",
+   "function": "Bedecken Oberfläche und Drüsenhals mit einer Schicht aus Schleim und Bikarbonat gegen Selbstverdauung.",
+   "images": [],
+   "en": "Mucous cells of the stomach",
+   "synonyms": [
+    "Nebenzellen"
+   ]
+  },
+  {
+   "id": "g_cells",
+   "name": "G-Zellen",
+   "parent": "gastric_glands",
+   "etymology": "G für Gastrin",
+   "function": "Hormonzellen des unteren Magens, die Gastrin freisetzen, wenn Eiweiß eintrifft.",
+   "images": [],
+   "en": "G cells"
+  },
+  {
+   "id": "d_cells",
+   "name": "D-Zellen",
+   "parent": "gastric_glands",
+   "etymology": "Buchstabe nach der Reihenfolge der Zelltypen",
+   "function": "Setzen Somatostatin frei, die Bremse für Säure und die meisten Darmhormone.",
+   "images": [],
+   "en": "D cells"
+  },
+  {
+   "id": "ecl_cells",
+   "name": "Enterochromaffin-ähnliche Zellen (ECL)",
+   "parent": "gastric_glands",
+   "etymology": "Griechisch enteron 'Darm' + chroma 'Farbe' + lateinisch affinis 'verwandt'",
+   "function": "Setzen Histamin frei, das stärkste direkte Signal für Säure.",
+   "images": [],
+   "en": "Enterochromaffin-like cells (ECL)"
+  },
+  {
+   "id": "gastric_acid",
+   "name": "Magensäure (Salzsäure)",
+   "parent": "oesophagus_stomach",
+   "etymology": "Griechisch gaster 'Bauch' + lateinisch acidus 'sauer'",
+   "function": "Bringt den Inhalt auf etwa pH 1 bis 2; tötet Keime, entfaltet Eiweiße und aktiviert Pepsin.",
+   "images": [],
+   "en": "Gastric acid (hydrochloric acid)",
+   "synonyms": [
+    "HCl"
+   ]
+  },
+  {
+   "id": "intrinsic_factor",
+   "name": "Intrinsic Factor",
+   "parent": "oesophagus_stomach",
+   "etymology": "Lateinisch intrinsecus 'innerlich'",
+   "function": "Eiweiß, das Vitamin B12 bindet und sicher zum Ileum bringt; fehlt es, entsteht die perniziöse Anämie.",
+   "images": [],
+   "en": "Intrinsic factor",
+   "synonyms": [
+    "Intrinsischer Faktor"
+   ]
+  },
+  {
+   "id": "gastric_mucus",
+   "name": "Magenschleimbarriere",
+   "parent": "oesophagus_stomach",
+   "etymology": "Lateinisch mucus 'Schleim' + altfranzösisch barriere 'Hindernis'",
+   "function": "Etwa 0,2 mm dickes Gel, das Bikarbonat festhält; von Prostaglandinen erhalten, die Schmerzmittel wie Ibuprofen hemmen.",
+   "images": [],
+   "en": "Gastric mucus barrier"
+  },
+  {
+   "id": "chyme",
+   "name": "Chymus",
+   "parent": "oesophagus_stomach",
+   "etymology": "Griechisch chymos 'Saft'",
+   "function": "Saurer, halbflüssiger Brei, der den Magen verlässt.",
+   "images": [],
+   "en": "Chyme",
+   "synonyms": [
+    "Speisebrei"
+   ]
+  },
+  {
+   "id": "gastric_emptying",
+   "name": "Magenentleerung",
+   "parent": "oesophagus_stomach",
+   "etymology": "Altenglisch aemtig 'leer'",
+   "function": "Wässrige Getränke passieren in Minuten, eine gemischte Mahlzeit in 2 bis 5 Stunden; Fett bremst am stärksten.",
+   "images": [],
+   "en": "Gastric emptying"
+  },
+  {
+   "id": "small_intestine",
+   "name": "Dünndarm",
+   "parent": "intestines",
+   "etymology": "Lateinisch intestinus 'innerlich'",
+   "function": "Rohr von etwa 3 bis 5 Metern beim Lebenden, in dem fast alle Nährstoffe gespalten und aufgenommen werden; Falten, Zotten und Mikrovilli geben ihm eine riesige Oberfläche.",
+   "images": [],
+   "en": "Small intestine",
+   "synonyms": [
+    "Intestinum tenue"
+   ]
+  },
+  {
+   "id": "duodenum",
+   "name": "Zwölffingerdarm",
+   "parent": "small_intestine",
+   "etymology": "Lateinisch duodeni 'je zwölf' (Fingerbreiten lang)",
+   "function": "Erste 25 cm, um den Pankreaskopf gebogen; hier wird Säure neutralisiert, und Galle und Enzyme kommen hinzu.",
+   "images": [],
+   "en": "Duodenum",
+   "synonyms": [
+    "Duodenum"
+   ]
+  },
+  {
+   "id": "major_duodenal_papilla",
+   "name": "Große Zwölffingerdarmpapille (Vater-Papille)",
+   "parent": "duodenum",
+   "etymology": "Lateinisch papilla 'Brustwarze'; Abraham Vater, deutscher Anatom (1684–1751)",
+   "function": "Kleiner Hügel, an dem Gallengang und Pankreasgang gemeinsam münden.",
+   "images": [],
+   "en": "Major duodenal papilla (of Vater)",
+   "synonyms": [
+    "Papilla duodeni major"
+   ]
+  },
+  {
+   "id": "sphincter_of_oddi",
+   "name": "Sphinkter Oddi",
+   "parent": "duodenum",
+   "etymology": "Ruggero Oddi, italienischer Arzt (1864–1913)",
+   "function": "Muskelring um die gemeinsame Mündung der beiden Gänge; nüchtern geschlossen, beim Essen offen.",
+   "images": [],
+   "en": "Sphincter of Oddi"
+  },
+  {
+   "id": "brunner_glands",
+   "name": "Brunner-Drüsen",
+   "parent": "duodenum",
+   "etymology": "Johann Conrad Brunner, schweizerischer Anatom (1653–1727)",
+   "function": "Drüsen unter der Schleimhaut, die basischen Schleim gegen die ankommende Säure abgeben.",
+   "images": [],
+   "en": "Brunner glands"
+  },
+  {
+   "id": "jejunum",
+   "name": "Jejunum",
+   "parent": "small_intestine",
+   "etymology": "Lateinisch jejunus 'leer, nüchtern'",
+   "function": "Obere zwei Fünftel nach der ersten Biegung, mit hohen Falten und langen Zotten; Hauptort für die Aufnahme von Zucker, Aminosäuren und Fett.",
+   "images": [],
+   "en": "Jejunum",
+   "synonyms": [
+    "Leerdarm"
+   ]
+  },
+  {
+   "id": "ileum",
+   "name": "Ileum",
+   "parent": "small_intestine",
+   "etymology": "Griechisch eilein 'rollen, drehen'",
+   "function": "Untere drei Fünftel; nimmt Vitamin B12 und Gallensalze auf und enthält viel Immungewebe.",
+   "images": [],
+   "en": "Ileum",
+   "synonyms": [
+    "Krummdarm"
+   ]
+  },
+  {
+   "id": "peyer_patches",
+   "name": "Peyer-Plaques",
+   "parent": "ileum",
+   "etymology": "Johann Conrad Peyer, schweizerischer Anatom (1653–1712)",
+   "function": "Gruppen von Lymphfollikeln, die Keime aus dem Darm prüfen und die Abwehr schulen.",
+   "images": [],
+   "en": "Peyer patches"
+  },
+  {
+   "id": "ileocaecal_valve",
+   "name": "Ileozäkalklappe",
+   "parent": "ileum",
+   "etymology": "Lateinisch ileum 'Flanke, Darm' + caecus 'blind'",
+   "function": "Lippen am Eingang des Dickdarms, die Stuhl und seine Bakterien zurückhalten.",
+   "images": [],
+   "en": "Ileocaecal valve",
+   "synonyms": [
+    "Bauhin-Klappe"
+   ]
+  },
+  {
+   "id": "circular_folds",
+   "name": "Ringfalten",
+   "parent": "small_intestine",
+   "etymology": "Lateinisch circulus 'Ring'",
+   "function": "Dauerhafte Querfalten, die den Inhalt bremsen und die Oberfläche verdreifachen.",
+   "images": [],
+   "en": "Circular folds",
+   "synonyms": [
+    "Kerckring-Falten",
+    "Plicae circulares"
+   ]
+  },
+  {
+   "id": "villi",
+   "name": "Darmzotten",
+   "parent": "small_intestine",
+   "etymology": "Lateinisch villus 'Haarbüschel'",
+   "function": "Fingerförmige Ausstülpungen von 0,5 bis 1 mm Höhe, jede mit Kapillaren und einem Lymphgefäß.",
+   "images": [],
+   "en": "Intestinal villi",
+   "synonyms": [
+    "Villi intestinales"
+   ]
+  },
+  {
+   "id": "microvilli",
+   "name": "Mikrovilli (Bürstensaum)",
+   "parent": "small_intestine",
+   "etymology": "Griechisch mikros 'klein' + lateinisch villus 'Haarbüschel'",
+   "function": "Dicht gepackte winzige Fortsätze jeder aufnehmenden Zelle, die die letzten Verdauungsenzyme tragen.",
+   "images": [],
+   "en": "Microvilli (brush border)",
+   "synonyms": [
+    "Bürstensaum"
+   ]
+  },
+  {
+   "id": "intestinal_crypts",
+   "name": "Darmkrypten (Lieberkühn-Krypten)",
+   "parent": "small_intestine",
+   "etymology": "Griechisch kryptos 'verborgen'; Johann Lieberkuehn, deutscher Anatom (1711–1756)",
+   "function": "Gruben zwischen den Zotten mit den Stammzellen, die die Schleimhaut in etwa 4 bis 5 Tagen erneuern.",
+   "images": [],
+   "en": "Intestinal crypts (of Lieberkuehn)"
+  },
+  {
+   "id": "enterocytes",
+   "name": "Enterozyten",
+   "parent": "small_intestine",
+   "etymology": "Griechisch enteron 'Darm' + kytos 'hohles Gefäß, Zelle'",
+   "function": "Aufnehmende Zellen der Schleimhaut; nehmen Nährstoffe auf und geben sie an Blut oder Lymphe weiter.",
+   "images": [],
+   "en": "Enterocytes",
+   "synonyms": [
+    "Saumzellen"
+   ]
+  },
+  {
+   "id": "intestinal_goblet_cells",
+   "name": "Becherzellen des Darms",
+   "parent": "small_intestine",
+   "etymology": "Altfranzösisch gobelet 'kleiner Becher'",
+   "function": "Bilden Schleim, der schützt und gleiten lässt; ihre Zahl nimmt zum Mastdarm hin zu.",
+   "images": [],
+   "en": "Goblet cells of the gut"
+  },
+  {
+   "id": "paneth_cells",
+   "name": "Paneth-Zellen",
+   "parent": "small_intestine",
+   "etymology": "Joseph Paneth, österreichischer Physiologe (1857–1890)",
+   "function": "Am Grund der Gruben; setzen antibakterielle Stoffe frei und unterstützen die Stammzellen.",
+   "images": [],
+   "en": "Paneth cells"
+  },
+  {
+   "id": "lacteals",
+   "name": "Chylusgefäße",
+   "parent": "small_intestine",
+   "etymology": "Lateinisch lac 'Milch'",
+   "function": "Lymphkapillare im Kern jeder Zotte; transportiert Fett ab, das die Lymphe milchig macht.",
+   "images": [],
+   "en": "Lacteals"
+  },
+  {
+   "id": "large_intestine",
+   "name": "Dickdarm",
+   "parent": "intestines",
+   "etymology": "Lateinisch intestinus 'innerlich'",
+   "function": "Etwa 1,5 Meter, die den Bauchraum umrahmen; gewinnt Wasser und Salze zurück, beherbergt die meisten Darmbakterien und bildet den Stuhl.",
+   "images": [],
+   "en": "Large intestine",
+   "synonyms": [
+    "Intestinum crassum"
+   ]
+  },
+  {
+   "id": "caecum",
+   "name": "Blinddarm",
+   "parent": "large_intestine",
+   "etymology": "Lateinisch caecus 'blind'",
+   "function": "Blinder Sack im rechten Unterbauch, der den Inhalt des Dünndarms aufnimmt.",
+   "images": [],
+   "en": "Caecum",
+   "synonyms": [
+    "Zäkum",
+    "Caecum"
+   ]
+  },
+  {
+   "id": "appendix",
+   "name": "Wurmfortsatz",
+   "parent": "large_intestine",
+   "etymology": "Lateinisch appendere 'sich hängen an' + vermis 'Wurm' + forma 'Gestalt'",
+   "function": "Wurmförmiges Anhängsel voller Lymphgewebe; seine Entzündung ist der klassische Grund für eine Notoperation.",
+   "images": [],
+   "en": "Vermiform appendix",
+   "synonyms": [
+    "Appendix vermiformis"
+   ]
+  },
+  {
+   "id": "ascending_colon",
+   "name": "Aufsteigender Dickdarm",
+   "parent": "large_intestine",
+   "etymology": "Griechisch kolon 'Dickdarm'",
+   "function": "Steigt rechts bis zur Leber auf; gewinnt den größten Teil des restlichen Wassers zurück.",
+   "images": [],
+   "en": "Ascending colon",
+   "synonyms": [
+    "Colon ascendens"
+   ]
+  },
+  {
+   "id": "right_colic_flexure",
+   "name": "Rechte Kolonbiegung (Leberbiegung)",
+   "parent": "large_intestine",
+   "etymology": "Lateinisch flexura 'Biegung' + griechisch hepar 'Leber'",
+   "function": "Biegung unter der Leber, an der der Dickdarm nach links abbiegt.",
+   "images": [],
+   "en": "Right colic (hepatic) flexure",
+   "synonyms": [
+    "Flexura coli dextra"
+   ]
+  },
+  {
+   "id": "transverse_colon",
+   "name": "Querer Dickdarm",
+   "parent": "large_intestine",
+   "etymology": "Lateinisch transversus 'quer über' + griechisch kolon 'Dickdarm'",
+   "function": "Hängt frei quer durch den Bauch; der beweglichste Teil.",
+   "images": [],
+   "en": "Transverse colon",
+   "synonyms": [
+    "Colon transversum"
+   ]
+  },
+  {
+   "id": "left_colic_flexure",
+   "name": "Linke Kolonbiegung (Milzbiegung)",
+   "parent": "large_intestine",
+   "etymology": "Lateinisch flexura 'Biegung' + griechisch splen 'Milz'",
+   "function": "Biegung unter der Milz; Grenze zweier Arteriengebiete und deshalb bei schwacher Durchblutung gefährdet.",
+   "images": [],
+   "en": "Left colic (splenic) flexure",
+   "synonyms": [
+    "Flexura coli sinistra"
+   ]
+  },
+  {
+   "id": "descending_colon",
+   "name": "Absteigender Dickdarm",
+   "parent": "large_intestine",
+   "etymology": "Griechisch kolon 'Dickdarm'",
+   "function": "Zieht links nach unten; speichert den eindickenden Stuhl.",
+   "images": [],
+   "en": "Descending colon",
+   "synonyms": [
+    "Colon descendens"
+   ]
+  },
+  {
+   "id": "sigmoid_colon",
+   "name": "Sigma",
+   "parent": "large_intestine",
+   "etymology": "Griechischer Buchstabe Sigma (S) + eidos 'Form'",
+   "function": "S-förmige Schleife vor dem Mastdarm; häufigster Ort von Divertikeln.",
+   "images": [],
+   "en": "Sigmoid colon",
+   "synonyms": [
+    "Colon sigmoideum"
+   ]
+  },
+  {
+   "id": "rectum",
+   "name": "Mastdarm",
+   "parent": "large_intestine",
+   "etymology": "Lateinisch rectus 'gerade'",
+   "function": "Letzte 12 bis 15 cm über dem Analkanal; Dehnung durch Stuhl löst den Drang aus.",
+   "images": [],
+   "en": "Rectum",
+   "synonyms": [
+    "Rektum"
+   ]
+  },
+  {
+   "id": "anal_canal",
+   "name": "Analkanal",
+   "parent": "large_intestine",
+   "etymology": "Lateinisch anus 'Ring' + canalis 'Kanal'",
+   "function": "Letzte 3 bis 4 cm mit zwei Schließmuskeln und Gefäßpolstern, die fein abdichten.",
+   "images": [],
+   "en": "Anal canal",
+   "synonyms": [
+    "Canalis analis"
+   ]
+  },
+  {
+   "id": "dentate_line",
+   "name": "Linea dentata",
+   "parent": "anal_canal",
+   "etymology": "Lateinisch dens 'Zahn'",
+   "function": "Grenze zwischen Darmschleimhaut und hautähnlicher Auskleidung: darüber kein scharfer Schmerz, darunter sehr empfindlich.",
+   "images": [],
+   "en": "Dentate line",
+   "synonyms": [
+    "Linea pectinata"
+   ]
+  },
+  {
+   "id": "internal_anal_sphincter",
+   "name": "Innerer Afterschließmuskel",
+   "parent": "anal_canal",
+   "etymology": "Lateinisch internus 'innerer' + griechisch sphinkter 'was fest bindet'",
+   "function": "Glatte Muskulatur, die ohne unseren Willen den größten Teil des Ruheverschlusses leistet.",
+   "images": [],
+   "en": "Internal anal sphincter",
+   "synonyms": [
+    "Musculus sphincter ani internus"
+   ]
+  },
+  {
+   "id": "external_anal_sphincter_gut",
+   "name": "Äußerer Afterschließmuskel",
+   "parent": "anal_canal",
+   "etymology": "Lateinisch externus 'äußerer' + griechisch sphinkter 'was fest bindet'",
+   "function": "Quergestreifte Muskulatur, die wir absichtlich anspannen, um die Entleerung aufzuschieben.",
+   "images": [],
+   "en": "External anal sphincter",
+   "synonyms": [
+    "Musculus sphincter ani externus"
+   ]
+  },
+  {
+   "id": "anal_cushions",
+   "name": "Analpolster",
+   "parent": "anal_canal",
+   "etymology": "Lateinisch anus 'Ring' + altfranzösisch coissin 'Polster'",
+   "function": "Blutgefüllte Kissen, die den Verschluss gasdicht machen; vergrößert heißen sie Hämorrhoiden.",
+   "images": [],
+   "en": "Anal cushions"
+  },
+  {
+   "id": "taeniae_coli",
+   "name": "Tänien",
+   "parent": "large_intestine",
+   "etymology": "Griechisch tainia 'Band' + kolon 'Dickdarm'",
+   "function": "Drei Längsmuskelbänder, die die Wand zu Ausbuchtungen raffen.",
+   "images": [],
+   "en": "Taeniae coli",
+   "synonyms": [
+    "Taeniae coli"
+   ]
+  },
+  {
+   "id": "haustra",
+   "name": "Haustren",
+   "parent": "large_intestine",
+   "etymology": "Lateinisch haustrum 'Eimer eines Schöpfrads'",
+   "function": "Ausbuchtungen der Wand, die den Inhalt aufhalten, damit Wasser zurückgewonnen werden kann.",
+   "images": [],
+   "en": "Haustra"
+  },
+  {
+   "id": "gut_microbiota",
+   "name": "Darmmikrobiota",
+   "parent": "large_intestine",
+   "etymology": "Griechisch mikros 'klein' + bios 'Leben'",
+   "function": "Mehr als zehn Billionen Bakterien; vergären Ballaststoffe, bilden Vitamin K und halten schädliche Keime nieder.",
+   "images": [],
+   "en": "Gut microbiota",
+   "synonyms": [
+    "Darmflora"
+   ]
+  },
+  {
+   "id": "faeces",
+   "name": "Stuhl",
+   "parent": "large_intestine",
+   "etymology": "Lateinisch faex 'Bodensatz'",
+   "function": "Etwa drei Viertel Wasser; der Rest sind Bakterien, Ballaststoffe, abgestoßene Zellen und etwas Fett. Gallenfarbstoff gibt die braune Farbe.",
+   "images": [],
+   "en": "Faeces",
+   "synonyms": [
+    "Fäzes",
+    "Kot"
+   ]
+  },
+  {
+   "id": "liver",
+   "name": "Leber",
+   "parent": "liver_biliary",
+   "etymology": "Altenglisch lifer 'Leber'",
+   "function": "Etwa 1,5 kg im rechten Oberbauch; speichert und gibt Nährstoffe ab, bildet Plasmaproteine und Galle und entfernt Gifte.",
+   "images": [],
+   "en": "Liver",
+   "synonyms": [
+    "Hepar"
+   ]
+  },
+  {
+   "id": "right_liver_lobe",
+   "name": "Rechter Leberlappen",
+   "parent": "liver",
+   "etymology": "Griechisch lobos 'Lappen'",
+   "function": "Größerer Teil unter dem rechten Zwerchfell; bewegt sich beim Einatmen nach unten und ist dann tastbar.",
+   "images": [],
+   "en": "Right lobe of the liver"
+  },
+  {
+   "id": "left_liver_lobe",
+   "name": "Linker Leberlappen",
+   "parent": "liver",
+   "etymology": "Griechisch lobos 'Lappen'",
+   "function": "Kleinerer Teil, der über den Magen reicht.",
+   "images": [],
+   "en": "Left lobe of the liver"
+  },
+  {
+   "id": "caudate_lobe",
+   "name": "Lobus caudatus",
+   "parent": "liver",
+   "etymology": "Lateinisch cauda 'Schwanz'",
+   "function": "Kleiner Teil hinten neben der unteren Hohlvene, mit eigenem Abfluss dorthin.",
+   "images": [],
+   "en": "Caudate lobe"
+  },
+  {
+   "id": "quadrate_lobe",
+   "name": "Lobus quadratus",
+   "parent": "liver",
+   "etymology": "Lateinisch quadratus 'vierseitig'",
+   "function": "Kleiner Teil an der Unterseite neben der Gallenblase.",
+   "images": [],
+   "en": "Quadrate lobe"
+  },
+  {
+   "id": "liver_segments",
+   "name": "Lebersegmente",
+   "parent": "liver",
+   "etymology": "Lateinisch segmentum 'abgeschnittenes Stück'",
+   "function": "Acht Einheiten, jede mit eigenem Gefäßast und Gallengang, die sich einzeln entfernen lassen.",
+   "images": [],
+   "en": "Liver segments"
+  },
+  {
+   "id": "porta_hepatis",
+   "name": "Leberpforte",
+   "parent": "liver",
+   "etymology": "Lateinisch porta 'Tor' + griechisch hepar 'Leber'",
+   "function": "Tor an der Unterseite, wo Pfortader und Leberarterie eintreten und der Gallengang austritt.",
+   "images": [],
+   "en": "Porta hepatis",
+   "synonyms": [
+    "Porta hepatis"
+   ]
+  },
+  {
+   "id": "liver_lobule",
+   "name": "Leberläppchen",
+   "parent": "liver",
+   "etymology": "Griechisch lobos 'Lappen' + lateinisch Verkleinerung -ulus",
+   "function": "Sechseckige Einheit von etwa 1 bis 2 mm mit einer Vene in der Mitte und Portalfeldern an den Ecken.",
+   "images": [],
+   "en": "Liver lobule"
+  },
+  {
+   "id": "portal_triad",
+   "name": "Portalfeld",
+   "parent": "liver_lobule",
+   "etymology": "Lateinisch porta 'Tor' + griechisch trias 'Dreiergruppe'",
+   "function": "Je ein Ast von Pfortader und Leberarterie und ein Gallengang, die an den Ecken jeder Einheit zusammen laufen.",
+   "images": [],
+   "en": "Portal triad",
+   "synonyms": [
+    "Glisson-Trias",
+    "Periportalfeld"
+   ]
+  },
+  {
+   "id": "hepatocytes",
+   "name": "Hepatozyten",
+   "parent": "liver_lobule",
+   "etymology": "Griechisch hepar 'Leber' + kytos 'hohles Gefäß, Zelle'",
+   "function": "Hauptzellen, etwa 80 Prozent der Masse; leisten fast die ganze chemische Arbeit des Organs und können sich nach Schäden vermehren.",
+   "images": [],
+   "en": "Hepatocytes",
+   "synonyms": [
+    "Leberzellen"
+   ]
+  },
+  {
+   "id": "liver_sinusoids",
+   "name": "Lebersinusoide",
+   "parent": "liver_lobule",
+   "etymology": "Lateinisch sinus 'Falte, Höhlung' + griechisch eidos 'Form'",
+   "function": "Weite, undichte Kapillaren, in denen sich Blut aus Darm und Arterie mischt und langsam an den Zellen vorbeifließt.",
+   "images": [],
+   "en": "Liver sinusoids"
+  },
+  {
+   "id": "kupffer_cells",
+   "name": "Kupffer-Zellen",
+   "parent": "liver_lobule",
+   "etymology": "Karl Wilhelm von Kupffer, deutsch-baltischer Anatom (1829–1902)",
+   "function": "Fresszellen in den Blutkanälen, die Bakterien aus dem Darm und alte rote Zellen beseitigen.",
+   "images": [],
+   "en": "Kupffer cells"
+  },
+  {
+   "id": "space_of_disse",
+   "name": "Disse-Raum",
+   "parent": "liver_lobule",
+   "etymology": "Joseph Disse, deutscher Anatom (1852–1912)",
+   "function": "Schmaler Spalt zwischen Gefäßwand und Leberzellen, in dem der Austausch stattfindet.",
+   "images": [],
+   "en": "Space of Disse"
+  },
+  {
+   "id": "stellate_cells",
+   "name": "Leber-Sternzellen",
+   "parent": "liver_lobule",
+   "etymology": "Lateinisch stella 'Stern'",
+   "function": "Speichern Vitamin A; bei dauerhaftem Schaden bilden sie Kollagen und verursachen Vernarbung.",
+   "images": [],
+   "en": "Hepatic stellate cells",
+   "synonyms": [
+    "Ito-Zellen"
+   ]
+  },
+  {
+   "id": "central_vein",
+   "name": "Zentralvene",
+   "parent": "liver_lobule",
+   "etymology": "Griechisch kentron 'Mittelpunkt' + lateinisch vena 'Vene'",
+   "function": "Sammelt das Blut einer Einheit und führt es zu den Lebervenen.",
+   "images": [],
+   "en": "Central vein"
+  },
+  {
+   "id": "bile_canaliculi",
+   "name": "Gallenkapillaren",
+   "parent": "liver_lobule",
+   "etymology": "Lateinisch bilis 'Galle' + canaliculus 'kleiner Kanal'",
+   "function": "Winzige Rinnen zwischen Leberzellen, in die Galle gepumpt wird; fließt entgegen dem Blut.",
+   "images": [],
+   "en": "Bile canaliculi",
+   "synonyms": [
+    "Canaliculi biliferi"
+   ]
+  },
+  {
+   "id": "falciform_ligament",
+   "name": "Sichelband der Leber",
+   "parent": "liver",
+   "etymology": "Lateinisch falx 'Sichel' + forma 'Gestalt'",
+   "function": "Falte, die das Organ mit der vorderen Bauchwand verbindet.",
+   "images": [],
+   "en": "Falciform ligament",
+   "synonyms": [
+    "Ligamentum falciforme hepatis"
+   ]
+  },
+  {
+   "id": "liver_functions",
+   "name": "Aufgaben der Leber",
+   "parent": "liver_biliary",
+   "etymology": "Lateinisch functio 'Leistung'",
+   "function": "Die chemische Arbeit, die das Organ unverzichtbar macht.",
+   "images": [],
+   "en": "Tasks of the liver"
+  },
+  {
+   "id": "glucose_buffer",
+   "name": "Zuckerhaushalt der Leber",
+   "parent": "liver_functions",
+   "etymology": "Griechisch glykys 'süß'",
+   "function": "Speichert nach dem Essen Zucker als Glykogen und gibt ihn beim Fasten zurück oder bildet ihn neu.",
+   "images": [],
+   "en": "Glucose balance"
+  },
+  {
+   "id": "plasma_protein_synthesis",
+   "name": "Bildung der Plasmaproteine",
+   "parent": "liver_functions",
+   "etymology": "Griechisch plasma 'Geformtes' + synthesis 'Zusammensetzen'",
+   "function": "Albumin, Gerinnungsfaktoren und Transportproteine; niedrige Werte führen zu Schwellungen und Blutungen.",
+   "images": [],
+   "en": "Making of plasma proteins"
+  },
+  {
+   "id": "detoxification",
+   "name": "Entgiftung",
+   "parent": "liver_functions",
+   "etymology": "Lateinisch de 'weg' + griechisch toxikon 'Pfeilgift'",
+   "function": "Verändert Medikamente, Alkohol und Hormone in zwei Schritten, damit sie mit Harn oder Galle abgehen können.",
+   "images": [],
+   "en": "Detoxification",
+   "synonyms": [
+    "Biotransformation"
+   ]
+  },
+  {
+   "id": "urea_synthesis",
+   "name": "Harnstoffbildung",
+   "parent": "liver_functions",
+   "etymology": "Griechisch ouron 'Harn' + synthesis 'Zusammensetzen'",
+   "function": "Macht aus giftigem Ammoniak vom Eiweißabbau harmlosen Harnstoff für die Nieren.",
+   "images": [],
+   "en": "Urea synthesis",
+   "synonyms": [
+    "Harnstoffzyklus"
+   ]
+  },
+  {
+   "id": "lipid_metabolism",
+   "name": "Fettstoffwechsel der Leber",
+   "parent": "liver_functions",
+   "etymology": "Griechisch lipos 'Fett' + metabole 'Wechsel'",
+   "function": "Baut Fette und Cholesterin auf und ab, verpackt sie in VLDL und bildet beim Fasten Ketonkörper.",
+   "images": [],
+   "en": "Fat metabolism of the liver"
+  },
+  {
+   "id": "liver_storage",
+   "name": "Speicherung in der Leber",
+   "parent": "liver_functions",
+   "etymology": "Altfranzösisch estorer 'einlagern'",
+   "function": "Enthält die Vitamine A, D und B12, Eisen und Kupfer; ihr B12 reicht für Jahre.",
+   "images": [],
+   "en": "Storage in the liver"
+  },
+  {
+   "id": "bile",
+   "name": "Galle",
+   "parent": "liver_biliary",
+   "etymology": "Lateinisch bilis 'Galle'",
+   "function": "Gelbgrüne Flüssigkeit, etwa 0,5 bis 1 Liter am Tag; zerteilt Fett in feine Tröpfchen und führt Abfallstoffe ab.",
+   "images": [],
+   "en": "Bile"
+  },
+  {
+   "id": "bile_acids",
+   "name": "Gallensäuren",
+   "parent": "bile",
+   "etymology": "Lateinisch bilis 'Galle' + acidus 'sauer'",
+   "function": "Aus Cholesterin gebildet; haben eine wasser- und eine fettliebende Seite und halten so Fett in winzigen Tröpfchen.",
+   "images": [],
+   "en": "Bile acids"
+  },
+  {
+   "id": "bilirubin",
+   "name": "Bilirubin",
+   "parent": "bile",
+   "etymology": "Lateinisch bilis 'Galle' + ruber 'rot'",
+   "function": "Gelbes Abbauprodukt des Häms; wird in der Leber wasserlöslich gemacht und geht mit der Galle ab. Zu viel macht Gelbsucht.",
+   "images": [],
+   "en": "Bilirubin"
+  },
+  {
+   "id": "bile_cholesterol",
+   "name": "Cholesterin in der Galle",
+   "parent": "bile",
+   "etymology": "Griechisch chole 'Galle' + stereos 'fest'",
+   "function": "Verlässt den Körper fast nur auf diesem Weg; bildet Gallensteine, wenn es zu viel davon gibt.",
+   "images": [],
+   "en": "Cholesterol in bile"
+  },
+  {
+   "id": "biliary_tract",
+   "name": "Gallenwege",
+   "parent": "liver_biliary",
+   "etymology": "Lateinisch bilis 'Galle' + tractus 'Herausziehen'",
+   "function": "Gänge von der Leber zum Zwölffingerdarm mit ihrem seitlichen Speicher.",
+   "images": [],
+   "en": "Biliary tract"
+  },
+  {
+   "id": "common_hepatic_duct",
+   "name": "Gemeinsamer Lebergang",
+   "parent": "biliary_tract",
+   "etymology": "Griechisch hepar 'Leber' + lateinisch ductus 'führend'",
+   "function": "Sammelt Galle aus der rechten und linken Leberhälfte.",
+   "images": [],
+   "en": "Common hepatic duct",
+   "synonyms": [
+    "Ductus hepaticus communis"
+   ]
+  },
+  {
+   "id": "cystic_duct",
+   "name": "Gallenblasengang",
+   "parent": "biliary_tract",
+   "etymology": "Griechisch kystis 'Blase' + lateinisch ductus 'führend'",
+   "function": "Seitenweg zwischen Speicher und Hauptgang mit einer Spiralfalte; die Galle fließt in beide Richtungen.",
+   "images": [],
+   "en": "Cystic duct",
+   "synonyms": [
+    "Ductus cysticus"
+   ]
+  },
+  {
+   "id": "gallbladder",
+   "name": "Gallenblase",
+   "parent": "biliary_tract",
+   "etymology": "Altenglisch gealla 'Galle' + blaedre 'Blase'",
+   "function": "Birnenförmiger Sack unter der Leber; speichert 30 bis 50 ml Galle und dickt sie auf das Fünf- bis Zehnfache ein.",
+   "images": [],
+   "en": "Gallbladder",
+   "synonyms": [
+    "Vesica biliaris"
+   ]
+  },
+  {
+   "id": "common_bile_duct",
+   "name": "Hauptgallengang",
+   "parent": "biliary_tract",
+   "etymology": "Lateinisch bilis 'Galle' + ductus 'führend'",
+   "function": "Letztes Stück hinter dem Zwölffingerdarm und durch den Pankreaskopf; ein Stein hier verursacht Gelbsucht.",
+   "images": [],
+   "en": "Common bile duct",
+   "synonyms": [
+    "Ductus choledochus"
+   ]
+  },
+  {
+   "id": "pancreas_parts",
+   "name": "Teile der Bauchspeicheldrüse",
+   "parent": "pancreas_group",
+   "etymology": "Griechisch pan 'alle' + kreas 'Fleisch'",
+   "function": "Abschnitte der 15 cm langen Drüse, die hinter dem Bauchfell quer über der Wirbelsäule liegt.",
+   "images": [],
+   "en": "Parts of the pancreas"
+  },
+  {
+   "id": "pancreatic_head",
+   "name": "Pankreaskopf",
+   "parent": "pancreas_parts",
+   "etymology": "Altenglisch heafod 'Kopf'",
+   "function": "Liegt in der Schlinge des Zwölffingerdarms um den Gallengang; Tumoren hier verursachen schmerzlose Gelbsucht.",
+   "images": [],
+   "en": "Head of the pancreas",
+   "synonyms": [
+    "Caput pancreatis"
+   ]
+  },
+  {
+   "id": "pancreatic_body",
+   "name": "Pankreaskörper",
+   "parent": "pancreas_parts",
+   "etymology": "Altenglisch bodig 'Stamm'",
+   "function": "Mittlerer Teil, der Aorta und Wirbelsäule überquert.",
+   "images": [],
+   "en": "Body of the pancreas",
+   "synonyms": [
+    "Corpus pancreatis"
+   ]
+  },
+  {
+   "id": "pancreatic_tail",
+   "name": "Pankreasschwanz",
+   "parent": "pancreas_parts",
+   "etymology": "Altenglisch taegel 'Schwanz'",
+   "function": "Spitze, die bis zur Milz reicht, mit besonders vielen Hormoninseln.",
+   "images": [],
+   "en": "Tail of the pancreas",
+   "synonyms": [
+    "Cauda pancreatis"
+   ]
+  },
+  {
+   "id": "pancreatic_duct",
+   "name": "Pankreasgang",
+   "parent": "pancreas_group",
+   "etymology": "Lateinisch ductus 'führend'",
+   "function": "Hauptkanal durch die ganze Drüse, der sich meist kurz vor der Mündung mit dem Gallengang vereinigt.",
+   "images": [],
+   "en": "Pancreatic duct",
+   "synonyms": [
+    "Ductus pancreaticus",
+    "Wirsung-Gang"
+   ]
+  },
+  {
+   "id": "accessory_pancreatic_duct",
+   "name": "Zusätzlicher Pankreasgang",
+   "parent": "pancreas_group",
+   "etymology": "Lateinisch accessorius 'zusätzlich' + ductus 'führend'",
+   "function": "Kleinerer zweiter Kanal mit eigener Mündung etwas weiter oben; oft nur teilweise offen.",
+   "images": [],
+   "en": "Accessory pancreatic duct",
+   "synonyms": [
+    "Ductus pancreaticus accessorius",
+    "Santorini-Gang"
+   ]
+  },
+  {
+   "id": "exocrine_pancreas",
+   "name": "Exokrines Pankreas",
+   "parent": "pancreas_group",
+   "etymology": "Griechisch exo 'außen' + krinein 'trennen'",
+   "function": "Etwa 98 Prozent der Drüse; bildet rund 1,5 Liter Saft am Tag.",
+   "images": [],
+   "en": "Exocrine pancreas"
+  },
+  {
+   "id": "pancreatic_acinar_cells",
+   "name": "Azinuszellen des Pankreas",
+   "parent": "exocrine_pancreas",
+   "etymology": "Lateinisch acinus 'Beere'",
+   "function": "Bilden die Verdauungsenzyme und speichern die meisten in inaktiver Form.",
+   "images": [],
+   "en": "Pancreatic acinar cells"
+  },
+  {
+   "id": "pancreatic_duct_cells",
+   "name": "Gangzellen des Pankreas",
+   "parent": "exocrine_pancreas",
+   "etymology": "Lateinisch ductus 'führend'",
+   "function": "Geben Wasser und Bikarbonat hinzu, die die Säure aus dem Magen neutralisieren.",
+   "images": [],
+   "en": "Pancreatic duct cells"
+  },
+  {
+   "id": "pancreatic_juice",
+   "name": "Pankreassaft",
+   "parent": "pancreas_group",
+   "etymology": "Lateinisch jus 'Brühe'",
+   "function": "Basische Flüssigkeit von etwa pH 8 mit Enzymen für alle Hauptnährstoffe.",
+   "images": [],
+   "en": "Pancreatic juice",
+   "synonyms": [
+    "Bauchspeichel"
+   ]
+  },
+  {
+   "id": "endocrine_pancreas",
+   "name": "Pankreasinseln (Langerhans-Inseln)",
+   "parent": "pancreas_group",
+   "etymology": "Lateinisch insula 'Insel'; Paul Langerhans, deutscher Pathologe (1847–1888)",
+   "function": "Etwa eine Million kleiner Gruppen von Hormonzellen in der Drüse verstreut; steuern den Blutzucker.",
+   "images": [],
+   "en": "Pancreatic islets (of Langerhans)",
+   "synonyms": [
+    "Langerhans-Inseln"
+   ]
+  },
+  {
+   "id": "alpha_cells",
+   "name": "Alphazellen",
+   "parent": "endocrine_pancreas",
+   "etymology": "Griechisch Alpha, erster Buchstabe",
+   "function": "Setzen Glukagon frei, wenn der Blutzucker niedrig ist.",
+   "images": [],
+   "en": "Alpha cells",
+   "synonyms": [
+    "A-Zellen"
+   ]
+  },
+  {
+   "id": "beta_cells",
+   "name": "Betazellen",
+   "parent": "endocrine_pancreas",
+   "etymology": "Griechisch Beta, zweiter Buchstabe",
+   "function": "Setzen Insulin frei, wenn der Blutzucker hoch ist; bei Typ-1-Diabetes zerstört.",
+   "images": [],
+   "en": "Beta cells",
+   "synonyms": [
+    "B-Zellen des Pankreas"
+   ]
+  },
+  {
+   "id": "delta_cells",
+   "name": "Deltazellen",
+   "parent": "endocrine_pancreas",
+   "etymology": "Griechisch Delta, vierter Buchstabe",
+   "function": "Setzen Somatostatin frei, das ihre Nachbarn und den Darm bremst.",
+   "images": [],
+   "en": "Delta cells"
+  },
+  {
+   "id": "insulin",
+   "name": "Insulin",
+   "parent": "pancreas_group",
+   "etymology": "Lateinisch insula 'Insel'",
+   "function": "Lässt Muskel und Fett Glukose aufnehmen und die Leber sie speichern; das einzige Hormon, das den Blutzucker stark senkt.",
+   "images": [],
+   "en": "Insulin"
+  },
+  {
+   "id": "glucagon",
+   "name": "Glukagon",
+   "parent": "pancreas_group",
+   "etymology": "Griechisch glykys 'süß' + agein 'führen'",
+   "function": "Lässt die Leber zwischen den Mahlzeiten Glukose abgeben.",
+   "images": [],
+   "en": "Glucagon"
+  },
+  {
+   "id": "gut_layers",
+   "name": "Schichten der Darmwand",
+   "parent": "gut_wall_peritoneum",
+   "etymology": "Altnordisch lag 'Schicht'",
+   "function": "Vier Schichten von innen nach außen, die von der Speiseröhre bis zum Mastdarm im Prinzip gleich sind.",
+   "images": [],
+   "en": "Layers of the gut wall"
+  },
+  {
+   "id": "gut_mucosa",
+   "name": "Mukosa",
+   "parent": "gut_layers",
+   "etymology": "Lateinisch mucus 'Schleim'",
+   "function": "Innere Schicht aus Deckzellen, Bindegewebe und dünnem Muskel; verdaut, nimmt auf und wehrt ab.",
+   "images": [],
+   "en": "Mucosa",
+   "synonyms": [
+    "Schleimhaut"
+   ]
+  },
+  {
+   "id": "lamina_propria",
+   "name": "Lamina propria",
+   "parent": "gut_mucosa",
+   "etymology": "Lateinisch lamina 'dünne Platte' + proprius 'eigen'",
+   "function": "Lockeres Gewebe unter den Deckzellen mit Kapillaren, Lymphgefäßen und vielen Immunzellen.",
+   "images": [],
+   "en": "Lamina propria"
+  },
+  {
+   "id": "muscularis_mucosae",
+   "name": "Muscularis mucosae",
+   "parent": "gut_mucosa",
+   "etymology": "Lateinisch musculus 'Mäuschen' + mucus 'Schleim'",
+   "function": "Dünne Muskellage, die die Schleimhaut bewegt und die Drüsen entleert.",
+   "images": [],
+   "en": "Muscularis mucosae"
+  },
+  {
+   "id": "submucosa",
+   "name": "Submukosa",
+   "parent": "gut_layers",
+   "etymology": "Lateinisch sub 'unter' + mucus 'Schleim'",
+   "function": "Kräftiges Bindegewebe mit größeren Gefäßen; gibt chirurgischen Nähten Halt.",
+   "images": [],
+   "en": "Submucosa"
+  },
+  {
+   "id": "muscularis_externa",
+   "name": "Muscularis externa",
+   "parent": "gut_layers",
+   "etymology": "Lateinisch musculus 'Mäuschen' + externus 'äußerer'",
+   "function": "Innere Ring- und äußere Längsschicht, die den Inhalt mischen und bewegen.",
+   "images": [],
+   "en": "Muscularis externa",
+   "synonyms": [
+    "Tunica muscularis"
+   ]
+  },
+  {
+   "id": "serosa",
+   "name": "Serosa",
+   "parent": "gut_layers",
+   "etymology": "Lateinisch serum 'wässrige Flüssigkeit'",
+   "function": "Glatter, feuchter Überzug, der die Schlingen gleiten lässt; durch lockeres Gewebe ersetzt, wo das Rohr an der Wand befestigt ist.",
+   "images": [],
+   "en": "Serosa"
+  },
+  {
+   "id": "enteric_nervous_system",
+   "name": "Enterisches Nervensystem",
+   "parent": "gut_wall_peritoneum",
+   "etymology": "Griechisch enteron 'Darm' + neuron 'Nerv'",
+   "function": "Etwa 100 bis 500 Millionen Nervenzellen in der Wand, das Bauchhirn; kann die Reflexe des Darms ohne das Gehirn steuern.",
+   "images": [],
+   "en": "Enteric nervous system",
+   "synonyms": [
+    "ENS",
+    "Bauchhirn"
+   ]
+  },
+  {
+   "id": "myenteric_plexus",
+   "name": "Plexus myentericus (Auerbach-Plexus)",
+   "parent": "enteric_nervous_system",
+   "etymology": "Griechisch mys 'Muskel' + enteron 'Darm'; Leopold Auerbach, deutscher Anatom (1828–1897)",
+   "function": "Netz zwischen den beiden Muskelschichten; steuert die Bewegung.",
+   "images": [],
+   "en": "Myenteric plexus (of Auerbach)"
+  },
+  {
+   "id": "submucosal_plexus",
+   "name": "Plexus submucosus (Meissner-Plexus)",
+   "parent": "enteric_nervous_system",
+   "etymology": "Lateinisch sub 'unter' + mucus 'Schleim'; Georg Meissner, deutscher Physiologe (1829–1905)",
+   "function": "Netz unter der Schleimhaut; steuert Sekretion und örtliche Durchblutung.",
+   "images": [],
+   "en": "Submucosal plexus (of Meissner)"
+  },
+  {
+   "id": "cajal_cells",
+   "name": "Cajal-Zellen",
+   "parent": "enteric_nervous_system",
+   "etymology": "Santiago Ramon y Cajal, spanischer Hirnforscher (1852–1934)",
+   "function": "Schrittmacherzellen, die langsame elektrische Wellen erzeugen: 3 pro Minute im Magen, etwa 12 im Zwölffingerdarm.",
+   "images": [],
+   "en": "Interstitial cells of Cajal",
+   "synonyms": [
+    "interstitielle Zellen von Cajal"
+   ]
+  },
+  {
+   "id": "galt",
+   "name": "Darmassoziiertes lymphatisches Gewebe (GALT)",
+   "parent": "gut_wall_peritoneum",
+   "etymology": "Lateinisch lympha 'klares Wasser'",
+   "function": "Der größte Teil der Immunzellen des Körpers; duldet Nahrung und greift Keime an.",
+   "images": [],
+   "en": "Gut-associated lymphoid tissue (GALT)"
+  },
+  {
+   "id": "peritoneum",
+   "name": "Peritoneum",
+   "parent": "gut_wall_peritoneum",
+   "etymology": "Griechisch peritonaion 'herumgespannt'",
+   "function": "Dünne feuchte Haut über Bauchwand und Organen mit einer Fläche von 1 bis 2 Quadratmetern.",
+   "images": [],
+   "en": "Peritoneum",
+   "synonyms": [
+    "Bauchfell"
+   ]
+  },
+  {
+   "id": "parietal_peritoneum",
+   "name": "Parietales Peritoneum",
+   "parent": "peritoneum",
+   "etymology": "Lateinisch paries 'Wand'",
+   "function": "Kleidet die Bauchwand aus; seine Reizung macht scharfen, gut lokalisierbaren Schmerz und einen harten Bauch.",
+   "images": [],
+   "en": "Parietal peritoneum"
+  },
+  {
+   "id": "visceral_peritoneum",
+   "name": "Viszerales Peritoneum",
+   "parent": "peritoneum",
+   "etymology": "Lateinisch viscera 'innere Organe'",
+   "function": "Überzieht die Organe; Schmerz ist hier dumpf und schwer zu orten.",
+   "images": [],
+   "en": "Visceral peritoneum"
+  },
+  {
+   "id": "peritoneal_cavity",
+   "name": "Peritonealhöhle",
+   "parent": "peritoneum",
+   "etymology": "Lateinisch cavus 'hohl'",
+   "function": "Schmaler Spalt mit wenig Flüssigkeit; sammelt bei Krankheit Aszites oder Blut.",
+   "images": [],
+   "en": "Peritoneal cavity",
+   "synonyms": [
+    "Bauchfellhöhle"
+   ]
+  },
+  {
+   "id": "mesentery",
+   "name": "Mesenterium",
+   "parent": "peritoneum",
+   "etymology": "Griechisch mesos 'mittlerer' + enteron 'Darm'",
+   "function": "Doppelfalte, die den Dünndarm an der Rückwand aufhängt und ihm Gefäße und Nerven zuführt.",
+   "images": [],
+   "en": "Mesentery",
+   "synonyms": [
+    "Gekröse"
+   ]
+  },
+  {
+   "id": "mesocolon",
+   "name": "Mesokolon",
+   "parent": "peritoneum",
+   "etymology": "Griechisch mesos 'mittlerer' + kolon 'Dickdarm'",
+   "function": "Entsprechende Falte für die beweglichen Teile des Dickdarms.",
+   "images": [],
+   "en": "Mesocolon"
+  },
+  {
+   "id": "greater_omentum",
+   "name": "Großes Netz",
+   "parent": "peritoneum",
+   "etymology": "Lateinisch omentum 'Fetthaut der Gedärme'",
+   "function": "Fettige Schürze, die vom Magen über die Darmschlingen hängt; heftet sich an entzündete Stellen und grenzt sie ab.",
+   "images": [],
+   "en": "Greater omentum",
+   "synonyms": [
+    "Omentum majus"
+   ]
+  },
+  {
+   "id": "lesser_omentum",
+   "name": "Kleines Netz",
+   "parent": "peritoneum",
+   "etymology": "Lateinisch omentum 'Fetthaut der Gedärme'",
+   "function": "Falte zwischen Leber und Magen; ihr freier Rand enthält Gallengang, Leberarterie und Pfortader.",
+   "images": [],
+   "en": "Lesser omentum",
+   "synonyms": [
+    "Omentum minus"
+   ]
+  },
+  {
+   "id": "omental_bursa",
+   "name": "Bursa omentalis",
+   "parent": "peritoneum",
+   "etymology": "Lateinisch omentum + bursa 'Geldbeutel'",
+   "function": "Raum hinter dem Magen, der ihn gleiten lässt; bei Pankreatitis sammelt sich hier Flüssigkeit.",
+   "images": [],
+   "en": "Omental bursa (lesser sac)",
+   "synonyms": [
+    "Netzbeutel"
+   ]
+  },
+  {
+   "id": "retroperitoneal_organs",
+   "name": "Retroperitoneale Lage",
+   "parent": "peritoneum",
+   "etymology": "Lateinisch retro 'hinter' + griechisch peritonaion 'herumgespannt'",
+   "function": "Lage hinter dem Bauchfell, wie beim größten Teil des Zwölffingerdarms, beim Pankreas und beim auf- und absteigenden Dickdarm.",
+   "images": [],
+   "en": "Retroperitoneal position"
+  },
+  {
+   "id": "carbohydrate_enzymes",
+   "name": "Kohlenhydratspaltende Enzyme",
+   "parent": "digestion_enzymes",
+   "etymology": "Lateinisch carbo 'Kohle' + griechisch hydor 'Wasser'",
+   "function": "Spalten Stärke und Doppelzucker zu Einfachzuckern.",
+   "images": [],
+   "en": "Carbohydrate-splitting enzymes"
+  },
+  {
+   "id": "salivary_amylase",
+   "name": "Speichelamylase",
+   "parent": "carbohydrate_enzymes",
+   "etymology": "Griechisch amylon 'Stärke'",
+   "function": "Beginnt im Mund mit der Stärkespaltung und stoppt in der Magensäure.",
+   "images": [],
+   "en": "Salivary amylase",
+   "synonyms": [
+    "Ptyalin"
+   ]
+  },
+  {
+   "id": "pancreatic_amylase",
+   "name": "Pankreasamylase",
+   "parent": "carbohydrate_enzymes",
+   "etymology": "Griechisch amylon 'Stärke'",
+   "function": "Leistet im Zwölffingerdarm die Hauptarbeit an der Stärke, bis hinab zu kurzen Zuckerketten.",
+   "images": [],
+   "en": "Pancreatic amylase"
+  },
+  {
+   "id": "lactase",
+   "name": "Laktase",
+   "parent": "carbohydrate_enzymes",
+   "etymology": "Lateinisch lac 'Milch'",
+   "function": "Spaltet Milchzucker; bei den meisten Menschen weltweit nimmt sie nach der Kindheit ab, was zu Milchunverträglichkeit führt.",
+   "images": [],
+   "en": "Lactase"
+  },
+  {
+   "id": "sucrase_isomaltase",
+   "name": "Saccharase-Isomaltase",
+   "parent": "carbohydrate_enzymes",
+   "etymology": "Französisch sucre 'Zucker' + griechisch isos 'gleich' + Malz",
+   "function": "Spaltet Haushaltszucker und verzweigte Stärkereste am Bürstensaum.",
+   "images": [],
+   "en": "Sucrase-isomaltase",
+   "synonyms": [
+    "Saccharase"
+   ]
+  },
+  {
+   "id": "maltase",
+   "name": "Maltase",
+   "parent": "carbohydrate_enzymes",
+   "etymology": "Altenglisch mealt 'Malz'",
+   "function": "Spaltet Malzzucker und kurze Ketten in zwei oder mehr Glukoseeinheiten.",
+   "images": [],
+   "en": "Maltase"
+  },
+  {
+   "id": "protein_enzymes",
+   "name": "Eiweißspaltende Enzyme",
+   "parent": "digestion_enzymes",
+   "etymology": "Griechisch proteios 'vom ersten Rang'",
+   "function": "Werden inaktiv abgegeben, damit sie nicht die eigene Drüse verdauen.",
+   "images": [],
+   "en": "Protein-splitting enzymes",
+   "synonyms": [
+    "Proteasen"
+   ]
+  },
+  {
+   "id": "pepsinogen",
+   "name": "Pepsinogen",
+   "parent": "protein_enzymes",
+   "etymology": "Griechisch pepsis 'Verdauung' + gennan 'erzeugen'",
+   "function": "Inaktive Form, die durch Säure zum aktiven Enzym wird.",
+   "images": [],
+   "en": "Pepsinogen"
+  },
+  {
+   "id": "pepsin",
+   "name": "Pepsin",
+   "parent": "protein_enzymes",
+   "etymology": "Griechisch pepsis 'Verdauung'",
+   "function": "Schneidet Eiweiße bei pH 1,5 bis 3 in große Stücke; hört im Zwölffingerdarm auf zu arbeiten.",
+   "images": [],
+   "en": "Pepsin"
+  },
+  {
+   "id": "enteropeptidase",
+   "name": "Enteropeptidase",
+   "parent": "protein_enzymes",
+   "etymology": "Griechisch enteron 'Darm' + peptos 'verdaut'",
+   "function": "Enzym der Zwölffingerdarmschleimhaut, das Trypsin einschaltet.",
+   "images": [],
+   "en": "Enteropeptidase",
+   "synonyms": [
+    "Enterokinase"
+   ]
+  },
+  {
+   "id": "trypsinogen",
+   "name": "Trypsinogen",
+   "parent": "protein_enzymes",
+   "etymology": "Trypsin + griechisch gennan 'erzeugen'",
+   "function": "Inaktive Form aus dem Pankreas; wird sie schon in der Drüse aktiv, entsteht eine Pankreatitis.",
+   "images": [],
+   "en": "Trypsinogen"
+  },
+  {
+   "id": "trypsin",
+   "name": "Trypsin",
+   "parent": "protein_enzymes",
+   "etymology": "Griechisch tripsis 'Reibung' (zuerst durch Zerreiben von Pankreas mit Glycerin gewonnen)",
+   "function": "Schneidet Eiweiße und aktiviert alle anderen eiweißspaltenden Enzyme des Pankreas.",
+   "images": [],
+   "en": "Trypsin"
+  },
+  {
+   "id": "chymotrypsin",
+   "name": "Chymotrypsin",
+   "parent": "protein_enzymes",
+   "etymology": "Griechisch chymos 'Saft' + Trypsin",
+   "function": "Schneidet Eiweiße neben großen ringförmigen Aminosäuren.",
+   "images": [],
+   "en": "Chymotrypsin"
+  },
+  {
+   "id": "carboxypeptidase",
+   "name": "Carboxypeptidasen",
+   "parent": "protein_enzymes",
+   "etymology": "Lateinisch carbo 'Kohle' + griechisch oxys 'scharf' + peptos 'verdaut'",
+   "function": "Entfernen einzelne Aminosäuren vom Kettenende mit der Säuregruppe.",
+   "images": [],
+   "en": "Carboxypeptidases"
+  },
+  {
+   "id": "peptidases_brush",
+   "name": "Peptidasen des Bürstensaums",
+   "parent": "protein_enzymes",
+   "etymology": "Griechisch peptos 'verdaut'",
+   "function": "Spalten die letzten kurzen Ketten in einzelne, doppelte und dreifache Aminosäuren.",
+   "images": [],
+   "en": "Brush border peptidases"
+  },
+  {
+   "id": "fat_enzymes",
+   "name": "Fettverdauung",
+   "parent": "digestion_enzymes",
+   "etymology": "Altenglisch faett 'Fett'",
+   "function": "Fett muss erst in feine Tröpfchen zerteilt werden, bevor wasserlösliche Enzyme herankommen.",
+   "images": [],
+   "en": "Fat digestion"
+  },
+  {
+   "id": "emulsification",
+   "name": "Emulgierung",
+   "parent": "fat_enzymes",
+   "etymology": "Lateinisch emulgere 'ausmelken'",
+   "function": "Gallensäuren und Bewegung zerteilen große Fetttropfen in winzige mit viel größerer Oberfläche.",
+   "images": [],
+   "en": "Emulsification"
+  },
+  {
+   "id": "pancreatic_lipase",
+   "name": "Pankreaslipase",
+   "parent": "fat_enzymes",
+   "etymology": "Griechisch lipos 'Fett'",
+   "function": "Spaltet Triglyzeride in zwei Fettsäuren und ein Monoglyzerid; das wichtigste Fettenzym.",
+   "images": [],
+   "en": "Pancreatic lipase"
+  },
+  {
+   "id": "colipase",
+   "name": "Colipase",
+   "parent": "fat_enzymes",
+   "etymology": "Lateinisch con 'zusammen' + griechisch lipos 'Fett'",
+   "function": "Kleines Eiweiß, das das Fettenzym trotz der Gallensäuren am Tropfen verankert.",
+   "images": [],
+   "en": "Colipase"
+  },
+  {
+   "id": "gastric_lipase",
+   "name": "Magenlipase",
+   "parent": "fat_enzymes",
+   "etymology": "Griechisch gaster 'Bauch' + lipos 'Fett'",
+   "function": "Säurefestes Enzym, das im Magen mit der Fettspaltung beginnt; wichtig bei Säuglingen.",
+   "images": [],
+   "en": "Gastric lipase"
+  },
+  {
+   "id": "micelles",
+   "name": "Mizellen",
+   "parent": "fat_enzymes",
+   "etymology": "Lateinisch mica 'Krume'",
+   "function": "Winzige gemischte Tröpfchen aus Gallensäuren und gespaltenem Fett, die es zur Schleimhaut bringen.",
+   "images": [],
+   "en": "Micelles"
+  },
+  {
+   "id": "nucleases",
+   "name": "Pankreasnukleasen",
+   "parent": "digestion_enzymes",
+   "etymology": "Lateinisch nucleus 'Kern'",
+   "function": "Spalten DNA und RNA aus der Nahrung in Nukleotide.",
+   "images": [],
+   "en": "Pancreatic nucleases"
+  },
+  {
+   "id": "sugar_absorption",
+   "name": "Aufnahme von Zuckern",
+   "parent": "absorption",
+   "etymology": "Griechisch sakkharon 'Zucker'",
+   "function": "Nur Einfachzucker kommen hindurch; fast alles wird im oberen Dünndarm aufgenommen.",
+   "images": [],
+   "en": "Uptake of sugars"
+  },
+  {
+   "id": "sglt1",
+   "name": "SGLT1-Transporter",
+   "parent": "sugar_absorption",
+   "etymology": "Kurz für englisch sodium-glucose linked transporter 1",
+   "function": "Zieht Glukose und Galaktose zusammen mit Natrium in die Zelle; Grundlage der Zucker-Salz-Lösungen gegen Durchfall.",
+   "images": [],
+   "en": "SGLT1 transporter"
+  },
+  {
+   "id": "glut5",
+   "name": "GLUT5-Transporter",
+   "parent": "sugar_absorption",
+   "etymology": "Kurz für englisch glucose transporter 5",
+   "function": "Lässt Fruktose in die Zelle; seine begrenzte Leistung erklärt Blähungen nach viel Fruchtzucker.",
+   "images": [],
+   "en": "GLUT5 transporter"
+  },
+  {
+   "id": "glut2",
+   "name": "GLUT2-Transporter",
+   "parent": "sugar_absorption",
+   "etymology": "Kurz für englisch glucose transporter 2",
+   "function": "Lässt alle drei Einfachzucker aus der Zelle in Richtung Blut.",
+   "images": [],
+   "en": "GLUT2 transporter"
+  },
+  {
+   "id": "protein_absorption",
+   "name": "Aufnahme von Aminosäuren",
+   "parent": "absorption",
+   "etymology": "Griechisch ammoniakon 'Salz des Ammon' + lateinisch acidus 'sauer'",
+   "function": "Einzelne Aminosäuren treten mit Natrium ein, kurze Ketten mit Protonen.",
+   "images": [],
+   "en": "Uptake of amino acids"
+  },
+  {
+   "id": "pept1",
+   "name": "PEPT1-Transporter",
+   "parent": "protein_absorption",
+   "etymology": "Kurz für englisch peptide transporter 1",
+   "function": "Nimmt Ketten aus zwei oder drei Aminosäuren auf; befördert auch einige Antibiotika.",
+   "images": [],
+   "en": "PEPT1 transporter"
+  },
+  {
+   "id": "fat_absorption",
+   "name": "Aufnahme von Fetten",
+   "parent": "absorption",
+   "etymology": "Altenglisch faett 'Fett'",
+   "function": "Fettsäuren treten in die Zelle ein, werden dort wieder zu Fett aufgebaut und gehen über die Lymphe ab.",
+   "images": [],
+   "en": "Uptake of fats"
+  },
+  {
+   "id": "triglyceride_resynthesis",
+   "name": "Wiederaufbau der Triglyzeride",
+   "parent": "fat_absorption",
+   "etymology": "Griechisch treis 'drei' + glykys 'süß'",
+   "function": "In der Schleimhautzelle werden lange Fettsäuren und Monoglyzeride wieder zu Fett verbunden.",
+   "images": [],
+   "en": "Rebuilding of triglycerides"
+  },
+  {
+   "id": "chylomicrons",
+   "name": "Chylomikronen",
+   "parent": "fat_absorption",
+   "etymology": "Griechisch chylos 'Saft' + mikros 'klein'",
+   "function": "Große Fetttransporter mit Eiweißhülle; zu groß für Blutkapillaren, deshalb gehen sie in die Lymphe.",
+   "images": [],
+   "en": "Chylomicrons"
+  },
+  {
+   "id": "medium_chain_fats",
+   "name": "Kurze und mittlere Fettsäuren",
+   "parent": "fat_absorption",
+   "etymology": "Lateinisch medius 'mittlerer'",
+   "function": "Gehen ohne Wiederaufbau direkt ins Pfortaderblut; nützlich bei Störungen der Fettverdauung.",
+   "images": [],
+   "en": "Short and medium fatty acids"
+  },
+  {
+   "id": "water_electrolytes",
+   "name": "Aufnahme von Wasser und Salzen",
+   "parent": "absorption",
+   "etymology": "Altenglisch waeter 'Wasser'",
+   "function": "Etwa 9 Liter gelangen täglich in den Dünndarm, 1 bis 2 erreichen den Dickdarm und nur 0,1 bis 0,2 gehen mit dem Stuhl verloren.",
+   "images": [],
+   "en": "Uptake of water and salts"
+  },
+  {
+   "id": "sodium_absorption",
+   "name": "Aufnahme von Natrium",
+   "parent": "water_electrolytes",
+   "etymology": "Englisch soda, von arabisch suwwad 'Salzkraut' (umstritten)",
+   "function": "Treibt die Aufnahme von Wasser, Zucker und Aminosäuren an.",
+   "images": [],
+   "en": "Uptake of sodium"
+  },
+  {
+   "id": "short_chain_fatty_acids",
+   "name": "Kurzkettige Fettsäuren",
+   "parent": "water_electrolytes",
+   "etymology": "Griechisch lipos 'Fett' + lateinisch acidus 'sauer'",
+   "function": "Acetat, Propionat und Butyrat aus der Vergärung von Ballaststoffen; Butyrat ernährt die Zellen des Dickdarms.",
+   "images": [],
+   "en": "Short-chain fatty acids"
+  },
+  {
+   "id": "mineral_vitamin_absorption",
+   "name": "Aufnahme von Mineralen und Vitaminen",
+   "parent": "absorption",
+   "etymology": "Lateinisch vita 'Leben' + Amin",
+   "function": "Besondere Wege, oft auf einen Darmabschnitt begrenzt.",
+   "images": [],
+   "en": "Uptake of minerals and vitamins"
+  },
+  {
+   "id": "iron_absorption",
+   "name": "Aufnahme von Eisen",
+   "parent": "mineral_vitamin_absorption",
+   "etymology": "Altenglisch isern 'Eisen'",
+   "function": "Vor allem im Zwölffingerdarm, dem Bedarf angepasst; Vitamin C hilft, Tee und Kaffee stören.",
+   "images": [],
+   "en": "Uptake of iron"
+  },
+  {
+   "id": "calcium_absorption",
+   "name": "Aufnahme von Kalzium",
+   "parent": "mineral_vitamin_absorption",
+   "etymology": "Lateinisch calx 'Kalk'",
+   "function": "Vor allem im Zwölffingerdarm mithilfe von Vitamin D.",
+   "images": [],
+   "en": "Uptake of calcium"
+  },
+  {
+   "id": "b12_absorption",
+   "name": "Aufnahme von Vitamin B12",
+   "parent": "mineral_vitamin_absorption",
+   "etymology": "Griechisch kobalos 'Kobold' wegen seines Kobalts",
+   "function": "Nur an ein Mageneiweiß gebunden und nur am Ende des Dünndarms.",
+   "images": [],
+   "en": "Uptake of vitamin B12",
+   "synonyms": [
+    "Cobalamin-Aufnahme"
+   ]
+  },
+  {
+   "id": "fat_soluble_vitamins",
+   "name": "Aufnahme fettlöslicher Vitamine",
+   "parent": "mineral_vitamin_absorption",
+   "etymology": "Lateinisch vita 'Leben' + Amin",
+   "function": "A, D, E und K reisen mit dem Fett; sie werden knapp, wenn Galle oder Fettenzyme fehlen.",
+   "images": [],
+   "en": "Uptake of fat-soluble vitamins"
+  },
+  {
+   "id": "folate_absorption",
+   "name": "Aufnahme von Folat",
+   "parent": "mineral_vitamin_absorption",
+   "etymology": "Lateinisch folium 'Blatt'",
+   "function": "Im oberen Dünndarm; für die Zellteilung nötig.",
+   "images": [],
+   "en": "Uptake of folate"
+  },
+  {
+   "id": "bile_salt_recycling",
+   "name": "Enterohepatischer Kreislauf",
+   "parent": "absorption",
+   "etymology": "Griechisch enteron 'Darm' + hepar 'Leber'",
+   "function": "Etwa 95 Prozent der Gallensäuren werden am Ende des Dünndarms aufgenommen und kehren mehrmals am Tag zur Leber zurück.",
+   "images": [],
+   "en": "Enterohepatic circulation"
+  },
+  {
+   "id": "gut_hormones",
+   "name": "Darmhormone",
+   "parent": "gut_control",
+   "etymology": "Griechisch horman 'in Bewegung setzen'",
+   "function": "Botenstoffe aus Zellen der Schleimhaut, die ihre Ziele über das Blut erreichen.",
+   "images": [],
+   "en": "Gut hormones"
+  },
+  {
+   "id": "gastrin",
+   "name": "Gastrin",
+   "parent": "gut_hormones",
+   "etymology": "Griechisch gaster 'Bauch'",
+   "function": "Steigert die Säurebildung und lässt die Magenschleimhaut wachsen.",
+   "images": [],
+   "en": "Gastrin"
+  },
+  {
+   "id": "histamine_gut",
+   "name": "Histamin im Magen",
+   "parent": "gut_hormones",
+   "etymology": "Griechisch histos 'Gewebe' + Amin",
+   "function": "Örtlicher Botenstoff, der an H2-Rezeptoren der Säurezellen wirkt.",
+   "images": [],
+   "en": "Histamine in the stomach"
+  },
+  {
+   "id": "somatostatin_gut",
+   "name": "Somatostatin",
+   "parent": "gut_hormones",
+   "etymology": "Griechisch soma 'Körper' + statos 'stehend'",
+   "function": "Allgemeine Bremse für Säure, Hormone, Saft und Durchblutung.",
+   "images": [],
+   "en": "Somatostatin"
+  },
+  {
+   "id": "secretin",
+   "name": "Sekretin",
+   "parent": "gut_hormones",
+   "etymology": "Lateinisch secernere 'trennen'",
+   "function": "Wird frei, wenn Säure den Zwölffingerdarm erreicht; ruft nach Bikarbonat. Das erste je beschriebene Hormon, 1902.",
+   "images": [],
+   "en": "Secretin"
+  },
+  {
+   "id": "cholecystokinin",
+   "name": "Cholezystokinin (CCK)",
+   "parent": "gut_hormones",
+   "etymology": "Griechisch chole 'Galle' + kystis 'Blase' + kinein 'bewegen'",
+   "function": "Durch Fett und Eiweiß freigesetzt; entleert die Gallenblase, ruft nach Enzymen, bremst den Magen und macht satt.",
+   "images": [],
+   "en": "Cholecystokinin (CCK)",
+   "synonyms": [
+    "CCK",
+    "Pankreozymin"
+   ]
+  },
+  {
+   "id": "gip",
+   "name": "GIP",
+   "parent": "gut_hormones",
+   "etymology": "Kurz für englisch glucose-dependent insulinotropic polypeptide",
+   "function": "Aus dem oberen Dünndarm; bereitet den Körper auf Zucker vor, indem es Insulin steigert.",
+   "images": [],
+   "en": "GIP"
+  },
+  {
+   "id": "glp1",
+   "name": "GLP-1",
+   "parent": "gut_hormones",
+   "etymology": "Kurz für englisch glucagon-like peptide 1",
+   "function": "Aus dem unteren Darm; steigert Insulin, bremst den Magen und senkt den Appetit. Vorbild moderner Abnehmmittel.",
+   "images": [],
+   "en": "GLP-1",
+   "synonyms": [
+    "Glukagon-ähnliches Peptid 1"
+   ]
+  },
+  {
+   "id": "motilin",
+   "name": "Motilin",
+   "parent": "gut_hormones",
+   "etymology": "Lateinisch motus 'Bewegung'",
+   "function": "Startet die Reinigungswellen zwischen den Mahlzeiten.",
+   "images": [],
+   "en": "Motilin"
+  },
+  {
+   "id": "ghrelin",
+   "name": "Ghrelin",
+   "parent": "gut_hormones",
+   "etymology": "Proto-Indo-European ghre- 'wachsen' + -in",
+   "function": "Hungerhormon aus dem Magen; steigt vor den Mahlzeiten an.",
+   "images": [],
+   "en": "Ghrelin"
+  },
+  {
+   "id": "peptide_yy",
+   "name": "Peptid YY",
+   "parent": "gut_hormones",
+   "etymology": "YY für Tyrosin an beiden Enden",
+   "function": "Nach dem Essen aus dem unteren Darm; bremst den Transport und senkt den Appetit.",
+   "images": [],
+   "en": "Peptide YY",
+   "synonyms": [
+    "PYY"
+   ]
+  },
+  {
+   "id": "gut_innervation",
+   "name": "Nerven von außerhalb des Darms",
+   "parent": "gut_control",
+   "etymology": "Lateinisch nervus 'Sehne, Nerv'",
+   "function": "Stimmen das eigene Nervensystem des Darms ab und melden dem Gehirn, wie voll und gereizt er ist.",
+   "images": [],
+   "en": "Nerves from outside the gut"
+  },
+  {
+   "id": "vagus_gut",
+   "name": "Vagusnerv zum Darm",
+   "parent": "gut_innervation",
+   "etymology": "Lateinisch vagus 'wandernd'",
+   "function": "Fördert Säfte und Bewegung bis zur linken Dickdarmbiegung; die meisten seiner Fasern berichten an das Gehirn.",
+   "images": [],
+   "en": "Vagus nerve to the gut"
+  },
+  {
+   "id": "pelvic_nerves_gut",
+   "name": "Beckeneingeweidenerven",
+   "parent": "gut_innervation",
+   "etymology": "Lateinisch pelvis 'Becken' + griechisch splanchna 'innere Organe'",
+   "function": "Aus S2 bis S4; parasympathische Versorgung von unterem Dickdarm und Mastdarm.",
+   "images": [],
+   "en": "Pelvic splanchnic nerves",
+   "synonyms": [
+    "Nervi splanchnici pelvici"
+   ]
+  },
+  {
+   "id": "sympathetic_gut",
+   "name": "Sympathische Nerven zum Darm",
+   "parent": "gut_innervation",
+   "etymology": "Griechisch syn 'zusammen' + pathos 'Fühlen'",
+   "function": "Bremsen Bewegung und Säfte, spannen Schließmuskeln an und senken bei Stress die Durchblutung.",
+   "images": [],
+   "en": "Sympathetic nerves to the gut"
+  },
+  {
+   "id": "phases_of_digestion",
+   "name": "Phasen der Magensaftsekretion",
+   "parent": "gut_control",
+   "etymology": "Griechisch phasis 'Erscheinung'",
+   "function": "Die Säure steigt vor, während und nach der Ankunft der Nahrung im Magen.",
+   "images": [],
+   "en": "Phases of gastric secretion"
+  },
+  {
+   "id": "cephalic_phase",
+   "name": "Kephale Phase",
+   "parent": "phases_of_digestion",
+   "etymology": "Griechisch kephale 'Kopf'",
+   "function": "Anblick, Geruch, Geschmack und Gedanke an Essen lösen etwa ein Drittel der Säure aus.",
+   "images": [],
+   "en": "Cephalic phase"
+  },
+  {
+   "id": "gastric_phase",
+   "name": "Gastrale Phase",
+   "parent": "phases_of_digestion",
+   "etymology": "Griechisch gaster 'Bauch'",
+   "function": "Dehnung und Eiweiß im Magen bewirken den größten Teil der Säure.",
+   "images": [],
+   "en": "Gastric phase"
+  },
+  {
+   "id": "intestinal_phase",
+   "name": "Intestinale Phase",
+   "parent": "phases_of_digestion",
+   "etymology": "Lateinisch intestinus 'innerlich'",
+   "function": "Säure und Fett im Zwölffingerdarm bremsen vor allem den Magen.",
+   "images": [],
+   "en": "Intestinal phase"
+  },
+  {
+   "id": "gut_motility",
+   "name": "Bewegungen des Darms",
+   "parent": "gut_control",
+   "etymology": "Lateinisch motus 'Bewegung'",
+   "function": "Muster, die den Inhalt mischen, befördern und speichern.",
+   "images": [],
+   "en": "Movements of the gut"
+  },
+  {
+   "id": "peristalsis",
+   "name": "Peristaltik",
+   "parent": "gut_motility",
+   "etymology": "Griechisch peri 'um herum' + stalsis 'Einschnürung'",
+   "function": "Welle aus Verengung hinter und Erweiterung vor dem Inhalt, die ihn vorwärts schiebt.",
+   "images": [],
+   "en": "Peristalsis"
+  },
+  {
+   "id": "segmentation",
+   "name": "Segmentation",
+   "parent": "gut_motility",
+   "etymology": "Lateinisch segmentum 'abgeschnittenes Stück'",
+   "function": "Ringförmige Kontraktionen an wechselnden Stellen, die mischen, ohne weit zu befördern.",
+   "images": [],
+   "en": "Segmentation"
+  },
+  {
+   "id": "migrating_motor_complex",
+   "name": "Migrierender motorischer Komplex",
+   "parent": "gut_motility",
+   "etymology": "Lateinisch migrare 'wandern'",
+   "function": "Reinigungswelle etwa alle 90 Minuten beim Fasten; verursacht Magenknurren.",
+   "images": [],
+   "en": "Migrating motor complex",
+   "synonyms": [
+    "MMC",
+    "Hausmeisterwelle"
+   ]
+  },
+  {
+   "id": "mass_movement",
+   "name": "Massenbewegung des Dickdarms",
+   "parent": "gut_motility",
+   "etymology": "Lateinisch massa 'Klumpen'",
+   "function": "Starke Kontraktion einige Male am Tag, die Stuhl zum Mastdarm schiebt, oft nach einer Mahlzeit.",
+   "images": [],
+   "en": "Mass movement of the colon"
+  },
+  {
+   "id": "gastrocolic_reflex",
+   "name": "Gastrokolischer Reflex",
+   "parent": "gut_motility",
+   "etymology": "Griechisch gaster 'Bauch' + kolon 'Dickdarm'",
+   "function": "Die Füllung des Magens regt den Dickdarm an, daher der Drang nach dem Frühstück.",
+   "images": [],
+   "en": "Gastrocolic reflex"
+  },
+  {
+   "id": "defecation",
+   "name": "Defäkation",
+   "parent": "gut_motility",
+   "etymology": "Lateinisch de 'weg' + faex 'Bodensatz'",
+   "function": "Dehnung entspannt den inneren Schließmuskel; der äußere wird absichtlich gelöst, und der Bauch presst.",
+   "images": [],
+   "en": "Defecation",
+   "synonyms": [
+    "Stuhlgang"
+   ]
+  },
+  {
+   "id": "vomiting_reflex",
+   "name": "Brechreflex",
+   "parent": "gut_motility",
+   "etymology": "Lateinisch vomere 'erbrechen'",
+   "function": "Vom verlängerten Mark gesteuert; schützt vor Gift, doch langes Erbrechen kostet Säure und Kalium.",
+   "images": [],
+   "en": "Vomiting reflex",
+   "synonyms": [
+    "Erbrechen"
+   ]
+  },
+  {
+   "id": "coeliac_trunk_gut",
+   "name": "Truncus coeliacus",
+   "parent": "gut_vessels",
+   "etymology": "Griechisch koilia 'Bauch'",
+   "function": "Kurzer Stamm bei T12 für Magen, Leber, Milz und einen Teil von Zwölffingerdarm und Pankreas.",
+   "images": [],
+   "en": "Coeliac trunk"
+  },
+  {
+   "id": "left_gastric_artery",
+   "name": "Linke Magenarterie",
+   "parent": "coeliac_trunk_gut",
+   "etymology": "Griechisch gaster 'Bauch'",
+   "function": "Kleinster Ast, entlang der kleinen Krümmung.",
+   "images": [],
+   "en": "Left gastric artery",
+   "synonyms": [
+    "Arteria gastrica sinistra"
+   ]
+  },
+  {
+   "id": "splenic_artery",
+   "name": "Milzarterie",
+   "parent": "coeliac_trunk_gut",
+   "etymology": "Griechisch splen 'Milz'",
+   "function": "Gewundener Ast am Oberrand des Pankreas zu Milz, Pankreas und Magen.",
+   "images": [],
+   "en": "Splenic artery",
+   "synonyms": [
+    "Arteria splenica"
+   ]
+  },
+  {
+   "id": "hepatic_artery",
+   "name": "Gemeinsame Leberarterie",
+   "parent": "coeliac_trunk_gut",
+   "etymology": "Griechisch hepar 'Leber'",
+   "function": "Gibt Äste zu Magen und Zwölffingerdarm ab und bringt der Leber etwa ein Viertel ihres Blutes, aber die Hälfte ihres Sauerstoffs.",
+   "images": [],
+   "en": "Common hepatic artery",
+   "synonyms": [
+    "Arteria hepatica communis"
+   ]
+  },
+  {
+   "id": "superior_mesenteric_artery",
+   "name": "Obere Gekrösearterie",
+   "parent": "gut_vessels",
+   "etymology": "Griechisch mesos 'mittlerer' + enteron 'Darm'",
+   "function": "Bei L1; versorgt den Dünndarm und den Dickdarm bis nahe zur linken Biegung. Plötzlicher Verschluss lässt den Darm binnen Stunden absterben.",
+   "images": [],
+   "en": "Superior mesenteric artery",
+   "synonyms": [
+    "Arteria mesenterica superior"
+   ]
+  },
+  {
+   "id": "inferior_mesenteric_artery",
+   "name": "Untere Gekrösearterie",
+   "parent": "gut_vessels",
+   "etymology": "Griechisch mesos 'mittlerer' + enteron 'Darm'",
+   "function": "Bei L3; versorgt das letzte Drittel des queren Dickdarms bis hinab zum oberen Mastdarm.",
+   "images": [],
+   "en": "Inferior mesenteric artery",
+   "synonyms": [
+    "Arteria mesenterica inferior"
+   ]
+  },
+  {
+   "id": "portal_vein",
+   "name": "Pfortader",
+   "parent": "gut_vessels",
+   "etymology": "Lateinisch porta 'Tor'",
+   "function": "Führt nährstoffreiches Blut aus Darm und Milz, etwa drei Viertel der Leberversorgung.",
+   "images": [],
+   "en": "Hepatic portal vein",
+   "synonyms": [
+    "Vena portae hepatis"
+   ]
+  },
+  {
+   "id": "superior_mesenteric_vein",
+   "name": "Obere Gekrösevene",
+   "parent": "gut_vessels",
+   "etymology": "Griechisch mesos 'mittlerer' + enteron 'Darm'",
+   "function": "Sammelt Blut aus Dünndarm und rechtem Dickdarm.",
+   "images": [],
+   "en": "Superior mesenteric vein",
+   "synonyms": [
+    "Vena mesenterica superior"
+   ]
+  },
+  {
+   "id": "inferior_mesenteric_vein",
+   "name": "Untere Gekrösevene",
+   "parent": "gut_vessels",
+   "etymology": "Griechisch mesos 'mittlerer' + enteron 'Darm'",
+   "function": "Sammelt Blut aus linkem Dickdarm und oberem Mastdarm.",
+   "images": [],
+   "en": "Inferior mesenteric vein",
+   "synonyms": [
+    "Vena mesenterica inferior"
+   ]
+  },
+  {
+   "id": "splenic_vein",
+   "name": "Milzvene",
+   "parent": "gut_vessels",
+   "etymology": "Griechisch splen 'Milz'",
+   "function": "Läuft hinter dem Pankreas mit Blut aus Milz, Magen und Pankreas.",
+   "images": [],
+   "en": "Splenic vein",
+   "synonyms": [
+    "Vena splenica"
+   ]
+  },
+  {
+   "id": "hepatic_veins",
+   "name": "Lebervenen",
+   "parent": "gut_vessels",
+   "etymology": "Griechisch hepar 'Leber'",
+   "function": "Meist drei große Venen, die das gefilterte Blut in die untere Hohlvene leiten.",
+   "images": [],
+   "en": "Hepatic veins",
+   "synonyms": [
+    "Venae hepaticae"
+   ]
+  },
+  {
+   "id": "portocaval_anastomoses",
+   "name": "Portokavale Anastomosen",
+   "parent": "gut_vessels",
+   "etymology": "Lateinisch porta 'Tor' + cavus 'hohl' + griechisch anastomosis 'Öffnung'",
+   "function": "Umgehungswege an Speiseröhre, Nabel und Mastdarm, die sich weiten, wenn der Weg durch die Leber blockiert ist.",
+   "images": [],
+   "en": "Portocaval anastomoses"
+  },
+  {
+   "id": "upper_gut_disorders",
+   "name": "Erkrankungen des oberen Verdauungstrakts",
+   "parent": "digestive_disorders",
+   "etymology": "Altenglisch uppe 'oberhalb'",
+   "function": "Probleme zwischen Mund und Zwölffingerdarm, oft durch Säure oder Bakterien.",
+   "images": [],
+   "en": "Disorders of the upper gut"
+  },
+  {
+   "id": "dental_caries",
+   "name": "Zahnkaries",
+   "parent": "upper_gut_disorders",
+   "etymology": "Lateinisch caries 'Verfall'",
+   "function": "Bakterien machen aus Zucker Säure, die die harte Zahnsubstanz auflöst.",
+   "images": [],
+   "en": "Dental caries",
+   "synonyms": [
+    "Zahnfäule"
+   ]
+  },
+  {
+   "id": "gerd",
+   "name": "Gastroösophageale Refluxkrankheit",
+   "parent": "upper_gut_disorders",
+   "etymology": "Lateinisch refluere 'zurückfließen'",
+   "function": "Magensäure steigt in die Speiseröhre auf; verursacht Sodbrennen und mit der Zeit eine veränderte Schleimhaut.",
+   "images": [],
+   "en": "Gastro-oesophageal reflux disease",
+   "synonyms": [
+    "GERD",
+    "Sodbrennen"
+   ]
+  },
+  {
+   "id": "hiatus_hernia",
+   "name": "Hiatushernie",
+   "parent": "upper_gut_disorders",
+   "etymology": "Lateinisch hiatus 'Lücke' + hernia 'Riss'",
+   "function": "Ein Teil des Magens gleitet durch das Zwerchfell in den Brustkorb.",
+   "images": [],
+   "en": "Hiatus hernia",
+   "synonyms": [
+    "Zwerchfellbruch"
+   ]
+  },
+  {
+   "id": "achalasia",
+   "name": "Achalasie",
+   "parent": "upper_gut_disorders",
+   "etymology": "Griechisch a 'ohne' + chalasis 'Lösung'",
+   "function": "Der untere Schließring der Speiseröhre entspannt sich nicht, sodass Nahrung stecken bleibt.",
+   "images": [],
+   "en": "Achalasia"
+  },
+  {
+   "id": "gastritis",
+   "name": "Gastritis",
+   "parent": "upper_gut_disorders",
+   "etymology": "Griechisch gaster 'Bauch' + -itis 'Entzündung'",
+   "function": "Entzündete Magenschleimhaut durch Helicobacter, Schmerzmittel, Alkohol oder körpereigene Antikörper.",
+   "images": [],
+   "en": "Gastritis",
+   "synonyms": [
+    "Magenschleimhautentzündung"
+   ]
+  },
+  {
+   "id": "helicobacter",
+   "name": "Helicobacter pylori",
+   "parent": "upper_gut_disorders",
+   "etymology": "Griechisch helix 'Spirale' + bakterion 'kleiner Stab' + pyloros 'Torwächter'",
+   "function": "Schraubenförmiger Keim, der im Magen überlebt, indem er Ammoniak bildet; Hauptursache von Geschwüren.",
+   "images": [],
+   "en": "Helicobacter pylori"
+  },
+  {
+   "id": "peptic_ulcer",
+   "name": "Peptisches Geschwür",
+   "parent": "upper_gut_disorders",
+   "etymology": "Griechisch pepsis 'Verdauung' + lateinisch ulcus 'Geschwür'",
+   "function": "Tiefer Defekt in Magen oder Zwölffingerdarm, wenn die Säure den Schutz überwindet; kann bluten oder durchbrechen.",
+   "images": [],
+   "en": "Peptic ulcer",
+   "synonyms": [
+    "Ulkus",
+    "Magengeschwür"
+   ]
+  },
+  {
+   "id": "intestinal_disorders",
+   "name": "Erkrankungen des Darms",
+   "parent": "digestive_disorders",
+   "etymology": "Lateinisch intestinus 'innerlich'",
+   "function": "Störungen von Aufnahme, Transport und Schleimhaut des Darms.",
+   "images": [],
+   "en": "Disorders of the intestines"
+  },
+  {
+   "id": "coeliac_disease",
+   "name": "Zöliakie",
+   "parent": "intestinal_disorders",
+   "etymology": "Griechisch koilia 'Bauch'",
+   "function": "Immunreaktion auf Gluten flacht die Zotten ab und stört die Aufnahme; heilt bei strenger Diät.",
+   "images": [],
+   "en": "Coeliac disease",
+   "synonyms": [
+    "einheimische Sprue"
+   ]
+  },
+  {
+   "id": "lactose_intolerance",
+   "name": "Laktoseintoleranz",
+   "parent": "intestinal_disorders",
+   "etymology": "Lateinisch lac 'Milch' + in 'nicht' + tolerare 'tragen'",
+   "function": "Ungespaltener Milchzucker wird im Dickdarm vergoren und verursacht Blähungen und Durchfall.",
+   "images": [],
+   "en": "Lactose intolerance",
+   "synonyms": [
+    "Milchzuckerunverträglichkeit"
+   ]
+  },
+  {
+   "id": "crohn_disease",
+   "name": "Morbus Crohn",
+   "parent": "intestinal_disorders",
+   "etymology": "Burrill Crohn, amerikanischer Arzt (1884–1983)",
+   "function": "Fleckförmige Entzündung der ganzen Wand, überall vom Mund bis zum After, oft am Ende des Ileums.",
+   "images": [],
+   "en": "Crohn disease"
+  },
+  {
+   "id": "ulcerative_colitis",
+   "name": "Colitis ulcerosa",
+   "parent": "intestinal_disorders",
+   "etymology": "Lateinisch ulcus 'Geschwür' + griechisch kolon 'Dickdarm' + -itis",
+   "function": "Durchgehende Entzündung nur der Schleimhaut, am Mastdarm beginnend; blutiger Durchfall.",
+   "images": [],
+   "en": "Ulcerative colitis"
+  },
+  {
+   "id": "appendicitis",
+   "name": "Appendizitis",
+   "parent": "intestinal_disorders",
+   "etymology": "Lateinisch appendere 'sich hängen an' + -itis 'Entzündung'",
+   "function": "Schmerz, der vom Nabel in den rechten Unterbauch wandert; kann durchbrechen.",
+   "images": [],
+   "en": "Appendicitis",
+   "synonyms": [
+    "Blinddarmentzündung"
+   ]
+  },
+  {
+   "id": "diverticulosis",
+   "name": "Divertikulose",
+   "parent": "intestinal_disorders",
+   "etymology": "Lateinisch diverticulum 'Seitenstraße'",
+   "function": "Kleine Ausstülpungen der Schleimhaut durch schwache Stellen der Dickdarmwand; können sich entzünden.",
+   "images": [],
+   "en": "Diverticulosis"
+  },
+  {
+   "id": "irritable_bowel",
+   "name": "Reizdarmsyndrom",
+   "parent": "intestinal_disorders",
+   "etymology": "Lateinisch irritare 'hervorrufen'",
+   "function": "Schmerz und veränderter Stuhl ohne sichtbaren Schaden; gestörte Signale zwischen Darm und Gehirn.",
+   "images": [],
+   "en": "Irritable bowel syndrome"
+  },
+  {
+   "id": "colorectal_cancer",
+   "name": "Darmkrebs",
+   "parent": "intestinal_disorders",
+   "etymology": "Griechisch kolon 'Dickdarm' + lateinisch rectus 'gerade' + cancer 'Krebs'",
+   "function": "Wächst meist über Jahre aus Polypen, die sich bei einer Darmspiegelung finden und entfernen lassen.",
+   "images": [],
+   "en": "Colorectal cancer",
+   "synonyms": [
+    "kolorektales Karzinom"
+   ]
+  },
+  {
+   "id": "ileus",
+   "name": "Darmverschluss (Ileus)",
+   "parent": "intestinal_disorders",
+   "etymology": "Griechisch eilein 'rollen, drehen'",
+   "function": "Der Transport stoppt durch ein mechanisches Hindernis oder eine Lähmung; der Bauch schwillt an, Erbrechen folgt.",
+   "images": [],
+   "en": "Bowel obstruction (ileus)",
+   "synonyms": [
+    "Ileus"
+   ]
+  },
+  {
+   "id": "diarrhoea",
+   "name": "Diarrhö",
+   "parent": "intestinal_disorders",
+   "etymology": "Griechisch dia 'durch' + rhein 'fließen'",
+   "function": "Zu viel Wasser im Stuhl, weil es nicht aufgenommen oder aktiv abgegeben wird; gefährlich ist der Flüssigkeitsverlust.",
+   "images": [],
+   "en": "Diarrhoea",
+   "synonyms": [
+    "Durchfall"
+   ]
+  },
+  {
+   "id": "constipation",
+   "name": "Obstipation",
+   "parent": "intestinal_disorders",
+   "etymology": "Lateinisch constipare 'zusammendrücken'",
+   "function": "Seltener oder harter Stuhl, oft durch wenig Ballaststoffe, Flüssigkeit oder Bewegung.",
+   "images": [],
+   "en": "Constipation",
+   "synonyms": [
+    "Verstopfung"
+   ]
+  },
+  {
+   "id": "liver_disorders",
+   "name": "Erkrankungen von Leber, Galle und Pankreas",
+   "parent": "digestive_disorders",
+   "etymology": "Altenglisch lifer 'Leber'",
+   "function": "Störungen der großen Drüsen, bemerkbar durch Gelbsucht, Schmerz oder schlechte Fettverdauung.",
+   "images": [],
+   "en": "Disorders of liver, bile and pancreas"
+  },
+  {
+   "id": "hepatitis",
+   "name": "Hepatitis",
+   "parent": "liver_disorders",
+   "etymology": "Griechisch hepar 'Leber' + -itis 'Entzündung'",
+   "function": "Entzündung durch Viren, Alkohol, Medikamente oder Immunreaktionen; B und C können chronisch werden.",
+   "images": [],
+   "en": "Hepatitis",
+   "synonyms": [
+    "Leberentzündung"
+   ]
+  },
+  {
+   "id": "fatty_liver",
+   "name": "Fettleber",
+   "parent": "liver_disorders",
+   "etymology": "Altenglisch faett 'Fett' + lifer 'Leber'",
+   "function": "In Leberzellen gespeichertes Fett durch Übergewicht, Diabetes oder Alkohol; anfangs umkehrbar.",
+   "images": [],
+   "en": "Fatty liver disease",
+   "synonyms": [
+    "Steatose"
+   ]
+  },
+  {
+   "id": "cirrhosis",
+   "name": "Leberzirrhose",
+   "parent": "liver_disorders",
+   "etymology": "Griechisch kirrhos 'gelbbraun' (Farbe der Leber)",
+   "function": "Narbiger, knotiger Umbau nach langem Schaden; die Funktion fällt und das Blut staut sich.",
+   "images": [],
+   "en": "Cirrhosis",
+   "synonyms": [
+    "Zirrhose"
+   ]
+  },
+  {
+   "id": "portal_hypertension",
+   "name": "Pfortaderhochdruck",
+   "parent": "liver_disorders",
+   "etymology": "Lateinisch porta 'Tor' + griechisch hyper 'über' + lateinisch tensio 'Dehnung'",
+   "function": "Hoher Druck vor der Leber; führt zu Aszites, großer Milz und gefährlichen Krampfadern der Speiseröhre.",
+   "images": [],
+   "en": "Portal hypertension",
+   "synonyms": [
+    "portale Hypertension"
+   ]
+  },
+  {
+   "id": "jaundice",
+   "name": "Gelbsucht",
+   "parent": "liver_disorders",
+   "etymology": "Altfranzösisch jaune 'gelb'",
+   "function": "Gelbe Haut und Augen durch zu viel Gallenfarbstoff: mehr Blutabbau, kranke Leber oder verstopfter Gang.",
+   "images": [],
+   "en": "Jaundice",
+   "synonyms": [
+    "Ikterus"
+   ]
+  },
+  {
+   "id": "gallstones",
+   "name": "Gallensteine",
+   "parent": "liver_disorders",
+   "etymology": "Altenglisch gealla 'Galle' + stan 'Stein'",
+   "function": "Meist aus Cholesterin; stumm oder mit wellenförmigen Schmerzen, wenn einer den Gang verstopft.",
+   "images": [],
+   "en": "Gallstones",
+   "synonyms": [
+    "Cholelithiasis"
+   ]
+  },
+  {
+   "id": "pancreatitis",
+   "name": "Pankreatitis",
+   "parent": "liver_disorders",
+   "etymology": "Griechisch pan 'alle' + kreas 'Fleisch' + -itis",
+   "function": "Die Drüse verdaut sich selbst, meist wegen Gallensteinen oder Alkohol; heftiger gürtelförmiger Schmerz.",
+   "images": [],
+   "en": "Pancreatitis",
+   "synonyms": [
+    "Bauchspeicheldrüsenentzündung"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "oral_phase",
+   "to": "pharyngeal_phase",
+   "name": "Auslöser hinten im Mund",
+   "etymology": "Niederländisch trekken 'ziehen'",
+   "function": "Berührung am Eingang des Rachens startet den Reflex im verlängerten Mark, der sich mit dem Willen nicht mehr stoppen lässt.",
+   "images": [],
+   "en": "Trigger at the back of the mouth"
+  },
+  {
+   "id": "e2",
+   "from": "pharyngeal_phase",
+   "to": "oesophageal_phase",
+   "name": "Übergabe an die Welle",
+   "etymology": "Altenglisch hand 'Hand'",
+   "function": "Der obere Schließring öffnet sich weniger als eine Sekunde und schließt sich hinter dem Bissen wieder.",
+   "images": [],
+   "en": "Handing over to the wave"
+  },
+  {
+   "id": "e3",
+   "from": "food_bolus",
+   "to": "oesophagus",
+   "name": "Eintritt in das Speiserohr",
+   "etymology": "Lateinisch intrare 'hineingehen'",
+   "function": "Der Kehlkopf hebt sich und kippt den Kehldeckel nach hinten, sodass der Bissen hinter dem Luftweg vorbeigeht.",
+   "images": [],
+   "en": "Entry into the food pipe"
+  },
+  {
+   "id": "e4",
+   "from": "oesophagus",
+   "to": "stomach",
+   "name": "Ankunft durch den unteren Schließring",
+   "etymology": "Lateinisch adventus 'Ankunft'",
+   "function": "Der Ring entspannt sich, sobald wir schlucken, Sekunden bevor der Bissen ankommt.",
+   "images": [],
+   "en": "Arrival through the lower closing ring"
+  },
+  {
+   "id": "e5",
+   "from": "stomach",
+   "to": "duodenum",
+   "name": "Abgabe in kleinen Portionen",
+   "etymology": "Lateinisch portio 'Anteil'",
+   "function": "Jede Welle drückt nur wenige Milliliter durch den Ausgang; der Rest wird zurückgeworfen und weiter zermahlen.",
+   "images": [],
+   "en": "Release in small portions"
+  },
+  {
+   "id": "e6",
+   "from": "duodenum",
+   "to": "jejunum",
+   "name": "Durchgang an der ersten Biegung",
+   "etymology": "Lateinisch passus 'Stufe'",
+   "function": "Die Biegung wird von einem Band aus Muskel und Bindegewebe (Treitz-Band) gehalten; es trennt obere von unteren Blutungen.",
+   "images": [],
+   "en": "Passage at the first bend"
+  },
+  {
+   "id": "e7",
+   "from": "jejunum",
+   "to": "ileum",
+   "name": "Weg durch den Dünndarm",
+   "etymology": "Lateinisch passus 'Stufe'",
+   "function": "Dauert etwa 2 bis 4 Stunden, wobei die Nährstoffe immer weniger werden.",
+   "images": [],
+   "en": "Passage along the small bowel"
+  },
+  {
+   "id": "e8",
+   "from": "ileum",
+   "to": "caecum",
+   "name": "Eintritt in den Dickdarm",
+   "etymology": "Lateinisch intrare 'hineingehen'",
+   "function": "Öffnet sich, wenn das Ende des Dünndarms gedehnt wird; 1 bis 2 Liter gehen täglich hindurch.",
+   "images": [],
+   "en": "Entry into the large bowel"
+  },
+  {
+   "id": "e9",
+   "from": "caecum",
+   "to": "ascending_colon",
+   "name": "Transport rechts nach oben",
+   "etymology": "Lateinisch transportare 'hinübertragen'",
+   "function": "Der Inhalt ist hier noch flüssig, und die Gärung ist am stärksten.",
+   "images": [],
+   "en": "Transport up the right side"
+  },
+  {
+   "id": "e10",
+   "from": "ascending_colon",
+   "to": "right_colic_flexure",
+   "name": "Transport bis unter die Leber",
+   "etymology": "Lateinisch transportare 'hinübertragen'",
+   "function": "Langsame Hin- und Herbewegungen geben Zeit, Wasser zurückzugewinnen.",
+   "images": [],
+   "en": "Transport to below the liver"
+  },
+  {
+   "id": "e11",
+   "from": "right_colic_flexure",
+   "to": "transverse_colon",
+   "name": "Wendung nach links",
+   "etymology": "Griechisch tornos 'Drehbank'",
+   "function": "Der Inhalt wird breiig und rückt mit wenigen kräftigen Schüben am Tag weiter.",
+   "images": [],
+   "en": "Turn to the left"
+  },
+  {
+   "id": "e12",
+   "from": "transverse_colon",
+   "to": "left_colic_flexure",
+   "name": "Transport bis unter die Milz",
+   "etymology": "Lateinisch transportare 'hinübertragen'",
+   "function": "Hier übergibt der Vagusnerv an die Nerven aus dem Sakralmark.",
+   "images": [],
+   "en": "Transport to below the spleen"
+  },
+  {
+   "id": "e13",
+   "from": "left_colic_flexure",
+   "to": "descending_colon",
+   "name": "Wendung nach unten",
+   "etymology": "Griechisch tornos 'Drehbank'",
+   "function": "Gefangenes Gas an dieser Biegung kann Schmerzen unter den linken Rippen machen.",
+   "images": [],
+   "en": "Turn downwards"
+  },
+  {
+   "id": "e14",
+   "from": "descending_colon",
+   "to": "sigmoid_colon",
+   "name": "Transport in die S-förmige Schleife",
+   "etymology": "Lateinisch transportare 'hinübertragen'",
+   "function": "Der Stuhl ist jetzt fast fest.",
+   "images": [],
+   "en": "Transport into the S-shaped loop"
+  },
+  {
+   "id": "e15",
+   "from": "sigmoid_colon",
+   "to": "rectum",
+   "name": "Füllung vor der Entleerung",
+   "etymology": "Altenglisch fyllan 'füllen'",
+   "function": "Eine Massenbewegung schiebt Stuhl weiter; die Dehnung löst dann den Drang aus.",
+   "images": [],
+   "en": "Filling before emptying"
+  },
+  {
+   "id": "e16",
+   "from": "rectum",
+   "to": "anal_canal",
+   "name": "Letzter Weg nach außen",
+   "etymology": "Lateinisch finis 'Ende'",
+   "function": "Der Winkel zwischen beiden Teilen streckt sich, wenn wir hocken oder sitzen und den Beckenboden entspannen.",
+   "images": [],
+   "en": "Final way out"
+  },
+  {
+   "id": "e17",
+   "from": "parotid_gland",
+   "to": "saliva",
+   "name": "Wässriger, enzymreicher Anteil",
+   "etymology": "Altenglisch waeter 'Wasser'",
+   "function": "Fließt vor allem beim Kauen durch einen Gang gegenüber dem zweiten oberen Mahlzahn ein.",
+   "images": [],
+   "en": "Watery share rich in enzyme"
+  },
+  {
+   "id": "e18",
+   "from": "submandibular_gland",
+   "to": "saliva",
+   "name": "Hauptanteil in Ruhe",
+   "etymology": "Altenglisch scearu 'Schneiden'",
+   "function": "Etwa zwei Drittel des Ruhespeichels, durch einen Gang neben dem Zungenbändchen.",
+   "images": [],
+   "en": "Main share at rest"
+  },
+  {
+   "id": "e19",
+   "from": "sublingual_gland",
+   "to": "saliva",
+   "name": "Glitschiger Anteil",
+   "etymology": "Mittelniederdeutsch slipperich 'schlüpfrig'",
+   "function": "Reich an Muzinen, die den Bissen gleiten lassen.",
+   "images": [],
+   "en": "Slippery share"
+  },
+  {
+   "id": "e20",
+   "from": "saliva",
+   "to": "food_bolus",
+   "name": "Befeuchten und Verkleben",
+   "etymology": "Altfranzösisch moiste 'feucht'",
+   "function": "Muzine halten die gekauten Stücke zusammen.",
+   "images": [],
+   "en": "Moistening and gluing"
+  },
+  {
+   "id": "e21",
+   "from": "molars",
+   "to": "food_bolus",
+   "name": "Zermahlen",
+   "etymology": "Altenglisch grindan 'mahlen'",
+   "function": "Kleine Stücke bieten den Enzymen mehr Oberfläche und passieren den Rachen sicher.",
+   "images": [],
+   "en": "Grinding"
+  },
+  {
+   "id": "e22",
+   "from": "vagus_gut",
+   "to": "parietal_cells",
+   "name": "Direktes Nervensignal für Säure",
+   "etymology": "Lateinisch dirigere 'gerade richten'",
+   "function": "Acetylcholin wirkt an M3-Rezeptoren, schon beim Gedanken an Essen.",
+   "images": [],
+   "en": "Direct nerve signal for acid"
+  },
+  {
+   "id": "e23",
+   "from": "vagus_gut",
+   "to": "g_cells",
+   "name": "Nervensignal für das Magenhormon",
+   "etymology": "Lateinisch nervus 'Sehne, Nerv'",
+   "function": "Nutzt das Gastrin-freisetzende Peptid, deshalb blockiert Atropin es nicht.",
+   "images": [],
+   "en": "Nerve signal for the hormone of the stomach"
+  },
+  {
+   "id": "e24",
+   "from": "g_cells",
+   "to": "gastrin",
+   "name": "Abgabe ins Blut",
+   "etymology": "Altfranzösisch relaissier 'loslassen'",
+   "function": "Ausgelöst durch Eiweißbruchstücke, Dehnung und Nervensignale; gestoppt bei einem pH unter etwa 3.",
+   "images": [],
+   "en": "Release into the blood"
+  },
+  {
+   "id": "e25",
+   "from": "gastrin",
+   "to": "ecl_cells",
+   "name": "Ruf nach Histamin",
+   "etymology": "Altnordisch kalla 'rufen'",
+   "function": "Der wichtigste Weg, auf dem dieses Hormon die Säure steigert.",
+   "images": [],
+   "en": "Call for histamine"
+  },
+  {
+   "id": "e26",
+   "from": "ecl_cells",
+   "to": "histamine_gut",
+   "name": "Freisetzung nebenan",
+   "etymology": "Altfranzösisch relaissier 'loslassen'",
+   "function": "Der Botenstoff muss nur eine kurze Strecke diffundieren.",
+   "images": [],
+   "en": "Release next door"
+  },
+  {
+   "id": "e27",
+   "from": "histamine_gut",
+   "to": "parietal_cells",
+   "name": "Stärkstes direktes Signal für Säure",
+   "etymology": "Lateinisch signum 'Zeichen'",
+   "function": "Wirkt an H2-Rezeptoren, die ältere Säureblocker wie Famotidin besetzen.",
+   "images": [],
+   "en": "Strongest direct signal for acid"
+  },
+  {
+   "id": "e28",
+   "from": "parietal_cells",
+   "to": "gastric_acid",
+   "name": "Pumpen der Protonen",
+   "etymology": "Mittelniederländisch pompe 'Rohr'",
+   "function": "Eine ATP-getriebene Pumpe tauscht Protonen gegen Kalium; Omeprazol blockiert sie dauerhaft.",
+   "images": [],
+   "en": "Proton pumping"
+  },
+  {
+   "id": "e29",
+   "from": "parietal_cells",
+   "to": "intrinsic_factor",
+   "name": "Freisetzung des B12-Trägers",
+   "etymology": "Altfranzösisch relaissier 'loslassen'",
+   "function": "Geht bei autoimmuner Gastritis oder nach Entfernung des Magens verloren.",
+   "images": [],
+   "en": "Release of the B12 carrier"
+  },
+  {
+   "id": "e30",
+   "from": "chief_cells",
+   "to": "pepsinogen",
+   "name": "Freisetzung des inaktiven Eiweißspalters",
+   "etymology": "Altfranzösisch relaissier 'loslassen'",
+   "function": "Angeregt durch den Vagusnerv und durch Säure.",
+   "images": [],
+   "en": "Release of the inactive protein cutter"
+  },
+  {
+   "id": "e31",
+   "from": "gastric_acid",
+   "to": "pepsin",
+   "name": "Einschalten durch niedrigen pH",
+   "etymology": "Lateinisch activus 'tätig'",
+   "function": "In Säure schneidet die inaktive Form ihr eigenes Blockierstück ab; das aktive Enzym hilft dann, mehr zu aktivieren.",
+   "images": [],
+   "en": "Switching on by low pH"
+  },
+  {
+   "id": "e32",
+   "from": "pepsinogen",
+   "to": "pepsin",
+   "name": "Entfernen des Blockierstücks",
+   "etymology": "Niederländisch blok 'Block'",
+   "function": "Eine Kette aus 44 Aminosäuren wird abgespalten.",
+   "images": [],
+   "en": "Removal of the blocking piece"
+  },
+  {
+   "id": "e33",
+   "from": "d_cells",
+   "to": "somatostatin_gut",
+   "name": "Freisetzung, wenn es zu sauer wird",
+   "etymology": "Altenglisch sur 'sauer'",
+   "function": "Arbeitet als Fühler für niedrigen pH neben den Gastrinzellen.",
+   "images": [],
+   "en": "Release when it gets too sour"
+  },
+  {
+   "id": "e34",
+   "from": "somatostatin_gut",
+   "to": "g_cells",
+   "name": "Bremse bei niedrigem pH",
+   "etymology": "Mittelniederländisch braeke 'Zermalmer'",
+   "function": "Verhindert zu viel Säure bei leerem Magen.",
+   "images": [],
+   "en": "Brake at low pH"
+  },
+  {
+   "id": "e35",
+   "from": "mucous_neck_cells",
+   "to": "gastric_mucus",
+   "name": "Bildung des Schutzgels",
+   "etymology": "Lateinisch protegere 'bedecken'",
+   "function": "Prostaglandin E2 hält die Bildung von Schleim und Bikarbonat in Gang.",
+   "images": [],
+   "en": "Making of the protective gel"
+  },
+  {
+   "id": "e36",
+   "from": "gastric_acid",
+   "to": "secretin",
+   "name": "Alarm durch Säure im Zwölffingerdarm",
+   "etymology": "Altitalienisch all'arme 'zu den Waffen'",
+   "function": "Unter etwa pH 4,5 setzen die S-Zellen der Schleimhaut das Hormon frei.",
+   "images": [],
+   "en": "Alarm by acid in the duodenum"
+  },
+  {
+   "id": "e37",
+   "from": "secretin",
+   "to": "pancreatic_duct_cells",
+   "name": "Ruf nach Bikarbonat",
+   "etymology": "Altnordisch kalla 'rufen'",
+   "function": "Öffnet Chloridkanäle (CFTR), sodass Bikarbonat und Wasser ausströmen.",
+   "images": [],
+   "en": "Call for bicarbonate"
+  },
+  {
+   "id": "e38",
+   "from": "cholecystokinin",
+   "to": "pancreatic_acinar_cells",
+   "name": "Ruf nach Enzymen",
+   "etymology": "Altnordisch kalla 'rufen'",
+   "function": "Wirkt vor allem über Vagusfasern und lässt die Zellen ihre Granula entleeren.",
+   "images": [],
+   "en": "Call for enzymes"
+  },
+  {
+   "id": "e39",
+   "from": "cholecystokinin",
+   "to": "gallbladder",
+   "name": "Auspressen des Speichers",
+   "etymology": "Altenglisch cwysan 'quetschen'",
+   "function": "Die Muskelwand zieht sich binnen Minuten nach einer fettreichen Mahlzeit zusammen.",
+   "images": [],
+   "en": "Squeezing out the store"
+  },
+  {
+   "id": "e40",
+   "from": "cholecystokinin",
+   "to": "sphincter_of_oddi",
+   "name": "Öffnen des gemeinsamen Ausgangs",
+   "etymology": "Altenglisch open 'offen'",
+   "function": "Entspannt den Ring, sodass Galle und Saft in den Darm fließen können.",
+   "images": [],
+   "en": "Opening of the common outlet"
+  },
+  {
+   "id": "e41",
+   "from": "cholecystokinin",
+   "to": "gastric_emptying",
+   "name": "Bremsen des Magens",
+   "etymology": "Altenglisch slaw 'langsam'",
+   "function": "Gibt dem Dünndarm Zeit, mit dem Fett fertigzuwerden.",
+   "images": [],
+   "en": "Slowing of the stomach"
+  },
+  {
+   "id": "e42",
+   "from": "pancreatic_acinar_cells",
+   "to": "pancreatic_juice",
+   "name": "Zugabe der Enzyme",
+   "etymology": "Lateinisch addere 'hingeben'",
+   "function": "Granula öffnen sich in die kleinsten Gänge.",
+   "images": [],
+   "en": "Adding of the enzymes"
+  },
+  {
+   "id": "e43",
+   "from": "pancreatic_duct_cells",
+   "to": "pancreatic_juice",
+   "name": "Zugabe von Wasser und Bikarbonat",
+   "etymology": "Lateinisch addere 'hingeben'",
+   "function": "Je schneller der Fluss, desto mehr Bikarbonat enthält der Saft.",
+   "images": [],
+   "en": "Adding of water and bicarbonate"
+  },
+  {
+   "id": "e44",
+   "from": "pancreatic_juice",
+   "to": "pancreatic_duct",
+   "name": "Fluss durch die Drüse",
+   "etymology": "Altenglisch flowan 'fließen'",
+   "function": "Läuft vom Schwanz zum Kopf.",
+   "images": [],
+   "en": "Flow through the gland"
+  },
+  {
+   "id": "e45",
+   "from": "pancreatic_duct",
+   "to": "major_duodenal_papilla",
+   "name": "Gemeinsamer Ausgang mit der Galle",
+   "etymology": "Lateinisch jungere 'verbinden'",
+   "function": "Ein hier steckender Stein kann beide Flüssigkeiten stauen und eine Pankreatitis auslösen.",
+   "images": [],
+   "en": "Joint outlet with the bile"
+  },
+  {
+   "id": "e46",
+   "from": "pancreatic_juice",
+   "to": "chyme",
+   "name": "Neutralisieren der Säure",
+   "etymology": "Lateinisch neuter 'keiner von zweien'",
+   "function": "Hebt den pH auf etwa 6 bis 7, wo die Enzyme am besten arbeiten.",
+   "images": [],
+   "en": "Neutralising of the acid"
+  },
+  {
+   "id": "e47",
+   "from": "enteropeptidase",
+   "to": "trypsinogen",
+   "name": "Erster Schnitt, der die Kaskade startet",
+   "etymology": "Italienisch cascare 'fallen'",
+   "function": "Geschieht nur im Darm, sodass das Pankreas geschützt ist.",
+   "images": [],
+   "en": "First cut that starts the cascade"
+  },
+  {
+   "id": "e48",
+   "from": "trypsinogen",
+   "to": "trypsin",
+   "name": "Einschalten im Darm",
+   "etymology": "Lateinisch activus 'tätig'",
+   "function": "Eine Kette aus wenigen Aminosäuren wird abgeschnitten; die aktive Form beschleunigt dann den Vorgang.",
+   "images": [],
+   "en": "Switching on in the gut"
+  },
+  {
+   "id": "e49",
+   "from": "trypsin",
+   "to": "chymotrypsin",
+   "name": "Einschalten des Partners",
+   "etymology": "Lateinisch activus 'tätig'",
+   "function": "Schneidet die inaktive Vorstufe, wie auch bei den anderen eiweißspaltenden Enzymen.",
+   "images": [],
+   "en": "Switching on the partner"
+  },
+  {
+   "id": "e50",
+   "from": "hepatocytes",
+   "to": "bile_canaliculi",
+   "name": "Pumpen der Galle",
+   "etymology": "Lateinisch bilis 'Galle'",
+   "function": "Transportproteine drücken mit ATP Gallensäuren und Farbstoff gegen ein steiles Gefälle.",
+   "images": [],
+   "en": "Pumping of bile"
+  },
+  {
+   "id": "e51",
+   "from": "bile_canaliculi",
+   "to": "common_hepatic_duct",
+   "name": "Sammeln der Galle",
+   "etymology": "Lateinisch colligere 'sammeln'",
+   "function": "Fließt durch immer größere Gänge aus der Leber.",
+   "images": [],
+   "en": "Collecting of bile"
+  },
+  {
+   "id": "e52",
+   "from": "common_hepatic_duct",
+   "to": "cystic_duct",
+   "name": "Seitenweg zum Speicher",
+   "etymology": "Altenglisch side 'Seite'",
+   "function": "Zwischen den Mahlzeiten ist der Ausgang zu, und die Galle staut sich in diesen Weg zurück.",
+   "images": [],
+   "en": "Side path to the store"
+  },
+  {
+   "id": "e53",
+   "from": "cystic_duct",
+   "to": "gallbladder",
+   "name": "Füllen zwischen den Mahlzeiten",
+   "etymology": "Altenglisch fyllan 'füllen'",
+   "function": "Wasser und Salz werden entzogen, sodass die Galle dick wird.",
+   "images": [],
+   "en": "Filling between meals"
+  },
+  {
+   "id": "e54",
+   "from": "common_hepatic_duct",
+   "to": "common_bile_duct",
+   "name": "Direkter Weg zum Darm",
+   "etymology": "Lateinisch dirigere 'gerade richten'",
+   "function": "Trägt den neuen Namen ab der Stelle, wo der Seitenweg einmündet.",
+   "images": [],
+   "en": "Direct path to the gut"
+  },
+  {
+   "id": "e55",
+   "from": "gallbladder",
+   "to": "common_bile_duct",
+   "name": "Entleerung bei einer Mahlzeit",
+   "etymology": "Altenglisch aemtig 'leer'",
+   "function": "Die Galle verlässt den Speicher auf demselben Seitenweg, auf dem sie kam.",
+   "images": [],
+   "en": "Emptying at a meal"
+  },
+  {
+   "id": "e56",
+   "from": "common_bile_duct",
+   "to": "major_duodenal_papilla",
+   "name": "Abfluss in den Zwölffingerdarm",
+   "etymology": "Altenglisch flowan 'fließen'",
+   "function": "Das letzte Stück läuft durch den Pankreaskopf.",
+   "images": [],
+   "en": "Outflow into the duodenum"
+  },
+  {
+   "id": "e57",
+   "from": "bile_acids",
+   "to": "emulsification",
+   "name": "Bilden feiner Fetttröpfchen",
+   "etymology": "Altenglisch dropa 'Tropfen'",
+   "function": "Umhüllen die Tröpfchen und verhindern, dass sie wieder zusammenfließen.",
+   "images": [],
+   "en": "Making fine drops of fat"
+  },
+  {
+   "id": "e58",
+   "from": "colipase",
+   "to": "pancreatic_lipase",
+   "name": "Verankern am Tropfen",
+   "etymology": "Griechisch ankyra 'Anker'",
+   "function": "Ohne sie würden Gallensäuren das Enzym von der Oberfläche drängen.",
+   "images": [],
+   "en": "Anchoring to the drop"
+  },
+  {
+   "id": "e59",
+   "from": "pancreatic_lipase",
+   "to": "micelles",
+   "name": "Nachschub an gespaltenem Fett",
+   "etymology": "Lateinisch supplere 'auffüllen'",
+   "function": "Fettsäuren und Monoglyzeride sammeln sich zwischen den Gallensäuren.",
+   "images": [],
+   "en": "Supply of split fats"
+  },
+  {
+   "id": "e60",
+   "from": "bilirubin",
+   "to": "faeces",
+   "name": "Braune Farbe des Stuhls",
+   "etymology": "Lateinisch color 'Farbe'",
+   "function": "Bakterien machen aus dem Farbstoff Sterkobilin; ohne Galle ist der Stuhl lehmfarben hell.",
+   "images": [],
+   "en": "Brown colour of the stool"
+  },
+  {
+   "id": "e61",
+   "from": "kupffer_cells",
+   "to": "bilirubin",
+   "name": "Abbau alter roter Zellen",
+   "etymology": "Altenglisch brecan 'brechen'",
+   "function": "Teilen sich diese Arbeit mit den Makrophagen der Milz; der Hämring wird geöffnet und zu Farbstoff.",
+   "images": [],
+   "en": "Breakdown of old red cells"
+  },
+  {
+   "id": "e62",
+   "from": "bile_salt_recycling",
+   "to": "hepatocytes",
+   "name": "Rückkehr der Gallensäuren",
+   "etymology": "Lateinisch re 'Rücken' + tornare 'drehen'",
+   "function": "Das Pfortaderblut bringt sie zurück, und die Zellen nehmen sie sofort auf.",
+   "images": [],
+   "en": "Return of the bile acids"
+  },
+  {
+   "id": "e63",
+   "from": "microvilli",
+   "to": "sugar_absorption",
+   "name": "Letzte Spaltung an der Oberfläche",
+   "etymology": "Lateinisch superficies 'Oberfläche'",
+   "function": "Doppelzucker werden direkt neben den Transportern gespalten.",
+   "images": [],
+   "en": "Last splitting at the surface"
+  },
+  {
+   "id": "e64",
+   "from": "sglt1",
+   "to": "glut2",
+   "name": "Glukose auf dem Weg durch die Zelle",
+   "etymology": "Griechisch glykys 'süß'",
+   "function": "Auf der einen Seite mit Natrium hineingezogen, auf der anderen entlang des Gefälles hinausgelassen.",
+   "images": [],
+   "en": "Glucose on its way through the cell"
+  },
+  {
+   "id": "e65",
+   "from": "glut5",
+   "to": "glut2",
+   "name": "Fruktose auf dem Weg durch die Zelle",
+   "etymology": "Lateinisch fructus 'Frucht'",
+   "function": "Bewegt sich auf beiden Seiten nur entlang des Gefälles.",
+   "images": [],
+   "en": "Fructose on its way through the cell"
+  },
+  {
+   "id": "e66",
+   "from": "glut2",
+   "to": "portal_vein",
+   "name": "Zucker ins Blut",
+   "etymology": "Griechisch sakkharon 'Zucker'",
+   "function": "Die Leber greift als Erste auf den Zucker zu und speichert einen guten Teil.",
+   "images": [],
+   "en": "Sugar into the blood"
+  },
+  {
+   "id": "e67",
+   "from": "micelles",
+   "to": "triglyceride_resynthesis",
+   "name": "Gespaltenes Fett tritt in die Zelle ein",
+   "etymology": "Altenglisch faett 'Fett'",
+   "function": "Die Gallensäuren bleiben im Darm zurück und werden wieder verwendet.",
+   "images": [],
+   "en": "Split fats enter the cell"
+  },
+  {
+   "id": "e68",
+   "from": "triglyceride_resynthesis",
+   "to": "chylomicrons",
+   "name": "Verpacken für den Transport",
+   "etymology": "Mittelniederländisch pak 'Bündel'",
+   "function": "Fett, Cholesterin und fettlösliche Vitamine erhalten eine Hülle mit Apolipoprotein B-48.",
+   "images": [],
+   "en": "Packing for transport"
+  },
+  {
+   "id": "e69",
+   "from": "chylomicrons",
+   "to": "lacteals",
+   "name": "Fett in die Lymphe",
+   "etymology": "Lateinisch lympha 'klares Wasser'",
+   "function": "Erreicht das Blut über den Milchbrustgang links am Hals und umgeht so zunächst die Leber.",
+   "images": [],
+   "en": "Fat into the lymph"
+  },
+  {
+   "id": "e70",
+   "from": "intrinsic_factor",
+   "to": "b12_absorption",
+   "name": "Fahrkarte für das Vitamin",
+   "etymology": "Altfranzösisch estiquette 'Etikett'",
+   "function": "Rezeptoren am Ende des Dünndarms nehmen nur das gebundene Vitamin an.",
+   "images": [],
+   "en": "Ticket for the vitamin"
+  },
+  {
+   "id": "e71",
+   "from": "gut_microbiota",
+   "to": "short_chain_fatty_acids",
+   "name": "Vergärung von Ballaststoffen",
+   "etymology": "Lateinisch fermentum 'Sauerteig'",
+   "function": "Liefert bis zu etwa einem Zehntel unserer Energie und als Nebenprodukt Gas.",
+   "images": [],
+   "en": "Fermentation of fibre"
+  },
+  {
+   "id": "e72",
+   "from": "superior_mesenteric_artery",
+   "to": "jejunum",
+   "name": "Blut für den oberen Dünndarm",
+   "etymology": "Altenglisch blod 'Blut'",
+   "function": "Lange, gerade Endäste mit wenigen Gefäßbögen.",
+   "images": [],
+   "en": "Blood for the upper small bowel"
+  },
+  {
+   "id": "e73",
+   "from": "superior_mesenteric_artery",
+   "to": "ileum",
+   "name": "Blut für den unteren Dünndarm",
+   "etymology": "Altenglisch blod 'Blut'",
+   "function": "Kurze Endäste aus vielen Gefäßbögen; das letzte Stück versorgt der ileokolische Ast.",
+   "images": [],
+   "en": "Blood for the lower small bowel"
+  },
+  {
+   "id": "e74",
+   "from": "superior_mesenteric_artery",
+   "to": "ascending_colon",
+   "name": "Blut für den rechten Dickdarm",
+   "etymology": "Altenglisch blod 'Blut'",
+   "function": "Über den ileokolischen und den rechten Kolonast.",
+   "images": [],
+   "en": "Blood for the right colon"
+  },
+  {
+   "id": "e75",
+   "from": "inferior_mesenteric_artery",
+   "to": "descending_colon",
+   "name": "Blut für den linken Dickdarm",
+   "etymology": "Altenglisch blod 'Blut'",
+   "function": "Über den linken Kolonast, durch eine Randarterie mit dem oberen Gebiet verbunden.",
+   "images": [],
+   "en": "Blood for the left colon"
+  },
+  {
+   "id": "e76",
+   "from": "inferior_mesenteric_artery",
+   "to": "sigmoid_colon",
+   "name": "Blut für die S-förmige Schleife",
+   "etymology": "Altenglisch blod 'Blut'",
+   "function": "Über mehrere Äste im Mesokolon.",
+   "images": [],
+   "en": "Blood for the S-shaped loop"
+  },
+  {
+   "id": "e77",
+   "from": "left_gastric_artery",
+   "to": "stomach",
+   "name": "Blut für die kleine Krümmung",
+   "etymology": "Altenglisch blod 'Blut'",
+   "function": "Quelle schwerer Blutungen aus hoch sitzenden Geschwüren auf dieser Seite.",
+   "images": [],
+   "en": "Blood for the lesser curvature"
+  },
+  {
+   "id": "e78",
+   "from": "superior_mesenteric_vein",
+   "to": "portal_vein",
+   "name": "Hauptzufluss vom Darm",
+   "etymology": "Altenglisch flowan 'fließen'",
+   "function": "Vereinigt sich hinter dem Pankreashals mit der Milzvene.",
+   "images": [],
+   "en": "Main inflow from the bowel"
+  },
+  {
+   "id": "e79",
+   "from": "inferior_mesenteric_vein",
+   "to": "splenic_vein",
+   "name": "Zufluss vom linken Dickdarm",
+   "etymology": "Altenglisch flowan 'fließen'",
+   "function": "Übliches Muster; sie kann auch an anderer Stelle münden.",
+   "images": [],
+   "en": "Inflow from the left colon"
+  },
+  {
+   "id": "e80",
+   "from": "splenic_vein",
+   "to": "portal_vein",
+   "name": "Zufluss von der Milz",
+   "etymology": "Altenglisch flowan 'fließen'",
+   "function": "Bringt Abbauprodukte alter Blutzellen zur Leber.",
+   "images": [],
+   "en": "Inflow from the spleen"
+  },
+  {
+   "id": "e81",
+   "from": "portal_vein",
+   "to": "liver_sinusoids",
+   "name": "Nährstoffreiches Blut in die Leber",
+   "etymology": "Lateinisch nutrire 'ernähren'",
+   "function": "Jeder ins Blut aufgenommene Nährstoff kommt an den Leberzellen vorbei, bevor er den Körper erreicht.",
+   "images": [],
+   "en": "Nutrient-rich blood into the liver"
+  },
+  {
+   "id": "e82",
+   "from": "hepatic_artery",
+   "to": "liver_sinusoids",
+   "name": "Sauerstoffreiches Blut in die Leber",
+   "etymology": "Griechisch oxys 'scharf' + gennan 'erzeugen'",
+   "function": "Der Fluss steigt, wenn der andere Zufluss sinkt.",
+   "images": [],
+   "en": "Oxygen-rich blood into the liver"
+  },
+  {
+   "id": "e83",
+   "from": "liver_sinusoids",
+   "to": "central_vein",
+   "name": "Fluss zur Mitte der Einheit",
+   "etymology": "Altenglisch flowan 'fließen'",
+   "function": "Der Sauerstoff nimmt unterwegs ab, deshalb leidet die Mitte bei schlechtem Kreislauf zuerst.",
+   "images": [],
+   "en": "Flow to the middle of the unit"
+  },
+  {
+   "id": "e84",
+   "from": "central_vein",
+   "to": "hepatic_veins",
+   "name": "Abfluss zum Herzen",
+   "etymology": "Altenglisch flowan 'fließen'",
+   "function": "Staut sich bei Rechtsherzschwäche zurück; die Leber schwillt an und schmerzt.",
+   "images": [],
+   "en": "Outflow towards the heart"
+  },
+  {
+   "id": "e85",
+   "from": "beta_cells",
+   "to": "insulin",
+   "name": "Freisetzung bei hohem Blutzucker",
+   "etymology": "Altfranzösisch relaissier 'loslassen'",
+   "function": "Glukose erhöht das ATP in der Zelle, schließt Kaliumkanäle und lässt Kalzium ein.",
+   "images": [],
+   "en": "Release at high blood sugar"
+  },
+  {
+   "id": "e86",
+   "from": "alpha_cells",
+   "to": "glucagon",
+   "name": "Freisetzung bei niedrigem Blutzucker",
+   "etymology": "Altfranzösisch relaissier 'loslassen'",
+   "function": "Steigt auch bei eiweißreicher Mahlzeit und bei Stress.",
+   "images": [],
+   "en": "Release at low blood sugar"
+  },
+  {
+   "id": "e87",
+   "from": "insulin",
+   "to": "glucose_buffer",
+   "name": "Speichern von Zucker",
+   "etymology": "Altfranzösisch estorer 'einlagern'",
+   "function": "Stellt die Leber auf Glykogenaufbau um und stoppt die Neubildung von Zucker.",
+   "images": [],
+   "en": "Storing of sugar"
+  },
+  {
+   "id": "e88",
+   "from": "glucagon",
+   "to": "glucose_buffer",
+   "name": "Rückgabe von Zucker",
+   "etymology": "Altenglisch giefan 'geben'",
+   "function": "Stellt die Leber auf Glykogenabbau und Neubildung von Zucker um.",
+   "images": [],
+   "en": "Giving back of sugar"
+  },
+  {
+   "id": "e89",
+   "from": "gip",
+   "to": "beta_cells",
+   "name": "Frühe Meldung: Zucker im Darm",
+   "etymology": "Lateinisch notitia 'Wissen'",
+   "function": "Erklärt, warum Zucker durch den Mund mehr Insulin freisetzt als Zucker in die Vene.",
+   "images": [],
+   "en": "Early notice of sugar in the gut"
+  },
+  {
+   "id": "e90",
+   "from": "glp1",
+   "to": "beta_cells",
+   "name": "Verstärkung nach einer Mahlzeit",
+   "etymology": "Englisch boost 'heben' (Herkunft unbekannt)",
+   "function": "Wirkt nur bei erhöhtem Blutzucker und verursacht deshalb kaum Unterzuckerung.",
+   "images": [],
+   "en": "Boost after a meal"
+  },
+  {
+   "id": "e91",
+   "from": "motilin",
+   "to": "migrating_motor_complex",
+   "name": "Start der Reinigungswelle",
+   "etymology": "Altenglisch styrtan 'aufspringen'",
+   "function": "Das Antibiotikum Erythromycin wirkt am selben Rezeptor und beschleunigt den Magen.",
+   "images": [],
+   "en": "Start of the cleaning wave"
+  },
+  {
+   "id": "e92",
+   "from": "cajal_cells",
+   "to": "peristalsis",
+   "name": "Elektrischer Grundrhythmus",
+   "etymology": "Griechisch rhythmos 'gemessener Fluss'",
+   "function": "Langsame Wellen bestimmen, wann eine Kontraktion möglich ist; Nerven entscheiden, ob sie stattfindet.",
+   "images": [],
+   "en": "Basic electrical rhythm"
+  },
+  {
+   "id": "e93",
+   "from": "myenteric_plexus",
+   "to": "peristalsis",
+   "name": "Reihenfolge von Anspannen und Entspannen",
+   "etymology": "Lateinisch ordo 'Reihe'",
+   "function": "Erregt den Muskel hinter dem Inhalt und entspannt ihn davor.",
+   "images": [],
+   "en": "Order of tightening and relaxing"
+  },
+  {
+   "id": "e94",
+   "from": "gastrocolic_reflex",
+   "to": "mass_movement",
+   "name": "Schub nach einer Mahlzeit",
+   "etymology": "Lateinisch pulsare 'schlagen'",
+   "function": "Am stärksten am Morgen.",
+   "images": [],
+   "en": "Push after a meal"
+  },
+  {
+   "id": "e95",
+   "from": "pelvic_nerves_gut",
+   "to": "defecation",
+   "name": "Befehl zur Entleerung",
+   "etymology": "Lateinisch commendare 'anvertrauen'",
+   "function": "Verstärkt die Kontraktion des Mastdarms und entspannt den inneren Schließmuskel.",
+   "images": [],
+   "en": "Command to empty"
+  },
+  {
+   "id": "e96",
+   "from": "helicobacter",
+   "to": "gastritis",
+   "name": "Dauerhafte Infektion der Schleimhaut",
+   "etymology": "Lateinisch inficere 'färben'",
+   "function": "Der Keim schädigt die Schleimschicht und lockt Immunzellen an; Antibiotika können ihn beseitigen.",
+   "images": [],
+   "en": "Lasting infection of the lining"
+  },
+  {
+   "id": "e97",
+   "from": "gastritis",
+   "to": "peptic_ulcer",
+   "name": "Von der Entzündung zum tiefen Defekt",
+   "etymology": "Lateinisch inflammare 'anzünden'",
+   "function": "Säure und Pepsin fressen sich in die geschwächte Wand.",
+   "images": [],
+   "en": "From inflammation to a deep defect"
+  },
+  {
+   "id": "e98",
+   "from": "hiatus_hernia",
+   "to": "gerd",
+   "name": "Geschwächter Verschluss am Zwerchfell",
+   "etymology": "Griechisch diaphragma 'Scheidewand'",
+   "function": "Der Druck des Zwerchfells stützt den Schließring nicht mehr.",
+   "images": [],
+   "en": "Weakened closure at the diaphragm"
+  },
+  {
+   "id": "e99",
+   "from": "coeliac_disease",
+   "to": "villi",
+   "name": "Abflachen der Oberfläche",
+   "etymology": "Altnordisch flatr 'flach'",
+   "function": "Weniger Fläche bedeutet weniger Aufnahme von Eisen, Folat, Kalzium und Fett.",
+   "images": [],
+   "en": "Flattening of the surface"
+  },
+  {
+   "id": "e100",
+   "from": "fatty_liver",
+   "to": "cirrhosis",
+   "name": "Vernarbung über Jahre",
+   "etymology": "Altnordisch skarth 'Kerbe'",
+   "function": "Entzündung weckt die kollagenbildenden Zellen; fällt die Ursache weg, kann der Vorgang stoppen.",
+   "images": [],
+   "en": "Scarring over the years"
+  },
+  {
+   "id": "e101",
+   "from": "hepatitis",
+   "to": "cirrhosis",
+   "name": "Vernarbung nach dauerhafter Entzündung",
+   "etymology": "Altnordisch skarth 'Kerbe'",
+   "function": "Meist bei den Virustypen B, C und D oder bei Alkohol.",
+   "images": [],
+   "en": "Scarring after lasting inflammation"
+  },
+  {
+   "id": "e102",
+   "from": "cirrhosis",
+   "to": "portal_hypertension",
+   "name": "Blockierter Weg durch die Leber",
+   "etymology": "Niederländisch blok 'Block'",
+   "function": "Narben drücken die Blutkanäle zusammen, und das Blut staut sich.",
+   "images": [],
+   "en": "Blocked way through the liver"
+  },
+  {
+   "id": "e103",
+   "from": "portal_hypertension",
+   "to": "portocaval_anastomoses",
+   "name": "Erweiterung der Umgehungswege",
+   "etymology": "Altenglisch wid 'weit'",
+   "function": "Geschwollene Venen in der Speiseröhre können platzen und stark bluten.",
+   "images": [],
+   "en": "Widening of side paths"
+  },
+  {
+   "id": "e104",
+   "from": "gallstones",
+   "to": "pancreatitis",
+   "name": "Stein am gemeinsamen Ausgang",
+   "etymology": "Altenglisch stan 'Stein'",
+   "function": "Der Saft staut sich, und die Enzyme werden in der Drüse aktiv.",
+   "images": [],
+   "en": "Stone at the common outlet"
+  },
+  {
+   "id": "e105",
+   "from": "gallstones",
+   "to": "jaundice",
+   "name": "Blockierter Gallenabfluss",
+   "etymology": "Niederländisch blok 'Block'",
+   "function": "Farbstoff tritt ins Blut über: dunkler Urin, heller Stuhl, Juckreiz.",
+   "images": [],
+   "en": "Blocked outflow of bile"
+  }
+ ]
+}

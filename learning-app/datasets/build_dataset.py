@@ -8,9 +8,13 @@ Text format (one structure per line, two spaces of indentation per level):
   id | Name | etymology | function
 Connections (edges.txt):  from_id > to_id | Name | etymology | function
 Other names (synonyms.txt, optional):  id | name; name
+German version (de.txt):  id | Name | Funktion | Zweitname; Zweitname   and   from > to | Name | Funktion   (connections in the order of edges.txt).
+  Same ids and same title as the English dataset, so progress, notes and pictures stay when the user switches the language. Written to de/<file>.json;
+  the origins of the names are translated by etym_de.py (words: de_words.txt). Change an English text -> change its line in de.txt too.
 Containment ("is part of") belongs in the tree, never in edges.
 """
 import json, re, sys
+from collections import Counter
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 DATASETS={
@@ -26,6 +30,20 @@ DATASETS={
  'reproductive':('reproductive-system.json','Human Reproductive System','Male and female organs, egg and sperm cells, hormones and cycle, fertilisation, early development, placenta, fetal circulation, pregnancy, birth, breastfeeding, life stages, contraception and disorders, with etymology and function.'),
  'skin_senses':('skin-and-senses.json','Human Skin and Senses','Skin with hair, nails and glands, touch and pain, eye and vision, ear, hearing and balance, smell, taste and their common disorders, with etymology and function.'),
  'cell_biology':('cell-biology.json','Cell Biology','Structure and function of the cell: membrane and transport, organelles, cytoskeleton, junctions, biomolecules, gene expression, signalling, cell cycle, cell death and cell types, with etymology and function.'),
+}
+GERMAN={   # name shown in the app, description
+ 'nervous_system':('Nervensystem des Menschen','Aufbau des zentralen und peripheren Nervensystems mit Wortherkunft, Funktion und den wichtigsten Bahnen.'),
+ 'cardiovascular':('Herz-Kreislauf-System des Menschen','Herz, Blutgefäße, Blut und ihre Steuerung: Anatomie, Blutfluss, Erregungsleitung, Herzzyklus, Hämodynamik, Gerinnung und Blutdruckregelung, mit Wortherkunft und Funktion.'),
+ 'skeletal':('Skelettsystem des Menschen','Knochen, Gelenke und Knochengewebe: Schädel, Wirbelsäule, Brustkorb, Gliedmaßen und Becken, Gelenktypen und Bänder, Knochenaufbau, Entwicklung, Heilung und Kalziumhaushalt, mit Wortherkunft und Funktion.'),
+ 'muscular':('Muskelsystem des Menschen','Skelettmuskeln von Kopf bis Fuß mit Wirkung, Ansätzen und Nervenversorgung, dazu Muskelgewebe, Kontraktion, Energieversorgung, Fasertypen und Reflexe, mit Wortherkunft und Funktion.'),
+ 'respiratory':('Atmungssystem des Menschen','Atemwege, Lunge, Pleura und Alveolen, Atemmechanik, Lungenfunktion, Transport von Sauerstoff und Kohlendioxid, Atemsteuerung, Abwehr, Entwicklung und häufige Krankheiten, mit Wortherkunft und Funktion.'),
+ 'digestive':('Verdauungssystem des Menschen','Mund, Speiseröhre, Magen, Darm, Leber, Galle und Bauchspeicheldrüse, Darmwand, Enzyme, Aufnahme, Hormone und Bewegung, Blutversorgung und häufige Krankheiten, mit Wortherkunft und Funktion.'),
+ 'urinary':('Harnsystem des Menschen','Nieren, Nephron und Harnwege: Filtration, Transport im Tubulus, Regelung von Wasser, Salz und Blutdruck, Säure-Basen-Haushalt, Hormone, Blasensteuerung, Entwicklung und häufige Krankheiten, mit Wortherkunft und Funktion.'),
+ 'endocrine':('Hormonsystem des Menschen','Hormone und Drüsen: Wirkweise der Botenstoffe, Rückkopplung, Hypothalamus und Hypophyse, Schilddrüse, Kalziumhaushalt, Nebenniere, Bauchspeicheldrüse, Geschlechtshormone, Schwangerschaft, Appetit, Stress und häufige Krankheiten, mit Wortherkunft und Funktion.'),
+ 'immune':('Immunsystem des Menschen','Barrieren, Abwehrzellen, lymphatische Organe und Lymphgefäße, Entzündung, Komplement, Botenstoffe, T- und B-Zellen, Antikörper, Gedächtnis und Impfung, Erreger, Allergie, Autoimmunität und Behandlung, mit Wortherkunft und Funktion.'),
+ 'reproductive':('Fortpflanzungssystem des Menschen','Männliche und weibliche Organe, Ei- und Samenzellen, Hormone und Zyklus, Befruchtung, frühe Entwicklung, Plazenta, Kreislauf vor der Geburt, Schwangerschaft, Geburt, Stillen, Lebensphasen, Verhütung und Krankheiten, mit Wortherkunft und Funktion.'),
+ 'skin_senses':('Haut und Sinne des Menschen','Haut mit Haaren, Nägeln und Drüsen, Berührung und Schmerz, Auge und Sehen, Ohr, Hören und Gleichgewicht, Riechen, Schmecken und häufige Krankheiten, mit Wortherkunft und Funktion.'),
+ 'cell_biology':('Zellbiologie','Aufbau und Funktion der Zelle: Membran und Transport, Organellen, Zytoskelett, Zellkontakte, Biomoleküle, Genexpression, Signalübertragung, Zellzyklus, Zelltod und Zelltypen, mit Wortherkunft und Funktion.'),
 }
 SRC=OUT=TITLE=DESC=None
 def select(name):
@@ -91,7 +109,44 @@ def parse_synonyms(nodes):
         if syn: n['synonyms']=syn
     return errs
 
-def run():
+def nums(s):
+    """numbers of a text, written the same way for both languages (1,500 = 1.500, 2.5 = 2,5)"""
+    s=re.sub(r'(?<=\d)[.,](?=\d{3}(?!\d))','',s); return Counter(re.findall(r'\d+(?:\.\d+)?',re.sub(r'(?<=\d),(?=\d)','.',s)))
+def run_de(name,data):
+    """German text version of a dataset; stops when a structure, a connection or a word of an origin is missing"""
+    from etym_de import etym
+    f=SRC/'de.txt'
+    if not f.exists(): print('   no German version'); return
+    N,E,errs={},[],[]
+    for ln,raw in enumerate(f.read_text(encoding='utf-8').splitlines(),1):
+        if not raw.strip() or raw.startswith('#'): continue
+        p=[x.strip() for x in raw.split('|')]
+        if len(p)<3 or not p[1] or not p[2]: errs.append(f'de.txt:{ln} expected id | Name | Funktion: {raw[:60]}'); continue
+        if '>' in p[0]: E.append((ln,p))
+        elif p[0] in N: errs.append(f'de.txt:{ln} {p[0]} is listed twice')
+        else: N[p[0]]=(ln,p)
+    def text(x,p,ln,o):
+        e,miss=etym(x['etymology']); errs.extend(f'de_words.txt: no German for "{m}" ({x["name"]})' for m in miss)
+        if nums(x['function'])!=nums(p[2]): errs.append(f'de.txt:{ln} numbers differ: "{x["function"]}" / "{p[2]}"')
+        return {**o,'name':p[1],'etymology':e,'function':p[2],'images':[],'en':x['name']}
+    nodes,edges,names=[],[],{}
+    for x in data['nodes']:
+        if x['id'] not in N: errs.append(f'de.txt: {x["id"]} ({x["name"]}) is missing'); continue
+        ln,p=N.pop(x['id']); n=text(x,p,ln,{'id':x['id'],'name':'','parent':x['parent']}); nodes.append(n)
+        names.setdefault(p[1].lower(),[]).append(x['id'])
+        syn=[s.strip() for s in (p[3] if len(p)>3 else '').split(';') if s.strip() and s.strip().lower()!=p[1].lower()]
+        if syn: n['synonyms']=syn
+    errs+=[f'de.txt:{v[0]} unknown structure {k}' for k,v in N.items()]+[f'de.txt: duplicate name "{k}": {v}' for k,v in names.items() if len(v)>1]
+    if len(E)!=len(data['edges']): errs.append(f'de.txt: {len(E)} connections, {len(data["edges"])} expected')
+    for x,(ln,p) in zip(data['edges'],E):
+        if [s.strip() for s in p[0].split('>')]!=[x['from'],x['to']]: errs.append(f'de.txt:{ln} expected {x["from"]} > {x["to"]}, got {p[0]}'); break
+        if BAD_EDGE_NAME.match(p[1]): errs.append(f'de.txt:{ln} edge name "{p[1]}" expresses containment')
+        edges.append(text(x,p,ln,{'id':x['id'],'from':x['from'],'to':x['to'],'name':''}))
+    if errs: print('\n'.join('ERROR '+e for e in errs)); sys.exit(1)
+    label,desc=GERMAN[name]; out=HERE/'de'/OUT.name; out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps({'meta':{'title':TITLE,'label':label,'language':'Deutsch','description':desc},'nodes':nodes,'edges':edges},ensure_ascii=False,indent=1),encoding='utf-8')
+    print(f'   German: {label} -> de/{out.name}')
+def run(name):
     nodes,errs=parse_tree()
     errs+=parse_synonyms(nodes)
     ids={n['id'] for n in nodes}; par={n['id']:n['parent'] for n in nodes}
@@ -113,6 +168,7 @@ def run():
     OUT.write_text(json.dumps(data,ensure_ascii=False,indent=1),encoding='utf-8')
     top=sum(1 for n in nodes if not n['parent'])
     print(f'ok: {len(nodes)} structures ({top} top level), {len(edges)} connections -> {OUT.name} ({OUT.stat().st_size//1024} KB)')
+    run_de(name,data)
     # hint only (does not stop the build): very short texts teach little and make weak quiz questions
     short=[n['name'] for n in nodes if len(n['function'])<40]+[e['from']+' > '+e['to'] for e in edges if len(e['function'])<40]
     if short: print(f'   hint: {len(short)} function texts under 40 characters, e.g. '+'; '.join(short[:3]))
@@ -121,5 +177,5 @@ def main():
     for n in names:
         if n not in DATASETS: print('unknown dataset',n,'- choose from',', '.join(DATASETS)); sys.exit(2)
     for n in names:
-        select(n); print(n+': ',end=''); run()
+        select(n); print(n+': ',end=''); run(n)
 if __name__=='__main__': main()

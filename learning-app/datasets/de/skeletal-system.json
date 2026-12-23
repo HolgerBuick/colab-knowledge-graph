@@ -1,0 +1,4473 @@
+{
+ "meta": {
+  "title": "Human Skeletal System",
+  "label": "Skelettsystem des Menschen",
+  "language": "Deutsch",
+  "description": "Knochen, Gelenke und Knochengewebe: Schädel, Wirbelsäule, Brustkorb, Gliedmaßen und Becken, Gelenktypen und Bänder, Knochenaufbau, Entwicklung, Heilung und Kalziumhaushalt, mit Wortherkunft und Funktion."
+ },
+ "nodes": [
+  {
+   "id": "skeletal_system",
+   "name": "Skelettsystem",
+   "parent": null,
+   "etymology": "Griechisch skeletos 'ausgetrocknet' (von einer Mumie); systema 'geordnetes Ganzes'",
+   "function": "Stützt und formt den Körper, schützt Organe, gibt den Muskeln Hebel, speichert Kalzium und Phosphat und beherbergt das blutbildende Knochenmark.",
+   "images": [],
+   "en": "Skeletal system",
+   "synonyms": [
+    "Skelett",
+    "Knochen"
+   ]
+  },
+  {
+   "id": "axial_skeleton",
+   "name": "Achsenskelett",
+   "parent": "skeletal_system",
+   "etymology": "Lateinisch axis 'Achse'; griechisch skeletos 'ausgetrocknet'",
+   "function": "Die 80 Knochen von Kopf und Rumpf (Schädel, Zungenbein, Wirbelsäule, Rippen und Brustbein); zentrale Stütze und Schutz für Gehirn, Rückenmark und Brustorgane.",
+   "images": [],
+   "en": "Axial skeleton",
+   "synonyms": [
+    "Axialskelett"
+   ]
+  },
+  {
+   "id": "appendicular_skeleton",
+   "name": "Extremitätenskelett",
+   "parent": "skeletal_system",
+   "etymology": "Lateinisch appendere 'sich hängen an'",
+   "function": "Die 126 Knochen der Gliedmaßen und der Gürtel, die sie am Rumpf befestigen; gebaut für Bewegung und Greifen.",
+   "images": [],
+   "en": "Appendicular skeleton",
+   "synonyms": [
+    "Appendikularskelett"
+   ]
+  },
+  {
+   "id": "joints",
+   "name": "Gelenke",
+   "parent": "skeletal_system",
+   "etymology": "Lateinisch junctura 'Verbinden'; articulatio 'kleines Gelenk'",
+   "function": "Stellen, an denen zwei oder mehr Knochen zusammentreffen; ihr Bau entscheidet, wie beweglich und wie stabil sie sind.",
+   "images": [],
+   "en": "Joints (articulations)",
+   "synonyms": [
+    "Articulationes"
+   ]
+  },
+  {
+   "id": "bone_tissue",
+   "name": "Knochengewebe und Knochenentwicklung",
+   "parent": "skeletal_system",
+   "etymology": "Altenglisch ban 'Knochen'",
+   "function": "Das lebende Gewebe des Skeletts: Zellen, Matrix, Aufbau, Wachstum, Reparatur und Rolle im Mineralhaushalt.",
+   "images": [],
+   "en": "Bone tissue and development"
+  },
+  {
+   "id": "skull",
+   "name": "Schädel",
+   "parent": "axial_skeleton",
+   "etymology": "Altnordisch skalli 'Kahlkopf, Schädel'",
+   "function": "Knochengerüst des Kopfes: Der Hirnschädel umschließt und schützt das Gehirn, die Gesichtsknochen umrahmen Augen, Nase und Mund.",
+   "images": [],
+   "en": "Skull",
+   "synonyms": [
+    "Cranium"
+   ]
+  },
+  {
+   "id": "cranium",
+   "name": "Hirnschädel",
+   "parent": "skull",
+   "etymology": "Griechisch kranion 'Schädel'",
+   "function": "Die acht Knochen, die das Gehirn umgeben und die Schädelhöhle bilden.",
+   "images": [],
+   "en": "Cranium",
+   "synonyms": [
+    "Neurocranium"
+   ]
+  },
+  {
+   "id": "frontal_bone",
+   "name": "Stirnbein",
+   "parent": "cranium",
+   "etymology": "Lateinisch frons 'Stirn'",
+   "function": "Bildet die Stirn, das Dach der Augenhöhlen und den vorderen Schädelboden; enthält die Stirnhöhlen.",
+   "images": [],
+   "en": "Frontal bone",
+   "synonyms": [
+    "Os frontale"
+   ]
+  },
+  {
+   "id": "supraorbital_margin",
+   "name": "Oberer Augenhöhlenrand",
+   "parent": "frontal_bone",
+   "etymology": "Lateinisch supra 'oberhalb' + orbita 'Radspur'",
+   "function": "Schützt das Auge und trägt die Incisura oder das Foramen supraorbitale für den gleichnamigen Nerv und seine Gefäße.",
+   "images": [],
+   "en": "Supraorbital margin",
+   "synonyms": [
+    "Margo supraorbitalis"
+   ]
+  },
+  {
+   "id": "frontal_sinus",
+   "name": "Stirnhöhle",
+   "parent": "frontal_bone",
+   "etymology": "Lateinisch sinus 'Krümmung, Höhlung'",
+   "function": "Luftgefüllter Raum im Stirnbein über den Augen; macht den Schädel leichter und mündet in die Nase.",
+   "images": [],
+   "en": "Frontal sinus",
+   "synonyms": [
+    "Sinus frontalis"
+   ]
+  },
+  {
+   "id": "parietal_bone",
+   "name": "Scheitelbein",
+   "parent": "cranium",
+   "etymology": "Lateinisch paries 'Wand'",
+   "function": "Paarige Knochen, die den Großteil von Dach und oberen Seiten des Hirnschädels bilden.",
+   "images": [],
+   "en": "Parietal bone",
+   "synonyms": [
+    "Os parietale"
+   ]
+  },
+  {
+   "id": "temporal_bone",
+   "name": "Schläfenbein",
+   "parent": "cranium",
+   "etymology": "Lateinisch tempus 'Schläfe'",
+   "function": "Paariger Knochen der unteren Schädelseite; beherbergt Hör- und Gleichgewichtsorgan und bildet ein Gelenk mit dem Unterkiefer.",
+   "images": [],
+   "en": "Temporal bone",
+   "synonyms": [
+    "Os temporale"
+   ]
+  },
+  {
+   "id": "squamous_part",
+   "name": "Schläfenbeinschuppe",
+   "parent": "temporal_bone",
+   "etymology": "Lateinisch squama 'Schuppe'",
+   "function": "Dünner, flacher oberer Teil, der die Schädelseite bildet und den Jochfortsatz trägt.",
+   "images": [],
+   "en": "Squamous part of the temporal bone",
+   "synonyms": [
+    "Pars squamosa"
+   ]
+  },
+  {
+   "id": "zygomatic_process",
+   "name": "Jochfortsatz des Schläfenbeins",
+   "parent": "temporal_bone",
+   "etymology": "Griechisch zygon 'Joch'",
+   "function": "Spange, die auf das Jochbein trifft und mit ihm den Jochbogen bildet.",
+   "images": [],
+   "en": "Zygomatic process",
+   "synonyms": [
+    "Processus zygomaticus"
+   ]
+  },
+  {
+   "id": "mandibular_fossa",
+   "name": "Unterkiefergrube",
+   "parent": "temporal_bone",
+   "etymology": "Lateinisch mandere 'kauen'; fossa 'Graben'",
+   "function": "Pfanne am Schläfenbein, in der der Kopf des Unterkiefers sitzt und das Kiefergelenk bildet.",
+   "images": [],
+   "en": "Mandibular fossa",
+   "synonyms": [
+    "Fossa mandibularis"
+   ]
+  },
+  {
+   "id": "petrous_part",
+   "name": "Felsenbein",
+   "parent": "temporal_bone",
+   "etymology": "Griechisch petra 'Fels'",
+   "function": "Dichter, pyramidenförmiger Teil an der Schädelbasis, der Mittel- und Innenohr umschließt.",
+   "images": [],
+   "en": "Petrous part of the temporal bone",
+   "synonyms": [
+    "Pars petrosa"
+   ]
+  },
+  {
+   "id": "mastoid_process",
+   "name": "Warzenfortsatz",
+   "parent": "temporal_bone",
+   "etymology": "Griechisch mastos 'Brust'",
+   "function": "Rundlicher Vorsprung hinter dem Ohr; Ansatz des Sternocleidomastoideus und mit Luftzellen gefüllt.",
+   "images": [],
+   "en": "Mastoid process",
+   "synonyms": [
+    "Processus mastoideus"
+   ]
+  },
+  {
+   "id": "styloid_process",
+   "name": "Griffelfortsatz des Schläfenbeins",
+   "parent": "temporal_bone",
+   "etymology": "Griechisch stylos 'Säule'",
+   "function": "Schlanker Dorn unter dem Ohr; Ansatz für Muskeln und Bänder von Zunge, Rachen und Zungenbein.",
+   "images": [],
+   "en": "Styloid process of the temporal bone",
+   "synonyms": [
+    "Processus styloideus ossis temporalis"
+   ]
+  },
+  {
+   "id": "external_acoustic_meatus",
+   "name": "Äußerer Gehörgang",
+   "parent": "temporal_bone",
+   "etymology": "Lateinisch meatus 'Durchgang'",
+   "function": "Knöcherner Kanal vom äußeren Ohr zum Trommelfell.",
+   "images": [],
+   "en": "External acoustic meatus",
+   "synonyms": [
+    "Meatus acusticus externus"
+   ]
+  },
+  {
+   "id": "occipital_bone",
+   "name": "Hinterhauptbein",
+   "parent": "cranium",
+   "etymology": "Lateinisch occiput 'Hinterkopf'",
+   "function": "Bildet Rückseite und Basis des Hirnschädels; durch seine große Öffnung, das Foramen magnum, zieht das Rückenmark.",
+   "images": [],
+   "en": "Occipital bone",
+   "synonyms": [
+    "Os occipitale"
+   ]
+  },
+  {
+   "id": "foramen_magnum",
+   "name": "Großes Hinterhauptloch",
+   "parent": "occipital_bone",
+   "etymology": "Lateinisch foramen 'Öffnung' + magnum 'groß'",
+   "function": "Große Öffnung der Schädelbasis, durch die sich das verlängerte Mark als Rückenmark fortsetzt.",
+   "images": [],
+   "en": "Foramen magnum",
+   "synonyms": [
+    "Foramen magnum"
+   ]
+  },
+  {
+   "id": "occipital_condyle",
+   "name": "Hinterhauptkondyle",
+   "parent": "occipital_bone",
+   "etymology": "Griechisch kondylos 'Knöchel'",
+   "function": "Paarige ovale Höcker beiderseits des Foramen magnum, die mit dem Atlas ein Gelenk bilden.",
+   "images": [],
+   "en": "Occipital condyle",
+   "synonyms": [
+    "Condylus occipitalis"
+   ]
+  },
+  {
+   "id": "sphenoid_bone",
+   "name": "Keilbein",
+   "parent": "cranium",
+   "etymology": "Griechisch sphen 'Keil'",
+   "function": "Schmetterlingsförmiger Knochen mitten in der Schädelbasis; berührt jeden anderen Hirnschädelknochen und trägt die Hypophyse.",
+   "images": [],
+   "en": "Sphenoid bone",
+   "synonyms": [
+    "Os sphenoidale"
+   ]
+  },
+  {
+   "id": "sella_turcica",
+   "name": "Türkensattel",
+   "parent": "sphenoid_bone",
+   "etymology": "Lateinisch sella 'Sattel' + turcica 'türkisch'",
+   "function": "Sattelförmige Mulde auf dem Keilbeinkörper, in der die Hypophyse liegt.",
+   "images": [],
+   "en": "Sella turcica",
+   "synonyms": [
+    "Sella turcica"
+   ]
+  },
+  {
+   "id": "greater_wing",
+   "name": "Großer Keilbeinflügel",
+   "parent": "sphenoid_bone",
+   "etymology": "Altenglisch wenge 'Flügel'",
+   "function": "Seitliche Verlängerung, die Teile von Schädelboden, Schädelseite und hinterer Augenhöhle bildet; hat mehrere Öffnungen.",
+   "images": [],
+   "en": "Greater wing of the sphenoid",
+   "synonyms": [
+    "Ala major ossis sphenoidalis"
+   ]
+  },
+  {
+   "id": "lesser_wing",
+   "name": "Kleiner Keilbeinflügel",
+   "parent": "sphenoid_bone",
+   "etymology": "Altenglisch wenge 'Flügel'",
+   "function": "Dünner waagerechter Flügel, der Teil des Augenhöhlendachs und des Sehnervenkanals ist.",
+   "images": [],
+   "en": "Lesser wing of the sphenoid",
+   "synonyms": [
+    "Ala minor ossis sphenoidalis"
+   ]
+  },
+  {
+   "id": "sphenoid_sinus",
+   "name": "Keilbeinhöhle",
+   "parent": "sphenoid_bone",
+   "etymology": "Griechisch sphen 'Keil'; lateinisch sinus 'hohl'",
+   "function": "Luftraum im Keilbeinkörper, der sich in die Nase öffnet und unter der Hypophyse liegt.",
+   "images": [],
+   "en": "Sphenoid sinus",
+   "synonyms": [
+    "Sinus sphenoidalis"
+   ]
+  },
+  {
+   "id": "ethmoid_bone",
+   "name": "Siebbein",
+   "parent": "cranium",
+   "etymology": "Griechisch ethmos 'Sieb'",
+   "function": "Zarter, schwammiger Knochen zwischen den Augenhöhlen; Teil von Nasenhöhle, Scheidewand und Augenhöhlenwand.",
+   "images": [],
+   "en": "Ethmoid bone",
+   "synonyms": [
+    "Os ethmoidale"
+   ]
+  },
+  {
+   "id": "cribriform_plate",
+   "name": "Siebplatte",
+   "parent": "ethmoid_bone",
+   "etymology": "Lateinisch cribrum 'Sieb'",
+   "function": "Durchlöcherte Platte im Nasendach, durch die die Fasern des Riechnervs in den Schädel treten.",
+   "images": [],
+   "en": "Cribriform plate",
+   "synonyms": [
+    "Lamina cribrosa"
+   ]
+  },
+  {
+   "id": "crista_galli",
+   "name": "Hahnenkamm",
+   "parent": "ethmoid_bone",
+   "etymology": "Lateinisch crista 'Kamm' + gallus 'Hahn'",
+   "function": "Nach oben ragende Leiste am Siebbein, an der die Falx cerebri verankert ist.",
+   "images": [],
+   "en": "Crista galli",
+   "synonyms": [
+    "Crista galli"
+   ]
+  },
+  {
+   "id": "perpendicular_plate",
+   "name": "Senkrechte Siebbeinplatte",
+   "parent": "ethmoid_bone",
+   "etymology": "Lateinisch perpendicularis 'senkrecht'",
+   "function": "Dünnes Blatt, das den oberen Teil der Nasenscheidewand bildet.",
+   "images": [],
+   "en": "Perpendicular plate",
+   "synonyms": [
+    "Lamina perpendicularis"
+   ]
+  },
+  {
+   "id": "facial_skeleton",
+   "name": "Gesichtsschädel",
+   "parent": "skull",
+   "etymology": "Lateinisch facies 'Gesicht'",
+   "function": "Die vierzehn Knochen, die dem Gesicht seine Form geben, die Zähne halten und Augenhöhlen und Nasenhöhle bilden.",
+   "images": [],
+   "en": "Facial skeleton",
+   "synonyms": [
+    "Viscerocranium"
+   ]
+  },
+  {
+   "id": "maxilla",
+   "name": "Oberkiefer",
+   "parent": "facial_skeleton",
+   "etymology": "Lateinisch maxilla 'Kiefer'",
+   "function": "Hält die oberen Zähne und bildet harten Gaumen, Augenhöhlenboden und Seiten der Nase.",
+   "images": [],
+   "en": "Maxilla",
+   "synonyms": [
+    "Maxilla"
+   ]
+  },
+  {
+   "id": "maxillary_sinus",
+   "name": "Kieferhöhle",
+   "parent": "maxilla",
+   "etymology": "Lateinisch maxilla 'Kiefer'",
+   "function": "Größte Nasennebenhöhle, im Oberkiefer; mündet in die Nase.",
+   "images": [],
+   "en": "Maxillary sinus",
+   "synonyms": [
+    "Sinus maxillaris"
+   ]
+  },
+  {
+   "id": "alveolar_process",
+   "name": "Alveolarfortsatz",
+   "parent": "maxilla",
+   "etymology": "Lateinisch alveolus 'kleine Höhlung'",
+   "function": "Kamm von Ober- und Unterkiefer, der die Fächer der Zähne trägt.",
+   "images": [],
+   "en": "Alveolar process",
+   "synonyms": [
+    "Processus alveolaris"
+   ]
+  },
+  {
+   "id": "palatine_process",
+   "name": "Gaumenfortsatz des Oberkiefers",
+   "parent": "maxilla",
+   "etymology": "Lateinisch palatum 'Gaumen'",
+   "function": "Waagerechte Platte, die die vorderen zwei Drittel des harten Gaumens bildet.",
+   "images": [],
+   "en": "Palatine process",
+   "synonyms": [
+    "Processus palatinus"
+   ]
+  },
+  {
+   "id": "zygomatic_bone",
+   "name": "Jochbein",
+   "parent": "facial_skeleton",
+   "etymology": "Griechisch zygon 'Joch'",
+   "function": "Bildet die Wölbung der Wange und einen Teil von Boden und Seitenwand der Augenhöhle.",
+   "images": [],
+   "en": "Zygomatic bone",
+   "synonyms": [
+    "Os zygomaticum",
+    "Wangenknochen"
+   ]
+  },
+  {
+   "id": "nasal_bone",
+   "name": "Nasenbein",
+   "parent": "facial_skeleton",
+   "etymology": "Lateinisch nasus 'Nase'",
+   "function": "Kleine paarige Knochen, die den Nasenrücken bilden.",
+   "images": [],
+   "en": "Nasal bone",
+   "synonyms": [
+    "Os nasale"
+   ]
+  },
+  {
+   "id": "lacrimal_bone",
+   "name": "Tränenbein",
+   "parent": "facial_skeleton",
+   "etymology": "Lateinisch lacrima 'Träne'",
+   "function": "Kleinster Gesichtsknochen; Teil der inneren Augenhöhlenwand und der Rinne für den Tränengang.",
+   "images": [],
+   "en": "Lacrimal bone",
+   "synonyms": [
+    "Os lacrimale"
+   ]
+  },
+  {
+   "id": "palatine_bone",
+   "name": "Gaumenbein",
+   "parent": "facial_skeleton",
+   "etymology": "Lateinisch palatum 'Gaumen'",
+   "function": "L-förmiger Knochen, der den hinteren harten Gaumen und einen Teil des Nasenhöhlenbodens bildet.",
+   "images": [],
+   "en": "Palatine bone",
+   "synonyms": [
+    "Os palatinum"
+   ]
+  },
+  {
+   "id": "vomer",
+   "name": "Pflugscharbein",
+   "parent": "facial_skeleton",
+   "etymology": "Lateinisch vomer 'Pflugschar'",
+   "function": "Knochen, der den unteren hinteren Teil der Nasenscheidewand bildet.",
+   "images": [],
+   "en": "Vomer",
+   "synonyms": [
+    "Vomer"
+   ]
+  },
+  {
+   "id": "inferior_nasal_concha",
+   "name": "Untere Nasenmuschel",
+   "parent": "facial_skeleton",
+   "etymology": "Griechisch konche 'Schale'",
+   "function": "Eingerollter Knochen an der seitlichen Nasenwand, der die einströmende Luft wärmt und befeuchtet.",
+   "images": [],
+   "en": "Inferior nasal concha",
+   "synonyms": [
+    "Concha nasalis inferior"
+   ]
+  },
+  {
+   "id": "mandible",
+   "name": "Unterkiefer",
+   "parent": "facial_skeleton",
+   "etymology": "Lateinisch mandere 'kauen'",
+   "function": "Einziger beweglicher Schädelknochen; hält die unteren Zähne und gibt den Kaumuskeln Ansatz.",
+   "images": [],
+   "en": "Mandible",
+   "synonyms": [
+    "Mandibula"
+   ]
+  },
+  {
+   "id": "mandibular_body",
+   "name": "Unterkieferkörper",
+   "parent": "mandible",
+   "etymology": "Lateinisch corpus 'Körper'",
+   "function": "Hufeisenförmiger vorderer Teil, der die unteren Zähne trägt.",
+   "images": [],
+   "en": "Body of the mandible",
+   "synonyms": [
+    "Corpus mandibulae"
+   ]
+  },
+  {
+   "id": "mandibular_ramus",
+   "name": "Unterkieferast",
+   "parent": "mandible",
+   "etymology": "Lateinisch ramus 'Ast'",
+   "function": "Senkrechter Teil auf jeder Seite, der zu Gelenk- und Muskelfortsatz aufsteigt.",
+   "images": [],
+   "en": "Ramus of the mandible",
+   "synonyms": [
+    "Ramus mandibulae"
+   ]
+  },
+  {
+   "id": "mandibular_angle",
+   "name": "Unterkieferwinkel",
+   "parent": "mandible",
+   "etymology": "Lateinisch angulus 'Ecke'",
+   "function": "Ecke, an der Körper und Ast zusammentreffen; Ansatz von Masseter und Pterygoideus medialis.",
+   "images": [],
+   "en": "Angle of the mandible",
+   "synonyms": [
+    "Angulus mandibulae"
+   ]
+  },
+  {
+   "id": "condylar_process",
+   "name": "Gelenkfortsatz des Unterkiefers",
+   "parent": "mandible",
+   "etymology": "Griechisch kondylos 'Knöchel'",
+   "function": "Hinterer Vorsprung, dessen Kopf mit dem Schläfenbein das Kiefergelenk bildet.",
+   "images": [],
+   "en": "Condylar process",
+   "synonyms": [
+    "Processus condylaris"
+   ]
+  },
+  {
+   "id": "coronoid_process",
+   "name": "Muskelfortsatz des Unterkiefers",
+   "parent": "mandible",
+   "etymology": "Griechisch korone 'Krähe' (schnabelförmig)",
+   "function": "Vorderer Vorsprung des Astes; Ansatz des Temporalis.",
+   "images": [],
+   "en": "Coronoid process",
+   "synonyms": [
+    "Processus coronoideus mandibulae"
+   ]
+  },
+  {
+   "id": "mental_foramen",
+   "name": "Kinnloch",
+   "parent": "mandible",
+   "etymology": "Lateinisch mentum 'Kinn'",
+   "function": "Öffnung außen am Unterkieferkörper, durch die Nerv und Gefäße zu Kinn und Unterlippe austreten.",
+   "images": [],
+   "en": "Mental foramen",
+   "synonyms": [
+    "Foramen mentale"
+   ]
+  },
+  {
+   "id": "mandibular_foramen",
+   "name": "Unterkieferloch",
+   "parent": "mandible",
+   "etymology": "Lateinisch mandere 'kauen'",
+   "function": "Öffnung innen am Ast, wo Nervus alveolaris inferior und Gefäße in den Unterkieferkanal eintreten.",
+   "images": [],
+   "en": "Mandibular foramen",
+   "synonyms": [
+    "Foramen mandibulae"
+   ]
+  },
+  {
+   "id": "hyoid_bone",
+   "name": "Zungenbein",
+   "parent": "skull",
+   "etymology": "Griechisch hyoeides 'geformt wie der Buchstabe Ypsilon'",
+   "function": "Frei schwebender U-förmiger Knochen im Hals, der Zungen- und Kehlkopfmuskeln verankert und am Schlucken teilnimmt; einziger Knochen ohne Gelenk zu einem anderen.",
+   "images": [],
+   "en": "Hyoid bone",
+   "synonyms": [
+    "Os hyoideum"
+   ]
+  },
+  {
+   "id": "sutures",
+   "name": "Schädelnähte",
+   "parent": "skull",
+   "etymology": "Lateinisch sutura 'Naht'",
+   "function": "Unbewegliche faserige Verbindungen, die die Schädelknochen verzahnen.",
+   "images": [],
+   "en": "Cranial sutures",
+   "synonyms": [
+    "Suturae cranii"
+   ]
+  },
+  {
+   "id": "coronal_suture",
+   "name": "Kranznaht",
+   "parent": "sutures",
+   "etymology": "Lateinisch corona 'Kranz'",
+   "function": "Verbindet das Stirnbein mit den beiden Scheitelbeinen.",
+   "images": [],
+   "en": "Coronal suture",
+   "synonyms": [
+    "Sutura coronalis"
+   ]
+  },
+  {
+   "id": "sagittal_suture",
+   "name": "Pfeilnaht",
+   "parent": "sutures",
+   "etymology": "Lateinisch sagitta 'Pfeil'",
+   "function": "Verbindung in der Mittellinie zwischen den beiden Scheitelbeinen.",
+   "images": [],
+   "en": "Sagittal suture",
+   "synonyms": [
+    "Sutura sagittalis"
+   ]
+  },
+  {
+   "id": "lambdoid_suture",
+   "name": "Lambdanaht",
+   "parent": "sutures",
+   "etymology": "Griechisch lambda (der Buchstabe)",
+   "function": "Verbindet das Hinterhauptbein mit den Scheitelbeinen; geformt wie ein umgekehrtes V.",
+   "images": [],
+   "en": "Lambdoid suture",
+   "synonyms": [
+    "Sutura lambdoidea"
+   ]
+  },
+  {
+   "id": "squamous_suture",
+   "name": "Schuppennaht",
+   "parent": "sutures",
+   "etymology": "Lateinisch squama 'Schuppe'",
+   "function": "Verbindet die Schläfenbeinschuppe mit dem Scheitelbein, wobei sich die Knochen dachziegelartig überlappen.",
+   "images": [],
+   "en": "Squamous suture",
+   "synonyms": [
+    "Sutura squamosa"
+   ]
+  },
+  {
+   "id": "fontanelles",
+   "name": "Fontanellen",
+   "parent": "skull",
+   "etymology": "Altfranzösisch fontanele 'kleine Quelle' (der Puls ist sichtbar)",
+   "function": "Weiche häutige Lücken zwischen den Schädelknochen des Säuglings, die Verformung bei der Geburt und Hirnwachstum erlauben; sie schließen sich in den ersten zwei Jahren.",
+   "images": [],
+   "en": "Fontanelles"
+  },
+  {
+   "id": "skull_foramina",
+   "name": "Öffnungen der Schädelbasis",
+   "parent": "skull",
+   "etymology": "Lateinisch foramen 'Öffnung'",
+   "function": "Löcher, durch die Hirnnerven und Gefäße zwischen Schädelhöhle und Außenseite ziehen.",
+   "images": [],
+   "en": "Foramina of the skull base",
+   "synonyms": [
+    "Foramina der Schädelbasis"
+   ]
+  },
+  {
+   "id": "optic_canal",
+   "name": "Sehnervenkanal",
+   "parent": "skull_foramina",
+   "etymology": "Griechisch optikos 'des Sehens'",
+   "function": "Durchgang im kleinen Keilbeinflügel für Nervus opticus und Arteria ophthalmica.",
+   "images": [],
+   "en": "Optic canal",
+   "synonyms": [
+    "Canalis opticus"
+   ]
+  },
+  {
+   "id": "superior_orbital_fissure",
+   "name": "Obere Augenhöhlenspalte",
+   "parent": "skull_foramina",
+   "etymology": "Lateinisch fissura 'Spalte'",
+   "function": "Lücke zwischen den Keilbeinflügeln, die die Hirnnerven III, IV, V1 und VI in die Augenhöhle führt.",
+   "images": [],
+   "en": "Superior orbital fissure",
+   "synonyms": [
+    "Fissura orbitalis superior"
+   ]
+  },
+  {
+   "id": "foramen_rotundum",
+   "name": "Foramen rotundum",
+   "parent": "skull_foramina",
+   "etymology": "Lateinisch rotundus 'rund'",
+   "function": "Runde Öffnung im großen Keilbeinflügel für den Nervus maxillaris (V2).",
+   "images": [],
+   "en": "Foramen rotundum",
+   "synonyms": [
+    "rundes Loch"
+   ]
+  },
+  {
+   "id": "foramen_ovale",
+   "name": "Foramen ovale",
+   "parent": "skull_foramina",
+   "etymology": "Lateinisch ovalis 'eiförmig'",
+   "function": "Öffnung im großen Keilbeinflügel für den Nervus mandibularis (V3).",
+   "images": [],
+   "en": "Foramen ovale",
+   "synonyms": [
+    "ovales Loch"
+   ]
+  },
+  {
+   "id": "foramen_spinosum",
+   "name": "Foramen spinosum",
+   "parent": "skull_foramina",
+   "etymology": "Lateinisch spina 'Dorn'",
+   "function": "Kleines Loch nahe dem Foramen ovale für die mittlere Hirnhautarterie.",
+   "images": [],
+   "en": "Foramen spinosum"
+  },
+  {
+   "id": "internal_acoustic_meatus",
+   "name": "Innerer Gehörgang",
+   "parent": "skull_foramina",
+   "etymology": "Lateinisch meatus 'Durchgang'",
+   "function": "Kanal im Felsenbein für Nervus facialis (VII) und vestibulocochlearis (VIII).",
+   "images": [],
+   "en": "Internal acoustic meatus",
+   "synonyms": [
+    "Meatus acusticus internus"
+   ]
+  },
+  {
+   "id": "jugular_foramen",
+   "name": "Drosselloch",
+   "parent": "skull_foramina",
+   "etymology": "Lateinisch jugulum 'Schlüsselbein, Kehle'",
+   "function": "Öffnung zwischen Schläfen- und Hinterhauptbein für Nervus glossopharyngeus, vagus und accessorius und die innere Drosselvene.",
+   "images": [],
+   "en": "Jugular foramen",
+   "synonyms": [
+    "Foramen jugulare"
+   ]
+  },
+  {
+   "id": "hypoglossal_canal",
+   "name": "Hypoglossuskanal",
+   "parent": "skull_foramina",
+   "etymology": "Griechisch hypo 'unter' + glossa 'Zunge'",
+   "function": "Durchgang im Hinterhauptbein für den Zungenmuskelnerv (XII).",
+   "images": [],
+   "en": "Hypoglossal canal",
+   "synonyms": [
+    "Canalis nervi hypoglossi"
+   ]
+  },
+  {
+   "id": "stylomastoid_foramen",
+   "name": "Foramen stylomastoideum",
+   "parent": "skull_foramina",
+   "etymology": "Griechisch stylos 'Säule' + mastos 'Brust'",
+   "function": "Öffnung zwischen Griffel- und Warzenfortsatz, durch die der Gesichtsnerv den Schädel verlässt.",
+   "images": [],
+   "en": "Stylomastoid foramen"
+  },
+  {
+   "id": "vertebral_column",
+   "name": "Wirbelsäule",
+   "parent": "axial_skeleton",
+   "etymology": "Lateinisch vertebra 'Gelenk, Wendepunkt' (vertere 'drehen')",
+   "function": "Biegsamer Stapel aus 33 Wirbeln (nach Verschmelzung 26 Knochen beim Erwachsenen), der den Rumpf stützt, das Rückenmark schützt und Beugen und Drehen erlaubt.",
+   "images": [],
+   "en": "Vertebral column",
+   "synonyms": [
+    "Columna vertebralis",
+    "Rückgrat"
+   ]
+  },
+  {
+   "id": "vertebral_regions",
+   "name": "Abschnitte der Wirbelsäule",
+   "parent": "vertebral_column",
+   "etymology": "Lateinisch regio 'Richtung, Gegend'",
+   "function": "Halswirbel (7), Brustwirbel (12), Lendenwirbel (5), Kreuzwirbel (5, verschmolzen) und Steißwirbel (3 bis 5, verschmolzen).",
+   "images": [],
+   "en": "Regions of the vertebral column"
+  },
+  {
+   "id": "cervical_vertebrae",
+   "name": "Halswirbel (C1-C7)",
+   "parent": "vertebral_regions",
+   "etymology": "Lateinisch cervix 'Hals'",
+   "function": "Sieben kleine Wirbel mit Löchern in den Querfortsätzen für die Wirbelarterien; beweglichster Abschnitt.",
+   "images": [],
+   "en": "Cervical vertebrae (C1-C7)",
+   "synonyms": [
+    "Vertebrae cervicales"
+   ]
+  },
+  {
+   "id": "atlas",
+   "name": "Atlas (C1)",
+   "parent": "cervical_vertebrae",
+   "etymology": "Griechisch Atlas, der Titan, der den Himmel trug",
+   "function": "Ringförmiger erster Wirbel ohne Körper, der den Schädel trägt und das Nicken erlaubt ('ja').",
+   "images": [],
+   "en": "Atlas (C1)",
+   "synonyms": [
+    "erster Halswirbel",
+    "C1"
+   ]
+  },
+  {
+   "id": "axis",
+   "name": "Axis (C2)",
+   "parent": "cervical_vertebrae",
+   "etymology": "Lateinisch axis 'Achse'",
+   "function": "Zweiter Wirbel, dessen zapfenförmiger Dens die Achse bildet, um die sich Atlas und Kopf drehen ('nein').",
+   "images": [],
+   "en": "Axis (C2)",
+   "synonyms": [
+    "zweiter Halswirbel",
+    "C2"
+   ]
+  },
+  {
+   "id": "dens",
+   "name": "Dens axis",
+   "parent": "cervical_vertebrae",
+   "etymology": "Lateinisch dens 'Zahn'",
+   "function": "Zahnartiger Zapfen auf dem Körper des zweiten Halswirbels; vom Querband am Atlas gehalten.",
+   "images": [],
+   "en": "Dens (odontoid process)",
+   "synonyms": [
+    "Zahnfortsatz"
+   ]
+  },
+  {
+   "id": "vertebra_prominens",
+   "name": "Vertebra prominens (C7)",
+   "parent": "cervical_vertebrae",
+   "etymology": "Lateinisch prominens 'vorspringend'",
+   "function": "Siebter Halswirbel mit langem, gut tastbarem Dornfortsatz am Halsansatz.",
+   "images": [],
+   "en": "Vertebra prominens (C7)",
+   "synonyms": [
+    "C7",
+    "siebter Halswirbel"
+   ]
+  },
+  {
+   "id": "thoracic_vertebrae",
+   "name": "Brustwirbel (T1-T12)",
+   "parent": "vertebral_regions",
+   "etymology": "Griechisch thorax 'Brust'",
+   "function": "Zwölf Wirbel mit Gelenkflächen für die Rippen; erlauben Drehung, während der Brustkorb Beugen nach vorn und hinten begrenzt.",
+   "images": [],
+   "en": "Thoracic vertebrae (T1-T12)",
+   "synonyms": [
+    "Vertebrae thoracicae"
+   ]
+  },
+  {
+   "id": "lumbar_vertebrae",
+   "name": "Lendenwirbel (L1-L5)",
+   "parent": "vertebral_regions",
+   "etymology": "Lateinisch lumbus 'Lende'",
+   "function": "Fünf große, schwere Wirbel des unteren Rückens, die den Großteil des Körpergewichts tragen.",
+   "images": [],
+   "en": "Lumbar vertebrae (L1-L5)",
+   "synonyms": [
+    "Vertebrae lumbales"
+   ]
+  },
+  {
+   "id": "sacrum",
+   "name": "Kreuzbein",
+   "parent": "vertebral_regions",
+   "etymology": "Lateinisch os sacrum 'heiliger Knochen'",
+   "function": "Dreieckiger Knochen aus fünf verschmolzenen Wirbeln; zwischen den Hüftbeinen eingekeilt bildet er die Rückseite des Beckens.",
+   "images": [],
+   "en": "Sacrum",
+   "synonyms": [
+    "Os sacrum"
+   ]
+  },
+  {
+   "id": "sacral_promontory",
+   "name": "Promontorium",
+   "parent": "sacrum",
+   "etymology": "Lateinisch promontorium 'Landzunge'",
+   "function": "Nach vorn ragende Oberkante des ersten Kreuzbeinwirbels; ein Merkpunkt des Beckeneingangs.",
+   "images": [],
+   "en": "Sacral promontory"
+  },
+  {
+   "id": "sacral_ala",
+   "name": "Kreuzbeinflügel",
+   "parent": "sacrum",
+   "etymology": "Lateinisch ala 'Flügel'",
+   "function": "Breiter seitlicher Teil des Kreuzbeins, der das Darmbein stützt.",
+   "images": [],
+   "en": "Ala of the sacrum",
+   "synonyms": [
+    "Ala ossis sacri"
+   ]
+  },
+  {
+   "id": "sacral_foramina",
+   "name": "Kreuzbeinlöcher",
+   "parent": "sacrum",
+   "etymology": "Lateinisch foramen 'Öffnung'",
+   "function": "Paarige Öffnungen vorn und hinten für die sakralen Spinalnerven.",
+   "images": [],
+   "en": "Sacral foramina",
+   "synonyms": [
+    "Foramina sacralia"
+   ]
+  },
+  {
+   "id": "sacral_hiatus",
+   "name": "Hiatus sacralis",
+   "parent": "sacrum",
+   "etymology": "Lateinisch hiatus 'Lücke'",
+   "function": "Öffnung am unteren Ende des Kreuzbeinkanals; üblicher Ort für kaudale Periduralspritzen.",
+   "images": [],
+   "en": "Sacral hiatus"
+  },
+  {
+   "id": "coccyx",
+   "name": "Steißbein",
+   "parent": "vertebral_regions",
+   "etymology": "Griechisch kokkyx 'Kuckuck' (wegen der schnabelartigen Form)",
+   "function": "Knochen aus drei bis fünf verschmolzenen winzigen Wirbeln; Ansatz für Muskeln und Bänder des Beckenbodens.",
+   "images": [],
+   "en": "Coccyx",
+   "synonyms": [
+    "Os coccygis"
+   ]
+  },
+  {
+   "id": "typical_vertebra",
+   "name": "Teile eines typischen Wirbels",
+   "parent": "vertebral_column",
+   "etymology": "Lateinisch vertebra 'Gelenk'",
+   "function": "Bauplan der meisten Wirbel: ein tragender Körper und ein Bogen mit Fortsätzen.",
+   "images": [],
+   "en": "Parts of a typical vertebra"
+  },
+  {
+   "id": "vertebral_body",
+   "name": "Wirbelkörper",
+   "parent": "typical_vertebra",
+   "etymology": "Lateinisch corpus 'Körper'",
+   "function": "Großer trommelförmiger vorderer Teil, der Gewicht trägt und nach unten hin größer wird.",
+   "images": [],
+   "en": "Vertebral body",
+   "synonyms": [
+    "Corpus vertebrae"
+   ]
+  },
+  {
+   "id": "vertebral_arch",
+   "name": "Wirbelbogen",
+   "parent": "typical_vertebra",
+   "etymology": "Lateinisch arcus 'Bogen'",
+   "function": "Knöcherner Ring hinter dem Körper aus zwei Bogenfüßen und zwei Bogenplatten; umschließt das Wirbelloch.",
+   "images": [],
+   "en": "Vertebral arch",
+   "synonyms": [
+    "Arcus vertebrae"
+   ]
+  },
+  {
+   "id": "pedicle",
+   "name": "Bogenfuß",
+   "parent": "typical_vertebra",
+   "etymology": "Lateinisch pediculus 'Füßchen'",
+   "function": "Kurzer Stiel, der den Bogen mit dem Körper verbindet; seine Einkerbungen bilden die Zwischenwirbellöcher.",
+   "images": [],
+   "en": "Pedicle",
+   "synonyms": [
+    "Pediculus arcus vertebrae"
+   ]
+  },
+  {
+   "id": "lamina",
+   "name": "Bogenplatte",
+   "parent": "typical_vertebra",
+   "etymology": "Lateinisch lamina 'dünne Platte'",
+   "function": "Flache Fläche, die den Bogenfuß mit dem Dornfortsatz verbindet und den Bogen hinten schließt.",
+   "images": [],
+   "en": "Lamina",
+   "synonyms": [
+    "Lamina arcus vertebrae"
+   ]
+  },
+  {
+   "id": "vertebral_foramen",
+   "name": "Wirbelloch",
+   "parent": "typical_vertebra",
+   "etymology": "Lateinisch foramen 'Öffnung'",
+   "function": "Öffnung in jedem Wirbel; übereinandergestapelt bilden sie den Wirbelkanal für das Rückenmark.",
+   "images": [],
+   "en": "Vertebral foramen",
+   "synonyms": [
+    "Foramen vertebrale"
+   ]
+  },
+  {
+   "id": "intervertebral_foramen",
+   "name": "Zwischenwirbelloch",
+   "parent": "typical_vertebra",
+   "etymology": "Lateinisch inter 'zwischen'",
+   "function": "Lücke zwischen benachbarten Bogenfüßen, durch die ein Spinalnerv den Kanal verlässt.",
+   "images": [],
+   "en": "Intervertebral foramen",
+   "synonyms": [
+    "Foramen intervertebrale"
+   ]
+  },
+  {
+   "id": "spinous_process",
+   "name": "Dornfortsatz",
+   "parent": "typical_vertebra",
+   "etymology": "Lateinisch spina 'Dorn'",
+   "function": "Vorsprung in der Mittellinie nach hinten; Hebel für Rückenmuskeln und Bänder.",
+   "images": [],
+   "en": "Spinous process",
+   "synonyms": [
+    "Processus spinosus"
+   ]
+  },
+  {
+   "id": "transverse_process",
+   "name": "Querfortsatz",
+   "parent": "typical_vertebra",
+   "etymology": "Lateinisch transversus 'querliegend'",
+   "function": "Seitlicher Vorsprung des Bogens, an dem Muskeln und Bänder ansetzen (und im Brustbereich die Rippen).",
+   "images": [],
+   "en": "Transverse process",
+   "synonyms": [
+    "Processus transversus"
+   ]
+  },
+  {
+   "id": "articular_processes",
+   "name": "Gelenkfortsätze",
+   "parent": "typical_vertebra",
+   "etymology": "Lateinisch articulus 'kleines Gelenk'",
+   "function": "Obere und untere Vorsprünge, die mit den Nachbarwirbeln die Facettengelenke bilden und die Bewegung führen.",
+   "images": [],
+   "en": "Articular processes",
+   "synonyms": [
+    "Processus articulares"
+   ]
+  },
+  {
+   "id": "intervertebral_disc",
+   "name": "Bandscheibe",
+   "parent": "vertebral_column",
+   "etymology": "Lateinisch inter 'zwischen' + discus 'flache Platte'",
+   "function": "Faserknorpelkissen zwischen Wirbelkörpern, das Stöße dämpft und Bewegung erlaubt; etwa ein Viertel der Säulenlänge.",
+   "images": [],
+   "en": "Intervertebral disc",
+   "synonyms": [
+    "Discus intervertebralis",
+    "Zwischenwirbelscheibe"
+   ]
+  },
+  {
+   "id": "nucleus_pulposus",
+   "name": "Gallertkern",
+   "parent": "intervertebral_disc",
+   "etymology": "Lateinisch nucleus 'Kern' + pulposus 'fleischig'",
+   "function": "Gelartige Mitte der Bandscheibe, die den Druck gleichmäßig verteilt.",
+   "images": [],
+   "en": "Nucleus pulposus",
+   "synonyms": [
+    "Nucleus pulposus"
+   ]
+  },
+  {
+   "id": "annulus_fibrosus",
+   "name": "Faserring",
+   "parent": "intervertebral_disc",
+   "etymology": "Lateinisch annulus 'Ring' + fibrosus 'faserig'",
+   "function": "Konzentrische Kollagenschichten um den Kern; wölbt sich beim Bandscheibenvorfall vor oder reißt.",
+   "images": [],
+   "en": "Annulus fibrosus",
+   "synonyms": [
+    "Anulus fibrosus"
+   ]
+  },
+  {
+   "id": "spinal_curvatures",
+   "name": "Krümmungen der Wirbelsäule",
+   "parent": "vertebral_column",
+   "etymology": "Lateinisch curvatura 'Biegung'",
+   "function": "Vier Bögen von der Seite gesehen: Hals und Lende (Lordose, nach vorn gewölbt), Brust und Kreuzbein (Kyphose, nach vorn hohl); verteilen Last und federn.",
+   "images": [],
+   "en": "Curvatures of the spine"
+  },
+  {
+   "id": "spinal_ligaments",
+   "name": "Bänder der Wirbelsäule",
+   "parent": "vertebral_column",
+   "etymology": "Lateinisch ligare 'binden'",
+   "function": "Kräftige Züge, die die Wirbel zusammenhalten und die Bewegung begrenzen.",
+   "images": [],
+   "en": "Ligaments of the vertebral column"
+  },
+  {
+   "id": "anterior_longitudinal",
+   "name": "Vorderes Längsband",
+   "parent": "spinal_ligaments",
+   "etymology": "Lateinisch longitudo 'Länge'",
+   "function": "Breites Band vorn an den Wirbelkörpern; widersteht der Überstreckung.",
+   "images": [],
+   "en": "Anterior longitudinal ligament",
+   "synonyms": [
+    "Ligamentum longitudinale anterius"
+   ]
+  },
+  {
+   "id": "posterior_longitudinal",
+   "name": "Hinteres Längsband",
+   "parent": "spinal_ligaments",
+   "etymology": "Lateinisch posterior 'hinter'",
+   "function": "Schmales Band hinten an den Körpern im Kanal; widersteht Überbeugung und Bandscheibenvorfall.",
+   "images": [],
+   "en": "Posterior longitudinal ligament",
+   "synonyms": [
+    "Ligamentum longitudinale posterius"
+   ]
+  },
+  {
+   "id": "ligamentum_flavum",
+   "name": "Gelbes Band",
+   "parent": "spinal_ligaments",
+   "etymology": "Lateinisch flavus 'gelb'",
+   "function": "Elastisches Band zwischen benachbarten Bogenplatten; hält die Wirbelsäule aufrecht und lässt sie aus der Beugung zurückfedern.",
+   "images": [],
+   "en": "Ligamentum flavum",
+   "synonyms": [
+    "Ligamentum flavum"
+   ]
+  },
+  {
+   "id": "supraspinous_ligament",
+   "name": "Dornspitzenband",
+   "parent": "spinal_ligaments",
+   "etymology": "Lateinisch supra 'oberhalb'",
+   "function": "Strang, der die Enden der Dornfortsätze verbindet; setzt sich im Hals als Nackenband fort.",
+   "images": [],
+   "en": "Supraspinous ligament",
+   "synonyms": [
+    "Ligamentum supraspinale"
+   ]
+  },
+  {
+   "id": "nuchal_ligament",
+   "name": "Nackenband",
+   "parent": "spinal_ligaments",
+   "etymology": "Mittellateinisch nucha 'Nacken'",
+   "function": "Dicke Platte in der Mittellinie des Halses, die den Kopf stützt und Muskeln Ansatz gibt.",
+   "images": [],
+   "en": "Nuchal ligament",
+   "synonyms": [
+    "Ligamentum nuchae"
+   ]
+  },
+  {
+   "id": "thoracic_cage",
+   "name": "Brustkorb",
+   "parent": "axial_skeleton",
+   "etymology": "Griechisch thorax 'Brust'",
+   "function": "Knochenkäfig aus 12 Brustwirbeln, 12 Rippenpaaren, Rippenknorpeln und Brustbein; schützt Herz und Lunge und unterstützt die Atembewegungen.",
+   "images": [],
+   "en": "Thoracic cage",
+   "synonyms": [
+    "Thorax"
+   ]
+  },
+  {
+   "id": "sternum",
+   "name": "Brustbein",
+   "parent": "thoracic_cage",
+   "etymology": "Griechisch sternon 'Brust'",
+   "function": "Flacher dolchförmiger Knochen in der Mitte der Brust; verankert Rippen und Schlüsselbeine.",
+   "images": [],
+   "en": "Sternum",
+   "synonyms": [
+    "Sternum"
+   ]
+  },
+  {
+   "id": "manubrium",
+   "name": "Brustbeingriff",
+   "parent": "sternum",
+   "etymology": "Lateinisch manubrium 'Handgriff'",
+   "function": "Breiter oberer Teil des Brustbeins, der mit den Schlüsselbeinen und ersten Rippen verbunden ist.",
+   "images": [],
+   "en": "Manubrium",
+   "synonyms": [
+    "Manubrium sterni"
+   ]
+  },
+  {
+   "id": "sternal_body",
+   "name": "Brustbeinkörper",
+   "parent": "sternum",
+   "etymology": "Lateinisch corpus 'Körper'",
+   "function": "Langer mittlerer Teil, an dem die Rippen 2 bis 7 über ihre Knorpel ansetzen.",
+   "images": [],
+   "en": "Body of the sternum",
+   "synonyms": [
+    "Corpus sterni"
+   ]
+  },
+  {
+   "id": "xiphoid_process",
+   "name": "Schwertfortsatz",
+   "parent": "sternum",
+   "etymology": "Griechisch xiphos 'Schwert'",
+   "function": "Kleine, oft knorpelige untere Spitze des Brustbeins; Ansatz für Zwerchfell und Rectus abdominis.",
+   "images": [],
+   "en": "Xiphoid process",
+   "synonyms": [
+    "Processus xiphoideus"
+   ]
+  },
+  {
+   "id": "sternal_angle",
+   "name": "Brustbeinwinkel",
+   "parent": "sternum",
+   "etymology": "Lateinisch angulus 'Ecke'",
+   "function": "Leiste, wo Griff und Körper in Höhe der zweiten Rippe zusammentreffen; wichtiger Merkpunkt zum Zählen der Rippen und für die Carina.",
+   "images": [],
+   "en": "Sternal angle",
+   "synonyms": [
+    "Angulus sterni",
+    "Louis-Winkel"
+   ]
+  },
+  {
+   "id": "jugular_notch",
+   "name": "Drosselgrube",
+   "parent": "sternum",
+   "etymology": "Lateinisch jugulum 'Schlüsselbein, Kehle'",
+   "function": "Vertiefung am oberen Rand des Brustbeingriffs, am Halsansatz tastbar.",
+   "images": [],
+   "en": "Jugular notch",
+   "synonyms": [
+    "Incisura jugularis"
+   ]
+  },
+  {
+   "id": "ribs",
+   "name": "Rippen",
+   "parent": "thoracic_cage",
+   "etymology": "Altenglisch ribb 'Rippe'",
+   "function": "Zwölf Paare gebogener Knochen, die die Seiten der Brust bilden; sie bewegen sich beim Einatmen nach oben und außen.",
+   "images": [],
+   "en": "Ribs",
+   "synonyms": [
+    "Costae"
+   ]
+  },
+  {
+   "id": "true_ribs",
+   "name": "Echte Rippen (1-7)",
+   "parent": "ribs",
+   "etymology": "Altenglisch ribb 'Rippe'",
+   "function": "Paare 1 bis 7; setzen über eigenen Knorpel direkt am Brustbein an.",
+   "images": [],
+   "en": "True ribs (1-7)",
+   "synonyms": [
+    "Costae verae"
+   ]
+  },
+  {
+   "id": "false_ribs",
+   "name": "Falsche Rippen (8-10)",
+   "parent": "ribs",
+   "etymology": "Altenglisch ribb 'Rippe'",
+   "function": "Paare 8 bis 10; ihre Knorpel verbinden sich mit dem Knorpel darüber statt mit dem Brustbein.",
+   "images": [],
+   "en": "False ribs (8-10)",
+   "synonyms": [
+    "Costae spuriae"
+   ]
+  },
+  {
+   "id": "floating_ribs",
+   "name": "Freie Rippen (11-12)",
+   "parent": "ribs",
+   "etymology": "Altenglisch ribb 'Rippe'",
+   "function": "Paare 11 und 12; kurz, ohne vorderen Ansatz; schützen die Nieren von hinten.",
+   "images": [],
+   "en": "Floating ribs (11-12)",
+   "synonyms": [
+    "Costae fluctuantes"
+   ]
+  },
+  {
+   "id": "typical_rib",
+   "name": "Teile einer typischen Rippe",
+   "parent": "ribs",
+   "etymology": "Lateinisch costa 'Rippe'",
+   "function": "Kopf, Hals, Höcker, Winkel und Schaft; Kopf und Höcker bilden Gelenke mit der Wirbelsäule.",
+   "images": [],
+   "en": "Parts of a typical rib"
+  },
+  {
+   "id": "rib_head",
+   "name": "Rippenkopf",
+   "parent": "typical_rib",
+   "etymology": "Altenglisch heafod 'Kopf'",
+   "function": "Keilförmiges Ende, das mit den Körpern zweier benachbarter Brustwirbel ein Gelenk bildet.",
+   "images": [],
+   "en": "Head of the rib",
+   "synonyms": [
+    "Caput costae"
+   ]
+  },
+  {
+   "id": "rib_tubercle",
+   "name": "Rippenhöcker",
+   "parent": "typical_rib",
+   "etymology": "Lateinisch tuberculum 'kleine Schwellung'",
+   "function": "Knoten, der mit dem Querfortsatz des Wirbels gleicher Nummer ein Gelenk bildet.",
+   "images": [],
+   "en": "Tubercle of the rib",
+   "synonyms": [
+    "Tuberculum costae"
+   ]
+  },
+  {
+   "id": "costal_groove",
+   "name": "Rippenfurche",
+   "parent": "typical_rib",
+   "etymology": "Lateinisch costa 'Rippe'",
+   "function": "Rinne am unteren inneren Schaftrand, die Vene, Arterie und Nerv des Zwischenrippenraums schützt.",
+   "images": [],
+   "en": "Costal groove",
+   "synonyms": [
+    "Sulcus costae"
+   ]
+  },
+  {
+   "id": "costal_cartilage",
+   "name": "Rippenknorpel",
+   "parent": "thoracic_cage",
+   "etymology": "Lateinisch costa 'Rippe' + cartilago 'Knorpel'",
+   "function": "Hyaliner Knorpel, der jede Rippe nach vorn verlängert und die Brustwand federn lässt.",
+   "images": [],
+   "en": "Costal cartilage",
+   "synonyms": [
+    "Cartilago costalis"
+   ]
+  },
+  {
+   "id": "pectoral_girdle",
+   "name": "Schultergürtel",
+   "parent": "appendicular_skeleton",
+   "etymology": "Lateinisch pectus 'Brust' + altenglisch gyrdel 'Gürtel'",
+   "function": "Schlüsselbein und Schulterblatt auf jeder Seite; verbindet den Arm mit dem Rumpf und gibt der Schulter große Beweglichkeit.",
+   "images": [],
+   "en": "Pectoral girdle",
+   "synonyms": [
+    "Cingulum pectorale"
+   ]
+  },
+  {
+   "id": "clavicle",
+   "name": "Schlüsselbein",
+   "parent": "pectoral_girdle",
+   "etymology": "Lateinisch clavicula 'Schlüsselchen'",
+   "function": "Schlanker S-förmiger Knochen; hält die Schulter vom Rumpf ab und bricht sehr oft, besonders bei Kindern.",
+   "images": [],
+   "en": "Clavicle",
+   "synonyms": [
+    "Clavicula"
+   ]
+  },
+  {
+   "id": "sternal_end",
+   "name": "Inneres Ende des Schlüsselbeins",
+   "parent": "clavicle",
+   "etymology": "Griechisch sternon 'Brust'",
+   "function": "Dem Brustbein zugewandt; bildet mit dem Manubrium das innere Schlüsselbeingelenk.",
+   "images": [],
+   "en": "Sternal end of the clavicle",
+   "synonyms": [
+    "Extremitas sternalis"
+   ]
+  },
+  {
+   "id": "acromial_end",
+   "name": "Äußeres Ende des Schlüsselbeins",
+   "parent": "clavicle",
+   "etymology": "Griechisch akron 'Spitze' + omos 'Schulter'",
+   "function": "Seitlich und abgeflacht; bildet mit dem Acromion das Schultereckgelenk.",
+   "images": [],
+   "en": "Acromial end of the clavicle",
+   "synonyms": [
+    "Extremitas acromialis"
+   ]
+  },
+  {
+   "id": "scapula",
+   "name": "Schulterblatt",
+   "parent": "pectoral_girdle",
+   "etymology": "Lateinisch scapula 'Schulterblatt'",
+   "function": "Flacher dreieckiger Knochen hinten auf der Brustwand; trägt die Pfanne des Schultergelenks und viele Muskelansätze.",
+   "images": [],
+   "en": "Scapula",
+   "synonyms": [
+    "Scapula"
+   ]
+  },
+  {
+   "id": "scapular_spine",
+   "name": "Schulterblattgräte",
+   "parent": "scapula",
+   "etymology": "Lateinisch spina 'Dorn'",
+   "function": "Vorspringende Leiste auf der Rückseite, die Obergräten- und Untergrätengrube trennt.",
+   "images": [],
+   "en": "Spine of the scapula",
+   "synonyms": [
+    "Spina scapulae"
+   ]
+  },
+  {
+   "id": "acromion",
+   "name": "Acromion",
+   "parent": "scapula",
+   "etymology": "Griechisch akron 'Spitze' + omos 'Schulter'",
+   "function": "Abgeflachtes seitliches Ende der Schulterblattgräte; bildet die Spitze der Schulter und trifft auf das Schlüsselbein.",
+   "images": [],
+   "en": "Acromion",
+   "synonyms": [
+    "Schulterhöhe"
+   ]
+  },
+  {
+   "id": "coracoid_process",
+   "name": "Rabenschnabelfortsatz",
+   "parent": "scapula",
+   "etymology": "Griechisch korax 'Krähe' (schnabelartig)",
+   "function": "Hakenförmiger Vorsprung vor dem Schultergelenk; Ansatz für Pectoralis minor, kurzen Bizepskopf und Coracobrachialis.",
+   "images": [],
+   "en": "Coracoid process",
+   "synonyms": [
+    "Processus coracoideus"
+   ]
+  },
+  {
+   "id": "glenoid_cavity",
+   "name": "Schultergelenkpfanne",
+   "parent": "scapula",
+   "etymology": "Griechisch glene 'Gelenkpfanne'",
+   "function": "Flache Mulde seitlich am Schulterblatt, die den Oberarmkopf aufnimmt.",
+   "images": [],
+   "en": "Glenoid cavity",
+   "synonyms": [
+    "Cavitas glenoidalis"
+   ]
+  },
+  {
+   "id": "supraspinous_fossa",
+   "name": "Obergrätengrube",
+   "parent": "scapula",
+   "etymology": "Lateinisch supra 'oberhalb' + fossa 'Graben'",
+   "function": "Mulde über der Schulterblattgräte für den Supraspinatus.",
+   "images": [],
+   "en": "Supraspinous fossa",
+   "synonyms": [
+    "Fossa supraspinata"
+   ]
+  },
+  {
+   "id": "infraspinous_fossa",
+   "name": "Untergrätengrube",
+   "parent": "scapula",
+   "etymology": "Lateinisch infra 'unterhalb'",
+   "function": "Große Mulde unter der Schulterblattgräte für den Infraspinatus.",
+   "images": [],
+   "en": "Infraspinous fossa",
+   "synonyms": [
+    "Fossa infraspinata"
+   ]
+  },
+  {
+   "id": "subscapular_fossa",
+   "name": "Unterschulterblattgrube",
+   "parent": "scapula",
+   "etymology": "Lateinisch sub 'unter'",
+   "function": "Mulde auf der Vorderseite des Schulterblatts für den Subscapularis.",
+   "images": [],
+   "en": "Subscapular fossa",
+   "synonyms": [
+    "Fossa subscapularis"
+   ]
+  },
+  {
+   "id": "scapular_angles",
+   "name": "Winkel und Ränder des Schulterblatts",
+   "parent": "scapula",
+   "etymology": "Lateinisch angulus 'Ecke'",
+   "function": "Oberer und unterer Winkel, innerer und äußerer Rand; der untere Winkel ist ein Merkpunkt etwa in Höhe der siebten Rippe.",
+   "images": [],
+   "en": "Angles and borders of the scapula"
+  },
+  {
+   "id": "humerus",
+   "name": "Oberarmknochen",
+   "parent": "appendicular_skeleton",
+   "etymology": "Lateinisch humerus 'Oberarm, Schulter'",
+   "function": "Langer Knochen, der die Armmuskeln trägt und oben das Schulter- und unten das Ellenbogengelenk bildet.",
+   "images": [],
+   "en": "Humerus",
+   "synonyms": [
+    "Humerus"
+   ]
+  },
+  {
+   "id": "humeral_head",
+   "name": "Oberarmkopf",
+   "parent": "humerus",
+   "etymology": "Altenglisch heafod 'Kopf'",
+   "function": "Glattes, rundes oberes Ende, das in die Schultergelenkpfanne passt.",
+   "images": [],
+   "en": "Head of the humerus",
+   "synonyms": [
+    "Caput humeri"
+   ]
+  },
+  {
+   "id": "anatomical_neck",
+   "name": "Anatomischer Hals",
+   "parent": "humerus",
+   "etymology": "Griechisch anatome 'Zergliederung'",
+   "function": "Flache Rinne um die Basis des Kopfes, an der die Gelenkkapsel ansetzt.",
+   "images": [],
+   "en": "Anatomical neck",
+   "synonyms": [
+    "Collum anatomicum"
+   ]
+  },
+  {
+   "id": "surgical_neck",
+   "name": "Chirurgischer Hals",
+   "parent": "humerus",
+   "etymology": "Lateinisch chirurgia 'Handarbeit'",
+   "function": "Verengung unter den Höckern; häufige Bruchstelle und nahe am Nervus axillaris.",
+   "images": [],
+   "en": "Surgical neck",
+   "synonyms": [
+    "Collum chirurgicum"
+   ]
+  },
+  {
+   "id": "greater_tubercle",
+   "name": "Großer Oberarmhöcker",
+   "parent": "humerus",
+   "etymology": "Lateinisch tuberculum 'kleine Schwellung'",
+   "function": "Großer seitlicher Vorsprung; Ansatz von Supraspinatus, Infraspinatus und Teres minor.",
+   "images": [],
+   "en": "Greater tubercle",
+   "synonyms": [
+    "Tuberculum majus"
+   ]
+  },
+  {
+   "id": "lesser_tubercle",
+   "name": "Kleiner Oberarmhöcker",
+   "parent": "humerus",
+   "etymology": "Lateinisch tuberculum 'kleine Schwellung'",
+   "function": "Kleiner vorderer Vorsprung; Ansatz des Subscapularis.",
+   "images": [],
+   "en": "Lesser tubercle",
+   "synonyms": [
+    "Tuberculum minus"
+   ]
+  },
+  {
+   "id": "intertubercular_sulcus",
+   "name": "Bizepsrinne",
+   "parent": "humerus",
+   "etymology": "Lateinisch sulcus 'Furche'",
+   "function": "Furche zwischen den Höckern für die Sehne des langen Bizepskopfs.",
+   "images": [],
+   "en": "Intertubercular sulcus",
+   "synonyms": [
+    "Sulcus intertubercularis"
+   ]
+  },
+  {
+   "id": "deltoid_tuberosity",
+   "name": "Deltarauigkeit",
+   "parent": "humerus",
+   "etymology": "Griechisch delta 'Dreieck'",
+   "function": "Raue Stelle in der Schaftmitte, an der der Deltamuskel ansetzt.",
+   "images": [],
+   "en": "Deltoid tuberosity",
+   "synonyms": [
+    "Tuberositas deltoidea"
+   ]
+  },
+  {
+   "id": "radial_groove",
+   "name": "Radialisrinne",
+   "parent": "humerus",
+   "etymology": "Lateinisch radius 'Speiche'",
+   "function": "Spiralfurche hinten am Schaft für Nervus radialis und tiefe Armarterie.",
+   "images": [],
+   "en": "Radial groove",
+   "synonyms": [
+    "Sulcus nervi radialis"
+   ]
+  },
+  {
+   "id": "humeral_condyle",
+   "name": "Oberarmkondylus",
+   "parent": "humerus",
+   "etymology": "Griechisch kondylos 'Knöchel'",
+   "function": "Unteres Ende des Oberarmknochens mit Köpfchen und Rolle, die mit Speiche und Elle Gelenke bilden.",
+   "images": [],
+   "en": "Condyle of the humerus",
+   "synonyms": [
+    "Condylus humeri"
+   ]
+  },
+  {
+   "id": "capitulum",
+   "name": "Oberarmköpfchen",
+   "parent": "humerus",
+   "etymology": "Lateinisch capitulum 'Köpfchen'",
+   "function": "Runder seitlicher Knopf, der mit dem Speichenkopf ein Gelenk bildet.",
+   "images": [],
+   "en": "Capitulum",
+   "synonyms": [
+    "Capitulum humeri"
+   ]
+  },
+  {
+   "id": "trochlea",
+   "name": "Oberarmrolle",
+   "parent": "humerus",
+   "etymology": "Griechisch trochilea 'Rolle'",
+   "function": "Garnrollenförmige innere Fläche, die mit der Elle ein Gelenk bildet.",
+   "images": [],
+   "en": "Trochlea",
+   "synonyms": [
+    "Trochlea humeri"
+   ]
+  },
+  {
+   "id": "medial_epicondyle",
+   "name": "Innerer Epikondylus",
+   "parent": "humerus",
+   "etymology": "Griechisch epi 'auf' + kondylos 'Knöchel'",
+   "function": "Knochenhöcker innen am Ellenbogen; Ursprung der Unterarmbeuger; der Nervus ulnaris zieht dahinter vorbei.",
+   "images": [],
+   "en": "Medial epicondyle",
+   "synonyms": [
+    "Epicondylus medialis",
+    "Musikknochen"
+   ]
+  },
+  {
+   "id": "lateral_epicondyle",
+   "name": "Äußerer Epikondylus",
+   "parent": "humerus",
+   "etymology": "Griechisch epi 'auf' + kondylos 'Knöchel'",
+   "function": "Knochenhöcker außen am Ellenbogen; Ursprung der Unterarmstrecker.",
+   "images": [],
+   "en": "Lateral epicondyle",
+   "synonyms": [
+    "Epicondylus lateralis"
+   ]
+  },
+  {
+   "id": "olecranon_fossa",
+   "name": "Olekranongrube",
+   "parent": "humerus",
+   "etymology": "Griechisch olene 'Ellenbogen' + kranion 'Kopf'",
+   "function": "Mulde hinten am unteren Oberarmknochen, die bei Streckung den Ellenhaken aufnimmt.",
+   "images": [],
+   "en": "Olecranon fossa",
+   "synonyms": [
+    "Fossa olecrani"
+   ]
+  },
+  {
+   "id": "coronoid_fossa",
+   "name": "Kronenfortsatzgrube",
+   "parent": "humerus",
+   "etymology": "Griechisch korone 'Krähe'",
+   "function": "Mulde vorn am unteren Oberarmknochen, die bei Beugung den Kronenfortsatz der Elle aufnimmt.",
+   "images": [],
+   "en": "Coronoid fossa",
+   "synonyms": [
+    "Fossa coronoidea"
+   ]
+  },
+  {
+   "id": "radius",
+   "name": "Speiche",
+   "parent": "appendicular_skeleton",
+   "etymology": "Lateinisch radius 'Speiche, Strahl'",
+   "function": "Unterarmknochen auf der Daumenseite; dreht sich bei Pronation und Supination um die Elle und trägt den Großteil der Last am Handgelenk.",
+   "images": [],
+   "en": "Radius",
+   "synonyms": [
+    "Radius"
+   ]
+  },
+  {
+   "id": "radial_head",
+   "name": "Speichenkopf",
+   "parent": "radius",
+   "etymology": "Altenglisch heafod 'Kopf'",
+   "function": "Scheibenförmiges oberes Ende, das mit dem Oberarmköpfchen und der Elle Gelenke bildet.",
+   "images": [],
+   "en": "Head of the radius",
+   "synonyms": [
+    "Caput radii"
+   ]
+  },
+  {
+   "id": "radial_tuberosity",
+   "name": "Speichenrauigkeit",
+   "parent": "radius",
+   "etymology": "Lateinisch tuberositas 'Schwellung'",
+   "function": "Raue Stelle unter dem Hals, an der der Bizeps ansetzt.",
+   "images": [],
+   "en": "Radial tuberosity",
+   "synonyms": [
+    "Tuberositas radii"
+   ]
+  },
+  {
+   "id": "radial_styloid",
+   "name": "Griffelfortsatz der Speiche",
+   "parent": "radius",
+   "etymology": "Griechisch stylos 'Säule'",
+   "function": "Spitzes seitliches Ende, an der Daumenbasis tastbar.",
+   "images": [],
+   "en": "Styloid process of the radius",
+   "synonyms": [
+    "Processus styloideus radii"
+   ]
+  },
+  {
+   "id": "ulnar_notch",
+   "name": "Elleneinschnitt der Speiche",
+   "parent": "radius",
+   "etymology": "Lateinisch ulna 'Unterarm'",
+   "function": "Hohle Gelenkfläche an der unteren Speiche für den Kopf der Elle.",
+   "images": [],
+   "en": "Ulnar notch",
+   "synonyms": [
+    "Incisura ulnaris"
+   ]
+  },
+  {
+   "id": "ulna",
+   "name": "Elle",
+   "parent": "appendicular_skeleton",
+   "etymology": "Lateinisch ulna 'Ellenbogen, Unterarm'",
+   "function": "Unterarmknochen auf der Kleinfingerseite; bildet mit dem Oberarmknochen das Hauptscharnier des Ellenbogens.",
+   "images": [],
+   "en": "Ulna",
+   "synonyms": [
+    "Ulna"
+   ]
+  },
+  {
+   "id": "olecranon",
+   "name": "Ellenhaken",
+   "parent": "ulna",
+   "etymology": "Griechisch olene 'Ellenbogen' + kranion 'Kopf'",
+   "function": "Schnabelförmiges oberes Ende, das die Ellenbogenspitze bildet und in die Olekranongrube einrastet.",
+   "images": [],
+   "en": "Olecranon",
+   "synonyms": [
+    "Olecranon"
+   ]
+  },
+  {
+   "id": "ulnar_coronoid",
+   "name": "Kronenfortsatz der Elle",
+   "parent": "ulna",
+   "etymology": "Griechisch korone 'Krähe'",
+   "function": "Vorsprung vor dem Rolleneinschnitt; verhindert, dass der Unterarm nach hinten ausrenkt.",
+   "images": [],
+   "en": "Coronoid process of the ulna",
+   "synonyms": [
+    "Processus coronoideus ulnae"
+   ]
+  },
+  {
+   "id": "trochlear_notch",
+   "name": "Rolleneinschnitt",
+   "parent": "ulna",
+   "etymology": "Griechisch trochilea 'Rolle'",
+   "function": "C-förmige Mulde zwischen Ellenhaken und Kronenfortsatz, die die Trochlea des Oberarmknochens umgreift.",
+   "images": [],
+   "en": "Trochlear notch",
+   "synonyms": [
+    "Incisura trochlearis"
+   ]
+  },
+  {
+   "id": "radial_notch",
+   "name": "Speicheneinschnitt der Elle",
+   "parent": "ulna",
+   "etymology": "Lateinisch radius 'Speiche'",
+   "function": "Kleine Gelenkfläche seitlich am Kronenfortsatz für den Kopf des Radius.",
+   "images": [],
+   "en": "Radial notch",
+   "synonyms": [
+    "Incisura radialis"
+   ]
+  },
+  {
+   "id": "ulnar_head",
+   "name": "Ellenkopf",
+   "parent": "ulna",
+   "etymology": "Altenglisch heafod 'Kopf'",
+   "function": "Rundes unteres Ende, das mit der Incisura ulnaris der Speiche ein Gelenk bildet.",
+   "images": [],
+   "en": "Head of the ulna",
+   "synonyms": [
+    "Caput ulnae"
+   ]
+  },
+  {
+   "id": "ulnar_styloid",
+   "name": "Griffelfortsatz der Elle",
+   "parent": "ulna",
+   "etymology": "Griechisch stylos 'Säule'",
+   "function": "Kleiner Vorsprung hinten am unteren Ende, am Handgelenk tastbar.",
+   "images": [],
+   "en": "Styloid process of the ulna",
+   "synonyms": [
+    "Processus styloideus ulnae"
+   ]
+  },
+  {
+   "id": "hand_skeleton",
+   "name": "Knochen der Hand",
+   "parent": "appendicular_skeleton",
+   "etymology": "Altenglisch hand 'Hand'",
+   "function": "Acht Handwurzel-, fünf Mittelhand- und vierzehn Fingerknochen für Griff und feine Kontrolle.",
+   "images": [],
+   "en": "Bones of the hand",
+   "synonyms": [
+    "Ossa manus"
+   ]
+  },
+  {
+   "id": "carpals",
+   "name": "Handwurzelknochen",
+   "parent": "hand_skeleton",
+   "etymology": "Griechisch karpos 'Handgelenk'",
+   "function": "Acht kleine Knochen in zwei Reihen, die das Handgelenk bilden.",
+   "images": [],
+   "en": "Carpal bones",
+   "synonyms": [
+    "Ossa carpi"
+   ]
+  },
+  {
+   "id": "scaphoid",
+   "name": "Kahnbein der Hand",
+   "parent": "carpals",
+   "etymology": "Griechisch skaphe 'Boot'",
+   "function": "Bootförmiger Handwurzelknochen auf der Daumenseite; bricht am häufigsten und neigt zum Absterben durch Durchblutungsmangel.",
+   "images": [],
+   "en": "Scaphoid",
+   "synonyms": [
+    "Os scaphoideum"
+   ]
+  },
+  {
+   "id": "lunate",
+   "name": "Mondbein",
+   "parent": "carpals",
+   "etymology": "Lateinisch luna 'Mond'",
+   "function": "Halbmondförmiger Handwurzelknochen, der mit der Speiche ein Gelenk bildet; renkt am häufigsten aus.",
+   "images": [],
+   "en": "Lunate",
+   "synonyms": [
+    "Os lunatum"
+   ]
+  },
+  {
+   "id": "triquetrum",
+   "name": "Dreiecksbein",
+   "parent": "carpals",
+   "etymology": "Lateinisch triquetrus 'dreieckig'",
+   "function": "Pyramidenförmiger Handwurzelknochen auf der Kleinfingerseite.",
+   "images": [],
+   "en": "Triquetrum",
+   "synonyms": [
+    "Os triquetrum"
+   ]
+  },
+  {
+   "id": "pisiform",
+   "name": "Erbsenbein",
+   "parent": "carpals",
+   "etymology": "Lateinisch pisum 'Erbse'",
+   "function": "Kleines rundes Sesambein in der Sehne des Flexor carpi ulnaris.",
+   "images": [],
+   "en": "Pisiform",
+   "synonyms": [
+    "Os pisiforme"
+   ]
+  },
+  {
+   "id": "trapezium",
+   "name": "Großes Vieleckbein",
+   "parent": "carpals",
+   "etymology": "Griechisch trapezion 'Tischchen'",
+   "function": "Handwurzelknochen der fingernahen Reihe, der mit dem Daumenmittelhandknochen das Sattelgelenk bildet.",
+   "images": [],
+   "en": "Trapezium",
+   "synonyms": [
+    "Os trapezium"
+   ]
+  },
+  {
+   "id": "trapezoid",
+   "name": "Kleines Vieleckbein",
+   "parent": "carpals",
+   "etymology": "Griechisch trapezion 'Tischchen' + eidos 'Form'",
+   "function": "Kleiner keilförmiger Knochen der fingernahen Reihe, der den Zeigefinger stützt.",
+   "images": [],
+   "en": "Trapezoid",
+   "synonyms": [
+    "Os trapezoideum"
+   ]
+  },
+  {
+   "id": "capitate",
+   "name": "Kopfbein",
+   "parent": "carpals",
+   "etymology": "Lateinisch caput 'Kopf'",
+   "function": "Größter Handwurzelknochen, in der Mitte; sein rundes Ende passt in Kahn- und Mondbein.",
+   "images": [],
+   "en": "Capitate",
+   "synonyms": [
+    "Os capitatum"
+   ]
+  },
+  {
+   "id": "hamate",
+   "name": "Hakenbein",
+   "parent": "carpals",
+   "etymology": "Lateinisch hamus 'Haken'",
+   "function": "Keilförmiger Handwurzelknochen mit einem Hamulus, der Nervus ulnaris und Beugesehnen schützt.",
+   "images": [],
+   "en": "Hamate",
+   "synonyms": [
+    "Os hamatum"
+   ]
+  },
+  {
+   "id": "metacarpals",
+   "name": "Mittelhandknochen",
+   "parent": "hand_skeleton",
+   "etymology": "Griechisch meta 'jenseits' + karpos 'Handgelenk'",
+   "function": "Fünf lange Knochen der Handfläche, vom Daumen aus I bis V nummeriert.",
+   "images": [],
+   "en": "Metacarpals",
+   "synonyms": [
+    "Ossa metacarpi"
+   ]
+  },
+  {
+   "id": "hand_phalanges",
+   "name": "Fingerknochen",
+   "parent": "hand_skeleton",
+   "etymology": "Griechisch phalanx 'Reihe von Soldaten'",
+   "function": "Vierzehn Glieder: Grund-, Mittel- und Endglied an jedem Finger, nur zwei am Daumen.",
+   "images": [],
+   "en": "Phalanges of the hand",
+   "synonyms": [
+    "Phalangen der Hand"
+   ]
+  },
+  {
+   "id": "pelvic_girdle",
+   "name": "Beckengürtel",
+   "parent": "appendicular_skeleton",
+   "etymology": "Lateinisch pelvis 'Becken' + altenglisch gyrdel 'Gürtel'",
+   "function": "Die beiden Hüftbeine, hinten mit dem Kreuzbein und vorn an der Schambeinfuge verbunden; überträgt das Körpergewicht auf die Beine und birgt Beckenorgane.",
+   "images": [],
+   "en": "Pelvic girdle",
+   "synonyms": [
+    "Cingulum pelvicum"
+   ]
+  },
+  {
+   "id": "hip_bone",
+   "name": "Hüftbein",
+   "parent": "pelvic_girdle",
+   "etymology": "Lateinisch os coxae 'Hüftknochen'",
+   "function": "Großer unregelmäßiger Knochen aus Darm-, Sitz- und Schambein, die in der Jugend in der Hüftpfanne verschmelzen.",
+   "images": [],
+   "en": "Hip bone (os coxae)",
+   "synonyms": [
+    "Os coxae"
+   ]
+  },
+  {
+   "id": "ilium",
+   "name": "Darmbein",
+   "parent": "hip_bone",
+   "etymology": "Lateinisch ilium 'Flanke'",
+   "function": "Breiter oberer Flügel des Hüftbeins, der am Kreuzbein ruht und das Rumpfgewicht trägt.",
+   "images": [],
+   "en": "Ilium",
+   "synonyms": [
+    "Os ilium"
+   ]
+  },
+  {
+   "id": "iliac_crest",
+   "name": "Darmbeinkamm",
+   "parent": "ilium",
+   "etymology": "Lateinisch crista 'Kamm'",
+   "function": "Dicker oberer Rand; ein in Höhe von L4 tastbarer Merkpunkt und häufiger Ort der Knochenmarkentnahme.",
+   "images": [],
+   "en": "Iliac crest",
+   "synonyms": [
+    "Crista iliaca",
+    "Beckenkamm"
+   ]
+  },
+  {
+   "id": "asis",
+   "name": "Vorderer oberer Darmbeinstachel",
+   "parent": "ilium",
+   "etymology": "Lateinisch spina 'Dorn'",
+   "function": "Vorderes Ende des Darmbeinkamms; Ansatz von Leistenband und Sartorius.",
+   "images": [],
+   "en": "Anterior superior iliac spine",
+   "synonyms": [
+    "Spina iliaca anterior superior"
+   ]
+  },
+  {
+   "id": "aiis",
+   "name": "Vorderer unterer Darmbeinstachel",
+   "parent": "ilium",
+   "etymology": "Lateinisch spina 'Dorn'",
+   "function": "Vorsprung etwas tiefer am Vorderrand; Ursprung des geraden Kopfes des Rectus femoris.",
+   "images": [],
+   "en": "Anterior inferior iliac spine",
+   "synonyms": [
+    "Spina iliaca anterior inferior"
+   ]
+  },
+  {
+   "id": "psis",
+   "name": "Hinterer oberer Darmbeinstachel",
+   "parent": "ilium",
+   "etymology": "Lateinisch spina 'Dorn'",
+   "function": "Hinteres Ende des Darmbeinkamms, erkennbar am Grübchen über dem Gesäß.",
+   "images": [],
+   "en": "Posterior superior iliac spine",
+   "synonyms": [
+    "Spina iliaca posterior superior"
+   ]
+  },
+  {
+   "id": "iliac_fossa",
+   "name": "Darmbeingrube",
+   "parent": "ilium",
+   "etymology": "Lateinisch fossa 'Graben'",
+   "function": "Glatte Mulde innen am Flügel, vom Musculus iliacus bedeckt.",
+   "images": [],
+   "en": "Iliac fossa",
+   "synonyms": [
+    "Fossa iliaca"
+   ]
+  },
+  {
+   "id": "auricular_surface",
+   "name": "Ohrförmige Gelenkfläche des Darmbeins",
+   "parent": "ilium",
+   "etymology": "Lateinisch auricula 'Öhrchen'",
+   "function": "Bildet mit dem Kreuzbein das Iliosakralgelenk.",
+   "images": [],
+   "en": "Auricular surface",
+   "synonyms": [
+    "Facies auricularis"
+   ]
+  },
+  {
+   "id": "greater_sciatic_notch",
+   "name": "Großer Sitzbeineinschnitt",
+   "parent": "ilium",
+   "etymology": "Griechisch ischiadikos 'der Hüfte'",
+   "function": "Große Einbuchtung hinten am Darmbein; bildet mit Bändern das Loch für Ischiasnerv und Piriformis.",
+   "images": [],
+   "en": "Greater sciatic notch",
+   "synonyms": [
+    "Incisura ischiadica major"
+   ]
+  },
+  {
+   "id": "ischium",
+   "name": "Sitzbein",
+   "parent": "hip_bone",
+   "etymology": "Griechisch ischion 'Hüftgelenk'",
+   "function": "Unterer hinterer Teil des Hüftbeins; darauf sitzen wir.",
+   "images": [],
+   "en": "Ischium",
+   "synonyms": [
+    "Os ischii"
+   ]
+  },
+  {
+   "id": "ischial_tuberosity",
+   "name": "Sitzbeinhöcker",
+   "parent": "ischium",
+   "etymology": "Lateinisch tuberositas 'Schwellung'",
+   "function": "Raue Verdickung, die beim Sitzen das Gewicht trägt; Ursprung der hinteren Oberschenkelmuskeln.",
+   "images": [],
+   "en": "Ischial tuberosity",
+   "synonyms": [
+    "Tuber ischiadicum"
+   ]
+  },
+  {
+   "id": "ischial_spine",
+   "name": "Sitzbeinstachel",
+   "parent": "ischium",
+   "etymology": "Lateinisch spina 'Dorn'",
+   "function": "Spitzer Vorsprung, der großen und kleinen Einschnitt trennt.",
+   "images": [],
+   "en": "Ischial spine",
+   "synonyms": [
+    "Spina ischiadica"
+   ]
+  },
+  {
+   "id": "ischial_ramus",
+   "name": "Sitzbeinast",
+   "parent": "ischium",
+   "etymology": "Lateinisch ramus 'Ast'",
+   "function": "Knochenspange, die das Sitzbein mit dem unteren Schambeinast verbindet.",
+   "images": [],
+   "en": "Ischial ramus",
+   "synonyms": [
+    "Ramus ossis ischii"
+   ]
+  },
+  {
+   "id": "pubis",
+   "name": "Schambein",
+   "parent": "hip_bone",
+   "etymology": "Lateinisch pubes 'erwachsen, Leiste'",
+   "function": "Vorderer unterer Teil des Hüftbeins; beide treffen sich an der Symphyse.",
+   "images": [],
+   "en": "Pubis",
+   "synonyms": [
+    "Os pubis"
+   ]
+  },
+  {
+   "id": "superior_pubic_ramus",
+   "name": "Oberer Schambeinast",
+   "parent": "pubis",
+   "etymology": "Lateinisch ramus 'Ast'",
+   "function": "Ast von der Hüftpfanne zur Symphyse, der den Pecten ossis pubis trägt.",
+   "images": [],
+   "en": "Superior pubic ramus",
+   "synonyms": [
+    "Ramus superior ossis pubis"
+   ]
+  },
+  {
+   "id": "inferior_pubic_ramus",
+   "name": "Unterer Schambeinast",
+   "parent": "pubis",
+   "etymology": "Lateinisch ramus 'Ast'",
+   "function": "Ast nach unten und hinten, der sich mit dem Sitzbeinast verbindet und den Schambogen begrenzt.",
+   "images": [],
+   "en": "Inferior pubic ramus",
+   "synonyms": [
+    "Ramus inferior ossis pubis"
+   ]
+  },
+  {
+   "id": "pubic_tubercle",
+   "name": "Schambeinhöcker",
+   "parent": "pubis",
+   "etymology": "Lateinisch tuberculum 'kleine Schwellung'",
+   "function": "Kleiner Knoten auf dem Schambeinkamm; Ansatz des Leistenbands.",
+   "images": [],
+   "en": "Pubic tubercle",
+   "synonyms": [
+    "Tuberculum pubicum"
+   ]
+  },
+  {
+   "id": "acetabulum",
+   "name": "Hüftpfanne",
+   "parent": "hip_bone",
+   "etymology": "Lateinisch acetabulum 'Essigbecher'",
+   "function": "Tiefer Becher außen am Hüftbein aus Darm-, Sitz- und Schambein; nimmt den Oberschenkelkopf auf.",
+   "images": [],
+   "en": "Acetabulum",
+   "synonyms": [
+    "Acetabulum"
+   ]
+  },
+  {
+   "id": "obturator_foramen",
+   "name": "Hüftbeinloch",
+   "parent": "hip_bone",
+   "etymology": "Lateinisch obturare 'versperren'",
+   "function": "Große Öffnung zwischen Sitz- und Schambein, fast ganz von einer Membran verschlossen; Nervus obturatorius und Gefäße ziehen durch eine kleine Lücke.",
+   "images": [],
+   "en": "Obturator foramen",
+   "synonyms": [
+    "Foramen obturatum"
+   ]
+  },
+  {
+   "id": "pelvis",
+   "name": "Becken",
+   "parent": "pelvic_girdle",
+   "etymology": "Lateinisch pelvis 'Becken'",
+   "function": "Knöcherner Ring aus zwei Hüftbeinen, Kreuzbein und Steißbein; bei Frauen für die Geburt weiter und flacher.",
+   "images": [],
+   "en": "Pelvis",
+   "synonyms": [
+    "Pelvis"
+   ]
+  },
+  {
+   "id": "false_pelvis",
+   "name": "Großes Becken",
+   "parent": "pelvis",
+   "etymology": "Lateinisch pelvis 'Becken'",
+   "function": "Teil über der Grenzlinie; stützt die Bauchorgane.",
+   "images": [],
+   "en": "False (greater) pelvis",
+   "synonyms": [
+    "Pelvis major"
+   ]
+  },
+  {
+   "id": "true_pelvis",
+   "name": "Kleines Becken",
+   "parent": "pelvis",
+   "etymology": "Lateinisch pelvis 'Becken'",
+   "function": "Teil unter der Grenzlinie; der knöcherne Geburtskanal mit Blase, Mastdarm und Geschlechtsorganen.",
+   "images": [],
+   "en": "True (lesser) pelvis",
+   "synonyms": [
+    "Pelvis minor"
+   ]
+  },
+  {
+   "id": "pelvic_inlet",
+   "name": "Beckeneingang",
+   "parent": "pelvis",
+   "etymology": "Englisch inlet 'Eingang' + lateinisch pelvis 'Becken'",
+   "function": "Obere Öffnung, begrenzt von Promontorium, Linea arcuata und Schambeinkamm.",
+   "images": [],
+   "en": "Pelvic inlet (brim)",
+   "synonyms": [
+    "Apertura pelvis superior"
+   ]
+  },
+  {
+   "id": "pelvic_outlet",
+   "name": "Beckenausgang",
+   "parent": "pelvis",
+   "etymology": "Lateinisch pelvis 'Becken'",
+   "function": "Untere Öffnung, begrenzt von Steißbein, Sitzbeinhöckern und Schambogen.",
+   "images": [],
+   "en": "Pelvic outlet",
+   "synonyms": [
+    "Apertura pelvis inferior"
+   ]
+  },
+  {
+   "id": "femur",
+   "name": "Oberschenkelknochen",
+   "parent": "appendicular_skeleton",
+   "etymology": "Lateinisch femur 'Oberschenkel'",
+   "function": "Längster, schwerster und stärkster Knochen des Körpers; überträgt das Gewicht von der Hüfte zum Knie.",
+   "images": [],
+   "en": "Femur",
+   "synonyms": [
+    "Femur"
+   ]
+  },
+  {
+   "id": "femoral_head",
+   "name": "Oberschenkelkopf",
+   "parent": "femur",
+   "etymology": "Altenglisch heafod 'Kopf'",
+   "function": "Kugelförmiges oberes Ende, das in die Hüftpfanne passt; größtenteils von Gelenkknorpel bedeckt.",
+   "images": [],
+   "en": "Head of the femur",
+   "synonyms": [
+    "Caput femoris"
+   ]
+  },
+  {
+   "id": "fovea_capitis",
+   "name": "Fovea capitis femoris",
+   "parent": "femur",
+   "etymology": "Lateinisch fovea 'Grübchen' + caput 'Kopf'",
+   "function": "Kleine Grube am Oberschenkelkopf, an der das Kopfband ansetzt.",
+   "images": [],
+   "en": "Fovea capitis"
+  },
+  {
+   "id": "femoral_neck",
+   "name": "Schenkelhals",
+   "parent": "femur",
+   "etymology": "Lateinisch collum 'Hals'",
+   "function": "Schmaler Teil, der Kopf und Schaft im Winkel von etwa 125 Grad verbindet; übliche Bruchstelle bei älteren Menschen.",
+   "images": [],
+   "en": "Neck of the femur",
+   "synonyms": [
+    "Collum femoris"
+   ]
+  },
+  {
+   "id": "greater_trochanter",
+   "name": "Großer Rollhügel",
+   "parent": "femur",
+   "etymology": "Griechisch trochanter 'Läufer'",
+   "function": "Großer seitlicher Höcker am oberen Oberschenkelknochen; Ansatz von Gluteus medius und minimus und den kurzen Außenrotatoren.",
+   "images": [],
+   "en": "Greater trochanter",
+   "synonyms": [
+    "Trochanter major"
+   ]
+  },
+  {
+   "id": "lesser_trochanter",
+   "name": "Kleiner Rollhügel",
+   "parent": "femur",
+   "etymology": "Griechisch trochanter 'Läufer'",
+   "function": "Kleinerer Höcker hinten innen am oberen Oberschenkelknochen; Ansatz des Iliopsoas.",
+   "images": [],
+   "en": "Lesser trochanter",
+   "synonyms": [
+    "Trochanter minor"
+   ]
+  },
+  {
+   "id": "intertrochanteric_line",
+   "name": "Linea und Crista intertrochanterica",
+   "parent": "femur",
+   "etymology": "Griechisch trochanter 'Läufer' + lateinisch inter 'zwischen'",
+   "function": "Leisten, die die beiden Rollhügel vorn (Linea) und hinten (Crista) verbinden.",
+   "images": [],
+   "en": "Intertrochanteric line and crest"
+  },
+  {
+   "id": "linea_aspera",
+   "name": "Linea aspera",
+   "parent": "femur",
+   "etymology": "Lateinisch linea 'Linie' + asper 'rau'",
+   "function": "Raue Leiste hinten am Schaft, an der viele Oberschenkelmuskeln ansetzen.",
+   "images": [],
+   "en": "Linea aspera"
+  },
+  {
+   "id": "gluteal_tuberosity",
+   "name": "Gesäßmuskelrauigkeit",
+   "parent": "femur",
+   "etymology": "Griechisch gloutos 'Gesäß'",
+   "function": "Raue Stelle oben hinten am Schaft für den Gluteus maximus.",
+   "images": [],
+   "en": "Gluteal tuberosity",
+   "synonyms": [
+    "Tuberositas glutea"
+   ]
+  },
+  {
+   "id": "femoral_condyles",
+   "name": "Oberschenkelkondylen",
+   "parent": "femur",
+   "etymology": "Griechisch kondylos 'Knöchel'",
+   "function": "Zwei runde Knorren am unteren Ende, die im Knie mit dem Schienbein ein Gelenk bilden.",
+   "images": [],
+   "en": "Femoral condyles",
+   "synonyms": [
+    "Condyli femoris"
+   ]
+  },
+  {
+   "id": "medial_femoral_condyle",
+   "name": "Innerer Oberschenkelkondylus",
+   "parent": "femoral_condyles",
+   "etymology": "Lateinisch medialis 'mittlerer'",
+   "function": "Dem anderen Knie zugewandt; etwas länger als sein äußeres Gegenstück.",
+   "images": [],
+   "en": "Medial femoral condyle",
+   "synonyms": [
+    "Condylus medialis femoris"
+   ]
+  },
+  {
+   "id": "lateral_femoral_condyle",
+   "name": "Äußerer Oberschenkelkondylus",
+   "parent": "femoral_condyles",
+   "etymology": "Lateinisch lateralis 'der Seite'",
+   "function": "Breiter und vorn stärker vorspringend; hält die Kniescheibe davon ab, nach außen zu gleiten.",
+   "images": [],
+   "en": "Lateral femoral condyle",
+   "synonyms": [
+    "Condylus lateralis femoris"
+   ]
+  },
+  {
+   "id": "femoral_epicondyles",
+   "name": "Oberschenkelepikondylen",
+   "parent": "femur",
+   "etymology": "Griechisch epi 'auf' + kondylos 'Knöchel'",
+   "function": "Höcker über jedem Kondylus, an denen die Seitenbänder des Knies ansetzen.",
+   "images": [],
+   "en": "Femoral epicondyles",
+   "synonyms": [
+    "Epicondyli femoris"
+   ]
+  },
+  {
+   "id": "adductor_tubercle",
+   "name": "Adduktorenhöcker",
+   "parent": "femur",
+   "etymology": "Lateinisch adducere 'herbeibringen'",
+   "function": "Kleiner Vorsprung über dem inneren Epikondylus; Ansatz des Adductor magnus.",
+   "images": [],
+   "en": "Adductor tubercle",
+   "synonyms": [
+    "Tuberculum adductorium"
+   ]
+  },
+  {
+   "id": "intercondylar_fossa",
+   "name": "Kreuzbandgrube",
+   "parent": "femur",
+   "etymology": "Lateinisch inter 'zwischen'",
+   "function": "Kerbe hinten zwischen den Kondylen; dort setzen die gekreuzten Bänder an.",
+   "images": [],
+   "en": "Intercondylar fossa",
+   "synonyms": [
+    "Fossa intercondylaris"
+   ]
+  },
+  {
+   "id": "patellar_surface",
+   "name": "Kniescheibengleitfläche",
+   "parent": "femur",
+   "etymology": "Lateinisch patella 'kleine Schale'",
+   "function": "Glatte Rinne vorn am unteren Oberschenkelknochen, in der die Patella läuft.",
+   "images": [],
+   "en": "Patellar surface",
+   "synonyms": [
+    "Facies patellaris"
+   ]
+  },
+  {
+   "id": "patella",
+   "name": "Kniescheibe",
+   "parent": "appendicular_skeleton",
+   "etymology": "Lateinisch patella 'kleine Schale, Kniescheibe'",
+   "function": "Größtes Sesambein, in die Quadrizepssehne eingebettet; vergrößert die Hebelkraft des Quadrizeps und schützt das Knie vorn.",
+   "images": [],
+   "en": "Patella",
+   "synonyms": [
+    "Patella"
+   ]
+  },
+  {
+   "id": "tibia",
+   "name": "Schienbein",
+   "parent": "appendicular_skeleton",
+   "etymology": "Lateinisch tibia 'Schienbein, Flöte'",
+   "function": "Der hauptsächlich tragende Knochen des Unterschenkels.",
+   "images": [],
+   "en": "Tibia",
+   "synonyms": [
+    "Tibia"
+   ]
+  },
+  {
+   "id": "tibial_plateau",
+   "name": "Schienbeinplateau",
+   "parent": "tibia",
+   "etymology": "Französisch plateau 'flache Oberfläche'",
+   "function": "Flaches oberes Ende mit innerem und äußerem Kondylus, die mit dem Oberschenkelknochen ein Gelenk bilden und die Menisken tragen.",
+   "images": [],
+   "en": "Tibial plateau",
+   "synonyms": [
+    "Tibiaplateau"
+   ]
+  },
+  {
+   "id": "intercondylar_eminence",
+   "name": "Eminentia intercondylaris",
+   "parent": "tibia",
+   "etymology": "Lateinisch eminentia 'vorspringender Teil'",
+   "function": "Erhobene Leiste zwischen den Schienbeinkondylen, an der die Kreuzbänder ansetzen.",
+   "images": [],
+   "en": "Intercondylar eminence"
+  },
+  {
+   "id": "tibial_tuberosity",
+   "name": "Schienbeinrauigkeit",
+   "parent": "tibia",
+   "etymology": "Lateinisch tuberositas 'Schwellung'",
+   "function": "Höcker oben vorn am Schienbein, an dem das Kniescheibenband ansetzt.",
+   "images": [],
+   "en": "Tibial tuberosity",
+   "synonyms": [
+    "Tuberositas tibiae"
+   ]
+  },
+  {
+   "id": "anterior_border_tibia",
+   "name": "Schienbeinkante",
+   "parent": "tibia",
+   "etymology": "Lateinisch anterior 'vorn'",
+   "function": "Scharfer vorderer Rand, nur von Haut bedeckt.",
+   "images": [],
+   "en": "Anterior border of the tibia",
+   "synonyms": [
+    "Margo anterior tibiae"
+   ]
+  },
+  {
+   "id": "medial_malleolus",
+   "name": "Innenknöchel",
+   "parent": "tibia",
+   "etymology": "Lateinisch malleolus 'Hämmerchen'",
+   "function": "Innerer Vorsprung am Sprunggelenk, vom unteren Ende des Schienbeins gebildet.",
+   "images": [],
+   "en": "Medial malleolus",
+   "synonyms": [
+    "Malleolus medialis"
+   ]
+  },
+  {
+   "id": "fibula",
+   "name": "Wadenbein",
+   "parent": "appendicular_skeleton",
+   "etymology": "Lateinisch fibula 'Spange, Nadel'",
+   "function": "Schlanker äußerer Knochen des Unterschenkels; trägt wenig Gewicht, gibt aber Muskeln Ansatz und stabilisiert das Sprunggelenk.",
+   "images": [],
+   "en": "Fibula",
+   "synonyms": [
+    "Fibula"
+   ]
+  },
+  {
+   "id": "fibular_head",
+   "name": "Wadenbeinkopf",
+   "parent": "fibula",
+   "etymology": "Altenglisch heafod 'Kopf'",
+   "function": "Oberes Ende, unterhalb des Knies mit dem Schienbein verbunden; um seinen Hals windet sich der Nervus fibularis communis.",
+   "images": [],
+   "en": "Head of the fibula",
+   "synonyms": [
+    "Caput fibulae"
+   ]
+  },
+  {
+   "id": "lateral_malleolus",
+   "name": "Außenknöchel",
+   "parent": "fibula",
+   "etymology": "Lateinisch malleolus 'Hämmerchen'",
+   "function": "Äußerer Vorsprung am Sprunggelenk, vom unteren Ende des Wadenbeins gebildet.",
+   "images": [],
+   "en": "Lateral malleolus",
+   "synonyms": [
+    "Malleolus lateralis"
+   ]
+  },
+  {
+   "id": "foot_skeleton",
+   "name": "Knochen des Fußes",
+   "parent": "appendicular_skeleton",
+   "etymology": "Altenglisch fot 'Fuß'",
+   "function": "Sieben Fußwurzel-, fünf Mittelfuß- und vierzehn Zehenknochen, die das Gewicht tragen, Stöße dämpfen und beim Gehen abstoßen.",
+   "images": [],
+   "en": "Bones of the foot",
+   "synonyms": [
+    "Ossa pedis"
+   ]
+  },
+  {
+   "id": "tarsals",
+   "name": "Fußwurzelknochen",
+   "parent": "foot_skeleton",
+   "etymology": "Griechisch tarsos 'Fußsohle'",
+   "function": "Sieben Knochen von Rück- und Mittelfuß.",
+   "images": [],
+   "en": "Tarsal bones",
+   "synonyms": [
+    "Ossa tarsi"
+   ]
+  },
+  {
+   "id": "talus",
+   "name": "Sprungbein",
+   "parent": "tarsals",
+   "etymology": "Lateinisch talus 'Sprungbein'",
+   "function": "Schlussstein des Sprunggelenks: sitzt auf dem Fersenbein zwischen den Knöcheln und gibt das Körpergewicht an den Fuß weiter.",
+   "images": [],
+   "en": "Talus",
+   "synonyms": [
+    "Talus"
+   ]
+  },
+  {
+   "id": "calcaneus",
+   "name": "Fersenbein",
+   "parent": "tarsals",
+   "etymology": "Lateinisch calcaneum 'Ferse'",
+   "function": "Größter Fußwurzelknochen und Ansatz der Achillessehne.",
+   "images": [],
+   "en": "Calcaneus",
+   "synonyms": [
+    "Calcaneus"
+   ]
+  },
+  {
+   "id": "navicular",
+   "name": "Kahnbein des Fußes",
+   "parent": "tarsals",
+   "etymology": "Lateinisch navicula 'Schiffchen'",
+   "function": "Bootförmiger Knochen an der Innenseite, zwischen Sprungbein und Keilbeinen.",
+   "images": [],
+   "en": "Navicular",
+   "synonyms": [
+    "Os naviculare"
+   ]
+  },
+  {
+   "id": "cuboid",
+   "name": "Würfelbein",
+   "parent": "tarsals",
+   "etymology": "Griechisch kybos 'Würfel'",
+   "function": "Knochen an der Außenseite des Fußes; verbindet das Fersenbein mit dem 4. und 5. Mittelfußknochen.",
+   "images": [],
+   "en": "Cuboid",
+   "synonyms": [
+    "Os cuboideum"
+   ]
+  },
+  {
+   "id": "cuneiforms",
+   "name": "Keilbeine des Fußes",
+   "parent": "tarsals",
+   "etymology": "Lateinisch cuneus 'Keil'",
+   "function": "Inneres, mittleres und äußeres; verbinden das Kahnbein mit den ersten drei Mittelfußknochen.",
+   "images": [],
+   "en": "Cuneiform bones",
+   "synonyms": [
+    "Ossa cuneiformia"
+   ]
+  },
+  {
+   "id": "metatarsals",
+   "name": "Mittelfußknochen",
+   "parent": "foot_skeleton",
+   "etymology": "Griechisch meta 'jenseits' + tarsos 'Fußsohle'",
+   "function": "Fünf lange Knochen des Vorfußes, von der Großzehe aus I bis V nummeriert; der erste ist der kräftigste.",
+   "images": [],
+   "en": "Metatarsals",
+   "synonyms": [
+    "Ossa metatarsi"
+   ]
+  },
+  {
+   "id": "foot_phalanges",
+   "name": "Zehenknochen",
+   "parent": "foot_skeleton",
+   "etymology": "Griechisch phalanx 'Reihe von Soldaten'",
+   "function": "Vierzehn Glieder: drei an jeder Zehe, außer der Großzehe mit zwei.",
+   "images": [],
+   "en": "Phalanges of the foot",
+   "synonyms": [
+    "Phalangen des Fußes"
+   ]
+  },
+  {
+   "id": "foot_arches",
+   "name": "Fußgewölbe",
+   "parent": "foot_skeleton",
+   "etymology": "Lateinisch arcus 'Bogen'",
+   "function": "Inneres und äußeres Längsgewölbe und das Quergewölbe; verteilen die Last und wirken als Federn, gehalten durch Knochenform, Bänder und Muskeln.",
+   "images": [],
+   "en": "Arches of the foot",
+   "synonyms": [
+    "Arcus pedis"
+   ]
+  },
+  {
+   "id": "joint_classes",
+   "name": "Gelenkklassen",
+   "parent": "joints",
+   "etymology": "Lateinisch junctura 'Verbinden'",
+   "function": "Gelenke werden nach dem verbindenden Gewebe eingeteilt: faserig, knorpelig oder synovial; das sagt auch voraus, wie beweglich sie sind.",
+   "images": [],
+   "en": "Classes of joints"
+  },
+  {
+   "id": "fibrous_joints",
+   "name": "Bandhafte Verbindungen",
+   "parent": "joint_classes",
+   "etymology": "Lateinisch fibra 'Faser'",
+   "function": "Knochen durch dichtes Bindegewebe ohne Gelenkhöhle verbunden; kaum oder keine Bewegung.",
+   "images": [],
+   "en": "Fibrous joints",
+   "synonyms": [
+    "fibröse Gelenke",
+    "Articulationes fibrosae"
+   ]
+  },
+  {
+   "id": "suture_joint",
+   "name": "Knochennaht",
+   "parent": "fibrous_joints",
+   "etymology": "Lateinisch sutura 'Naht'",
+   "function": "Dünne faserige Verbindung zwischen Schädelknochen; unbeweglich (Synarthrose) und später verknöchert.",
+   "images": [],
+   "en": "Suture",
+   "synonyms": [
+    "Sutura"
+   ]
+  },
+  {
+   "id": "syndesmosis",
+   "name": "Syndesmose",
+   "parent": "fibrous_joints",
+   "etymology": "Griechisch syndesmos 'Band'",
+   "function": "Knochen, durch ein Band oder eine Zwischenknochenmembran verbunden, etwa Schien- und Wadenbein; geringe Bewegung.",
+   "images": [],
+   "en": "Syndesmosis"
+  },
+  {
+   "id": "gomphosis",
+   "name": "Gomphose",
+   "parent": "fibrous_joints",
+   "etymology": "Griechisch gomphos 'Bolzen, Nagel'",
+   "function": "Zapfenverbindung eines Zahns in seinem Fach, vom Parodontalband gehalten.",
+   "images": [],
+   "en": "Gomphosis",
+   "synonyms": [
+    "Einzapfung"
+   ]
+  },
+  {
+   "id": "cartilaginous_joints",
+   "name": "Knorpelige Verbindungen",
+   "parent": "joint_classes",
+   "etymology": "Lateinisch cartilago 'Knorpel'",
+   "function": "Knochen durch Knorpel ohne Gelenkhöhle verbunden; begrenzte Bewegung.",
+   "images": [],
+   "en": "Cartilaginous joints",
+   "synonyms": [
+    "Articulationes cartilagineae"
+   ]
+  },
+  {
+   "id": "synchondrosis",
+   "name": "Synchondrose",
+   "parent": "cartilaginous_joints",
+   "etymology": "Griechisch syn 'zusammen' + chondros 'Knorpel'",
+   "function": "Knochen durch hyalinen Knorpel verbunden, zum Beispiel an der Epiphysenfuge und zwischen erster Rippe und Brustbein; meist vorübergehend und unbeweglich.",
+   "images": [],
+   "en": "Synchondrosis"
+  },
+  {
+   "id": "symphysis_joint",
+   "name": "Symphyse",
+   "parent": "cartilaginous_joints",
+   "etymology": "Griechisch symphysis 'Zusammenwachsen'",
+   "function": "Knochen durch ein Faserknorpelpolster verbunden, wie an Schambeinen und Bandscheiben; leicht beweglich (Amphiarthrose).",
+   "images": [],
+   "en": "Symphysis"
+  },
+  {
+   "id": "synovial_joints",
+   "name": "Echte Gelenke",
+   "parent": "joint_classes",
+   "etymology": "Griechisch syn 'mit' + lateinisch ovum 'Ei' (eiweißähnliche Flüssigkeit)",
+   "function": "Frei bewegliche Verbindungen (Diarthrosen) mit flüssigkeitsgefüllter Höhle zwischen Gelenkknorpeln; die meisten Gelenke der Gliedmaßen.",
+   "images": [],
+   "en": "Synovial joints",
+   "synonyms": [
+    "Synovialgelenke"
+   ]
+  },
+  {
+   "id": "synovial_parts",
+   "name": "Teile eines echten Gelenks",
+   "parent": "synovial_joints",
+   "etymology": "Griechisch syn 'zusammen' + lateinisch ovum 'Ei'",
+   "function": "Gelenkknorpel, Kapsel, Synovialmembran und Gelenkflüssigkeit, Bänder und oft Schleimbeutel, Menisken oder Gelenklippen.",
+   "images": [],
+   "en": "Parts of a synovial joint"
+  },
+  {
+   "id": "articular_cartilage",
+   "name": "Gelenkknorpel",
+   "parent": "synovial_parts",
+   "etymology": "Lateinisch articulus 'kleines Gelenk'",
+   "function": "Glatter hyaliner Knorpel, der die Knochenenden bedeckt und Reibung und Stöße verringert.",
+   "images": [],
+   "en": "Articular cartilage",
+   "synonyms": [
+    "Cartilago articularis"
+   ]
+  },
+  {
+   "id": "joint_capsule",
+   "name": "Gelenkkapsel",
+   "parent": "synovial_parts",
+   "etymology": "Lateinisch capsula 'kleiner Kasten'",
+   "function": "Faserige Hülle um das Gelenk mit innerer Synovialmembran; hält das Gelenk zusammen.",
+   "images": [],
+   "en": "Joint capsule",
+   "synonyms": [
+    "Capsula articularis"
+   ]
+  },
+  {
+   "id": "synovial_membrane",
+   "name": "Synovialmembran",
+   "parent": "synovial_parts",
+   "etymology": "Griechisch syn 'mit'",
+   "function": "Innere Auskleidung der Kapsel, die die Gelenkflüssigkeit bildet.",
+   "images": [],
+   "en": "Synovial membrane",
+   "synonyms": [
+    "Gelenkinnenhaut"
+   ]
+  },
+  {
+   "id": "synovial_fluid",
+   "name": "Gelenkflüssigkeit",
+   "parent": "synovial_parts",
+   "etymology": "Lateinisch fluidus 'fließend'",
+   "function": "Schlüpfrige, eiweißähnliche Flüssigkeit, die das Gelenk schmiert und den Knorpel ernährt.",
+   "images": [],
+   "en": "Synovial fluid",
+   "synonyms": [
+    "Synovia",
+    "Gelenkschmiere"
+   ]
+  },
+  {
+   "id": "bursa",
+   "name": "Schleimbeutel",
+   "parent": "synovial_parts",
+   "etymology": "Griechisch byrsa 'Haut, Lederschlauch'",
+   "function": "Flacher flüssigkeitsgefüllter Sack, der Reibung verringert, wo Sehnen, Muskeln oder Haut über Knochen gleiten.",
+   "images": [],
+   "en": "Bursa",
+   "synonyms": [
+    "Bursa synovialis"
+   ]
+  },
+  {
+   "id": "meniscus",
+   "name": "Meniskus",
+   "parent": "synovial_parts",
+   "etymology": "Griechisch meniskos 'kleiner Mond'",
+   "function": "Halbmond aus Faserknorpel im Knie, der das Gelenk vertieft, Stöße dämpft und Last verteilt.",
+   "images": [],
+   "en": "Meniscus"
+  },
+  {
+   "id": "labrum",
+   "name": "Gelenklippe",
+   "parent": "synovial_parts",
+   "etymology": "Lateinisch labrum 'Lippe'",
+   "function": "Rand aus Faserknorpel, der die Pfanne von Schulter- und Hüftgelenk vertieft.",
+   "images": [],
+   "en": "Labrum",
+   "synonyms": [
+    "Labrum"
+   ]
+  },
+  {
+   "id": "synovial_types",
+   "name": "Arten echter Gelenke",
+   "parent": "synovial_joints",
+   "etymology": "Lateinisch typus von griechisch typos 'Abdruck, Typ'",
+   "function": "Sechs Typen nach Form der Flächen und erlaubter Bewegung.",
+   "images": [],
+   "en": "Types of synovial joint",
+   "synonyms": [
+    "Gelenkformen"
+   ]
+  },
+  {
+   "id": "plane_joint",
+   "name": "Ebenes Gelenk",
+   "parent": "synovial_types",
+   "etymology": "Lateinisch planus 'flach'",
+   "function": "Flache Flächen, die übereinander gleiten, wie zwischen Handwurzelknochen oder Gelenkfortsätzen.",
+   "images": [],
+   "en": "Plane (gliding) joint",
+   "synonyms": [
+    "Articulatio plana"
+   ]
+  },
+  {
+   "id": "hinge_joint",
+   "name": "Scharniergelenk",
+   "parent": "synovial_types",
+   "etymology": "Mittelenglisch henge 'Türangel'",
+   "function": "Bewegung nur in einer Ebene (Beugung und Streckung), wie an Ellenbogen und Fingergelenken.",
+   "images": [],
+   "en": "Hinge joint",
+   "synonyms": [
+    "Ginglymus"
+   ]
+  },
+  {
+   "id": "pivot_joint",
+   "name": "Radgelenk",
+   "parent": "synovial_types",
+   "etymology": "Altfranzösisch pivot 'Nadel'",
+   "function": "Ein Zapfen dreht sich in einem Ring, wie zwischen Atlas und Axis.",
+   "images": [],
+   "en": "Pivot joint",
+   "synonyms": [
+    "Zapfengelenk",
+    "Articulatio trochoidea"
+   ]
+  },
+  {
+   "id": "condyloid_joint",
+   "name": "Eigelenk",
+   "parent": "synovial_types",
+   "etymology": "Griechisch kondylos 'Knöchel'",
+   "function": "Ovale Fläche in ovaler Pfanne; Bewegung in zwei Ebenen, wie am Handgelenk.",
+   "images": [],
+   "en": "Condyloid (ellipsoid) joint",
+   "synonyms": [
+    "Ellipsoidgelenk"
+   ]
+  },
+  {
+   "id": "saddle_joint",
+   "name": "Sattelgelenk",
+   "parent": "synovial_types",
+   "etymology": "Altenglisch sadol 'Sattel'",
+   "function": "Zwei konkav-konvex geformte Flächen erlauben Bewegung in zwei Ebenen und Opposition, wie an der Daumenbasis.",
+   "images": [],
+   "en": "Saddle joint",
+   "synonyms": [
+    "Articulatio sellaris"
+   ]
+  },
+  {
+   "id": "ball_and_socket_joint",
+   "name": "Kugelgelenk",
+   "parent": "synovial_types",
+   "etymology": "Altenglisch ball 'Ball'",
+   "function": "Runder Kopf in einem Becher gibt Bewegung in allen Ebenen, wie an Schulter und Hüfte.",
+   "images": [],
+   "en": "Ball-and-socket joint",
+   "synonyms": [
+    "Articulatio spheroidea"
+   ]
+  },
+  {
+   "id": "named_joints",
+   "name": "Benannte Gelenke",
+   "parent": "joints",
+   "etymology": "Lateinisch articulatio 'Gelenk'",
+   "function": "Die Hauptgelenke des Körpers und ihre stützenden Bänder.",
+   "images": [],
+   "en": "Named joints"
+  },
+  {
+   "id": "temporomandibular_joint",
+   "name": "Kiefergelenk",
+   "parent": "named_joints",
+   "etymology": "Lateinisch tempus 'Tempel' + mandibula 'Kiefer'",
+   "function": "Verbindung zwischen Unterkieferkopf und Schläfenbein mit einer Gelenkscheibe; klappt und gleitet beim Öffnen des Mundes.",
+   "images": [],
+   "en": "Temporomandibular joint",
+   "synonyms": [
+    "Articulatio temporomandibularis"
+   ]
+  },
+  {
+   "id": "atlanto_occipital_joint",
+   "name": "Oberes Kopfgelenk",
+   "parent": "named_joints",
+   "etymology": "Atlas + lateinisch occiput 'Hinterkopf'",
+   "function": "Verbindung zwischen Hinterhauptkondylen und Atlas; erlaubt das Nicken.",
+   "images": [],
+   "en": "Atlanto-occipital joint",
+   "synonyms": [
+    "Articulatio atlantooccipitalis"
+   ]
+  },
+  {
+   "id": "atlantoaxial_joint",
+   "name": "Unteres Kopfgelenk",
+   "parent": "named_joints",
+   "etymology": "Atlas + axis 'Achse'",
+   "function": "Drehverbindung zwischen Atlas und Dens der Axis; erlaubt das Kopfdrehen.",
+   "images": [],
+   "en": "Atlantoaxial joint",
+   "synonyms": [
+    "Articulatio atlantoaxialis"
+   ]
+  },
+  {
+   "id": "facet_joints",
+   "name": "Facettengelenke",
+   "parent": "named_joints",
+   "etymology": "Griechisch zygon 'Joch' + apophysis 'Auswuchs'",
+   "function": "Ebene Verbindungen zwischen den Gelenkfortsätzen benachbarter Wirbel; führen und begrenzen die Bewegung der Wirbelsäule.",
+   "images": [],
+   "en": "Facet (zygapophyseal) joints",
+   "synonyms": [
+    "Wirbelbogengelenke",
+    "Zygapophysealgelenke"
+   ]
+  },
+  {
+   "id": "costovertebral_joints",
+   "name": "Rippen-Wirbel-Gelenke",
+   "parent": "named_joints",
+   "etymology": "Lateinisch costa 'Rippe'",
+   "function": "Synoviale Verbindungen zwischen Köpfen und Höckern der Rippen und den Brustwirbeln; erlauben ihre Drehung beim Atmen.",
+   "images": [],
+   "en": "Costovertebral joints",
+   "synonyms": [
+    "Articulationes costovertebrales"
+   ]
+  },
+  {
+   "id": "sternoclavicular_joint",
+   "name": "Inneres Schlüsselbeingelenk",
+   "parent": "named_joints",
+   "etymology": "Griechisch sternon 'Brust' + lateinisch clavicula 'Schlüsselchen'",
+   "function": "Sattelähnliche Verbindung mit Scheibe zwischen Clavicula und Manubrium; einzige knöcherne Verbindung des Arms zum Rumpf.",
+   "images": [],
+   "en": "Sternoclavicular joint",
+   "synonyms": [
+    "Sternoklavikulargelenk",
+    "SC-Gelenk"
+   ]
+  },
+  {
+   "id": "acromioclavicular_joint",
+   "name": "Schultereckgelenk",
+   "parent": "named_joints",
+   "etymology": "Griechisch akron 'Spitze' + omos 'Schulter' + clavicula 'Schlüsselchen'",
+   "function": "Ebene Verbindung zwischen Acromion und Schlüsselbein; lässt das Schulterblatt drehen; bei Stürzen oft verletzt.",
+   "images": [],
+   "en": "Acromioclavicular joint",
+   "synonyms": [
+    "Akromioklavikulargelenk",
+    "AC-Gelenk"
+   ]
+  },
+  {
+   "id": "glenohumeral_joint",
+   "name": "Schultergelenk",
+   "parent": "named_joints",
+   "etymology": "Griechisch glene 'Gelenkpfanne' + lateinisch humerus 'Oberarm, Schulter'",
+   "function": "Kugelige Verbindung zwischen Oberarmkopf und Pfanne des Schulterblatts; beweglichstes und am häufigsten ausgerenktes Gelenk.",
+   "images": [],
+   "en": "Glenohumeral (shoulder) joint",
+   "synonyms": [
+    "Glenohumeralgelenk",
+    "Articulatio humeri"
+   ]
+  },
+  {
+   "id": "elbow_joint",
+   "name": "Ellenbogengelenk",
+   "parent": "named_joints",
+   "etymology": "Altenglisch elnboga 'Armbeuge'",
+   "function": "Scharnier zwischen Oberarmknochen, Elle und Speiche; beugt und streckt den Unterarm.",
+   "images": [],
+   "en": "Elbow joint",
+   "synonyms": [
+    "Articulatio cubiti"
+   ]
+  },
+  {
+   "id": "proximal_radioulnar_joint",
+   "name": "Oberes Speichen-Ellen-Gelenk",
+   "parent": "named_joints",
+   "etymology": "Lateinisch radius 'Speiche' + ulna 'Ellenbogen'",
+   "function": "Hier dreht sich der Speichenkopf im Ring des Ligamentum anulare; Pronation und Supination.",
+   "images": [],
+   "en": "Proximal radioulnar joint",
+   "synonyms": [
+    "proximales Radioulnargelenk"
+   ]
+  },
+  {
+   "id": "distal_radioulnar_joint",
+   "name": "Unteres Speichen-Ellen-Gelenk",
+   "parent": "named_joints",
+   "etymology": "Lateinisch radius 'Speiche' + ulna 'Ellenbogen'",
+   "function": "Drehverbindung am handnahen Ende des Unterarms; der Radius schwingt um den Kopf der Ulna.",
+   "images": [],
+   "en": "Distal radioulnar joint",
+   "synonyms": [
+    "distales Radioulnargelenk"
+   ]
+  },
+  {
+   "id": "wrist_joint",
+   "name": "Handgelenk",
+   "parent": "named_joints",
+   "etymology": "Altenglisch wrist 'Drehgelenk'",
+   "function": "Eiförmige Verbindung zwischen Speiche und Kahn-, Mond- und Dreiecksbein; Beugung, Streckung und seitliches Abknicken.",
+   "images": [],
+   "en": "Wrist (radiocarpal) joint",
+   "synonyms": [
+    "Radiokarpalgelenk"
+   ]
+  },
+  {
+   "id": "first_cmc_joint",
+   "name": "Daumensattelgelenk",
+   "parent": "named_joints",
+   "etymology": "Griechisch karpos 'Handgelenk' + meta 'jenseits'",
+   "function": "Verbindung zwischen großem Vieleckbein und erstem Mittelhandknochen; erlaubt die Opposition.",
+   "images": [],
+   "en": "First carpometacarpal joint",
+   "synonyms": [
+    "Karpometakarpalgelenk I"
+   ]
+  },
+  {
+   "id": "sacroiliac_joint",
+   "name": "Iliosakralgelenk",
+   "parent": "named_joints",
+   "etymology": "Lateinisch sacrum 'heiliger Knochen' + ilium 'Flanke'",
+   "function": "Kräftige, fast unbewegliche Verbindung zwischen Kreuzbein und Darmbein, die das Körpergewicht ans Becken weitergibt.",
+   "images": [],
+   "en": "Sacroiliac joint",
+   "synonyms": [
+    "ISG",
+    "Kreuzbein-Darmbein-Gelenk"
+   ]
+  },
+  {
+   "id": "pubic_symphysis",
+   "name": "Schambeinfuge",
+   "parent": "named_joints",
+   "etymology": "Lateinisch pubes 'erwachsen, Leiste' + griechisch symphysis 'Zusammenwachsen'",
+   "function": "Faserknorpelverbindung vorn zwischen beiden Hüftbeinen; lockert sich in der Schwangerschaft etwas.",
+   "images": [],
+   "en": "Pubic symphysis",
+   "synonyms": [
+    "Symphysis pubica"
+   ]
+  },
+  {
+   "id": "hip_joint",
+   "name": "Hüftgelenk",
+   "parent": "named_joints",
+   "etymology": "Altenglisch hype 'Hüfte'",
+   "function": "Tiefes Kugelgelenk zwischen Oberschenkelkopf und Acetabulum; stabil und doch sehr beweglich, von starken Bändern gehalten.",
+   "images": [],
+   "en": "Hip joint",
+   "synonyms": [
+    "Articulatio coxae"
+   ]
+  },
+  {
+   "id": "knee_joint",
+   "name": "Kniegelenk",
+   "parent": "named_joints",
+   "etymology": "Altenglisch cneow 'Knie'",
+   "function": "Größtes und kompliziertestes Gelenk: abgewandeltes Scharnier zwischen Femur und Tibia, dazu das Patellofemoralgelenk; Beugung, Streckung und etwas Drehung.",
+   "images": [],
+   "en": "Knee joint",
+   "synonyms": [
+    "Articulatio genus"
+   ]
+  },
+  {
+   "id": "acl",
+   "name": "Vorderes Kreuzband",
+   "parent": "knee_joint",
+   "etymology": "Lateinisch cruciatus 'kreuzförmig'",
+   "function": "Zieht von vorn am Schienbein nach hinten zum Oberschenkelknochen; verhindert, dass das Schienbein nach vorn gleitet.",
+   "images": [],
+   "en": "Anterior cruciate ligament",
+   "synonyms": [
+    "Ligamentum cruciatum anterius"
+   ]
+  },
+  {
+   "id": "pcl",
+   "name": "Hinteres Kreuzband",
+   "parent": "knee_joint",
+   "etymology": "Lateinisch cruciatus 'kreuzförmig'",
+   "function": "Zieht von hinten am Schienbein nach vorn zum Oberschenkelknochen; verhindert, dass das Schienbein nach hinten gleitet.",
+   "images": [],
+   "en": "Posterior cruciate ligament",
+   "synonyms": [
+    "Ligamentum cruciatum posterius"
+   ]
+  },
+  {
+   "id": "mcl",
+   "name": "Innenband des Knies",
+   "parent": "knee_joint",
+   "etymology": "Lateinisch collateralis 'Seite an Seite'",
+   "function": "Breites Band, das X-Bein-Kräften (Valgus) widersteht.",
+   "images": [],
+   "en": "Medial collateral ligament",
+   "synonyms": [
+    "Ligamentum collaterale tibiale",
+    "mediales Seitenband"
+   ]
+  },
+  {
+   "id": "lcl",
+   "name": "Außenband des Knies",
+   "parent": "knee_joint",
+   "etymology": "Lateinisch collateralis 'Seite an Seite'",
+   "function": "Strang, der O-Bein-Kräften (Varus) widersteht.",
+   "images": [],
+   "en": "Lateral collateral ligament",
+   "synonyms": [
+    "Ligamentum collaterale fibulare",
+    "laterales Seitenband"
+   ]
+  },
+  {
+   "id": "medial_meniscus",
+   "name": "Innenmeniskus",
+   "parent": "knee_joint",
+   "etymology": "Griechisch meniskos 'kleiner Mond'",
+   "function": "C-förmiger Knorpel auf dem inneren Schienbeinplateau; fest mit dem Seitenband verwachsen und deshalb öfter verletzt.",
+   "images": [],
+   "en": "Medial meniscus",
+   "synonyms": [
+    "Meniscus medialis"
+   ]
+  },
+  {
+   "id": "lateral_meniscus",
+   "name": "Außenmeniskus",
+   "parent": "knee_joint",
+   "etymology": "Griechisch meniskos 'kleiner Mond'",
+   "function": "Fast kreisförmiger Knorpel auf dem äußeren Schienbeinplateau; beweglicher als sein Gegenstück.",
+   "images": [],
+   "en": "Lateral meniscus",
+   "synonyms": [
+    "Meniscus lateralis"
+   ]
+  },
+  {
+   "id": "tibiofibular_joints",
+   "name": "Schienbein-Wadenbein-Verbindungen",
+   "parent": "named_joints",
+   "etymology": "Lateinisch tibia 'Rohr' + fibula 'Spange'",
+   "function": "Oben ein ebenes Gelenk, unten eine Syndesmose; halten die Knöchelgabel zusammen.",
+   "images": [],
+   "en": "Tibiofibular joints",
+   "synonyms": [
+    "Tibiofibulargelenke"
+   ]
+  },
+  {
+   "id": "ankle_joint",
+   "name": "Oberes Sprunggelenk",
+   "parent": "named_joints",
+   "etymology": "Altenglisch ancleow 'Knöchel'",
+   "function": "Scharnier zwischen Schienbein, Wadenbein und Sprungbein; Heben und Senken des Fußes.",
+   "images": [],
+   "en": "Ankle (talocrural) joint",
+   "synonyms": [
+    "Articulatio talocruralis",
+    "OSG"
+   ]
+  },
+  {
+   "id": "deltoid_ligament",
+   "name": "Deltaband",
+   "parent": "ankle_joint",
+   "etymology": "Griechisch delta 'Dreieck'",
+   "function": "Kräftiges dreieckiges Innenband des Sprunggelenks; widersteht dem Auswärtskippen.",
+   "images": [],
+   "en": "Deltoid ligament",
+   "synonyms": [
+    "Ligamentum deltoideum"
+   ]
+  },
+  {
+   "id": "lateral_ankle_ligaments",
+   "name": "Außenbänder des Sprunggelenks",
+   "parent": "ankle_joint",
+   "etymology": "Lateinisch lateralis 'der Seite'",
+   "function": "Ligamentum talofibulare anterius, calcaneofibulare und talofibulare posterius; das vordere reißt beim Umknicken nach innen am häufigsten.",
+   "images": [],
+   "en": "Lateral ankle ligaments"
+  },
+  {
+   "id": "subtalar_joint",
+   "name": "Unteres Sprunggelenk",
+   "parent": "named_joints",
+   "etymology": "Lateinisch sub 'unter' + talus 'Sprungbein'",
+   "function": "Verbindung zwischen Sprungbein und Fersenbein, in der der Fuß nach innen und außen kippt.",
+   "images": [],
+   "en": "Subtalar joint",
+   "synonyms": [
+    "Subtalargelenk",
+    "USG"
+   ]
+  },
+  {
+   "id": "bone_structure",
+   "name": "Aufbau eines Röhrenknochens",
+   "parent": "bone_tissue",
+   "etymology": "Altenglisch ban 'Knochen'",
+   "function": "Schaft (Diaphyse) mit je einem verbreiterten Ende (Epiphyse), von Knochenhaut bedeckt und mit Mark gefüllt.",
+   "images": [],
+   "en": "Structure of a long bone"
+  },
+  {
+   "id": "diaphysis",
+   "name": "Diaphyse",
+   "parent": "bone_structure",
+   "etymology": "Griechisch dia 'durch' + phyein 'wachsen'",
+   "function": "Langer hohler Schaft; ein dickes Rohr aus kompaktem Knochen um die Markhöhle.",
+   "images": [],
+   "en": "Diaphysis",
+   "synonyms": [
+    "Knochenschaft"
+   ]
+  },
+  {
+   "id": "epiphysis",
+   "name": "Epiphyse",
+   "parent": "bone_structure",
+   "etymology": "Griechisch epi 'auf' + physis 'Wachstum'",
+   "function": "Verbreitertes Ende eines langen Knochens, meist schwammig mit dünner kompakter Schale und von Gelenkknorpel bedeckt.",
+   "images": [],
+   "en": "Epiphysis"
+  },
+  {
+   "id": "metaphysis",
+   "name": "Metaphyse",
+   "parent": "bone_structure",
+   "etymology": "Griechisch meta 'jenseits' + physis 'Wachstum'",
+   "function": "Bereich zwischen Schaft und Knochenende, der bei Kindern die Wachstumsfuge enthält.",
+   "images": [],
+   "en": "Metaphysis"
+  },
+  {
+   "id": "epiphyseal_plate",
+   "name": "Epiphysenfuge",
+   "parent": "bone_structure",
+   "etymology": "Griechisch epi 'auf' + physis 'Wachstum'; altfranzösisch plate 'flaches Stück'",
+   "function": "Platte aus hyalinem Knorpel in der Metaphyse, in der der Knochen in die Länge wächst; verknöchert nach der Jugend zur Epiphysenlinie.",
+   "images": [],
+   "en": "Epiphyseal (growth) plate",
+   "synonyms": [
+    "Wachstumsfuge"
+   ]
+  },
+  {
+   "id": "periosteum",
+   "name": "Knochenhaut",
+   "parent": "bone_structure",
+   "etymology": "Griechisch peri 'um herum' + osteon 'Knochen'",
+   "function": "Zähe zweischichtige Haut außen um den Knochen mit Nerven und Gefäßen; verankert Sehnen und liefert Osteoblasten für Wachstum und Reparatur.",
+   "images": [],
+   "en": "Periosteum",
+   "synonyms": [
+    "Periost"
+   ]
+  },
+  {
+   "id": "endosteum",
+   "name": "Endost",
+   "parent": "bone_structure",
+   "etymology": "Griechisch endon 'innerhalb' + osteon 'Knochen'",
+   "function": "Dünne Haut, die die Markhöhle und die Räume des schwammigen Knochens auskleidet.",
+   "images": [],
+   "en": "Endosteum"
+  },
+  {
+   "id": "medullary_cavity",
+   "name": "Markhöhle",
+   "parent": "bone_structure",
+   "etymology": "Lateinisch medulla 'Mark'",
+   "function": "Hohle Mitte des Schafts, die bei Erwachsenen gelbes Mark enthält.",
+   "images": [],
+   "en": "Medullary cavity",
+   "synonyms": [
+    "Cavitas medullaris"
+   ]
+  },
+  {
+   "id": "articular_cartilage_bone",
+   "name": "Gelenkknorpel eines Röhrenknochens",
+   "parent": "bone_structure",
+   "etymology": "Lateinisch articulus 'kleines Gelenk'",
+   "function": "Dünne hyaline Kappe über der Epiphyse, wo sie auf einen anderen Knochen trifft.",
+   "images": [],
+   "en": "Articular cartilage of a long bone"
+  },
+  {
+   "id": "bone_marrow",
+   "name": "Knochenmark",
+   "parent": "bone_structure",
+   "etymology": "Altenglisch mearg 'Mark'",
+   "function": "Weiches Gewebe im Inneren: Rotes bildet Blutzellen, gelbes speichert Fett.",
+   "images": [],
+   "en": "Bone marrow",
+   "synonyms": [
+    "Medulla ossium"
+   ]
+  },
+  {
+   "id": "red_marrow",
+   "name": "Rotes Knochenmark",
+   "parent": "bone_marrow",
+   "etymology": "Altenglisch read 'rot'",
+   "function": "Blutbildendes Gewebe, bei Erwachsenen in Brustbein, Becken, Wirbeln, Rippen, Schädel und den Enden der Röhrenknochen.",
+   "images": [],
+   "en": "Red marrow"
+  },
+  {
+   "id": "yellow_marrow",
+   "name": "Gelbes Knochenmark",
+   "parent": "bone_marrow",
+   "etymology": "Altenglisch geolu 'gelb'",
+   "function": "Fettreiches Gewebe im Schaft der Röhrenknochen; kann nach schwerem Blutverlust wieder blutbildend werden.",
+   "images": [],
+   "en": "Yellow marrow",
+   "synonyms": [
+    "Fettmark"
+   ]
+  },
+  {
+   "id": "bone_histology",
+   "name": "Feinbau des Knochens",
+   "parent": "bone_tissue",
+   "etymology": "Griechisch histos 'Gewebe, Netz'",
+   "function": "Mikroskopischer Aufbau: die beiden Arten von Knochengewebe, ihre Zellen und ihre Matrix.",
+   "images": [],
+   "en": "Bone histology",
+   "synonyms": [
+    "Knochenhistologie"
+   ]
+  },
+  {
+   "id": "compact_bone",
+   "name": "Kompakter Knochen (Kortikalis)",
+   "parent": "bone_histology",
+   "etymology": "Lateinisch compactus 'zusammengefügt'",
+   "function": "Dichte äußere Schicht, etwa 80 % der Skelettmasse; gibt Festigkeit und Schutz.",
+   "images": [],
+   "en": "Compact (cortical) bone",
+   "synonyms": [
+    "Substantia compacta"
+   ]
+  },
+  {
+   "id": "osteon",
+   "name": "Osteon (Havers-System)",
+   "parent": "compact_bone",
+   "etymology": "Griechisch osteon 'Knochen'",
+   "function": "Zylindrische Einheit des kompakten Knochens: konzentrische Lamellen um einen zentralen Kanal.",
+   "images": [],
+   "en": "Osteon (Haversian system)",
+   "synonyms": [
+    "Havers-System"
+   ]
+  },
+  {
+   "id": "haversian_canal",
+   "name": "Havers-Kanal",
+   "parent": "compact_bone",
+   "etymology": "Clopton Havers, englischer Arzt (1657–1702)",
+   "function": "Gang in der Mitte eines Osteons, der Blutgefäße und Nerven führt.",
+   "images": [],
+   "en": "Central (Haversian) canal",
+   "synonyms": [
+    "Zentralkanal des Osteons"
+   ]
+  },
+  {
+   "id": "volkmann_canal",
+   "name": "Volkmann-Kanal",
+   "parent": "compact_bone",
+   "etymology": "Alfred Volkmann, deutscher Physiologe (1801–1877)",
+   "function": "Quer verlaufender Gang, der die Havers-Kanäle mit Knochenhaut und Mark verbindet.",
+   "images": [],
+   "en": "Perforating (Volkmann) canal"
+  },
+  {
+   "id": "lamellae",
+   "name": "Knochenlamellen",
+   "parent": "compact_bone",
+   "etymology": "Lateinisch lamella 'Plättchen'",
+   "function": "Konzentrische Matrixschichten in einem Osteon; die Kollagenfasern benachbarter Schichten laufen zur Festigkeit gegenläufig.",
+   "images": [],
+   "en": "Lamellae"
+  },
+  {
+   "id": "lacunae",
+   "name": "Knochenlakunen",
+   "parent": "compact_bone",
+   "etymology": "Lateinisch lacuna 'Grübchen'",
+   "function": "Winzige Höhlen zwischen den Lamellen, in denen Osteozyten sitzen.",
+   "images": [],
+   "en": "Lacunae"
+  },
+  {
+   "id": "canaliculi",
+   "name": "Knochenkanälchen",
+   "parent": "compact_bone",
+   "etymology": "Lateinisch canaliculus 'kleiner Kanal'",
+   "function": "Haarfeine Gänge, die Lakunen verbinden und Osteozyten Nährstoffe und Signale austauschen lassen.",
+   "images": [],
+   "en": "Canaliculi",
+   "synonyms": [
+    "Canaliculi ossei"
+   ]
+  },
+  {
+   "id": "spongy_bone",
+   "name": "Schwammiger Knochen (Spongiosa)",
+   "parent": "bone_histology",
+   "etymology": "Lateinisch spongia 'Schwamm'",
+   "function": "Gitter aus Knochenbälkchen mit Mark dazwischen; leicht, aber fest, und entlang der Belastungslinien angeordnet.",
+   "images": [],
+   "en": "Spongy (trabecular) bone",
+   "synonyms": [
+    "Substantia spongiosa",
+    "trabekulärer Knochen"
+   ]
+  },
+  {
+   "id": "trabeculae",
+   "name": "Knochenbälkchen",
+   "parent": "spongy_bone",
+   "etymology": "Lateinisch trabecula 'kleiner Balken'",
+   "function": "Dünne Platten und Stäbe der Spongiosa, die sich nach den Linien der mechanischen Belastung ausrichten.",
+   "images": [],
+   "en": "Trabeculae",
+   "synonyms": [
+    "Trabekel"
+   ]
+  },
+  {
+   "id": "bone_cells",
+   "name": "Knochenzellen",
+   "parent": "bone_histology",
+   "etymology": "Lateinisch cellula 'kleiner Raum'",
+   "function": "Osteoprogenitorzellen, Osteoblasten, Osteozyten und Osteoklasten, die gemeinsam Knochen aufbauen, erhalten und abbauen.",
+   "images": [],
+   "en": "Bone cells"
+  },
+  {
+   "id": "osteoprogenitor",
+   "name": "Osteoprogenitorzelle",
+   "parent": "bone_cells",
+   "etymology": "Griechisch osteon 'Knochen' + lateinisch progenitor 'Vorfahr'",
+   "function": "Stammzelle in Knochenhaut, Endost und Mark, die sich teilen und zum Osteoblasten werden kann.",
+   "images": [],
+   "en": "Osteoprogenitor cell"
+  },
+  {
+   "id": "osteoblast",
+   "name": "Osteoblast",
+   "parent": "bone_cells",
+   "etymology": "Griechisch osteon 'Knochen' + blastos 'Keim, Spross'",
+   "function": "Knochenbildende Zelle; gibt Kollagen und Osteoid ab und hilft bei der Mineralisierung.",
+   "images": [],
+   "en": "Osteoblast"
+  },
+  {
+   "id": "osteocyte",
+   "name": "Osteozyt",
+   "parent": "bone_cells",
+   "etymology": "Griechisch osteon 'Knochen' + kytos 'Zelle'",
+   "function": "Reife Knochenzelle in einer Lakune; spürt mechanische Last und hält die Matrix gesund.",
+   "images": [],
+   "en": "Osteocyte"
+  },
+  {
+   "id": "osteoclast",
+   "name": "Osteoklast",
+   "parent": "bone_cells",
+   "etymology": "Griechisch osteon 'Knochen' + klan 'brechen'",
+   "function": "Große vielkernige Zelle aus der Makrophagenlinie, die Knochen mit Säure und Enzymen auflöst; setzt Kalzium frei.",
+   "images": [],
+   "en": "Osteoclast"
+  },
+  {
+   "id": "bone_matrix",
+   "name": "Knochenmatrix",
+   "parent": "bone_histology",
+   "etymology": "Lateinisch matrix 'Gebärmutter, Quelle'",
+   "function": "Material außerhalb der Zellen: etwa 35 % organisch (vor allem Kollagen Typ I und Osteoid) und 65 % Mineral.",
+   "images": [],
+   "en": "Bone matrix"
+  },
+  {
+   "id": "osteoid",
+   "name": "Osteoid",
+   "parent": "bone_matrix",
+   "etymology": "Griechisch osteon 'Knochen' + eidos 'Form'",
+   "function": "Noch nicht mineralisierte organische Matrix aus Osteoblasten, meist Kollagen Typ I; wird durch Verkalkung zu Knochen.",
+   "images": [],
+   "en": "Osteoid"
+  },
+  {
+   "id": "hydroxyapatite",
+   "name": "Hydroxylapatit",
+   "parent": "bone_matrix",
+   "etymology": "Hydroxylgruppe + griechisch apate 'Täuschung' (Apatit wurde leicht mit anderen Mineralen verwechselt)",
+   "function": "Kristallines Kalziumphosphat in der Matrix; gibt dem Knochen Härte und Druckfestigkeit.",
+   "images": [],
+   "en": "Hydroxyapatite",
+   "synonyms": [
+    "Hydroxyapatit"
+   ]
+  },
+  {
+   "id": "bone_shapes",
+   "name": "Einteilung der Knochen nach der Form",
+   "parent": "bone_tissue",
+   "etymology": "Altenglisch ban 'Knochen'",
+   "function": "Lange, kurze, platte, unregelmäßige und Sesambeine.",
+   "images": [],
+   "en": "Bone classification by shape"
+  },
+  {
+   "id": "long_bones",
+   "name": "Lange Knochen",
+   "parent": "bone_shapes",
+   "etymology": "Altenglisch lang 'lang'",
+   "function": "Länger als breit, wie Oberschenkel- und Oberarmknochen; Hebel für Bewegung.",
+   "images": [],
+   "en": "Long bones",
+   "synonyms": [
+    "Röhrenknochen"
+   ]
+  },
+  {
+   "id": "short_bones",
+   "name": "Kurze Knochen",
+   "parent": "bone_shapes",
+   "etymology": "Altenglisch sceort 'kurz'",
+   "function": "Etwa würfelförmig, wie Hand- und Fußwurzelknochen; geben Stabilität und etwas Bewegung.",
+   "images": [],
+   "en": "Short bones",
+   "synonyms": [
+    "Ossa brevia"
+   ]
+  },
+  {
+   "id": "flat_bones",
+   "name": "Platte Knochen",
+   "parent": "bone_shapes",
+   "etymology": "Altenglisch flat 'Ebene'",
+   "function": "Dünn, wie Schädelknochen, Brustbein und Rippen; schützen Organe und geben Muskeln breiten Ansatz.",
+   "images": [],
+   "en": "Flat bones",
+   "synonyms": [
+    "Ossa plana"
+   ]
+  },
+  {
+   "id": "irregular_bones",
+   "name": "Unregelmäßige Knochen",
+   "parent": "bone_shapes",
+   "etymology": "Lateinisch irregularis 'nicht regelmäßig'",
+   "function": "Mit kompliziertem Umriss, wie Wirbel und manche Schädelknochen.",
+   "images": [],
+   "en": "Irregular bones",
+   "synonyms": [
+    "Ossa irregularia"
+   ]
+  },
+  {
+   "id": "sesamoid_bones",
+   "name": "Sesambeine",
+   "parent": "bone_shapes",
+   "etymology": "Griechisch sesamon 'Sesamkorn'",
+   "function": "Kleine Knochen in Sehnen, wie die Kniescheibe; verringern Reibung und verbessern den Hebel.",
+   "images": [],
+   "en": "Sesamoid bones",
+   "synonyms": [
+    "Ossa sesamoidea"
+   ]
+  },
+  {
+   "id": "bone_development",
+   "name": "Entwicklung und Wachstum des Knochens",
+   "parent": "bone_tissue",
+   "etymology": "Altenglisch ban 'Knochen' + lateinisch evolvere 'abrollen'",
+   "function": "Wie Knochen vor der Geburt entsteht, sich in der Kindheit verlängert und lebenslang erneuert wird.",
+   "images": [],
+   "en": "Bone development and growth"
+  },
+  {
+   "id": "intramembranous_ossification",
+   "name": "Desmale Ossifikation",
+   "parent": "bone_development",
+   "etymology": "Lateinisch intra 'innerhalb' + membrana 'dünne Haut'; os 'Knochen' + facere 'machen'",
+   "function": "Knochen entsteht direkt in einer Haut aus embryonalem Bindegewebe; bildet platte Schädelknochen und das Schlüsselbein.",
+   "images": [],
+   "en": "Intramembranous ossification",
+   "synonyms": [
+    "direkte Verknöcherung"
+   ]
+  },
+  {
+   "id": "endochondral_ossification",
+   "name": "Enchondrale Ossifikation",
+   "parent": "bone_development",
+   "etymology": "Griechisch endon 'innerhalb' + chondros 'Knorpel'",
+   "function": "Ein Modell aus hyalinem Knorpel wird durch Knochen ersetzt; bildet den Großteil des Skeletts samt Röhrenknochen.",
+   "images": [],
+   "en": "Endochondral ossification",
+   "synonyms": [
+    "indirekte Verknöcherung"
+   ]
+  },
+  {
+   "id": "primary_ossification",
+   "name": "Primäres Ossifikationszentrum",
+   "parent": "endochondral_ossification",
+   "etymology": "Lateinisch primarius 'erster'",
+   "function": "Stelle in der Schaftmitte, an der die Verknöcherung etwa in der achten Woche vor der Geburt beginnt.",
+   "images": [],
+   "en": "Primary ossification centre"
+  },
+  {
+   "id": "secondary_ossification",
+   "name": "Sekundäres Ossifikationszentrum",
+   "parent": "endochondral_ossification",
+   "etymology": "Lateinisch secundarius 'zweiter'",
+   "function": "Stelle in jeder Epiphyse, an der die Knochenbildung meist nach der Geburt beginnt.",
+   "images": [],
+   "en": "Secondary ossification centre"
+  },
+  {
+   "id": "bone_remodelling",
+   "name": "Knochenumbau",
+   "parent": "bone_development",
+   "etymology": "Lateinisch re 'wieder' + modulus 'Maß'",
+   "function": "Lebenslanger Kreislauf, in dem Osteoklasten alten Knochen entfernen und Osteoblasten ihn ersetzen; etwa 10 % werden jedes Jahr erneuert.",
+   "images": [],
+   "en": "Bone remodelling",
+   "synonyms": [
+    "Knochenremodeling"
+   ]
+  },
+  {
+   "id": "wolffs_law",
+   "name": "Wolff-Gesetz",
+   "parent": "bone_development",
+   "etymology": "Julius Wolff, deutscher Chirurg (1836–1902)",
+   "function": "Knochen passt sich der Last an: Er wird dicker, wo die Belastung hoch ist, und dünner, wo er nicht gebraucht wird.",
+   "images": [],
+   "en": "Wolff's law"
+  },
+  {
+   "id": "fracture_healing",
+   "name": "Knochenbruchheilung",
+   "parent": "bone_development",
+   "etymology": "Lateinisch fractura 'Brechen'",
+   "function": "Stufen, in denen sich ein gebrochener Knochen selbst repariert.",
+   "images": [],
+   "en": "Fracture healing",
+   "synonyms": [
+    "Frakturheilung"
+   ]
+  },
+  {
+   "id": "fracture_haematoma",
+   "name": "Frakturhämatom",
+   "parent": "fracture_healing",
+   "etymology": "Griechisch haima 'Blut' + oma 'Schwellung'",
+   "function": "Bluterguss, der sich in den ersten Tagen am Bruch bildet und Entzündung und Reparatur einleitet.",
+   "images": [],
+   "en": "Fracture haematoma"
+  },
+  {
+   "id": "soft_callus",
+   "name": "Weicher Kallus",
+   "parent": "fracture_healing",
+   "etymology": "Lateinisch callus 'harte Haut'",
+   "function": "Brücke aus Kollagen und Knorpel, die sich binnen weniger Wochen über den Bruch legt.",
+   "images": [],
+   "en": "Soft (fibrocartilaginous) callus",
+   "synonyms": [
+    "Faserknorpelkallus"
+   ]
+  },
+  {
+   "id": "hard_callus",
+   "name": "Harter Kallus",
+   "parent": "fracture_healing",
+   "etymology": "Lateinisch callus 'harte Haut'",
+   "function": "Von Osteoblasten abgelagerter Geflechtknochen, der den weichen Vorgänger über Wochen bis Monate ersetzt.",
+   "images": [],
+   "en": "Hard (bony) callus",
+   "synonyms": [
+    "knöcherner Kallus"
+   ]
+  },
+  {
+   "id": "fracture_remodelling",
+   "name": "Umbau des Kallus",
+   "parent": "fracture_healing",
+   "etymology": "Lateinisch re 'wieder' + modulus 'Maß'",
+   "function": "Letzte Phase, Monate bis Jahre: Geflechtknochen wird durch Lamellenknochen ersetzt, und die alte Form kehrt zurück.",
+   "images": [],
+   "en": "Remodelling of the callus"
+  },
+  {
+   "id": "calcium_homeostasis",
+   "name": "Knochen und Kalziumhaushalt",
+   "parent": "bone_tissue",
+   "etymology": "Lateinisch calx 'Kalk' + griechisch homoios 'ähnlich' + stasis 'stehend'",
+   "function": "Das Skelett enthält etwa 99 % des Kalziums im Körper und gibt es ab oder speichert es, um den Blutspiegel stabil zu halten.",
+   "images": [],
+   "en": "Bone and calcium balance"
+  },
+  {
+   "id": "pth",
+   "name": "Parathormon",
+   "parent": "calcium_homeostasis",
+   "etymology": "Griechisch para 'neben' + thyreos 'Schild'",
+   "function": "Wird bei niedrigem Blutkalzium abgegeben; hebt es durch Anregen von Osteoklasten, Kalziumrückgewinnung in der Niere und Aktivierung von Vitamin D.",
+   "images": [],
+   "en": "Parathyroid hormone",
+   "synonyms": [
+    "PTH",
+    "Nebenschilddrüsenhormon"
+   ]
+  },
+  {
+   "id": "calcitonin",
+   "name": "Calcitonin",
+   "parent": "calcium_homeostasis",
+   "etymology": "Lateinisch calx 'Kalk' + griechisch tonos 'Spannung'",
+   "function": "Hormon der C-Zellen der Schilddrüse; senkt das Blutkalzium durch Hemmen der Osteoklasten, bei Erwachsenen mit kleiner Rolle.",
+   "images": [],
+   "en": "Calcitonin"
+  },
+  {
+   "id": "vitamin_d",
+   "name": "Vitamin D (Calcitriol)",
+   "parent": "calcium_homeostasis",
+   "etymology": "Lateinisch vita 'Leben'",
+   "function": "In der Haut begonnen, in der Leber verändert und in der Niere aktiviert; steigert die Aufnahme von Kalzium und Phosphat im Darm, damit Knochen mineralisieren kann.",
+   "images": [],
+   "en": "Vitamin D (calcitriol)",
+   "synonyms": [
+    "Calcitriol"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "frontal_bone",
+   "to": "parietal_bone",
+   "name": "Verbindung an der Kranznaht",
+   "etymology": "Lateinisch corona 'Kranz'",
+   "function": "Faserige Naht zwischen Stirnbein und Scheitelbeinen; bei Erwachsenen fest verzahnt.",
+   "images": [],
+   "en": "Coronal articulation"
+  },
+  {
+   "id": "e2",
+   "from": "parietal_bone",
+   "to": "occipital_bone",
+   "name": "Verbindung an der Lambdanaht",
+   "etymology": "Griechisch lambda (der Buchstabe)",
+   "function": "Naht in Form eines umgekehrten V zwischen Scheitelbeinen und Hinterhauptbein.",
+   "images": [],
+   "en": "Lambdoid articulation"
+  },
+  {
+   "id": "e3",
+   "from": "parietal_bone",
+   "to": "temporal_bone",
+   "name": "Verbindung an der Schuppennaht",
+   "etymology": "Lateinisch squama 'Schuppe'",
+   "function": "Überlappende, abgeschrägte Naht zwischen Scheitelbein und dünner Schläfenbeinschuppe.",
+   "images": [],
+   "en": "Squamous articulation"
+  },
+  {
+   "id": "e4",
+   "from": "condylar_process",
+   "to": "mandibular_fossa",
+   "name": "Kiefergelenk",
+   "etymology": "Lateinisch tempus 'Tempel' + mandibula 'Kiefer'",
+   "function": "Klapp- und Gleitgelenk mit Scheibe; lässt den Mund öffnen, schließen und mahlen.",
+   "images": [],
+   "en": "Temporomandibular joint"
+  },
+  {
+   "id": "e5",
+   "from": "occipital_condyle",
+   "to": "atlas",
+   "name": "Oberes Kopfgelenk",
+   "etymology": "Atlas + lateinisch occiput 'Hinterkopf'",
+   "function": "Eigelenk, das das Nicken des Kopfes erlaubt.",
+   "images": [],
+   "en": "Atlanto-occipital joint"
+  },
+  {
+   "id": "e6",
+   "from": "atlas",
+   "to": "axis",
+   "name": "Unteres Kopfgelenk",
+   "etymology": "Atlas + axis 'Achse'",
+   "function": "Radgelenk um den Dens, das den Kopf von Seite zu Seite drehen lässt.",
+   "images": [],
+   "en": "Atlantoaxial joint"
+  },
+  {
+   "id": "e7",
+   "from": "lumbar_vertebrae",
+   "to": "sacrum",
+   "name": "Lumbosakralgelenk",
+   "etymology": "Lateinisch lumbus 'Lende' + sacrum 'heiliger Knochen'",
+   "function": "Verbindet L5 über Bandscheibe und Facettengelenke mit dem Kreuzbein; überträgt das Rumpfgewicht aufs Becken.",
+   "images": [],
+   "en": "Lumbosacral joint"
+  },
+  {
+   "id": "e8",
+   "from": "sacrum",
+   "to": "coccyx",
+   "name": "Sakrokokzygealgelenk",
+   "etymology": "Lateinisch sacrum 'heiliger Knochen' + griechisch kokkyx 'Kuckuck'",
+   "function": "Faserknorpelgelenk zwischen Kreuz- und Steißbein; lässt das Steißbein bei der Geburt nach hinten weichen.",
+   "images": [],
+   "en": "Sacrococcygeal joint"
+  },
+  {
+   "id": "e9",
+   "from": "rib_head",
+   "to": "vertebral_body",
+   "name": "Rippenkopfgelenk",
+   "etymology": "Altenglisch heafod 'Kopf'",
+   "function": "Echtes Gelenk zwischen Rippenkopf und Wirbelkörpern; lässt die Rippe drehen.",
+   "images": [],
+   "en": "Joint of the rib head"
+  },
+  {
+   "id": "e10",
+   "from": "rib_tubercle",
+   "to": "transverse_process",
+   "name": "Rippenhöckergelenk",
+   "etymology": "Lateinisch costa 'Rippe' + transversus 'quer über'",
+   "function": "Echtes Gelenk zwischen Rippenhöcker und Querfortsatz; die Rippe gleitet auf und ab.",
+   "images": [],
+   "en": "Costotransverse joint"
+  },
+  {
+   "id": "e11",
+   "from": "costal_cartilage",
+   "to": "sternal_body",
+   "name": "Brustbein-Rippen-Gelenk",
+   "etymology": "Griechisch sternon 'Brust' + lateinisch costa 'Rippe'",
+   "function": "Verbindet die Rippenknorpel der echten Rippen mit dem Brustbein; die erste Verbindung ist eine Synchondrose, die anderen sind synovial.",
+   "images": [],
+   "en": "Sternocostal joint"
+  },
+  {
+   "id": "e12",
+   "from": "manubrium",
+   "to": "sternal_body",
+   "name": "Manubriosternalgelenk",
+   "etymology": "Lateinisch manubrium 'Handgriff' + griechisch sternon 'Brust'",
+   "function": "Gelenk am Brustbeinwinkel; meist eine Symphyse, die im Alter verknöchern kann.",
+   "images": [],
+   "en": "Manubriosternal joint"
+  },
+  {
+   "id": "e13",
+   "from": "sternal_body",
+   "to": "xiphoid_process",
+   "name": "Xiphosternalgelenk",
+   "etymology": "Griechisch xiphos 'Schwert' + sternon 'Brust'",
+   "function": "Knorpelige Verbindung, die bei Erwachsenen oft verknöchert.",
+   "images": [],
+   "en": "Xiphisternal joint"
+  },
+  {
+   "id": "e14",
+   "from": "sternal_end",
+   "to": "manubrium",
+   "name": "Inneres Schlüsselbeingelenk",
+   "etymology": "Griechisch sternon 'Brust' + lateinisch clavicula 'Schlüsselchen'",
+   "function": "Sattelähnliches echtes Gelenk mit Scheibe; einzige knöcherne Verbindung zwischen Arm und Rumpf.",
+   "images": [],
+   "en": "Sternoclavicular joint"
+  },
+  {
+   "id": "e15",
+   "from": "acromial_end",
+   "to": "acromion",
+   "name": "Schultereckgelenk",
+   "etymology": "Griechisch akron 'Spitze' + omos 'Schulter'",
+   "function": "Ebenes Gelenk, das das Schulterblatt gegen das Schlüsselbein drehen lässt.",
+   "images": [],
+   "en": "Acromioclavicular joint"
+  },
+  {
+   "id": "e16",
+   "from": "glenoid_cavity",
+   "to": "humeral_head",
+   "name": "Schultergelenk",
+   "etymology": "Griechisch glene 'Gelenkpfanne' + lateinisch humerus 'Oberarm, Schulter'",
+   "function": "Kugelgelenk mit dem größten Bewegungsumfang aller Gelenke.",
+   "images": [],
+   "en": "Glenohumeral joint"
+  },
+  {
+   "id": "e17",
+   "from": "trochlea",
+   "to": "trochlear_notch",
+   "name": "Humeroulnargelenk",
+   "etymology": "Lateinisch humerus 'Oberarm, Schulter' + ulna 'Ellenbogen'",
+   "function": "Scharnier zwischen Oberarmrolle und Rolleneinschnitt; Hauptgelenk für Beugung und Streckung im Ellenbogen.",
+   "images": [],
+   "en": "Humeroulnar joint"
+  },
+  {
+   "id": "e18",
+   "from": "capitulum",
+   "to": "radial_head",
+   "name": "Humeroradialgelenk",
+   "etymology": "Lateinisch capitulum 'Köpfchen' + radius 'Speiche'",
+   "function": "Gelenk zwischen Oberarmköpfchen und Speichenkopf, das die Speiche beim Beugen drehen lässt.",
+   "images": [],
+   "en": "Humeroradial joint"
+  },
+  {
+   "id": "e19",
+   "from": "radial_head",
+   "to": "radial_notch",
+   "name": "Oberes Speichen-Ellen-Gelenk",
+   "etymology": "Lateinisch radius 'Speiche' + ulna 'Ellenbogen'",
+   "function": "Radgelenk, vom Ringband gehalten; der Speichenkopf dreht sich bei Pronation und Supination.",
+   "images": [],
+   "en": "Proximal radioulnar joint"
+  },
+  {
+   "id": "e20",
+   "from": "ulnar_head",
+   "to": "ulnar_notch",
+   "name": "Unteres Speichen-Ellen-Gelenk",
+   "etymology": "Lateinisch ulna 'Ellenbogen' + radius 'Speiche'",
+   "function": "Radgelenk am Handgelenkende; die Speiche dreht sich um den Ellenkopf.",
+   "images": [],
+   "en": "Distal radioulnar joint"
+  },
+  {
+   "id": "e21",
+   "from": "radius",
+   "to": "scaphoid",
+   "name": "Speichen-Kahnbein-Gelenk",
+   "etymology": "Lateinisch radius 'Speiche' + griechisch skaphe 'Boot'",
+   "function": "Teil des Handgelenks; überträgt Kraft von der Hand auf die Speiche.",
+   "images": [],
+   "en": "Radioscaphoid joint"
+  },
+  {
+   "id": "e22",
+   "from": "radius",
+   "to": "lunate",
+   "name": "Speichen-Mondbein-Gelenk",
+   "etymology": "Lateinisch radius 'Speiche' + luna 'Mond'",
+   "function": "Teil des Handgelenks zwischen Speiche und Mondbein.",
+   "images": [],
+   "en": "Radiolunate joint"
+  },
+  {
+   "id": "e23",
+   "from": "scaphoid",
+   "to": "lunate",
+   "name": "Kahnbein-Mondbein-Verbindung",
+   "etymology": "Griechisch skaphe 'Boot' + lateinisch luna 'Mond'",
+   "function": "Starke Bandverbindung zweier Handwurzelknochen der unterarmnahen Reihe; ihr Riss macht das Handgelenk instabil.",
+   "images": [],
+   "en": "Scapholunate joint"
+  },
+  {
+   "id": "e24",
+   "from": "lunate",
+   "to": "triquetrum",
+   "name": "Mondbein-Dreiecksbein-Verbindung",
+   "etymology": "Lateinisch luna 'Mond' + triquetrus 'dreieckig'",
+   "function": "Verbindet beide Knochen in der unterarmnahen Handwurzelreihe.",
+   "images": [],
+   "en": "Lunotriquetral joint"
+  },
+  {
+   "id": "e25",
+   "from": "triquetrum",
+   "to": "pisiform",
+   "name": "Erbsenbeingelenk",
+   "etymology": "Lateinisch pisum 'Erbse'",
+   "function": "Kleines echtes Gelenk zwischen Erbsen- und Dreiecksbein.",
+   "images": [],
+   "en": "Pisotriquetral joint"
+  },
+  {
+   "id": "e26",
+   "from": "capitate",
+   "to": "lunate",
+   "name": "Mediokarpalgelenk",
+   "etymology": "Griechisch karpos 'Handgelenk'",
+   "function": "Gelenk zwischen den beiden Handwurzelreihen, das zur Bewegung des Handgelenks beiträgt.",
+   "images": [],
+   "en": "Midcarpal joint"
+  },
+  {
+   "id": "e27",
+   "from": "trapezium",
+   "to": "metacarpals",
+   "name": "Karpometakarpalgelenke",
+   "etymology": "Griechisch karpos 'Handgelenk' + meta 'jenseits' + karpos 'Handgelenk'",
+   "function": "Gelenke zwischen fingernahen Handwurzelknochen und Mittelhandknochen; am Daumen ein Sattelgelenk, das Opposition erlaubt.",
+   "images": [],
+   "en": "Carpometacarpal joints"
+  },
+  {
+   "id": "e28",
+   "from": "metacarpals",
+   "to": "hand_phalanges",
+   "name": "Fingergrundgelenke",
+   "etymology": "Griechisch meta 'jenseits' + karpos 'Handgelenk' + phalanx 'Reihe von Soldaten'",
+   "function": "Knöchelgelenke, die die Finger beugen, strecken und spreizen.",
+   "images": [],
+   "en": "Metacarpophalangeal joints"
+  },
+  {
+   "id": "e29",
+   "from": "sacral_ala",
+   "to": "auricular_surface",
+   "name": "Iliosakralgelenk",
+   "etymology": "Lateinisch sacrum 'heiliger Knochen' + ilium 'Flanke'",
+   "function": "Fast unbewegliches Gelenk, das das Rumpfgewicht von der Wirbelsäule auf die Hüftbeine überträgt.",
+   "images": [],
+   "en": "Sacroiliac joint"
+  },
+  {
+   "id": "e30",
+   "from": "acetabulum",
+   "to": "femoral_head",
+   "name": "Hüftgelenk",
+   "etymology": "Lateinisch acetabulum 'Essigbecher'",
+   "function": "Tiefes Kugelgelenk; stabil und von kräftigen Bändern gestützt.",
+   "images": [],
+   "en": "Hip joint"
+  },
+  {
+   "id": "e31",
+   "from": "femoral_condyles",
+   "to": "tibial_plateau",
+   "name": "Femorotibialgelenk",
+   "etymology": "Lateinisch femur 'Oberschenkel' + tibia 'Rohr'",
+   "function": "Tragendes Scharniergelenk des Knies, von den Menisken gepolstert.",
+   "images": [],
+   "en": "Tibiofemoral joint"
+  },
+  {
+   "id": "e32",
+   "from": "patellar_surface",
+   "to": "patella",
+   "name": "Femoropatellargelenk",
+   "etymology": "Lateinisch patella 'kleine Schale'",
+   "function": "Gelenk, in dem die Kniescheibe beim Beugen vorn am Oberschenkelknochen entlanggleitet.",
+   "images": [],
+   "en": "Patellofemoral joint"
+  },
+  {
+   "id": "e33",
+   "from": "tibia",
+   "to": "fibula",
+   "name": "Schienbein-Wadenbein-Verbindungen",
+   "etymology": "Lateinisch tibia 'Rohr' + fibula 'Spange'",
+   "function": "Oberes Gelenk und untere Syndesmose, die beide Unterschenkelknochen zusammenhalten.",
+   "images": [],
+   "en": "Tibiofibular joints"
+  },
+  {
+   "id": "e34",
+   "from": "medial_malleolus",
+   "to": "talus",
+   "name": "Innerer Teil des oberen Sprunggelenks",
+   "etymology": "Lateinisch malleolus 'Hämmerchen'",
+   "function": "Innenseite der Knöchelgabel, die mit dem Außenknöchel das Sprungbein umfasst.",
+   "images": [],
+   "en": "Medial ankle joint"
+  },
+  {
+   "id": "e35",
+   "from": "lateral_malleolus",
+   "to": "talus",
+   "name": "Äußerer Teil des oberen Sprunggelenks",
+   "etymology": "Lateinisch malleolus 'Hämmerchen'",
+   "function": "Außenseite der Knöchelgabel; ihre Bänder reißen oft beim Umknicken nach innen.",
+   "images": [],
+   "en": "Lateral ankle joint"
+  },
+  {
+   "id": "e36",
+   "from": "talus",
+   "to": "calcaneus",
+   "name": "Unteres Sprunggelenk",
+   "etymology": "Lateinisch sub 'unter' + talus 'Sprungbein'",
+   "function": "Gelenk unter dem oberen Sprunggelenk, in dem der Fuß nach innen und außen kippt.",
+   "images": [],
+   "en": "Subtalar joint"
+  },
+  {
+   "id": "e37",
+   "from": "talus",
+   "to": "navicular",
+   "name": "Sprungbein-Kahnbein-Gelenk",
+   "etymology": "Lateinisch talus 'Sprungbein' + navicula 'Schiffchen'",
+   "function": "Kugelähnliches Gelenk, Teil des queren Fußwurzelgelenks.",
+   "images": [],
+   "en": "Talonavicular joint"
+  },
+  {
+   "id": "e38",
+   "from": "calcaneus",
+   "to": "cuboid",
+   "name": "Fersenbein-Würfelbein-Gelenk",
+   "etymology": "Lateinisch calcaneum 'Ferse' + griechisch kybos 'Würfel'",
+   "function": "Gelenk, das den äußeren Teil des queren Fußwurzelgelenks bildet.",
+   "images": [],
+   "en": "Calcaneocuboid joint"
+  },
+  {
+   "id": "e39",
+   "from": "navicular",
+   "to": "cuneiforms",
+   "name": "Kahnbein-Keilbein-Gelenke",
+   "etymology": "Lateinisch navicula 'Schiffchen' + cuneus 'Keil'",
+   "function": "Gleitgelenke zwischen dem Kahnbein und den drei Keilbeinen im inneren Gewölbe.",
+   "images": [],
+   "en": "Cuneonavicular joint"
+  },
+  {
+   "id": "e40",
+   "from": "cuboid",
+   "to": "metatarsals",
+   "name": "Würfelbein-Mittelfuß-Gelenke",
+   "etymology": "Griechisch kybos 'Würfel' + meta 'jenseits' + tarsos 'Fußsohle'",
+   "function": "Gelenke zwischen dem Würfelbein und dem 4. und 5. Mittelfußknochen, die den äußeren Fußstrahl bilden.",
+   "images": [],
+   "en": "Cuboid-metatarsal joints"
+  },
+  {
+   "id": "e41",
+   "from": "cuneiforms",
+   "to": "metatarsals",
+   "name": "Fußwurzel-Mittelfuß-Gelenke",
+   "etymology": "Griechisch tarsos 'Fußsohle' + meta 'jenseits'",
+   "function": "Fast starre Gelenke an der Basis des Vorfußes, die eine stabile Plattform geben.",
+   "images": [],
+   "en": "Tarsometatarsal joints"
+  },
+  {
+   "id": "e42",
+   "from": "metatarsals",
+   "to": "foot_phalanges",
+   "name": "Zehengrundgelenke",
+   "etymology": "Griechisch meta 'jenseits' + tarsos 'Fußsohle' + phalanx 'Reihe von Soldaten'",
+   "function": "Gelenke am Fußballen, die sich beim Abstoßen im Gehen beugen.",
+   "images": [],
+   "en": "Metatarsophalangeal joints"
+  },
+  {
+   "id": "e43",
+   "from": "periosteum",
+   "to": "osteoprogenitor",
+   "name": "Quelle knochenbildender Zellen",
+   "etymology": "Griechisch peri 'um herum' + osteon 'Knochen'",
+   "function": "Die innere Schicht der Knochenhaut enthält Osteoprogenitorzellen, die Knochen erneuern und reparieren.",
+   "images": [],
+   "en": "Source of bone-forming cells"
+  },
+  {
+   "id": "e44",
+   "from": "osteoprogenitor",
+   "to": "osteoblast",
+   "name": "Entwicklung zu Osteoblasten",
+   "etymology": "Lateinisch differre 'absondern'",
+   "function": "Stammzellen reifen durch Wachstumsfaktoren und mechanische Last zu Osteoblasten.",
+   "images": [],
+   "en": "Differentiation into osteoblasts"
+  },
+  {
+   "id": "e45",
+   "from": "osteoblast",
+   "to": "osteoid",
+   "name": "Abgabe von Osteoid",
+   "etymology": "Griechisch osteon 'Knochen' + eidos 'Form'",
+   "function": "Osteoblasten legen kollagenreiches Osteoid auf der Knochenoberfläche ab.",
+   "images": [],
+   "en": "Secretion of osteoid"
+  },
+  {
+   "id": "e46",
+   "from": "osteoid",
+   "to": "hydroxyapatite",
+   "name": "Mineralisierung",
+   "etymology": "Lateinisch minera 'Erz'",
+   "function": "Kalziumphosphatkristalle lagern sich im Osteoid ab und härten es zu Knochen.",
+   "images": [],
+   "en": "Mineralisation"
+  },
+  {
+   "id": "e47",
+   "from": "osteoblast",
+   "to": "osteocyte",
+   "name": "Einmauern in der Matrix",
+   "etymology": "Lateinisch matrix 'Quelle'",
+   "function": "Osteoblasten, die von ihrer eigenen Matrix umschlossen werden, reifen zu Osteozyten in Lakunen.",
+   "images": [],
+   "en": "Entrapment in matrix"
+  },
+  {
+   "id": "e48",
+   "from": "pth",
+   "to": "osteoclast",
+   "name": "Anregen des Knochenabbaus",
+   "etymology": "Lateinisch stimulare 'anstacheln'",
+   "function": "Parathormon wirkt auf Osteoblasten, die den Osteoklasten signalisieren (RANKL), Knochen abzubauen und das Blutkalzium zu heben.",
+   "images": [],
+   "en": "Stimulation of resorption"
+  },
+  {
+   "id": "e49",
+   "from": "calcitonin",
+   "to": "osteoclast",
+   "name": "Hemmen des Knochenabbaus",
+   "etymology": "Lateinisch inhibere 'zurückhalten'",
+   "function": "Calcitonin verringert die Aktivität der Osteoklasten und senkt so das Blutkalzium.",
+   "images": [],
+   "en": "Inhibition of resorption"
+  },
+  {
+   "id": "e50",
+   "from": "pth",
+   "to": "vitamin_d",
+   "name": "Aktivierung von Vitamin D",
+   "etymology": "Lateinisch activus 'tätig'",
+   "function": "Parathormon regt das Nierenenzym an, das Vitamin D in die aktive Form umwandelt.",
+   "images": [],
+   "en": "Activation of vitamin D"
+  },
+  {
+   "id": "e51",
+   "from": "primary_ossification",
+   "to": "secondary_ossification",
+   "name": "Reihenfolge der Verknöcherung",
+   "etymology": "Lateinisch ossis 'des Knochens' + facere 'machen'",
+   "function": "Der Schaft verknöchert zuerst, dann folgen die Epiphysen, und die Wachstumsfuge bleibt dazwischen.",
+   "images": [],
+   "en": "Ossification sequence"
+  },
+  {
+   "id": "e52",
+   "from": "fracture_haematoma",
+   "to": "soft_callus",
+   "name": "Reparaturstufe 1 zu 2",
+   "etymology": "Lateinisch callus 'harte Haut'",
+   "function": "Das Gerinnsel wird durch Granulationsgewebe, Kollagen und Knorpel ersetzt, die den Bruch schienen.",
+   "images": [],
+   "en": "Repair stage 1 to 2"
+  },
+  {
+   "id": "e53",
+   "from": "soft_callus",
+   "to": "hard_callus",
+   "name": "Reparaturstufe 2 zu 3",
+   "etymology": "Lateinisch callus 'harte Haut'",
+   "function": "Osteoblasten wandeln den weichen Kallus in Geflechtknochen um.",
+   "images": [],
+   "en": "Repair stage 2 to 3"
+  },
+  {
+   "id": "e54",
+   "from": "hard_callus",
+   "to": "fracture_remodelling",
+   "name": "Reparaturstufe 3 zu 4",
+   "etymology": "Lateinisch re 'wieder' + modulus 'Maß'",
+   "function": "Geflechtknochen wird entlang der Belastungslinien zu kompaktem und schwammigem Knochen umgebaut.",
+   "images": [],
+   "en": "Repair stage 3 to 4"
+  }
+ ]
+}

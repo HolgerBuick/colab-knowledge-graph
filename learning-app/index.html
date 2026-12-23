@@ -124,7 +124,7 @@ dialog{border:1px solid var(--bd);border-radius:16px;padding:18px;width:min(720p
 dialog::backdrop{background:#0007}
 dialog h3{margin:0 0 10px}
 .r3{flex-wrap:nowrap}.r3 button{flex:1 1 auto;padding-left:6px;padding-right:6px;white-space:nowrap}
-#updn .box{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:12px}#updn button{margin-left:6px}
+#updn .box,#welLang .box{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:12px}#updn button{margin-left:6px}
 dialog .sgrp,dialog .box{border:1px solid var(--bd);border-radius:12px;padding:6px 12px 12px;margin-top:10px}.sgrp>b,.box>b{font-size:13px}.adv{margin-top:10px}.adv summary{cursor:pointer;color:var(--ac)}
 dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 .menu .mh{margin:14px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.menu .mh:first-child{margin-top:0}
@@ -527,7 +527,7 @@ function renderTree(){
     $('#tcount').textContent=hit.length+' of '+data.nodes.length+' structures shown';
   }else $('#tcount').textContent='';
   $('#bStar').classList.toggle('on',!!treeVis);
-  t.innerHTML=!curTitle?'<div class="pad"><h2 style="margin-top:8px">Welcome 👋</h2><p>Learn anatomy and physiology with flashcards, quizzes and maps.</p><p class="hint" id="welInfo">'+welInfo()+'</p><div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600">⬇ Get all datasets</button><button data-wcat>🌐 Choose from the catalog</button><button data-wel>📂 Import file(s)</button></div><div id="welMsg" aria-live="polite"></div></div>':data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">No structures yet. Use ☰ → Add structure.</p>';
+  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Welcome 👋</h2><p>Learn anatomy and physiology with flashcards, quizzes and maps.</p><p class="hint" id="welInfo">'+welInfo()+'</p><div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600">⬇ Get all datasets</button><button data-wcat>🌐 Choose from the catalog</button><button data-wel>📂 Import file(s)</button></div><div id="welMsg" aria-live="polite"></div></div>':data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">No structures yet. Use ☰ → Add structure.</p>';
   t.scrollTop=st;
 }
 function clearDetail(){
@@ -705,7 +705,8 @@ function showSummary(id){
 /* ---------- The same structure in other datasets of the library ---------- */
 const isBackup=t=>/ \(backup \d{4}-/.test(t);
 /* same name, different thing: these entries are never joined with others under that name [name, dataset] */
-const HOMONYM=new Set(['foramen ovale|Human Skeletal System','central canal|Human Skeletal System','chief cells|Human Digestive System','corona radiata|Human Reproductive System','granular layer|Human Skin and Senses','infundibulum|Human Cardiovascular System']);
+const HOMONYM=new Set(['foramen ovale|Human Skeletal System','central canal|Human Skeletal System','chief cells|Human Digestive System','corona radiata|Human Reproductive System','granular layer|Human Skin and Senses','infundibulum|Human Cardiovascular System',
+  /* German names */ 'epiphyse|Human Skeletal System','hauptzellen|Human Digestive System','hauptzellen|Human Urinary System','wechseljahre|Human Reproductive System','unterkieferast|Human Skeletal System','vasodilatation|Human Skin and Senses','dehnbarkeit|Human Cardiovascular System']);
 /* the names under which a structure can be recognised in another dataset (abbreviations of up to three letters mean too many things) */
 function nameKeys(n,title){
   const f=s=>usTxt(normTxt(s));
@@ -1558,6 +1559,7 @@ const inWords=ms=>{const h=Math.round(ms/36e5);return h<1?'less than an hour':h<
 const slim=i=>Object.keys(lib).length>3&&!i.learned&&i.title!==curTitle&&!i.listed;
 const slimDeck=i=>`<div class="deck slim"><div><h3>${esc(dsN(i.title))}${i.core?' <span class="tag">⭐ essentials</span>':''}</h3><span class="hint">${i.total} cards${i.fresh?' · '+i.fresh+' new today':i.capped?' · Daily limit reached ✓':''}</span></div><button data-open="${esc(i.title)}" aria-label="Browse ${esc(dsN(i.title))}">☰</button>${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 new</button>`:`<button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'} aria-label="Learn ${esc(dsN(i.title))}">🎓 Learn</button>`}</div>`;
 function showToday(){
+  if(!autoBusy&&catItems.some(e=>langOff(e)&&needsUpdate(e)))setTimeout(autoUpdate,300);   /* the change of language was interrupted: go on */
   selE=null;ed=null;
   const titles=Object.keys(lib).sort((a,b)=>(b===curTitle)-(a===curTitle));
   /* order: the open one, then datasets with cards to repeat, then other started ones, then new ones */
@@ -2294,8 +2296,8 @@ async function saveEntry(title,entry){
 async function updateDataset(title,neu,sha){
   validate(neu);const cur=lib[title],r=mergeUpdate(clone(cur.data),cur.src&&cur.src.base,neu);
   validate(r.data);
-  const {old,...was}=cur;   /* one step back is enough */
-  await saveEntry(title,{saved:Date.now(),data:r.data,src:{sha,base:baseOf(neu)},old:was});
+  const {old,...was}=cur,lang=x=>((x||{}).meta||{}).language||'',turned=lang(cur.data)!==lang(neu);   /* one step back is enough; none after a change of language */
+  await saveEntry(title,{saved:Date.now(),data:r.data,src:{sha,base:baseOf(neu)},...(turned?{}:{old:was})});
   return r;
 }
 async function undoUpdate(title){
@@ -2457,22 +2459,22 @@ function updNote(){updCount=catItems.filter(needsUpdate).length;const el=$('#upd
 const freshSets=()=>Object.keys(lib).length?missing().filter(e=>!catSeen.includes(e.title)):[];
 function updHtml(){
   const f=freshSets();
-  return (updDone.length?`<div class="box">✓ <b>Improved texts loaded</b> <span class="hint">${updDone.map(t=>esc(dsN(t))).join(', ')}</span> <button data-updok aria-label="Dismiss">OK</button></div>`:'')+
+  return langHint()+(updDone.length?`<div class="box">✓ <b>Improved texts loaded</b> <span class="hint">${updDone.map(t=>esc(dsN(t))).join(', ')}</span> <button data-updok aria-label="Dismiss">OK</button></div>`:'')+
     (updCount?`<div class="box">🔄 <b>${updCount} dataset update${updCount>1?'s':''}</b> with improved texts. <button data-m="cat">Show</button></div>`:'')+
     (f.length?`<div class="box">✨ <b>${f.length} more dataset${f.length>1?'s':''}</b> <span class="hint">${f.map(e=>esc(dsShort(e.title))).join(', ')} (${sizeOf(f)})</span><div class="row" style="margin:8px 0 0"><button class="p" data-getall>⬇ Get ${f.length>1?'all':'it'}</button><button data-seen>Not now</button></div></div>`:'');
 }
 let autoBusy=false;
 async function autoUpdate(){
   const l=catItems.filter(e=>needsUpdate(e)&&(autoUpd||langOff(e)));
-  if(autoBusy||!l.length)return;autoBusy=true;if(l.some(langOff))toast('The datasets change to this language…');
+  if(autoBusy||!l.length)return;autoBusy=true;const turn=l.some(langOff);if(turn)toast('The datasets change to this language…');
   try{
     for(const e of l){
       const x=lib[e.title];if(!x.src||x.hold===e.sha1||(fh&&e.title===curTitle))continue;
       let j;try{j=parseDataset(await fetchDataset(e))}catch(err){continue}
       if(!curView||curView.k!=='t'||document.querySelector('dialog[open]:not(#dCat)'))break;   /* never change texts in the middle of learning or editing; the next start tries again */
-      try{await updateDataset(e.title,j,e.sha1);updDone.push(e.title)}catch(err){}
+      const turned=langOff(e);try{await updateDataset(e.title,j,e.sha1);if(!turned)updDone.push(e.title)}catch(err){}
     }
-  }finally{autoBusy=false;updNote();if(dlg.cat.open)renderCatalog()}
+  }finally{autoBusy=false;if(turn&&curView&&curView.k==='t'&&!document.querySelector('dialog[open]'))showToday();updNote();if(dlg.cat.open)renderCatalog()}
 }
 async function lookForDataUpdates(){
   if(!webVersion()||navigator.onLine===false)return;
@@ -2964,15 +2966,15 @@ function pairDone(c,ok){   /* one round counts once per pair and day */
 }
 /* ---------- Word roots: the origins of all datasets, turned round (from the root to every term that contains it) ----------
    Read from texts like: Greek haima 'blood' + philos 'loving'. rootProg {root:{b right answers in a row, due}} is kept in kv "roots". */
-const ROOT_LANG=LANG==='de'?'altenglisch|mittelenglisch|altfranzösisch|altnordisch|althochdeutsch|mittelhochdeutsch|mittelniederländisch|mittellateinisch|spätlateinisch|neulateinisch|lateinisch|griechisch|englisch|französisch|deutsch|italienisch|spanisch|portugiesisch|niederländisch|dänisch|arabisch|persisch|japanisch|Sanskrit':'Old English|Middle English|Old French|Old Norse|Old High German|Middle High German|Middle Dutch|Medieval Latin|Late Latin|New Latin|Modern Latin|Latin|Greek|English|French|German|Italian|Spanish|Portuguese|Dutch|Danish|Arabic|Persian|Japanese|Sanskrit';
-const ROOT_RX=new RegExp("(?:(?<![\\p{L}])("+ROOT_LANG+")\\s+)?((?:[^\\s'+,;:()]+\\s+)*?)([^\\s'+,;:()]+)(?:\\s+\\([^)]*\\))?\\s+'([^']+)'",'gu');
+const ROOT_LANG=LANG==='de'?'altenglisch|mittelenglisch|altfranzösisch|altnordisch|althochdeutsch|mittelhochdeutsch|mittelniederländisch|mittellateinisch|spätlateinisch|neulateinisch|lateinisch|griechisch|englisch|französisch|deutsch|italienisch|spanisch|portugiesisch|niederländisch|dänisch|arabisch|persisch|japanisch|türkisch|malaiisch|altitalienisch|hochdeutsch|mittelniederdeutsch|niederdeutsch|provenzalisch|Sanskrit':'Old English|Middle English|Old French|Old Norse|Old High German|Middle High German|Middle Dutch|Medieval Latin|Late Latin|New Latin|Modern Latin|Latin|Greek|English|French|German|Italian|Spanish|Portuguese|Dutch|Danish|Arabic|Persian|Japanese|Sanskrit';
+const ROOT_RX=new RegExp("(?:(?<![\\p{L}])("+ROOT_LANG+")\\s+)?((?:[^\\s'+,;:()]+\\s+)*?)([^\\s'+,;:()]+)(?:\\s+\\([^)]*\\))?\\s+'([^']+)'",'giu');
 const rootMem=new Map();
 function rootsOf(t){
   if(!t)return [];if(rootMem.has(t))return rootMem.get(t);
   const out=[];let lang='';
   for(const m of t.matchAll(ROOT_RX)){
-    if(m[1])lang=m[1];
-    if(m[2].trim()||new RegExp('^('+ROOT_LANG+')$').test(m[3])||/^[A-Z]/.test(m[3]))continue;   /* fixed phrases and names are no roots */
+    if(m[1])lang=LANG==='de'?m[1].toLowerCase():m[1];
+    if(m[2].trim()||new RegExp('^('+ROOT_LANG+')$','i').test(m[3])||/^[A-Z]/.test(m[3]))continue;   /* fixed phrases and names are no roots */
     const k=normTxt(m[3]).replace(/ /g,'');if(k.length>1&&!out.some(r=>r.k===k))out.push({k,w:m[3],lang,mean:m[4]});
   }
   if(rootMem.size>9000)rootMem.clear();rootMem.set(t,out);return out;
@@ -3174,6 +3176,11 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{if(e.target.id==='sb_ds'){if(switchTo(e.target.value))rerenderView()}});
 /* German and English are two pages (index.html, de.html) with one storage; the datasets change their texts by themselves afterwards */
 const pageFor=l=>new URL(l==='de'?'de.html':'index.html',location.href).href;
+/* German device, no language chosen yet: offer the German version once */
+function langHint(){
+  try{if(LANG!=='en'||!webVersion()||!/^de\b/i.test(navigator.language||'')||localStorage.getItem('wg_lang'))return ''}catch(e){return ''}
+  return '<div class="box" data-langhint lang="de">🇩🇪 <b>Die App gibt es auch auf Deutsch.</b> <span class="hint">Lernstand und Notizen bleiben erhalten.</span><div class="row" style="margin:8px 0 0"><button class="p" data-m="lang">Auf Deutsch umschalten</button><button data-keepen>Bei Englisch bleiben</button></div></div>';
+}
 function setLang(l){try{localStorage.setItem('wg_lang',l)}catch(e){}location.replace(pageFor(l))}
 const MENU={lang:()=>setLang(LANG==='de'?'en':'de'),
   lib:openLib,
@@ -3280,6 +3287,7 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-lcat]')){dlg.lib.close();dlg.data.close();MENU.cat();return}
   if(x=t.closest('[data-getall]')){getAll(x);return}
   if(t.closest('[data-seen]')){markSeen(catItems.map(e=>e.title)).then(updNote);toast('You find them any time in ☰ → Dataset catalog.');return}
+  if(t.closest('[data-keepen]')){try{localStorage.setItem('wg_lang','en')}catch(x){}document.querySelectorAll('[data-langhint]').forEach(x=>x.remove());return}
   if(t.closest('[data-updok]')){updDone=[];updNote();return}
   if(t.closest('[data-wcat]')){MENU.cat();return}
   if(x=t.closest('[data-cupd]')){updateFromCatalog([catItems[+x.dataset.cupd]],x);return}

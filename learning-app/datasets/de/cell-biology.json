@@ -1,0 +1,4382 @@
+{
+ "meta": {
+  "title": "Cell Biology",
+  "label": "Zellbiologie",
+  "language": "Deutsch",
+  "description": "Aufbau und Funktion der Zelle: Membran und Transport, Organellen, Zytoskelett, Zellkontakte, Biomoleküle, Genexpression, Signalübertragung, Zellzyklus, Zelltod und Zelltypen, mit Wortherkunft und Funktion."
+ },
+ "nodes": [
+  {
+   "id": "cell",
+   "name": "Zelle",
+   "parent": null,
+   "etymology": "Lateinisch cella 'kleiner Raum'",
+   "function": "Kleinste Einheit des Lebens: ein von einer Membran umgebener Raum, der das Erbgut enthält, seine Moleküle selbst herstellt und Energie gewinnt.",
+   "images": [],
+   "en": "Cell"
+  },
+  {
+   "id": "plasma_membrane",
+   "name": "Plasmamembran",
+   "parent": "cell",
+   "etymology": "Lateinisch membrana 'dünne Haut'",
+   "function": "Lipiddoppelschicht, die die Zelle begrenzt, Ein- und Austritt steuert und Signale empfängt.",
+   "images": [],
+   "en": "Plasma membrane",
+   "synonyms": [
+    "Zellmembran",
+    "Plasmalemm"
+   ]
+  },
+  {
+   "id": "cytoplasm",
+   "name": "Zytoplasma",
+   "parent": "cell",
+   "etymology": "Griechisch kytos 'Zelle' + plasma 'Geformtes'",
+   "function": "Alles innerhalb der Plasmamembran außer dem Zellkern: Zytosol, Organellen und Einschlüsse.",
+   "images": [],
+   "en": "Cytoplasm",
+   "synonyms": [
+    "Zellplasma"
+   ]
+  },
+  {
+   "id": "nucleus",
+   "name": "Zellkern",
+   "parent": "cell",
+   "etymology": "Lateinisch nucleus 'Kern'",
+   "function": "Raum, der die DNA aufbewahrt und in dem Gene abgelesen werden.",
+   "images": [],
+   "en": "Nucleus",
+   "synonyms": [
+    "Nukleus",
+    "Nucleus"
+   ]
+  },
+  {
+   "id": "endomembrane_system",
+   "name": "Endomembransystem",
+   "parent": "cell",
+   "etymology": "Griechisch endon 'innerhalb' + lateinisch membrana 'Haut'",
+   "function": "Zusammenhängende Membranräume, die Proteine und Lipide herstellen, sortieren und verschicken.",
+   "images": [],
+   "en": "Endomembrane system"
+  },
+  {
+   "id": "energy_organelles",
+   "name": "Energieorganellen",
+   "parent": "cell",
+   "etymology": "Griechisch energeia 'Tätigkeit' + organon 'Werkzeug'",
+   "function": "Organellen, die Energie umwandeln: Mitochondrien in allen, Chloroplasten in Pflanzen.",
+   "images": [],
+   "en": "Energy organelles"
+  },
+  {
+   "id": "cytoskeleton",
+   "name": "Zytoskelett",
+   "parent": "cell",
+   "etymology": "Griechisch kytos 'Zelle' + skeleton 'ausgetrockneter Körper'",
+   "function": "Proteinfäden, die Form geben, Organellen bewegen und Zellbewegung und Zellteilung antreiben.",
+   "images": [],
+   "en": "Cytoskeleton",
+   "synonyms": [
+    "Zellskelett"
+   ]
+  },
+  {
+   "id": "cell_junctions",
+   "name": "Zellkontakte und Zellhaftung",
+   "parent": "cell",
+   "etymology": "Lateinisch jungere 'verbinden'",
+   "function": "Strukturen, die Zellen aneinander und an der extrazellulären Matrix befestigen.",
+   "images": [],
+   "en": "Cell junctions and adhesion"
+  },
+  {
+   "id": "extracellular_matrix",
+   "name": "Extrazelluläre Matrix",
+   "parent": "cell",
+   "etymology": "Lateinisch extra 'außen' + cellula 'kleiner Raum'",
+   "function": "Netz aus Proteinen und Zuckern, das Zellen absondern; stützt Gewebe und gibt Zellen Signale.",
+   "images": [],
+   "en": "Extracellular matrix",
+   "synonyms": [
+    "EZM",
+    "ECM"
+   ]
+  },
+  {
+   "id": "biomolecules",
+   "name": "Biomoleküle der Zelle",
+   "parent": "cell",
+   "etymology": "Griechisch bios 'Leben' + lateinisch molecula 'kleine Masse'",
+   "function": "Die vier Klassen großer Moleküle, aus denen die Zelle besteht und mit denen sie arbeitet.",
+   "images": [],
+   "en": "Biomolecules of the cell"
+  },
+  {
+   "id": "gene_expression",
+   "name": "Genexpression",
+   "parent": "cell",
+   "etymology": "Lateinisch genus 'Geburt, Art'",
+   "function": "Fluss der Information von der DNA über die RNA zum Protein, das zentrale Dogma.",
+   "images": [],
+   "en": "Gene expression"
+  },
+  {
+   "id": "membrane_transport",
+   "name": "Membrantransport",
+   "parent": "cell",
+   "etymology": "Lateinisch transportare 'hinübertragen'",
+   "function": "Wege, auf denen Stoffe die Plasmamembran und andere Membranen durchqueren.",
+   "images": [],
+   "en": "Membrane transport"
+  },
+  {
+   "id": "cell_signalling",
+   "name": "Signalübertragung der Zelle",
+   "parent": "cell",
+   "etymology": "Lateinisch signum 'Zeichen'",
+   "function": "Wie Zellen Botschaften von außen und innen wahrnehmen und beantworten.",
+   "images": [],
+   "en": "Cell signalling",
+   "synonyms": [
+    "Signaltransduktion"
+   ]
+  },
+  {
+   "id": "cell_cycle_topic",
+   "name": "Zellzyklus und Zellteilung",
+   "parent": "cell",
+   "etymology": "Griechisch kyklos 'Kreis'",
+   "function": "Geordnete Folge von Ereignissen, in der eine Zelle ihren Inhalt verdoppelt und sich teilt.",
+   "images": [],
+   "en": "Cell cycle and division"
+  },
+  {
+   "id": "cell_death_topic",
+   "name": "Zelltod und Zellstress",
+   "parent": "cell",
+   "etymology": "Altenglisch deað 'Tod'",
+   "function": "Programmierte und ungeplante Arten des Zelltods und der Umgang mit Schäden.",
+   "images": [],
+   "en": "Cell death and cell stress"
+  },
+  {
+   "id": "cell_types",
+   "name": "Zelltypen",
+   "parent": "cell",
+   "etymology": "Lateinisch typus 'Abdruck'",
+   "function": "Beispiele der wichtigsten Zellarten, von Prokaryoten bis zu spezialisierten menschlichen Zellen.",
+   "images": [],
+   "en": "Cell types"
+  },
+  {
+   "id": "cell_methods",
+   "name": "Methoden der Zellbiologie",
+   "parent": "cell",
+   "etymology": "Griechisch methodos 'Verfolgung'",
+   "function": "Verfahren, die Zellen und ihre Teile sichtbar und messbar machen.",
+   "images": [],
+   "en": "Methods in cell biology"
+  },
+  {
+   "id": "phospholipid_bilayer",
+   "name": "Phospholipid-Doppelschicht",
+   "parent": "plasma_membrane",
+   "etymology": "Griechisch phos 'Licht' (Phosphor) + lipos 'Fett'",
+   "function": "Doppelte Lage amphipathischer Lipide, deren Schwänze nach innen zeigen; bildet eine Barriere für wasserlösliche Moleküle.",
+   "images": [],
+   "en": "Phospholipid bilayer",
+   "synonyms": [
+    "Lipiddoppelschicht"
+   ]
+  },
+  {
+   "id": "phospholipid",
+   "name": "Phospholipid",
+   "parent": "phospholipid_bilayer",
+   "etymology": "Griechisch lipos 'Fett' + Phosphor",
+   "function": "Molekül mit wasserliebendem Phosphatkopf und zwei wasserabweisenden Fettsäureschwänzen; der Grundbaustein der Membran.",
+   "images": [],
+   "en": "Phospholipid"
+  },
+  {
+   "id": "phosphatidylserine",
+   "name": "Phosphatidylserin",
+   "parent": "phospholipid_bilayer",
+   "etymology": "Phosphat + Serin, von lateinisch sericum 'Seide' (zuerst aus Seide gewonnen)",
+   "function": "Lipid, das auf der Innenseite gehalten wird; erscheint es außen, ist es ein Friss-mich-Signal sterbender Zellen.",
+   "images": [],
+   "en": "Phosphatidylserine"
+  },
+  {
+   "id": "phosphatidylcholine",
+   "name": "Phosphatidylcholin",
+   "parent": "phospholipid_bilayer",
+   "etymology": "Griechisch chole 'Galle'",
+   "function": "Häufigstes Phospholipid der Membran, vor allem auf der Außenseite.",
+   "images": [],
+   "en": "Phosphatidylcholine",
+   "synonyms": [
+    "Lecithin"
+   ]
+  },
+  {
+   "id": "cholesterol_membrane",
+   "name": "Membrancholesterin",
+   "parent": "phospholipid_bilayer",
+   "etymology": "Griechisch chole 'Galle' + stereos 'fest'",
+   "function": "Sterol, das die Membran bei Wärme weniger flüssig und bei Kälte weniger starr macht und Lipidflöße ordnet.",
+   "images": [],
+   "en": "Membrane cholesterol",
+   "synonyms": [
+    "Cholesterin"
+   ]
+  },
+  {
+   "id": "sphingolipid",
+   "name": "Sphingolipid",
+   "parent": "phospholipid_bilayer",
+   "etymology": "Benannt nach der griechischen Sphinx, weil ihre Aufgabe ein Rätsel war (J. Thudichum, 1884)",
+   "function": "Lipid mit einem Grundgerüst aus Sphingosin, reichlich in Lipidflößen und Nervenmembranen.",
+   "images": [],
+   "en": "Sphingolipid"
+  },
+  {
+   "id": "glycolipid",
+   "name": "Glykolipid",
+   "parent": "phospholipid_bilayer",
+   "etymology": "Griechisch glykys 'süß' + lipos 'Fett'",
+   "function": "Lipid mit einer Zuckerkette auf der Außenseite; ein Erkennungsmerkmal der Zelle, dazu gehören die Blutgruppenantigene.",
+   "images": [],
+   "en": "Glycolipid"
+  },
+  {
+   "id": "lipid_raft",
+   "name": "Lipidfloß",
+   "parent": "phospholipid_bilayer",
+   "etymology": "Altenglisch raeft 'Balken'",
+   "function": "Kleiner, cholesterin- und sphingolipidreicher Bereich, der Signalproteine sammelt.",
+   "images": [],
+   "en": "Lipid raft",
+   "synonyms": [
+    "Lipid Raft"
+   ]
+  },
+  {
+   "id": "membrane_fluidity",
+   "name": "Membranfluidität",
+   "parent": "phospholipid_bilayer",
+   "etymology": "Lateinisch fluere 'fließen'",
+   "function": "Seitliche Beweglichkeit von Lipiden und Proteinen in der Doppelschicht, beschrieben im Flüssig-Mosaik-Modell.",
+   "images": [],
+   "en": "Membrane fluidity"
+  },
+  {
+   "id": "membrane_proteins",
+   "name": "Membranproteine",
+   "parent": "plasma_membrane",
+   "etymology": "Griechisch proteios 'von erster Bedeutung'",
+   "function": "In die Membran eingebettete oder an ihr haftende Proteine, die den größten Teil ihrer Arbeit leisten.",
+   "images": [],
+   "en": "Membrane proteins"
+  },
+  {
+   "id": "integral_protein",
+   "name": "Integrales Membranprotein",
+   "parent": "membrane_proteins",
+   "etymology": "Lateinisch integer 'ganz'",
+   "function": "In die Doppelschicht eingebautes Protein, das sie oft mit Alpha-Helices durchquert.",
+   "images": [],
+   "en": "Integral membrane protein"
+  },
+  {
+   "id": "peripheral_protein",
+   "name": "Peripheres Membranprotein",
+   "parent": "membrane_proteins",
+   "etymology": "Griechisch peripheria 'Umfang'",
+   "function": "An die Membranoberfläche gebundenes Protein, das nicht in die Doppelschicht eindringt.",
+   "images": [],
+   "en": "Peripheral membrane protein"
+  },
+  {
+   "id": "glycocalyx",
+   "name": "Glykokalyx",
+   "parent": "membrane_proteins",
+   "etymology": "Griechisch glykys 'süß' + kalyx 'Becher, Hülse'",
+   "function": "Zuckermantel der Außenseite aus Glykoproteinen und Glykolipiden; schützt und vermittelt das Erkennen.",
+   "images": [],
+   "en": "Glycocalyx"
+  },
+  {
+   "id": "gpcr_receptor",
+   "name": "G-Protein-gekoppelter Rezeptor",
+   "parent": "membrane_proteins",
+   "etymology": "G für Guaninnukleotid-bindend; lateinisch recipere 'empfangen'",
+   "function": "Rezeptor mit sieben Durchgängen, der ein G-Protein aktiviert, wenn ein Ligand bindet.",
+   "images": [],
+   "en": "G protein-coupled receptor",
+   "synonyms": [
+    "GPCR"
+   ]
+  },
+  {
+   "id": "rtk_receptor",
+   "name": "Rezeptor-Tyrosinkinase",
+   "parent": "membrane_proteins",
+   "etymology": "Griechisch tyros 'Käse' (Tyrosin) + kinein 'bewegen'",
+   "function": "Rezeptor, der sich bei Bindung eines Wachstumsfaktors zum Paar verbindet und sich selbst an Tyrosinen phosphoryliert.",
+   "images": [],
+   "en": "Receptor tyrosine kinase",
+   "synonyms": [
+    "RTK"
+   ]
+  },
+  {
+   "id": "ion_channel_receptor",
+   "name": "Ligandengesteuerter Ionenkanal",
+   "parent": "membrane_proteins",
+   "etymology": "Lateinisch ligare 'binden'",
+   "function": "Kanal, der sich öffnet, wenn ein Botenstoff wie Acetylcholin bindet; gibt eine schnelle Antwort.",
+   "images": [],
+   "en": "Ligand-gated ion channel"
+  },
+  {
+   "id": "integrin",
+   "name": "Integrin",
+   "parent": "membrane_proteins",
+   "etymology": "Lateinisch integrare 'ganz machen'",
+   "function": "Haftrezeptor aus zwei verschiedenen Ketten, der die extrazelluläre Matrix mit dem Aktinskelett verbindet.",
+   "images": [],
+   "en": "Integrin"
+  },
+  {
+   "id": "cadherin",
+   "name": "Cadherin",
+   "parent": "membrane_proteins",
+   "etymology": "Lateinisch adhaerere 'kleben' + 'Kalzium'",
+   "function": "Kalziumabhängiges Haftprotein, das Nachbarzellen verbindet.",
+   "images": [],
+   "en": "Cadherin"
+  },
+  {
+   "id": "aquaporin",
+   "name": "Aquaporin",
+   "parent": "membrane_proteins",
+   "etymology": "Lateinisch aqua 'Wasser' + porus 'Durchgang'",
+   "function": "Kanalprotein, durch das Wasser die Membran schnell durchquert.",
+   "images": [],
+   "en": "Aquaporin",
+   "synonyms": [
+    "Wasserkanal"
+   ]
+  },
+  {
+   "id": "membrane_transport_proteins",
+   "name": "Membrantransportproteine",
+   "parent": "plasma_membrane",
+   "etymology": "Lateinisch transportare 'hinübertragen'",
+   "function": "Proteine, die bestimmte Stoffe durch die Doppelschicht bringen.",
+   "images": [],
+   "en": "Membrane transport proteins"
+  },
+  {
+   "id": "simple_diffusion",
+   "name": "Einfache Diffusion",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Lateinisch diffundere 'ausbreiten'",
+   "function": "Kleine unpolare Moleküle wie O2, CO2 und Ethanol durchqueren die Doppelschicht ohne Hilfe entlang ihres Gefälles.",
+   "images": [],
+   "en": "Simple diffusion"
+  },
+  {
+   "id": "channel_protein",
+   "name": "Kanalprotein",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Altfranzösisch chanel 'Kanal'",
+   "function": "Pore, die Ionen oder Wasser passiv entlang ihres Gefälles fließen lässt; kann steuerbar sein.",
+   "images": [],
+   "en": "Channel protein"
+  },
+  {
+   "id": "voltage_gated_channel",
+   "name": "Spannungsgesteuerter Kanal",
+   "parent": "channel_protein",
+   "etymology": "Italienisch voltaico, nach Alessandro Volta",
+   "function": "Kanal, der sich bei einer Änderung des Membranpotentials öffnet, zum Beispiel Na+-Kanäle der Nerven.",
+   "images": [],
+   "en": "Voltage-gated channel"
+  },
+  {
+   "id": "leak_channel",
+   "name": "Leckkanal",
+   "parent": "channel_protein",
+   "etymology": "Altenglisch hlec 'undicht'",
+   "function": "Immer offener K+-Kanal, der das Ruhemembranpotential bestimmt.",
+   "images": [],
+   "en": "Leak channel"
+  },
+  {
+   "id": "carrier_protein",
+   "name": "Carrierprotein",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Altfranzösisch carier 'tragen'",
+   "function": "Transporter, der einen Stoff bindet, seine Form ändert und ihn auf der anderen Seite freigibt.",
+   "images": [],
+   "en": "Carrier protein"
+  },
+  {
+   "id": "glut_transporter",
+   "name": "GLUT-Glukosetransporter",
+   "parent": "carrier_protein",
+   "etymology": "Kurz für englisch glucose transporter; griechisch gleukos 'süßer Wein'",
+   "function": "Carrier der erleichterten Diffusion für Glukose; GLUT4 wird durch Insulin an die Oberfläche gebracht.",
+   "images": [],
+   "en": "GLUT glucose transporter"
+  },
+  {
+   "id": "sglt_transporter",
+   "name": "SGLT-Natrium-Glukose-Transporter",
+   "parent": "carrier_protein",
+   "etymology": "Kurz für englisch sodium-glucose linked transporter",
+   "function": "Symporter, der mit dem Natriumgefälle Glukose gegen ihr eigenes Gefälle aufnimmt.",
+   "images": [],
+   "en": "SGLT sodium-glucose transporter"
+  },
+  {
+   "id": "sodium_potassium_pump",
+   "name": "Natrium-Kalium-Pumpe (Na+/K+-ATPase)",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Lateinisch natrium 'Soda' + kalium 'Pottasche'",
+   "function": "Primär aktiver Transporter, der mit einem ATP 3 Na+ hinaus und 2 K+ hinein befördert; schafft die Gefälle, die die meisten anderen Transporte nutzen.",
+   "images": [],
+   "en": "Sodium-potassium pump (Na+/K+-ATPase)",
+   "synonyms": [
+    "Na/K-Pumpe",
+    "Na+/K+-ATPase"
+   ]
+  },
+  {
+   "id": "calcium_pump",
+   "name": "Kalziumpumpe (SERCA und PMCA)",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Lateinisch calx 'Kalk'",
+   "function": "ATPase, die Ca2+ aus dem Zytosol ins ER oder aus der Zelle schafft.",
+   "images": [],
+   "en": "Calcium pump (SERCA and PMCA)",
+   "synonyms": [
+    "SERCA"
+   ]
+  },
+  {
+   "id": "proton_pump",
+   "name": "Protonenpumpe (V-Typ-ATPase)",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Griechisch proton 'erster'",
+   "function": "ATP-getriebene Pumpe, die Lysosomen und Vesikel ansäuert.",
+   "images": [],
+   "en": "Proton pump (V-type ATPase)"
+  },
+  {
+   "id": "symporter",
+   "name": "Symporter",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Griechisch syn 'zusammen' + phoros 'tragend'",
+   "function": "Sekundär aktiver Transporter, der zwei Stoffe in dieselbe Richtung bewegt, einen bergab, einen bergauf.",
+   "images": [],
+   "en": "Symporter",
+   "synonyms": [
+    "Kotransporter"
+   ]
+  },
+  {
+   "id": "antiporter",
+   "name": "Antiporter",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Griechisch anti 'gegen'",
+   "function": "Sekundär aktiver Transporter, der zwei Stoffe in Gegenrichtung bewegt, zum Beispiel der Na+/Ca2+-Austauscher.",
+   "images": [],
+   "en": "Antiporter",
+   "synonyms": [
+    "Austauscher"
+   ]
+  },
+  {
+   "id": "osmosis",
+   "name": "Osmose",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Griechisch osmos 'stoßen'",
+   "function": "Nettobewegung von Wasser durch eine Membran zur Seite mit mehr gelösten Teilchen.",
+   "images": [],
+   "en": "Osmosis"
+  },
+  {
+   "id": "vesicular_transport",
+   "name": "Vesikeltransport",
+   "parent": "membrane_transport_proteins",
+   "etymology": "Lateinisch vesicula 'kleine Blase'",
+   "function": "Massentransport von Material in membranumhüllten Bläschen.",
+   "images": [],
+   "en": "Vesicular transport",
+   "synonyms": [
+    "vesikulärer Transport"
+   ]
+  },
+  {
+   "id": "endocytosis",
+   "name": "Endozytose",
+   "parent": "vesicular_transport",
+   "etymology": "Griechisch endon 'innerhalb' + kytos 'Zelle'",
+   "function": "Aufnahme von Material, indem sich die Membran nach innen einstülpt.",
+   "images": [],
+   "en": "Endocytosis"
+  },
+  {
+   "id": "phagocytosis",
+   "name": "Phagozytose",
+   "parent": "endocytosis",
+   "etymology": "Griechisch phagein 'essen'",
+   "function": "Verschlingen großer Teilchen oder Mikroben in ein Phagosom.",
+   "images": [],
+   "en": "Phagocytosis",
+   "synonyms": [
+    "Zellfressen"
+   ]
+  },
+  {
+   "id": "pinocytosis",
+   "name": "Pinozytose",
+   "parent": "endocytosis",
+   "etymology": "Griechisch pinein 'trinken'",
+   "function": "Aufnahme von Flüssigkeit und darin Gelöstem in kleinen Vesikeln.",
+   "images": [],
+   "en": "Pinocytosis",
+   "synonyms": [
+    "Zelltrinken"
+   ]
+  },
+  {
+   "id": "receptor_mediated_endocytosis",
+   "name": "Rezeptorvermittelte Endozytose",
+   "parent": "endocytosis",
+   "etymology": "Lateinisch recipere 'empfangen'",
+   "function": "Gezielte Aufnahme von Liganden wie LDL über clathrinbedeckte Gruben.",
+   "images": [],
+   "en": "Receptor-mediated endocytosis"
+  },
+  {
+   "id": "clathrin_coat",
+   "name": "Clathrinhülle",
+   "parent": "endocytosis",
+   "etymology": "Lateinisch clathri 'Gitter'",
+   "function": "Dreibeinige Proteine, die einen Käfig um knospende Vesikel bilden.",
+   "images": [],
+   "en": "Clathrin coat"
+  },
+  {
+   "id": "exocytosis",
+   "name": "Exozytose",
+   "parent": "vesicular_transport",
+   "etymology": "Griechisch exo 'außen' + kytos 'Zelle'",
+   "function": "Verschmelzen von Vesikeln mit der Plasmamembran, um Inhalt abzugeben oder Membranproteine einzubauen.",
+   "images": [],
+   "en": "Exocytosis"
+  },
+  {
+   "id": "transcytosis",
+   "name": "Transzytose",
+   "parent": "vesicular_transport",
+   "etymology": "Lateinisch trans 'quer über'",
+   "function": "Transport eines Vesikels quer durch eine Zelle, zum Beispiel durch ein Kapillarendothel.",
+   "images": [],
+   "en": "Transcytosis"
+  },
+  {
+   "id": "membrane_potential_topic",
+   "name": "Membranpotential",
+   "parent": "plasma_membrane",
+   "etymology": "Lateinisch potentia 'Kraft'",
+   "function": "Spannung über der Plasmamembran, in Ruhe innen negativ.",
+   "images": [],
+   "en": "Membrane potential"
+  },
+  {
+   "id": "resting_potential",
+   "name": "Ruhepotential",
+   "parent": "membrane_potential_topic",
+   "etymology": "Lateinisch restare 'bleiben'",
+   "function": "Etwa -70 mV in einem Neuron, vor allem bestimmt durch K+-Leckkanäle und die Na+/K+-Pumpe.",
+   "images": [],
+   "en": "Resting potential",
+   "synonyms": [
+    "Ruhemembranpotential"
+   ]
+  },
+  {
+   "id": "concentration_gradient",
+   "name": "Konzentrationsgradient",
+   "parent": "membrane_potential_topic",
+   "etymology": "Lateinisch concentrare 'zu einem Mittelpunkt bringen' + gradus 'Stufe'",
+   "function": "Unterschied der Konzentration eines Stoffes über einer Membran, der Energie speichert.",
+   "images": [],
+   "en": "Concentration gradient",
+   "synonyms": [
+    "Konzentrationsgefälle"
+   ]
+  },
+  {
+   "id": "electrochemical_gradient",
+   "name": "Elektrochemischer Gradient",
+   "parent": "membrane_potential_topic",
+   "etymology": "Griechisch elektron 'Bernstein'",
+   "function": "Gemeinsame chemische und elektrische Antriebskraft auf ein Ion.",
+   "images": [],
+   "en": "Electrochemical gradient"
+  },
+  {
+   "id": "nuclear_envelope",
+   "name": "Kernhülle",
+   "parent": "nucleus",
+   "etymology": "Lateinisch nucleus 'Kern' + involvere 'einwickeln'",
+   "function": "Doppelmembran um den Zellkern, die in das endoplasmatische Retikulum übergeht.",
+   "images": [],
+   "en": "Nuclear envelope"
+  },
+  {
+   "id": "outer_nuclear_membrane",
+   "name": "Äußere Kernmembran",
+   "parent": "nuclear_envelope",
+   "etymology": "Lateinisch externus 'äußerer'",
+   "function": "Äußere Membran der Hülle, mit Ribosomen besetzt und mit dem rauen ER verbunden.",
+   "images": [],
+   "en": "Outer nuclear membrane"
+  },
+  {
+   "id": "inner_nuclear_membrane",
+   "name": "Innere Kernmembran",
+   "parent": "nuclear_envelope",
+   "etymology": "Lateinisch internus 'innerer'",
+   "function": "Innere Membran, an der Kernlamina und Chromatin verankert sind.",
+   "images": [],
+   "en": "Inner nuclear membrane"
+  },
+  {
+   "id": "nuclear_pore",
+   "name": "Kernporenkomplex",
+   "parent": "nuclear_envelope",
+   "etymology": "Griechisch poros 'Durchgang'",
+   "function": "Großer Proteinkanal, der den Verkehr von Proteinen und RNA zwischen Zellkern und Zytoplasma regelt.",
+   "images": [],
+   "en": "Nuclear pore complex",
+   "synonyms": [
+    "Kernpore"
+   ]
+  },
+  {
+   "id": "nuclear_lamina",
+   "name": "Kernlamina",
+   "parent": "nuclear_envelope",
+   "etymology": "Lateinisch lamina 'dünne Platte'",
+   "function": "Geflecht aus Laminfäden unter der inneren Membran, das dem Zellkern Form gibt und das Chromatin ordnet.",
+   "images": [],
+   "en": "Nuclear lamina"
+  },
+  {
+   "id": "nucleolus",
+   "name": "Nukleolus",
+   "parent": "nucleus",
+   "etymology": "Lateinisch nucleolus 'kleiner Kern'",
+   "function": "Dichter Bereich, in dem ribosomale RNA hergestellt wird und die Untereinheiten der Ribosomen zusammengebaut werden.",
+   "images": [],
+   "en": "Nucleolus",
+   "synonyms": [
+    "Kernkörperchen",
+    "Nucleolus"
+   ]
+  },
+  {
+   "id": "chromatin",
+   "name": "Chromatin",
+   "parent": "nucleus",
+   "etymology": "Griechisch chroma 'Farbe'",
+   "function": "Um Histone zu Nukleosomen gewickelte DNA; ihre Packung bestimmt, welche Gene lesbar sind.",
+   "images": [],
+   "en": "Chromatin"
+  },
+  {
+   "id": "euchromatin",
+   "name": "Euchromatin",
+   "parent": "chromatin",
+   "etymology": "Griechisch eu 'gut, echt' + Chromatin",
+   "function": "Locker gepacktes, genreiches Chromatin, das abgelesen werden kann.",
+   "images": [],
+   "en": "Euchromatin"
+  },
+  {
+   "id": "heterochromatin",
+   "name": "Heterochromatin",
+   "parent": "chromatin",
+   "etymology": "Griechisch heteros 'anderer'",
+   "function": "Dicht gepacktes, dunkel gefärbtes Chromatin, das meist stumm ist; liegt am Kernrand und an den Zentromeren.",
+   "images": [],
+   "en": "Heterochromatin"
+  },
+  {
+   "id": "nucleosome",
+   "name": "Nukleosom",
+   "parent": "chromatin",
+   "etymology": "Lateinisch nucleus 'Kern' + griechisch soma 'Körper'",
+   "function": "147 Basenpaare DNA, um ein Oktamer aus Histonen gewickelt; erste Stufe der Verpackung.",
+   "images": [],
+   "en": "Nucleosome"
+  },
+  {
+   "id": "histone",
+   "name": "Histon",
+   "parent": "chromatin",
+   "etymology": "Griechisch histos 'Gewebe, Netz'",
+   "function": "Kleines basisches Protein, um das sich DNA wickelt; seine Schwänze tragen regulierende Markierungen.",
+   "images": [],
+   "en": "Histone"
+  },
+  {
+   "id": "chromosome",
+   "name": "Chromosom",
+   "parent": "nucleus",
+   "etymology": "Griechisch chroma 'Farbe' + soma 'Körper'",
+   "function": "Ein langes DNA-Molekül mit seinen Proteinen; 46 in menschlichen Zellen.",
+   "images": [],
+   "en": "Chromosome"
+  },
+  {
+   "id": "centromere",
+   "name": "Zentromer",
+   "parent": "chromosome",
+   "etymology": "Griechisch kentron 'Mittelpunkt' + meros 'Teil'",
+   "function": "Einschnürung, an der die Schwesterchromatiden zusammenhängen und das Kinetochor entsteht.",
+   "images": [],
+   "en": "Centromere"
+  },
+  {
+   "id": "telomere",
+   "name": "Telomer",
+   "parent": "chromosome",
+   "etymology": "Griechisch telos 'Ende' + meros 'Teil'",
+   "function": "Wiederholte Sequenz als Kappe der Chromosomenenden; wird mit jeder Teilung kürzer.",
+   "images": [],
+   "en": "Telomere"
+  },
+  {
+   "id": "kinetochore",
+   "name": "Kinetochor",
+   "parent": "chromosome",
+   "etymology": "Griechisch kinein 'bewegen' + choros 'Ort'",
+   "function": "Proteinkomplex am Zentromer, der an die Mikrotubuli der Spindel bindet.",
+   "images": [],
+   "en": "Kinetochore"
+  },
+  {
+   "id": "endoplasmic_reticulum",
+   "name": "Endoplasmatisches Retikulum",
+   "parent": "endomembrane_system",
+   "etymology": "Griechisch endon 'innerhalb' + plasma, lateinisch reticulum 'kleines Netz'",
+   "function": "Zusammenhängendes Membrannetz, das Proteine und Lipide herstellt und Kalzium speichert.",
+   "images": [],
+   "en": "Endoplasmic reticulum",
+   "synonyms": [
+    "ER"
+   ]
+  },
+  {
+   "id": "rough_er",
+   "name": "Raues endoplasmatisches Retikulum",
+   "parent": "endoplasmic_reticulum",
+   "etymology": "Altenglisch ruh 'rau'",
+   "function": "Mit Ribosomen besetztes ER; stellt Sekret- und Membranproteine her.",
+   "images": [],
+   "en": "Rough endoplasmic reticulum",
+   "synonyms": [
+    "raues ER",
+    "RER"
+   ]
+  },
+  {
+   "id": "smooth_er",
+   "name": "Glattes endoplasmatisches Retikulum",
+   "parent": "endoplasmic_reticulum",
+   "etymology": "Altenglisch smoth 'glatt'",
+   "function": "ER ohne Ribosomen; stellt Lipide her, entgiftet Medikamente und speichert Kalzium.",
+   "images": [],
+   "en": "Smooth endoplasmic reticulum",
+   "synonyms": [
+    "glattes ER",
+    "SER"
+   ]
+  },
+  {
+   "id": "sarcoplasmic_reticulum",
+   "name": "Sarkoplasmatisches Retikulum",
+   "parent": "endoplasmic_reticulum",
+   "etymology": "Griechisch sarx 'Fleisch'",
+   "function": "Spezialisiertes glattes ER der Muskelzellen, das Ca2+ für die Kontraktion speichert und freigibt.",
+   "images": [],
+   "en": "Sarcoplasmic reticulum"
+  },
+  {
+   "id": "signal_recognition_particle",
+   "name": "Signalerkennungspartikel",
+   "parent": "endoplasmic_reticulum",
+   "etymology": "Lateinisch signum 'Zeichen'",
+   "function": "Teilchen aus RNA und Protein, das Ribosomen, die Sekretproteine bilden, zum ER führt.",
+   "images": [],
+   "en": "Signal recognition particle",
+   "synonyms": [
+    "SRP"
+   ]
+  },
+  {
+   "id": "translocon",
+   "name": "Translocon (Sec61)",
+   "parent": "endoplasmic_reticulum",
+   "etymology": "Lateinisch translocare 'hinüberbewegen'",
+   "function": "Kanal in der ER-Membran, der neue Proteine ins Lumen fädelt.",
+   "images": [],
+   "en": "Translocon (Sec61)"
+  },
+  {
+   "id": "chaperone_bip",
+   "name": "Chaperon BiP",
+   "parent": "endoplasmic_reticulum",
+   "etymology": "Französisch chaperon 'Beschützer'",
+   "function": "Protein im Lumen, das neuen Proteinen beim Falten hilft und falsch gefaltete kennzeichnet.",
+   "images": [],
+   "en": "Chaperone BiP"
+  },
+  {
+   "id": "er_lumen",
+   "name": "ER-Lumen",
+   "parent": "endoplasmic_reticulum",
+   "etymology": "Lateinisch lumen 'Licht, Öffnung'",
+   "function": "Innenraum des ER, in dem Proteine sich falten und verändert werden.",
+   "images": [],
+   "en": "ER lumen"
+  },
+  {
+   "id": "golgi_apparatus",
+   "name": "Golgi-Apparat",
+   "parent": "endomembrane_system",
+   "etymology": "Camillo Golgi, italienischer Histologe",
+   "function": "Stapel flacher Säcke, der Proteine und Lipide verändert, sortiert und verpackt.",
+   "images": [],
+   "en": "Golgi apparatus",
+   "synonyms": [
+    "Golgi-Komplex"
+   ]
+  },
+  {
+   "id": "cis_golgi",
+   "name": "Cis-Golgi-Netz",
+   "parent": "golgi_apparatus",
+   "etymology": "Lateinisch cis 'diesseits'",
+   "function": "Eingangsseite des Golgi-Apparats; empfängt Vesikel vom endoplasmatischen Retikulum und sortiert aus, was dorthin zurück soll.",
+   "images": [],
+   "en": "Cis-Golgi network"
+  },
+  {
+   "id": "medial_golgi",
+   "name": "Mittlerer Golgi",
+   "parent": "golgi_apparatus",
+   "etymology": "Lateinisch medius 'mittlerer'",
+   "function": "Mittlere Zisternen, in denen viele Zuckerketten gestutzt und ergänzt werden.",
+   "images": [],
+   "en": "Medial Golgi",
+   "synonyms": [
+    "medialer Golgi"
+   ]
+  },
+  {
+   "id": "trans_golgi",
+   "name": "Trans-Golgi-Netz",
+   "parent": "golgi_apparatus",
+   "etymology": "Lateinisch trans 'quer über'",
+   "function": "Ausgangsseite, die Fracht in Vesikel für Membran, Lysosomen oder Sekretion sortiert.",
+   "images": [],
+   "en": "Trans-Golgi network"
+  },
+  {
+   "id": "golgi_cisterna",
+   "name": "Golgi-Zisterne",
+   "parent": "golgi_apparatus",
+   "etymology": "Lateinisch cisterna 'Speicher'",
+   "function": "Ein einzelner flacher Membransack des Golgi-Stapels.",
+   "images": [],
+   "en": "Golgi cisterna"
+  },
+  {
+   "id": "glycosylation",
+   "name": "Glykosylierung",
+   "parent": "golgi_apparatus",
+   "etymology": "Griechisch glykys 'süß' (glycosyl 'Zuckergruppe')",
+   "function": "Anheften von Zuckerketten an Proteine und Lipide in ER und Golgi.",
+   "images": [],
+   "en": "Glycosylation"
+  },
+  {
+   "id": "secretory_vesicle",
+   "name": "Sekretvesikel",
+   "parent": "endomembrane_system",
+   "etymology": "Lateinisch secernere 'trennen'",
+   "function": "Vesikel, das Produkte vom Golgi zur Abgabe an die Plasmamembran bringt.",
+   "images": [],
+   "en": "Secretory vesicle",
+   "synonyms": [
+    "sekretorisches Vesikel"
+   ]
+  },
+  {
+   "id": "coat_copii",
+   "name": "COPII-Vesikel",
+   "parent": "secretory_vesicle",
+   "etymology": "Englisch coat protein complex II, Hüllproteinkomplex II",
+   "function": "Vesikel, das Fracht vom ER vorwärts zum Golgi bringt.",
+   "images": [],
+   "en": "COPII vesicle"
+  },
+  {
+   "id": "coat_copi",
+   "name": "COPI-Vesikel",
+   "parent": "secretory_vesicle",
+   "etymology": "Englisch coat protein complex I, Hüllproteinkomplex I",
+   "function": "Vesikel, das Proteine vom Golgi zurück zum ER bringt.",
+   "images": [],
+   "en": "COPI vesicle"
+  },
+  {
+   "id": "lysosome",
+   "name": "Lysosom",
+   "parent": "endomembrane_system",
+   "etymology": "Griechisch lysis 'Lösung' + soma 'Körper'",
+   "function": "Saures Organell (pH etwa 4,5) mit Hydrolasen, das Material verdaut.",
+   "images": [],
+   "en": "Lysosome"
+  },
+  {
+   "id": "lysosomal_enzymes",
+   "name": "Saure Hydrolasen",
+   "parent": "lysosome",
+   "etymology": "Griechisch hydor 'Wasser' + lysis 'Lösung'",
+   "function": "Enzyme, die Proteine, Lipide, Zucker und Nukleinsäuren bei saurem pH abbauen.",
+   "images": [],
+   "en": "Acid hydrolases"
+  },
+  {
+   "id": "phagolysosome",
+   "name": "Phagolysosom",
+   "parent": "lysosome",
+   "etymology": "Griechisch phagein 'essen' + Lysosom",
+   "function": "Verschmelzung aus Phagosom und Lysosom, in der Mikroben getötet werden.",
+   "images": [],
+   "en": "Phagolysosome"
+  },
+  {
+   "id": "autophagosome",
+   "name": "Autophagosom",
+   "parent": "endomembrane_system",
+   "etymology": "Griechisch autos 'selbst' + phagein 'essen'",
+   "function": "Vesikel mit Doppelmembran, das beschädigte Organellen umschließt und mit einem Lysosom verschmilzt.",
+   "images": [],
+   "en": "Autophagosome"
+  },
+  {
+   "id": "endosome",
+   "name": "Endosom",
+   "parent": "endomembrane_system",
+   "etymology": "Griechisch endon 'innerhalb' + soma 'Körper'",
+   "function": "Sortierraum zwischen Oberfläche und Lysosom; frühe, späte und Recycling-Form.",
+   "images": [],
+   "en": "Endosome"
+  },
+  {
+   "id": "peroxisome",
+   "name": "Peroxisom",
+   "parent": "endomembrane_system",
+   "etymology": "Lateinisch per 'sehr' + Oxygenium",
+   "function": "Organell, das sehr langkettige Fettsäuren abbaut und Wasserstoffperoxid mit Katalase entgiftet.",
+   "images": [],
+   "en": "Peroxisome"
+  },
+  {
+   "id": "catalase",
+   "name": "Katalase",
+   "parent": "peroxisome",
+   "etymology": "Griechisch katalysis 'Auflösung'",
+   "function": "Enzym, das Wasserstoffperoxid in Wasser und Sauerstoff umwandelt.",
+   "images": [],
+   "en": "Catalase"
+  },
+  {
+   "id": "vacuole",
+   "name": "Vakuole",
+   "parent": "endomembrane_system",
+   "etymology": "Lateinisch vacuus 'leer'",
+   "function": "Großer, flüssigkeitsgefüllter Sack in Pflanzen und Pilzen, der Stoffe speichert und den Zelldruck hält.",
+   "images": [],
+   "en": "Vacuole"
+  },
+  {
+   "id": "mitochondrion",
+   "name": "Mitochondrium",
+   "parent": "energy_organelles",
+   "etymology": "Griechisch mitos 'Faden' + chondrion 'Körnchen'",
+   "function": "Organell, das das meiste ATP durch oxidative Phosphorylierung herstellt; hat eigene DNA.",
+   "images": [],
+   "en": "Mitochondrion",
+   "synonyms": [
+    "Kraftwerk der Zelle",
+    "Mitochondrien"
+   ]
+  },
+  {
+   "id": "outer_mito_membrane",
+   "name": "Äußere Mitochondrienmembran",
+   "parent": "mitochondrion",
+   "etymology": "Lateinisch externus 'äußerer'",
+   "function": "Poröse Membran mit Porinen, durchlässig für Moleküle bis etwa 5 kDa.",
+   "images": [],
+   "en": "Outer mitochondrial membrane"
+  },
+  {
+   "id": "inner_mito_membrane",
+   "name": "Innere Mitochondrienmembran",
+   "parent": "mitochondrion",
+   "etymology": "Lateinisch internus 'innerer'",
+   "function": "Gefaltete, dichte Membran mit Atmungskette und ATP-Synthase.",
+   "images": [],
+   "en": "Inner mitochondrial membrane"
+  },
+  {
+   "id": "cristae",
+   "name": "Cristae",
+   "parent": "mitochondrion",
+   "etymology": "Lateinisch crista 'Kamm'",
+   "function": "Falten der inneren Membran, die ihre Fläche für die ATP-Bildung vergrößern.",
+   "images": [],
+   "en": "Cristae"
+  },
+  {
+   "id": "intermembrane_space",
+   "name": "Intermembranraum",
+   "parent": "mitochondrion",
+   "etymology": "Lateinisch inter 'zwischen'",
+   "function": "Spalt zwischen den beiden Membranen, in dem sich Protonen ansammeln.",
+   "images": [],
+   "en": "Intermembrane space"
+  },
+  {
+   "id": "mito_matrix",
+   "name": "Mitochondrienmatrix",
+   "parent": "mitochondrion",
+   "etymology": "Lateinisch matrix 'Gebärmutter, Quelle'",
+   "function": "Innerster Raum mit den Enzymen des Citratzyklus, mtDNA und Ribosomen.",
+   "images": [],
+   "en": "Mitochondrial matrix"
+  },
+  {
+   "id": "mtdna",
+   "name": "Mitochondriale DNA",
+   "parent": "mitochondrion",
+   "etymology": "Griechisch mitos 'Faden' + DNA",
+   "function": "Kleines ringförmiges Genom aus 37 Genen, das von der Mutter vererbt wird.",
+   "images": [],
+   "en": "Mitochondrial DNA",
+   "synonyms": [
+    "mtDNA"
+   ]
+  },
+  {
+   "id": "electron_transport_chain",
+   "name": "Atmungskette",
+   "parent": "mitochondrion",
+   "etymology": "Griechisch elektron 'Bernstein'",
+   "function": "Komplexe I bis IV in der inneren Membran, die Elektronen weitergeben und Protonen pumpen.",
+   "images": [],
+   "en": "Electron transport chain",
+   "synonyms": [
+    "Elektronentransportkette"
+   ]
+  },
+  {
+   "id": "atp_synthase",
+   "name": "ATP-Synthase",
+   "parent": "mitochondrion",
+   "etymology": "Griechisch synthesis 'Zusammensetzen'",
+   "function": "Drehendes Enzym, das ATP bildet, während Protonen in die Matrix zurückfließen.",
+   "images": [],
+   "en": "ATP synthase"
+  },
+  {
+   "id": "proton_gradient",
+   "name": "Protonengradient",
+   "parent": "mitochondrion",
+   "etymology": "Griechisch proton 'erster'",
+   "function": "Höhere H+-Konzentration im Intermembranraum; speichert die Energie, die die ATP-Synthase antreibt.",
+   "images": [],
+   "en": "Proton gradient"
+  },
+  {
+   "id": "citric_acid_cycle",
+   "name": "Citratzyklus",
+   "parent": "mitochondrion",
+   "etymology": "Lateinisch citrus 'Zitronenbaum'",
+   "function": "Stoffwechselweg der Matrix, der Acetyl-CoA zu CO2 oxidiert und NADH, FADH2 und GTP liefert.",
+   "images": [],
+   "en": "Citric acid cycle",
+   "synonyms": [
+    "Krebs-Zyklus",
+    "Zitronensäurezyklus",
+    "Tricarbonsäurezyklus"
+   ]
+  },
+  {
+   "id": "beta_oxidation",
+   "name": "Beta-Oxidation",
+   "parent": "mitochondrion",
+   "etymology": "Griechisch beta 'zweiter Buchstabe'",
+   "function": "Stoffwechselweg der Matrix, der Fettsäuren in Acetyl-CoA zerlegt.",
+   "images": [],
+   "en": "Beta oxidation",
+   "synonyms": [
+    "Fettsäureabbau",
+    "Fettverbrennung"
+   ]
+  },
+  {
+   "id": "cytochrome_c",
+   "name": "Cytochrom c",
+   "parent": "mitochondrion",
+   "etymology": "Griechisch kytos 'Zelle' + chroma 'Farbe'",
+   "function": "Kleiner Überträger zwischen Komplex III und IV; wird bei der Apoptose ins Zytosol freigesetzt.",
+   "images": [],
+   "en": "Cytochrome c"
+  },
+  {
+   "id": "chloroplast",
+   "name": "Chloroplast",
+   "parent": "energy_organelles",
+   "etymology": "Griechisch chloros 'grün' + plastos 'geformt'",
+   "function": "Pflanzenorganell, in dem die Photosynthese Licht in Zucker umwandelt.",
+   "images": [],
+   "en": "Chloroplast"
+  },
+  {
+   "id": "thylakoid",
+   "name": "Thylakoid",
+   "parent": "chloroplast",
+   "etymology": "Griechisch thylakos 'Sack'",
+   "function": "Membranscheibe im Chloroplasten, in der die Lichtreaktionen ablaufen.",
+   "images": [],
+   "en": "Thylakoid"
+  },
+  {
+   "id": "stroma",
+   "name": "Stroma",
+   "parent": "chloroplast",
+   "etymology": "Griechisch stroma 'Bett'",
+   "function": "Flüssigkeit im Chloroplasten, in der der Calvin-Zyklus CO2 bindet.",
+   "images": [],
+   "en": "Stroma"
+  },
+  {
+   "id": "cytosol",
+   "name": "Zytosol",
+   "parent": "cytoplasm",
+   "etymology": "Griechisch kytos 'Zelle' + lateinisch solutus 'gelöst'",
+   "function": "Gelartige Flüssigkeit des Zytoplasmas, in der Glykolyse und Proteinbildung ablaufen.",
+   "images": [],
+   "en": "Cytosol"
+  },
+  {
+   "id": "glycolysis",
+   "name": "Glykolyse",
+   "parent": "cytosol",
+   "etymology": "Griechisch glykys 'süß' + lysis 'Lösung'",
+   "function": "Abbau von Glukose zu Pyruvat im Zytosol in zehn Schritten; liefert 2 ATP und 2 NADH.",
+   "images": [],
+   "en": "Glycolysis",
+   "synonyms": [
+    "Glukoseabbau",
+    "Embden-Meyerhof-Weg"
+   ]
+  },
+  {
+   "id": "fatty_acid_synthesis",
+   "name": "Fettsäuresynthese",
+   "parent": "cytosol",
+   "etymology": "Englisch 'Fett' von altenglisch fætt",
+   "function": "Aufbau von Fettsäuren aus Acetyl-CoA im Zytosol.",
+   "images": [],
+   "en": "Fatty acid synthesis"
+  },
+  {
+   "id": "pentose_phosphate",
+   "name": "Pentosephosphatweg",
+   "parent": "cytosol",
+   "etymology": "Griechisch pente 'fünf'",
+   "function": "Stoffwechselweg im Zytosol, der NADPH und Ribosezucker liefert.",
+   "images": [],
+   "en": "Pentose phosphate pathway",
+   "synonyms": [
+    "Hexosemonophosphatweg"
+   ]
+  },
+  {
+   "id": "ribosome",
+   "name": "Ribosom",
+   "parent": "cytoplasm",
+   "etymology": "Ribose + griechisch soma 'Körper'",
+   "function": "Maschine aus RNA und Protein, die mRNA in Protein übersetzt.",
+   "images": [],
+   "en": "Ribosome"
+  },
+  {
+   "id": "small_subunit",
+   "name": "Kleine ribosomale Untereinheit (40S)",
+   "parent": "ribosome",
+   "etymology": "Lateinisch sub 'unter' + unus 'eins'",
+   "function": "Kleinere Untereinheit (40S) des Ribosoms; bindet die mRNA und prüft beim Entschlüsseln die Paarung von Codon und Anticodon.",
+   "images": [],
+   "en": "Small ribosomal subunit (40S)"
+  },
+  {
+   "id": "large_subunit",
+   "name": "Große ribosomale Untereinheit (60S)",
+   "parent": "ribosome",
+   "etymology": "Altfranzösisch large 'breit'",
+   "function": "Größere Untereinheit (60S) des Ribosoms; ihre Peptidyltransferase (ein Ribozym) knüpft die Peptidbindungen zwischen den Aminosäuren.",
+   "images": [],
+   "en": "Large ribosomal subunit (60S)"
+  },
+  {
+   "id": "polysome",
+   "name": "Polysom",
+   "parent": "ribosome",
+   "etymology": "Griechisch polys 'viele' + soma 'Körper'",
+   "function": "Mehrere Ribosomen, die gleichzeitig eine mRNA übersetzen.",
+   "images": [],
+   "en": "Polysome",
+   "synonyms": [
+    "Polyribosom"
+   ]
+  },
+  {
+   "id": "inclusion",
+   "name": "Zytoplasmatische Einschlüsse",
+   "parent": "cytoplasm",
+   "etymology": "Lateinisch includere 'einschließen'",
+   "function": "Gespeichertes Material im Zytoplasma ohne eigene Membran, etwa Glykogenkörnchen, Lipidtröpfchen und Pigment.",
+   "images": [],
+   "en": "Cytoplasmic inclusions"
+  },
+  {
+   "id": "glycogen_granule",
+   "name": "Glykogengranulum",
+   "parent": "inclusion",
+   "etymology": "Griechisch glykys 'süß' + gennan 'erzeugen'",
+   "function": "Verzweigtes Polymer aus Glukose, in Körnchen im Zytoplasma gespeichert, vor allem in Leber und Muskel, und bei Energiebedarf abgebaut.",
+   "images": [],
+   "en": "Glycogen granule"
+  },
+  {
+   "id": "lipid_droplet",
+   "name": "Lipidtröpfchen",
+   "parent": "inclusion",
+   "etymology": "Griechisch lipos 'Fett'",
+   "function": "Fettspeicher mit einer einfachen Phospholipidschicht.",
+   "images": [],
+   "en": "Lipid droplet"
+  },
+  {
+   "id": "lipofuscin",
+   "name": "Lipofuszin",
+   "parent": "inclusion",
+   "etymology": "Griechisch lipos 'Fett' + lateinisch fuscus 'dunkel'",
+   "function": "Braunes Abnutzungspigment, das sich in alten Zellen anreichert.",
+   "images": [],
+   "en": "Lipofuscin",
+   "synonyms": [
+    "Alterspigment"
+   ]
+  },
+  {
+   "id": "proteasome",
+   "name": "Proteasom",
+   "parent": "cytoplasm",
+   "etymology": "Protease 'eiweißspaltendes Enzym' + griechisch soma 'Körper'",
+   "function": "Fassförmiger Komplex, der mit Ubiquitin markierte Proteine abbaut.",
+   "images": [],
+   "en": "Proteasome"
+  },
+  {
+   "id": "ubiquitin",
+   "name": "Ubiquitin",
+   "parent": "cytoplasm",
+   "etymology": "Lateinisch ubique 'überall'",
+   "function": "Kleine Markierung, die Proteine zum Abbau bestimmt.",
+   "images": [],
+   "en": "Ubiquitin"
+  },
+  {
+   "id": "microfilament",
+   "name": "Mikrofilament (Aktinfilament)",
+   "parent": "cytoskeleton",
+   "etymology": "Griechisch mikros 'klein' + lateinisch filum 'Faden'",
+   "function": "7 nm dicker, polarer Faden aus Aktin, der der Zellrinde Festigkeit gibt und Kriechen und Kontraktion antreibt.",
+   "images": [],
+   "en": "Microfilament (actin filament)",
+   "synonyms": [
+    "Aktinfilament",
+    "F-Aktin"
+   ]
+  },
+  {
+   "id": "actin",
+   "name": "Aktin",
+   "parent": "microfilament",
+   "etymology": "Lateinisch agere 'tun'",
+   "function": "Kugelförmiges Protein, das sich zu Fäden zusammenlagert, die am Plus-Ende wachsen.",
+   "images": [],
+   "en": "Actin"
+  },
+  {
+   "id": "myosin",
+   "name": "Myosin",
+   "parent": "microfilament",
+   "etymology": "Griechisch mys 'Muskel'",
+   "function": "Motorprotein, das auf Aktin läuft; bildet die dicken Filamente des Muskels.",
+   "images": [],
+   "en": "Myosin"
+  },
+  {
+   "id": "cell_cortex",
+   "name": "Zellkortex",
+   "parent": "microfilament",
+   "etymology": "Lateinisch cortex 'Rinde'",
+   "function": "Aktinnetz unter der Plasmamembran, das die Zelloberfläche formt.",
+   "images": [],
+   "en": "Cell cortex",
+   "synonyms": [
+    "Zellrinde"
+   ]
+  },
+  {
+   "id": "lamellipodium",
+   "name": "Lamellipodium",
+   "parent": "microfilament",
+   "etymology": "Lateinisch lamella 'dünne Platte' + griechisch pous 'Fuß'",
+   "function": "Breite, aktinreiche Platte am Vorderrand einer wandernden Zelle.",
+   "images": [],
+   "en": "Lamellipodium"
+  },
+  {
+   "id": "filopodium",
+   "name": "Filopodium",
+   "parent": "microfilament",
+   "etymology": "Lateinisch filum 'Faden' + griechisch pous 'Fuß'",
+   "function": "Dünner, fingerartiger Aktinfortsatz, der die Umgebung abtastet.",
+   "images": [],
+   "en": "Filopodium"
+  },
+  {
+   "id": "stress_fibre",
+   "name": "Stressfaser",
+   "parent": "microfilament",
+   "etymology": "Altenglisch strǣc 'starke Anstrengung'",
+   "function": "Bündel aus Aktin und Myosin, das an den Haftstellen zieht.",
+   "images": [],
+   "en": "Stress fibre"
+  },
+  {
+   "id": "contractile_ring",
+   "name": "Kontraktiler Ring",
+   "parent": "microfilament",
+   "etymology": "Lateinisch contrahere 'zusammenziehen'",
+   "function": "Ring aus Aktin und Myosin, der die Zelle am Ende der Mitose entzweischnürt.",
+   "images": [],
+   "en": "Contractile ring"
+  },
+  {
+   "id": "intermediate_filament",
+   "name": "Intermediärfilament",
+   "parent": "cytoskeleton",
+   "etymology": "Lateinisch intermedius 'zwischen'",
+   "function": "10 nm dicker, seilartiger Faden, der mechanische Festigkeit gibt; der Typ hängt von der Zelle ab.",
+   "images": [],
+   "en": "Intermediate filament"
+  },
+  {
+   "id": "keratin",
+   "name": "Keratin",
+   "parent": "intermediate_filament",
+   "etymology": "Griechisch keras 'Horn'",
+   "function": "Intermediärfilament von Epithelzellen, Haaren und Nägeln.",
+   "images": [],
+   "en": "Keratin"
+  },
+  {
+   "id": "vimentin",
+   "name": "Vimentin",
+   "parent": "intermediate_filament",
+   "etymology": "Lateinisch vimen 'biegsamer Zweig'",
+   "function": "Intermediärfilament von Fibroblasten und anderen Bindegewebszellen.",
+   "images": [],
+   "en": "Vimentin"
+  },
+  {
+   "id": "desmin",
+   "name": "Desmin",
+   "parent": "intermediate_filament",
+   "etymology": "Griechisch desmos 'Bindung'",
+   "function": "Intermediärfilament, das in Muskelzellen die Z-Scheiben verbindet.",
+   "images": [],
+   "en": "Desmin"
+  },
+  {
+   "id": "neurofilament",
+   "name": "Neurofilament",
+   "parent": "intermediate_filament",
+   "etymology": "Griechisch neuron 'Nerv'",
+   "function": "Intermediärfilament der Axone, das ihre Dicke bestimmt.",
+   "images": [],
+   "en": "Neurofilament"
+  },
+  {
+   "id": "lamin",
+   "name": "Lamin",
+   "parent": "intermediate_filament",
+   "etymology": "Lateinisch lamina 'dünne Platte'",
+   "function": "Intermediärfilament-Protein, das unter der inneren Kernmembran die Kernlamina bildet und dem Zellkern Form gibt.",
+   "images": [],
+   "en": "Lamin"
+  },
+  {
+   "id": "microtubule",
+   "name": "Mikrotubulus",
+   "parent": "cytoskeleton",
+   "etymology": "Griechisch mikros 'klein' + lateinisch tubulus 'Röhrchen'",
+   "function": "25 nm dickes, hohles Rohr aus Tubulin, das Schienen für den Transport und die Teilungsspindel bildet.",
+   "images": [],
+   "en": "Microtubule"
+  },
+  {
+   "id": "tubulin",
+   "name": "Tubulin",
+   "parent": "microtubule",
+   "etymology": "Lateinisch tubulus 'Röhrchen'",
+   "function": "Paare aus Alpha- und Beta-Tubulin, aus denen Mikrotubuli bestehen.",
+   "images": [],
+   "en": "Tubulin"
+  },
+  {
+   "id": "dynamic_instability",
+   "name": "Dynamische Instabilität",
+   "parent": "microtubule",
+   "etymology": "Griechisch dynamis 'Kraft'",
+   "function": "Wechsel der Mikrotubulusenden zwischen Wachstum und schnellem Schrumpfen.",
+   "images": [],
+   "en": "Dynamic instability"
+  },
+  {
+   "id": "kinesin",
+   "name": "Kinesin",
+   "parent": "cytoskeleton",
+   "etymology": "Griechisch kinein 'bewegen'",
+   "function": "Motor, der Fracht zum Plus-Ende der Mikrotubuli trägt, weg vom Zellkern.",
+   "images": [],
+   "en": "Kinesin"
+  },
+  {
+   "id": "dynein",
+   "name": "Dynein",
+   "parent": "cytoskeleton",
+   "etymology": "Griechisch dynamis 'Kraft'",
+   "function": "Motor, der Fracht zum Minus-Ende trägt, hin zum Zellkern; treibt auch Zilien an.",
+   "images": [],
+   "en": "Dynein"
+  },
+  {
+   "id": "centrosome",
+   "name": "Zentrosom",
+   "parent": "dynein",
+   "etymology": "Griechisch kentron 'Mittelpunkt' + soma 'Körper'",
+   "function": "Wichtigstes Organisationszentrum der Mikrotubuli, mit zwei Zentriolen in einer perizentriolären Matrix.",
+   "images": [],
+   "en": "Centrosome",
+   "synonyms": [
+    "MTOC"
+   ]
+  },
+  {
+   "id": "centriole",
+   "name": "Zentriole",
+   "parent": "dynein",
+   "etymology": "Griechisch kentron 'Mittelpunkt'",
+   "function": "Zylinder aus neun Mikrotubulus-Dreiergruppen; verdoppelt sich einmal pro Zyklus.",
+   "images": [],
+   "en": "Centriole"
+  },
+  {
+   "id": "gamma_tubulin",
+   "name": "Gamma-Tubulin-Ringkomplex",
+   "parent": "dynein",
+   "etymology": "Griechisch gamma 'dritter Buchstabe'",
+   "function": "Schablone am Minus-Ende, an der Mikrotubuli zu wachsen beginnen.",
+   "images": [],
+   "en": "Gamma-tubulin ring complex"
+  },
+  {
+   "id": "mitotic_spindle",
+   "name": "Mitosespindel",
+   "parent": "dynein",
+   "etymology": "Griechisch mitos 'Faden'",
+   "function": "Apparat aus Mikrotubuli, der die Chromosomen trennt.",
+   "images": [],
+   "en": "Mitotic spindle",
+   "synonyms": [
+    "Spindelapparat"
+   ]
+  },
+  {
+   "id": "cilium",
+   "name": "Zilie",
+   "parent": "dynein",
+   "etymology": "Lateinisch cilium 'Wimper'",
+   "function": "Haarförmiger Fortsatz aus Mikrotubuli; bewegliche Zilien (9+2-Kern) schlagen und bewegen Flüssigkeit, einzelne primäre Zilien (9+0) nehmen Signale wahr.",
+   "images": [],
+   "en": "Cilium",
+   "synonyms": [
+    "Flimmerhärchen",
+    "Cilium"
+   ]
+  },
+  {
+   "id": "flagellum",
+   "name": "Flagellum",
+   "parent": "dynein",
+   "etymology": "Lateinisch flagellum 'Peitsche'",
+   "function": "Langer, zilienartiger Schwanz, der eine Samenzelle antreibt.",
+   "images": [],
+   "en": "Flagellum",
+   "synonyms": [
+    "Geißel"
+   ]
+  },
+  {
+   "id": "axoneme",
+   "name": "Axonem",
+   "parent": "dynein",
+   "etymology": "Griechisch axon 'Achse' + nema 'Faden'",
+   "function": "Kern einer Zilie oder Geißel: neun äußere Mikrotubulus-Doppelröhren um ein zentrales Paar, von Dyneinmotoren gebogen, damit das Ganze schlägt.",
+   "images": [],
+   "en": "Axoneme"
+  },
+  {
+   "id": "basal_body",
+   "name": "Basalkörper",
+   "parent": "dynein",
+   "etymology": "Lateinisch basis 'Grundlage'",
+   "function": "Zentriolenartiger Anker am Fuß einer Zilie.",
+   "images": [],
+   "en": "Basal body",
+   "synonyms": [
+    "Basalkörperchen"
+   ]
+  },
+  {
+   "id": "tight_junction",
+   "name": "Tight Junction (Zonula occludens)",
+   "parent": "cell_junctions",
+   "etymology": "Lateinisch occludere 'verschließen'",
+   "function": "Dichtet benachbarte Epithelzellen ab und hält apikale und basolaterale Membran getrennt.",
+   "images": [],
+   "en": "Tight junction (zonula occludens)",
+   "synonyms": [
+    "Schlussleiste"
+   ]
+  },
+  {
+   "id": "claudin",
+   "name": "Claudin",
+   "parent": "tight_junction",
+   "etymology": "Lateinisch claudere 'schließen'",
+   "function": "Kernprotein der Tight Junction, das ihre Dichtheit bestimmt.",
+   "images": [],
+   "en": "Claudin"
+  },
+  {
+   "id": "occludin",
+   "name": "Occludin",
+   "parent": "tight_junction",
+   "etymology": "Lateinisch occludere 'verschließen'",
+   "function": "Protein der Tight Junction, das die Durchlässigkeit regelt.",
+   "images": [],
+   "en": "Occludin"
+  },
+  {
+   "id": "adherens_junction",
+   "name": "Adhärenskontakt",
+   "parent": "cell_junctions",
+   "etymology": "Lateinisch adhaerere 'kleben'",
+   "function": "Cadherin-Verbindung, die an Aktin gekoppelt ist und Zellen zusammenhält.",
+   "images": [],
+   "en": "Adherens junction",
+   "synonyms": [
+    "Zonula adhaerens",
+    "Adherens Junction"
+   ]
+  },
+  {
+   "id": "catenin",
+   "name": "Catenin",
+   "parent": "adherens_junction",
+   "etymology": "Lateinisch catena 'Kette'",
+   "function": "Adapterprotein, das den inneren Schwanz der Cadherine an Adhärenskontakten mit dem Aktinskelett verbindet.",
+   "images": [],
+   "en": "Catenin"
+  },
+  {
+   "id": "desmosome",
+   "name": "Desmosom",
+   "parent": "cell_junctions",
+   "etymology": "Griechisch desmos 'Bindung' + soma 'Körper'",
+   "function": "Punktförmige Verschweißung, die Zellen über Cadherine und Intermediärfilamente verbindet; stark in Haut und Herz.",
+   "images": [],
+   "en": "Desmosome",
+   "synonyms": [
+    "Macula adhaerens"
+   ]
+  },
+  {
+   "id": "desmoglein",
+   "name": "Desmoglein",
+   "parent": "desmosome",
+   "etymology": "Griechisch desmos 'Bindung' + glia 'Leim'",
+   "function": "Cadherin der Desmosomen; Autoantikörper dagegen verursachen Pemphigus.",
+   "images": [],
+   "en": "Desmoglein"
+  },
+  {
+   "id": "hemidesmosome",
+   "name": "Hemidesmosom",
+   "parent": "cell_junctions",
+   "etymology": "Griechisch hemi 'halb'",
+   "function": "Verankert die basale Zellseite über Integrin und Keratin an der Basalmembran.",
+   "images": [],
+   "en": "Hemidesmosome",
+   "synonyms": [
+    "Halbdesmosom"
+   ]
+  },
+  {
+   "id": "gap_junction_cell",
+   "name": "Gap Junction",
+   "parent": "cell_junctions",
+   "etymology": "Altnordisch gap 'Kluft'",
+   "function": "Kanal aus Connexinen, der das Zytoplasma zweier Zellen für Ionen und kleine Moleküle verbindet.",
+   "images": [],
+   "en": "Gap junction",
+   "synonyms": [
+    "Nexus"
+   ]
+  },
+  {
+   "id": "connexon",
+   "name": "Connexon",
+   "parent": "gap_junction_cell",
+   "etymology": "Lateinisch connectere 'verbinden'",
+   "function": "Ring aus sechs Connexinen, der eine halbe Gap Junction bildet.",
+   "images": [],
+   "en": "Connexon"
+  },
+  {
+   "id": "focal_adhesion",
+   "name": "Fokalkontakt",
+   "parent": "cell_junctions",
+   "etymology": "Lateinisch focus 'Herd'",
+   "function": "Integrin-Haftstelle, die die Zelle über Aktin an der extrazellulären Matrix befestigt.",
+   "images": [],
+   "en": "Focal adhesion",
+   "synonyms": [
+    "fokale Adhäsion"
+   ]
+  },
+  {
+   "id": "collagen",
+   "name": "Kollagen",
+   "parent": "extracellular_matrix",
+   "etymology": "Griechisch kolla 'Leim' + gennan 'erzeugen'",
+   "function": "Häufigstes Protein des Körpers; Dreifachhelix, die zugfest macht.",
+   "images": [],
+   "en": "Collagen"
+  },
+  {
+   "id": "elastin",
+   "name": "Elastin",
+   "parent": "extracellular_matrix",
+   "etymology": "Griechisch elastos 'dehnbar'",
+   "function": "Gummiartiges Protein von Arterien, Lunge und Haut, das nach Dehnung zurückfedert.",
+   "images": [],
+   "en": "Elastin"
+  },
+  {
+   "id": "fibronectin",
+   "name": "Fibronektin",
+   "parent": "extracellular_matrix",
+   "etymology": "Lateinisch fibra 'Faser' + nexus 'Bindung'",
+   "function": "Haftendes Glykoprotein, das Zellen über Integrine mit Kollagen verbindet.",
+   "images": [],
+   "en": "Fibronectin"
+  },
+  {
+   "id": "laminin",
+   "name": "Laminin",
+   "parent": "extracellular_matrix",
+   "etymology": "Lateinisch lamina 'dünne Platte'",
+   "function": "Wichtigstes Haftprotein der Basalmembran.",
+   "images": [],
+   "en": "Laminin"
+  },
+  {
+   "id": "basement_membrane",
+   "name": "Basalmembran",
+   "parent": "extracellular_matrix",
+   "etymology": "Lateinisch basis 'Grundlage'",
+   "function": "Dünne Lage aus Laminin, Kollagen IV und Perlecan unter Epithelien.",
+   "images": [],
+   "en": "Basement membrane"
+  },
+  {
+   "id": "proteoglycan",
+   "name": "Proteoglykan",
+   "parent": "extracellular_matrix",
+   "etymology": "Griechisch proteios 'von erster Bedeutung' + glykys 'süß'",
+   "function": "Kernprotein mit Glykosaminoglykan-Ketten, das Wasser festhält und Druck standhält.",
+   "images": [],
+   "en": "Proteoglycan"
+  },
+  {
+   "id": "hyaluronan",
+   "name": "Hyaluronan",
+   "parent": "extracellular_matrix",
+   "etymology": "Griechisch hyalos 'Glas'",
+   "function": "Riesiges, unverzweigtes Polysaccharid, das Knorpel und Gelenkflüssigkeit feucht hält.",
+   "images": [],
+   "en": "Hyaluronan",
+   "synonyms": [
+    "Hyaluronsäure"
+   ]
+  },
+  {
+   "id": "carbohydrate",
+   "name": "Kohlenhydrat",
+   "parent": "biomolecules",
+   "etymology": "Lateinisch carbo 'Kohle' + Hydrat",
+   "function": "Zucker und ihre Polymere; Brennstoff, Speicher und Oberflächenmarken.",
+   "images": [],
+   "en": "Carbohydrate",
+   "synonyms": [
+    "Zucker"
+   ]
+  },
+  {
+   "id": "monosaccharide",
+   "name": "Monosaccharid",
+   "parent": "carbohydrate",
+   "etymology": "Griechisch monos 'einzeln' + sakcharon 'Zucker'",
+   "function": "Einzelner Zucker wie Glukose, Fruktose oder Galaktose.",
+   "images": [],
+   "en": "Monosaccharide",
+   "synonyms": [
+    "Einfachzucker"
+   ]
+  },
+  {
+   "id": "disaccharide",
+   "name": "Disaccharid",
+   "parent": "carbohydrate",
+   "etymology": "Griechisch di 'zwei'",
+   "function": "Zwei verbundene Zucker wie Saccharose, Laktose und Maltose.",
+   "images": [],
+   "en": "Disaccharide",
+   "synonyms": [
+    "Zweifachzucker"
+   ]
+  },
+  {
+   "id": "polysaccharide",
+   "name": "Polysaccharid",
+   "parent": "carbohydrate",
+   "etymology": "Griechisch polys 'viele'",
+   "function": "Lange Zuckerkette: Glykogen, Stärke, Zellulose.",
+   "images": [],
+   "en": "Polysaccharide",
+   "synonyms": [
+    "Vielfachzucker"
+   ]
+  },
+  {
+   "id": "glycosidic_bond",
+   "name": "Glykosidische Bindung",
+   "parent": "carbohydrate",
+   "etymology": "Griechisch glykys 'süß'",
+   "function": "Kovalente Bindung zwischen dem anomeren Kohlenstoff eines Zuckers und einer Hydroxylgruppe eines anderen; verbindet Zucker zu Di- und Polysacchariden.",
+   "images": [],
+   "en": "Glycosidic bond"
+  },
+  {
+   "id": "lipid",
+   "name": "Lipid",
+   "parent": "biomolecules",
+   "etymology": "Griechisch lipos 'Fett'",
+   "function": "Wasserunlösliche Moleküle: Fette, Phospholipide, Steroide.",
+   "images": [],
+   "en": "Lipid"
+  },
+  {
+   "id": "triglyceride",
+   "name": "Triglyzerid",
+   "parent": "lipid",
+   "etymology": "Griechisch tri 'drei' + glykeros 'süß' (Glycerin) + englisch -ide",
+   "function": "Glyzerin mit drei Fettsäuren; wichtigster Energiespeicher.",
+   "images": [],
+   "en": "Triglyceride",
+   "synonyms": [
+    "Fett",
+    "Triacylglyzerin"
+   ]
+  },
+  {
+   "id": "fatty_acid",
+   "name": "Fettsäure",
+   "parent": "lipid",
+   "etymology": "Lateinisch acidus 'sauer'",
+   "function": "Kohlenwasserstoffkette mit einer Carboxylgruppe; gesättigt oder ungesättigt.",
+   "images": [],
+   "en": "Fatty acid"
+  },
+  {
+   "id": "steroid",
+   "name": "Steroid",
+   "parent": "lipid",
+   "etymology": "Griechisch stereos 'fest'",
+   "function": "Lipid aus vier Ringen, z. B. Cholesterin und Geschlechtshormone.",
+   "images": [],
+   "en": "Steroid"
+  },
+  {
+   "id": "protein",
+   "name": "Protein",
+   "parent": "biomolecules",
+   "etymology": "Griechisch proteios 'von erster Bedeutung'",
+   "function": "Kette aus Aminosäuren, die sich zu einer wirksamen Form faltet; Enzyme, Struktur, Signale, Transport.",
+   "images": [],
+   "en": "Protein",
+   "synonyms": [
+    "Eiweiß"
+   ]
+  },
+  {
+   "id": "amino_acid",
+   "name": "Aminosäure",
+   "parent": "protein",
+   "etymology": "Lateinisch Ammoniak 'Ammoniak' + acidus 'sauer'",
+   "function": "Baustein mit einer Aminogruppe, einer Carboxylgruppe und einer Seitenkette; 20 werden in Proteinen verwendet.",
+   "images": [],
+   "en": "Amino acid"
+  },
+  {
+   "id": "peptide_bond",
+   "name": "Peptidbindung",
+   "parent": "protein",
+   "etymology": "Griechisch peptos 'verdaut'",
+   "function": "Kovalente Amidbindung zwischen der Carboxylgruppe einer Aminosäure und der Aminogruppe der nächsten; bildet das Rückgrat des Proteins.",
+   "images": [],
+   "en": "Peptide bond"
+  },
+  {
+   "id": "primary_structure",
+   "name": "Primärstruktur",
+   "parent": "protein",
+   "etymology": "Lateinisch primus 'erster'",
+   "function": "Reihenfolge der Aminosäuren in einer Polypeptidkette; sie bestimmt alle höheren Ebenen der Faltung.",
+   "images": [],
+   "en": "Primary structure"
+  },
+  {
+   "id": "secondary_structure",
+   "name": "Sekundärstruktur",
+   "parent": "protein",
+   "etymology": "Lateinisch secundus 'zweiter'",
+   "function": "Örtliche Faltungen: Alpha-Helix und Beta-Faltblatt, gehalten durch Wasserstoffbrücken.",
+   "images": [],
+   "en": "Secondary structure"
+  },
+  {
+   "id": "tertiary_structure",
+   "name": "Tertiärstruktur",
+   "parent": "protein",
+   "etymology": "Lateinisch tertius 'dritter'",
+   "function": "Vollständige räumliche Faltung einer einzelnen Polypeptidkette, gehalten durch Seitenketten, Wasserstoffbrücken und Disulfidbrücken.",
+   "images": [],
+   "en": "Tertiary structure"
+  },
+  {
+   "id": "quaternary_structure",
+   "name": "Quartärstruktur",
+   "parent": "protein",
+   "etymology": "Lateinisch quartus 'vierter'",
+   "function": "Zusammenbau mehrerer Ketten, etwa Hämoglobin mit vier.",
+   "images": [],
+   "en": "Quaternary structure"
+  },
+  {
+   "id": "enzyme",
+   "name": "Enzym",
+   "parent": "protein",
+   "etymology": "Griechisch en 'in' + zyme 'Sauerteig'",
+   "function": "Proteinkatalysator, der eine Reaktion beschleunigt, indem er ihre Aktivierungsenergie senkt.",
+   "images": [],
+   "en": "Enzyme"
+  },
+  {
+   "id": "active_site",
+   "name": "Aktives Zentrum",
+   "parent": "protein",
+   "etymology": "Lateinisch activus 'tätig'",
+   "function": "Tasche eines Enzyms, in der das Substrat bindet.",
+   "images": [],
+   "en": "Active site"
+  },
+  {
+   "id": "chaperone",
+   "name": "Molekulares Chaperon",
+   "parent": "protein",
+   "etymology": "Französisch chaperon",
+   "function": "Protein, das anderen beim Falten hilft und Verklumpen verhindert; dazu gehören Hsp70 und Hsp60.",
+   "images": [],
+   "en": "Molecular chaperone"
+  },
+  {
+   "id": "nucleic_acid",
+   "name": "Nukleinsäure",
+   "parent": "biomolecules",
+   "etymology": "Lateinisch nucleus 'Kern' + acidus 'sauer'",
+   "function": "Polymere aus Nukleotiden, die Information speichern und weitergeben.",
+   "images": [],
+   "en": "Nucleic acid"
+  },
+  {
+   "id": "nucleotide",
+   "name": "Nukleotid",
+   "parent": "nucleic_acid",
+   "etymology": "Lateinisch nucleus 'Kern'",
+   "function": "Base plus Zucker plus Phosphat; die Einheit von DNA und RNA und die Form von ATP.",
+   "images": [],
+   "en": "Nucleotide"
+  },
+  {
+   "id": "dna",
+   "name": "DNA (Desoxyribonukleinsäure)",
+   "parent": "nucleic_acid",
+   "etymology": "Lateinisch de 'weg' + Oxygenium 'Sauerstoff' + Ribose: Ribose, der ein Sauerstoffatom fehlt",
+   "function": "Doppelhelix, die die Erbinformation speichert.",
+   "images": [],
+   "en": "DNA (deoxyribonucleic acid)",
+   "synonyms": [
+    "DNA",
+    "DNS",
+    "Desoxyribonukleinsäure"
+   ]
+  },
+  {
+   "id": "rna",
+   "name": "RNA (Ribonukleinsäure)",
+   "parent": "nucleic_acid",
+   "etymology": "Ribose + Nukleinsäure",
+   "function": "Einzelsträngige Nukleinsäure mit Aufgaben bei Codierung, Regulation und Katalyse.",
+   "images": [],
+   "en": "RNA (ribonucleic acid)",
+   "synonyms": [
+    "RNA",
+    "RNS",
+    "Ribonukleinsäure"
+   ]
+  },
+  {
+   "id": "atp",
+   "name": "ATP (Adenosintriphosphat)",
+   "parent": "nucleic_acid",
+   "etymology": "Adenosin, von griechisch aden 'Drüse' (Adenin wurde zuerst in der Bauchspeicheldrüse gefunden) + tri 'drei'",
+   "function": "Wichtigste Energiewährung; die Abspaltung des letzten Phosphats setzt etwa 30 kJ/mol frei.",
+   "images": [],
+   "en": "ATP (adenosine triphosphate)",
+   "synonyms": [
+    "ATP",
+    "Adenosintriphosphat"
+   ]
+  },
+  {
+   "id": "base_pair",
+   "name": "Basenpaar",
+   "parent": "nucleic_acid",
+   "etymology": "Griechisch basis 'Fundament'",
+   "function": "A mit T (oder U) und G mit C, verbunden durch Wasserstoffbrücken.",
+   "images": [],
+   "en": "Base pair"
+  },
+  {
+   "id": "replication",
+   "name": "DNA-Replikation",
+   "parent": "gene_expression",
+   "etymology": "Lateinisch replicare 'zurückfalten'",
+   "function": "Kopieren des Genoms in der S-Phase; semikonservativ und in beide Richtungen.",
+   "images": [],
+   "en": "DNA replication"
+  },
+  {
+   "id": "origin_of_replication",
+   "name": "Replikationsursprung",
+   "parent": "replication",
+   "etymology": "Lateinisch origo 'Quelle'",
+   "function": "Stelle, an der das Entwinden beginnt; menschliche Zellen nutzen Zehntausende.",
+   "images": [],
+   "en": "Origin of replication"
+  },
+  {
+   "id": "helicase",
+   "name": "Helikase",
+   "parent": "replication",
+   "etymology": "Griechisch helix 'Spirale'",
+   "function": "Enzym, das die DNA-Doppelhelix an der Replikationsgabel entwindet, indem es mit ATP die Wasserstoffbrücken zwischen den Strängen löst.",
+   "images": [],
+   "en": "Helicase"
+  },
+  {
+   "id": "dna_polymerase",
+   "name": "DNA-Polymerase",
+   "parent": "replication",
+   "etymology": "Griechisch polys 'viele' + meros 'Teil'",
+   "function": "Enzym, das Nukleotide am 3'-Ende anfügt und dabei Korrektur liest.",
+   "images": [],
+   "en": "DNA polymerase"
+  },
+  {
+   "id": "okazaki_fragment",
+   "name": "Okazaki-Fragment",
+   "parent": "replication",
+   "etymology": "Reiji Okazaki, japanischer Biologe",
+   "function": "Kurzes Stück des Folgestrangs, das stückweise hergestellt wird.",
+   "images": [],
+   "en": "Okazaki fragment"
+  },
+  {
+   "id": "ligase",
+   "name": "DNA-Ligase",
+   "parent": "replication",
+   "etymology": "Lateinisch ligare 'binden'",
+   "function": "Enzym, das die Lücke zwischen benachbarten DNA-Stücken schließt, zum Beispiel bei Okazaki-Fragmenten am Folgestrang.",
+   "images": [],
+   "en": "DNA ligase"
+  },
+  {
+   "id": "primase",
+   "name": "Primase",
+   "parent": "replication",
+   "etymology": "Lateinisch primus 'erster'",
+   "function": "RNA-Polymerase, die den kurzen RNA-Primer legt, an dem die DNA-Polymerase beginnen kann.",
+   "images": [],
+   "en": "Primase"
+  },
+  {
+   "id": "topoisomerase",
+   "name": "Topoisomerase",
+   "parent": "replication",
+   "etymology": "Griechisch topos 'Ort' + isos 'gleich'",
+   "function": "Löst die Überdrehung vor der Gabel, indem sie DNA schneidet und wieder verbindet.",
+   "images": [],
+   "en": "Topoisomerase"
+  },
+  {
+   "id": "dna_repair",
+   "name": "DNA-Reparatur",
+   "parent": "gene_expression",
+   "etymology": "Lateinisch reparare 'wiederherstellen'",
+   "function": "Systeme, die Schäden beheben: Fehlpaarungs-, Basenexzisions-, Nukleotidexzisions- und Doppelstrangbruchreparatur.",
+   "images": [],
+   "en": "DNA repair"
+  },
+  {
+   "id": "transcription",
+   "name": "Transkription",
+   "parent": "gene_expression",
+   "etymology": "Lateinisch transcribere 'überschreiben'",
+   "function": "Umschreiben eines Gens in RNA durch die RNA-Polymerase, bei Eukaryoten im Zellkern; der erste Schritt der Genexpression.",
+   "images": [],
+   "en": "Transcription"
+  },
+  {
+   "id": "promoter",
+   "name": "Promotor",
+   "parent": "transcription",
+   "etymology": "Lateinisch promovere 'vorwärtsbewegen'",
+   "function": "DNA-Sequenz, an der RNA-Polymerase und Transkriptionsfaktoren binden, um ein Gen zu starten.",
+   "images": [],
+   "en": "Promoter"
+  },
+  {
+   "id": "rna_polymerase_ii",
+   "name": "RNA-Polymerase II",
+   "parent": "transcription",
+   "etymology": "Griechisch polys 'viele' + meros 'Teil'",
+   "function": "Enzym, das proteincodierende Gene in prä-mRNA umschreibt.",
+   "images": [],
+   "en": "RNA polymerase II",
+   "synonyms": [
+    "Pol II"
+   ]
+  },
+  {
+   "id": "transcription_factor",
+   "name": "Transkriptionsfaktor",
+   "parent": "transcription",
+   "etymology": "Lateinisch factor 'Hersteller'",
+   "function": "Protein, das an DNA bindet und Gene ein- oder ausschaltet.",
+   "images": [],
+   "en": "Transcription factor"
+  },
+  {
+   "id": "enhancer",
+   "name": "Enhancer",
+   "parent": "transcription",
+   "etymology": "Altfranzösisch enhauncer 'heben'",
+   "function": "DNA-Element, oft weit entfernt, das das Ablesen eines Gens verstärkt.",
+   "images": [],
+   "en": "Enhancer",
+   "synonyms": [
+    "Verstärker"
+   ]
+  },
+  {
+   "id": "tata_box",
+   "name": "TATA-Box",
+   "parent": "transcription",
+   "etymology": "Buchstaben der Basen T A T A",
+   "function": "Promotorelement, an das TBP etwa 30 Basenpaare vor dem Start bindet.",
+   "images": [],
+   "en": "TATA box"
+  },
+  {
+   "id": "pre_mrna_processing",
+   "name": "RNA-Prozessierung",
+   "parent": "gene_expression",
+   "etymology": "Lateinisch processus 'Vorangehen'",
+   "function": "Veränderungen, die prä-mRNA zu mRNA machen: 5'-Kappe, Spleißen und Poly-A-Schwanz.",
+   "images": [],
+   "en": "RNA processing",
+   "synonyms": [
+    "RNA-Reifung"
+   ]
+  },
+  {
+   "id": "five_prime_cap",
+   "name": "5'-Kappe",
+   "parent": "pre_mrna_processing",
+   "etymology": "Altenglisch cæppe 'Kappe'",
+   "function": "7-Methylguanosin, das die mRNA schützt und beim Binden an das Ribosom hilft.",
+   "images": [],
+   "en": "5' cap",
+   "synonyms": [
+    "5'-Cap"
+   ]
+  },
+  {
+   "id": "splicing",
+   "name": "Spleißen",
+   "parent": "pre_mrna_processing",
+   "etymology": "Mittelniederländisch splissen",
+   "function": "Herausschneiden der Introns und Verbinden der Exons durch das Spleißosom.",
+   "images": [],
+   "en": "Splicing"
+  },
+  {
+   "id": "spliceosome",
+   "name": "Spleißosom",
+   "parent": "pre_mrna_processing",
+   "etymology": "Griechisch soma 'Körper'",
+   "function": "Maschine aus snRNA und Protein, die das Spleißen ausführt.",
+   "images": [],
+   "en": "Spliceosome"
+  },
+  {
+   "id": "intron",
+   "name": "Intron",
+   "parent": "pre_mrna_processing",
+   "etymology": "Gebildet aus englisch 'intragene Region'",
+   "function": "Nicht codierender Abschnitt in einem Gen, der in prä-mRNA umgeschrieben, aber vor der Translation durch Spleißen entfernt wird.",
+   "images": [],
+   "en": "Intron"
+  },
+  {
+   "id": "exon",
+   "name": "Exon",
+   "parent": "pre_mrna_processing",
+   "etymology": "Gebildet aus englisch 'ausgeprägter Abschnitt'",
+   "function": "Abschnitt eines Gens, der nach dem Spleißen in der reifen mRNA bleibt und meist für Protein codiert.",
+   "images": [],
+   "en": "Exon"
+  },
+  {
+   "id": "poly_a_tail",
+   "name": "Poly-A-Schwanz",
+   "parent": "pre_mrna_processing",
+   "etymology": "Griechisch polys 'viele' + A",
+   "function": "Kette aus Adeninen, die am 3'-Ende angefügt wird und die mRNA stabil macht.",
+   "images": [],
+   "en": "Poly-A tail"
+  },
+  {
+   "id": "alternative_splicing",
+   "name": "Alternatives Spleißen",
+   "parent": "pre_mrna_processing",
+   "etymology": "Lateinisch alternare 'abwechselnd tun'",
+   "function": "Unterschiedliches Verbinden der Exons, sodass ein Gen mehrere Proteine ergibt.",
+   "images": [],
+   "en": "Alternative splicing"
+  },
+  {
+   "id": "rna_types",
+   "name": "RNA-Arten",
+   "parent": "gene_expression",
+   "etymology": "Griechisch typos 'Abdruck'",
+   "function": "Funktionsklassen der RNA, darunter Boten-, Transfer-, ribosomale und regulierende RNAs wie microRNA.",
+   "images": [],
+   "en": "Types of RNA"
+  },
+  {
+   "id": "mrna",
+   "name": "Boten-RNA",
+   "parent": "rna_types",
+   "etymology": "Lateinisch nuntius 'Bote'",
+   "function": "Trägt die von einem Gen kopierte Bauanleitung zum Ribosom, wo sie in Protein übersetzt wird.",
+   "images": [],
+   "en": "Messenger RNA",
+   "synonyms": [
+    "mRNA",
+    "Messenger-RNA"
+   ]
+  },
+  {
+   "id": "trna",
+   "name": "Transfer-RNA",
+   "parent": "rna_types",
+   "etymology": "Lateinisch transferre 'hinübertragen'",
+   "function": "Adapter, der die zum Codon passende Aminosäure bringt.",
+   "images": [],
+   "en": "Transfer RNA",
+   "synonyms": [
+    "tRNA"
+   ]
+  },
+  {
+   "id": "rrna",
+   "name": "Ribosomale RNA",
+   "parent": "rna_types",
+   "etymology": "Ribose (Zucker der RNA) + griechisch soma 'Körper'",
+   "function": "Bau- und Katalysekern des Ribosoms.",
+   "images": [],
+   "en": "Ribosomal RNA",
+   "synonyms": [
+    "rRNA"
+   ]
+  },
+  {
+   "id": "mirna",
+   "name": "MicroRNA",
+   "parent": "rna_types",
+   "etymology": "Griechisch mikros 'klein' + Ribonukleinsäure",
+   "function": "Kleine, nicht codierende RNA von etwa 22 Nukleotiden, die an Ziel-mRNAs bindet und sie stummschaltet, indem sie die Translation blockiert oder den Abbau fördert.",
+   "images": [],
+   "en": "MicroRNA",
+   "synonyms": [
+    "miRNA"
+   ]
+  },
+  {
+   "id": "translation",
+   "name": "Translation",
+   "parent": "gene_expression",
+   "etymology": "Lateinisch translatio 'hinübertragend'",
+   "function": "Ablesen der mRNA durch Ribosomen, um ein Protein herzustellen.",
+   "images": [],
+   "en": "Translation",
+   "synonyms": [
+    "Proteinbiosynthese",
+    "Proteinsynthese"
+   ]
+  },
+  {
+   "id": "codon",
+   "name": "Codon",
+   "parent": "translation",
+   "etymology": "Lateinisch codex 'Buch'",
+   "function": "Drei Basen, die für eine Aminosäure oder ein Stopp stehen.",
+   "images": [],
+   "en": "Codon"
+  },
+  {
+   "id": "anticodon",
+   "name": "Anticodon",
+   "parent": "translation",
+   "etymology": "Griechisch anti 'gegen'",
+   "function": "Drei Basen einer tRNA, die sich am Ribosom mit dem passenden Codon der mRNA paaren, damit die richtige Aminosäure angefügt wird.",
+   "images": [],
+   "en": "Anticodon"
+  },
+  {
+   "id": "initiation",
+   "name": "Initiation",
+   "parent": "translation",
+   "etymology": "Lateinisch initium 'Anfang'",
+   "function": "Das Ribosom baut sich am Startcodon AUG mit der Methionin-tRNA zusammen.",
+   "images": [],
+   "en": "Initiation"
+  },
+  {
+   "id": "elongation",
+   "name": "Elongation",
+   "parent": "translation",
+   "etymology": "Lateinisch elongare 'verlängern'",
+   "function": "Das Ribosom fügt eine Aminosäure nach der anderen an und wandert dabei die mRNA entlang.",
+   "images": [],
+   "en": "Elongation"
+  },
+  {
+   "id": "termination",
+   "name": "Termination",
+   "parent": "translation",
+   "etymology": "Lateinisch terminus 'Ende'",
+   "function": "Ein Freisetzungsfaktor erkennt das Stoppcodon und löst das Protein ab.",
+   "images": [],
+   "en": "Termination"
+  },
+  {
+   "id": "genetic_code",
+   "name": "Genetischer Code",
+   "parent": "translation",
+   "etymology": "Griechisch genesis 'Ursprung'",
+   "function": "Regeln, die 64 Codons den 20 Aminosäuren und dem Stopp zuordnen.",
+   "images": [],
+   "en": "Genetic code"
+  },
+  {
+   "id": "epigenetics",
+   "name": "Epigenetische Regulation",
+   "parent": "gene_expression",
+   "etymology": "Griechisch epi 'auf' + genetisch",
+   "function": "Vererbbare Änderungen der Genaktivität ohne Änderung der DNA-Sequenz.",
+   "images": [],
+   "en": "Epigenetic regulation"
+  },
+  {
+   "id": "dna_methylation",
+   "name": "DNA-Methylierung",
+   "parent": "epigenetics",
+   "etymology": "Griechisch methy 'Wein' (Methyl)",
+   "function": "Anfügen von Methylgruppen an Cytosin in CpG-Stellen; schaltet Gene meist stumm.",
+   "images": [],
+   "en": "DNA methylation"
+  },
+  {
+   "id": "histone_acetylation",
+   "name": "Histonacetylierung",
+   "parent": "epigenetics",
+   "etymology": "Lateinisch acetum 'Essig'",
+   "function": "Acetylgruppen an den Histonschwänzen öffnen das Chromatin und aktivieren Gene.",
+   "images": [],
+   "en": "Histone acetylation"
+  },
+  {
+   "id": "ligand",
+   "name": "Ligand",
+   "parent": "cell_signalling",
+   "etymology": "Lateinisch ligare 'binden'",
+   "function": "Molekül, das an einen Rezeptor bindet und eine Antwort auslöst.",
+   "images": [],
+   "en": "Ligand"
+  },
+  {
+   "id": "first_messenger",
+   "name": "Erster Botenstoff",
+   "parent": "cell_signalling",
+   "etymology": "Altenglisch fyrst 'erster'",
+   "function": "Signal außerhalb der Zelle wie ein Hormon, Neurotransmitter oder Wachstumsfaktor.",
+   "images": [],
+   "en": "First messenger",
+   "synonyms": [
+    "First Messenger"
+   ]
+  },
+  {
+   "id": "hormone",
+   "name": "Hormon",
+   "parent": "first_messenger",
+   "etymology": "Griechisch horman 'in Bewegung setzen'",
+   "function": "Chemisches Signal, das mit dem Blut zu entfernten Zielzellen gelangt.",
+   "images": [],
+   "en": "Hormone"
+  },
+  {
+   "id": "neurotransmitter",
+   "name": "Neurotransmitter",
+   "parent": "first_messenger",
+   "etymology": "Griechisch neuron 'Sehne, Nerv' + lateinisch transmittere 'hinüberschicken'",
+   "function": "Stoff, der an einer Synapse freigesetzt wird und der nächsten Zelle ein Signal gibt.",
+   "images": [],
+   "en": "Neurotransmitter"
+  },
+  {
+   "id": "growth_factor",
+   "name": "Wachstumsfaktor",
+   "parent": "first_messenger",
+   "etymology": "Altenglisch growan 'wachsen'",
+   "function": "Protein, das Wachstum und Teilung von Zellen fördert, z. B. EGF.",
+   "images": [],
+   "en": "Growth factor"
+  },
+  {
+   "id": "cytokine",
+   "name": "Zytokin",
+   "parent": "first_messenger",
+   "etymology": "Griechisch kytos 'Zelle' + kinein 'bewegen'",
+   "function": "Kleines Signalprotein des Immunsystems wie Interleukin oder TNF.",
+   "images": [],
+   "en": "Cytokine"
+  },
+  {
+   "id": "signalling_modes",
+   "name": "Formen der Signalübertragung",
+   "parent": "cell_signalling",
+   "etymology": "Lateinisch modus 'Maß'",
+   "function": "Wege eines Signals zum Ziel, nach Entfernung geordnet: autokrin, juxtakrin, parakrin, synaptisch und endokrin.",
+   "images": [],
+   "en": "Modes of signalling"
+  },
+  {
+   "id": "endocrine_signalling",
+   "name": "Endokrine Signalübertragung",
+   "parent": "signalling_modes",
+   "etymology": "Griechisch endon 'innerhalb' + krinein 'trennen'",
+   "function": "Hormone reisen im Blut zu entfernten Zielen.",
+   "images": [],
+   "en": "Endocrine signalling"
+  },
+  {
+   "id": "paracrine_signalling",
+   "name": "Parakrine Signalübertragung",
+   "parent": "signalling_modes",
+   "etymology": "Griechisch para 'neben'",
+   "function": "Eine Zelle gibt ein Signal ab, das zu nahen Zellen diffundiert und dort wirkt, zum Beispiel Wachstumsfaktoren im Gewebe.",
+   "images": [],
+   "en": "Paracrine signalling"
+  },
+  {
+   "id": "autocrine_signalling",
+   "name": "Autokrine Signalübertragung",
+   "parent": "signalling_modes",
+   "etymology": "Griechisch autos 'selbst'",
+   "function": "Eine Zelle antwortet auf ein Signal, das sie selbst abgibt; das kann ihren Zustand verstärken, wie bei manchen Tumoren.",
+   "images": [],
+   "en": "Autocrine signalling"
+  },
+  {
+   "id": "juxtacrine_signalling",
+   "name": "Juxtakrine Signalübertragung",
+   "parent": "signalling_modes",
+   "etymology": "Lateinisch juxta 'neben'",
+   "function": "Signalgebung, die direkten Kontakt der Nachbarzellen braucht, etwa Notch und sein Ligand auf der Nachbarzelle.",
+   "images": [],
+   "en": "Juxtacrine signalling"
+  },
+  {
+   "id": "synaptic_signalling",
+   "name": "Synaptische Signalübertragung",
+   "parent": "signalling_modes",
+   "etymology": "Griechisch synapsis 'Verbindung'",
+   "function": "Ein Neurotransmitter durchquert den schmalen Spalt zwischen einem Neuron und seinem Ziel.",
+   "images": [],
+   "en": "Synaptic signalling"
+  },
+  {
+   "id": "intracellular_receptor",
+   "name": "Intrazellulärer Rezeptor",
+   "parent": "cell_signalling",
+   "etymology": "Lateinisch intra 'innerhalb'",
+   "function": "Rezeptor im Inneren der Zelle, meist für Steroidhormone, der als Transkriptionsfaktor wirkt.",
+   "images": [],
+   "en": "Intracellular receptor"
+  },
+  {
+   "id": "g_protein",
+   "name": "G-Protein",
+   "parent": "cell_signalling",
+   "etymology": "Guaninnukleotid-bindendes Protein",
+   "function": "Heterotrimer (Alpha, Beta, Gamma), das sich einschaltet, wenn GDP gegen GTP getauscht wird.",
+   "images": [],
+   "en": "G protein"
+  },
+  {
+   "id": "gs_protein",
+   "name": "Gs-Protein",
+   "parent": "g_protein",
+   "etymology": "Stimulierendes G-Protein",
+   "function": "Stimulierendes G-Protein; seine Alpha-Untereinheit aktiviert die Adenylylzyklase, was cAMP erhöht und Proteinkinase A aktiviert.",
+   "images": [],
+   "en": "Gs protein"
+  },
+  {
+   "id": "gi_protein",
+   "name": "Gi-Protein",
+   "parent": "g_protein",
+   "etymology": "Inhibitorisches (hemmendes) G-Protein",
+   "function": "Hemmendes G-Protein; seine Alpha-Untereinheit hemmt die Adenylylzyklase, was cAMP senkt.",
+   "images": [],
+   "en": "Gi protein"
+  },
+  {
+   "id": "gq_protein",
+   "name": "Gq-Protein",
+   "parent": "g_protein",
+   "etymology": "G-Protein, Unterform q",
+   "function": "Aktiviert Phospholipase C, wodurch IP3 und DAG entstehen.",
+   "images": [],
+   "en": "Gq protein"
+  },
+  {
+   "id": "second_messenger",
+   "name": "Second Messenger",
+   "parent": "cell_signalling",
+   "etymology": "Lateinisch secundus 'zweiter'",
+   "function": "Kleines Molekül in der Zelle, das ein Signal verstärkt.",
+   "images": [],
+   "en": "Second messenger",
+   "synonyms": [
+    "zweiter Botenstoff"
+   ]
+  },
+  {
+   "id": "camp",
+   "name": "cAMP",
+   "parent": "second_messenger",
+   "etymology": "Zyklisches Adenosinmonophosphat",
+   "function": "Von der Adenylylzyklase gebildet; aktiviert Proteinkinase A.",
+   "images": [],
+   "en": "cAMP",
+   "synonyms": [
+    "zyklisches AMP"
+   ]
+  },
+  {
+   "id": "adenylyl_cyclase",
+   "name": "Adenylylzyklase",
+   "parent": "second_messenger",
+   "etymology": "Adenin, von griechisch aden 'Drüse' + kyklos 'Kreis' (es bildet ein ringförmiges Produkt)",
+   "function": "Membranenzym, das ATP in den Second Messenger cAMP umwandelt; von Gs aktiviert und von Gi gehemmt.",
+   "images": [],
+   "en": "Adenylyl cyclase",
+   "synonyms": [
+    "Adenylatzyklase"
+   ]
+  },
+  {
+   "id": "pka",
+   "name": "Proteinkinase A",
+   "parent": "second_messenger",
+   "etymology": "Griechisch kinein 'bewegen'",
+   "function": "cAMP-abhängige Kinase, die viele Zielproteine phosphoryliert.",
+   "images": [],
+   "en": "Protein kinase A",
+   "synonyms": [
+    "PKA"
+   ]
+  },
+  {
+   "id": "plc",
+   "name": "Phospholipase C",
+   "parent": "second_messenger",
+   "etymology": "Griechisch phos 'Licht' + lipos 'Fett' + lysis 'Lösung'",
+   "function": "Enzym, das das Membranlipid PIP2 in die beiden Second Messenger IP3 und Diacylglyzerin (DAG) spaltet; von Gq aktiviert.",
+   "images": [],
+   "en": "Phospholipase C",
+   "synonyms": [
+    "PLC"
+   ]
+  },
+  {
+   "id": "ip3",
+   "name": "IP3 (Inositoltrisphosphat)",
+   "parent": "second_messenger",
+   "etymology": "Griechisch inos 'Faser'",
+   "function": "Wasserlöslicher Second Messenger, der an Rezeptoren des endoplasmatischen Retikulums bindet und gespeichertes Kalzium ins Zytosol freisetzt.",
+   "images": [],
+   "en": "IP3 (inositol trisphosphate)"
+  },
+  {
+   "id": "dag",
+   "name": "DAG (Diacylglyzerin)",
+   "parent": "second_messenger",
+   "etymology": "Griechisch di 'zwei' + Acyl + Glycerin",
+   "function": "Membranlipid, das Proteinkinase C aktiviert.",
+   "images": [],
+   "en": "DAG (diacylglycerol)"
+  },
+  {
+   "id": "pkc",
+   "name": "Proteinkinase C",
+   "parent": "second_messenger",
+   "etymology": "Griechisch kinein 'bewegen'",
+   "function": "Von Kalzium und Diacylglyzerin aktivierte Kinase; phosphoryliert viele Zielproteine und regelt Wachstum und Sekretion.",
+   "images": [],
+   "en": "Protein kinase C",
+   "synonyms": [
+    "PKC"
+   ]
+  },
+  {
+   "id": "calcium_signal",
+   "name": "Kalziumsignal",
+   "parent": "second_messenger",
+   "etymology": "Lateinisch calx 'Kalk'",
+   "function": "Anstieg des Ca2+ im Zytosol von etwa 100 nM auf 1 Mikromolar, der Kontraktion, Sekretion und Genexpression auslöst.",
+   "images": [],
+   "en": "Calcium signal"
+  },
+  {
+   "id": "calmodulin",
+   "name": "Calmodulin",
+   "parent": "second_messenger",
+   "etymology": "Englisch calcium-modulated protein, durch Kalzium gesteuertes Protein",
+   "function": "Kalziumfühler, der Kinasen und Phosphatasen aktiviert.",
+   "images": [],
+   "en": "Calmodulin"
+  },
+  {
+   "id": "cgmp",
+   "name": "cGMP",
+   "parent": "second_messenger",
+   "etymology": "Zyklisches Guanosinmonophosphat",
+   "function": "Second Messenger von Stickstoffmonoxid; entspannt glatte Muskulatur.",
+   "images": [],
+   "en": "cGMP",
+   "synonyms": [
+    "zyklisches GMP"
+   ]
+  },
+  {
+   "id": "kinase_cascade",
+   "name": "Kinasekaskade",
+   "parent": "cell_signalling",
+   "etymology": "Griechisch kinein 'bewegen'",
+   "function": "Kette von Kinasen, von denen jede die nächste aktiviert und so das Signal verstärkt.",
+   "images": [],
+   "en": "Kinase cascade"
+  },
+  {
+   "id": "mapk_pathway",
+   "name": "MAPK-Weg",
+   "parent": "kinase_cascade",
+   "etymology": "Mitogenaktivierte Proteinkinase",
+   "function": "Kaskade Ras-Raf-MEK-ERK, die Wachstumssignale zum Zellkern bringt.",
+   "images": [],
+   "en": "MAPK pathway"
+  },
+  {
+   "id": "pi3k_akt",
+   "name": "PI3K-Akt-Weg",
+   "parent": "kinase_cascade",
+   "etymology": "Phosphoinositid-3-Kinase",
+   "function": "Überlebens- und Wachstumsweg, der durch Insulin und Wachstumsfaktoren aktiviert wird.",
+   "images": [],
+   "en": "PI3K-Akt pathway"
+  },
+  {
+   "id": "ras",
+   "name": "Ras",
+   "parent": "kinase_cascade",
+   "etymology": "Englisch rat sarcoma 'Rattensarkom'",
+   "function": "Kleine GTPase, die MAPK einschaltet; in vielen Krebsarten verändert.",
+   "images": [],
+   "en": "Ras"
+  },
+  {
+   "id": "phosphorylation",
+   "name": "Phosphorylierung",
+   "parent": "kinase_cascade",
+   "etymology": "Griechisch phos 'Licht' + pherein 'tragen'",
+   "function": "Anfügen eines Phosphats durch eine Kinase, das ein Protein ein- oder ausschaltet.",
+   "images": [],
+   "en": "Phosphorylation"
+  },
+  {
+   "id": "phosphatase",
+   "name": "Phosphatase",
+   "parent": "cell_signalling",
+   "etymology": "Griechisch phos 'Licht'",
+   "function": "Enzym, das Phosphatgruppen entfernt und die Kinasewirkung rückgängig macht.",
+   "images": [],
+   "en": "Phosphatase"
+  },
+  {
+   "id": "jak_stat",
+   "name": "JAK-STAT-Weg",
+   "parent": "phosphatase",
+   "etymology": "Janus, römischer Gott mit zwei Gesichtern + Kinase",
+   "function": "Zytokinweg, der ein Signal geradewegs in den Zellkern trägt.",
+   "images": [],
+   "en": "JAK-STAT pathway"
+  },
+  {
+   "id": "nfkb_pathway",
+   "name": "NF-kappa-B-Weg",
+   "parent": "phosphatase",
+   "etymology": "Englisch nuclear factor kappa B, Kernfaktor Kappa B",
+   "function": "Entzündungs- und Überlebensweg, der durch den Abbau von IκB freigegeben wird.",
+   "images": [],
+   "en": "NF-kappa B pathway"
+  },
+  {
+   "id": "interphase",
+   "name": "Interphase",
+   "parent": "cell_cycle_topic",
+   "etymology": "Lateinisch inter 'zwischen' + griechisch phasis 'Erscheinung'",
+   "function": "Lange Zeit zwischen den Teilungen aus G1, S und G2, in der die Zelle wächst und ihre DNA kopiert.",
+   "images": [],
+   "en": "Interphase"
+  },
+  {
+   "id": "g1_phase",
+   "name": "G1-Phase",
+   "parent": "interphase",
+   "etymology": "G für englisch gap 'Lücke': die erste Lücke, zwischen Mitose und DNA-Synthese",
+   "function": "Erste Zwischenphase: Die Zelle wächst und arbeitet normal, und an einem Restriktionspunkt entscheidet sich, ob sie sich teilen wird.",
+   "images": [],
+   "en": "G1 phase"
+  },
+  {
+   "id": "s_phase",
+   "name": "S-Phase",
+   "parent": "interphase",
+   "etymology": "Synthese",
+   "function": "Synthesephase der Interphase, in der die Zelle ihr ganzes Genom kopiert, sodass jedes Chromosom zwei Schwesterchromatiden hat.",
+   "images": [],
+   "en": "S phase"
+  },
+  {
+   "id": "g2_phase",
+   "name": "G2-Phase",
+   "parent": "interphase",
+   "etymology": "G für englisch gap 'Lücke': die zweite Lücke, zwischen DNA-Synthese und Mitose",
+   "function": "Vorbereitung auf die Mitose und Prüfung auf Schäden.",
+   "images": [],
+   "en": "G2 phase"
+  },
+  {
+   "id": "g0_phase",
+   "name": "G0-Phase",
+   "parent": "interphase",
+   "etymology": "'Lücke 0': Ruhezustand außerhalb des Zyklus, vor G1",
+   "function": "Ruhezustand; Neurone und viele andere Zellen bleiben dauerhaft darin.",
+   "images": [],
+   "en": "G0 phase"
+  },
+  {
+   "id": "mitosis",
+   "name": "Mitose",
+   "parent": "cell_cycle_topic",
+   "etymology": "Griechisch mitos 'Faden'",
+   "function": "Teilung des Zellkerns, die zwei gleiche Tochterkerne ergibt.",
+   "images": [],
+   "en": "Mitosis",
+   "synonyms": [
+    "Kernteilung"
+   ]
+  },
+  {
+   "id": "prophase",
+   "name": "Prophase",
+   "parent": "mitosis",
+   "etymology": "Griechisch pro 'vor'",
+   "function": "Die Chromosomen verdichten sich, und die Spindel beginnt sich zu bilden.",
+   "images": [],
+   "en": "Prophase"
+  },
+  {
+   "id": "prometaphase",
+   "name": "Prometaphase",
+   "parent": "mitosis",
+   "etymology": "Griechisch pro 'vor' + meta 'jenseits'",
+   "function": "Die Kernhülle zerfällt, und Spindelfasern heften sich an die Kinetochore.",
+   "images": [],
+   "en": "Prometaphase"
+  },
+  {
+   "id": "metaphase",
+   "name": "Metaphase",
+   "parent": "mitosis",
+   "etymology": "Griechisch meta 'nach, zwischen'",
+   "function": "Phase der Mitose, in der sich die Chromosomen am Zelläquator (Metaphaseplatte) aufreihen, jedes an Spindelfasern beider Pole befestigt.",
+   "images": [],
+   "en": "Metaphase"
+  },
+  {
+   "id": "anaphase",
+   "name": "Anaphase",
+   "parent": "mitosis",
+   "etymology": "Griechisch ana 'hinauf, zurück'",
+   "function": "Die Schwesterchromatiden werden zu den gegenüberliegenden Polen auseinandergezogen.",
+   "images": [],
+   "en": "Anaphase"
+  },
+  {
+   "id": "telophase",
+   "name": "Telophase",
+   "parent": "mitosis",
+   "etymology": "Griechisch telos 'Ende'",
+   "function": "Neue Zellkerne entstehen, und die Chromosomen lockern sich.",
+   "images": [],
+   "en": "Telophase"
+  },
+  {
+   "id": "cytokinesis",
+   "name": "Zytokinese",
+   "parent": "mitosis",
+   "etymology": "Griechisch kytos 'Zelle' + kinesis 'Bewegung'",
+   "function": "Teilung des Zytoplasmas durch den kontraktilen Ring.",
+   "images": [],
+   "en": "Cytokinesis"
+  },
+  {
+   "id": "meiosis",
+   "name": "Meiose",
+   "parent": "cell_cycle_topic",
+   "etymology": "Griechisch meiosis 'vermindernd'",
+   "function": "Zwei Teilungen, die mit Crossing-over vier haploide Keimzellen ergeben.",
+   "images": [],
+   "en": "Meiosis",
+   "synonyms": [
+    "Reifeteilung"
+   ]
+  },
+  {
+   "id": "crossing_over",
+   "name": "Crossing-over",
+   "parent": "meiosis",
+   "etymology": "Altenglisch crossian 'kreuzen'",
+   "function": "Austausch von Abschnitten zwischen homologen Chromosomen in der Prophase I.",
+   "images": [],
+   "en": "Crossing over"
+  },
+  {
+   "id": "homologous_pair",
+   "name": "Homologe Chromosomen",
+   "parent": "meiosis",
+   "etymology": "Griechisch homologos 'übereinstimmend'",
+   "function": "Mütterliche und väterliche Ausgabe desselben Chromosoms.",
+   "images": [],
+   "en": "Homologous chromosomes"
+  },
+  {
+   "id": "cell_cycle_control",
+   "name": "Zellzykluskontrolle",
+   "parent": "cell_cycle_topic",
+   "etymology": "Altfranzösisch contre-rolle 'Zweitregister'",
+   "function": "Molekulares System, das den Zyklus antreibt und überprüft.",
+   "images": [],
+   "en": "Cell cycle control"
+  },
+  {
+   "id": "cyclin",
+   "name": "Cyclin",
+   "parent": "cell_cycle_control",
+   "etymology": "Griechisch kyklos 'Kreis'",
+   "function": "Protein, dessen Menge steigt und fällt und das Cdks aktiviert.",
+   "images": [],
+   "en": "Cyclin"
+  },
+  {
+   "id": "cdk",
+   "name": "Cyclinabhängige Kinase",
+   "parent": "cell_cycle_control",
+   "etymology": "Griechisch kinein 'bewegen'",
+   "function": "Kinase, die den Zyklus antreibt, wenn Cyclin gebunden ist.",
+   "images": [],
+   "en": "Cyclin-dependent kinase",
+   "synonyms": [
+    "CDK"
+   ]
+  },
+  {
+   "id": "g1_checkpoint",
+   "name": "G1/S-Kontrollpunkt",
+   "parent": "cell_cycle_control",
+   "etymology": "Persisch shah 'König' über das Schachspiel",
+   "function": "Restriktionspunkt, der entscheidet, ob sich die Zelle auf eine Teilung festlegt.",
+   "images": [],
+   "en": "G1/S checkpoint"
+  },
+  {
+   "id": "g2_checkpoint",
+   "name": "G2/M-Kontrollpunkt",
+   "parent": "cell_cycle_control",
+   "etymology": "Persisch shah 'König' über das Schachspiel",
+   "function": "Verhindert die Mitose, wenn die DNA beschädigt oder unvollständig ist.",
+   "images": [],
+   "en": "G2/M checkpoint"
+  },
+  {
+   "id": "spindle_checkpoint",
+   "name": "Spindelkontrollpunkt",
+   "parent": "cell_cycle_control",
+   "etymology": "Persisch shah 'König' über das Schachspiel",
+   "function": "Verzögert die Anaphase, bis alle Chromosomen angeheftet sind.",
+   "images": [],
+   "en": "Spindle assembly checkpoint"
+  },
+  {
+   "id": "p53",
+   "name": "p53",
+   "parent": "cell_cycle_control",
+   "etymology": "Protein von 53 kDa",
+   "function": "Tumorsuppressor, der nach DNA-Schäden den Zyklus anhält oder die Apoptose auslöst.",
+   "images": [],
+   "en": "p53",
+   "synonyms": [
+    "TP53",
+    "Wächter des Genoms"
+   ]
+  },
+  {
+   "id": "rb_protein",
+   "name": "Retinoblastom-Protein (Rb)",
+   "parent": "cell_cycle_control",
+   "etymology": "Lateinisch retina 'netzartige Schicht'",
+   "function": "Bremse am Übergang G1/S, die durch Cdk-Phosphorylierung gelöst wird.",
+   "images": [],
+   "en": "Retinoblastoma protein (Rb)",
+   "synonyms": [
+    "Rb"
+   ]
+  },
+  {
+   "id": "oncogene",
+   "name": "Onkogen",
+   "parent": "cell_cycle_topic",
+   "etymology": "Griechisch onkos 'Masse' + Gen",
+   "function": "Überaktives Gen, das unkontrolliertes Wachstum antreibt.",
+   "images": [],
+   "en": "Oncogene"
+  },
+  {
+   "id": "apoptosis",
+   "name": "Apoptose",
+   "parent": "cell_death_topic",
+   "etymology": "Griechisch apo 'weg' + ptosis 'fallend'",
+   "function": "Programmierter, geordneter Zelltod ohne Entzündung.",
+   "images": [],
+   "en": "Apoptosis",
+   "synonyms": [
+    "programmierter Zelltod"
+   ]
+  },
+  {
+   "id": "caspase",
+   "name": "Caspase",
+   "parent": "apoptosis",
+   "etymology": "Englisch cysteine-aspartic protease, Cystein-Protease, die nach Aspartat schneidet",
+   "function": "Familie von Proteasen, Starter und Vollstrecker, die in einer Kaskade Zellproteine schneiden und die Zelle bei der Apoptose zerlegen.",
+   "images": [],
+   "en": "Caspase"
+  },
+  {
+   "id": "bcl2_family",
+   "name": "Bcl-2-Familie",
+   "parent": "apoptosis",
+   "etymology": "Englisch B-cell lymphoma 2, B-Zell-Lymphom 2",
+   "function": "Proteine, die die Mitochondrienmembran schützen (Bcl-2) oder durchlässig machen (Bax).",
+   "images": [],
+   "en": "Bcl-2 family"
+  },
+  {
+   "id": "intrinsic_pathway",
+   "name": "Intrinsischer Apoptoseweg",
+   "parent": "apoptosis",
+   "etymology": "Lateinisch intrinsecus 'innerlich'",
+   "function": "Durch Stress ausgelöst; die Freisetzung von Cytochrom c aktiviert Caspase-9.",
+   "images": [],
+   "en": "Intrinsic apoptosis pathway"
+  },
+  {
+   "id": "extrinsic_pathway",
+   "name": "Extrinsischer Apoptoseweg",
+   "parent": "apoptosis",
+   "etymology": "Lateinisch extrinsecus 'von außen'",
+   "function": "Ausgelöst durch Todesliganden wie FasL, die an Todesrezeptoren binden; aktiviert Caspase-8.",
+   "images": [],
+   "en": "Extrinsic apoptosis pathway"
+  },
+  {
+   "id": "apoptotic_body",
+   "name": "Apoptosekörperchen",
+   "parent": "apoptosis",
+   "etymology": "Griechisch apo 'weg'",
+   "function": "Membranumhülltes Bruchstück, das Fresszellen beseitigen.",
+   "images": [],
+   "en": "Apoptotic body"
+  },
+  {
+   "id": "necrosis",
+   "name": "Nekrose",
+   "parent": "cell_death_topic",
+   "etymology": "Griechisch nekros 'Leiche'",
+   "function": "Unkontrollierter Zelltod durch Verletzung mit Schwellung und Entzündung.",
+   "images": [],
+   "en": "Necrosis"
+  },
+  {
+   "id": "necroptosis",
+   "name": "Nekroptose",
+   "parent": "cell_death_topic",
+   "etymology": "Griechisch nekros 'Leiche' + ptosis 'fallend'",
+   "function": "Programmierte Nekrose, angetrieben von RIPK3 und MLKL.",
+   "images": [],
+   "en": "Necroptosis"
+  },
+  {
+   "id": "pyroptosis",
+   "name": "Pyroptose",
+   "parent": "cell_death_topic",
+   "etymology": "Griechisch pyr 'Feuer'",
+   "function": "Entzündlicher Zelltod durch Inflammasome und Gasdermin-Poren.",
+   "images": [],
+   "en": "Pyroptosis"
+  },
+  {
+   "id": "autophagy",
+   "name": "Autophagie",
+   "parent": "cell_death_topic",
+   "etymology": "Griechisch autos 'selbst' + phagein 'essen'",
+   "function": "Wiederverwertung zelleigener Bestandteile durch Lysosomen.",
+   "images": [],
+   "en": "Autophagy",
+   "synonyms": [
+    "Selbstverdauung"
+   ]
+  },
+  {
+   "id": "senescence",
+   "name": "Seneszenz",
+   "parent": "cell_death_topic",
+   "etymology": "Lateinisch senescere 'alt werden'",
+   "function": "Dauerhafter Stillstand des Zellzyklus in einer weiterlebenden Zelle, etwa nach Verkürzung der Telomere.",
+   "images": [],
+   "en": "Senescence",
+   "synonyms": [
+    "Zellalterung"
+   ]
+  },
+  {
+   "id": "stress_response",
+   "name": "Zelluläre Stressantwort",
+   "parent": "cell_death_topic",
+   "etymology": "Lateinisch strictus 'straff gezogen'",
+   "function": "Wege wie Hitzeschock, Antwort auf ungefaltete Proteine und DNA-Schadensantwort, die der Zelle helfen, Schäden zu bewältigen, oder bei zu schwerem Schaden den Tod auslösen.",
+   "images": [],
+   "en": "Cellular stress response"
+  },
+  {
+   "id": "heat_shock_response",
+   "name": "Hitzeschockantwort",
+   "parent": "stress_response",
+   "etymology": "Altenglisch hætu 'Wärme'",
+   "function": "Hsp70 und Hsp90 nehmen zu und schützen Proteine bei hoher Temperatur.",
+   "images": [],
+   "en": "Heat shock response"
+  },
+  {
+   "id": "unfolded_protein_response",
+   "name": "Antwort auf ungefaltete Proteine",
+   "parent": "stress_response",
+   "etymology": "Altenglisch fealdan 'falten'",
+   "function": "Stressprogramm des ER, das die Translation bremst und Chaperone vermehrt.",
+   "images": [],
+   "en": "Unfolded protein response",
+   "synonyms": [
+    "UPR",
+    "Unfolded Protein Response"
+   ]
+  },
+  {
+   "id": "oxidative_stress",
+   "name": "Oxidativer Stress",
+   "parent": "stress_response",
+   "etymology": "Griechisch oxys 'scharf'",
+   "function": "Schaden durch reaktive Sauerstoffspezies, wenn die Antioxidantien nicht nachkommen.",
+   "images": [],
+   "en": "Oxidative stress"
+  },
+  {
+   "id": "reactive_oxygen_species",
+   "name": "Reaktive Sauerstoffspezies",
+   "parent": "stress_response",
+   "etymology": "Lateinisch reactio 'Antwort'",
+   "function": "Superoxid, Wasserstoffperoxid und Hydroxylradikale, vor allem in Mitochondrien gebildet.",
+   "images": [],
+   "en": "Reactive oxygen species",
+   "synonyms": [
+    "ROS",
+    "freie Radikale"
+   ]
+  },
+  {
+   "id": "prokaryote",
+   "name": "Prokaryotische Zelle",
+   "parent": "cell_types",
+   "etymology": "Griechisch pro 'vor' + karyon 'Nuss'",
+   "function": "Zelle ohne Zellkern, etwa Bakterien; 1 bis 5 Mikrometer.",
+   "images": [],
+   "en": "Prokaryotic cell"
+  },
+  {
+   "id": "eukaryote",
+   "name": "Eukaryotische Zelle",
+   "parent": "cell_types",
+   "etymology": "Griechisch eu 'wahr' + karyon 'Kern'",
+   "function": "Zelle mit Zellkern und Organellen; 10 bis 100 Mikrometer.",
+   "images": [],
+   "en": "Eukaryotic cell"
+  },
+  {
+   "id": "epithelial_cell",
+   "name": "Epithelzelle",
+   "parent": "eukaryote",
+   "etymology": "Griechisch epi 'auf' + thele 'Brustwarze'",
+   "function": "Zelle, die Schichten bildet, mit Polarität und Tight Junctions.",
+   "images": [],
+   "en": "Epithelial cell"
+  },
+  {
+   "id": "fibroblast",
+   "name": "Fibroblast",
+   "parent": "eukaryote",
+   "etymology": "Lateinisch fibra 'Faser' + griechisch blastos 'Keim'",
+   "function": "Bindegewebszelle, die Kollagen und andere extrazelluläre Matrix herstellt und bei der Wundheilung zentral ist.",
+   "images": [],
+   "en": "Fibroblast"
+  },
+  {
+   "id": "neuron",
+   "name": "Neuron",
+   "parent": "eukaryote",
+   "etymology": "Griechisch neuron 'Nerv'",
+   "function": "Erregbare Zelle, die elektrische Signale leitet.",
+   "images": [],
+   "en": "Neuron",
+   "synonyms": [
+    "Nervenzelle"
+   ]
+  },
+  {
+   "id": "muscle_cell",
+   "name": "Muskelzelle",
+   "parent": "eukaryote",
+   "etymology": "Lateinisch musculus 'Mäuschen'",
+   "function": "Mit Sarkomeren, den kontraktilen Einheiten aus Aktin und Myosin, gefüllte Zelle, die sich verkürzt und Kraft erzeugt.",
+   "images": [],
+   "en": "Muscle cell",
+   "synonyms": [
+    "Myozyt",
+    "Muskelfaser"
+   ]
+  },
+  {
+   "id": "red_blood_cell",
+   "name": "Rote Blutzelle",
+   "parent": "eukaryote",
+   "etymology": "Altenglisch read 'rot'",
+   "function": "Beidseits eingedellte Zelle ohne Zellkern, die Sauerstoff an Hämoglobin trägt.",
+   "images": [],
+   "en": "Red blood cell",
+   "synonyms": [
+    "Erythrozyt",
+    "rotes Blutkörperchen"
+   ]
+  },
+  {
+   "id": "white_blood_cell",
+   "name": "Weiße Blutzelle",
+   "parent": "eukaryote",
+   "etymology": "Altenglisch hwit 'weiß'",
+   "function": "Immunzelle, etwa ein Neutrophiler oder Lymphozyt.",
+   "images": [],
+   "en": "White blood cell",
+   "synonyms": [
+    "Leukozyt",
+    "weißes Blutkörperchen"
+   ]
+  },
+  {
+   "id": "stem_cell",
+   "name": "Stammzelle",
+   "parent": "eukaryote",
+   "etymology": "Altenglisch stemn 'Stamm'",
+   "function": "Zelle, die sich selbst erneuert und spezialisierte Zellen hervorbringen kann.",
+   "images": [],
+   "en": "Stem cell"
+  },
+  {
+   "id": "gamete",
+   "name": "Gamet",
+   "parent": "eukaryote",
+   "etymology": "Griechisch gamete 'Ehefrau'",
+   "function": "Haploide Geschlechtszelle, Samen- oder Eizelle, durch Meiose entstanden; zwei Gameten verschmelzen bei der Befruchtung zu einer diploiden Zygote.",
+   "images": [],
+   "en": "Gamete",
+   "synonyms": [
+    "Keimzelle",
+    "Geschlechtszelle"
+   ]
+  },
+  {
+   "id": "cancer_cell",
+   "name": "Krebszelle",
+   "parent": "eukaryote",
+   "etymology": "Lateinisch cancer 'Krebs'",
+   "function": "Zelle, die sich trotz Stoppsignalen weiter teilt, dem Zelltod entgeht und in Gewebe eindringen und streuen kann.",
+   "images": [],
+   "en": "Cancer cell",
+   "synonyms": [
+    "Tumorzelle"
+   ]
+  },
+  {
+   "id": "microscopy",
+   "name": "Mikroskopie",
+   "parent": "cell_methods",
+   "etymology": "Griechisch mikros 'klein' + skopein 'schauen'",
+   "function": "Familie von Verfahren, um Zellen zu sehen, darunter Licht-, Fluoreszenz-, Konfokal- und Elektronenmikroskopie.",
+   "images": [],
+   "en": "Microscopy"
+  },
+  {
+   "id": "light_microscope",
+   "name": "Lichtmikroskop",
+   "parent": "microscopy",
+   "etymology": "Altenglisch leoht 'Licht'",
+   "function": "Nutzt sichtbares Licht und Glaslinsen; löst bis etwa 200 nm auf, genug für Zellen und große Organellen.",
+   "images": [],
+   "en": "Light microscope"
+  },
+  {
+   "id": "electron_microscope",
+   "name": "Elektronenmikroskop",
+   "parent": "microscopy",
+   "etymology": "Griechisch elektron 'Bernstein'",
+   "function": "Nutzt Elektronen, um Nanometer aufzulösen und Organellen zu zeigen.",
+   "images": [],
+   "en": "Electron microscope"
+  },
+  {
+   "id": "fluorescence_microscopy",
+   "name": "Fluoreszenzmikroskopie",
+   "parent": "microscopy",
+   "etymology": "Lateinisch fluere 'fließen'",
+   "function": "Markiert Moleküle mit Farbstoffen oder GFP, um sie in Zellen zu verfolgen.",
+   "images": [],
+   "en": "Fluorescence microscopy"
+  },
+  {
+   "id": "confocal_microscope",
+   "name": "Konfokalmikroskop",
+   "parent": "microscopy",
+   "etymology": "Lateinisch con 'zusammen' + focus 'Herd'",
+   "function": "Optische Schnitte mit einer Lochblende, die Unschärfe ausblendet.",
+   "images": [],
+   "en": "Confocal microscope"
+  },
+  {
+   "id": "cell_culture",
+   "name": "Zellkultur",
+   "parent": "cell_methods",
+   "etymology": "Lateinisch cultura 'wachsend'",
+   "function": "Züchten von Zellen außerhalb des Körpers in Schalen mit Nährmedium bei geregelter Temperatur und CO2; dient der Erforschung von Zellfunktionen und dem Testen von Medikamenten.",
+   "images": [],
+   "en": "Cell culture"
+  },
+  {
+   "id": "centrifugation",
+   "name": "Zentrifugation",
+   "parent": "cell_methods",
+   "etymology": "Lateinisch centrum 'mittlerer' + fugere 'fliehen'",
+   "function": "Schleudern, um Organellen nach Größe und Dichte zu trennen.",
+   "images": [],
+   "en": "Centrifugation"
+  },
+  {
+   "id": "western_blot",
+   "name": "Western Blot",
+   "parent": "cell_methods",
+   "etymology": "Wortspiel nach dem Southern Blot",
+   "function": "Trennt Proteine durch Gelelektrophorese, überträgt sie auf eine Membran und weist ein bestimmtes Protein mit Antikörpern nach.",
+   "images": [],
+   "en": "Western blot",
+   "synonyms": [
+    "Immunblot"
+   ]
+  },
+  {
+   "id": "pcr",
+   "name": "PCR",
+   "parent": "cell_methods",
+   "etymology": "Englisch polymerase chain reaction, Polymerase-Kettenreaktion",
+   "function": "Polymerase-Kettenreaktion; vervielfältigt einen gewählten DNA-Abschnitt in Zyklen aus Erhitzen, Primerbindung und Verlängerung durch DNA-Polymerase.",
+   "images": [],
+   "en": "PCR",
+   "synonyms": [
+    "Polymerase-Kettenreaktion"
+   ]
+  },
+  {
+   "id": "flow_cytometry",
+   "name": "Durchflusszytometrie",
+   "parent": "cell_methods",
+   "etymology": "Griechisch kytos 'Zelle' + metron 'Maß'",
+   "function": "Zählt und sortiert Zellen, die mit fluoreszierenden Antikörpern markiert sind.",
+   "images": [],
+   "en": "Flow cytometry",
+   "synonyms": [
+    "FACS"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "rough_er",
+   "to": "golgi_apparatus",
+   "name": "Proteinexport aus dem ER",
+   "etymology": "Lateinisch exportare 'hinaustragen'",
+   "function": "Gefaltete Sekretproteine verlassen das ER in COPII-Vesikeln und erreichen den cis-Golgi.",
+   "images": [],
+   "en": "Protein export from the ER"
+  },
+  {
+   "id": "e2",
+   "from": "golgi_apparatus",
+   "to": "secretory_vesicle",
+   "name": "Verpacken zur Sekretion",
+   "etymology": "Mittelniederländisch pak 'Bündel'",
+   "function": "Sortierte Fracht schnürt sich vom trans-Golgi in Sekretvesikel ab.",
+   "images": [],
+   "en": "Packaging for secretion"
+  },
+  {
+   "id": "e3",
+   "from": "secretory_vesicle",
+   "to": "exocytosis",
+   "name": "Abgabe an der Oberfläche",
+   "etymology": "Lateinisch superficies",
+   "function": "Vesikel verschmelzen mit der Plasmamembran und geben ihren Inhalt ab.",
+   "images": [],
+   "en": "Release at the surface"
+  },
+  {
+   "id": "e4",
+   "from": "golgi_apparatus",
+   "to": "lysosome",
+   "name": "Lieferung der Lysosomenenzyme",
+   "etymology": "Lateinisch deliberare",
+   "function": "Mit Mannose-6-phosphat markierte Enzyme wandern vom trans-Golgi zum Lysosom.",
+   "images": [],
+   "en": "Delivery of lysosomal enzymes"
+  },
+  {
+   "id": "e5",
+   "from": "coat_copi",
+   "to": "rough_er",
+   "name": "Rückholung ins ER",
+   "etymology": "Lateinisch retrahere",
+   "function": "Entwichene ER-Proteine werden in COPI-Vesikeln zurückgebracht.",
+   "images": [],
+   "en": "Retrieval to the ER"
+  },
+  {
+   "id": "e6",
+   "from": "signal_recognition_particle",
+   "to": "translocon",
+   "name": "Andocken am ER",
+   "etymology": "Altfranzösisch docque",
+   "function": "Das SRP liefert das Ribosom am Sec61-Kanal ab.",
+   "images": [],
+   "en": "Docking at the ER"
+  },
+  {
+   "id": "e7",
+   "from": "translocon",
+   "to": "er_lumen",
+   "name": "Einfädeln ins Lumen",
+   "etymology": "Altenglisch thraed",
+   "function": "Neue Sekretproteine gelangen durch den Kanal ins ER-Lumen.",
+   "images": [],
+   "en": "Threading into the lumen"
+  },
+  {
+   "id": "e8",
+   "from": "chaperone_bip",
+   "to": "glycosylation",
+   "name": "Falten vor der Zuckerbearbeitung",
+   "etymology": "Altenglisch fealdan 'falten'",
+   "function": "BiP hilft neuen Proteinen beim Falten im ER, wo ihre ersten Zuckerketten angeheftet werden; nur richtig gefaltete Proteine reisen weiter zum Golgi, der die Ketten fertigstellt.",
+   "images": [],
+   "en": "Folding before sugar processing"
+  },
+  {
+   "id": "e9",
+   "from": "receptor_mediated_endocytosis",
+   "to": "endosome",
+   "name": "Aufnahme in Endosomen",
+   "etymology": "Griechisch endon 'innerhalb'",
+   "function": "Umhüllte Vesikel verlieren ihre Clathrinhülle und verschmelzen mit frühen Endosomen.",
+   "images": [],
+   "en": "Uptake into endosomes"
+  },
+  {
+   "id": "e10",
+   "from": "endosome",
+   "to": "lysosome",
+   "name": "Reifung zum Lysosom",
+   "etymology": "Lateinisch maturus 'reif'",
+   "function": "Späte Endosomen verschmelzen mit Lysosomen, um die Fracht zu verdauen.",
+   "images": [],
+   "en": "Maturation toward the lysosome"
+  },
+  {
+   "id": "e11",
+   "from": "phagocytosis",
+   "to": "phagolysosome",
+   "name": "Verdauung verschlungener Teilchen",
+   "etymology": "Lateinisch digerere",
+   "function": "Das Phagosom um ein verschlungenes Teilchen verschmilzt mit Lysosomen; saure Hydrolasen und in Immunzellen reaktive Sauerstoffspezies verdauen und töten dann den Inhalt.",
+   "images": [],
+   "en": "Digestion of engulfed particles"
+  },
+  {
+   "id": "e12",
+   "from": "autophagosome",
+   "to": "lysosome",
+   "name": "Verschmelzen zur Wiederverwertung",
+   "etymology": "Lateinisch fusio",
+   "function": "Autophagosomen liefern beschädigte Organellen zum Abbau.",
+   "images": [],
+   "en": "Fusion for recycling"
+  },
+  {
+   "id": "e13",
+   "from": "ubiquitin",
+   "to": "proteasome",
+   "name": "Markieren zur Zerstörung",
+   "etymology": "Altnordisch tag",
+   "function": "Mit Ubiquitinketten versehene Proteine werden in das Proteasom eingespeist.",
+   "images": [],
+   "en": "Tagging for destruction"
+  },
+  {
+   "id": "e14",
+   "from": "lysosomal_enzymes",
+   "to": "autophagy",
+   "name": "Abbau des wiederverwerteten Materials",
+   "etymology": "Griechisch autos 'selbst'",
+   "function": "Lysosomale Hydrolasen verdauen, was die Autophagie liefert.",
+   "images": [],
+   "en": "Breakdown of recycled material"
+  },
+  {
+   "id": "e15",
+   "from": "glycolysis",
+   "to": "mito_matrix",
+   "name": "Pyruvat ins Mitochondrium",
+   "etymology": "Griechisch pyr 'Feuer' + lateinisch uva 'Traube'",
+   "function": "Pyruvat aus der Glykolyse wird in der Matrix in Acetyl-CoA umgewandelt.",
+   "images": [],
+   "en": "Pyruvate into the mitochondrion"
+  },
+  {
+   "id": "e16",
+   "from": "mito_matrix",
+   "to": "citric_acid_cycle",
+   "name": "Oxidation von Pyruvat zu Acetyl-CoA",
+   "etymology": "Lateinisch oxidare",
+   "function": "Pyruvat wird in der Matrix zu Acetyl-CoA, das den Citratzyklus speist.",
+   "images": [],
+   "en": "Pyruvate oxidation to acetyl-CoA"
+  },
+  {
+   "id": "e17",
+   "from": "beta_oxidation",
+   "to": "citric_acid_cycle",
+   "name": "Nachschub an Acetyl-CoA",
+   "etymology": "Lateinisch acetum 'Essig'",
+   "function": "Acetyl-CoA aus Fettsäuren tritt in den Citratzyklus ein.",
+   "images": [],
+   "en": "Acetyl-CoA supply"
+  },
+  {
+   "id": "e18",
+   "from": "citric_acid_cycle",
+   "to": "electron_transport_chain",
+   "name": "Abgabe von NADH und FADH2",
+   "etymology": "Griechisch elektron 'Bernstein'",
+   "function": "Die beladenen Überträger geben Elektronen an die Kette ab.",
+   "images": [],
+   "en": "NADH and FADH2 donation"
+  },
+  {
+   "id": "e19",
+   "from": "electron_transport_chain",
+   "to": "proton_gradient",
+   "name": "Protonenpumpen",
+   "etymology": "Griechisch proton 'erster'",
+   "function": "Der Elektronenfluss pumpt Protonen in den Intermembranraum.",
+   "images": [],
+   "en": "Proton pumping"
+  },
+  {
+   "id": "e20",
+   "from": "proton_gradient",
+   "to": "atp_synthase",
+   "name": "Protonenmotorische Kraft",
+   "etymology": "Lateinisch motivus",
+   "function": "Durch die ATP-Synthase zurückfließende Protonen treiben die ATP-Bildung an.",
+   "images": [],
+   "en": "Proton motive force"
+  },
+  {
+   "id": "e21",
+   "from": "atp_synthase",
+   "to": "atp",
+   "name": "ATP-Bildung",
+   "etymology": "Griechisch synthesis 'Zusammensetzen'",
+   "function": "Die ATP-Synthase macht ATP aus ADP und Phosphat.",
+   "images": [],
+   "en": "ATP production"
+  },
+  {
+   "id": "e22",
+   "from": "atp",
+   "to": "sodium_potassium_pump",
+   "name": "Energie für die Pumpe",
+   "etymology": "Griechisch energeia 'Tätigkeit'",
+   "function": "Jedes gespaltene ATP bewegt 3 Na+ hinaus und 2 K+ hinein; das erhält die Gefälle für Nervensignale und Kotransport und verbraucht einen großen Teil der Zellenergie.",
+   "images": [],
+   "en": "Energy supply for the pump"
+  },
+  {
+   "id": "e23",
+   "from": "atp",
+   "to": "calcium_pump",
+   "name": "Energie für das Wegräumen von Kalzium",
+   "etymology": "Lateinisch calx 'Kalk'",
+   "function": "ATP treibt SERCA (zurück ins ER) und PMCA (aus der Zelle) an und hält das Kalzium im Zytosol etwa 10.000-mal niedriger als außen; so kann auch der Muskel erschlaffen.",
+   "images": [],
+   "en": "Energy supply for calcium clearance"
+  },
+  {
+   "id": "e24",
+   "from": "cytochrome_c",
+   "to": "caspase",
+   "name": "Aktivierung des Apoptosoms",
+   "etymology": "Griechisch apo 'weg'",
+   "function": "Cytochrom c im Zytosol aktiviert Caspase-9.",
+   "images": [],
+   "en": "Apoptosome activation"
+  },
+  {
+   "id": "e25",
+   "from": "sodium_potassium_pump",
+   "to": "concentration_gradient",
+   "name": "Aufbau des Natriumgefälles",
+   "etymology": "Lateinisch gradus 'Stufe'",
+   "function": "Die Pumpe hält Na+ in der Zelle niedrig und K+ hoch.",
+   "images": [],
+   "en": "Building the sodium gradient"
+  },
+  {
+   "id": "e26",
+   "from": "concentration_gradient",
+   "to": "sglt_transporter",
+   "name": "Antrieb der Glukoseaufnahme",
+   "etymology": "Lateinisch conducere 'zusammenführen'",
+   "function": "Das Natriumgefälle treibt den SGLT-Symport an.",
+   "images": [],
+   "en": "Driving glucose uptake"
+  },
+  {
+   "id": "e27",
+   "from": "leak_channel",
+   "to": "resting_potential",
+   "name": "Einstellen der Ruhespannung",
+   "etymology": "Altenglisch hlec 'undicht'",
+   "function": "Der K+-Ausstrom durch Leckkanäle bestimmt das Ruhepotential.",
+   "images": [],
+   "en": "Setting the resting voltage"
+  },
+  {
+   "id": "e28",
+   "from": "sodium_potassium_pump",
+   "to": "resting_potential",
+   "name": "Beitrag zur Ruhespannung",
+   "etymology": "Lateinisch contribuere",
+   "function": "Der auswärts gerichtete Nettostrom der Pumpe trägt einige mV bei.",
+   "images": [],
+   "en": "Contribution to resting voltage"
+  },
+  {
+   "id": "e29",
+   "from": "voltage_gated_channel",
+   "to": "resting_potential",
+   "name": "Öffnen bei Depolarisation",
+   "etymology": "Lateinisch polus 'Stange'",
+   "function": "Spannungsgesteuerte Kanäle öffnen sich, wenn das Potential steigt, und erzeugen Aktionspotentiale.",
+   "images": [],
+   "en": "Opening on depolarisation"
+  },
+  {
+   "id": "e30",
+   "from": "aquaporin",
+   "to": "osmosis",
+   "name": "Weg des Wassers",
+   "etymology": "Lateinisch aqua 'Wasser'",
+   "function": "Bei der Osmose durchquert Wasser die Membran durch Aquaporine.",
+   "images": [],
+   "en": "Water pathway"
+  },
+  {
+   "id": "e31",
+   "from": "glut_transporter",
+   "to": "glycolysis",
+   "name": "Glukosenachschub",
+   "etymology": "Griechisch gleukos 'süßer Wein'",
+   "function": "Glukose tritt über GLUT ein und speist die Glykolyse.",
+   "images": [],
+   "en": "Glucose supply"
+  },
+  {
+   "id": "e32",
+   "from": "gpcr_receptor",
+   "to": "g_protein",
+   "name": "Rezeptor aktiviert das G-Protein",
+   "etymology": "Lateinisch activus 'tätig'",
+   "function": "Der besetzte Rezeptor lässt das G-Protein GDP gegen GTP tauschen.",
+   "images": [],
+   "en": "Receptor activation of G protein"
+  },
+  {
+   "id": "e33",
+   "from": "gs_protein",
+   "to": "adenylyl_cyclase",
+   "name": "Anregung",
+   "etymology": "Lateinisch stimulus",
+   "function": "Ein aktivierter Rezeptor lässt Gs-alpha GDP gegen GTP tauschen und die Adenylylzyklase einschalten, bis das GTP gespalten ist; Choleratoxin hält Gs dauerhaft an.",
+   "images": [],
+   "en": "Stimulation"
+  },
+  {
+   "id": "e34",
+   "from": "gi_protein",
+   "to": "adenylyl_cyclase",
+   "name": "Hemmung",
+   "etymology": "Lateinisch inhibere 'zurückhalten'",
+   "function": "Gi-alpha hemmt die Adenylylzyklase, sodass cAMP fällt; sein Beta-Gamma-Teil kann Kaliumkanäle öffnen, etwa im Herzen. Pertussistoxin blockiert Gi.",
+   "images": [],
+   "en": "Inhibition"
+  },
+  {
+   "id": "e35",
+   "from": "adenylyl_cyclase",
+   "to": "camp",
+   "name": "cAMP-Bildung",
+   "etymology": "Griechisch synthesis 'Zusammensetzen'",
+   "function": "Die Adenylylzyklase in der Plasmamembran macht aus ATP zyklisches AMP; Phosphodiesterasen bauen es wieder ab, sodass das Signal kurz bleibt.",
+   "images": [],
+   "en": "cAMP synthesis"
+  },
+  {
+   "id": "e36",
+   "from": "camp",
+   "to": "pka",
+   "name": "Aktivierung der Proteinkinase A",
+   "etymology": "Lateinisch activus 'tätig'",
+   "function": "cAMP bindet an die regulatorischen Untereinheiten und setzt die katalytischen frei.",
+   "images": [],
+   "en": "Activating protein kinase A"
+  },
+  {
+   "id": "e37",
+   "from": "gq_protein",
+   "to": "plc",
+   "name": "Aktivierung der Phospholipase C",
+   "etymology": "Lateinisch activus 'tätig'",
+   "function": "Rezeptoren wie der adrenerge Alpha-1- und der muskarinische M3-Rezeptor aktivieren Gq; dessen GTP-beladene Alpha-Untereinheit schaltet die Phospholipase C-beta in der Membran ein.",
+   "images": [],
+   "en": "Activating phospholipase C"
+  },
+  {
+   "id": "e38",
+   "from": "plc",
+   "to": "ip3",
+   "name": "Spaltung von PIP2 zu IP3",
+   "etymology": "Altenglisch cleofan 'spalten'",
+   "function": "Phospholipase C spaltet das Membranlipid PIP2; der lösliche Kopf, IP3, öffnet IP3-Rezeptorkanäle im endoplasmatischen Retikulum, und Kalzium flutet das Zytosol.",
+   "images": [],
+   "en": "PIP2 cleavage to IP3"
+  },
+  {
+   "id": "e39",
+   "from": "plc",
+   "to": "dag",
+   "name": "Spaltung von PIP2 zu DAG",
+   "etymology": "Altenglisch cleofan 'spalten'",
+   "function": "Das andere Produkt der PIP2-Spaltung ist Diacylglyzerin, das in der Membran bleibt und zusammen mit Kalzium Proteinkinase C aktiviert.",
+   "images": [],
+   "en": "PIP2 cleavage to DAG"
+  },
+  {
+   "id": "e40",
+   "from": "ip3",
+   "to": "smooth_er",
+   "name": "Kalziumfreisetzung aus dem ER",
+   "etymology": "Lateinisch calx 'Kalk'",
+   "function": "IP3 öffnet IP3-Rezeptoren am ER und erhöht das Ca2+ im Zytosol.",
+   "images": [],
+   "en": "Calcium release from the ER"
+  },
+  {
+   "id": "e41",
+   "from": "smooth_er",
+   "to": "calcium_signal",
+   "name": "Der Speicher gibt Kalzium ab",
+   "etymology": "Lateinisch calx 'Kalk'",
+   "function": "Ca2+ aus dem ER bildet das Signal im Zytosol.",
+   "images": [],
+   "en": "Store releases calcium"
+  },
+  {
+   "id": "e42",
+   "from": "calcium_signal",
+   "to": "calmodulin",
+   "name": "Messung durch Calmodulin",
+   "etymology": "Lateinisch sentire",
+   "function": "Ca2+ bindet an Calmodulin, das Kinasen und Phosphatasen aktiviert.",
+   "images": [],
+   "en": "Sensing by calmodulin"
+  },
+  {
+   "id": "e43",
+   "from": "dag",
+   "to": "pkc",
+   "name": "Aktivierung der Proteinkinase C",
+   "etymology": "Lateinisch activus 'tätig'",
+   "function": "PKC wandert bei steigendem Kalzium zur Membran, wird dort durch DAG voll aktiviert und phosphoryliert dann ihre Ziele; tumorfördernde Phorbolester ahmen DAG nach.",
+   "images": [],
+   "en": "Activating protein kinase C"
+  },
+  {
+   "id": "e44",
+   "from": "rtk_receptor",
+   "to": "ras",
+   "name": "Wachstumssignal an Ras",
+   "etymology": "Altenglisch growan 'wachsen'",
+   "function": "Aktivierte RTKs holen Adapter herbei, die Ras einschalten.",
+   "images": [],
+   "en": "Growth factor signal to Ras"
+  },
+  {
+   "id": "e45",
+   "from": "ras",
+   "to": "mapk_pathway",
+   "name": "Ras startet die MAPK-Kaskade",
+   "etymology": "Griechisch kinein 'bewegen'",
+   "function": "Aktives Ras aktiviert nacheinander Raf, MEK und ERK.",
+   "images": [],
+   "en": "Ras starts the MAPK cascade"
+  },
+  {
+   "id": "e46",
+   "from": "mapk_pathway",
+   "to": "transcription_factor",
+   "name": "Signal an den Zellkern",
+   "etymology": "Lateinisch nucleus 'Kern'",
+   "function": "ERK tritt in den Zellkern ein und phosphoryliert Transkriptionsfaktoren.",
+   "images": [],
+   "en": "Signal to the nucleus"
+  },
+  {
+   "id": "e47",
+   "from": "rtk_receptor",
+   "to": "pi3k_akt",
+   "name": "Überlebenssignal",
+   "etymology": "Lateinisch supervivere",
+   "function": "RTKs aktivieren PI3K, das PIP3 bildet und Akt herbeiholt.",
+   "images": [],
+   "en": "Survival signal"
+  },
+  {
+   "id": "e48",
+   "from": "pi3k_akt",
+   "to": "bcl2_family",
+   "name": "Blockade der Apoptose",
+   "etymology": "Griechisch apo 'weg'",
+   "function": "Akt phosphoryliert und hemmt die apoptosefördernden Mitglieder der Bcl-2-Familie.",
+   "images": [],
+   "en": "Blocking apoptosis"
+  },
+  {
+   "id": "e49",
+   "from": "intracellular_receptor",
+   "to": "transcription_factor",
+   "name": "Hormon wirkt auf Gene",
+   "etymology": "Griechisch horman",
+   "function": "Mit Steroid beladene Rezeptoren binden an DNA und ändern das Ablesen.",
+   "images": [],
+   "en": "Hormone acts on genes"
+  },
+  {
+   "id": "e50",
+   "from": "ion_channel_receptor",
+   "to": "resting_potential",
+   "name": "Schnelle Änderung an der Synapse",
+   "etymology": "Griechisch synapsis 'Verbindung'",
+   "function": "Das Öffnen eines ligandengesteuerten Kanals verschiebt das Membranpotential in Millisekunden.",
+   "images": [],
+   "en": "Fast synaptic change"
+  },
+  {
+   "id": "e51",
+   "from": "phosphatase",
+   "to": "kinase_cascade",
+   "name": "Abschalten des Signals",
+   "etymology": "Lateinisch cascata",
+   "function": "Phosphatasen entfernen Phosphat und beenden die Kaskade.",
+   "images": [],
+   "en": "Switching the signal off"
+  },
+  {
+   "id": "e52",
+   "from": "integrin",
+   "to": "focal_adhesion",
+   "name": "Haftung der Zelle an der Matrix",
+   "etymology": "Lateinisch adhaerere 'kleben'",
+   "function": "Integrine sammeln sich zu Fokalkontakten, die mit Aktin verbunden sind.",
+   "images": [],
+   "en": "Cell adhesion to matrix"
+  },
+  {
+   "id": "e53",
+   "from": "integrin",
+   "to": "fibronectin",
+   "name": "Bindung an die Matrix",
+   "etymology": "Altenglisch bindan",
+   "function": "Integrine binden an RGD-Motive des Fibronektins.",
+   "images": [],
+   "en": "Binding the matrix"
+  },
+  {
+   "id": "e54",
+   "from": "integrin",
+   "to": "collagen",
+   "name": "Bindung an Kollagen",
+   "etymology": "Griechisch kolla 'Leim'",
+   "function": "Integrine wie alpha2-beta1 binden Kollagen und verbinden die Matrix mit dem Aktinskelett; Blutplättchen haften damit am Kollagen, das in einer Wunde freiliegt.",
+   "images": [],
+   "en": "Binding collagen"
+  },
+  {
+   "id": "e55",
+   "from": "cadherin",
+   "to": "catenin",
+   "name": "Verbindung zum Aktinskelett",
+   "etymology": "Lateinisch catena 'Kette'",
+   "function": "Cadherine binden Catenine, die mit Aktin verbunden sind.",
+   "images": [],
+   "en": "Link to the actin cytoskeleton"
+  },
+  {
+   "id": "e56",
+   "from": "catenin",
+   "to": "actin",
+   "name": "Verankerung in der Zelle",
+   "etymology": "Altenglisch ancor",
+   "function": "Catenine verankern den Kontakt an Aktinfilamenten.",
+   "images": [],
+   "en": "Anchoring in the cell"
+  },
+  {
+   "id": "e57",
+   "from": "fibroblast",
+   "to": "collagen",
+   "name": "Sekretion von Kollagen",
+   "etymology": "Lateinisch secernere 'trennen'",
+   "function": "Fibroblasten bilden Prokollagen und geben es ab.",
+   "images": [],
+   "en": "Secretion of collagen"
+  },
+  {
+   "id": "e58",
+   "from": "dna",
+   "to": "rna_polymerase_ii",
+   "name": "Vorlage für die Transkription",
+   "etymology": "Lateinisch templum",
+   "function": "RNA-Polymerase II liest den Vorlagenstrang der DNA.",
+   "images": [],
+   "en": "Template for transcription"
+  },
+  {
+   "id": "e59",
+   "from": "transcription_factor",
+   "to": "promoter",
+   "name": "Bindung an den Promotor",
+   "etymology": "Lateinisch promovere 'vorwärtsbewegen'",
+   "function": "Transkriptionsfaktoren holen die Polymerase zum Promotor.",
+   "images": [],
+   "en": "Binding to the promoter"
+  },
+  {
+   "id": "e60",
+   "from": "enhancer",
+   "to": "promoter",
+   "name": "Verstärken der Transkription",
+   "etymology": "Altfranzösisch enhauncer 'heben'",
+   "function": "Durch Schleifenbildung gelangen die Faktoren am Enhancer zum Promotor.",
+   "images": [],
+   "en": "Boosting transcription"
+  },
+  {
+   "id": "e61",
+   "from": "rna_polymerase_ii",
+   "to": "mrna",
+   "name": "Herstellen der Botschaft",
+   "etymology": "Lateinisch producere",
+   "function": "RNA-Polymerase II bildet die prä-mRNA, aus der mRNA wird.",
+   "images": [],
+   "en": "Producing the message"
+  },
+  {
+   "id": "e62",
+   "from": "rna_polymerase_ii",
+   "to": "pre_mrna_processing",
+   "name": "Bearbeiten der Abschrift",
+   "etymology": "Lateinisch transcribere 'überschreiben'",
+   "function": "Die neue prä-mRNA erhält eine Kappe, wird gespleißt und polyadenyliert.",
+   "images": [],
+   "en": "Making the transcript"
+  },
+  {
+   "id": "e63",
+   "from": "splicing",
+   "to": "mrna",
+   "name": "Reifung der Boten-RNA",
+   "etymology": "Lateinisch maturus 'reif'",
+   "function": "Durch Herausschneiden der Introns und Verbinden der Exons wird die prä-mRNA zur reifen mRNA, bereit für den Export aus dem Zellkern.",
+   "images": [],
+   "en": "Maturation of messenger RNA"
+  },
+  {
+   "id": "e64",
+   "from": "mrna",
+   "to": "nuclear_pore",
+   "name": "Export durch die Pore",
+   "etymology": "Lateinisch exportare 'hinaustragen'",
+   "function": "Reife mRNA wird ins Zytoplasma ausgeführt.",
+   "images": [],
+   "en": "Export through the pore"
+  },
+  {
+   "id": "e65",
+   "from": "mrna",
+   "to": "translation",
+   "name": "Ribosomen lesen die Botschaft",
+   "etymology": "Lateinisch legere",
+   "function": "Ribosomen lesen die mRNA von 5' nach 3' in Codons, beginnend bei AUG; tRNAs bringen die passenden Aminosäuren, bis ein Stoppcodon das Protein beendet.",
+   "images": [],
+   "en": "Message read by ribosomes"
+  },
+  {
+   "id": "e66",
+   "from": "trna",
+   "to": "translation",
+   "name": "Lieferung der Aminosäuren",
+   "etymology": "Lateinisch deliberare",
+   "function": "tRNAs bringen Aminosäuren, die zu den Codons passen.",
+   "images": [],
+   "en": "Amino acid delivery"
+  },
+  {
+   "id": "e67",
+   "from": "codon",
+   "to": "anticodon",
+   "name": "Paarung von Codon und Anticodon",
+   "etymology": "Lateinisch par 'gleich'",
+   "function": "Die Basenpaarung entschlüsselt die genetische Botschaft.",
+   "images": [],
+   "en": "Codon-anticodon pairing"
+  },
+  {
+   "id": "e68",
+   "from": "translation",
+   "to": "rough_er",
+   "name": "Eintritt der Sekretproteine",
+   "etymology": "Lateinisch intrare",
+   "function": "Ribosomen, die Proteine mit Signalpeptid bilden, docken am ER an.",
+   "images": [],
+   "en": "Entry of secretory proteins"
+  },
+  {
+   "id": "e69",
+   "from": "mirna",
+   "to": "mrna",
+   "name": "Stummschalten",
+   "etymology": "Lateinisch silentium",
+   "function": "MicroRNA bindet an mRNA und blockiert die Translation oder löst ihren Abbau aus.",
+   "images": [],
+   "en": "Silencing"
+  },
+  {
+   "id": "e70",
+   "from": "histone_acetylation",
+   "to": "euchromatin",
+   "name": "Öffnen des Chromatins",
+   "etymology": "Lateinisch aperire",
+   "function": "Acetylierung lockert die Nukleosomen und erleichtert das Ablesen.",
+   "images": [],
+   "en": "Opening chromatin"
+  },
+  {
+   "id": "e71",
+   "from": "dna_methylation",
+   "to": "heterochromatin",
+   "name": "Stummschalten von Genen",
+   "etymology": "Lateinisch silere",
+   "function": "Methylierte DNA wird in stummes Heterochromatin gepackt.",
+   "images": [],
+   "en": "Silencing genes"
+  },
+  {
+   "id": "e72",
+   "from": "histone",
+   "to": "nucleosome",
+   "name": "DNA wickelt sich um Histone",
+   "etymology": "Altenglisch wrappian",
+   "function": "Etwa 147 Basenpaare DNA wickeln sich fast zweimal um ein Oktamer aus Histonen (je zwei H2A, H2B, H3, H4); Histon H1 bindet die DNA dazwischen.",
+   "images": [],
+   "en": "DNA wraps histones"
+  },
+  {
+   "id": "e73",
+   "from": "helicase",
+   "to": "dna_polymerase",
+   "name": "Bereitstellen der Vorlage",
+   "etymology": "Lateinisch templum",
+   "function": "Entwundene Einzelstränge dienen der Polymerase als Vorlage.",
+   "images": [],
+   "en": "Providing the template"
+  },
+  {
+   "id": "e74",
+   "from": "dna_polymerase",
+   "to": "ligase",
+   "name": "Schließen der Lücken",
+   "etymology": "Altenglisch sǣlian",
+   "function": "Die Ligase verbindet die Okazaki-Fragmente, wenn die Polymerase fertig ist.",
+   "images": [],
+   "en": "Sealing the gaps"
+  },
+  {
+   "id": "e75",
+   "from": "cyclin",
+   "to": "cdk",
+   "name": "Aktivierung von Cdk",
+   "etymology": "Lateinisch activus 'tätig'",
+   "function": "Cdks allein sind inaktiv; erst ihr Cyclin (plus ein aktivierendes Phosphat) schaltet sie an. Cycline steigen und fallen in Wellen, sodass jede Cdk in ihrer eigenen Phase wirkt.",
+   "images": [],
+   "en": "Activating Cdk"
+  },
+  {
+   "id": "e76",
+   "from": "cdk",
+   "to": "rb_protein",
+   "name": "Phosphorylierung von Rb",
+   "etymology": "Griechisch phos 'Licht'",
+   "function": "Cyclin D-Cdk4/6 und dann Cyclin E-Cdk2 phosphorylieren Rb, das dadurch E2F freigibt; E2F schaltet Replikationsgene an, und die Zelle passiert den Restriktionspunkt.",
+   "images": [],
+   "en": "Phosphorylating Rb"
+  },
+  {
+   "id": "e77",
+   "from": "rb_protein",
+   "to": "g1_checkpoint",
+   "name": "Torwächter bei G1/S",
+   "etymology": "Altenglisch geat",
+   "function": "Rb hält die Zelle vor der S-Phase fest, bis Wachstumssignale eintreffen.",
+   "images": [],
+   "en": "Gatekeeping G1/S"
+  },
+  {
+   "id": "e78",
+   "from": "p53",
+   "to": "cdk",
+   "name": "Anhalten des Zyklus nach Schäden",
+   "etymology": "Altenglisch stoppian",
+   "function": "DNA-Schäden stabilisieren p53, das p21 einschaltet; p21 blockiert Cyclin-Cdk-Komplexe und hält die Zelle zur Reparatur in G1, oder es folgt die Apoptose.",
+   "images": [],
+   "en": "Stopping the cycle after damage"
+  },
+  {
+   "id": "e79",
+   "from": "p53",
+   "to": "apoptosis",
+   "name": "Auslösen des Zelltods bei schwerem Schaden",
+   "etymology": "Altenglisch drepan",
+   "function": "p53 aktiviert Bax und andere apoptosefördernde Gene.",
+   "images": [],
+   "en": "Triggering death when damage is severe"
+  },
+  {
+   "id": "e80",
+   "from": "mapk_pathway",
+   "to": "cyclin",
+   "name": "Wachstumssignale treiben den Zyklus an",
+   "etymology": "Griechisch kyklos 'Kreis'",
+   "function": "Signale von Wachstumsfaktoren schalten über den Ras-MAPK-Weg das Gen für Cyclin D ein und verbinden so Signale von außen mit dem Eintritt in den Zellzyklus.",
+   "images": [],
+   "en": "Growth signals drive the cycle"
+  },
+  {
+   "id": "e81",
+   "from": "centrosome",
+   "to": "mitotic_spindle",
+   "name": "Spindelbildung",
+   "etymology": "Lateinisch spina 'Dorn, Rückgrat'",
+   "function": "Zwei Zentrosomen ordnen die Spindelpole.",
+   "images": [],
+   "en": "Spindle formation"
+  },
+  {
+   "id": "e82",
+   "from": "kinetochore",
+   "to": "mitotic_spindle",
+   "name": "Anheften der Chromosomen",
+   "etymology": "Lateinisch attachiare",
+   "function": "Mikrotubuli der Spindel fangen die Kinetochore ein.",
+   "images": [],
+   "en": "Chromosome attachment"
+  },
+  {
+   "id": "e83",
+   "from": "mitotic_spindle",
+   "to": "anaphase",
+   "name": "Trennung der Chromatiden",
+   "etymology": "Lateinisch separare",
+   "function": "Die Verkürzung der Spindel zieht die Chromatiden auseinander.",
+   "images": [],
+   "en": "Chromatid separation"
+  },
+  {
+   "id": "e84",
+   "from": "contractile_ring",
+   "to": "cytokinesis",
+   "name": "Abschnüren der Zelle",
+   "etymology": "Griechisch kytos 'Zelle' + kinesis 'Bewegung'",
+   "function": "Der Ring aus Aktin und Myosin schnürt die Zelle in zwei.",
+   "images": [],
+   "en": "Pinching the cell"
+  },
+  {
+   "id": "e85",
+   "from": "spindle_checkpoint",
+   "to": "anaphase",
+   "name": "Freigabe zum Weitermachen",
+   "etymology": "Lateinisch permissio",
+   "function": "Der Kontrollpunkt erlaubt die Anaphase erst, wenn alle Kinetochore angeheftet sind.",
+   "images": [],
+   "en": "Permission to proceed"
+  },
+  {
+   "id": "e86",
+   "from": "telomere",
+   "to": "senescence",
+   "name": "Verkürzung begrenzt die Teilung",
+   "etymology": "Griechisch telos 'Ende'",
+   "function": "Eine kritische Verkürzung der Telomere löst Seneszenz aus.",
+   "images": [],
+   "en": "Shortening limits division"
+  },
+  {
+   "id": "e87",
+   "from": "oncogene",
+   "to": "cell_cycle_control",
+   "name": "Entkommen aus der Kontrolle",
+   "etymology": "Altfranzösisch escaper",
+   "function": "Veränderte Onkogene treiben den Zyklus ohne Signale an.",
+   "images": [],
+   "en": "Escape from control"
+  },
+  {
+   "id": "e88",
+   "from": "bcl2_family",
+   "to": "cytochrome_c",
+   "name": "Durchlässigwerden der Mitochondrien",
+   "etymology": "Lateinisch permeare",
+   "function": "Bax und Bak bilden Poren, durch die Cytochrom c austritt.",
+   "images": [],
+   "en": "Mitochondrial permeabilisation"
+  },
+  {
+   "id": "e89",
+   "from": "caspase",
+   "to": "apoptotic_body",
+   "name": "Zerlegen der Zelle",
+   "etymology": "Altfranzösisch desmanteler",
+   "function": "Vollstrecker-Caspasen schneiden Proteine und DNA, wodurch Apoptosekörperchen entstehen.",
+   "images": [],
+   "en": "Dismantling the cell"
+  },
+  {
+   "id": "e90",
+   "from": "apoptotic_body",
+   "to": "phagocytosis",
+   "name": "Beseitigung durch Fresszellen",
+   "etymology": "Lateinisch clarus",
+   "function": "Phosphatidylserin auf der Oberfläche markiert die Körperchen zum Verschlingen.",
+   "images": [],
+   "en": "Clearance by phagocytes"
+  },
+  {
+   "id": "e91",
+   "from": "phosphatidylserine",
+   "to": "apoptotic_body",
+   "name": "Friss-mich-Signal",
+   "etymology": "Altenglisch etan",
+   "function": "PS klappt bei der Apoptose auf die Außenseite um.",
+   "images": [],
+   "en": "Eat-me signal"
+  },
+  {
+   "id": "e92",
+   "from": "reactive_oxygen_species",
+   "to": "oxidative_stress",
+   "name": "Schaden im Übermaß",
+   "etymology": "Lateinisch excedere",
+   "function": "ROS, die die antioxidative Abwehr übersteigen, schädigen Lipide, Proteine und DNA.",
+   "images": [],
+   "en": "Damage when in excess"
+  },
+  {
+   "id": "e93",
+   "from": "electron_transport_chain",
+   "to": "reactive_oxygen_species",
+   "name": "Verlust von Elektronen",
+   "etymology": "Altenglisch leccan",
+   "function": "Aus der Kette entweichende Elektronen bilden Superoxid.",
+   "images": [],
+   "en": "Leak of electrons"
+  },
+  {
+   "id": "e94",
+   "from": "catalase",
+   "to": "reactive_oxygen_species",
+   "name": "Entgiftung",
+   "etymology": "Lateinisch toxicum",
+   "function": "Katalase, vor allem in Peroxisomen, spaltet Wasserstoffperoxid sehr schnell in Wasser und Sauerstoff und schützt die Zelle vor oxidativen Schäden.",
+   "images": [],
+   "en": "Detoxification"
+  },
+  {
+   "id": "e95",
+   "from": "unfolded_protein_response",
+   "to": "chaperone_bip",
+   "name": "Vermehren der Chaperone",
+   "etymology": "Lateinisch attollere",
+   "function": "Stauen sich ungefaltete Proteine im ER, vermehrt die Stressantwort (IRE1, PERK, ATF6) BiP und andere Chaperone, die beim Falten helfen.",
+   "images": [],
+   "en": "Raising chaperones"
+  },
+  {
+   "id": "e96",
+   "from": "heat_shock_response",
+   "to": "chaperone",
+   "name": "Hitzeschockproteine",
+   "etymology": "Altenglisch hætu 'Wärme'",
+   "function": "Hsp70 und Hsp90 falten geschädigte Proteine neu.",
+   "images": [],
+   "en": "Heat shock proteins"
+  },
+  {
+   "id": "e97",
+   "from": "kinesin",
+   "to": "microtubule",
+   "name": "Lauf zum Plus-Ende",
+   "etymology": "Altenglisch wealcan",
+   "function": "Kinesin trägt Vesikel entlang der Mikrotubuli nach außen.",
+   "images": [],
+   "en": "Walking toward the plus end"
+  },
+  {
+   "id": "e98",
+   "from": "dynein",
+   "to": "microtubule",
+   "name": "Lauf zum Minus-Ende",
+   "etymology": "Griechisch dynamis 'Kraft'",
+   "function": "Dynein läuft mit ATP zum Minus-Ende der Mikrotubuli, meist zur Zellmitte; es trägt in Axonen Fracht zum Zellkörper zurück und richtet die Spindel aus.",
+   "images": [],
+   "en": "Walking toward the minus end"
+  },
+  {
+   "id": "e99",
+   "from": "myosin",
+   "to": "actin",
+   "name": "Gleiten auf den Filamenten",
+   "etymology": "Altenglisch slidan",
+   "function": "Myosinköpfe binden an Aktin, ziehen im Kraftschlag, während Phosphat und ADP abgehen, und lösen sich, wenn neues ATP bindet; wiederholte Zyklen lassen die Filamente gleiten und verkürzen den Muskel.",
+   "images": [],
+   "en": "Sliding on filaments"
+  },
+  {
+   "id": "e100",
+   "from": "integrin",
+   "to": "stress_fibre",
+   "name": "Kraftübertragung",
+   "etymology": "Lateinisch transmittere 'hinüberschicken'",
+   "function": "Integrine verbinden Stressfasern mit der Matrix.",
+   "images": [],
+   "en": "Force transmission"
+  },
+  {
+   "id": "e101",
+   "from": "tight_junction",
+   "to": "phospholipid_bilayer",
+   "name": "Trennung der apikalen und basolateralen Lipide",
+   "etymology": "Lateinisch separare",
+   "function": "Der Kontakt wirkt als Zaun, der verhindert, dass sich Lipide und Proteine der beiden Oberflächen mischen.",
+   "images": [],
+   "en": "Separating apical and basolateral lipids"
+  }
+ ]
+}

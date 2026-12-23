@@ -10,7 +10,7 @@ Stand: 2026-12-23.
 - Du übernimmst Architektur und Programmierung und **schlägst selbst sinnvolle nächste Schritte vor**. Er will echte Ergebnisse, keine Pläne ohne Umsetzung. Er kopiert nichts von Hand: fertige Dateien liefern.
 - **Git:** auf dem Sitzungs-Branch committen und pushen. **Nach `main` darfst du selbst, sobald eine Änderung getestet ist** (Holger hat das am 2026-12-09 dauerhaft erlaubt; nicht mehr jedes Mal fragen, nur Fast-Forward, nie Force-Push). GitHub Pages liest `main`; danach braucht es 1–2 Minuten, dann ☰ → „Check for updates“. Das Repository ist öffentlich. Commit-Trailer so, wie die Sitzung sie vorgibt.
 - Prüfe vor jeder Fertigmeldung wirklich (Tests, Browser). Sage offen, was **nicht** geprüft werden konnte.
-- Inhalte und Oberfläche der App sind **englisch**. Gespräch und interne Doku sind deutsch.
+- Die App gibt es **englisch und deutsch** (Oberfläche, Datensätze, Fallbeispiele). **Jede Textänderung immer in beiden Sprachen** (Abschnitt 5a). Gespräch und interne Doku sind deutsch.
 
 ## 2. Zwei getrennte Anwendungen
 
@@ -41,14 +41,22 @@ Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Rep
 - Quelle: `learning-app/datasets/<name>/*.txt` (eine Struktur pro Zeile `id | Name | Etymologie | Funktion`, Einrückung = Unterstruktur, `@ parent_id`, `edges.txt` mit `von > nach | Name | Etymologie | Funktion`, `synonyms.txt` mit `id | Name; Name`).
 - `python3 learning-app/datasets/build_dataset.py [name]` prüft und schreibt die JSON (bricht bei Fehlern ab); danach `build_catalog.py` für `index.json`. **Fallbeispiele:** Quelle `datasets/cases/cases_*.txt` (Format im Kopf von `build_cases.py`), bauen mit `build_cases.py`, dann `build_catalog.py`; nach Umbenennung von Strukturen ebenfalls neu bauen. Neuer Datensatz: Eintrag in `DATASETS`, Quellordner, Test nach dem Muster `test_cardiovascular.py`.
 
+## 5a. Deutsche Fassung
+
+- **Oberfläche:** `de.html` wird erzeugt, nie von Hand ändern: Texte in `i18n/de.txt`, dann `build_de.py` (bricht ab, wenn ein Text fehlt), dann `stamp_sw.py`. Nach jeder Änderung an `index.html` nötig.
+- **Datensätze:** `datasets/<name>/de.txt` (gleiche ids, `id | Name | Funktion | Zweitnamen`, Verbindungen in der Reihenfolge von `edges.txt`). Herkunftsangaben übersetzt `etym_de.py` mit `datasets/de_words.txt`; ein neues Wort dort ergänzen. Ergebnis: `datasets/de/*.json`. Der Schlüssel bleibt der englische Titel (`meta.title`), angezeigt wird `meta.label`.
+- **Fallbeispiele:** `datasets/cases/de.txt`, gleiche Reihenfolge wie die englischen.
+- Beide Seiten teilen einen Speicher; beim Umschalten (☰ → Sprache) bleiben Lernstand, Notizen und eigene Texte. Gleicher deutscher Name, andere Sache: `HOMONYM` in `index.html`. Test: `test_german.py`.
+
 ## 6. Befehle
 
 ```
-for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 41 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
+for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 42 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
 python3 learning-app/datasets/build_dataset.py
 python3 learning-app/datasets/build_cases.py
 python3 learning-app/datasets/build_catalog.py
-python3 learning-app/stamp_sw.py        # nach JEDER Änderung an index.html/Manifest/Symbolen
+python3 learning-app/build_de.py        # deutsche Seite de.html, nach jeder Änderung an index.html oder i18n/de.txt
+python3 learning-app/stamp_sw.py        # danach; nach JEDER Änderung an index.html/Manifest/Symbolen
 python3 tools/validate_knowledge_graph_2.py GRAPH SCHEMA   # Wissensdatenbank
 ```
 

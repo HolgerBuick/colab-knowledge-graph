@@ -1,0 +1,5763 @@
+{
+ "meta": {
+  "title": "Human Skin and Senses",
+  "label": "Haut und Sinne des Menschen",
+  "language": "Deutsch",
+  "description": "Haut mit Haaren, Nägeln und Drüsen, Berührung und Schmerz, Auge und Sehen, Ohr, Hören und Gleichgewicht, Riechen, Schmecken und häufige Krankheiten, mit Wortherkunft und Funktion."
+ },
+ "nodes": [
+  {
+   "id": "skin_and_senses",
+   "name": "Haut und Sinnesorgane",
+   "parent": null,
+   "etymology": "Altnordisch skinn 'Haut' + lateinisch sensus 'Fühlen'",
+   "function": "Körperhülle und Organe, die Licht, Schall, Bewegung, Chemikalien, Berührung und Wärme in Nervensignale verwandeln.",
+   "images": [],
+   "en": "Skin and sense organs"
+  },
+  {
+   "id": "skin",
+   "name": "Haut",
+   "parent": "skin_and_senses",
+   "etymology": "Altnordisch skinn 'Haut'",
+   "function": "Größtes Organ, etwa 1,7 Quadratmeter; schützt, regelt Wärme, fühlt und bildet Vitamin D.",
+   "images": [],
+   "en": "Skin",
+   "synonyms": [
+    "Cutis",
+    "Integument"
+   ]
+  },
+  {
+   "id": "skin_appendages",
+   "name": "Hautanhangsgebilde",
+   "parent": "skin_and_senses",
+   "etymology": "Lateinisch appendere 'anhängen'",
+   "function": "Haare, Nägel und Drüsen, alle durch Einsenkungen der Epidermis entstanden.",
+   "images": [],
+   "en": "Skin appendages"
+  },
+  {
+   "id": "skin_functions",
+   "name": "Aufgaben der Haut",
+   "parent": "skin_and_senses",
+   "etymology": "Lateinisch functio 'Leistung'",
+   "function": "Schutz, Wärmeregelung, Wundverschluss, Farbe und Bildung von Vitamin D.",
+   "images": [],
+   "en": "Functions of the skin"
+  },
+  {
+   "id": "skin_senses",
+   "name": "Berührung, Temperatur und Schmerz",
+   "parent": "skin_and_senses",
+   "etymology": "Lateinisch tactus 'Berührung'",
+   "function": "Nervenendigungen, die Druck, Vibration, Wärme, Kälte und Verletzung melden.",
+   "images": [],
+   "en": "Touch, temperature and pain"
+  },
+  {
+   "id": "sensory_principles",
+   "name": "Grundlagen der Sinnesempfindung",
+   "parent": "skin_and_senses",
+   "etymology": "Lateinisch principium 'Anfang'",
+   "function": "Regeln, die für alle Sinne gelten: wie aus einem Reiz ein Signal und eine Wahrnehmung wird.",
+   "images": [],
+   "en": "Principles of sensation"
+  },
+  {
+   "id": "eye",
+   "name": "Auge",
+   "parent": "skin_and_senses",
+   "etymology": "Altenglisch eage 'Auge'",
+   "function": "Optisches Organ von etwa 24 mm, das ein Bild auf eine lichtempfindliche Schicht wirft.",
+   "images": [],
+   "en": "Eye",
+   "synonyms": [
+    "Oculus"
+   ]
+  },
+  {
+   "id": "eye_accessories",
+   "name": "Hilfseinrichtungen des Auges",
+   "parent": "skin_and_senses",
+   "etymology": "Lateinisch accedere 'hinzukommen'",
+   "function": "Lider, Tränen und Muskeln, die den Augapfel schützen, befeuchten und bewegen.",
+   "images": [],
+   "en": "Accessory structures of the eye"
+  },
+  {
+   "id": "vision",
+   "name": "Sehen",
+   "parent": "skin_and_senses",
+   "etymology": "Lateinisch videre 'sehen'",
+   "function": "Weg vom Lichteintritt in den Augapfel bis zum Bild im Gehirn.",
+   "images": [],
+   "en": "Vision",
+   "synonyms": [
+    "Sehsinn"
+   ]
+  },
+  {
+   "id": "ear",
+   "name": "Ohr",
+   "parent": "skin_and_senses",
+   "etymology": "Altenglisch eare 'Ohr'",
+   "function": "Organ mit drei Abschnitten, das dem Hören und dem Gleichgewicht dient.",
+   "images": [],
+   "en": "Ear",
+   "synonyms": [
+    "Auris"
+   ]
+  },
+  {
+   "id": "hearing",
+   "name": "Hören",
+   "parent": "skin_and_senses",
+   "etymology": "Altenglisch hieran 'hören'",
+   "function": "Umwandlung von Schallwellen von 20 bis 20.000 Hertz in Nervensignale.",
+   "images": [],
+   "en": "Hearing",
+   "synonyms": [
+    "Gehör",
+    "Hörsinn"
+   ]
+  },
+  {
+   "id": "balance",
+   "name": "Gleichgewichtssinn",
+   "parent": "skin_and_senses",
+   "etymology": "Lateinisch bilanx 'mit zwei Waagschalen'",
+   "function": "Meldet Lage und Bewegung des Kopfes und stabilisiert Blick und Haltung.",
+   "images": [],
+   "en": "Sense of balance"
+  },
+  {
+   "id": "smell",
+   "name": "Geruchssinn",
+   "parent": "skin_and_senses",
+   "etymology": "Mittelenglisch smellen 'riechen'",
+   "function": "Erkennen flüchtiger Stoffe in der oberen Nasenhöhle.",
+   "images": [],
+   "en": "Sense of smell",
+   "synonyms": [
+    "Riechen"
+   ]
+  },
+  {
+   "id": "taste",
+   "name": "Geschmackssinn",
+   "parent": "skin_and_senses",
+   "etymology": "Lateinisch taxare 'berühren, einschätzen'",
+   "function": "Erkennen gelöster Stoffe im Mund mit fünf Grundqualitäten.",
+   "images": [],
+   "en": "Sense of taste",
+   "synonyms": [
+    "Schmecken"
+   ]
+  },
+  {
+   "id": "skin_disorders",
+   "name": "Erkrankungen der Haut",
+   "parent": "skin_and_senses",
+   "etymology": "Altfranzösisch desordre 'Mangel an Ordnung'",
+   "function": "Entzündungen, Infektionen, Verletzungen und Tumoren der Körperhülle.",
+   "images": [],
+   "en": "Disorders of the skin"
+  },
+  {
+   "id": "sense_disorders",
+   "name": "Erkrankungen der Sinnesorgane",
+   "parent": "skin_and_senses",
+   "etymology": "Altfranzösisch desordre 'Mangel an Ordnung'",
+   "function": "Krankheiten von Auge, Ohr, Geruch und Geschmack mit ihren typischen Zeichen.",
+   "images": [],
+   "en": "Disorders of the sense organs"
+  },
+  {
+   "id": "epidermis",
+   "name": "Oberhaut",
+   "parent": "skin",
+   "etymology": "Griechisch epi 'auf' + derma 'Haut'",
+   "function": "Äußeres mehrschichtiges Epithel ohne Blutgefäße, etwa alle vier Wochen erneuert.",
+   "images": [],
+   "en": "Epidermis",
+   "synonyms": [
+    "Epidermis"
+   ]
+  },
+  {
+   "id": "stratum_basale",
+   "name": "Basalschicht der Oberhaut",
+   "parent": "epidermis",
+   "etymology": "Lateinisch stratum 'Schicht' + griechisch basis 'Fundament'",
+   "function": "Tiefste einzelne Zellreihe; ihre Stammzellen versorgen alle Schichten darüber.",
+   "images": [],
+   "en": "Stratum basale",
+   "synonyms": [
+    "Stratum basale",
+    "Keimschicht"
+   ]
+  },
+  {
+   "id": "stratum_spinosum",
+   "name": "Stachelzellschicht",
+   "parent": "epidermis",
+   "etymology": "Lateinisch spina 'Dorn'",
+   "function": "Dicke Zone aus Zellen, die viele Desmosomen zusammenhalten, sodass sie dornig aussehen.",
+   "images": [],
+   "en": "Stratum spinosum",
+   "synonyms": [
+    "Stratum spinosum"
+   ]
+  },
+  {
+   "id": "stratum_granulosum",
+   "name": "Körnerschicht der Oberhaut",
+   "parent": "epidermis",
+   "etymology": "Lateinisch granulum 'Körnchen'",
+   "function": "Zone, in der Zellen Fette abgeben, die die Körperoberfläche wasserdicht machen.",
+   "images": [],
+   "en": "Stratum granulosum",
+   "synonyms": [
+    "Stratum granulosum"
+   ]
+  },
+  {
+   "id": "stratum_lucidum",
+   "name": "Glanzschicht",
+   "parent": "epidermis",
+   "etymology": "Lateinisch lucidus 'klar'",
+   "function": "Klare dünne Zone, die nur in der dicken Bedeckung von Handfläche und Fußsohle vorkommt.",
+   "images": [],
+   "en": "Stratum lucidum",
+   "synonyms": [
+    "Stratum lucidum"
+   ]
+  },
+  {
+   "id": "stratum_corneum",
+   "name": "Hornschicht",
+   "parent": "epidermis",
+   "etymology": "Lateinisch corneus 'hornig'",
+   "function": "Tote flache Zellen voller Keratin in einem Mörtel aus Fetten; die eigentliche Barriere.",
+   "images": [],
+   "en": "Stratum corneum",
+   "synonyms": [
+    "Stratum corneum"
+   ]
+  },
+  {
+   "id": "keratinocytes",
+   "name": "Keratinozyten",
+   "parent": "epidermis",
+   "etymology": "Griechisch keras 'Horn' + kytos 'Zelle'",
+   "function": "Hauptzellart, etwa 90 Prozent; wandern nach oben, füllen sich mit Hornprotein und sterben.",
+   "images": [],
+   "en": "Keratinocytes"
+  },
+  {
+   "id": "melanocytes",
+   "name": "Melanozyten",
+   "parent": "epidermis",
+   "etymology": "Griechisch melas 'schwarz' + kytos 'Zelle'",
+   "function": "Pigmentzellen in der tiefsten Reihe, die ihre Farbkörner an Nachbarn abgeben.",
+   "images": [],
+   "en": "Melanocytes"
+  },
+  {
+   "id": "langerhans_cells_skin",
+   "name": "Langerhans-Zellen",
+   "parent": "epidermis",
+   "etymology": "Paul Langerhans, deutscher Pathologe",
+   "function": "Sternförmige Immunzellen, die Fremdstoffe fangen und zu Lymphknoten tragen.",
+   "images": [],
+   "en": "Langerhans cells"
+  },
+  {
+   "id": "merkel_cells",
+   "name": "Merkel-Zellen",
+   "parent": "epidermis",
+   "etymology": "Friedrich Merkel, deutscher Anatom",
+   "function": "Tastzellen an der Basis, die einer Nervenendigung anhaltenden leichten Druck melden.",
+   "images": [],
+   "en": "Merkel cells"
+  },
+  {
+   "id": "keratin",
+   "name": "Keratin",
+   "parent": "epidermis",
+   "etymology": "Griechisch keras 'Horn'",
+   "function": "Zähes Faserprotein, das Oberfläche, Haare und Nägel fest macht.",
+   "images": [],
+   "en": "Keratin"
+  },
+  {
+   "id": "desmosomes_skin",
+   "name": "Desmosomen der Oberhaut",
+   "parent": "epidermis",
+   "etymology": "Griechisch desmos 'Bindung' + soma 'Körper'",
+   "function": "Nietenartige Kontakte zwischen den Zellen; Antikörper dagegen verursachen Blasen.",
+   "images": [],
+   "en": "Desmosomes of the epidermis"
+  },
+  {
+   "id": "dermo_epidermal_junction",
+   "name": "Dermoepidermale Junktionszone",
+   "parent": "skin",
+   "etymology": "Griechisch derma 'Haut' + epi 'auf'",
+   "function": "Wellige Grenze mit Basalmembran, die die obere Schicht verankert und Nährstoffe durchlässt.",
+   "images": [],
+   "en": "Dermo-epidermal junction"
+  },
+  {
+   "id": "dermis",
+   "name": "Lederhaut",
+   "parent": "skin",
+   "etymology": "Griechisch derma 'Haut'",
+   "function": "Reißfestes Bindegewebe mit Gefäßen, Nerven und Drüsen; bei Tieren wird Leder daraus.",
+   "images": [],
+   "en": "Dermis",
+   "synonyms": [
+    "Dermis",
+    "Corium"
+   ]
+  },
+  {
+   "id": "papillary_dermis",
+   "name": "Papillarschicht der Lederhaut",
+   "parent": "dermis",
+   "etymology": "Lateinisch papilla 'Brustwarze'",
+   "function": "Lockerer oberer Teil, dessen Zapfen Kapillaren und Tastkörperchen tragen.",
+   "images": [],
+   "en": "Papillary layer of the dermis",
+   "synonyms": [
+    "Stratum papillare"
+   ]
+  },
+  {
+   "id": "reticular_dermis",
+   "name": "Netzschicht der Lederhaut",
+   "parent": "dermis",
+   "etymology": "Lateinisch reticulum 'kleines Netz'",
+   "function": "Dichter unterer Teil mit einem Geflecht kräftiger Fasern.",
+   "images": [],
+   "en": "Reticular layer of the dermis",
+   "synonyms": [
+    "Stratum reticulare"
+   ]
+  },
+  {
+   "id": "dermal_collagen",
+   "name": "Kollagenfasern der Haut",
+   "parent": "dermis",
+   "etymology": "Griechisch kolla 'Leim' + gennan 'hervorbringen'",
+   "function": "Geben Zugfestigkeit; nehmen mit Alter und Sonne ab.",
+   "images": [],
+   "en": "Collagen fibres of the skin"
+  },
+  {
+   "id": "dermal_elastin",
+   "name": "Elastische Fasern der Haut",
+   "parent": "dermis",
+   "etymology": "Griechisch elastos 'ausgehämmert, dehnbar'",
+   "function": "Ziehen die gedehnte Hülle wieder in Form; ihr Verlust führt zu Falten.",
+   "images": [],
+   "en": "Elastic fibres of the skin"
+  },
+  {
+   "id": "dermal_fibroblasts",
+   "name": "Fibroblasten der Lederhaut",
+   "parent": "dermis",
+   "etymology": "Lateinisch fibra 'Faden' + griechisch blastos 'Keim'",
+   "function": "Zellen, die Fasern und Grundsubstanz bilden und Wunden schließen.",
+   "images": [],
+   "en": "Fibroblasts of the dermis"
+  },
+  {
+   "id": "friction_ridges",
+   "name": "Leistenmuster der Haut",
+   "parent": "dermis",
+   "etymology": "Lateinisch fricare 'reiben'",
+   "function": "Feine erhabene Linien an Fingern und Sohlen, die den Griff verbessern; das Muster ist einzigartig.",
+   "images": [],
+   "en": "Friction ridges",
+   "synonyms": [
+    "Papillarleisten",
+    "Fingerabdruck"
+   ]
+  },
+  {
+   "id": "cleavage_lines",
+   "name": "Spaltlinien der Haut",
+   "parent": "dermis",
+   "etymology": "Karl Langer, österreichischer Anatom",
+   "function": "Hauptrichtung der Fasern; Schnitte entlang davon heilen mit schmalen Narben.",
+   "images": [],
+   "en": "Cleavage lines (Langer lines)",
+   "synonyms": [
+    "Langer-Linien"
+   ]
+  },
+  {
+   "id": "subcutis",
+   "name": "Unterhaut",
+   "parent": "skin",
+   "etymology": "Lateinisch sub 'unter' + cutis 'Haut'",
+   "function": "Lockere Fettschicht, die isoliert, polstert und Verschieben erlaubt; Ort für Insulinspritzen.",
+   "images": [],
+   "en": "Subcutis (hypodermis)",
+   "synonyms": [
+    "Subcutis",
+    "Hypodermis"
+   ]
+  },
+  {
+   "id": "subcutaneous_fat",
+   "name": "Unterhautfett",
+   "parent": "subcutis",
+   "etymology": "Lateinisch sub 'unter' + cutis 'Haut'",
+   "function": "Läppchen aus Fettzellen, die Energie speichern und Wärme halten.",
+   "images": [],
+   "en": "Subcutaneous fat"
+  },
+  {
+   "id": "skin_blood_supply",
+   "name": "Blutgefäße der Haut",
+   "parent": "skin",
+   "etymology": "Lateinisch vasculum 'kleines Gefäß'",
+   "function": "Zwei Netze, deren Durchfluss von fast null bis zu mehreren Litern pro Minute schwanken kann.",
+   "images": [],
+   "en": "Blood vessels of the skin"
+  },
+  {
+   "id": "superficial_plexus_skin",
+   "name": "Oberflächliches Gefäßgeflecht der Haut",
+   "parent": "skin_blood_supply",
+   "etymology": "Lateinisch plexus 'Flechte'",
+   "function": "Netz unter den oberen Zapfen, das das Epithel durch Diffusion ernährt.",
+   "images": [],
+   "en": "Superficial vascular plexus"
+  },
+  {
+   "id": "deep_plexus_skin",
+   "name": "Tiefes Gefäßgeflecht der Haut",
+   "parent": "skin_blood_supply",
+   "etymology": "Lateinisch plexus 'Flechte'",
+   "function": "Netz an der Grenze zur Fettschicht, das Drüsen und Haarwurzeln ernährt.",
+   "images": [],
+   "en": "Deep vascular plexus"
+  },
+  {
+   "id": "av_anastomoses_skin",
+   "name": "Arteriovenöse Anastomosen der Haut",
+   "parent": "skin_blood_supply",
+   "etymology": "Griechisch anastomosis 'Öffnung'",
+   "function": "Kurzschlüsse in Fingern, Zehen, Ohren und Nase, die sich zur Wärmeabgabe öffnen.",
+   "images": [],
+   "en": "Arteriovenous anastomoses of the skin"
+  },
+  {
+   "id": "thick_skin",
+   "name": "Leistenhaut",
+   "parent": "skin",
+   "etymology": "Altenglisch thicce 'dick'",
+   "function": "Haarloser geriefter Typ an Handflächen und Sohlen mit kräftiger Hornschicht.",
+   "images": [],
+   "en": "Thick skin"
+  },
+  {
+   "id": "thin_skin",
+   "name": "Felderhaut",
+   "parent": "skin",
+   "etymology": "Altenglisch thynne 'dünn'",
+   "function": "Behaarter Typ, der den Großteil des Körpers bedeckt, am dünnsten an den Augenlidern.",
+   "images": [],
+   "en": "Thin skin"
+  },
+  {
+   "id": "hair",
+   "name": "Haar",
+   "parent": "skin_appendages",
+   "etymology": "Altenglisch haer 'Haar'",
+   "function": "Hornfaden, der vor Sonne und Kälte schützt und als feiner Tasthebel wirkt.",
+   "images": [],
+   "en": "Hair",
+   "synonyms": [
+    "Pilus"
+   ]
+  },
+  {
+   "id": "hair_shaft",
+   "name": "Haarschaft",
+   "parent": "hair",
+   "etymology": "Altenglisch sceaft 'Speerschaft'",
+   "function": "Toter sichtbarer Teil aus schuppiger Kutikula, Rinde und Mark.",
+   "images": [],
+   "en": "Hair shaft"
+  },
+  {
+   "id": "hair_follicle",
+   "name": "Haarfollikel",
+   "parent": "hair",
+   "etymology": "Lateinisch folliculus 'Täschchen'",
+   "function": "Epithelschlauch, in dem der Faden entsteht; auch ein Speicher von Stammzellen.",
+   "images": [],
+   "en": "Hair follicle",
+   "synonyms": [
+    "Haarbalg"
+   ]
+  },
+  {
+   "id": "hair_bulb",
+   "name": "Haarzwiebel",
+   "parent": "hair",
+   "etymology": "Griechisch bolbos 'Zwiebel'",
+   "function": "Verdicktes unteres Ende, in dem sich Zellen schnell teilen.",
+   "images": [],
+   "en": "Hair bulb"
+  },
+  {
+   "id": "dermal_papilla_hair",
+   "name": "Haarpapille",
+   "parent": "hair",
+   "etymology": "Lateinisch papilla 'Brustwarze'",
+   "function": "Gefäßreicher Zapfen, der die wachsende Wurzel ernährt und ihr Befehle gibt.",
+   "images": [],
+   "en": "Dermal papilla of the hair"
+  },
+  {
+   "id": "arrector_pili",
+   "name": "Haarbalgmuskel",
+   "parent": "hair",
+   "etymology": "Lateinisch arrigere 'heben' + pilus 'Haar'",
+   "function": "Winziger glatter Muskel, der bei Kälte und Schreck Gänsehaut macht.",
+   "images": [],
+   "en": "Arrector pili muscle",
+   "synonyms": [
+    "Musculus arrector pili"
+   ]
+  },
+  {
+   "id": "anagen",
+   "name": "Anagenphase",
+   "parent": "hair",
+   "etymology": "Griechisch ana 'auf' + gennan 'hervorbringen'",
+   "function": "Wachstumsstadium, auf dem Kopf zwei bis sechs Jahre, etwa 1 cm im Monat.",
+   "images": [],
+   "en": "Anagen phase"
+  },
+  {
+   "id": "catagen",
+   "name": "Katagenphase",
+   "parent": "hair",
+   "etymology": "Griechisch kata 'abwärts' + gennan 'hervorbringen'",
+   "function": "Übergang von zwei bis drei Wochen, in dem die Wurzel schrumpft.",
+   "images": [],
+   "en": "Catagen phase"
+  },
+  {
+   "id": "telogen",
+   "name": "Telogenphase",
+   "parent": "hair",
+   "etymology": "Griechisch telos 'Ende' + gennan 'hervorbringen'",
+   "function": "Ruhestadium von etwa drei Monaten, nach dem der Faden ausfällt.",
+   "images": [],
+   "en": "Telogen phase"
+  },
+  {
+   "id": "nail",
+   "name": "Nagel",
+   "parent": "skin_appendages",
+   "etymology": "Altenglisch naegl 'Nagel'",
+   "function": "Hornplatte, die die Fingerspitze schützt und beim Greifen kleiner Dinge hilft.",
+   "images": [],
+   "en": "Nail",
+   "synonyms": [
+    "Unguis"
+   ]
+  },
+  {
+   "id": "nail_plate",
+   "name": "Nagelplatte",
+   "parent": "nail",
+   "etymology": "Griechisch platys 'flach'",
+   "function": "Harter sichtbarer Teil, der an den Fingern etwa 3 mm im Monat wächst.",
+   "images": [],
+   "en": "Nail plate"
+  },
+  {
+   "id": "nail_matrix",
+   "name": "Nagelmatrix",
+   "parent": "nail",
+   "etymology": "Lateinisch matrix 'Gebärmutter'",
+   "function": "Wachstumszone unter der Falte; eine Verletzung hinterlässt dauerhafte Verformungen.",
+   "images": [],
+   "en": "Nail matrix"
+  },
+  {
+   "id": "nail_bed",
+   "name": "Nagelbett",
+   "parent": "nail",
+   "etymology": "Altenglisch bedd 'Bett'",
+   "function": "Gefäßreicher Grund unter der Platte; seine Farbe zeigt die Durchblutung.",
+   "images": [],
+   "en": "Nail bed"
+  },
+  {
+   "id": "lunula",
+   "name": "Lunula",
+   "parent": "nail",
+   "etymology": "Lateinisch lunula 'kleiner Mond'",
+   "function": "Blasser Halbmond, der sichtbare Teil der Wachstumszone.",
+   "images": [],
+   "en": "Lunula",
+   "synonyms": [
+    "Nagelmond"
+   ]
+  },
+  {
+   "id": "cuticle_nail",
+   "name": "Nagelhaut",
+   "parent": "nail",
+   "etymology": "Lateinisch cuticula 'Häutchen'",
+   "function": "Dünner Saum, der den Spalt gegen Keime abdichtet.",
+   "images": [],
+   "en": "Cuticle (eponychium)",
+   "synonyms": [
+    "Eponychium"
+   ]
+  },
+  {
+   "id": "sebaceous_gland",
+   "name": "Talgdrüse",
+   "parent": "skin_appendages",
+   "etymology": "Lateinisch sebum 'Talg'",
+   "function": "Mündet in den Haarkanal und gibt ihr Fett durch Platzen ganzer Zellen ab.",
+   "images": [],
+   "en": "Sebaceous gland",
+   "synonyms": [
+    "Glandula sebacea"
+   ]
+  },
+  {
+   "id": "sebum",
+   "name": "Talg",
+   "parent": "sebaceous_gland",
+   "etymology": "Lateinisch sebum 'Talg'",
+   "function": "Fettfilm, der Oberfläche und Haare geschmeidig hält und Keime bremst.",
+   "images": [],
+   "en": "Sebum",
+   "synonyms": [
+    "Sebum"
+   ]
+  },
+  {
+   "id": "eccrine_gland",
+   "name": "Ekkrine Schweißdrüse",
+   "parent": "skin_appendages",
+   "etymology": "Griechisch ek 'aus' + krinein 'trennen'",
+   "function": "Zwei bis vier Millionen geknäuelte Drüsen, die den Körper mit wässrigem Sekret kühlen.",
+   "images": [],
+   "en": "Eccrine sweat gland"
+  },
+  {
+   "id": "apocrine_gland",
+   "name": "Apokrine Schweißdrüse",
+   "parent": "skin_appendages",
+   "etymology": "Griechisch apo 'weg' + krinein 'trennen'",
+   "function": "Duftdrüse in Achsel und Leiste, ab der Pubertät aktiv; Bakterien erzeugen den Geruch.",
+   "images": [],
+   "en": "Apocrine sweat gland",
+   "synonyms": [
+    "Duftdrüse"
+   ]
+  },
+  {
+   "id": "ceruminous_gland",
+   "name": "Ohrenschmalzdrüse",
+   "parent": "skin_appendages",
+   "etymology": "Lateinisch cera 'Wachs'",
+   "function": "Umgewandelte Drüse des Gehörgangs, die das Cerumen mitbildet.",
+   "images": [],
+   "en": "Ceruminous gland",
+   "synonyms": [
+    "Glandula ceruminosa"
+   ]
+  },
+  {
+   "id": "barrier_function_skin",
+   "name": "Barrierefunktion der Haut",
+   "parent": "skin_functions",
+   "etymology": "Altfranzösisch barriere 'Hindernis'",
+   "function": "Hält Wasser drinnen und Keime, Chemikalien und Strahlung draußen.",
+   "images": [],
+   "en": "Barrier function of the skin"
+  },
+  {
+   "id": "acid_mantle",
+   "name": "Säureschutzmantel",
+   "parent": "barrier_function_skin",
+   "etymology": "Lateinisch acidus 'sauer'",
+   "function": "Oberflächenfilm mit einem pH von etwa 5, der harmlose Bakterien begünstigt.",
+   "images": [],
+   "en": "Acid mantle"
+  },
+  {
+   "id": "skin_flora",
+   "name": "Hautmikrobiom",
+   "parent": "barrier_function_skin",
+   "etymology": "Griechisch mikros 'klein' + bios 'Leben'",
+   "function": "Milliarden harmloser Bakterien, die schädlichen Platz und Nahrung nehmen.",
+   "images": [],
+   "en": "Skin microbiome",
+   "synonyms": [
+    "Hautflora"
+   ]
+  },
+  {
+   "id": "skin_pigmentation",
+   "name": "Hautfarbe",
+   "parent": "skin_functions",
+   "etymology": "Lateinisch pigmentum 'Farbe'",
+   "function": "Farbton durch Melanin, Blut und Carotin; hängt von der Aktivität, nicht der Zahl der Pigmentzellen ab.",
+   "images": [],
+   "en": "Skin pigmentation",
+   "synonyms": [
+    "Hautpigmentierung"
+   ]
+  },
+  {
+   "id": "melanin",
+   "name": "Melanin",
+   "parent": "skin_pigmentation",
+   "etymology": "Griechisch melas 'schwarz'",
+   "function": "Braunschwarzes oder rötliches Pigment, das ultraviolettes Licht schluckt.",
+   "images": [],
+   "en": "Melanin"
+  },
+  {
+   "id": "melanosomes",
+   "name": "Melanosomen",
+   "parent": "skin_pigmentation",
+   "etymology": "Griechisch melas 'schwarz' + soma 'Körper'",
+   "function": "Kleine Körperchen, in denen Pigment gebildet und weitergegeben wird.",
+   "images": [],
+   "en": "Melanosomes"
+  },
+  {
+   "id": "tyrosinase",
+   "name": "Tyrosinase",
+   "parent": "skin_pigmentation",
+   "etymology": "Griechisch tyros 'Käse' + -ase 'Enzym'",
+   "function": "Schlüsselenzym der Pigmentbildung; fehlt es, entsteht Albinismus.",
+   "images": [],
+   "en": "Tyrosinase"
+  },
+  {
+   "id": "suntan",
+   "name": "Bräunung",
+   "parent": "skin_pigmentation",
+   "etymology": "Lateinisch tannum 'Eichenrinde'",
+   "function": "Dunklerwerden binnen Tagen nach UV-Strahlung; Zeichen bereits entstandener DNA-Schäden.",
+   "images": [],
+   "en": "Tanning"
+  },
+  {
+   "id": "vitamin_d_skin",
+   "name": "Vitamin-D-Bildung in der Haut",
+   "parent": "skin_functions",
+   "etymology": "Lateinisch vita 'Leben' + Amin",
+   "function": "UV-B macht aus einem Verwandten des Cholesterins die Vorstufe von Calcitriol.",
+   "images": [],
+   "en": "Vitamin D formation in the skin"
+  },
+  {
+   "id": "thermoregulation",
+   "name": "Wärmeregulation durch die Haut",
+   "parent": "skin_functions",
+   "etymology": "Griechisch therme 'Wärme'",
+   "function": "Passt Durchblutung und Schweiß an, damit das Innere nahe 37 Grad bleibt.",
+   "images": [],
+   "en": "Thermoregulation by the skin",
+   "synonyms": [
+    "Thermoregulation"
+   ]
+  },
+  {
+   "id": "skin_vasodilation",
+   "name": "Gefäßerweiterung in der Haut",
+   "parent": "thermoregulation",
+   "etymology": "Lateinisch vas 'Gefäß' + dilatare 'weiten'",
+   "function": "Öffnet die Gefäße, damit warmes Blut Wärme abgibt.",
+   "images": [],
+   "en": "Vasodilation in the skin",
+   "synonyms": [
+    "Vasodilatation"
+   ]
+  },
+  {
+   "id": "skin_vasoconstriction",
+   "name": "Gefäßverengung in der Haut",
+   "parent": "thermoregulation",
+   "etymology": "Lateinisch vas 'Gefäß' + constringere 'straff ziehen'",
+   "function": "Macht die Gefäße eng und hält Wärme im Körperinneren.",
+   "images": [],
+   "en": "Vasoconstriction in the skin",
+   "synonyms": [
+    "Vasokonstriktion"
+   ]
+  },
+  {
+   "id": "sweating",
+   "name": "Schwitzen",
+   "parent": "thermoregulation",
+   "etymology": "Altenglisch swat 'Schweiß'",
+   "function": "Die Verdunstung von einem Liter entzieht etwa 2.400 Kilojoule.",
+   "images": [],
+   "en": "Sweating",
+   "synonyms": [
+    "Transpiration"
+   ]
+  },
+  {
+   "id": "wound_healing",
+   "name": "Wundheilung",
+   "parent": "skin_functions",
+   "etymology": "Altenglisch haelan 'ganz machen'",
+   "function": "Reparatur in überlappenden Phasen, die mit einer Narbe endet, wenn die Lederhaut verletzt war.",
+   "images": [],
+   "en": "Wound healing"
+  },
+  {
+   "id": "wound_haemostasis",
+   "name": "Blutstillung in der Wunde",
+   "parent": "wound_healing",
+   "etymology": "Griechisch haima 'Blut' + stasis 'stehend'",
+   "function": "Ein Gerinnsel schließt die Lücke binnen Minuten und setzt Wachstumsfaktoren frei.",
+   "images": [],
+   "en": "Haemostasis in the wound",
+   "synonyms": [
+    "Hämostase"
+   ]
+  },
+  {
+   "id": "wound_inflammation",
+   "name": "Entzündungsphase der Heilung",
+   "parent": "wound_healing",
+   "etymology": "Lateinisch inflammare 'anzünden'",
+   "function": "Neutrophile und Makrophagen reinigen die Verletzung einige Tage lang.",
+   "images": [],
+   "en": "Inflammatory phase of healing"
+  },
+  {
+   "id": "granulation_tissue",
+   "name": "Granulationsgewebe",
+   "parent": "wound_healing",
+   "etymology": "Lateinisch granulum 'Körnchen'",
+   "function": "Rote körnige Füllung aus neuen Kapillaren und Bindegewebszellen.",
+   "images": [],
+   "en": "Granulation tissue"
+  },
+  {
+   "id": "re_epithelialisation",
+   "name": "Reepithelisierung",
+   "parent": "wound_healing",
+   "etymology": "Griechisch epi 'auf' + thele 'Brustwarze'",
+   "function": "Zellen kriechen von den Rändern und aus Haarwurzeln herein und bedecken die Oberfläche.",
+   "images": [],
+   "en": "Re-epithelialisation"
+  },
+  {
+   "id": "scar",
+   "name": "Narbe",
+   "parent": "wound_healing",
+   "etymology": "Griechisch eschara 'Schorf'",
+   "function": "Faseriger Ersatz ohne Haare und Drüsen, höchstens 80 Prozent so fest.",
+   "images": [],
+   "en": "Scar"
+  },
+  {
+   "id": "mechanoreceptors",
+   "name": "Mechanorezeptoren der Haut",
+   "parent": "skin_senses",
+   "etymology": "Griechisch mechane 'Vorrichtung' + lateinisch recipere 'empfangen'",
+   "function": "Nervenendigungen, die auf Verformung antworten.",
+   "images": [],
+   "en": "Mechanoreceptors of the skin",
+   "synonyms": [
+    "Tastrezeptoren"
+   ]
+  },
+  {
+   "id": "meissner_corpuscle",
+   "name": "Meissner-Körperchen",
+   "parent": "mechanoreceptors",
+   "etymology": "Georg Meissner, deutscher Physiologe",
+   "function": "Schnell adaptierender Fühler in Fingerspitzen und Lippen für Streichen und leichtes Flattern.",
+   "images": [],
+   "en": "Meissner corpuscle",
+   "synonyms": [
+    "Tastkörperchen"
+   ]
+  },
+  {
+   "id": "merkel_disc",
+   "name": "Merkel-Tastscheibe",
+   "parent": "mechanoreceptors",
+   "etymology": "Friedrich Merkel, deutscher Anatom",
+   "function": "Langsam adaptierender Fühler für anhaltenden Druck, Kanten und feine Textur.",
+   "images": [],
+   "en": "Merkel disc"
+  },
+  {
+   "id": "pacinian_corpuscle",
+   "name": "Vater-Pacini-Körperchen",
+   "parent": "mechanoreceptors",
+   "etymology": "Filippo Pacini, italienischer Anatom",
+   "function": "Zwiebelartiger, sehr schnell adaptierender Fühler für Vibration um 250 Hertz.",
+   "images": [],
+   "en": "Pacinian corpuscle",
+   "synonyms": [
+    "Lamellenkörperchen"
+   ]
+  },
+  {
+   "id": "ruffini_ending",
+   "name": "Ruffini-Körperchen",
+   "parent": "mechanoreceptors",
+   "etymology": "Angelo Ruffini, italienischer Histologe",
+   "function": "Langsam adaptierender Fühler tief in der Lederhaut für anhaltende Dehnung.",
+   "images": [],
+   "en": "Ruffini ending"
+  },
+  {
+   "id": "hair_follicle_receptor",
+   "name": "Haarfollikelrezeptor",
+   "parent": "mechanoreceptors",
+   "etymology": "Lateinisch folliculus 'Täschchen'",
+   "function": "Um die Wurzel gewickelte Nervenfasern, die das leiseste Biegen bemerken.",
+   "images": [],
+   "en": "Hair follicle receptor"
+  },
+  {
+   "id": "c_tactile_fibres",
+   "name": "C-taktile Fasern",
+   "parent": "mechanoreceptors",
+   "etymology": "Lateinisch tactilis 'berührbar'",
+   "function": "Langsame Fasern, die sanftes Streicheln als angenehm melden.",
+   "images": [],
+   "en": "C-tactile fibres"
+  },
+  {
+   "id": "thermoreceptors",
+   "name": "Thermorezeptoren",
+   "parent": "skin_senses",
+   "etymology": "Griechisch therme 'Wärme' + lateinisch recipere 'empfangen'",
+   "function": "Freie Nervenendigungen mit wärmeabhängigen Ionenkanälen.",
+   "images": [],
+   "en": "Thermoreceptors"
+  },
+  {
+   "id": "cold_receptors",
+   "name": "Kälterezeptoren",
+   "parent": "thermoreceptors",
+   "etymology": "Altenglisch ceald 'kalt'",
+   "function": "Um 25 Grad am aktivsten; weit zahlreicher als die für Wärme.",
+   "images": [],
+   "en": "Cold receptors",
+   "synonyms": [
+    "Kaltrezeptoren"
+   ]
+  },
+  {
+   "id": "warm_receptors",
+   "name": "Wärmerezeptoren",
+   "parent": "thermoreceptors",
+   "etymology": "Altenglisch wearm 'warm'",
+   "function": "Feuern von etwa 30 bis 45 Grad zunehmend.",
+   "images": [],
+   "en": "Warm receptors",
+   "synonyms": [
+    "Warmrezeptoren"
+   ]
+  },
+  {
+   "id": "trpm8",
+   "name": "TRPM8-Kanal",
+   "parent": "thermoreceptors",
+   "etymology": "Kurz für englisch 'transientes Rezeptorpotenzial Melastatin 8'",
+   "function": "Ionenkanal, den kühle Temperaturen und Menthol öffnen.",
+   "images": [],
+   "en": "TRPM8 channel"
+  },
+  {
+   "id": "nociceptors",
+   "name": "Nozizeptoren",
+   "parent": "skin_senses",
+   "etymology": "Lateinisch nocere 'schaden' + recipere 'empfangen'",
+   "function": "Freie Nervenendigungen, die auf schädlichen Druck, Hitze oder Chemikalien antworten.",
+   "images": [],
+   "en": "Nociceptors",
+   "synonyms": [
+    "Schmerzrezeptoren"
+   ]
+  },
+  {
+   "id": "trpv1",
+   "name": "TRPV1-Kanal",
+   "parent": "nociceptors",
+   "etymology": "Kurz für englisch 'transientes Rezeptorpotenzial Vanilloid 1'",
+   "function": "Ionenkanal, der sich über 43 Grad und durch Capsaicin aus Chili öffnet.",
+   "images": [],
+   "en": "TRPV1 channel"
+  },
+  {
+   "id": "first_pain",
+   "name": "Erster Schmerz",
+   "parent": "skin_senses",
+   "etymology": "Griechisch poine 'Strafe'",
+   "function": "Scharf und gut zu orten; von dünnen myelinisierten A-delta-Fasern geleitet.",
+   "images": [],
+   "en": "First pain"
+  },
+  {
+   "id": "second_pain",
+   "name": "Zweiter Schmerz",
+   "parent": "skin_senses",
+   "etymology": "Griechisch poine 'Strafe'",
+   "function": "Dumpf, brennend und anhaltend; von myelinlosen C-Fasern geleitet.",
+   "images": [],
+   "en": "Second pain"
+  },
+  {
+   "id": "peripheral_sensitisation",
+   "name": "Periphere Sensibilisierung",
+   "parent": "skin_senses",
+   "etymology": "Griechisch periphereia 'Umfang'",
+   "function": "Entzündung senkt die Schwelle, sodass schon leichte Berührung schmerzt.",
+   "images": [],
+   "en": "Peripheral sensitisation"
+  },
+  {
+   "id": "itch",
+   "name": "Juckreiz",
+   "parent": "skin_senses",
+   "etymology": "Altenglisch giccan 'Jucken'",
+   "function": "Empfindung, die zum Kratzen bringt; durch Histamin und andere Botenstoffe ausgelöst.",
+   "images": [],
+   "en": "Itch",
+   "synonyms": [
+    "Pruritus"
+   ]
+  },
+  {
+   "id": "two_point_discrimination",
+   "name": "Zweipunktdiskrimination",
+   "parent": "skin_senses",
+   "etymology": "Lateinisch discriminare 'trennen'",
+   "function": "Kleinster Abstand, der als zwei Berührungen gespürt wird: 2 mm an Fingerspitzen, 40 mm am Rücken.",
+   "images": [],
+   "en": "Two-point discrimination"
+  },
+  {
+   "id": "touch_pathway",
+   "name": "Berührungsbahn",
+   "parent": "skin_senses",
+   "etymology": "Altenglisch paeth 'Pfad'",
+   "function": "Schneller Weg durch die Hinterstränge, der im verlängerten Mark kreuzt.",
+   "images": [],
+   "en": "Pathway of touch"
+  },
+  {
+   "id": "pain_pathway",
+   "name": "Schmerz- und Temperaturbahn",
+   "parent": "skin_senses",
+   "etymology": "Altenglisch paeth 'Pfad'",
+   "function": "Weg, der im Rückenmark kreuzt und vorn und seitlich aufsteigt.",
+   "images": [],
+   "en": "Pathway of pain and temperature"
+  },
+  {
+   "id": "adequate_stimulus",
+   "name": "Adäquater Reiz",
+   "parent": "sensory_principles",
+   "etymology": "Lateinisch adaequare 'gleichmachen' + stimulus 'Stachel'",
+   "function": "Energieform, auf die ein Sinnesfühler mit dem geringsten Aufwand antwortet.",
+   "images": [],
+   "en": "Adequate stimulus"
+  },
+  {
+   "id": "transduction",
+   "name": "Sensorische Transduktion",
+   "parent": "sensory_principles",
+   "etymology": "Lateinisch transducere 'hinüberführen'",
+   "function": "Umwandlung eines Reizes in eine elektrische Änderung der Zellmembran.",
+   "images": [],
+   "en": "Sensory transduction"
+  },
+  {
+   "id": "receptor_potential",
+   "name": "Rezeptorpotenzial",
+   "parent": "sensory_principles",
+   "etymology": "Lateinisch potentia 'Kraft'",
+   "function": "Abgestufte Spannungsänderung, deren Größe der Stärke des Reizes folgt.",
+   "images": [],
+   "en": "Receptor potential"
+  },
+  {
+   "id": "sensory_coding",
+   "name": "Kodierung der Reizstärke",
+   "parent": "sensory_principles",
+   "etymology": "Lateinisch codex 'Gesetzbuch'",
+   "function": "Stärkere Reize erzeugen mehr Impulse pro Sekunde und beteiligen mehr Fasern.",
+   "images": [],
+   "en": "Coding of stimulus strength"
+  },
+  {
+   "id": "receptor_adaptation",
+   "name": "Adaptation der Rezeptoren",
+   "parent": "sensory_principles",
+   "etymology": "Lateinisch adaptare 'passend für'",
+   "function": "Die Antwort lässt nach, obwohl der Reiz anhält, wie beim Gefühl der Kleidung.",
+   "images": [],
+   "en": "Adaptation of receptors"
+  },
+  {
+   "id": "receptive_field",
+   "name": "Rezeptives Feld",
+   "parent": "sensory_principles",
+   "etymology": "Lateinisch recipere 'empfangen'",
+   "function": "Gebiet, aus dem eine Nervenzelle beeinflusst werden kann; kleine Felder geben feine Einzelheiten.",
+   "images": [],
+   "en": "Receptive field"
+  },
+  {
+   "id": "lateral_inhibition",
+   "name": "Laterale Hemmung",
+   "parent": "sensory_principles",
+   "etymology": "Lateinisch latus 'Seite' + inhibere 'zurückhalten'",
+   "function": "Aktive Zellen bringen ihre Nachbarn zum Schweigen und schärfen so Kanten.",
+   "images": [],
+   "en": "Lateral inhibition"
+  },
+  {
+   "id": "sensory_threshold",
+   "name": "Reizschwelle",
+   "parent": "sensory_principles",
+   "etymology": "Altenglisch therscold 'Türschwelle'",
+   "function": "Schwächster Reiz, der in der Hälfte aller Versuche bemerkt wird.",
+   "images": [],
+   "en": "Sensory threshold"
+  },
+  {
+   "id": "weber_fechner",
+   "name": "Weber-Fechner-Gesetz",
+   "parent": "sensory_principles",
+   "etymology": "Ernst Weber und Gustav Fechner, deutsche Forscher",
+   "function": "Der gerade merkliche Unterschied ist ein fester Bruchteil der Ausgangsstärke.",
+   "images": [],
+   "en": "Weber-Fechner law"
+  },
+  {
+   "id": "labelled_line",
+   "name": "Gesetz der spezifischen Sinnesenergien",
+   "parent": "sensory_principles",
+   "etymology": "Altfranzösisch label 'Band'",
+   "function": "Die Art der Empfindung hängt vom Nervenweg ab, nicht vom Reiz.",
+   "images": [],
+   "en": "Labelled line principle"
+  },
+  {
+   "id": "fibrous_tunic",
+   "name": "Äußere Augenhaut",
+   "parent": "eye",
+   "etymology": "Lateinisch fibra 'Faden'",
+   "function": "Feste Außenhülle, die die Form hält und vorn Licht einlässt.",
+   "images": [],
+   "en": "Fibrous coat of the eye",
+   "synonyms": [
+    "Tunica fibrosa bulbi"
+   ]
+  },
+  {
+   "id": "cornea",
+   "name": "Hornhaut",
+   "parent": "fibrous_tunic",
+   "etymology": "Lateinisch corneus 'hornig'",
+   "function": "Klares vorderes Fenster ohne Gefäße; liefert zwei Drittel der Brechkraft, etwa 43 Dioptrien.",
+   "images": [],
+   "en": "Cornea",
+   "synonyms": [
+    "Cornea"
+   ]
+  },
+  {
+   "id": "corneal_epithelium",
+   "name": "Hornhautepithel",
+   "parent": "cornea",
+   "etymology": "Griechisch epi 'auf' + thele 'Brustwarze'",
+   "function": "Äußere Schicht, extrem reich an Schmerzendigungen; heilt binnen Tagen.",
+   "images": [],
+   "en": "Corneal epithelium"
+  },
+  {
+   "id": "corneal_stroma",
+   "name": "Hornhautstroma",
+   "parent": "cornea",
+   "etymology": "Griechisch stroma 'Matratze'",
+   "function": "Regelmäßig geordnete Kollagenfasern, deshalb ist das Fenster durchsichtig.",
+   "images": [],
+   "en": "Corneal stroma"
+  },
+  {
+   "id": "corneal_endothelium",
+   "name": "Hornhautendothel",
+   "parent": "cornea",
+   "etymology": "Griechisch endon 'innen' + thele 'Brustwarze'",
+   "function": "Innere einzelne Schicht, die Wasser hinauspumpt; verlorene Zellen werden nicht ersetzt.",
+   "images": [],
+   "en": "Corneal endothelium"
+  },
+  {
+   "id": "sclera",
+   "name": "Lederhaut des Auges",
+   "parent": "fibrous_tunic",
+   "etymology": "Griechisch skleros 'hart'",
+   "function": "Weiße zähe Hülle, an der die äußeren Muskeln ansetzen.",
+   "images": [],
+   "en": "Sclera",
+   "synonyms": [
+    "Sklera"
+   ]
+  },
+  {
+   "id": "limbus",
+   "name": "Limbus der Hornhaut",
+   "parent": "fibrous_tunic",
+   "etymology": "Lateinisch limbus 'Grenze'",
+   "function": "Übergang zur weißen Hülle, mit Stammzellen für das vordere Fenster.",
+   "images": [],
+   "en": "Limbus of the cornea"
+  },
+  {
+   "id": "vascular_tunic",
+   "name": "Gefäßhaut des Auges (Uvea)",
+   "parent": "eye",
+   "etymology": "Lateinisch uva 'Traube'",
+   "function": "Mittlere Schicht, reich an Gefäßen und Pigment.",
+   "images": [],
+   "en": "Vascular coat of the eye (uvea)",
+   "synonyms": [
+    "Uvea"
+   ]
+  },
+  {
+   "id": "iris",
+   "name": "Regenbogenhaut",
+   "parent": "vascular_tunic",
+   "etymology": "Griechisch iris 'Regenbogen'",
+   "function": "Farbiger Ring, der regelt, wie viel Licht eintritt.",
+   "images": [],
+   "en": "Iris",
+   "synonyms": [
+    "Iris"
+   ]
+  },
+  {
+   "id": "pupil",
+   "name": "Pupille",
+   "parent": "iris",
+   "etymology": "Lateinisch pupilla 'Püppchen'",
+   "function": "Runde Öffnung von 2 bis 8 mm, die schwarz erscheint.",
+   "images": [],
+   "en": "Pupil"
+  },
+  {
+   "id": "sphincter_pupillae",
+   "name": "Pupillenverenger",
+   "parent": "iris",
+   "etymology": "Griechisch sphinkter 'Binder'",
+   "function": "Ringmuskel, der die Öffnung unter parasympathischer Kontrolle klein stellt.",
+   "images": [],
+   "en": "Sphincter pupillae muscle",
+   "synonyms": [
+    "Musculus sphincter pupillae"
+   ]
+  },
+  {
+   "id": "dilator_pupillae",
+   "name": "Pupillenerweiterer",
+   "parent": "iris",
+   "etymology": "Lateinisch dilatare 'weiten'",
+   "function": "Strahlenförmiger Muskel, der die Öffnung unter sympathischer Kontrolle groß stellt.",
+   "images": [],
+   "en": "Dilator pupillae muscle",
+   "synonyms": [
+    "Musculus dilatator pupillae"
+   ]
+  },
+  {
+   "id": "ciliary_body",
+   "name": "Ziliarkörper",
+   "parent": "vascular_tunic",
+   "etymology": "Lateinisch cilium 'Wimper'",
+   "function": "Ring hinter dem farbigen Teil, der das Kammerwasser bildet und die Linse hält.",
+   "images": [],
+   "en": "Ciliary body",
+   "synonyms": [
+    "Corpus ciliare"
+   ]
+  },
+  {
+   "id": "ciliary_muscle",
+   "name": "Ziliarmuskel",
+   "parent": "ciliary_body",
+   "etymology": "Lateinisch cilium 'Wimper'",
+   "function": "Ringmuskel, dessen Kontraktion die Linsenfasern für das Nahsehen erschlafft.",
+   "images": [],
+   "en": "Ciliary muscle",
+   "synonyms": [
+    "Musculus ciliaris"
+   ]
+  },
+  {
+   "id": "ciliary_processes",
+   "name": "Ziliarfortsätze",
+   "parent": "ciliary_body",
+   "etymology": "Lateinisch processus 'Fortsatz, Vorrücken'",
+   "function": "Etwa 70 Falten, deren Epithel die wässrige Flüssigkeit absondert.",
+   "images": [],
+   "en": "Ciliary processes"
+  },
+  {
+   "id": "zonular_fibres",
+   "name": "Zonulafasern",
+   "parent": "ciliary_body",
+   "etymology": "Lateinisch zonula 'kleiner Gürtel'",
+   "function": "Feine Fäden, die die Linse halten und flach ziehen.",
+   "images": [],
+   "en": "Zonular fibres"
+  },
+  {
+   "id": "choroid",
+   "name": "Aderhaut",
+   "parent": "vascular_tunic",
+   "etymology": "Griechisch chorion 'Haut' + eidos 'Form'",
+   "function": "Gefäßschicht, die die äußere Netzhaut ernährt und Streulicht schluckt.",
+   "images": [],
+   "en": "Choroid",
+   "synonyms": [
+    "Choroidea"
+   ]
+  },
+  {
+   "id": "retina",
+   "name": "Netzhaut",
+   "parent": "eye",
+   "etymology": "Lateinisch rete 'Netz'",
+   "function": "Lichtempfindliche innere Schicht, ein vorgeschobenes Stück Gehirn mit mehreren Reihen von Nervenzellen.",
+   "images": [],
+   "en": "Retina",
+   "synonyms": [
+    "Retina"
+   ]
+  },
+  {
+   "id": "pigment_epithelium",
+   "name": "Pigmentepithel der Netzhaut",
+   "parent": "retina",
+   "etymology": "Lateinisch pigmentum 'Farbe'",
+   "function": "Äußerste Reihe, die Sehpigment erneuert und abgenutzte Spitzen der Lichtzellen frisst.",
+   "images": [],
+   "en": "Retinal pigment epithelium"
+  },
+  {
+   "id": "photoreceptors",
+   "name": "Fotorezeptoren",
+   "parent": "retina",
+   "etymology": "Griechisch phos 'Licht' + lateinisch recipere 'empfangen'",
+   "function": "Zellen, die Licht in ein elektrisches Signal verwandeln.",
+   "images": [],
+   "en": "Photoreceptors",
+   "synonyms": [
+    "Sehzellen"
+   ]
+  },
+  {
+   "id": "rods",
+   "name": "Stäbchen",
+   "parent": "photoreceptors",
+   "etymology": "Altenglisch rodd 'Stange'",
+   "function": "Etwa 120 Millionen sehr empfindliche Zellen für die Dämmerung, ohne Farbe.",
+   "images": [],
+   "en": "Rods"
+  },
+  {
+   "id": "cones",
+   "name": "Zapfen",
+   "parent": "photoreceptors",
+   "etymology": "Griechisch konos 'Kiefernzapfen'",
+   "function": "Etwa 6 Millionen Zellen in drei Typen für Farbe und scharfe Einzelheiten bei Tageslicht.",
+   "images": [],
+   "en": "Cones"
+  },
+  {
+   "id": "rhodopsin",
+   "name": "Rhodopsin",
+   "parent": "photoreceptors",
+   "etymology": "Griechisch rhodon 'Rose' + opsis 'Sehen'",
+   "function": "Purpurnes Pigment für schwaches Licht aus einem Protein und einem Verwandten von Vitamin A.",
+   "images": [],
+   "en": "Rhodopsin",
+   "synonyms": [
+    "Sehpurpur"
+   ]
+  },
+  {
+   "id": "cone_opsins",
+   "name": "Zapfenopsine",
+   "parent": "photoreceptors",
+   "etymology": "Griechisch opsis 'Sehen'",
+   "function": "Drei Proteine, am empfindlichsten für blaues, grünes und gelbrotes Licht.",
+   "images": [],
+   "en": "Cone opsins"
+  },
+  {
+   "id": "retinal_chromophore",
+   "name": "Retinal (11-cis-Retinal)",
+   "parent": "photoreceptors",
+   "etymology": "Von retina, lateinisch rete 'Netz'",
+   "function": "Vitamin-A-Aldehyd, der sich streckt, wenn ein Photon ihn trifft.",
+   "images": [],
+   "en": "Retinal (11-cis-retinal)"
+  },
+  {
+   "id": "bipolar_cells",
+   "name": "Bipolarzellen",
+   "parent": "retina",
+   "etymology": "Lateinisch bi- 'zwei' + griechisch polos 'Achsenende'",
+   "function": "Mittlere Reihe, die das Signal weiterreicht, als On- oder Off-Typ.",
+   "images": [],
+   "en": "Bipolar cells"
+  },
+  {
+   "id": "horizontal_cells",
+   "name": "Horizontalzellen",
+   "parent": "retina",
+   "etymology": "Griechisch horizon 'Grenze'",
+   "function": "Querverbindungen in der äußeren Zone, die den Kontrast verstärken.",
+   "images": [],
+   "en": "Horizontal cells"
+  },
+  {
+   "id": "amacrine_cells",
+   "name": "Amakrine Zellen",
+   "parent": "retina",
+   "etymology": "Griechisch a- 'ohne' + makros 'lang' + is 'Faser'",
+   "function": "Querverbindungen in der inneren Zone, wichtig für Bewegungssignale.",
+   "images": [],
+   "en": "Amacrine cells"
+  },
+  {
+   "id": "ganglion_cells_retina",
+   "name": "Ganglienzellen der Netzhaut",
+   "parent": "retina",
+   "etymology": "Griechisch ganglion 'Knoten'",
+   "function": "Letzte Reihe; etwa eine Million Axone verlassen gemeinsam den Augapfel.",
+   "images": [],
+   "en": "Ganglion cells of the retina"
+  },
+  {
+   "id": "melanopsin_cells",
+   "name": "Melanopsin-Ganglienzellen",
+   "parent": "retina",
+   "etymology": "Griechisch melas 'schwarz' + opsis 'Sehen'",
+   "function": "Wenige lichtempfindliche Zellen, die innere Uhr und Pupille einstellen.",
+   "images": [],
+   "en": "Melanopsin ganglion cells"
+  },
+  {
+   "id": "macula",
+   "name": "Gelber Fleck",
+   "parent": "retina",
+   "etymology": "Lateinisch macula 'Fleck' + luteus 'gelb'",
+   "function": "Gelbliches Gebiet des schärfsten Sehens in der Sehachse.",
+   "images": [],
+   "en": "Macula lutea",
+   "synonyms": [
+    "Macula lutea",
+    "Makula"
+   ]
+  },
+  {
+   "id": "fovea",
+   "name": "Sehgrube",
+   "parent": "retina",
+   "etymology": "Lateinisch fovea 'Grube'",
+   "function": "Kleine Vertiefung nur mit Zapfen, jeder mit eigener Leitung zum Gehirn.",
+   "images": [],
+   "en": "Fovea centralis",
+   "synonyms": [
+    "Fovea centralis"
+   ]
+  },
+  {
+   "id": "optic_disc",
+   "name": "Sehnervenkopf",
+   "parent": "retina",
+   "etymology": "Griechisch diskos 'Scheibe'",
+   "function": "Austritt der Nervenfasern ohne Lichtzellen: der blinde Fleck.",
+   "images": [],
+   "en": "Optic disc",
+   "synonyms": [
+    "blinder Fleck",
+    "Papille"
+   ]
+  },
+  {
+   "id": "central_retinal_artery",
+   "name": "Zentrale Netzhautarterie",
+   "parent": "retina",
+   "etymology": "Griechisch arteria 'Arterie'",
+   "function": "Ernährt die inneren Schichten; ihr Verschluss macht binnen ein bis zwei Stunden blind.",
+   "images": [],
+   "en": "Central retinal artery",
+   "synonyms": [
+    "Arteria centralis retinae"
+   ]
+  },
+  {
+   "id": "lens",
+   "name": "Linse",
+   "parent": "eye",
+   "etymology": "Lateinisch lens 'Linse'",
+   "function": "Elastischer klarer Körper, dessen Wölbung sich der Entfernung anpasst.",
+   "images": [],
+   "en": "Lens",
+   "synonyms": [
+    "Lens"
+   ]
+  },
+  {
+   "id": "lens_capsule",
+   "name": "Linsenkapsel",
+   "parent": "lens",
+   "etymology": "Lateinisch capsula 'kleiner Kasten'",
+   "function": "Elastische Hülle, die den Körper abrundet, wenn die Spannung nachlässt.",
+   "images": [],
+   "en": "Lens capsule"
+  },
+  {
+   "id": "crystallins",
+   "name": "Kristalline",
+   "parent": "lens",
+   "etymology": "Griechisch krystallos 'Eis'",
+   "function": "Dicht gepackte Proteine, die jahrzehntelang klar bleiben.",
+   "images": [],
+   "en": "Crystallins"
+  },
+  {
+   "id": "eye_chambers",
+   "name": "Kammern und Inhalt des Auges",
+   "parent": "eye",
+   "etymology": "Lateinisch camera 'gewölbter Raum'",
+   "function": "Flüssigkeits- und Gelräume, die den Augapfel prall halten.",
+   "images": [],
+   "en": "Chambers and contents of the eye"
+  },
+  {
+   "id": "anterior_chamber",
+   "name": "Vordere Augenkammer",
+   "parent": "eye_chambers",
+   "etymology": "Lateinisch anterior 'vorn'",
+   "function": "Raum zwischen dem vorderen Fenster und dem farbigen Ring.",
+   "images": [],
+   "en": "Anterior chamber"
+  },
+  {
+   "id": "posterior_chamber",
+   "name": "Hintere Augenkammer",
+   "parent": "eye_chambers",
+   "etymology": "Lateinisch posterior 'hinter'",
+   "function": "Schmaler Raum zwischen dem farbigen Ring und der Linse.",
+   "images": [],
+   "en": "Posterior chamber"
+  },
+  {
+   "id": "aqueous_humour",
+   "name": "Kammerwasser",
+   "parent": "eye_chambers",
+   "etymology": "Lateinisch aqua 'Wasser' + humor 'Feuchtigkeit'",
+   "function": "Klare Flüssigkeit, die Linse und vorderes Fenster ernährt und den Innendruck erzeugt.",
+   "images": [],
+   "en": "Aqueous humour",
+   "synonyms": [
+    "Humor aquosus"
+   ]
+  },
+  {
+   "id": "trabecular_meshwork",
+   "name": "Trabekelwerk",
+   "parent": "eye_chambers",
+   "etymology": "Lateinisch trabecula 'kleiner Balken'",
+   "function": "Sieb im Kammerwinkel, durch das die Flüssigkeit abfließt.",
+   "images": [],
+   "en": "Trabecular meshwork"
+  },
+  {
+   "id": "schlemm_canal",
+   "name": "Schlemm-Kanal",
+   "parent": "eye_chambers",
+   "etymology": "Friedrich Schlemm, deutscher Anatom",
+   "function": "Ringförmiges Gefäß, das die Flüssigkeit in Venen leitet.",
+   "images": [],
+   "en": "Canal of Schlemm"
+  },
+  {
+   "id": "vitreous_body",
+   "name": "Glaskörper",
+   "parent": "eye_chambers",
+   "etymology": "Lateinisch vitreus 'gläsern'",
+   "function": "Klares Gel aus 98 Prozent Wasser, das den hinteren Augapfel füllt.",
+   "images": [],
+   "en": "Vitreous body",
+   "synonyms": [
+    "Corpus vitreum"
+   ]
+  },
+  {
+   "id": "intraocular_pressure",
+   "name": "Augeninnendruck",
+   "parent": "eye_chambers",
+   "etymology": "Lateinisch intra 'innen' + oculus 'Auge'",
+   "function": "Normal 10 bis 21 mmHg; Gleichgewicht zwischen Bildung und Abfluss.",
+   "images": [],
+   "en": "Intraocular pressure"
+  },
+  {
+   "id": "eyelids",
+   "name": "Augenlider",
+   "parent": "eye_accessories",
+   "etymology": "Altenglisch hlid 'Deckel'",
+   "function": "Falten, die schützen und bei jedem Lidschlag die Tränen verteilen.",
+   "images": [],
+   "en": "Eyelids",
+   "synonyms": [
+    "Palpebrae"
+   ]
+  },
+  {
+   "id": "orbicularis_oculi",
+   "name": "Musculus orbicularis oculi",
+   "parent": "eyelids",
+   "etymology": "Lateinisch orbiculus 'kleiner Kreis' + oculus 'Auge'",
+   "function": "Ringmuskel, der die Lider schließt; vom Nervus facialis versorgt.",
+   "images": [],
+   "en": "Orbicularis oculi muscle",
+   "synonyms": [
+    "Augenringmuskel"
+   ]
+  },
+  {
+   "id": "levator_palpebrae",
+   "name": "Musculus levator palpebrae superioris",
+   "parent": "eyelids",
+   "etymology": "Lateinisch levare 'heben' + palpebra 'Augenlid'",
+   "function": "Hebt das obere Lid; vom Nervus oculomotorius versorgt.",
+   "images": [],
+   "en": "Levator palpebrae superioris",
+   "synonyms": [
+    "Oberlidheber"
+   ]
+  },
+  {
+   "id": "meibomian_glands",
+   "name": "Meibom-Drüsen",
+   "parent": "eyelids",
+   "etymology": "Heinrich Meibom, deutscher Arzt",
+   "function": "Liefern den öligen Film, der die Verdunstung der Tränen verlangsamt.",
+   "images": [],
+   "en": "Tarsal glands (Meibomian glands)",
+   "synonyms": [
+    "Glandulae tarsales"
+   ]
+  },
+  {
+   "id": "eyelashes",
+   "name": "Wimpern",
+   "parent": "eyelids",
+   "etymology": "Mittelenglisch lashe 'Peitschenende'",
+   "function": "Gebogene Haare, die Staub fernhalten und bei Berührung den Lidschlag auslösen.",
+   "images": [],
+   "en": "Eyelashes",
+   "synonyms": [
+    "Cilia"
+   ]
+  },
+  {
+   "id": "conjunctiva",
+   "name": "Bindehaut",
+   "parent": "eye_accessories",
+   "etymology": "Lateinisch conjungere 'zusammenfügen'",
+   "function": "Dünne Schleimhaut auf den Innenseiten der Lider und dem Weißen des Augapfels.",
+   "images": [],
+   "en": "Conjunctiva",
+   "synonyms": [
+    "Conjunctiva"
+   ]
+  },
+  {
+   "id": "lacrimal_apparatus",
+   "name": "Tränenapparat",
+   "parent": "eye_accessories",
+   "etymology": "Lateinisch lacrima 'Träne'",
+   "function": "Drüsen und Gänge, die Tränen bilden und ableiten.",
+   "images": [],
+   "en": "Lacrimal apparatus"
+  },
+  {
+   "id": "lacrimal_gland",
+   "name": "Tränendrüse",
+   "parent": "lacrimal_apparatus",
+   "etymology": "Lateinisch lacrima 'Träne'",
+   "function": "Mandelgroße Drüse über dem äußeren Augenwinkel; bildet den wässrigen Teil der Tränen.",
+   "images": [],
+   "en": "Lacrimal gland",
+   "synonyms": [
+    "Glandula lacrimalis"
+   ]
+  },
+  {
+   "id": "tear_film",
+   "name": "Tränenfilm",
+   "parent": "lacrimal_apparatus",
+   "etymology": "Altenglisch filmen 'Haut'",
+   "function": "Dünne Schicht aus Öl, Wasser und Schleim, die die Oberfläche optisch glatt macht.",
+   "images": [],
+   "en": "Tear film"
+  },
+  {
+   "id": "lacrimal_puncta",
+   "name": "Tränenpünktchen und Tränenkanälchen",
+   "parent": "lacrimal_apparatus",
+   "etymology": "Lateinisch punctum 'Stich'",
+   "function": "Winzige Öffnungen und Gänge am inneren Augenwinkel, die Tränen absaugen.",
+   "images": [],
+   "en": "Lacrimal puncta and canaliculi"
+  },
+  {
+   "id": "lacrimal_sac",
+   "name": "Tränensack",
+   "parent": "lacrimal_apparatus",
+   "etymology": "Lateinisch saccus 'Tasche'",
+   "function": "Sammelbeutel neben der Nasenwurzel.",
+   "images": [],
+   "en": "Lacrimal sac",
+   "synonyms": [
+    "Saccus lacrimalis"
+   ]
+  },
+  {
+   "id": "nasolacrimal_duct",
+   "name": "Tränennasengang",
+   "parent": "lacrimal_apparatus",
+   "etymology": "Lateinisch nasus 'Nase' + lacrima 'Träne'",
+   "function": "Kanal in den unteren Nasengang; der Grund, warum die Nase beim Weinen läuft.",
+   "images": [],
+   "en": "Nasolacrimal duct",
+   "synonyms": [
+    "Ductus nasolacrimalis"
+   ]
+  },
+  {
+   "id": "extraocular_muscles",
+   "name": "Äußere Augenmuskeln",
+   "parent": "eye_accessories",
+   "etymology": "Lateinisch extra 'außen' + oculus 'Auge'",
+   "function": "Sechs Muskeln, die den Augapfel schnell und genau bewegen.",
+   "images": [],
+   "en": "Extraocular muscles"
+  },
+  {
+   "id": "lateral_rectus",
+   "name": "Musculus rectus lateralis",
+   "parent": "extraocular_muscles",
+   "etymology": "Lateinisch latus 'Seite' + rectus 'gerade'",
+   "function": "Dreht den Blick nach außen; vom Nervus abducens versorgt.",
+   "images": [],
+   "en": "Lateral rectus"
+  },
+  {
+   "id": "medial_rectus",
+   "name": "Musculus rectus medialis",
+   "parent": "extraocular_muscles",
+   "etymology": "Lateinisch medius 'mittlerer' + rectus 'gerade'",
+   "function": "Dreht den Blick nach innen; vom Nervus oculomotorius versorgt.",
+   "images": [],
+   "en": "Medial rectus"
+  },
+  {
+   "id": "superior_rectus",
+   "name": "Musculus rectus superior",
+   "parent": "extraocular_muscles",
+   "etymology": "Lateinisch superior 'oberer' + rectus 'gerade'",
+   "function": "Hebt den Blick, vor allem beim Schauen nach außen.",
+   "images": [],
+   "en": "Superior rectus"
+  },
+  {
+   "id": "inferior_rectus",
+   "name": "Musculus rectus inferior",
+   "parent": "extraocular_muscles",
+   "etymology": "Lateinisch inferior 'unterer' + rectus 'gerade'",
+   "function": "Senkt den Blick, vor allem beim Schauen nach außen.",
+   "images": [],
+   "en": "Inferior rectus"
+  },
+  {
+   "id": "superior_oblique",
+   "name": "Musculus obliquus superior",
+   "parent": "extraocular_muscles",
+   "etymology": "Lateinisch obliquus 'schräg'",
+   "function": "Läuft durch eine Rolle; rollt einwärts und senkt den Blick nahe der Nase.",
+   "images": [],
+   "en": "Superior oblique"
+  },
+  {
+   "id": "inferior_oblique",
+   "name": "Musculus obliquus inferior",
+   "parent": "extraocular_muscles",
+   "etymology": "Lateinisch obliquus 'schräg'",
+   "function": "Rollt auswärts und hebt den Blick nahe der Nase.",
+   "images": [],
+   "en": "Inferior oblique"
+  },
+  {
+   "id": "eyebrow",
+   "name": "Augenbraue",
+   "parent": "eye_accessories",
+   "etymology": "Altenglisch bru 'Wimper, Braue'",
+   "function": "Haarleiste, die den Schweiß von den Augen fernhält.",
+   "images": [],
+   "en": "Eyebrow",
+   "synonyms": [
+    "Supercilium"
+   ]
+  },
+  {
+   "id": "refraction",
+   "name": "Lichtbrechung",
+   "parent": "vision",
+   "etymology": "Lateinisch refringere 'aufbrechen'",
+   "function": "Ablenken von Strahlen an gewölbten Flächen, sodass sie sich auf der lichtempfindlichen Schicht treffen.",
+   "images": [],
+   "en": "Refraction of light",
+   "synonyms": [
+    "Refraktion"
+   ]
+  },
+  {
+   "id": "accommodation",
+   "name": "Akkommodation",
+   "parent": "vision",
+   "etymology": "Lateinisch accommodare 'anpassen'",
+   "function": "Zunahme der Linsenbrechkraft für nahe Dinge, verbunden mit engen Pupillen und Konvergenz.",
+   "images": [],
+   "en": "Accommodation"
+  },
+  {
+   "id": "near_vision",
+   "name": "Naheinstellung",
+   "parent": "accommodation",
+   "etymology": "Altenglisch near 'Schließer'",
+   "function": "Der Muskel spannt sich an, die Fasern erschlaffen, die Linse wird rund.",
+   "images": [],
+   "en": "Setting for near vision"
+  },
+  {
+   "id": "far_vision",
+   "name": "Ferneinstellung",
+   "parent": "accommodation",
+   "etymology": "Altenglisch feorr 'entfernt'",
+   "function": "Der Muskel entspannt sich, die Fasern straffen sich, die Linse ist flach.",
+   "images": [],
+   "en": "Setting for far vision"
+  },
+  {
+   "id": "convergence",
+   "name": "Konvergenz der Augen",
+   "parent": "accommodation",
+   "etymology": "Lateinisch convergere 'sich zueinander neigen'",
+   "function": "Beide Sehachsen wenden sich nach innen auf ein nahes Objekt.",
+   "images": [],
+   "en": "Convergence of the eyes"
+  },
+  {
+   "id": "pupillary_light_reflex",
+   "name": "Pupillenlichtreflex",
+   "parent": "vision",
+   "etymology": "Lateinisch reflectere 'zurückbiegen'",
+   "function": "Licht in einem Auge verengt beide Pupillen; prüft Sehnerv und Hirnstamm.",
+   "images": [],
+   "en": "Pupillary light reflex"
+  },
+  {
+   "id": "phototransduction",
+   "name": "Fototransduktion",
+   "parent": "vision",
+   "etymology": "Griechisch phos 'Licht' + lateinisch transducere 'hinüberführen'",
+   "function": "Kette in den Lichtzellen, in der Licht einen Strom abschaltet.",
+   "images": [],
+   "en": "Phototransduction"
+  },
+  {
+   "id": "photoisomerisation",
+   "name": "Fotoisomerisierung",
+   "parent": "phototransduction",
+   "etymology": "Griechisch phos 'Licht' + isos 'gleich' + meros 'Teil'",
+   "function": "Ein Photon streckt das gebogene Vitamin-A-Molekül im Pigment.",
+   "images": [],
+   "en": "Photoisomerisation"
+  },
+  {
+   "id": "transducin",
+   "name": "Transducin",
+   "parent": "phototransduction",
+   "etymology": "Lateinisch transducere 'hinüberführen'",
+   "function": "G-Protein, das das Signal vom Pigment an ein Enzym weitergibt.",
+   "images": [],
+   "en": "Transducin"
+  },
+  {
+   "id": "phosphodiesterase_6",
+   "name": "Phosphodiesterase 6",
+   "parent": "phototransduction",
+   "etymology": "Griechisch di 'zwei' + lateinisch aether 'Äther'",
+   "function": "Enzym, das bei Licht zyklisches GMP abbaut.",
+   "images": [],
+   "en": "Phosphodiesterase 6"
+  },
+  {
+   "id": "cgmp_channels",
+   "name": "cGMP-gesteuerte Kanäle",
+   "parent": "phototransduction",
+   "etymology": "Kurz für englisch 'zyklisches Guanosinmonophosphat'",
+   "function": "Lassen im Dunkeln Natrium und Kalzium ein und schließen sich bei Licht.",
+   "images": [],
+   "en": "cGMP-gated channels"
+  },
+  {
+   "id": "photoreceptor_hyperpolarisation",
+   "name": "Hyperpolarisation der Lichtzellen",
+   "parent": "phototransduction",
+   "etymology": "Griechisch hyper 'oberhalb' + polos 'Achsenende'",
+   "function": "Die Spannung fällt von -40 auf -70 mV, sodass weniger Glutamat abgegeben wird.",
+   "images": [],
+   "en": "Hyperpolarisation of the light cells"
+  },
+  {
+   "id": "visual_cycle",
+   "name": "Sehzyklus",
+   "parent": "phototransduction",
+   "etymology": "Griechisch kyklos 'Kreis'",
+   "function": "Rückkehr des verbrauchten Vitamin-A-Moleküls in seine gebogene Form.",
+   "images": [],
+   "en": "Visual cycle"
+  },
+  {
+   "id": "light_dark_adaptation",
+   "name": "Hell- und Dunkeladaptation",
+   "parent": "vision",
+   "etymology": "Lateinisch adaptare 'passend für'",
+   "function": "Passt die Empfindlichkeit etwa millionenfach an; volles Nachtsehen braucht 30 Minuten.",
+   "images": [],
+   "en": "Light and dark adaptation"
+  },
+  {
+   "id": "colour_vision",
+   "name": "Farbensehen",
+   "parent": "vision",
+   "etymology": "Lateinisch color 'Farbe'",
+   "function": "Vergleich der Signale dreier Zapfentypen in Gegensatzpaaren.",
+   "images": [],
+   "en": "Colour vision"
+  },
+  {
+   "id": "visual_acuity",
+   "name": "Sehschärfe",
+   "parent": "vision",
+   "etymology": "Lateinisch acuere 'schärfen'",
+   "function": "Fähigkeit, zwei Punkte getrennt zu sehen; 1,0 bedeutet eine Bogenminute.",
+   "images": [],
+   "en": "Visual acuity",
+   "synonyms": [
+    "Visus"
+   ]
+  },
+  {
+   "id": "binocular_vision",
+   "name": "Beidäugiges Sehen",
+   "parent": "vision",
+   "etymology": "Lateinisch bini 'je zwei' + oculus 'Auge'",
+   "function": "Leicht verschiedene Bilder beider Augen verschmelzen und geben Tiefe.",
+   "images": [],
+   "en": "Binocular vision",
+   "synonyms": [
+    "Binokularsehen"
+   ]
+  },
+  {
+   "id": "visual_field",
+   "name": "Gesichtsfeld",
+   "parent": "vision",
+   "etymology": "Lateinisch videre 'sehen'",
+   "function": "Alles, was man ohne Augenbewegung sieht, zusammen etwa 180 Grad.",
+   "images": [],
+   "en": "Visual field"
+  },
+  {
+   "id": "visual_pathway",
+   "name": "Sehbahn",
+   "parent": "vision",
+   "etymology": "Altenglisch paeth 'Pfad'",
+   "function": "Weg vom Augapfel bis zum hinteren Gehirn.",
+   "images": [],
+   "en": "Visual pathway"
+  },
+  {
+   "id": "optic_nerve",
+   "name": "Sehnerv",
+   "parent": "visual_pathway",
+   "etymology": "Griechisch optikos 'des Sehens'",
+   "function": "Bündel von etwa einer Million Axonen, das jeden Augapfel verlässt.",
+   "images": [],
+   "en": "Optic nerve",
+   "synonyms": [
+    "Nervus opticus (II)"
+   ]
+  },
+  {
+   "id": "optic_chiasma",
+   "name": "Sehnervenkreuzung",
+   "parent": "visual_pathway",
+   "etymology": "Griechisch chiasma 'Kreuz'",
+   "function": "Kreuzung über der Hypophyse; nur Fasern der nasalen Hälften wechseln die Seite.",
+   "images": [],
+   "en": "Optic chiasm",
+   "synonyms": [
+    "Chiasma opticum"
+   ]
+  },
+  {
+   "id": "optic_tract",
+   "name": "Tractus opticus",
+   "parent": "visual_pathway",
+   "etymology": "Lateinisch tractus 'Herausziehen'",
+   "function": "Trägt Information aus der gegenüberliegenden Hälfte des Gesichtsfelds.",
+   "images": [],
+   "en": "Optic tract",
+   "synonyms": [
+    "Sehstrang"
+   ]
+  },
+  {
+   "id": "lateral_geniculate",
+   "name": "Corpus geniculatum laterale",
+   "parent": "visual_pathway",
+   "etymology": "Lateinisch geniculatus 'knieförmig gebogen'",
+   "function": "Schaltstelle im Thalamus mit sechs Schichten, nach Augen sortiert.",
+   "images": [],
+   "en": "Lateral geniculate body",
+   "synonyms": [
+    "CGL",
+    "seitlicher Kniehöcker"
+   ]
+  },
+  {
+   "id": "optic_radiation",
+   "name": "Sehstrahlung",
+   "parent": "visual_pathway",
+   "etymology": "Lateinisch radius 'Strahl'",
+   "function": "Faserfächer durch Schläfen- und Scheitellappen.",
+   "images": [],
+   "en": "Optic radiation",
+   "synonyms": [
+    "Radiatio optica"
+   ]
+  },
+  {
+   "id": "visual_cortex",
+   "name": "Primärer visueller Kortex",
+   "parent": "visual_pathway",
+   "etymology": "Lateinisch cortex 'Rinde'",
+   "function": "Gebiet hinten im Gehirn, das Kanten, Bewegung und Farbe untersucht.",
+   "images": [],
+   "en": "Primary visual cortex",
+   "synonyms": [
+    "Sehrinde",
+    "Area striata",
+    "Areal 17"
+   ]
+  },
+  {
+   "id": "dorsal_stream",
+   "name": "Dorsaler Sehstrom",
+   "parent": "visual_pathway",
+   "etymology": "Lateinisch dorsum 'Rücken'",
+   "function": "Weg zum Scheitellappen, der 'wo?' fragt und Bewegungen lenkt.",
+   "images": [],
+   "en": "Dorsal visual stream"
+  },
+  {
+   "id": "ventral_stream",
+   "name": "Ventraler Sehstrom",
+   "parent": "visual_pathway",
+   "etymology": "Lateinisch venter 'Bauch'",
+   "function": "Weg zum Schläfenlappen, der 'was?' fragt und Gesichter erkennt.",
+   "images": [],
+   "en": "Ventral visual stream"
+  },
+  {
+   "id": "pretectal_nucleus",
+   "name": "Area praetectalis",
+   "parent": "visual_pathway",
+   "etymology": "Lateinisch prae 'vor' + tectum 'Dach'",
+   "function": "Schaltstelle im Mittelhirn für die Reaktion der Pupillen.",
+   "images": [],
+   "en": "Pretectal area"
+  },
+  {
+   "id": "edinger_westphal",
+   "name": "Edinger-Westphal-Kern",
+   "parent": "visual_pathway",
+   "etymology": "Ludwig Edinger und Carl Westphal, deutsche Neurologen",
+   "function": "Parasympathischer Ursprung der Fasern für Pupille und Linse.",
+   "images": [],
+   "en": "Edinger-Westphal nucleus"
+  },
+  {
+   "id": "ciliary_ganglion",
+   "name": "Ganglion ciliare",
+   "parent": "visual_pathway",
+   "etymology": "Griechisch ganglion 'Knoten'",
+   "function": "Umschaltstelle hinter dem Augapfel für die Fasern, die die Pupille verengen.",
+   "images": [],
+   "en": "Ciliary ganglion",
+   "synonyms": [
+    "Ziliarganglion"
+   ]
+  },
+  {
+   "id": "eye_movements",
+   "name": "Augenbewegungen",
+   "parent": "vision",
+   "etymology": "Lateinisch movere 'bewegen'",
+   "function": "Halten das Bild auf der Stelle des schärfsten Sehens.",
+   "images": [],
+   "en": "Eye movements"
+  },
+  {
+   "id": "saccades",
+   "name": "Sakkaden",
+   "parent": "eye_movements",
+   "etymology": "Französisch saccade 'Ruck'",
+   "function": "Schnelle Sprünge von Punkt zu Punkt, beim Lesen etwa drei pro Sekunde.",
+   "images": [],
+   "en": "Saccades",
+   "synonyms": [
+    "Blicksprünge"
+   ]
+  },
+  {
+   "id": "smooth_pursuit",
+   "name": "Gleitende Blickfolge",
+   "parent": "eye_movements",
+   "etymology": "Altfranzösisch poursuivre 'folgen'",
+   "function": "Langsames Verfolgen eines bewegten Objekts, etwa eines fliegenden Vogels.",
+   "images": [],
+   "en": "Smooth pursuit"
+  },
+  {
+   "id": "outer_ear",
+   "name": "Äußeres Ohr",
+   "parent": "ear",
+   "etymology": "Altenglisch ut 'aus'",
+   "function": "Sammelt Schall und leitet ihn zum Trommelfell.",
+   "images": [],
+   "en": "Outer ear",
+   "synonyms": [
+    "Auris externa"
+   ]
+  },
+  {
+   "id": "auricle_ear",
+   "name": "Ohrmuschel",
+   "parent": "outer_ear",
+   "etymology": "Lateinisch auricula 'Öhrchen'",
+   "function": "Trichter aus elastischem Knorpel, dessen Falten beim Orten von Schall helfen.",
+   "images": [],
+   "en": "Auricle (pinna)",
+   "synonyms": [
+    "Auricula"
+   ]
+  },
+  {
+   "id": "external_acoustic_meatus",
+   "name": "Äußerer Gehörgang",
+   "parent": "outer_ear",
+   "etymology": "Lateinisch meatus 'Durchgang'",
+   "function": "Kanal von etwa 2,5 cm, der Töne um 3.000 Hertz verstärkt.",
+   "images": [],
+   "en": "External acoustic meatus",
+   "synonyms": [
+    "Meatus acusticus externus"
+   ]
+  },
+  {
+   "id": "earwax",
+   "name": "Ohrenschmalz",
+   "parent": "outer_ear",
+   "etymology": "Lateinisch cera 'Wachs'",
+   "function": "Klebriger Schutz, der Staub und tote Zellen von selbst nach außen trägt.",
+   "images": [],
+   "en": "Earwax (cerumen)",
+   "synonyms": [
+    "Cerumen"
+   ]
+  },
+  {
+   "id": "tympanic_membrane",
+   "name": "Trommelfell",
+   "parent": "outer_ear",
+   "etymology": "Griechisch tympanon 'Trommel'",
+   "function": "Dünne kegelförmige Haut von 9 mm, die mit dem Schall schwingt.",
+   "images": [],
+   "en": "Tympanic membrane (eardrum)",
+   "synonyms": [
+    "Membrana tympani"
+   ]
+  },
+  {
+   "id": "middle_ear",
+   "name": "Mittelohr",
+   "parent": "ear",
+   "etymology": "Altenglisch middel 'mittlerer'",
+   "function": "Luftgefüllter Raum, der Schall von Luft an Flüssigkeit anpasst.",
+   "images": [],
+   "en": "Middle ear",
+   "synonyms": [
+    "Auris media"
+   ]
+  },
+  {
+   "id": "tympanic_cavity",
+   "name": "Paukenhöhle",
+   "parent": "middle_ear",
+   "etymology": "Griechisch tympanon 'Trommel'",
+   "function": "Schmale Kammer im Schläfenbein, mit Schleimhaut ausgekleidet.",
+   "images": [],
+   "en": "Tympanic cavity",
+   "synonyms": [
+    "Cavum tympani"
+   ]
+  },
+  {
+   "id": "malleus",
+   "name": "Hammer",
+   "parent": "middle_ear",
+   "etymology": "Lateinisch malleus 'Hammer'",
+   "function": "Erstes Gehörknöchelchen, mit dem Trommelfell verwachsen und geformt wie ein kleines Werkzeug.",
+   "images": [],
+   "en": "Malleus",
+   "synonyms": [
+    "Malleus"
+   ]
+  },
+  {
+   "id": "incus",
+   "name": "Amboss",
+   "parent": "middle_ear",
+   "etymology": "Lateinisch incus 'Amboss'",
+   "function": "Mittleres Gehörknöchelchen, ein Hebel zwischen seinen beiden Nachbarn.",
+   "images": [],
+   "en": "Incus",
+   "synonyms": [
+    "Incus"
+   ]
+  },
+  {
+   "id": "stapes",
+   "name": "Steigbügel",
+   "parent": "middle_ear",
+   "etymology": "Lateinisch stapes 'Steigbügel'",
+   "function": "Kleinster Knochen des Körpers, 3 mm; seine Fußplatte bewegt sich wie ein Kolben.",
+   "images": [],
+   "en": "Stapes",
+   "synonyms": [
+    "Stapes"
+   ]
+  },
+  {
+   "id": "tensor_tympani",
+   "name": "Trommelfellspanner",
+   "parent": "middle_ear",
+   "etymology": "Lateinisch tendere 'dehnen'",
+   "function": "Strafft die schwingende Membran beim Kauen; vom Nervus trigeminus versorgt.",
+   "images": [],
+   "en": "Tensor tympani muscle",
+   "synonyms": [
+    "Musculus tensor tympani"
+   ]
+  },
+  {
+   "id": "stapedius",
+   "name": "Steigbügelmuskel",
+   "parent": "middle_ear",
+   "etymology": "Lateinisch stapes 'Steigbügel'",
+   "function": "Dämpft laute Töne; vom Nervus facialis versorgt.",
+   "images": [],
+   "en": "Stapedius muscle",
+   "synonyms": [
+    "Musculus stapedius"
+   ]
+  },
+  {
+   "id": "auditory_tube",
+   "name": "Ohrtrompete",
+   "parent": "middle_ear",
+   "etymology": "Bartolomeo Eustachi, italienischer Anatom",
+   "function": "Verbindet den Raum hinter dem Trommelfell mit dem Rachen und gleicht beim Schlucken den Druck aus.",
+   "images": [],
+   "en": "Auditory tube (Eustachian tube)",
+   "synonyms": [
+    "Eustachische Röhre",
+    "Tuba auditiva"
+   ]
+  },
+  {
+   "id": "mastoid_cells",
+   "name": "Mastoidzellen",
+   "parent": "middle_ear",
+   "etymology": "Griechisch mastos 'Brust'",
+   "function": "Luftgefüllte Hohlräume im Knochen hinter der Ohrmuschel; Infektionen können sich dorthin ausbreiten.",
+   "images": [],
+   "en": "Mastoid air cells"
+  },
+  {
+   "id": "oval_window",
+   "name": "Ovales Fenster",
+   "parent": "middle_ear",
+   "etymology": "Lateinisch ovum 'Ei'",
+   "function": "Öffnung zum Innenohr, vom Steigbügel verschlossen.",
+   "images": [],
+   "en": "Oval window",
+   "synonyms": [
+    "Fenestra vestibuli"
+   ]
+  },
+  {
+   "id": "round_window",
+   "name": "Rundes Fenster",
+   "parent": "middle_ear",
+   "etymology": "Lateinisch rotundus 'rund'",
+   "function": "Elastische Membran, die nachgibt, wenn Flüssigkeit hineingedrückt wird.",
+   "images": [],
+   "en": "Round window",
+   "synonyms": [
+    "Fenestra cochleae"
+   ]
+  },
+  {
+   "id": "inner_ear",
+   "name": "Innenohr",
+   "parent": "ear",
+   "etymology": "Altenglisch innera 'innerer'",
+   "function": "Flüssigkeitsgefülltes Labyrinth im Felsenbein für Hören und Gleichgewicht.",
+   "images": [],
+   "en": "Inner ear",
+   "synonyms": [
+    "Auris interna"
+   ]
+  },
+  {
+   "id": "bony_labyrinth",
+   "name": "Knöchernes Labyrinth",
+   "parent": "inner_ear",
+   "etymology": "Griechisch labyrinthos 'Labyrinth'",
+   "function": "System von Hohlräumen im härtesten Knochen des Körpers.",
+   "images": [],
+   "en": "Bony labyrinth"
+  },
+  {
+   "id": "membranous_labyrinth",
+   "name": "Häutiges Labyrinth",
+   "parent": "inner_ear",
+   "etymology": "Lateinisch membrana 'dünne Haut'",
+   "function": "Geschlossenes Sacksystem, das in den Hohlräumen schwimmt.",
+   "images": [],
+   "en": "Membranous labyrinth"
+  },
+  {
+   "id": "perilymph",
+   "name": "Perilymphe",
+   "parent": "inner_ear",
+   "etymology": "Griechisch peri 'um herum' + lateinisch lympha 'klares Wasser'",
+   "function": "Natriumreiche Flüssigkeit zwischen Knochen und Sacksystem.",
+   "images": [],
+   "en": "Perilymph"
+  },
+  {
+   "id": "endolymph",
+   "name": "Endolymphe",
+   "parent": "inner_ear",
+   "etymology": "Griechisch endon 'innen' + lateinisch lympha 'klares Wasser'",
+   "function": "Kaliumreiche Flüssigkeit im Sacksystem; treibt die Haarzellen an.",
+   "images": [],
+   "en": "Endolymph"
+  },
+  {
+   "id": "cochlea",
+   "name": "Hörschnecke",
+   "parent": "inner_ear",
+   "etymology": "Griechisch kochlias 'Schnecke'",
+   "function": "Gewundener Kanal mit zweieinhalb Windungen, der Töne nach der Höhe sortiert.",
+   "images": [],
+   "en": "Cochlea",
+   "synonyms": [
+    "Cochlea"
+   ]
+  },
+  {
+   "id": "scala_vestibuli",
+   "name": "Scala vestibuli",
+   "parent": "cochlea",
+   "etymology": "Lateinisch scala 'Treppe'",
+   "function": "Oberer Kanal, der am Steigbügel beginnt und zur Spitze führt.",
+   "images": [],
+   "en": "Scala vestibuli",
+   "synonyms": [
+    "Vorhoftreppe"
+   ]
+  },
+  {
+   "id": "scala_tympani",
+   "name": "Scala tympani",
+   "parent": "cochlea",
+   "etymology": "Lateinisch scala 'Treppe'",
+   "function": "Unterer Kanal, der von der Spitze zum zweiten Fenster zurückführt.",
+   "images": [],
+   "en": "Scala tympani",
+   "synonyms": [
+    "Paukentreppe"
+   ]
+  },
+  {
+   "id": "scala_media",
+   "name": "Schneckengang (Scala media)",
+   "parent": "cochlea",
+   "etymology": "Lateinisch medius 'mittlerer'",
+   "function": "Mittlerer Kanal, mit kaliumreicher Flüssigkeit gefüllt.",
+   "images": [],
+   "en": "Cochlear duct (scala media)",
+   "synonyms": [
+    "Ductus cochlearis"
+   ]
+  },
+  {
+   "id": "helicotrema",
+   "name": "Helicotrema",
+   "parent": "cochlea",
+   "etymology": "Griechisch helix 'Spirale' + trema 'Loch'",
+   "function": "Kleine Öffnung an der Spitze, die oberen und unteren Kanal verbindet.",
+   "images": [],
+   "en": "Helicotrema",
+   "synonyms": [
+    "Schneckenloch"
+   ]
+  },
+  {
+   "id": "basilar_membrane",
+   "name": "Basilarmembran",
+   "parent": "cochlea",
+   "etymology": "Griechisch basis 'Fundament'",
+   "function": "Elastischer Streifen, an der Basis schmal und steif, an der Spitze breit und weich.",
+   "images": [],
+   "en": "Basilar membrane"
+  },
+  {
+   "id": "organ_of_corti",
+   "name": "Corti-Organ",
+   "parent": "cochlea",
+   "etymology": "Alfonso Corti, italienischer Anatom",
+   "function": "Streifen aus Sinnes- und Stützzellen, der Schwingung in Signale verwandelt.",
+   "images": [],
+   "en": "Organ of Corti",
+   "synonyms": [
+    "Organum spirale"
+   ]
+  },
+  {
+   "id": "inner_hair_cells",
+   "name": "Innere Haarzellen",
+   "parent": "cochlea",
+   "etymology": "Altenglisch haer 'Haar'",
+   "function": "Etwa 3.500 Zellen in einer Reihe, die die Schallnachricht ans Gehirn senden.",
+   "images": [],
+   "en": "Inner hair cells"
+  },
+  {
+   "id": "outer_hair_cells",
+   "name": "Äußere Haarzellen",
+   "parent": "cochlea",
+   "etymology": "Altenglisch haer 'Haar'",
+   "function": "Etwa 12.000 Zellen in drei Reihen, die leise Töne durch Bewegung verstärken.",
+   "images": [],
+   "en": "Outer hair cells"
+  },
+  {
+   "id": "tectorial_membrane",
+   "name": "Tektorialmembran",
+   "parent": "cochlea",
+   "etymology": "Lateinisch tectum 'Dach'",
+   "function": "Gallertige Decke, an der die Sinneshärchen gebogen werden.",
+   "images": [],
+   "en": "Tectorial membrane"
+  },
+  {
+   "id": "stria_vascularis",
+   "name": "Stria vascularis",
+   "parent": "cochlea",
+   "etymology": "Lateinisch stria 'Furche' + vasculum 'kleines Gefäß'",
+   "function": "Gefäßreiche Seitenwand, die Kalium in die Flüssigkeit pumpt.",
+   "images": [],
+   "en": "Stria vascularis"
+  },
+  {
+   "id": "spiral_ganglion_ear",
+   "name": "Ganglion spirale",
+   "parent": "cochlea",
+   "etymology": "Griechisch speira 'Windung' + ganglion 'Knoten'",
+   "function": "Zellkörper der ersten Hörnervenzellen in der Achse der Schnecke.",
+   "images": [],
+   "en": "Spiral ganglion",
+   "synonyms": [
+    "Spiralganglion"
+   ]
+  },
+  {
+   "id": "vestibule_ear",
+   "name": "Vorhof des Innenohrs",
+   "parent": "inner_ear",
+   "etymology": "Lateinisch vestibulum 'Vorhof'",
+   "function": "Zentraler Raum mit den beiden Säckchen, die die Schwerkraft fühlen.",
+   "images": [],
+   "en": "Vestibule of the inner ear",
+   "synonyms": [
+    "Vestibulum"
+   ]
+  },
+  {
+   "id": "utricle",
+   "name": "Utriculus",
+   "parent": "vestibule_ear",
+   "etymology": "Lateinisch utriculus 'kleine Lederflasche'",
+   "function": "Säckchen, dessen liegendes Sinnesfeld Neigen und Vorwärtsbewegung meldet.",
+   "images": [],
+   "en": "Utricle"
+  },
+  {
+   "id": "saccule",
+   "name": "Sacculus",
+   "parent": "vestibule_ear",
+   "etymology": "Lateinisch sacculus 'Täschchen'",
+   "function": "Säckchen, dessen aufrechtes Sinnesfeld Auf- und Abwärtsbewegung meldet.",
+   "images": [],
+   "en": "Saccule"
+  },
+  {
+   "id": "macula_otolith",
+   "name": "Maculae der Otolithenorgane",
+   "parent": "vestibule_ear",
+   "etymology": "Lateinisch macula 'Fleck'",
+   "function": "Sinnesfelder mit Haarzellen unter einem mit Kristallen beschwerten Gel.",
+   "images": [],
+   "en": "Maculae of the otolith organs"
+  },
+  {
+   "id": "otoliths",
+   "name": "Otolithen",
+   "parent": "vestibule_ear",
+   "etymology": "Griechisch ous 'Ohr' + lithos 'Stein'",
+   "function": "Kalziumkarbonatkristalle, deren Trägheit die Sinneshärchen biegt.",
+   "images": [],
+   "en": "Otoliths",
+   "synonyms": [
+    "Otokonien",
+    "Ohrsteinchen"
+   ]
+  },
+  {
+   "id": "semicircular_canals",
+   "name": "Bogengänge",
+   "parent": "inner_ear",
+   "etymology": "Lateinisch semi- 'halb' + circulus 'Kreis'",
+   "function": "Drei rechtwinklig stehende Ringe, die Drehungen des Kopfes fühlen.",
+   "images": [],
+   "en": "Semicircular canals",
+   "synonyms": [
+    "Canales semicirculares"
+   ]
+  },
+  {
+   "id": "ampulla_ear",
+   "name": "Ampullen der Bogengänge",
+   "parent": "semicircular_canals",
+   "etymology": "Lateinisch ampulla 'Fläschchen'",
+   "function": "Erweiterte Enden, die die Drehfühler enthalten.",
+   "images": [],
+   "en": "Ampullae of the canals"
+  },
+  {
+   "id": "crista_ampullaris",
+   "name": "Crista ampullaris",
+   "parent": "semicircular_canals",
+   "etymology": "Lateinisch crista 'Kamm'",
+   "function": "Leiste mit Haarzellen quer durch das erweiterte Ende.",
+   "images": [],
+   "en": "Crista ampullaris"
+  },
+  {
+   "id": "cupula",
+   "name": "Cupula",
+   "parent": "semicircular_canals",
+   "etymology": "Lateinisch cupula 'Fässchen'",
+   "function": "Gelklappe, die von strömender Flüssigkeit ausgelenkt wird.",
+   "images": [],
+   "en": "Cupula"
+  },
+  {
+   "id": "vestibular_hair_cells",
+   "name": "Haarzellen des Gleichgewichtsorgans",
+   "parent": "inner_ear",
+   "etymology": "Lateinisch vestibulum 'Vorhof'",
+   "function": "Sinneszellen, deren Bündel ein langes Kinozilium als Zeiger hat.",
+   "images": [],
+   "en": "Vestibular hair cells"
+  },
+  {
+   "id": "vestibulocochlear_nerve",
+   "name": "Nervus vestibulocochlearis (VIII)",
+   "parent": "ear",
+   "etymology": "Lateinisch vestibulum 'Vorhof' + griechisch kochlias 'Schnecke'",
+   "function": "Achter Hirnnerv; läuft durch den inneren Gehörgang zum Hirnstamm.",
+   "images": [],
+   "en": "Vestibulocochlear nerve",
+   "synonyms": [
+    "Hör- und Gleichgewichtsnerv"
+   ]
+  },
+  {
+   "id": "sound",
+   "name": "Schall",
+   "parent": "hearing",
+   "etymology": "Lateinisch sonus 'Klang'",
+   "function": "Druckwellen in der Luft; die Frequenz gibt die Tonhöhe, die Amplitude die Lautstärke.",
+   "images": [],
+   "en": "Sound"
+  },
+  {
+   "id": "frequency_pitch",
+   "name": "Frequenz und Tonhöhe",
+   "parent": "sound",
+   "etymology": "Lateinisch frequens 'gedrängt'",
+   "function": "Zahl der Schwingungen pro Sekunde in Hertz; Sprache liegt zwischen 250 und 4.000.",
+   "images": [],
+   "en": "Frequency and pitch"
+  },
+  {
+   "id": "decibel",
+   "name": "Dezibelskala",
+   "parent": "sound",
+   "etymology": "Lateinisch decem 'zehn' + Alexander Graham Bell",
+   "function": "Logarithmisches Maß der Lautstärke; Schaden beginnt bei langer Belastung etwa ab 85.",
+   "images": [],
+   "en": "Decibel scale"
+  },
+  {
+   "id": "impedance_matching",
+   "name": "Impedanzanpassung",
+   "parent": "hearing",
+   "etymology": "Lateinisch impedire 'hindern'",
+   "function": "Großes Trommelfell und kleine Fußplatte erhöhen den Druck etwa zwanzigfach.",
+   "images": [],
+   "en": "Impedance matching"
+  },
+  {
+   "id": "stapedius_reflex",
+   "name": "Stapediusreflex",
+   "parent": "hearing",
+   "etymology": "Lateinisch reflectere 'zurückbiegen'",
+   "function": "Lauter Lärm versteift nach etwa einer Zehntelsekunde die Gehörknöchelchen beider Seiten.",
+   "images": [],
+   "en": "Acoustic (stapedius) reflex"
+  },
+  {
+   "id": "travelling_wave",
+   "name": "Wanderwelle",
+   "parent": "hearing",
+   "etymology": "Altfranzösisch travailler 'Mühe, Reise'",
+   "function": "Schwingung, die am elastischen Streifen entlangläuft und am Ort ihrer Tonhöhe gipfelt.",
+   "images": [],
+   "en": "Travelling wave"
+  },
+  {
+   "id": "tonotopy",
+   "name": "Tonotopie",
+   "parent": "hearing",
+   "etymology": "Griechisch tonos 'Ton' + topos 'Ort'",
+   "function": "Ordnung nach Tonhöhe: hohe Töne an der Basis, tiefe an der Spitze, bis ins Gehirn beibehalten.",
+   "images": [],
+   "en": "Tonotopy"
+  },
+  {
+   "id": "stereocilia_deflection",
+   "name": "Auslenkung der Stereozilien",
+   "parent": "hearing",
+   "etymology": "Griechisch stereos 'fest' + lateinisch cilium 'Wimper'",
+   "function": "Biegen des Härchenbündels, das feine Verbindungsfäden spannt.",
+   "images": [],
+   "en": "Deflection of the stereocilia"
+  },
+  {
+   "id": "tip_links",
+   "name": "Tip Links",
+   "parent": "hearing",
+   "etymology": "Altnordisch hlekkr 'Kettenglied'",
+   "function": "Proteinfäden zwischen benachbarten Härchen, die Ionenkanäle aufziehen.",
+   "images": [],
+   "en": "Tip links",
+   "synonyms": [
+    "Spitzenverbindungen"
+   ]
+  },
+  {
+   "id": "hair_cell_transduction",
+   "name": "Signalwandlung in der Haarzelle",
+   "parent": "hearing",
+   "etymology": "Lateinisch transducere 'hinüberführen'",
+   "function": "Kalium strömt ein, Kalzium folgt, und Glutamat wird freigesetzt.",
+   "images": [],
+   "en": "Transduction in the hair cell"
+  },
+  {
+   "id": "cochlear_amplifier",
+   "name": "Cochleärer Verstärker",
+   "parent": "hearing",
+   "etymology": "Lateinisch amplificare 'vergrößern'",
+   "function": "Längenänderungen von Sinneszellen, die leise Töne bis zu hundertfach anheben.",
+   "images": [],
+   "en": "Cochlear amplifier"
+  },
+  {
+   "id": "otoacoustic_emissions",
+   "name": "Otoakustische Emissionen",
+   "parent": "hearing",
+   "etymology": "Griechisch ous 'Ohr' + akouein 'hören'",
+   "function": "Schwache Töne, die das Ohr selbst erzeugt; zum Testen von Neugeborenen genutzt.",
+   "images": [],
+   "en": "Otoacoustic emissions",
+   "synonyms": [
+    "OAE"
+   ]
+  },
+  {
+   "id": "auditory_pathway",
+   "name": "Hörbahn",
+   "parent": "hearing",
+   "etymology": "Lateinisch audire 'hören'",
+   "function": "Weg von der Schnecke zum Schläfenlappen mit mehreren Schaltstellen.",
+   "images": [],
+   "en": "Auditory pathway"
+  },
+  {
+   "id": "cochlear_nerve",
+   "name": "Nervus cochlearis",
+   "parent": "auditory_pathway",
+   "etymology": "Griechisch kochlias 'Schnecke'",
+   "function": "Etwa 30.000 Fasern von den Sinneszellen zum Hirnstamm.",
+   "images": [],
+   "en": "Cochlear nerve",
+   "synonyms": [
+    "Hörnerv"
+   ]
+  },
+  {
+   "id": "cochlear_nuclei",
+   "name": "Kochleariskerne",
+   "parent": "auditory_pathway",
+   "etymology": "Lateinisch nucleus 'Kern'",
+   "function": "Erste Schaltstelle im Hirnstamm, noch für jede Seite getrennt.",
+   "images": [],
+   "en": "Cochlear nuclei"
+  },
+  {
+   "id": "superior_olive",
+   "name": "Oberer Olivenkomplex",
+   "parent": "auditory_pathway",
+   "etymology": "Lateinisch oliva 'Olive'",
+   "function": "Erste Station im Hirnstamm, die beide Ohren vergleicht.",
+   "images": [],
+   "en": "Superior olivary complex"
+  },
+  {
+   "id": "inferior_colliculus",
+   "name": "Colliculus inferior",
+   "parent": "auditory_pathway",
+   "etymology": "Lateinisch colliculus 'kleiner Hügel'",
+   "function": "Sammelstelle im Mittelhirn und Zentrum für das Hinwenden zu Geräuschen.",
+   "images": [],
+   "en": "Inferior colliculus",
+   "synonyms": [
+    "unterer Hügel"
+   ]
+  },
+  {
+   "id": "medial_geniculate",
+   "name": "Corpus geniculatum mediale",
+   "parent": "auditory_pathway",
+   "etymology": "Lateinisch geniculatus 'knieförmig gebogen'",
+   "function": "Schaltstelle für Schall im Thalamus, letzter Halt vor der Rinde.",
+   "images": [],
+   "en": "Medial geniculate body",
+   "synonyms": [
+    "CGM",
+    "mittlerer Kniehöcker"
+   ]
+  },
+  {
+   "id": "auditory_cortex",
+   "name": "Primärer auditorischer Kortex",
+   "parent": "auditory_pathway",
+   "etymology": "Lateinisch cortex 'Rinde'",
+   "function": "Gebiet im oberen Schläfenlappen, in dem Töne bewusst werden.",
+   "images": [],
+   "en": "Primary auditory cortex",
+   "synonyms": [
+    "Hörrinde"
+   ]
+  },
+  {
+   "id": "wernicke_area",
+   "name": "Wernicke-Areal",
+   "parent": "auditory_pathway",
+   "etymology": "Carl Wernicke, deutscher Neurologe",
+   "function": "Bereich, meist links, der Sprache versteht.",
+   "images": [],
+   "en": "Wernicke area"
+  },
+  {
+   "id": "sound_localisation",
+   "name": "Richtungshören",
+   "parent": "hearing",
+   "etymology": "Lateinisch locus 'Ort'",
+   "function": "Nutzt Unterschiede in Ankunftszeit und Lautstärke zwischen beiden Seiten.",
+   "images": [],
+   "en": "Sound localisation"
+  },
+  {
+   "id": "bone_conduction",
+   "name": "Knochenleitung",
+   "parent": "hearing",
+   "etymology": "Lateinisch conducere 'zusammenführen'",
+   "function": "Schwingung des Schädels erreicht die Schnecke direkt; Grundlage der Stimmgabeltests.",
+   "images": [],
+   "en": "Bone conduction"
+  },
+  {
+   "id": "linear_acceleration",
+   "name": "Messen der Linearbeschleunigung",
+   "parent": "balance",
+   "etymology": "Lateinisch accelerare 'beschleunigen'",
+   "function": "Schwere Kristalle bleiben zurück und verschieben das Gel über den Sinneshärchen.",
+   "images": [],
+   "en": "Sensing of linear acceleration"
+  },
+  {
+   "id": "angular_acceleration",
+   "name": "Messen der Drehung",
+   "parent": "balance",
+   "etymology": "Lateinisch rotare 'drehen'",
+   "function": "Flüssigkeit bleibt beim Kopfdrehen zurück und biegt die Gelklappe.",
+   "images": [],
+   "en": "Sensing of rotation"
+  },
+  {
+   "id": "vestibular_pathway",
+   "name": "Gleichgewichtsbahn",
+   "parent": "balance",
+   "etymology": "Lateinisch vestibulum 'Vorhof'",
+   "function": "Weg vom Labyrinth zu Augenmuskeln, Rückenmark und Kleinhirn.",
+   "images": [],
+   "en": "Vestibular pathway",
+   "synonyms": [
+    "vestibuläre Bahn"
+   ]
+  },
+  {
+   "id": "vestibular_nerve",
+   "name": "Nervus vestibularis",
+   "parent": "vestibular_pathway",
+   "etymology": "Lateinisch nervus 'Sehne, Nerv'",
+   "function": "Fasern, die Lage- und Drehsignale tragen, selbst in Ruhe aktiv.",
+   "images": [],
+   "en": "Vestibular nerve",
+   "synonyms": [
+    "Gleichgewichtsnerv"
+   ]
+  },
+  {
+   "id": "vestibular_nuclei",
+   "name": "Vestibulariskerne",
+   "parent": "vestibular_pathway",
+   "etymology": "Lateinisch nucleus 'Kern'",
+   "function": "Vier Schaltstellen im Hirnstamm, die Signale von Ohr, Auge und Muskeln verbinden.",
+   "images": [],
+   "en": "Vestibular nuclei"
+  },
+  {
+   "id": "vestibulospinal_tracts",
+   "name": "Vestibulospinale Bahnen",
+   "parent": "vestibular_pathway",
+   "etymology": "Lateinisch spina 'Dorn, Rückgrat'",
+   "function": "Fasern, die die Streckmuskeln gegen das Fallen anspannen.",
+   "images": [],
+   "en": "Vestibulospinal tracts"
+  },
+  {
+   "id": "vestibulo_ocular_reflex",
+   "name": "Vestibulookulärer Reflex",
+   "parent": "balance",
+   "etymology": "Lateinisch oculus 'Auge'",
+   "function": "Bewegt die Augen gegen die Kopfdrehung, damit das Bild stillsteht.",
+   "images": [],
+   "en": "Vestibulo-ocular reflex"
+  },
+  {
+   "id": "nystagmus",
+   "name": "Nystagmus",
+   "parent": "balance",
+   "etymology": "Griechisch nystagmos 'nickend'",
+   "function": "Langsames Driften und schnelles Zurückspringen der Augen; beim Drehen normal, sonst ein Krankheitszeichen.",
+   "images": [],
+   "en": "Nystagmus"
+  },
+  {
+   "id": "proprioception",
+   "name": "Lagesinn",
+   "parent": "balance",
+   "etymology": "Lateinisch proprius 'eigen' + capere 'nehmen'",
+   "function": "Gefühl für die Stellung der Gliedmaßen aus Muskeln, Sehnen und Gelenken.",
+   "images": [],
+   "en": "Proprioception",
+   "synonyms": [
+    "Propriozeption",
+    "Tiefensensibilität"
+   ]
+  },
+  {
+   "id": "muscle_spindle",
+   "name": "Muskelspindel",
+   "parent": "proprioception",
+   "etymology": "Altenglisch spinel 'Spinnrocken'",
+   "function": "Meldet Länge und Dehnungstempo eines Muskels.",
+   "images": [],
+   "en": "Muscle spindle"
+  },
+  {
+   "id": "golgi_tendon_organ",
+   "name": "Golgi-Sehnenorgan",
+   "parent": "proprioception",
+   "etymology": "Camillo Golgi, italienischer Arzt",
+   "function": "Meldet die Spannung eines Muskels am Übergang zur Sehne.",
+   "images": [],
+   "en": "Golgi tendon organ"
+  },
+  {
+   "id": "motion_sickness",
+   "name": "Reisekrankheit",
+   "parent": "balance",
+   "etymology": "Lateinisch motio 'Bewegung'",
+   "function": "Übelkeit, wenn sich Signale von Ohr und Auge widersprechen.",
+   "images": [],
+   "en": "Motion sickness",
+   "synonyms": [
+    "Kinetose"
+   ]
+  },
+  {
+   "id": "olfactory_mucosa",
+   "name": "Riechschleimhaut",
+   "parent": "smell",
+   "etymology": "Lateinisch olfacere 'riechen'",
+   "function": "Gelbliches Feld von etwa 5 Quadratzentimetern im Dach jeder Nasenhöhle.",
+   "images": [],
+   "en": "Olfactory mucosa",
+   "synonyms": [
+    "Regio olfactoria"
+   ]
+  },
+  {
+   "id": "olfactory_neurons",
+   "name": "Riechzellen",
+   "parent": "olfactory_mucosa",
+   "etymology": "Lateinisch olfacere 'riechen' + griechisch neuron 'Nerv'",
+   "function": "Echte Nervenzellen in Kontakt mit der Luft; etwa alle ein bis zwei Monate ersetzt.",
+   "images": [],
+   "en": "Olfactory sensory neurons",
+   "synonyms": [
+    "olfaktorische Sinneszellen"
+   ]
+  },
+  {
+   "id": "olfactory_cilia",
+   "name": "Riechhärchen",
+   "parent": "olfactory_mucosa",
+   "etymology": "Lateinisch cilium 'Wimper'",
+   "function": "Feine Härchen im Schleim, die die Andockstellen für Düfte tragen.",
+   "images": [],
+   "en": "Olfactory cilia",
+   "synonyms": [
+    "olfaktorische Zilien"
+   ]
+  },
+  {
+   "id": "olfactory_supporting_cells",
+   "name": "Stützzellen der Riechschleimhaut",
+   "parent": "olfactory_mucosa",
+   "etymology": "Lateinisch supportare 'hinauftragen'",
+   "function": "Hohe Zellen, die die Nervenzellen ernähren und Fremdstoffe abbauen.",
+   "images": [],
+   "en": "Olfactory supporting cells"
+  },
+  {
+   "id": "olfactory_basal_cells",
+   "name": "Basalzellen der Riechschleimhaut",
+   "parent": "olfactory_mucosa",
+   "etymology": "Griechisch basis 'Fundament'",
+   "function": "Stammzellen, die lebenslang neue duftempfindliche Nervenzellen liefern.",
+   "images": [],
+   "en": "Olfactory basal cells"
+  },
+  {
+   "id": "bowman_glands",
+   "name": "Bowman-Drüsen",
+   "parent": "olfactory_mucosa",
+   "etymology": "William Bowman, englischer Anatom",
+   "function": "Bilden den wässrigen Schleim, in dem sich Düfte lösen und weggespült werden.",
+   "images": [],
+   "en": "Olfactory glands (Bowman glands)",
+   "synonyms": [
+    "Glandulae olfactoriae"
+   ]
+  },
+  {
+   "id": "odorant_receptors",
+   "name": "Duftrezeptoren",
+   "parent": "smell",
+   "etymology": "Lateinisch odor 'Duft' + recipere 'empfangen'",
+   "function": "Etwa 400 Typen von G-Protein-gekoppelten Proteinen; jede Nervenzelle bildet nur einen.",
+   "images": [],
+   "en": "Odorant receptors",
+   "synonyms": [
+    "Geruchsrezeptoren"
+   ]
+  },
+  {
+   "id": "olfactory_transduction",
+   "name": "Signalwandlung beim Riechen",
+   "parent": "smell",
+   "etymology": "Lateinisch transducere 'hinüberführen'",
+   "function": "Ein Duft erhöht zyklisches AMP, Kanäle öffnen sich, und die Zelle feuert.",
+   "images": [],
+   "en": "Olfactory transduction"
+  },
+  {
+   "id": "cribriform_plate",
+   "name": "Siebplatte",
+   "parent": "smell",
+   "etymology": "Lateinisch cribrum 'Sieb'",
+   "function": "Durchlöcherter Knochen, durch den die Nervenfäden in den Schädel treten.",
+   "images": [],
+   "en": "Cribriform plate",
+   "synonyms": [
+    "Lamina cribrosa"
+   ]
+  },
+  {
+   "id": "olfactory_nerve",
+   "name": "Riechnerv",
+   "parent": "smell",
+   "etymology": "Lateinisch nervus 'Sehne, Nerv'",
+   "function": "Erster Hirnnerv, aus etwa 20 feinen Bündeln.",
+   "images": [],
+   "en": "Olfactory nerve",
+   "synonyms": [
+    "Nervus olfactorius (I)"
+   ]
+  },
+  {
+   "id": "olfactory_bulb",
+   "name": "Riechkolben",
+   "parent": "smell",
+   "etymology": "Griechisch bolbos 'Zwiebel'",
+   "function": "Erste Schaltstelle an der Unterseite des Stirnlappens.",
+   "images": [],
+   "en": "Olfactory bulb",
+   "synonyms": [
+    "Bulbus olfactorius"
+   ]
+  },
+  {
+   "id": "olfactory_glomeruli",
+   "name": "Glomeruli des Riechkolbens",
+   "parent": "olfactory_bulb",
+   "etymology": "Lateinisch glomus 'Knäuel'",
+   "function": "Knäuel, in denen sich alle Fasern mit demselben Andockprotein treffen.",
+   "images": [],
+   "en": "Olfactory glomeruli"
+  },
+  {
+   "id": "mitral_cells",
+   "name": "Mitralzellen",
+   "parent": "olfactory_bulb",
+   "etymology": "Griechisch mitra 'Kopfbinde, Bischofsmütze'",
+   "function": "Ausgangszellen, die das Duftmuster ans Gehirn senden.",
+   "images": [],
+   "en": "Mitral cells"
+  },
+  {
+   "id": "olfactory_tract",
+   "name": "Riechstrang",
+   "parent": "smell",
+   "etymology": "Lateinisch tractus 'Herausziehen'",
+   "function": "Faserbündel, das die Großhirnrinde erreicht, ohne zuerst den Thalamus zu durchlaufen.",
+   "images": [],
+   "en": "Olfactory tract",
+   "synonyms": [
+    "Tractus olfactorius"
+   ]
+  },
+  {
+   "id": "olfactory_cortex",
+   "name": "Riechrinde",
+   "parent": "smell",
+   "etymology": "Lateinisch cortex 'Rinde'",
+   "function": "Gebiete am inneren Schläfenlappen, in denen Düfte erkannt werden.",
+   "images": [],
+   "en": "Olfactory cortex"
+  },
+  {
+   "id": "scent_memory",
+   "name": "Duft, Gefühl und Gedächtnis",
+   "parent": "smell",
+   "etymology": "Lateinisch memoria 'Gedächtnis'",
+   "function": "Direkte Verbindungen zu Amygdala und Hippocampus lassen Gerüche alte Erlebnisse wachrufen.",
+   "images": [],
+   "en": "Scent, emotion and memory"
+  },
+  {
+   "id": "retronasal_smell",
+   "name": "Retronasales Riechen",
+   "parent": "smell",
+   "etymology": "Lateinisch retro 'hinter' + nasus 'Nase'",
+   "function": "Aroma, das beim Essen aus dem Rachen aufsteigt; macht den Großteil des Gesamteindrucks aus.",
+   "images": [],
+   "en": "Retronasal smell"
+  },
+  {
+   "id": "tongue_papillae",
+   "name": "Zungenpapillen",
+   "parent": "taste",
+   "etymology": "Lateinisch papilla 'Brustwarze'",
+   "function": "Kleine Erhebungen, die eine raue Oberfläche geben und meist Sinneszellen tragen.",
+   "images": [],
+   "en": "Papillae of the tongue"
+  },
+  {
+   "id": "fungiform_papillae",
+   "name": "Pilzpapillen",
+   "parent": "tongue_papillae",
+   "etymology": "Lateinisch fungus 'Pilz'",
+   "function": "Rote Punkte, vor allem an der Spitze, mit je einigen Sinnesknospen.",
+   "images": [],
+   "en": "Fungiform papillae",
+   "synonyms": [
+    "Papillae fungiformes"
+   ]
+  },
+  {
+   "id": "foliate_papillae",
+   "name": "Blätterpapillen",
+   "parent": "tongue_papillae",
+   "etymology": "Lateinisch folium 'Blatt'",
+   "function": "Falten am hinteren Zungenrand, bei Kindern gut entwickelt.",
+   "images": [],
+   "en": "Foliate papillae",
+   "synonyms": [
+    "Papillae foliatae"
+   ]
+  },
+  {
+   "id": "circumvallate_papillae",
+   "name": "Wallpapillen",
+   "parent": "tongue_papillae",
+   "etymology": "Lateinisch circum 'um herum' + vallum 'Wall'",
+   "function": "Etwa acht bis zwölf große in V-Form hinten, von einem Graben umgeben.",
+   "images": [],
+   "en": "Circumvallate papillae",
+   "synonyms": [
+    "Papillae vallatae"
+   ]
+  },
+  {
+   "id": "filiform_papillae",
+   "name": "Fadenpapillen",
+   "parent": "tongue_papillae",
+   "etymology": "Lateinisch filum 'Faden'",
+   "function": "Am zahlreichsten, rau und verhornt; fühlen und greifen, schmecken aber nicht.",
+   "images": [],
+   "en": "Filiform papillae",
+   "synonyms": [
+    "Papillae filiformes"
+   ]
+  },
+  {
+   "id": "taste_buds",
+   "name": "Geschmacksknospen",
+   "parent": "taste",
+   "etymology": "Mittelenglisch budde 'Knospe'",
+   "function": "Etwa 5.000 zwiebelförmige Gruppen aus 50 bis 100 Zellen, alle zehn Tage erneuert.",
+   "images": [],
+   "en": "Taste buds"
+  },
+  {
+   "id": "taste_receptor_cells",
+   "name": "Geschmackszellen",
+   "parent": "taste_buds",
+   "etymology": "Lateinisch recipere 'empfangen'",
+   "function": "Epithelzellen mit feinen Härchen an der Pore, die gelöste Stoffe erkennen.",
+   "images": [],
+   "en": "Taste receptor cells"
+  },
+  {
+   "id": "taste_pore",
+   "name": "Geschmackspore",
+   "parent": "taste_buds",
+   "etymology": "Griechisch poros 'Durchgang'",
+   "function": "Öffnung, durch die Speichel mit Nahrungsstoffen eintritt.",
+   "images": [],
+   "en": "Taste pore"
+  },
+  {
+   "id": "von_ebner_glands",
+   "name": "Von-Ebner-Drüsen",
+   "parent": "taste_buds",
+   "etymology": "Victor von Ebner, österreichischer Histologe",
+   "function": "Spülen die Gräben hinten auf der Zunge, damit neue Stoffe geschmeckt werden können.",
+   "images": [],
+   "en": "Von Ebner glands"
+  },
+  {
+   "id": "basic_tastes",
+   "name": "Grundqualitäten des Geschmacks",
+   "parent": "taste",
+   "etymology": "Lateinisch qualitas 'Natur'",
+   "function": "Fünf Arten, die Energie, Eiweiß, Mineralien, Säure oder Gift anzeigen.",
+   "images": [],
+   "en": "Basic taste qualities"
+  },
+  {
+   "id": "sweet_taste",
+   "name": "Süß",
+   "parent": "basic_tastes",
+   "etymology": "Altenglisch swete 'süß'",
+   "function": "Meldet Zucker über ein G-Protein-gekoppeltes Rezeptorpaar.",
+   "images": [],
+   "en": "Sweet"
+  },
+  {
+   "id": "umami",
+   "name": "Umami",
+   "parent": "basic_tastes",
+   "etymology": "Japanisch umami 'herzhafter Wohlgeschmack'",
+   "function": "Meldet Glutamat, ein Zeichen für Eiweiß in Brühe, Käse und Tomaten.",
+   "images": [],
+   "en": "Umami",
+   "synonyms": [
+    "herzhaft"
+   ]
+  },
+  {
+   "id": "bitter_taste",
+   "name": "Bitter",
+   "parent": "basic_tastes",
+   "etymology": "Altenglisch biter 'beißend'",
+   "function": "Warnt vor Giften; etwa 25 Rezeptortypen und eine sehr niedrige Schwelle.",
+   "images": [],
+   "en": "Bitter"
+  },
+  {
+   "id": "salty_taste",
+   "name": "Salzig",
+   "parent": "basic_tastes",
+   "etymology": "Altenglisch sealt 'Salz'",
+   "function": "Meldet Natrium, das direkt durch Kanäle eintritt.",
+   "images": [],
+   "en": "Salty"
+  },
+  {
+   "id": "sour_taste",
+   "name": "Sauer",
+   "parent": "basic_tastes",
+   "etymology": "Altenglisch sur 'sauer'",
+   "function": "Meldet Säure über Wasserstoffionen; warnt vor unreifer oder verdorbener Nahrung.",
+   "images": [],
+   "en": "Sour"
+  },
+  {
+   "id": "taste_pathway",
+   "name": "Geschmacksbahn",
+   "parent": "taste",
+   "etymology": "Altenglisch paeth 'Pfad'",
+   "function": "Weg über drei Hirnnerven zur Insel.",
+   "images": [],
+   "en": "Taste pathway"
+  },
+  {
+   "id": "chorda_tympani",
+   "name": "Chorda tympani",
+   "parent": "taste_pathway",
+   "etymology": "Griechisch chorde 'Schnur' + tympanon 'Trommel'",
+   "function": "Ast des Nervus facialis für die vorderen zwei Drittel der Zunge; durchquert das Mittelohr.",
+   "images": [],
+   "en": "Chorda tympani",
+   "synonyms": [
+    "Paukensaite"
+   ]
+  },
+  {
+   "id": "glossopharyngeal_taste",
+   "name": "Geschmacksfasern des Nervus glossopharyngeus",
+   "parent": "taste_pathway",
+   "etymology": "Griechisch glossa 'Zunge' + pharynx 'Kehle'",
+   "function": "Versorgen das hintere Drittel samt den großen Gräben.",
+   "images": [],
+   "en": "Taste fibres of the glossopharyngeal nerve"
+  },
+  {
+   "id": "vagus_taste",
+   "name": "Geschmacksfasern des Nervus vagus",
+   "parent": "taste_pathway",
+   "etymology": "Lateinisch vagus 'wandernd'",
+   "function": "Versorgen Kehldeckel und oberen Rachen, auch beim Säugling.",
+   "images": [],
+   "en": "Taste fibres of the vagus nerve"
+  },
+  {
+   "id": "solitary_nucleus",
+   "name": "Nucleus tractus solitarii",
+   "parent": "taste_pathway",
+   "etymology": "Lateinisch solitarius 'allein'",
+   "function": "Erste Schaltstelle im verlängerten Mark; löst auch Speichel- und Würgereflex aus.",
+   "images": [],
+   "en": "Nucleus of the solitary tract",
+   "synonyms": [
+    "Solitariuskern"
+   ]
+  },
+  {
+   "id": "vpm_thalamus",
+   "name": "Nucleus ventralis posteromedialis des Thalamus",
+   "parent": "taste_pathway",
+   "etymology": "Griechisch thalamos 'Kammer'",
+   "function": "Schaltstelle für Berührungs- und Geschmackssignale aus Zunge und Gesicht.",
+   "images": [],
+   "en": "Ventral posteromedial nucleus of the thalamus",
+   "synonyms": [
+    "VPM"
+   ]
+  },
+  {
+   "id": "gustatory_cortex",
+   "name": "Geschmacksrinde",
+   "parent": "taste_pathway",
+   "etymology": "Lateinisch gustare 'schmecken'",
+   "function": "Gebiet in Insel und frontalem Operculum, in dem die Qualität bewusst wird.",
+   "images": [],
+   "en": "Gustatory cortex",
+   "synonyms": [
+    "gustatorischer Kortex"
+   ]
+  },
+  {
+   "id": "flavour",
+   "name": "Aroma (Gesamteindruck)",
+   "parent": "taste",
+   "etymology": "Lateinisch flare 'blasen'",
+   "function": "Verbindet Geschmack, Geruch, Textur, Temperatur und Schärfe.",
+   "images": [],
+   "en": "Flavour",
+   "synonyms": [
+    "Flavour"
+   ]
+  },
+  {
+   "id": "inflammatory_skin",
+   "name": "Entzündliche Hautkrankheiten",
+   "parent": "skin_disorders",
+   "etymology": "Lateinisch inflammare 'anzünden'",
+   "function": "Fehlgeleitete Immunreaktionen mit Rötung, Schuppung oder Juckreiz.",
+   "images": [],
+   "en": "Inflammatory skin diseases"
+  },
+  {
+   "id": "atopic_dermatitis",
+   "name": "Neurodermitis",
+   "parent": "inflammatory_skin",
+   "etymology": "Griechisch atopos 'fehl am Ort'",
+   "function": "Juckendes Ekzem mit undichter Barriere, oft im Säuglingsalter beginnend.",
+   "images": [],
+   "en": "Atopic dermatitis",
+   "synonyms": [
+    "atopische Dermatitis"
+   ]
+  },
+  {
+   "id": "contact_dermatitis",
+   "name": "Kontaktdermatitis",
+   "parent": "inflammatory_skin",
+   "etymology": "Lateinisch contingere 'berühren'",
+   "function": "Ekzem dort, wo ein Stoff wie Nickel die Oberfläche berührt hat.",
+   "images": [],
+   "en": "Contact dermatitis",
+   "synonyms": [
+    "Kontaktekzem"
+   ]
+  },
+  {
+   "id": "psoriasis",
+   "name": "Schuppenflechte",
+   "parent": "inflammatory_skin",
+   "etymology": "Griechisch psora 'Jucken'",
+   "function": "Silbrige Auflagerungen auf roten Flecken, weil Zellen in Tagen statt Wochen erneuert werden.",
+   "images": [],
+   "en": "Psoriasis",
+   "synonyms": [
+    "Psoriasis"
+   ]
+  },
+  {
+   "id": "urticaria",
+   "name": "Nesselsucht",
+   "parent": "inflammatory_skin",
+   "etymology": "Lateinisch urtica 'Nessel'",
+   "function": "Flüchtige juckende Quaddeln durch Histamin.",
+   "images": [],
+   "en": "Urticaria (hives)",
+   "synonyms": [
+    "Urtikaria"
+   ]
+  },
+  {
+   "id": "acne",
+   "name": "Akne",
+   "parent": "inflammatory_skin",
+   "etymology": "Vielleicht von griechisch akme 'Gipfel'",
+   "function": "Verstopfte und entzündete Talgdrüsen, vor allem in der Pubertät unter Androgenen.",
+   "images": [],
+   "en": "Acne"
+  },
+  {
+   "id": "pemphigus",
+   "name": "Pemphigus vulgaris",
+   "parent": "inflammatory_skin",
+   "etymology": "Griechisch pemphix 'Bläschen'",
+   "function": "Antikörper gegen Zellkontakte verursachen leicht platzende Blasen.",
+   "images": [],
+   "en": "Pemphigus vulgaris",
+   "synonyms": [
+    "Blasensucht"
+   ]
+  },
+  {
+   "id": "infectious_skin",
+   "name": "Infektionen der Haut",
+   "parent": "skin_disorders",
+   "etymology": "Lateinisch inficere 'färben'",
+   "function": "Krankheiten durch Bakterien, Viren, Pilze oder Milben.",
+   "images": [],
+   "en": "Infections of the skin"
+  },
+  {
+   "id": "impetigo",
+   "name": "Impetigo",
+   "parent": "infectious_skin",
+   "etymology": "Lateinisch impetere 'angreifen'",
+   "function": "Honiggelbe Krusten bei Kindern durch Staphylokokken und Streptokokken.",
+   "images": [],
+   "en": "Impetigo",
+   "synonyms": [
+    "Borkenflechte"
+   ]
+  },
+  {
+   "id": "erysipelas",
+   "name": "Wundrose",
+   "parent": "infectious_skin",
+   "etymology": "Griechisch erysipelas 'rote Haut'",
+   "function": "Scharf begrenzte rote Fläche mit Fieber durch Streptokokken in Lymphspalten.",
+   "images": [],
+   "en": "Erysipelas",
+   "synonyms": [
+    "Erysipel"
+   ]
+  },
+  {
+   "id": "warts",
+   "name": "Warzen",
+   "parent": "infectious_skin",
+   "etymology": "Altenglisch wearte 'Warze'",
+   "function": "Verhornte Wucherungen durch Papillomviren.",
+   "images": [],
+   "en": "Warts"
+  },
+  {
+   "id": "shingles",
+   "name": "Gürtelrose",
+   "parent": "infectious_skin",
+   "etymology": "Lateinisch cingulum 'Gürtel'",
+   "function": "Schmerzhafte Bläschen in einem Nervensegment durch wiedererwachtes Windpockenvirus.",
+   "images": [],
+   "en": "Shingles (herpes zoster)",
+   "synonyms": [
+    "Herpes zoster"
+   ]
+  },
+  {
+   "id": "athletes_foot",
+   "name": "Fußpilz",
+   "parent": "infectious_skin",
+   "etymology": "Lateinisch tinea 'nagender Wurm'",
+   "function": "Pilzinfektion zwischen den Zehen mit Schuppung und Rissen.",
+   "images": [],
+   "en": "Athlete's foot (tinea pedis)",
+   "synonyms": [
+    "Tinea pedis"
+   ]
+  },
+  {
+   "id": "scabies",
+   "name": "Krätze",
+   "parent": "infectious_skin",
+   "etymology": "Lateinisch scabere 'kratzen'",
+   "function": "Milben graben Gänge und verursachen nächtlichen Juckreiz.",
+   "images": [],
+   "en": "Scabies",
+   "synonyms": [
+    "Skabies"
+   ]
+  },
+  {
+   "id": "burns",
+   "name": "Verbrennungen",
+   "parent": "skin_disorders",
+   "etymology": "Altenglisch byrnan 'brennen'",
+   "function": "Hitzeschäden, nach Tiefe eingeteilt; die Fläche schätzt man mit der Neunerregel.",
+   "images": [],
+   "en": "Burns"
+  },
+  {
+   "id": "first_degree_burn",
+   "name": "Verbrennung ersten Grades",
+   "parent": "burns",
+   "etymology": "Lateinisch gradus 'Stufe'",
+   "function": "Rot und schmerzhaft, nur die äußere Schicht ist betroffen, heilt ohne Narbe.",
+   "images": [],
+   "en": "First-degree burn"
+  },
+  {
+   "id": "second_degree_burn",
+   "name": "Verbrennung zweiten Grades",
+   "parent": "burns",
+   "etymology": "Lateinisch gradus 'Stufe'",
+   "function": "Blasen und starker Schmerz, weil die Lederhaut beteiligt ist.",
+   "images": [],
+   "en": "Second-degree burn"
+  },
+  {
+   "id": "third_degree_burn",
+   "name": "Verbrennung dritten Grades",
+   "parent": "burns",
+   "etymology": "Lateinisch gradus 'Stufe'",
+   "function": "Alle Schichten zerstört; schmerzlos, weil die Nervenendigungen fehlen, braucht ein Transplantat.",
+   "images": [],
+   "en": "Third-degree burn"
+  },
+  {
+   "id": "pressure_ulcer",
+   "name": "Druckgeschwür",
+   "parent": "skin_disorders",
+   "etymology": "Lateinisch ulcus 'Geschwür'",
+   "function": "Gewebetod über Knochen nach langem Liegen ohne Lagewechsel.",
+   "images": [],
+   "en": "Pressure ulcer",
+   "synonyms": [
+    "Dekubitus",
+    "Wundliegen"
+   ]
+  },
+  {
+   "id": "skin_tumours",
+   "name": "Hauttumoren",
+   "parent": "skin_disorders",
+   "etymology": "Lateinisch tumere 'schwellen'",
+   "function": "Wucherungen, die meist nach Jahren ultravioletter Strahlung entstehen.",
+   "images": [],
+   "en": "Skin tumours"
+  },
+  {
+   "id": "melanoma",
+   "name": "Schwarzer Hautkrebs",
+   "parent": "skin_tumours",
+   "etymology": "Griechisch melas 'schwarz' + -oma 'Geschwulst'",
+   "function": "Gefährlicher Krebs der Pigmentzellen, der früh streut; die ABCDE-Regel hilft beim Erkennen.",
+   "images": [],
+   "en": "Melanoma",
+   "synonyms": [
+    "malignes Melanom"
+   ]
+  },
+  {
+   "id": "basal_cell_carcinoma",
+   "name": "Basalzellkarzinom",
+   "parent": "skin_tumours",
+   "etymology": "Griechisch karkinos 'Krebs'",
+   "function": "Häufigster Typ; perlartiger Knoten im Gesicht, der fast nie streut.",
+   "images": [],
+   "en": "Basal cell carcinoma",
+   "synonyms": [
+    "Basaliom",
+    "weißer Hautkrebs"
+   ]
+  },
+  {
+   "id": "squamous_cell_carcinoma",
+   "name": "Plattenepithelkarzinom",
+   "parent": "skin_tumours",
+   "etymology": "Lateinisch squama 'Schuppe'",
+   "function": "Schuppige oder geschwürige Wucherung an sonnenreichen Stellen; kann in Lymphknoten streuen.",
+   "images": [],
+   "en": "Squamous cell carcinoma",
+   "synonyms": [
+    "Spinaliom"
+   ]
+  },
+  {
+   "id": "actinic_keratosis",
+   "name": "Aktinische Keratose",
+   "parent": "skin_tumours",
+   "etymology": "Griechisch aktis 'Strahl' + keras 'Horn'",
+   "function": "Raue Stelle auf sonnengeschädigter Haut, ein frühes Krebsstadium.",
+   "images": [],
+   "en": "Actinic keratosis"
+  },
+  {
+   "id": "naevus",
+   "name": "Muttermal",
+   "parent": "skin_tumours",
+   "etymology": "Lateinisch naevus 'Muttermal'",
+   "function": "Gutartige Ansammlung von Pigmentzellen; die meisten Menschen haben 20 bis 40 davon.",
+   "images": [],
+   "en": "Naevus (mole)",
+   "synonyms": [
+    "Nävus",
+    "Leberfleck"
+   ]
+  },
+  {
+   "id": "vitiligo",
+   "name": "Vitiligo",
+   "parent": "skin_disorders",
+   "etymology": "Lateinisch vitiligo 'Hautfehler'",
+   "function": "Weiße Flecken nach Verlust von Pigmentzellen durch Autoimmunität.",
+   "images": [],
+   "en": "Vitiligo",
+   "synonyms": [
+    "Weißfleckenkrankheit"
+   ]
+  },
+  {
+   "id": "albinism",
+   "name": "Albinismus",
+   "parent": "skin_disorders",
+   "etymology": "Lateinisch albus 'weiß'",
+   "function": "Angeborener Pigmentmangel mit hellem Haar, empfindlichen Augen und hohem Sonnenrisiko.",
+   "images": [],
+   "en": "Albinism"
+  },
+  {
+   "id": "alopecia",
+   "name": "Haarausfall",
+   "parent": "skin_disorders",
+   "etymology": "Griechisch alopex 'Fuchs' (der sein Fell verliert)",
+   "function": "Verlust durch Vererbung und Androgene oder durch einen Angriff des Immunsystems.",
+   "images": [],
+   "en": "Alopecia",
+   "synonyms": [
+    "Alopezie",
+    "Glatze"
+   ]
+  },
+  {
+   "id": "eye_disorders",
+   "name": "Erkrankungen des Auges",
+   "parent": "sense_disorders",
+   "etymology": "Altenglisch eage 'Auge'",
+   "function": "Von falschem Brennpunkt bis zu Trübung, hohem Druck und geschädigten Lichtzellen.",
+   "images": [],
+   "en": "Disorders of the eye"
+  },
+  {
+   "id": "myopia",
+   "name": "Kurzsichtigkeit",
+   "parent": "eye_disorders",
+   "etymology": "Griechisch myein 'schließen' + ops 'Auge'",
+   "function": "Augapfel zu lang; Fernes ist unscharf, eine Zerstreuungslinse hilft.",
+   "images": [],
+   "en": "Myopia",
+   "synonyms": [
+    "Myopie"
+   ]
+  },
+  {
+   "id": "hyperopia",
+   "name": "Weitsichtigkeit",
+   "parent": "eye_disorders",
+   "etymology": "Griechisch hyper 'oberhalb' + ops 'Auge'",
+   "function": "Augapfel zu kurz; Nahes ist unscharf, eine Sammellinse hilft.",
+   "images": [],
+   "en": "Hyperopia",
+   "synonyms": [
+    "Hyperopie"
+   ]
+  },
+  {
+   "id": "astigmatism",
+   "name": "Hornhautverkrümmung",
+   "parent": "eye_disorders",
+   "etymology": "Griechisch a- 'ohne' + stigma 'Punkt'",
+   "function": "Ungleich gewölbtes vorderes Fenster macht aus Punkten Linien; ein Zylinderglas hilft.",
+   "images": [],
+   "en": "Astigmatism",
+   "synonyms": [
+    "Astigmatismus"
+   ]
+  },
+  {
+   "id": "presbyopia",
+   "name": "Alterssichtigkeit",
+   "parent": "eye_disorders",
+   "etymology": "Griechisch presbys 'alt' + ops 'Auge'",
+   "function": "Steifer werdende Linse ab etwa 45 Jahren; Lesen braucht eine Brille.",
+   "images": [],
+   "en": "Presbyopia",
+   "synonyms": [
+    "Presbyopie"
+   ]
+  },
+  {
+   "id": "cataract",
+   "name": "Grauer Star",
+   "parent": "eye_disorders",
+   "etymology": "Griechisch katarrhaktes 'Wasserfall'",
+   "function": "Trübung der Linse; sie wird durch eine künstliche ersetzt.",
+   "images": [],
+   "en": "Cataract",
+   "synonyms": [
+    "Katarakt"
+   ]
+  },
+  {
+   "id": "glaucoma",
+   "name": "Grüner Star",
+   "parent": "eye_disorders",
+   "etymology": "Griechisch glaukos 'blaugrau'",
+   "function": "Schaden am Sehnerv, meist mit erhöhtem Innendruck; das Gesichtsfeld schrumpft.",
+   "images": [],
+   "en": "Glaucoma",
+   "synonyms": [
+    "Glaukom"
+   ]
+  },
+  {
+   "id": "macular_degeneration",
+   "name": "Makuladegeneration",
+   "parent": "eye_disorders",
+   "etymology": "Lateinisch degenerare 'aus der Art schlagen'",
+   "function": "Verlust des zentralen Sehens im Alter; der Rand des Gesichtsfelds bleibt.",
+   "images": [],
+   "en": "Macular degeneration",
+   "synonyms": [
+    "AMD"
+   ]
+  },
+  {
+   "id": "retinal_detachment",
+   "name": "Netzhautablösung",
+   "parent": "eye_disorders",
+   "etymology": "Französisch detacher 'aufbinden'",
+   "function": "Die Schicht der Lichtzellen hebt sich ab; Blitze, schwebende Punkte und ein Schatten warnen.",
+   "images": [],
+   "en": "Retinal detachment"
+  },
+  {
+   "id": "diabetic_retinopathy",
+   "name": "Diabetische Retinopathie",
+   "parent": "eye_disorders",
+   "etymology": "Griechisch diabainein 'hindurchgehen' + pathos 'Leiden'",
+   "function": "Hoher Blutzucker macht kleine Gefäße undicht und lässt sie wild wuchern.",
+   "images": [],
+   "en": "Diabetic retinopathy"
+  },
+  {
+   "id": "colour_blindness",
+   "name": "Farbsehschwäche",
+   "parent": "eye_disorders",
+   "etymology": "Lateinisch deficere 'fehlen'",
+   "function": "Meist Verwechslung von Rot und Grün; X-chromosomal, bei etwa 8 Prozent der Männer.",
+   "images": [],
+   "en": "Colour vision deficiency",
+   "synonyms": [
+    "Farbenblindheit",
+    "Rot-Grün-Schwäche"
+   ]
+  },
+  {
+   "id": "night_blindness",
+   "name": "Nachtblindheit",
+   "parent": "eye_disorders",
+   "etymology": "Altenglisch niht 'Nacht'",
+   "function": "Schlechtes Sehen in der Dämmerung, etwa durch Mangel an Vitamin A.",
+   "images": [],
+   "en": "Night blindness",
+   "synonyms": [
+    "Nyktalopie"
+   ]
+  },
+  {
+   "id": "conjunctivitis",
+   "name": "Bindehautentzündung",
+   "parent": "eye_disorders",
+   "etymology": "Lateinisch conjungere 'zusammenfügen' + griechisch -itis 'Entzündung'",
+   "function": "Rotes, brennendes, verklebtes Auge durch Infektion oder Allergie.",
+   "images": [],
+   "en": "Conjunctivitis",
+   "synonyms": [
+    "Konjunktivitis"
+   ]
+  },
+  {
+   "id": "strabismus",
+   "name": "Schielen",
+   "parent": "eye_disorders",
+   "etymology": "Griechisch strabos 'schielend'",
+   "function": "Die Sehachsen stimmen nicht überein; unbehandelt verlernt in der Kindheit ein Auge das Sehen.",
+   "images": [],
+   "en": "Strabismus",
+   "synonyms": [
+    "Strabismus"
+   ]
+  },
+  {
+   "id": "bitemporal_hemianopia",
+   "name": "Bitemporale Hemianopsie",
+   "parent": "eye_disorders",
+   "etymology": "Griechisch hemi- 'halb' + an- 'ohne' + ops 'Auge'",
+   "function": "Verlust beider äußerer Gesichtsfeldhälften durch Druck auf die Kreuzung.",
+   "images": [],
+   "en": "Bitemporal hemianopia",
+   "synonyms": [
+    "Scheuklappenblindheit"
+   ]
+  },
+  {
+   "id": "ear_disorders",
+   "name": "Erkrankungen des Ohrs",
+   "parent": "sense_disorders",
+   "etymology": "Altenglisch eare 'Ohr'",
+   "function": "Hörverlust, Infektion, Ohrgeräusche und Schwindel.",
+   "images": [],
+   "en": "Disorders of the ear"
+  },
+  {
+   "id": "conductive_hearing_loss",
+   "name": "Schallleitungsschwerhörigkeit",
+   "parent": "ear_disorders",
+   "etymology": "Lateinisch conducere 'zusammenführen'",
+   "function": "Schall erreicht das Innenohr nicht, etwa durch Ohrenschmalz oder Flüssigkeit.",
+   "images": [],
+   "en": "Conductive hearing loss"
+  },
+  {
+   "id": "sensorineural_hearing_loss",
+   "name": "Schallempfindungsschwerhörigkeit",
+   "parent": "ear_disorders",
+   "etymology": "Lateinisch sensus 'Fühlen' + griechisch neuron 'Nerv'",
+   "function": "Schaden an Sinneszellen oder Nerv, der meist bleibt.",
+   "images": [],
+   "en": "Sensorineural hearing loss",
+   "synonyms": [
+    "Innenohrschwerhörigkeit"
+   ]
+  },
+  {
+   "id": "presbycusis",
+   "name": "Altersschwerhörigkeit",
+   "parent": "ear_disorders",
+   "etymology": "Griechisch presbys 'alt' + akousis 'Hören'",
+   "function": "Verlust hoher Töne im Lauf des Lebens, der Sprache bei Lärm schwer verständlich macht.",
+   "images": [],
+   "en": "Presbycusis",
+   "synonyms": [
+    "Presbyakusis"
+   ]
+  },
+  {
+   "id": "noise_damage",
+   "name": "Lärmschwerhörigkeit",
+   "parent": "ear_disorders",
+   "etymology": "Lateinisch nausea 'Seekrankheit'",
+   "function": "Lauter Schall zerstört Sinneszellen, zuerst um 4.000 Hertz.",
+   "images": [],
+   "en": "Noise-induced hearing loss"
+  },
+  {
+   "id": "otitis_media",
+   "name": "Mittelohrentzündung",
+   "parent": "ear_disorders",
+   "etymology": "Griechisch ous 'Ohr' + -itis 'Entzündung' + lateinisch medius 'mittlerer'",
+   "function": "Schmerzhafte Infektion hinter dem Trommelfell, häufig bei kleinen Kindern.",
+   "images": [],
+   "en": "Otitis media",
+   "synonyms": [
+    "Otitis media"
+   ]
+  },
+  {
+   "id": "otosclerosis",
+   "name": "Otosklerose",
+   "parent": "ear_disorders",
+   "etymology": "Griechisch ous 'Ohr' + skleros 'hart'",
+   "function": "Neuer Knochen fixiert den Steigbügel; eine Operation ersetzt ihn.",
+   "images": [],
+   "en": "Otosclerosis"
+  },
+  {
+   "id": "tinnitus",
+   "name": "Tinnitus",
+   "parent": "ear_disorders",
+   "etymology": "Lateinisch tinnire 'klingen'",
+   "function": "Geräusch ohne äußere Quelle, oft nach Lärmschaden.",
+   "images": [],
+   "en": "Tinnitus",
+   "synonyms": [
+    "Ohrgeräusch",
+    "Ohrensausen"
+   ]
+  },
+  {
+   "id": "bppv",
+   "name": "Gutartiger Lagerungsschwindel",
+   "parent": "ear_disorders",
+   "etymology": "Griechisch paroxysmos 'scharfer Angriff' + lateinisch vertere 'drehen'",
+   "function": "Lose Kristalle in einem Bogengang verursachen Sekunden von Drehgefühl; besondere Drehungen bringen sie zurück.",
+   "images": [],
+   "en": "Benign paroxysmal positional vertigo",
+   "synonyms": [
+    "BPLS",
+    "benigner paroxysmaler Lagerungsschwindel"
+   ]
+  },
+  {
+   "id": "menieres_disease",
+   "name": "Morbus Menière",
+   "parent": "ear_disorders",
+   "etymology": "Prosper Meniere, französischer Arzt",
+   "function": "Anfälle von Schwindel, Hörverlust und Ohrgeräusch durch zu viel Endolymphe.",
+   "images": [],
+   "en": "Meniere's disease",
+   "synonyms": [
+    "Menière-Krankheit"
+   ]
+  },
+  {
+   "id": "vestibular_neuritis",
+   "name": "Entzündung des Gleichgewichtsnervs",
+   "parent": "ear_disorders",
+   "etymology": "Griechisch neuron 'Nerv' + -itis 'Entzündung'",
+   "function": "Plötzlicher Ausfall auf einer Seite mit tagelangem Schwindel.",
+   "images": [],
+   "en": "Vestibular neuritis",
+   "synonyms": [
+    "Neuritis vestibularis"
+   ]
+  },
+  {
+   "id": "cochlear_implant",
+   "name": "Cochlea-Implantat",
+   "parent": "ear_disorders",
+   "etymology": "Lateinisch in 'hinein' + plantare 'pflanzen'",
+   "function": "Elektrode, die den Hörnerv direkt reizt, wenn Sinneszellen versagen.",
+   "images": [],
+   "en": "Cochlear implant",
+   "synonyms": [
+    "CI"
+   ]
+  },
+  {
+   "id": "chemical_sense_disorders",
+   "name": "Störungen von Geruch und Geschmack",
+   "parent": "sense_disorders",
+   "etymology": "Griechisch chemeia 'Chemie'",
+   "function": "Verlust oder Verzerrung der chemischen Sinne, oft nach Infektionen.",
+   "images": [],
+   "en": "Disorders of smell and taste"
+  },
+  {
+   "id": "anosmia",
+   "name": "Anosmie",
+   "parent": "chemical_sense_disorders",
+   "etymology": "Griechisch an- 'ohne' + osme 'Geruch'",
+   "function": "Fehlende Wahrnehmung von Düften, etwa nach Schnupfen, Verletzung oder bei früher Parkinson-Krankheit.",
+   "images": [],
+   "en": "Anosmia",
+   "synonyms": [
+    "Geruchsverlust"
+   ]
+  },
+  {
+   "id": "ageusia",
+   "name": "Ageusie",
+   "parent": "chemical_sense_disorders",
+   "etymology": "Griechisch a- 'ohne' + geusis 'Geschmack'",
+   "function": "Fehlende Wahrnehmung von süß, sauer, salzig und bitter; viel seltener als der Verlust des Riechens.",
+   "images": [],
+   "en": "Ageusia",
+   "synonyms": [
+    "Geschmacksverlust"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "stratum_basale",
+   "to": "stratum_spinosum",
+   "name": "Aufsteigen nach der Teilung",
+   "etymology": "Lateinisch dividere 'trennen'",
+   "function": "Eine Tochterzelle bleibt Stammzelle, die andere beginnt ihre Reise nach oben.",
+   "images": [],
+   "en": "Moving up after division"
+  },
+  {
+   "id": "e2",
+   "from": "stratum_spinosum",
+   "to": "stratum_granulosum",
+   "name": "Füllen mit Hornprotein",
+   "etymology": "Altenglisch fyllan 'füllen'",
+   "function": "Binnen etwa zwei Wochen werden die Zellen flacher und sammeln Körner.",
+   "images": [],
+   "en": "Filling with horn protein"
+  },
+  {
+   "id": "e3",
+   "from": "stratum_granulosum",
+   "to": "stratum_corneum",
+   "name": "Tod und Abdichten mit Fett",
+   "etymology": "Altenglisch death 'sterbend'",
+   "function": "Kern und Organellen verschwinden, zwischen den Zellen werden Fette abgegeben.",
+   "images": [],
+   "en": "Death and sealing with fat"
+  },
+  {
+   "id": "e4",
+   "from": "stratum_corneum",
+   "to": "barrier_function_skin",
+   "name": "Ziegel und Mörtel",
+   "etymology": "Mittelniederländisch bricke 'Ziegel'",
+   "function": "Flache tote Zellen liegen in Fettschichten wie Steine in einer Mauer.",
+   "images": [],
+   "en": "Bricks and mortar"
+  },
+  {
+   "id": "e5",
+   "from": "sebum",
+   "to": "acid_mantle",
+   "name": "Saure Fette auf der Oberfläche",
+   "etymology": "Lateinisch acidus 'sauer'",
+   "function": "Bakterien spalten die Öle in Fettsäuren, die den pH senken.",
+   "images": [],
+   "en": "Acid fats on the surface"
+  },
+  {
+   "id": "e6",
+   "from": "tyrosinase",
+   "to": "melanin",
+   "name": "Erster Schritt vom Tyrosin",
+   "etymology": "Griechisch tyros 'Käse'",
+   "function": "Die Aminosäure wird oxidiert und dann zu langen Ketten verknüpft.",
+   "images": [],
+   "en": "First step from tyrosine"
+  },
+  {
+   "id": "e7",
+   "from": "melanin",
+   "to": "melanosomes",
+   "name": "Verpacken in Körner",
+   "etymology": "Mittelniederländisch pak 'Bündel'",
+   "function": "Fertiges Pigment bleibt eingeschlossen, damit es der Zelle nicht schadet.",
+   "images": [],
+   "en": "Packing into grains"
+  },
+  {
+   "id": "e8",
+   "from": "melanocytes",
+   "to": "keratinocytes",
+   "name": "Übergabe der Farbkörner",
+   "etymology": "Altenglisch hand 'Hand'",
+   "function": "Eine Zelle versorgt etwa 36 Nachbarn, in denen die Körner den Kern abschirmen.",
+   "images": [],
+   "en": "Handover of colour grains"
+  },
+  {
+   "id": "e9",
+   "from": "suntan",
+   "to": "melanocytes",
+   "name": "UV-Reiz",
+   "etymology": "Lateinisch ultra 'jenseits' + viola 'Veilchen'",
+   "function": "Geschädigte Nachbarn senden ein Hormon, das mehr Pigmentbildung startet.",
+   "images": [],
+   "en": "Ultraviolet stimulus"
+  },
+  {
+   "id": "e10",
+   "from": "vitamin_d_skin",
+   "to": "stratum_basale",
+   "name": "Rückwirkung auf die Zellreifung",
+   "etymology": "Altfranzösisch retorner 'zurückwenden'",
+   "function": "Das fertige Hormon bremst die Teilung und fördert die Verhornung.",
+   "images": [],
+   "en": "Return effect on cell maturing"
+  },
+  {
+   "id": "e11",
+   "from": "langerhans_cells_skin",
+   "to": "contact_dermatitis",
+   "name": "Vorzeigen des Fremdstoffs",
+   "etymology": "Lateinisch praesentare 'zeigen'",
+   "function": "Zellen tragen ihn zum Lymphknoten, wo T-Zellen lernen zu reagieren.",
+   "images": [],
+   "en": "Presentation of the foreign substance"
+  },
+  {
+   "id": "e12",
+   "from": "dermal_papilla_hair",
+   "to": "hair_bulb",
+   "name": "Wachstumsbefehle für die Wurzel",
+   "etymology": "Lateinisch ordo 'Reihe, Ordnung'",
+   "function": "Botenstoffe entscheiden, ob der Faden wächst oder ruht.",
+   "images": [],
+   "en": "Growth orders for the root"
+  },
+  {
+   "id": "e13",
+   "from": "hair_bulb",
+   "to": "hair_shaft",
+   "name": "Hochschieben neuer Zellen",
+   "etymology": "Lateinisch pulsare 'schlagen, stoßen'",
+   "function": "Zellen härten unterwegs aus und bilden etwa 0,35 mm am Tag.",
+   "images": [],
+   "en": "Pushing up of new cells"
+  },
+  {
+   "id": "e14",
+   "from": "anagen",
+   "to": "catagen",
+   "name": "Ende des Wachstums",
+   "etymology": "Altenglisch ende 'Ende'",
+   "function": "Die Teilung endet, und der untere Teil des Schlauchs stirbt ab.",
+   "images": [],
+   "en": "End of growth"
+  },
+  {
+   "id": "e15",
+   "from": "catagen",
+   "to": "telogen",
+   "name": "Beginn der Ruhe",
+   "etymology": "Altenglisch rest 'Ruhe'",
+   "function": "Die Wurzel ist zu einem kleinen Kolben geworden und hält nur noch locker.",
+   "images": [],
+   "en": "Start of the rest"
+  },
+  {
+   "id": "e16",
+   "from": "telogen",
+   "to": "anagen",
+   "name": "Neuer Zyklus",
+   "etymology": "Griechisch kyklos 'Kreis'",
+   "function": "Stammzellen bilden eine neue Wurzel, die den alten Faden hinausschiebt.",
+   "images": [],
+   "en": "New cycle"
+  },
+  {
+   "id": "e17",
+   "from": "nail_matrix",
+   "to": "nail_plate",
+   "name": "Anfügen von Hornzellen",
+   "etymology": "Lateinisch addere 'hinzufügen'",
+   "function": "Neue Zellen härten aus und schieben die älteren nach vorn.",
+   "images": [],
+   "en": "Adding of horn cells"
+  },
+  {
+   "id": "e18",
+   "from": "arrector_pili",
+   "to": "sebaceous_gland",
+   "name": "Auspressen von Öl",
+   "etymology": "Altenglisch cwysan 'zerdrücken'",
+   "function": "Die Kontraktion drückt auf die Drüse neben dem Haar.",
+   "images": [],
+   "en": "Squeezing out of oil"
+  },
+  {
+   "id": "e19",
+   "from": "thermoregulation",
+   "to": "eccrine_gland",
+   "name": "Sympathischer Kühlbefehl",
+   "etymology": "Griechisch sympathein 'mitleiden'",
+   "function": "Ungewöhnlich: Diese Nervenfasern nutzen Acetylcholin als Botenstoff.",
+   "images": [],
+   "en": "Sympathetic order to cool"
+  },
+  {
+   "id": "e20",
+   "from": "eccrine_gland",
+   "to": "sweating",
+   "name": "Wässrige Absonderung",
+   "etymology": "Lateinisch secernere 'trennen'",
+   "function": "Bei Trainierten in großer Hitze bis zu zwei Liter pro Stunde.",
+   "images": [],
+   "en": "Watery secretion"
+  },
+  {
+   "id": "e21",
+   "from": "skin_vasodilation",
+   "to": "superficial_plexus_skin",
+   "name": "Mehr warmes Blut an die Oberfläche",
+   "etymology": "Altenglisch wearm 'warm'",
+   "function": "Die Oberfläche rötet sich und strahlt Wärme an die kühlere Umgebung ab.",
+   "images": [],
+   "en": "More warm blood to the surface"
+  },
+  {
+   "id": "e22",
+   "from": "skin_vasoconstriction",
+   "to": "av_anastomoses_skin",
+   "name": "Schließen der Kurzschlüsse",
+   "etymology": "Lateinisch claudere 'schließen'",
+   "function": "Sympathische Nerven wirken über Noradrenalin, und die Finger werden kühl.",
+   "images": [],
+   "en": "Closing of the short cuts"
+  },
+  {
+   "id": "e23",
+   "from": "cold_receptors",
+   "to": "skin_vasoconstriction",
+   "name": "Meldung der Abkühlung",
+   "etymology": "Lateinisch reportare 'zurücktragen'",
+   "function": "Signale erreichen den Hypothalamus, der die Gefäße verengt, bevor das Innere abkühlt.",
+   "images": [],
+   "en": "Report of cooling"
+  },
+  {
+   "id": "e24",
+   "from": "warm_receptors",
+   "to": "skin_vasodilation",
+   "name": "Meldung der Erwärmung",
+   "etymology": "Lateinisch reportare 'zurücktragen'",
+   "function": "Der Hypothalamus senkt den sympathischen Tonus der Gefäße.",
+   "images": [],
+   "en": "Report of warming"
+  },
+  {
+   "id": "e25",
+   "from": "wound_haemostasis",
+   "to": "wound_inflammation",
+   "name": "Ruf nach Aufräumzellen",
+   "etymology": "Lateinisch calare 'rufen'",
+   "function": "Blutplättchen setzen Stoffe frei, die weiße Blutzellen anlocken.",
+   "images": [],
+   "en": "Call for clean-up cells"
+  },
+  {
+   "id": "e26",
+   "from": "wound_inflammation",
+   "to": "granulation_tissue",
+   "name": "Beginn des Wiederaufbaus",
+   "etymology": "Altenglisch byldan 'bauen'",
+   "function": "Makrophagen schalten vom Fressen auf die Abgabe von Wachstumsfaktoren um.",
+   "images": [],
+   "en": "Start of rebuilding"
+  },
+  {
+   "id": "e27",
+   "from": "granulation_tissue",
+   "to": "re_epithelialisation",
+   "name": "Boden für kriechende Zellen",
+   "etymology": "Altenglisch grund 'Boden'",
+   "function": "Nur auf feuchtem, gut versorgtem Grund kann sich die Oberfläche schließen.",
+   "images": [],
+   "en": "Ground for creeping cells"
+  },
+  {
+   "id": "e28",
+   "from": "granulation_tissue",
+   "to": "scar",
+   "name": "Reifen der Fasern",
+   "etymology": "Lateinisch maturus 'reif'",
+   "function": "Gefäße verschwinden, und Fasern werden über Monate umgeordnet.",
+   "images": [],
+   "en": "Maturing of the fibres"
+  },
+  {
+   "id": "e29",
+   "from": "dermal_fibroblasts",
+   "to": "dermal_collagen",
+   "name": "Faserbildung",
+   "etymology": "Lateinisch fibra 'Faden'",
+   "function": "Braucht Vitamin C; ohne es heilen Wunden schlecht.",
+   "images": [],
+   "en": "Fibre production"
+  },
+  {
+   "id": "e30",
+   "from": "merkel_cells",
+   "to": "merkel_disc",
+   "name": "Kontakt mit der Nervenendigung",
+   "etymology": "Lateinisch contingere 'berühren'",
+   "function": "Zelle und Faser bilden zusammen einen Fühler für anhaltenden Druck.",
+   "images": [],
+   "en": "Contact with the nerve ending"
+  },
+  {
+   "id": "e31",
+   "from": "meissner_corpuscle",
+   "to": "touch_pathway",
+   "name": "Signale leichten Streichens",
+   "etymology": "Lateinisch signum 'Zeichen'",
+   "function": "Dicke schnelle Fasern tragen die Nachricht mit etwa 50 Metern pro Sekunde.",
+   "images": [],
+   "en": "Signals of light stroking"
+  },
+  {
+   "id": "e32",
+   "from": "pacinian_corpuscle",
+   "to": "touch_pathway",
+   "name": "Signale der Vibration",
+   "etymology": "Lateinisch vibrare 'schütteln'",
+   "function": "Mit der Stimmgabel am Knöchel geprüft, bei Diabetes oft vermindert.",
+   "images": [],
+   "en": "Signals of vibration"
+  },
+  {
+   "id": "e33",
+   "from": "merkel_disc",
+   "to": "touch_pathway",
+   "name": "Signale von Kanten und Druck",
+   "etymology": "Lateinisch signum 'Zeichen'",
+   "function": "Grundlage, um Blindenschrift mit den Fingerspitzen zu lesen.",
+   "images": [],
+   "en": "Signals of edges and pressure"
+  },
+  {
+   "id": "e34",
+   "from": "ruffini_ending",
+   "to": "touch_pathway",
+   "name": "Signale der Dehnung",
+   "etymology": "Lateinisch signum 'Zeichen'",
+   "function": "Hilft auch, die Stellung der Finger zu spüren.",
+   "images": [],
+   "en": "Signals of stretch"
+  },
+  {
+   "id": "e35",
+   "from": "trpm8",
+   "to": "cold_receptors",
+   "name": "Öffnung bei Kälte",
+   "etymology": "Lateinisch canalis 'Rohr'",
+   "function": "Erklärt, warum Pfefferminze sich kühl anfühlt, obwohl nichts abgekühlt ist.",
+   "images": [],
+   "en": "Opening in the cold"
+  },
+  {
+   "id": "e36",
+   "from": "trpv1",
+   "to": "first_pain",
+   "name": "Öffnung durch Hitze",
+   "etymology": "Lateinisch canalis 'Rohr'",
+   "function": "Erklärt, warum sich Chili heiß anfühlt, obwohl nichts verbrannt ist.",
+   "images": [],
+   "en": "Opening by heat"
+  },
+  {
+   "id": "e37",
+   "from": "nociceptors",
+   "to": "first_pain",
+   "name": "Schnelle dünne myelinisierte Fasern",
+   "etymology": "Griechisch myelos 'Mark'",
+   "function": "Leiten mit etwa 5 bis 30 Metern pro Sekunde und lösen das Wegziehen aus.",
+   "images": [],
+   "en": "Quick thin myelinated fibres"
+  },
+  {
+   "id": "e38",
+   "from": "nociceptors",
+   "to": "second_pain",
+   "name": "Langsame myelinlose Fasern",
+   "etymology": "Griechisch myelos 'Mark'",
+   "function": "Leiten mit etwa einem Meter pro Sekunde, daher die Verzögerung.",
+   "images": [],
+   "en": "Slow unmyelinated fibres"
+  },
+  {
+   "id": "e39",
+   "from": "first_pain",
+   "to": "pain_pathway",
+   "name": "Eintritt ins Hinterhorn",
+   "etymology": "Lateinisch intrare 'hineingehen'",
+   "function": "Die Nachricht wird dort umgeschaltet und kreuzt zur anderen Seite.",
+   "images": [],
+   "en": "Entry into the dorsal horn"
+  },
+  {
+   "id": "e40",
+   "from": "second_pain",
+   "to": "pain_pathway",
+   "name": "Spätere Nachricht ans Hinterhorn",
+   "etymology": "Altenglisch laet 'langsam'",
+   "function": "Erreicht auch Zentren für Gefühle, was sie unangenehm macht.",
+   "images": [],
+   "en": "Later message to the dorsal horn"
+  },
+  {
+   "id": "e41",
+   "from": "wound_inflammation",
+   "to": "peripheral_sensitisation",
+   "name": "Prostaglandine und Bradykinin",
+   "etymology": "Griechisch bradys 'langsam' + kinein 'bewegen'",
+   "function": "Schmerzmittel wie Ibuprofen setzen an dieser Stelle an.",
+   "images": [],
+   "en": "Prostaglandins and bradykinin"
+  },
+  {
+   "id": "e42",
+   "from": "urticaria",
+   "to": "itch",
+   "name": "Histamin aus Mastzellen",
+   "etymology": "Griechisch histos 'Gewebe' + Amin",
+   "function": "Aktiviert besondere dünne Fasern neben den Gefäßen.",
+   "images": [],
+   "en": "Histamine from mast cells"
+  },
+  {
+   "id": "e43",
+   "from": "meissner_corpuscle",
+   "to": "two_point_discrimination",
+   "name": "Dichte in der Fingerspitze",
+   "etymology": "Lateinisch densus 'dick'",
+   "function": "Je enger die Fühler liegen, desto feiner ist die Auflösung.",
+   "images": [],
+   "en": "Density in the fingertip"
+  },
+  {
+   "id": "e44",
+   "from": "adequate_stimulus",
+   "to": "transduction",
+   "name": "Öffnen von Ionenkanälen",
+   "etymology": "Griechisch ion 'gehend'",
+   "function": "Die passende Energieform verändert Proteine der Membran.",
+   "images": [],
+   "en": "Opening of ion channels"
+  },
+  {
+   "id": "e45",
+   "from": "transduction",
+   "to": "receptor_potential",
+   "name": "Strom in die Zelle",
+   "etymology": "Lateinisch currere 'laufen'",
+   "function": "Meist strömen Natrium und Kalzium ein; im Ohr ist es Kalium.",
+   "images": [],
+   "en": "Current into the cell"
+  },
+  {
+   "id": "e46",
+   "from": "receptor_potential",
+   "to": "sensory_coding",
+   "name": "Von der Spannung zur Impulsrate",
+   "etymology": "Lateinisch impulsus 'stoßen'",
+   "function": "Über der Schwelle feuert die Faser mit steigender Spannung schneller.",
+   "images": [],
+   "en": "From voltage to impulse rate"
+  },
+  {
+   "id": "e47",
+   "from": "lateral_inhibition",
+   "to": "horizontal_cells",
+   "name": "Beispiel im Auge",
+   "etymology": "Lateinisch exemplum 'Probe'",
+   "function": "Benachbarte Lichtzellen werden gedämpft, sodass Grenzen hervortreten.",
+   "images": [],
+   "en": "Example in the eye"
+  },
+  {
+   "id": "e48",
+   "from": "ciliary_processes",
+   "to": "aqueous_humour",
+   "name": "Absonderung der Flüssigkeit",
+   "etymology": "Lateinisch secernere 'trennen'",
+   "function": "Etwa 2 bis 3 Mikroliter pro Minute werden gebildet.",
+   "images": [],
+   "en": "Secretion of the fluid"
+  },
+  {
+   "id": "e49",
+   "from": "aqueous_humour",
+   "to": "trabecular_meshwork",
+   "name": "Fluss durch Pupille und vorderen Raum",
+   "etymology": "Altenglisch flowan 'fließen'",
+   "function": "Aus dem hinteren Raum strömt es an der Linse vorbei und erreicht den Winkel.",
+   "images": [],
+   "en": "Flow through pupil and front space"
+  },
+  {
+   "id": "e50",
+   "from": "trabecular_meshwork",
+   "to": "schlemm_canal",
+   "name": "Filtern am Winkel",
+   "etymology": "Lateinisch filtrum 'Filz'",
+   "function": "Das Sieb bietet dem Abfluss den Hauptwiderstand.",
+   "images": [],
+   "en": "Filtering at the angle"
+  },
+  {
+   "id": "e51",
+   "from": "schlemm_canal",
+   "to": "intraocular_pressure",
+   "name": "Freier oder blockierter Abfluss",
+   "etymology": "Altenglisch dreahnian 'durchseihen'",
+   "function": "Ist der Ausgang eng, steigt der Wert.",
+   "images": [],
+   "en": "Free or blocked drainage"
+  },
+  {
+   "id": "e52",
+   "from": "intraocular_pressure",
+   "to": "glaucoma",
+   "name": "Schaden an den Axonen",
+   "etymology": "Lateinisch premere 'drücken'",
+   "function": "Axone am Austritt des Nervs gehen langsam und schmerzlos zugrunde.",
+   "images": [],
+   "en": "Harm to the axons"
+  },
+  {
+   "id": "e53",
+   "from": "ciliary_muscle",
+   "to": "near_vision",
+   "name": "Erschlaffen der Fäden",
+   "etymology": "Altenglisch slaec 'locker'",
+   "function": "Der Ring wird enger, und die Linse rundet sich.",
+   "images": [],
+   "en": "Slackening of the threads"
+  },
+  {
+   "id": "e54",
+   "from": "zonular_fibres",
+   "to": "far_vision",
+   "name": "Zug an der Linse",
+   "etymology": "Altenglisch pullian 'ziehen'",
+   "function": "Die straffen Fäden halten den Körper flach, während der Muskel ruht.",
+   "images": [],
+   "en": "Pull on the lens"
+  },
+  {
+   "id": "e55",
+   "from": "crystallins",
+   "to": "cataract",
+   "name": "Verklumpen mit dem Alter",
+   "etymology": "Mittelniederländisch klompe 'Klumpen'",
+   "function": "Veränderte Proteine streuen Licht, und das Bild wird trüb.",
+   "images": [],
+   "en": "Clumping with age"
+  },
+  {
+   "id": "e56",
+   "from": "cornea",
+   "to": "refraction",
+   "name": "Stärkste Brechung vorn",
+   "etymology": "Altenglisch bendan 'biegen'",
+   "function": "Der Sprung von Luft zu Gewebe hat die größte Wirkung.",
+   "images": [],
+   "en": "Strongest bending at the front"
+  },
+  {
+   "id": "e57",
+   "from": "refraction",
+   "to": "fovea",
+   "name": "Scharfes Bild in der Grube",
+   "etymology": "Altenglisch scearp 'scharf'",
+   "function": "Im normalen Auge liegt der Brennpunkt genau hier.",
+   "images": [],
+   "en": "Sharp image in the pit"
+  },
+  {
+   "id": "e58",
+   "from": "medial_rectus",
+   "to": "convergence",
+   "name": "Zug beider innerer Muskeln",
+   "etymology": "Altenglisch pullian 'ziehen'",
+   "function": "Beide Augen wenden sich gleichzeitig zur Nase.",
+   "images": [],
+   "en": "Pull of both inner muscles"
+  },
+  {
+   "id": "e59",
+   "from": "optic_nerve",
+   "to": "pretectal_nucleus",
+   "name": "Lichtnachricht ans Mittelhirn",
+   "etymology": "Altenglisch leoht 'Licht'",
+   "function": "Diese Fasern verlassen den Sehweg vor dem Thalamus.",
+   "images": [],
+   "en": "Light message to the midbrain"
+  },
+  {
+   "id": "e60",
+   "from": "pretectal_nucleus",
+   "to": "edinger_westphal",
+   "name": "Kreuzung zu beiden Seiten",
+   "etymology": "Lateinisch crux 'Kreuz'",
+   "function": "Erklärt, warum beide Öffnungen gemeinsam reagieren.",
+   "images": [],
+   "en": "Crossing to both sides"
+  },
+  {
+   "id": "e61",
+   "from": "edinger_westphal",
+   "to": "ciliary_ganglion",
+   "name": "Fasern mit dem dritten Hirnnerv",
+   "etymology": "Lateinisch fibra 'Faden'",
+   "function": "Sie liegen außen und leiden bei Druck zuerst.",
+   "images": [],
+   "en": "Fibres with the third cranial nerve"
+  },
+  {
+   "id": "e62",
+   "from": "ciliary_ganglion",
+   "to": "sphincter_pupillae",
+   "name": "Verengungsbefehl",
+   "etymology": "Altenglisch nearu 'eng'",
+   "function": "Acetylcholin lässt den Ringmuskel kontrahieren.",
+   "images": [],
+   "en": "Narrowing order"
+  },
+  {
+   "id": "e63",
+   "from": "melanopsin_cells",
+   "to": "pretectal_nucleus",
+   "name": "Helligkeitsmeldung",
+   "etymology": "Altenglisch beorht 'hell'",
+   "function": "Funktioniert selbst, wenn Stäbchen und Zapfen versagt haben.",
+   "images": [],
+   "en": "Brightness report"
+  },
+  {
+   "id": "e64",
+   "from": "rhodopsin",
+   "to": "photoisomerisation",
+   "name": "Einfangen eines Photons",
+   "etymology": "Lateinisch capere 'nehmen'",
+   "function": "Ein einziges Lichtteilchen genügt, um ein Molekül zu verändern.",
+   "images": [],
+   "en": "Capture of a photon"
+  },
+  {
+   "id": "e65",
+   "from": "photoisomerisation",
+   "to": "transducin",
+   "name": "Einschalten des G-Proteins",
+   "etymology": "Mittelniederländisch swijch 'Ast, Zweig'",
+   "function": "Ein aktiviertes Pigmentmolekül erreicht Hunderte Partner.",
+   "images": [],
+   "en": "Switching on the G protein"
+  },
+  {
+   "id": "e66",
+   "from": "transducin",
+   "to": "phosphodiesterase_6",
+   "name": "Aktivierung des Enzyms",
+   "etymology": "Lateinisch activus 'tätig'",
+   "function": "Ein hemmender Teil wird entfernt, und das Enzym beginnt zu arbeiten.",
+   "images": [],
+   "en": "Activation of the enzyme"
+  },
+  {
+   "id": "e67",
+   "from": "phosphodiesterase_6",
+   "to": "cgmp_channels",
+   "name": "Verlust des Öffners",
+   "etymology": "Altenglisch losian 'zugrunde gehen'",
+   "function": "Ohne zyklisches GMP schließen sich die Tore binnen Millisekunden.",
+   "images": [],
+   "en": "Loss of the opener"
+  },
+  {
+   "id": "e68",
+   "from": "cgmp_channels",
+   "to": "photoreceptor_hyperpolarisation",
+   "name": "Ende des Dunkelstroms",
+   "etymology": "Altenglisch ende 'Ende'",
+   "function": "Kalium strömt weiter hinaus, sodass die Zelle negativer wird.",
+   "images": [],
+   "en": "End of the dark current"
+  },
+  {
+   "id": "e69",
+   "from": "photoreceptor_hyperpolarisation",
+   "to": "bipolar_cells",
+   "name": "Weniger Glutamat",
+   "etymology": "Lateinisch gluten 'Leim'",
+   "function": "On-Typen werden durch den Abfall erregt, Off-Typen beruhigt.",
+   "images": [],
+   "en": "Less glutamate"
+  },
+  {
+   "id": "e70",
+   "from": "photoisomerisation",
+   "to": "visual_cycle",
+   "name": "Freigabe des gestreckten Moleküls",
+   "etymology": "Altfranzösisch relaissier 'loslassen'",
+   "function": "Es muss wieder gebogen werden, bevor es Licht fangen kann.",
+   "images": [],
+   "en": "Release of the straight molecule"
+  },
+  {
+   "id": "e71",
+   "from": "visual_cycle",
+   "to": "rhodopsin",
+   "name": "Nachfüllen mit gebogenem Vitamin A",
+   "etymology": "Lateinisch re- 'wieder' + fyllan 'füllen'",
+   "function": "Dauert in der benachbarten Pigmentschicht mehrere Minuten.",
+   "images": [],
+   "en": "Refilling with bent vitamin A"
+  },
+  {
+   "id": "e72",
+   "from": "pigment_epithelium",
+   "to": "visual_cycle",
+   "name": "Werkstatt nebenan",
+   "etymology": "Altenglisch weorc 'Arbeit'",
+   "function": "Enthält das Enzym, das die gebogene Form wiederherstellt.",
+   "images": [],
+   "en": "Workshop next door"
+  },
+  {
+   "id": "e73",
+   "from": "rods",
+   "to": "light_dark_adaptation",
+   "name": "Langsamer Gewinn an Empfindlichkeit",
+   "etymology": "Altnordisch gagn 'Vorteil'",
+   "function": "Sie übernehmen nach etwa zehn Minuten im Dunkeln.",
+   "images": [],
+   "en": "Slow gain in sensitivity"
+  },
+  {
+   "id": "e74",
+   "from": "cone_opsins",
+   "to": "colour_vision",
+   "name": "Drei Signale zum Vergleichen",
+   "etymology": "Lateinisch comparare 'angleichen'",
+   "function": "Das Gehirn verrechnet Rot gegen Grün und Blau gegen Gelb.",
+   "images": [],
+   "en": "Three signals to compare"
+  },
+  {
+   "id": "e75",
+   "from": "cone_opsins",
+   "to": "colour_blindness",
+   "name": "Fehlender oder veränderter Typ",
+   "etymology": "Altenglisch missan 'verfehlen'",
+   "function": "Die Gene für Rot und Grün liegen nebeneinander auf dem X-Chromosom.",
+   "images": [],
+   "en": "Missing or changed type"
+  },
+  {
+   "id": "e76",
+   "from": "bipolar_cells",
+   "to": "ganglion_cells_retina",
+   "name": "Letzte Umschaltung im Augapfel",
+   "etymology": "Altenglisch innan 'innen'",
+   "function": "Ab hier laufen echte Impulse auf Axonen zum Gehirn.",
+   "images": [],
+   "en": "Last switch inside the eyeball"
+  },
+  {
+   "id": "e77",
+   "from": "ganglion_cells_retina",
+   "to": "optic_disc",
+   "name": "Sammeln der Axone",
+   "etymology": "Altenglisch gaderian 'sammeln'",
+   "function": "Sie laufen in Bögen um die Stelle des schärfsten Sehens.",
+   "images": [],
+   "en": "Gathering of the axons"
+  },
+  {
+   "id": "e78",
+   "from": "optic_disc",
+   "to": "optic_nerve",
+   "name": "Austritt durch die Hülle",
+   "etymology": "Lateinisch exire 'hinausgehen'",
+   "function": "Hinter dem Austritt erhalten die Fasern eine Myelinscheide.",
+   "images": [],
+   "en": "Exit through the shell"
+  },
+  {
+   "id": "e79",
+   "from": "optic_nerve",
+   "to": "optic_chiasma",
+   "name": "Treffen über der Hypophyse",
+   "etymology": "Altenglisch metan 'treffen'",
+   "function": "Fasern beider Augen kommen hier zusammen; etwa die Hälfte wechselt die Seite.",
+   "images": [],
+   "en": "Meeting above the pituitary gland"
+  },
+  {
+   "id": "e80",
+   "from": "optic_chiasma",
+   "to": "optic_tract",
+   "name": "Neue Sortierung nach Seiten",
+   "etymology": "Lateinisch sors 'Los, Art'",
+   "function": "Ab hier trägt jede Seite die gegenüberliegende Hälfte der Welt.",
+   "images": [],
+   "en": "New sorting by side"
+  },
+  {
+   "id": "e81",
+   "from": "optic_tract",
+   "to": "lateral_geniculate",
+   "name": "Ankunft im Thalamus",
+   "etymology": "Lateinisch ad ripam 'ans Ufer'",
+   "function": "Fasern beider Augen enden in getrennten Schichten.",
+   "images": [],
+   "en": "Arrival in the thalamus"
+  },
+  {
+   "id": "e82",
+   "from": "lateral_geniculate",
+   "to": "optic_radiation",
+   "name": "Beginn des letzten Neurons",
+   "etymology": "Altenglisch styrtan 'aufspringen'",
+   "function": "Die Axone breiten sich wie ein Fächer um den Seitenventrikel aus.",
+   "images": [],
+   "en": "Start of the last neuron"
+  },
+  {
+   "id": "e83",
+   "from": "optic_radiation",
+   "to": "visual_cortex",
+   "name": "Ende im gestreiften Gebiet",
+   "etymology": "Mittelniederländisch stripe 'Streifen'",
+   "function": "Oberes Feld unterhalb, unteres Feld oberhalb der Kalkarinafurche.",
+   "images": [],
+   "en": "Ending in the striped area"
+  },
+  {
+   "id": "e84",
+   "from": "visual_cortex",
+   "to": "dorsal_stream",
+   "name": "Wo und wie",
+   "etymology": "Altenglisch hwaer 'wo'",
+   "function": "Schnelle Verarbeitung von Ort und Bewegung zum Greifen und Fangen.",
+   "images": [],
+   "en": "Where and how"
+  },
+  {
+   "id": "e85",
+   "from": "visual_cortex",
+   "to": "ventral_stream",
+   "name": "Was und wer",
+   "etymology": "Altenglisch hwaet 'was'",
+   "function": "Langsamere Verarbeitung von Form und Farbe, um Dinge zu erkennen.",
+   "images": [],
+   "en": "What and who"
+  },
+  {
+   "id": "e86",
+   "from": "bitemporal_hemianopia",
+   "to": "optic_chiasma",
+   "name": "Ort des Schadens",
+   "etymology": "Lateinisch damnum 'Verlust'",
+   "function": "Oft drückt ein Tumor der Drüse darunter auf die Mitte.",
+   "images": [],
+   "en": "Site of the damage"
+  },
+  {
+   "id": "e87",
+   "from": "extraocular_muscles",
+   "to": "saccades",
+   "name": "Schneller gemeinsamer Zug",
+   "etymology": "Altenglisch faest 'fest, schnell'",
+   "function": "Bis zu 500 Grad pro Sekunde werden erreicht.",
+   "images": [],
+   "en": "Fast joint pull"
+  },
+  {
+   "id": "e88",
+   "from": "lacrimal_gland",
+   "to": "tear_film",
+   "name": "Wässriger Teil",
+   "etymology": "Altenglisch waeter 'Wasser'",
+   "function": "Enthält Lysozym und Antikörper gegen Keime.",
+   "images": [],
+   "en": "Watery part"
+  },
+  {
+   "id": "e89",
+   "from": "meibomian_glands",
+   "to": "tear_film",
+   "name": "Ölige Decke",
+   "etymology": "Lateinisch oleum 'Öl'",
+   "function": "Ohne sie trocknet die Oberfläche binnen Sekunden.",
+   "images": [],
+   "en": "Oily cover"
+  },
+  {
+   "id": "e90",
+   "from": "tear_film",
+   "to": "lacrimal_puncta",
+   "name": "Abfluss am inneren Winkel",
+   "etymology": "Altenglisch dreahnian 'durchseihen'",
+   "function": "Jeder Lidschlag pumpt Flüssigkeit in die Öffnungen.",
+   "images": [],
+   "en": "Drainage at the inner corner"
+  },
+  {
+   "id": "e91",
+   "from": "lacrimal_puncta",
+   "to": "lacrimal_sac",
+   "name": "Sog durch den Lidschlag",
+   "etymology": "Lateinisch sugere 'saugen'",
+   "function": "Kleine Kanäle von etwa 1 cm führen nach innen.",
+   "images": [],
+   "en": "Suction by blinking"
+  },
+  {
+   "id": "e92",
+   "from": "lacrimal_sac",
+   "to": "nasolacrimal_duct",
+   "name": "Weg hinab zur Nase",
+   "etymology": "Altenglisch weg 'Straße'",
+   "function": "Eine Falte am Ende verhindert, dass Luft hinaufgeblasen wird.",
+   "images": [],
+   "en": "Way down to the nose"
+  },
+  {
+   "id": "e93",
+   "from": "auricle_ear",
+   "to": "external_acoustic_meatus",
+   "name": "Gesammelter Schall",
+   "etymology": "Lateinisch colligere 'sammeln'",
+   "function": "Die Falten verändern hohe Töne je nach ihrer Richtung.",
+   "images": [],
+   "en": "Collected sound"
+  },
+  {
+   "id": "e94",
+   "from": "external_acoustic_meatus",
+   "to": "tympanic_membrane",
+   "name": "Luftsäule",
+   "etymology": "Lateinisch columna 'Säule'",
+   "function": "Resonanz verstärkt den Bereich der Sprache.",
+   "images": [],
+   "en": "Column of air"
+  },
+  {
+   "id": "e95",
+   "from": "tympanic_membrane",
+   "to": "malleus",
+   "name": "Schwingen des Trommelfells",
+   "etymology": "Lateinisch vibrare 'schütteln'",
+   "function": "Der Griff ist mit der Haut verwachsen und folgt jeder Bewegung.",
+   "images": [],
+   "en": "Vibration of the drum"
+  },
+  {
+   "id": "e96",
+   "from": "malleus",
+   "to": "incus",
+   "name": "Erstes Gelenk der Kette",
+   "etymology": "Lateinisch catena 'Kette'",
+   "function": "Der Hebel macht die Bewegung kleiner, aber stärker.",
+   "images": [],
+   "en": "First joint of the chain"
+  },
+  {
+   "id": "e97",
+   "from": "incus",
+   "to": "stapes",
+   "name": "Zweites Gelenk der Kette",
+   "etymology": "Lateinisch catena 'Kette'",
+   "function": "Der dünne lange Schenkel ist die empfindlichste Stelle.",
+   "images": [],
+   "en": "Second joint of the chain"
+  },
+  {
+   "id": "e98",
+   "from": "stapes",
+   "to": "oval_window",
+   "name": "Kolbenstoß",
+   "etymology": "Lateinisch pistare 'zerstampfen'",
+   "function": "Die Fußplatte drückt auf die Flüssigkeit dahinter.",
+   "images": [],
+   "en": "Piston stroke"
+  },
+  {
+   "id": "e99",
+   "from": "oval_window",
+   "to": "scala_vestibuli",
+   "name": "Welle in der Flüssigkeit",
+   "etymology": "Altenglisch wafian 'winken, wogen'",
+   "function": "Der Druck breitet sich fast sofort durch den oberen Kanal aus.",
+   "images": [],
+   "en": "Wave in the fluid"
+  },
+  {
+   "id": "e100",
+   "from": "scala_vestibuli",
+   "to": "helicotrema",
+   "name": "Weg zur Spitze",
+   "etymology": "Altenglisch weg 'Straße'",
+   "function": "Nur sehr tiefe Töne legen die ganze Strecke zurück.",
+   "images": [],
+   "en": "Way to the tip"
+  },
+  {
+   "id": "e101",
+   "from": "helicotrema",
+   "to": "scala_tympani",
+   "name": "Wende an der Spitze",
+   "etymology": "Altenglisch tyrnan 'drehen'",
+   "function": "Die beiden Kanäle mit natriumreicher Flüssigkeit stehen nur hier in Verbindung.",
+   "images": [],
+   "en": "Turn at the tip"
+  },
+  {
+   "id": "e102",
+   "from": "scala_tympani",
+   "to": "round_window",
+   "name": "Druckausgleich",
+   "etymology": "Lateinisch relevare 'erleichtern'",
+   "function": "Die Membran wölbt sich vor, wenn der Steigbügel hineindrückt.",
+   "images": [],
+   "en": "Pressure relief"
+  },
+  {
+   "id": "e103",
+   "from": "scala_vestibuli",
+   "to": "basilar_membrane",
+   "name": "Biegen des elastischen Streifens",
+   "etymology": "Altenglisch bendan 'biegen'",
+   "function": "Der Druckunterschied zwischen oberem und unterem Kanal bewegt ihn.",
+   "images": [],
+   "en": "Bending of the elastic strip"
+  },
+  {
+   "id": "e104",
+   "from": "basilar_membrane",
+   "to": "travelling_wave",
+   "name": "Laufende Schwingung",
+   "etymology": "Altenglisch rinnan 'laufen'",
+   "function": "Die Steifheit nimmt von der Basis zur Spitze ab und bestimmt den Gipfel.",
+   "images": [],
+   "en": "Running vibration"
+  },
+  {
+   "id": "e105",
+   "from": "travelling_wave",
+   "to": "tonotopy",
+   "name": "Ort des Gipfels",
+   "etymology": "Lateinisch platea 'breite Straße'",
+   "function": "Jede Tonhöhe hat ihren eigenen Platz, wie die Tasten eines Klaviers.",
+   "images": [],
+   "en": "Place of the peak"
+  },
+  {
+   "id": "e106",
+   "from": "travelling_wave",
+   "to": "stereocilia_deflection",
+   "name": "Scherung an der Decke",
+   "etymology": "Altenglisch sceran 'schneiden'",
+   "function": "Streifen und Decke drehen sich um verschiedene Achsen, was die Härchen biegt.",
+   "images": [],
+   "en": "Shearing against the cover"
+  },
+  {
+   "id": "e107",
+   "from": "stereocilia_deflection",
+   "to": "tip_links",
+   "name": "Zug an den Fäden",
+   "etymology": "Altenglisch pullian 'ziehen'",
+   "function": "Biegen zum längsten Härchen hin spannt sie.",
+   "images": [],
+   "en": "Pull on the threads"
+  },
+  {
+   "id": "e108",
+   "from": "tip_links",
+   "to": "hair_cell_transduction",
+   "name": "Mechanisches Öffnen von Kanälen",
+   "etymology": "Griechisch mechane 'Vorrichtung'",
+   "function": "Die schnellste Umwandlung aller Sinne, in Mikrosekunden.",
+   "images": [],
+   "en": "Mechanical opening of channels"
+  },
+  {
+   "id": "e109",
+   "from": "stria_vascularis",
+   "to": "endolymph",
+   "name": "Kaliumpumpe",
+   "etymology": "Mittelniederländisch pompe 'Pumpe'",
+   "function": "Erzeugt eine Spannung von +80 mV, die Batterie des Ohrs.",
+   "images": [],
+   "en": "Potassium pump"
+  },
+  {
+   "id": "e110",
+   "from": "endolymph",
+   "to": "hair_cell_transduction",
+   "name": "Kalium strömt ein",
+   "etymology": "Neulateinisch potassium 'Pottasche'",
+   "function": "Hohe Spannung treibt die Ionen dort ohne Pumpe in die Zelle.",
+   "images": [],
+   "en": "Potassium flows in"
+  },
+  {
+   "id": "e111",
+   "from": "outer_hair_cells",
+   "to": "cochlear_amplifier",
+   "name": "Tanzende Helfer",
+   "etymology": "Altfranzösisch dancier 'Tanz'",
+   "function": "Das Protein Prestin verkürzt und verlängert sie im Takt des Tons.",
+   "images": [],
+   "en": "Dancing helpers"
+  },
+  {
+   "id": "e112",
+   "from": "cochlear_amplifier",
+   "to": "otoacoustic_emissions",
+   "name": "Schall auf dem Weg hinaus",
+   "etymology": "Lateinisch sonus 'Klang'",
+   "function": "Ein Teil der zugeführten Energie verlässt das Ohr durch das Trommelfell.",
+   "images": [],
+   "en": "Sound on the way out"
+  },
+  {
+   "id": "e113",
+   "from": "hair_cell_transduction",
+   "to": "spiral_ganglion_ear",
+   "name": "Abgabe von Glutamat",
+   "etymology": "Lateinisch gluten 'Leim'",
+   "function": "Jede Sinneszelle beliefert etwa zehn Nervenfasern.",
+   "images": [],
+   "en": "Glutamate release"
+  },
+  {
+   "id": "e114",
+   "from": "inner_hair_cells",
+   "to": "spiral_ganglion_ear",
+   "name": "Hauptleitung zum Gehirn",
+   "etymology": "Lateinisch linea 'Faden'",
+   "function": "Etwa 95 Prozent der sensorischen Fasern beginnen hier.",
+   "images": [],
+   "en": "Main line to the brain"
+  },
+  {
+   "id": "e115",
+   "from": "spiral_ganglion_ear",
+   "to": "cochlear_nerve",
+   "name": "Axone zum Hirnstamm",
+   "etymology": "Griechisch axon 'Achse'",
+   "function": "Sie treten durch die Mitte der Schnecke aus.",
+   "images": [],
+   "en": "Axons to the brainstem"
+  },
+  {
+   "id": "e116",
+   "from": "cochlear_nerve",
+   "to": "cochlear_nuclei",
+   "name": "Ende des ersten Neurons",
+   "etymology": "Altenglisch ende 'Ende'",
+   "function": "Die Fasern bleiben bei der Ankunft nach Tonhöhe geordnet.",
+   "images": [],
+   "en": "End of the first neuron"
+  },
+  {
+   "id": "e117",
+   "from": "cochlear_nuclei",
+   "to": "superior_olive",
+   "name": "Teilweise Kreuzung",
+   "etymology": "Lateinisch crux 'Kreuz'",
+   "function": "Deshalb macht ein Schaden oberhalb davon nie ein Ohr taub.",
+   "images": [],
+   "en": "Partial crossing"
+  },
+  {
+   "id": "e118",
+   "from": "superior_olive",
+   "to": "sound_localisation",
+   "name": "Vergleich beider Seiten",
+   "etymology": "Lateinisch comparare 'angleichen'",
+   "function": "Unterschiede bis hinab zu 10 Millionstel Sekunden zählen.",
+   "images": [],
+   "en": "Comparison of both sides"
+  },
+  {
+   "id": "e119",
+   "from": "superior_olive",
+   "to": "inferior_colliculus",
+   "name": "Aufstieg im Lemniscus lateralis",
+   "etymology": "Griechisch lemniskos 'Band'",
+   "function": "Ein Faserbündel führt zum Dach des Mittelhirns.",
+   "images": [],
+   "en": "Climb in the lateral lemniscus"
+  },
+  {
+   "id": "e120",
+   "from": "inferior_colliculus",
+   "to": "medial_geniculate",
+   "name": "Kurzer Arm zum Thalamus",
+   "etymology": "Altenglisch sceort 'kurz'",
+   "function": "Alle Hörfasern müssen diese Schaltstelle passieren.",
+   "images": [],
+   "en": "Short arm to the thalamus"
+  },
+  {
+   "id": "e121",
+   "from": "medial_geniculate",
+   "to": "auditory_cortex",
+   "name": "Hörstrahlung",
+   "etymology": "Griechisch akouein 'hören'",
+   "function": "Das letzte Neuron endet in der oberen Schläfenwindung.",
+   "images": [],
+   "en": "Acoustic radiation"
+  },
+  {
+   "id": "e122",
+   "from": "auditory_cortex",
+   "to": "wernicke_area",
+   "name": "Vom Ton zur Bedeutung",
+   "etymology": "Altenglisch maenan 'meinen'",
+   "function": "Laute werden als Wörter erkannt und mit ihrem Sinn verknüpft.",
+   "images": [],
+   "en": "From tone to meaning"
+  },
+  {
+   "id": "e123",
+   "from": "stapedius_reflex",
+   "to": "stapedius",
+   "name": "Schutzbefehl",
+   "etymology": "Lateinisch protegere 'bedecken'",
+   "function": "Kommt bei einem plötzlichen Knall wie einem Schuss zu spät.",
+   "images": [],
+   "en": "Protective order"
+  },
+  {
+   "id": "e124",
+   "from": "stapedius",
+   "to": "stapes",
+   "name": "Bremse am Steigbügel",
+   "etymology": "Mittelniederländisch braeke 'Bremse'",
+   "function": "Die Spannung schwächt vor allem tiefe Töne.",
+   "images": [],
+   "en": "Brake on the stirrup"
+  },
+  {
+   "id": "e125",
+   "from": "auditory_tube",
+   "to": "tympanic_cavity",
+   "name": "Druckausgleich mit dem Rachen",
+   "etymology": "Lateinisch bilanx 'mit zwei Waagschalen'",
+   "function": "Öffnet sich beim Schlucken und Gähnen, im Flugzeug als Knacken zu spüren.",
+   "images": [],
+   "en": "Pressure balance"
+  },
+  {
+   "id": "e126",
+   "from": "auditory_tube",
+   "to": "otitis_media",
+   "name": "Weg für Keime",
+   "etymology": "Altfranzösisch rute 'Weg'",
+   "function": "Bei Kindern ist sie kurz und liegt fast flach.",
+   "images": [],
+   "en": "Route for germs"
+  },
+  {
+   "id": "e127",
+   "from": "noise_damage",
+   "to": "outer_hair_cells",
+   "name": "Überlastung der Verstärker",
+   "etymology": "Altenglisch hladan 'laden'",
+   "function": "Sie sterben zuerst und wachsen beim Menschen nicht nach.",
+   "images": [],
+   "en": "Overload of the amplifiers"
+  },
+  {
+   "id": "e128",
+   "from": "otosclerosis",
+   "to": "stapes",
+   "name": "Festwachsen der Fußplatte",
+   "etymology": "Lateinisch figere 'befestigen'",
+   "function": "Der Knochen kann nicht mehr schwingen, daher wird Schall nicht weitergegeben.",
+   "images": [],
+   "en": "Fixing of the footplate"
+  },
+  {
+   "id": "e129",
+   "from": "cochlear_implant",
+   "to": "spiral_ganglion_ear",
+   "name": "Elektrische Umgehung",
+   "etymology": "Griechisch elektron 'Bernstein'",
+   "function": "Strom erreicht die Nervenzellen ohne Sinneszellen.",
+   "images": [],
+   "en": "Electrical bypass"
+  },
+  {
+   "id": "e130",
+   "from": "otoliths",
+   "to": "linear_acceleration",
+   "name": "Trägheit der Kristalle",
+   "etymology": "Lateinisch iners 'untätig'",
+   "function": "Wenn das Auto anfährt, bleiben sie einen Moment zurück.",
+   "images": [],
+   "en": "Inertia of the crystals"
+  },
+  {
+   "id": "e131",
+   "from": "linear_acceleration",
+   "to": "vestibular_hair_cells",
+   "name": "Verschieben des schweren Gels",
+   "etymology": "Altenglisch sciftan 'ordnen'",
+   "function": "Biegen zum längsten Härchen hin erregt, weg davon beruhigt.",
+   "images": [],
+   "en": "Shift of the heavy gel"
+  },
+  {
+   "id": "e132",
+   "from": "semicircular_canals",
+   "to": "angular_acceleration",
+   "name": "Nachhinkende Flüssigkeit",
+   "etymology": "Herkunft unsicher",
+   "function": "Jeder Ring antwortet am besten auf Drehung in seiner eigenen Ebene.",
+   "images": [],
+   "en": "Lagging fluid"
+  },
+  {
+   "id": "e133",
+   "from": "angular_acceleration",
+   "to": "vestibular_hair_cells",
+   "name": "Wölben der Klappe",
+   "etymology": "Altfranzösisch boulge 'Lederbeutel'",
+   "function": "Eine Seite wird erregt, der Partner auf der anderen gehemmt.",
+   "images": [],
+   "en": "Bulging of the flap"
+  },
+  {
+   "id": "e134",
+   "from": "vestibular_hair_cells",
+   "to": "vestibular_nerve",
+   "name": "Änderung der Ruherate",
+   "etymology": "Lateinisch cambire 'tauschen'",
+   "function": "Etwa 90 Impulse pro Sekunde steigen oder fallen.",
+   "images": [],
+   "en": "Change of the resting rate"
+  },
+  {
+   "id": "e135",
+   "from": "vestibular_nerve",
+   "to": "vestibular_nuclei",
+   "name": "Eintritt am Hirnstamm",
+   "etymology": "Lateinisch intrare 'hineingehen'",
+   "function": "Einige Fasern gehen direkt zum Kleinhirn.",
+   "images": [],
+   "en": "Entry at the brainstem"
+  },
+  {
+   "id": "e136",
+   "from": "vestibular_nuclei",
+   "to": "vestibulo_ocular_reflex",
+   "name": "Befehle an die Augenmuskeln",
+   "etymology": "Lateinisch ordo 'Reihe, Ordnung'",
+   "function": "Die Antwort kommt binnen etwa zehn Millisekunden.",
+   "images": [],
+   "en": "Orders to the eye muscles"
+  },
+  {
+   "id": "e137",
+   "from": "vestibular_nuclei",
+   "to": "vestibulospinal_tracts",
+   "name": "Befehle an Hals und Beine",
+   "etymology": "Lateinisch ordo 'Reihe, Ordnung'",
+   "function": "Sie stützen den Körper, bevor ein Fallen bemerkt wird.",
+   "images": [],
+   "en": "Orders to neck and legs"
+  },
+  {
+   "id": "e138",
+   "from": "vestibulo_ocular_reflex",
+   "to": "lateral_rectus",
+   "name": "Gegenbewegung des Blicks",
+   "etymology": "Lateinisch contra 'gegen'",
+   "function": "Beim Drehen des Kopfes nach links wird das rechte Auge nach außen gezogen.",
+   "images": [],
+   "en": "Counter-movement of the gaze"
+  },
+  {
+   "id": "e139",
+   "from": "vestibulo_ocular_reflex",
+   "to": "nystagmus",
+   "name": "Rücksprung an der Grenze",
+   "etymology": "Lateinisch limes 'Grenze'",
+   "function": "Erreicht das Auge den Rand, springt es zurück.",
+   "images": [],
+   "en": "Return jump at the limit"
+  },
+  {
+   "id": "e140",
+   "from": "bppv",
+   "to": "semicircular_canals",
+   "name": "Kristalle am falschen Ort",
+   "etymology": "Altnordisch rangr 'krumm'",
+   "function": "Sie fallen meist in den hinteren Ring, im Liegen der tiefste.",
+   "images": [],
+   "en": "Crystals in the wrong place"
+  },
+  {
+   "id": "e141",
+   "from": "proprioception",
+   "to": "vestibular_nuclei",
+   "name": "Nachricht von Hals und Gelenken",
+   "etymology": "Lateinisch novus 'neu'",
+   "function": "Sagt dem Gehirn, ob sich nur der Kopf oder der ganze Körper bewegt.",
+   "images": [],
+   "en": "News from neck and joints"
+  },
+  {
+   "id": "e142",
+   "from": "menieres_disease",
+   "to": "endolymph",
+   "name": "Zu viel Flüssigkeit",
+   "etymology": "Lateinisch fluere 'fließen'",
+   "function": "Das geschwollene Sacksystem kann reißen und beide Flüssigkeiten vermischen.",
+   "images": [],
+   "en": "Too much fluid"
+  },
+  {
+   "id": "e143",
+   "from": "bowman_glands",
+   "to": "odorant_receptors",
+   "name": "Lösen im Schleim",
+   "etymology": "Lateinisch dissolvere 'lösen'",
+   "function": "Nur gelöste Moleküle erreichen die Andockstellen.",
+   "images": [],
+   "en": "Dissolving in mucus"
+  },
+  {
+   "id": "e144",
+   "from": "odorant_receptors",
+   "to": "olfactory_transduction",
+   "name": "Andocken des Dufts",
+   "etymology": "Niederländisch dok 'Dock'",
+   "function": "Ein G-Protein startet die Bildung von zyklischem AMP.",
+   "images": [],
+   "en": "Docking of the scent"
+  },
+  {
+   "id": "e145",
+   "from": "olfactory_transduction",
+   "to": "olfactory_nerve",
+   "name": "Impulse in feinen Fäden",
+   "etymology": "Lateinisch impulsus 'stoßen'",
+   "function": "Die Sinneszelle schickt ihr Axon selbst zum Gehirn.",
+   "images": [],
+   "en": "Impulses in fine threads"
+  },
+  {
+   "id": "e146",
+   "from": "olfactory_basal_cells",
+   "to": "olfactory_neurons",
+   "name": "Lebenslanger Ersatz",
+   "etymology": "Lateinisch re- 'Rücken' + placer 'setzen'",
+   "function": "Einer der wenigen Orte, an denen Nervenzellen erneuert werden.",
+   "images": [],
+   "en": "Lifelong replacement"
+  },
+  {
+   "id": "e147",
+   "from": "olfactory_nerve",
+   "to": "cribriform_plate",
+   "name": "Durchtritt durch die Schädelbasis",
+   "etymology": "Lateinisch passus 'Stufe'",
+   "function": "Ein Schlag auf den Kopf kann die Fäden abscheren.",
+   "images": [],
+   "en": "Passage through the skull base"
+  },
+  {
+   "id": "e148",
+   "from": "cribriform_plate",
+   "to": "olfactory_glomeruli",
+   "name": "Eintritt in die erste Schaltstelle",
+   "etymology": "Lateinisch intrare 'hineingehen'",
+   "function": "Tausende Fasern eines Typs treffen sich in ein oder zwei Knäueln.",
+   "images": [],
+   "en": "Entry into the first relay"
+  },
+  {
+   "id": "e149",
+   "from": "olfactory_glomeruli",
+   "to": "mitral_cells",
+   "name": "Umschaltung auf das zweite Neuron",
+   "etymology": "Mittelniederländisch swijch 'Ast, Zweig'",
+   "function": "Etwa tausend Fasern teilen sich eine Ausgangszelle.",
+   "images": [],
+   "en": "Switch to the second neuron"
+  },
+  {
+   "id": "e150",
+   "from": "mitral_cells",
+   "to": "olfactory_tract",
+   "name": "Abgang von der ersten Schaltstelle",
+   "etymology": "Lateinisch departire 'teilen'",
+   "function": "Axone laufen unter dem Stirnlappen nach hinten.",
+   "images": [],
+   "en": "Departure from the first relay"
+  },
+  {
+   "id": "e151",
+   "from": "olfactory_tract",
+   "to": "olfactory_cortex",
+   "name": "Direkter Weg ohne Thalamus",
+   "etymology": "Lateinisch directus 'gerade'",
+   "function": "Eine Besonderheit dieses Sinns, des ältesten der Evolution.",
+   "images": [],
+   "en": "Direct way without the thalamus"
+  },
+  {
+   "id": "e152",
+   "from": "olfactory_cortex",
+   "to": "scent_memory",
+   "name": "Verbindungen zum limbischen System",
+   "etymology": "Lateinisch limbus 'Grenze'",
+   "function": "Erklären die starken Gefühle, die alte Düfte wecken.",
+   "images": [],
+   "en": "Links to the limbic system"
+  },
+  {
+   "id": "e153",
+   "from": "retronasal_smell",
+   "to": "flavour",
+   "name": "Aroma aus dem Rachen",
+   "etymology": "Griechisch aroma 'Gewürz'",
+   "function": "Mit verstopfter Nase schmeckt Essen fad, obwohl die Zunge arbeitet.",
+   "images": [],
+   "en": "Aroma from the throat"
+  },
+  {
+   "id": "e154",
+   "from": "anosmia",
+   "to": "flavour",
+   "name": "Fades Essen",
+   "etymology": "Lateinisch blandus 'mild'",
+   "function": "Viele Betroffene glauben, sie hätten den Geschmackssinn verloren.",
+   "images": [],
+   "en": "Bland food"
+  },
+  {
+   "id": "e155",
+   "from": "taste_pore",
+   "to": "taste_receptor_cells",
+   "name": "Kontakt mit gelöster Nahrung",
+   "etymology": "Lateinisch contingere 'berühren'",
+   "function": "Speichel bringt die Moleküle zu den feinen Härchen.",
+   "images": [],
+   "en": "Contact with dissolved food"
+  },
+  {
+   "id": "e156",
+   "from": "von_ebner_glands",
+   "to": "circumvallate_papillae",
+   "name": "Spülen des Grabens",
+   "etymology": "Altfranzösisch rincier 'waschen'",
+   "function": "Wässriger Speichel macht Platz für den nächsten Stoff.",
+   "images": [],
+   "en": "Rinsing of the trench"
+  },
+  {
+   "id": "e157",
+   "from": "taste_receptor_cells",
+   "to": "chorda_tympani",
+   "name": "Nachricht von vorn",
+   "etymology": "Lateinisch frons 'Stirn'",
+   "function": "Fasern laufen mit dem Nervus lingualis und schließen sich dann dem siebten Hirnnerv an.",
+   "images": [],
+   "en": "Message from the front"
+  },
+  {
+   "id": "e158",
+   "from": "taste_receptor_cells",
+   "to": "glossopharyngeal_taste",
+   "name": "Nachricht von hinten",
+   "etymology": "Altenglisch baec 'Rücken'",
+   "function": "Besonders empfindlich für bittere Stoffe.",
+   "images": [],
+   "en": "Message from the back"
+  },
+  {
+   "id": "e159",
+   "from": "taste_receptor_cells",
+   "to": "vagus_taste",
+   "name": "Nachricht aus dem Rachen",
+   "etymology": "Altenglisch throte 'Kehle'",
+   "function": "Wichtig für Schlucken, Würgen und Schutz des Atemwegs.",
+   "images": [],
+   "en": "Message from the throat"
+  },
+  {
+   "id": "e160",
+   "from": "chorda_tympani",
+   "to": "solitary_nucleus",
+   "name": "Eintritt mit dem siebten Hirnnerv",
+   "etymology": "Lateinisch intrare 'hineingehen'",
+   "function": "Die Zellkörper liegen im Ganglion geniculi.",
+   "images": [],
+   "en": "Entry with the seventh nerve"
+  },
+  {
+   "id": "e161",
+   "from": "glossopharyngeal_taste",
+   "to": "solitary_nucleus",
+   "name": "Eintritt mit dem neunten Hirnnerv",
+   "etymology": "Lateinisch intrare 'hineingehen'",
+   "function": "Die Zellkörper liegen im unteren Ganglion.",
+   "images": [],
+   "en": "Entry with the ninth nerve"
+  },
+  {
+   "id": "e162",
+   "from": "vagus_taste",
+   "to": "solitary_nucleus",
+   "name": "Eintritt mit dem zehnten Hirnnerv",
+   "etymology": "Lateinisch intrare 'hineingehen'",
+   "function": "Die Zellkörper liegen im unteren Ganglion unter dem Schädel.",
+   "images": [],
+   "en": "Entry with the tenth nerve"
+  },
+  {
+   "id": "e163",
+   "from": "solitary_nucleus",
+   "to": "vpm_thalamus",
+   "name": "Aufstieg auf derselben Seite",
+   "etymology": "Altenglisch climban 'klettern'",
+   "function": "Anders als die meisten Sinne kreuzt dieser Weg kaum.",
+   "images": [],
+   "en": "Climb on the same side"
+  },
+  {
+   "id": "e164",
+   "from": "vpm_thalamus",
+   "to": "gustatory_cortex",
+   "name": "Letzter Schritt zum Bewusstsein",
+   "etymology": "Altenglisch gewaer 'wachsam'",
+   "function": "Qualität und Stärke werden hier bewusst.",
+   "images": [],
+   "en": "Last step to awareness"
+  },
+  {
+   "id": "e165",
+   "from": "gustatory_cortex",
+   "to": "flavour",
+   "name": "Vereinigung mit Duft und Textur",
+   "etymology": "Lateinisch unio 'Einheit'",
+   "function": "Das orbitofrontale Gebiet verschmilzt die Eindrücke.",
+   "images": [],
+   "en": "Union with scent and texture"
+  },
+  {
+   "id": "e166",
+   "from": "trpv1",
+   "to": "flavour",
+   "name": "Schärfe als milder Schmerz",
+   "etymology": "Lateinisch pungere 'stechen'",
+   "function": "Scharfe Gewürze sind kein Geschmack, sondern ein Schmerzsignal.",
+   "images": [],
+   "en": "Pungency as mild pain"
+  },
+  {
+   "id": "e167",
+   "from": "melanocytes",
+   "to": "melanoma",
+   "name": "Unkontrolliertes Wachstum",
+   "etymology": "Altfranzösisch contrerolle 'Register'",
+   "function": "Mutationen entstehen oft nach Sonnenbränden in der Kindheit.",
+   "images": [],
+   "en": "Uncontrolled growth"
+  },
+  {
+   "id": "e168",
+   "from": "actinic_keratosis",
+   "to": "squamous_cell_carcinoma",
+   "name": "Schritt zum Krebs",
+   "etymology": "Lateinisch cancer 'Krebs'",
+   "function": "Etwa eine von zehn lange bestehenden Stellen verändert sich.",
+   "images": [],
+   "en": "Step to cancer"
+  },
+  {
+   "id": "e169",
+   "from": "desmosomes_skin",
+   "to": "pemphigus",
+   "name": "Angriff auf die Nieten",
+   "etymology": "Italienisch attaccare 'in den Kampf ziehen'",
+   "function": "Zellen verlieren den Halt aneinander, und im Epithel entstehen Blasen.",
+   "images": [],
+   "en": "Attack on the rivets"
+  },
+  {
+   "id": "e170",
+   "from": "otoacoustic_emissions",
+   "to": "sensorineural_hearing_loss",
+   "name": "Fehlendes Echo als Warnung",
+   "etymology": "Griechisch echo 'Klang'",
+   "function": "Bleibt der Test beim Neugeborenen stumm, folgen weitere Untersuchungen.",
+   "images": [],
+   "en": "Missing echo as a warning"
+  }
+ ]
+}

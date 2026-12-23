@@ -124,7 +124,7 @@ dialog{border:1px solid var(--bd);border-radius:16px;padding:18px;width:min(720p
 dialog::backdrop{background:#0007}
 dialog h3{margin:0 0 10px}
 .r3{flex-wrap:nowrap}.r3 button{flex:1 1 auto;padding-left:6px;padding-right:6px;white-space:nowrap}
-#updn .box{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:12px}#updn button{margin-left:6px}
+#updn .box,#welLang .box{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:12px}#updn button{margin-left:6px}
 dialog .sgrp,dialog .box{border:1px solid var(--bd);border-radius:12px;padding:6px 12px 12px;margin-top:10px}.sgrp>b,.box>b{font-size:13px}.adv{margin-top:10px}.adv summary{cursor:pointer;color:var(--ac)}
 dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 .menu .mh{margin:14px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.menu .mh:first-child{margin-top:0}
@@ -185,7 +185,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
     <div class="tfilter"><input id="tq" type="search" placeholder="Gliederung filtern…" autocomplete="off" aria-label="Gliederung filtern"><select id="tf" aria-label="Nur zeigen"><option value="">Alle Strukturen</option><option value="nofn">Ohne Beschreibung</option><option value="noety">Ohne Wortherkunft</option><option value="noimg">Ohne Bild</option><option value="img">Mit Bild</option><option value="note">Mit meiner Notiz</option></select></div>
     <div id="tcount" class="hint"></div>
     <div id="tree"></div>
-    <div id="selbar"><span id="selTx"></span><button data-act="studymgr">Liste</button><button data-act="selall">All</button><button data-act="selnone">Keine</button><button class="p" data-act="seldone">Erledigt</button></div>
+    <div id="selbar"><span id="selTx"></span><button data-act="studymgr">Liste</button><button data-act="selall">Alle</button><button data-act="selnone">Keine</button><button class="p" data-act="seldone">Erledigt</button></div>
   </section>
   <section id="pDetail"><div id="crumbs">Übersicht</div><div id="detail"></div></section>
 </div>
@@ -283,7 +283,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
   <div class="row"><button class="p" id="bSrs">Speichern</button><button id="bSrsDef">Standardwerte</button><button data-close>Schließen</button></div></dialog>
 
 <dialog id="dShareApp"><h3>App teilen</h3>
-  <p class="hint" style="margin-top:0">Send this link. It opens the app in the browser; on Android tap ⋮ → “Install app” (or “Add to Home screen”) to keep it like an app. The app starts empty: datasets come from 🌐 Dataset catalog. Your own datasets and progress are not sent (for that use 💾 Back up everything).</p>
+  <p class="hint" style="margin-top:0">Verschicke diesen Link. Er öffnet die App im Browser; auf Android auf ⋮ → „App installieren“ (oder „Zum Startbildschirm hinzufügen“) tippen, dann bleibt sie wie eine App. Die App startet leer: Datensätze kommen aus dem 🌐 Datensatz-Katalog. Deine eigenen Datensätze und dein Lernstand werden nicht mitgeschickt (dafür gibt es 💾 Alles sichern).</p>
   <input id="saUrl" readonly aria-label="Link zur App" style="width:100%">
   <div class="row"><button class="p" id="saShare" hidden>📤 Teilen…</button><button id="saCopy">📋 Link kopieren</button><button data-close>Schließen</button></div></dialog>
 <dialog id="dCat"><h3>Datensatz-Katalog</h3><div id="catList"><p class="hint">Lade…</p></div><div class="row"><button data-close>Schließen</button></div></dialog>
@@ -292,7 +292,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 
 <dialog id="dData">
   <h3>Datensatz importieren</h3>
-  <label>Choose one or more JSON files (datasets, or a backup made with “Back up everything”)</label><input type="file" id="file" accept=".json,application/json" multiple>
+  <label>Wähle eine oder mehrere JSON-Dateien (Datensätze oder eine Sicherung aus „Alles sichern“)</label><input type="file" id="file" accept=".json,application/json" multiple>
   <label>…oder JSON hier einfügen</label>
   <textarea id="paste" placeholder='{"meta":{...},"nodes":[...],"edges":[...]}'></textarea>
   <div id="err"></div>
@@ -527,7 +527,7 @@ function renderTree(){
     $('#tcount').textContent=hit.length+' von '+data.nodes.length+' Strukturen angezeigt';
   }else $('#tcount').textContent='';
   $('#bStar').classList.toggle('on',!!treeVis);
-  t.innerHTML=!curTitle?'<div class="pad"><h2 style="margin-top:8px">Willkommen 👋</h2><p>Lerne Anatomie und Physiologie mit Karteikarten, Quiz und Übersichtskarten.</p><p class="hint" id="welInfo">'+welInfo()+'</p><div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600">⬇ Alle Datensätze holen</button><button data-wcat>🌐 Aus dem Katalog wählen</button><button data-wel>📂 Datei(en) importieren</button></div><div id="welMsg" aria-live="polite"></div></div>':data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">Noch keine Strukturen. Nutze ☰ → Struktur.</p>';
+  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Willkommen 👋</h2><p>Lerne Anatomie und Physiologie mit Karteikarten, Quiz und Übersichtskarten.</p><p class="hint" id="welInfo">'+welInfo()+'</p><div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600">⬇ Alle Datensätze holen</button><button data-wcat>🌐 Aus dem Katalog wählen</button><button data-wel>📂 Datei(en) importieren</button></div><div id="welMsg" aria-live="polite"></div></div>':data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">Noch keine Strukturen. Nutze ☰ → Struktur.</p>';
   t.scrollTop=st;
 }
 function clearDetail(){
@@ -705,7 +705,8 @@ function showSummary(id){
 /* ---------- The same structure in other datasets of the library ---------- */
 const isBackup=t=>/ \(backup \d{4}-/.test(t);
 /* same name, different thing: these entries are never joined with others under that name [name, dataset] */
-const HOMONYM=new Set(['foramen ovale|Human Skeletal System','central canal|Human Skeletal System','chief cells|Human Digestive System','corona radiata|Human Reproductive System','granular layer|Human Skin and Senses','infundibulum|Human Cardiovascular System']);
+const HOMONYM=new Set(['foramen ovale|Human Skeletal System','central canal|Human Skeletal System','chief cells|Human Digestive System','corona radiata|Human Reproductive System','granular layer|Human Skin and Senses','infundibulum|Human Cardiovascular System',
+  /* German names */ 'epiphyse|Human Skeletal System','hauptzellen|Human Digestive System','hauptzellen|Human Urinary System','wechseljahre|Human Reproductive System','unterkieferast|Human Skeletal System','vasodilatation|Human Skin and Senses','dehnbarkeit|Human Cardiovascular System']);
 /* the names under which a structure can be recognised in another dataset (abbreviations of up to three letters mean too many things) */
 function nameKeys(n,title){
   const f=s=>usTxt(normTxt(s));
@@ -1141,10 +1142,10 @@ async function renderImgSt(){
   storageLine();
   await imgReady;
   const sup=typeof window.showDirectoryPicker==='function',dirM=IMG.mode==='dir';
-  $('#ist_now').textContent=dirM?'📁 Folder “'+IMG.dir.name+'”':'🌐 Browser-Speicher (in dieser App)';
+  $('#ist_now').textContent=dirM?'📁 Ordner „'+IMG.dir.name+'“':'🌐 Browser-Speicher (in dieser App)';
   $('#ist_perm').hidden=!(dirM&&IMG.need);$('#ist_db').hidden=!dirM;$('#ist_dir').hidden=!sup;
   $('#ist_dir').textContent=dirM?'📁 Anderen Ordner wählen':'📁 Ordner / SD-Karte wählen';
-  $('#ist_help').textContent=sup?'Tip for the SD card: in the picker tap the menu at the top left, choose the SD card, create a new folder (for example “Images”) and confirm “Use this folder”. Pictures that are already saved are moved there. After a restart Android may ask for access again; then tap “Allow access”.':'Dieser Browser kann keinen Ordner auswählen. Unter Android geht es in Chrome oder Edge mit der installierten App (☰ → App installieren).';
+  $('#ist_help').textContent=sup?'Tipp für die SD-Karte: Tippe in der Auswahl oben links auf das Menü, wähle die SD-Karte, lege einen neuen Ordner an (zum Beispiel „Bilder“) und bestätige mit „Diesen Ordner verwenden“. Schon gespeicherte Bilder ziehen dorthin um. Nach einem Neustart fragt Android vielleicht noch einmal nach dem Zugriff; tippe dann auf „Zugriff erlauben“.':'Dieser Browser kann keinen Ordner auswählen. Unter Android geht es in Chrome oder Edge mit der installierten App (☰ → App installieren).';
   $('#ist_auto').textContent=!sup?'':!dirM?'Mit einem Ordner legt die App dort auch einmal am Tag eine Sicherung von allem ab.':IMG.need?'':autoLast?'💾 Automatische Sicherung: einmal am Tag in diesen Ordner. Zuletzt: '+autoLast+'. Zurückholen: ☰ → Datensatz importieren.':'💾 Automatische Sicherung: einmal am Tag in diesen Ordner.';
   if(dirM&&IMG.need){$('#ist_stat').textContent='Der Ordner braucht deine Erlaubnis. Tippe auf „Zugriff erlauben“. Bis dahin kommen die Bilder aus dem Internet.';$('#ist_clean').disabled=true;return}
   $('#ist_clean').disabled=false;
@@ -1178,7 +1179,7 @@ $('#ist_dir').onclick=async()=>{
       r={moved,left,failed};
     }
     await imgMeta('dir',h);await imgMeta('mode','dir');
-    objUrls.clear();toast('Pictures are now stored in “'+h.name+'”. '+moveMsg(r));await autoBackup();
+    objUrls.clear();toast('Bilder liegen jetzt in „'+h.name+'“. '+moveMsg(r));await autoBackup();
   }catch(e){IMG.dir=oldDir;IMG.mode=oldMode;IMG.idx=oldIdx;IMG.need=oldNeed;toast('Dieser Ordner geht nicht: '+(e&&e.message||e))}
   renderImgSt();hydrateImgs();prefetchImages();
 };
@@ -1336,10 +1337,10 @@ function showStudy(){
   data.nodes.filter(n=>!n.parent||!N[n.parent]).forEach(n=>walk(n.id,0));
   $('#crumbs').textContent='Studienliste';
   $('#detail').innerHTML=`<h2>★ Meine Studienliste</h2>`+(s.size
-    ?`<p class="hint">${s.size} Struktur${s.size>1?'en':''} · ${cardList('list').length} cards. Learn, flashcards and quiz can use this list (choose “My study list” in their scope menu). ✕ removes only that one structure.</p>`
+    ?`<p class="hint">${s.size} Struktur${s.size>1?'en':''} · ${cardList('list').length} Karten. Lernen, Karteikarten und Quiz können diese Liste verwenden (im Feld Umfang „Meine Studienliste“ wählen). ✕ entfernt nur diese eine Struktur.</p>`
      +`<div class="row"><button class="p" data-act="studylearn">🎓 Diese Liste lernen</button><button data-act="studyedit">☑ In der Gliederung wählen</button><button data-act="studytree">${treeOnly?'☰ Ganze Gliederung zeigen':'★ Gliederung: nur meine Liste'}</button><button class="d" data-act="studyclear">Liste leeren</button></div>`
      +`<div class="sec"><b>Gewählte Strukturen</b>${rows.map(([id,d])=>`<div class="srow" style="padding-left:${Math.min(d,6)*14}px">${link(id,nm(id))}<button data-unstudy="${esc(id)}" aria-label="${esc(nm(id))} von der Liste nehmen">✕</button></div>`).join('')}</div>`
-    :`<p class="hint">Your list is empty, so Learn, flashcards and quiz use the whole dataset. Choose structures to focus on exactly what you want to learn: tap ☑ in the outline, or “Add to study list” on a structure page.</p><div class="row"><button class="p" data-act="studyedit">☑ In der Gliederung wählen</button></div>`);
+    :`<p class="hint">Deine Liste ist leer, deshalb verwenden Lernen, Karteikarten und Quiz den ganzen Datensatz. Wähle Strukturen aus, um genau das zu lernen, was du willst: Tippe in der Gliederung auf ☑ oder auf einer Strukturseite auf „Auf die Studienliste“.</p><div class="row"><button class="p" data-act="studyedit">☑ In der Gliederung wählen</button></div>`);
   goTab('l');$('#pDetail').scrollTop=0;
   lastDetail={k:'s'};pushView(lastDetail);
 }
@@ -1558,6 +1559,7 @@ const inWords=ms=>{const h=Math.round(ms/36e5);return h<1?'weniger als einer Stu
 const slim=i=>Object.keys(lib).length>3&&!i.learned&&i.title!==curTitle&&!i.listed;
 const slimDeck=i=>`<div class="deck slim"><div><h3>${esc(dsN(i.title))}${i.core?' <span class="tag">⭐ das Wichtigste</span>':''}</h3><span class="hint">${i.total} Karten${i.fresh?' · '+i.fresh+' neue heute':i.capped?' · Tagesmenge erreicht ✓':''}</span></div><button data-open="${esc(i.title)}" aria-label="${esc(dsN(i.title))} ansehen">☰</button>${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 neue</button>`:`<button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'} aria-label="${esc(dsN(i.title))} lernen">🎓 Lernen</button>`}</div>`;
 function showToday(){
+  if(!autoBusy&&catItems.some(e=>langOff(e)&&needsUpdate(e)))setTimeout(autoUpdate,300);   /* the change of language was interrupted: go on */
   selE=null;ed=null;
   const titles=Object.keys(lib).sort((a,b)=>(b===curTitle)-(a===curTitle));
   /* order: the open one, then datasets with cards to repeat, then other started ones, then new ones */
@@ -2017,7 +2019,7 @@ q.addEventListener('input',()=>{
   const hits=searchHits(q.value),oth=otherHits(q.value),part=hits.length&&hits[0].s>7;
   const rows=hits.map(h=>{
     if(h.e)return `<div data-edge="${esc(h.e.id)}">↔ ${esc(h.e.name)}<small>${esc(nm(h.e.from))} → ${esc(nm(h.e.to))}</small></div>`;
-    const inf=[h.n.parent&&N[h.n.parent]?'in '+esc(N[h.n.parent].name):'',h.syn?'also called “'+esc(h.syn)+'”':'',h.s===6?'in der Beschreibung gefunden':''].filter(Boolean).join(' · ');
+    const inf=[h.n.parent&&N[h.n.parent]?'in '+esc(N[h.n.parent].name):'',h.syn?'auch genannt „'+esc(h.syn)+'“':'',h.s===6?'in der Beschreibung gefunden':''].filter(Boolean).join(' · ');
     return `<div data-go="${esc(h.n.id)}">${esc(h.n.name)}${inf?`<small>${inf}</small>`:''}</div>`;
   }).join('');
   const orow=oth.map(h=>`<div data-xgo="${esc(h.n.id)}" data-xt="${esc(h.t)}">${esc(h.n.name)}<small>im Datensatz ${esc(h.t)}</small></div>`).join('');
@@ -2106,7 +2108,7 @@ const dlg={share:$('#dShareApp'),inst:$('#dInst'),menu:$('#dMenu'),lib:$('#dLib'
 function openLib(){
   const k=Object.keys(lib);
   $('#libList').innerHTML=(k.length?k.map(t=>{const g=lib[t].data;
-    return `<div class="li"><div><b>${esc(dsN(t))}</b>${t===curTitle?' <span class="tag">open</span>':''}<br><span class="hint">${g.nodes.length} Strukturen · ${g.edges.length} Verbindungen</span>${lib[t].old?`<br><button style="margin-top:6px" data-lundo="${esc(t)}" title="Zurück zur Fassung vor der letzten Aktualisierung">↩ Aktualisierung zurücknehmen</button>`:''}</div><div class="row" style="margin:0"><button data-lload="${esc(t)}">Öffnen</button><button class="d" data-ldel="${esc(t)}" aria-label="Löschen">🗑</button></div></div>`}).join(''):'<p class="hint">Noch keine Datensätze. Importiere eine Datensatz-Datei.</p>')
+    return `<div class="li"><div><b>${esc(dsN(t))}</b>${t===curTitle?' <span class="tag">geöffnet</span>':''}<br><span class="hint">${g.nodes.length} Strukturen · ${g.edges.length} Verbindungen</span>${lib[t].old?`<br><button style="margin-top:6px" data-lundo="${esc(t)}" title="Zurück zur Fassung vor der letzten Aktualisierung">↩ Aktualisierung zurücknehmen</button>`:''}</div><div class="row" style="margin:0"><button data-lload="${esc(t)}">Öffnen</button><button class="d" data-ldel="${esc(t)}" aria-label="Löschen">🗑</button></div></div>`}).join(''):'<p class="hint">Noch keine Datensätze. Importiere eine Datensatz-Datei.</p>')
     +'<div class="row"><button class="p" data-lcat>🌐 Datensatz-Katalog</button><button data-limp>📂 Datei(en) importieren</button></div>';
   dlg.lib.showModal();
 }
@@ -2168,12 +2170,12 @@ const SHARE_TXT='Eine kostenlose Lern-App für Anatomie und Physiologie: Karteik
 function openShareApp(){$('#saUrl').value=appUrl();$('#saShare').hidden=!navigator.share;dlg.share.showModal()}
 async function shareApp(){
   try{await navigator.share({title:'Lern-App Anatomie',text:SHARE_TXT,url:appUrl()})}
-  catch(e){if(!e||e.name!=='AbortError')toast('Sharing did not work here. Use “Copy link” instead.')}
+  catch(e){if(!e||e.name!=='AbortError')toast('Teilen hat hier nicht geklappt. Nimm stattdessen „Link kopieren“.')}
 }
 async function shareBackup(){
   if(!Object.keys(lib).length){toast('Es gibt noch nichts zu sichern.');return}
   try{await navigator.share({files:[new File([backupText()],backupName(),{type:'application/json'})],title:'Sicherung der Lern-App'});markExport()}
-  catch(e){if(!e||e.name!=='AbortError')toast('Sharing did not work here. Use “Back up everything” instead.')}
+  catch(e){if(!e||e.name!=='AbortError')toast('Teilen hat hier nicht geklappt. Nimm stattdessen „Alles sichern“.')}
 }
 /* a backup file: datasets that are already here unchanged are skipped quietly; for a changed one you choose (replace, keep both, skip) */
 async function restoreBackup(j){
@@ -2294,8 +2296,8 @@ async function saveEntry(title,entry){
 async function updateDataset(title,neu,sha){
   validate(neu);const cur=lib[title],r=mergeUpdate(clone(cur.data),cur.src&&cur.src.base,neu);
   validate(r.data);
-  const {old,...was}=cur;   /* one step back is enough */
-  await saveEntry(title,{saved:Date.now(),data:r.data,src:{sha,base:baseOf(neu)},old:was});
+  const {old,...was}=cur,lang=x=>((x||{}).meta||{}).language||'',turned=lang(cur.data)!==lang(neu);   /* one step back is enough; none after a change of language */
+  await saveEntry(title,{saved:Date.now(),data:r.data,src:{sha,base:baseOf(neu)},...(turned?{}:{old:was})});
   return r;
 }
 async function undoUpdate(title){
@@ -2457,22 +2459,22 @@ function updNote(){updCount=catItems.filter(needsUpdate).length;const el=$('#upd
 const freshSets=()=>Object.keys(lib).length?missing().filter(e=>!catSeen.includes(e.title)):[];
 function updHtml(){
   const f=freshSets();
-  return (updDone.length?`<div class="box">✓ <b>Neue Texte geladen</b> <span class="hint">${updDone.map(t=>esc(dsN(t))).join(', ')}</span> <button data-updok aria-label="Ausblenden">OK</button></div>`:'')+
+  return langHint()+(updDone.length?`<div class="box">✓ <b>Neue Texte geladen</b> <span class="hint">${updDone.map(t=>esc(dsN(t))).join(', ')}</span> <button data-updok aria-label="Ausblenden">OK</button></div>`:'')+
     (updCount?`<div class="box">🔄 <b>${updCount} Datens${updCount>1?'ätze':'atz'}</b> mit neuen Texten. <button data-m="cat">Zeigen</button></div>`:'')+
     (f.length?`<div class="box">✨ <b>${f.length} weitere${f.length>1?' Datensätze':'r Datensatz'}</b> <span class="hint">${f.map(e=>esc(dsShort(e.title))).join(', ')} (${sizeOf(f)})</span><div class="row" style="margin:8px 0 0"><button class="p" data-getall>⬇ ${f.length>1?'Alle holen':'Holen'}</button><button data-seen>Jetzt nicht</button></div></div>`:'');
 }
 let autoBusy=false;
 async function autoUpdate(){
   const l=catItems.filter(e=>needsUpdate(e)&&(autoUpd||langOff(e)));
-  if(autoBusy||!l.length)return;autoBusy=true;if(l.some(langOff))toast('Die Datensätze wechseln in diese Sprache…');
+  if(autoBusy||!l.length)return;autoBusy=true;const turn=l.some(langOff);if(turn)toast('Die Datensätze wechseln in diese Sprache…');
   try{
     for(const e of l){
       const x=lib[e.title];if(!x.src||x.hold===e.sha1||(fh&&e.title===curTitle))continue;
       let j;try{j=parseDataset(await fetchDataset(e))}catch(err){continue}
       if(!curView||curView.k!=='t'||document.querySelector('dialog[open]:not(#dCat)'))break;   /* never change texts in the middle of learning or editing; the next start tries again */
-      try{await updateDataset(e.title,j,e.sha1);updDone.push(e.title)}catch(err){}
+      const turned=langOff(e);try{await updateDataset(e.title,j,e.sha1);if(!turned)updDone.push(e.title)}catch(err){}
     }
-  }finally{autoBusy=false;updNote();if(dlg.cat.open)renderCatalog()}
+  }finally{autoBusy=false;if(turn&&curView&&curView.k==='t'&&!document.querySelector('dialog[open]'))showToday();updNote();if(dlg.cat.open)renderCatalog()}
 }
 async function lookForDataUpdates(){
   if(!webVersion()||navigator.onLine===false)return;
@@ -2964,15 +2966,15 @@ function pairDone(c,ok){   /* one round counts once per pair and day */
 }
 /* ---------- Word roots: the origins of all datasets, turned round (from the root to every term that contains it) ----------
    Read from texts like: Greek haima 'blood' + philos 'loving'. rootProg {root:{b right answers in a row, due}} is kept in kv "roots". */
-const ROOT_LANG=LANG==='de'?'altenglisch|mittelenglisch|altfranzösisch|altnordisch|althochdeutsch|mittelhochdeutsch|mittelniederländisch|mittellateinisch|spätlateinisch|neulateinisch|lateinisch|griechisch|englisch|französisch|deutsch|italienisch|spanisch|portugiesisch|niederländisch|dänisch|arabisch|persisch|japanisch|Sanskrit':'Old English|Middle English|Old French|Old Norse|Old High German|Middle High German|Middle Dutch|Medieval Latin|Late Latin|New Latin|Modern Latin|Latin|Greek|English|French|German|Italian|Spanish|Portuguese|Dutch|Danish|Arabic|Persian|Japanese|Sanskrit';
-const ROOT_RX=new RegExp("(?:(?<![\\p{L}])("+ROOT_LANG+")\\s+)?((?:[^\\s'+,;:()]+\\s+)*?)([^\\s'+,;:()]+)(?:\\s+\\([^)]*\\))?\\s+'([^']+)'",'gu');
+const ROOT_LANG=LANG==='de'?'altenglisch|mittelenglisch|altfranzösisch|altnordisch|althochdeutsch|mittelhochdeutsch|mittelniederländisch|mittellateinisch|spätlateinisch|neulateinisch|lateinisch|griechisch|englisch|französisch|deutsch|italienisch|spanisch|portugiesisch|niederländisch|dänisch|arabisch|persisch|japanisch|türkisch|malaiisch|altitalienisch|hochdeutsch|mittelniederdeutsch|niederdeutsch|provenzalisch|Sanskrit':'Old English|Middle English|Old French|Old Norse|Old High German|Middle High German|Middle Dutch|Medieval Latin|Late Latin|New Latin|Modern Latin|Latin|Greek|English|French|German|Italian|Spanish|Portuguese|Dutch|Danish|Arabic|Persian|Japanese|Sanskrit';
+const ROOT_RX=new RegExp("(?:(?<![\\p{L}])("+ROOT_LANG+")\\s+)?((?:[^\\s'+,;:()]+\\s+)*?)([^\\s'+,;:()]+)(?:\\s+\\([^)]*\\))?\\s+'([^']+)'",'giu');
 const rootMem=new Map();
 function rootsOf(t){
   if(!t)return [];if(rootMem.has(t))return rootMem.get(t);
   const out=[];let lang='';
   for(const m of t.matchAll(ROOT_RX)){
-    if(m[1])lang=m[1];
-    if(m[2].trim()||new RegExp('^('+ROOT_LANG+')$').test(m[3])||/^[A-Z]/.test(m[3]))continue;   /* fixed phrases and names are no roots */
+    if(m[1])lang=LANG==='de'?m[1].toLowerCase():m[1];
+    if(m[2].trim()||new RegExp('^('+ROOT_LANG+')$','i').test(m[3])||/^[A-Z]/.test(m[3]))continue;   /* fixed phrases and names are no roots */
     const k=normTxt(m[3]).replace(/ /g,'');if(k.length>1&&!out.some(r=>r.k===k))out.push({k,w:m[3],lang,mean:m[4]});
   }
   if(rootMem.size>9000)rootMem.clear();rootMem.set(t,out);return out;
@@ -3174,6 +3176,11 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{if(e.target.id==='sb_ds'){if(switchTo(e.target.value))rerenderView()}});
 /* German and English are two pages (index.html, de.html) with one storage; the datasets change their texts by themselves afterwards */
 const pageFor=l=>new URL(l==='de'?'de.html':'index.html',location.href).href;
+/* German device, no language chosen yet: offer the German version once */
+function langHint(){
+  try{if(LANG!=='en'||!webVersion()||!/^de\b/i.test(navigator.language||'')||localStorage.getItem('wg_lang'))return ''}catch(e){return ''}
+  return '<div class="box" data-langhint lang="de">🇩🇪 <b>Die App gibt es auch auf Deutsch.</b> <span class="hint">Lernstand und Notizen bleiben erhalten.</span><div class="row" style="margin:8px 0 0"><button class="p" data-m="lang">Auf Deutsch umschalten</button><button data-keepen>Bei Englisch bleiben</button></div></div>';
+}
 function setLang(l){try{localStorage.setItem('wg_lang',l)}catch(e){}location.replace(pageFor(l))}
 const MENU={lang:()=>setLang(LANG==='de'?'en':'de'),
   lib:openLib,
@@ -3280,6 +3287,7 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-lcat]')){dlg.lib.close();dlg.data.close();MENU.cat();return}
   if(x=t.closest('[data-getall]')){getAll(x);return}
   if(t.closest('[data-seen]')){markSeen(catItems.map(e=>e.title)).then(updNote);toast('Du findest sie jederzeit unter ☰ → Katalog.');return}
+  if(t.closest('[data-keepen]')){try{localStorage.setItem('wg_lang','en')}catch(x){}document.querySelectorAll('[data-langhint]').forEach(x=>x.remove());return}
   if(t.closest('[data-updok]')){updDone=[];updNote();return}
   if(t.closest('[data-wcat]')){MENU.cat();return}
   if(x=t.closest('[data-cupd]')){updateFromCatalog([catItems[+x.dataset.cupd]],x);return}

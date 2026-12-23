@@ -14,9 +14,14 @@ def main():
             if not title or not isinstance(d['nodes'], list) or not isinstance(d['edges'], list): raise ValueError('meta/nodes/edges fehlen')
         except Exception as e:
             errs.append(f'{p.name}: {e}'); continue
-        entries.append({'title': title, 'file': p.name, 'language': m.get('language', ''), 'description': m.get('description', ''),
+        e = {'title': title, 'file': p.name, 'language': m.get('language', ''), 'description': m.get('description', ''),
                         'structures': len(d['nodes']), 'connections': len(d['edges']), 'bytes': p.stat().st_size,
-                        'sha1': hashlib.sha1(p.read_bytes()).hexdigest()[:12]})
+                        'sha1': hashlib.sha1(p.read_bytes()).hexdigest()[:12]}
+        entries.append(e); g = HERE / 'de' / p.name   # deutsche Fassung: gleicher Titel (Schluessel), gleiche ids, eigener Anzeigename
+        if g.exists():
+            x = json.loads(g.read_text(encoding='utf-8')); m = x['meta']
+            if m['title'] != title or [n['id'] for n in x['nodes']] != [n['id'] for n in d['nodes']] or len(x['edges']) != len(d['edges']): errs.append(f'de/{p.name}: passt nicht zur englischen Fassung, build_dataset.py laufen lassen')
+            e['de'] = {'file': 'de/' + p.name, 'label': m['label'], 'language': m['language'], 'description': m['description'], 'bytes': g.stat().st_size, 'sha1': hashlib.sha1(g.read_bytes()).hexdigest()[:12]}
     titles = [e['title'] for e in entries]
     errs += [f'doppelter Titel: {t}' for t in set(titles) if titles.count(t) > 1]
     if errs:
@@ -24,6 +29,8 @@ def main():
     out = {'version': 1, 'datasets': entries}
     cp = HERE / 'cases/cases.json'   # Fallbeispiele (build_cases.py); aeltere App-Fassungen ueberlesen den Eintrag
     if cp.exists(): out['cases'] = {'file': 'cases/cases.json', 'count': len(json.loads(cp.read_text(encoding='utf-8'))['cases']), 'sha1': hashlib.sha1(cp.read_bytes()).hexdigest()[:12]}
+    cp = HERE / 'de/cases.json'
+    if cp.exists() and 'cases' in out: out['cases']['de'] = {'file': 'de/cases.json', 'count': len(json.loads(cp.read_text(encoding='utf-8'))['cases']), 'sha1': hashlib.sha1(cp.read_bytes()).hexdigest()[:12]}
     (HERE / 'index.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'ok: {len(entries)} Datensatz/Datensaetze -> index.json')
 if __name__ == '__main__': main()

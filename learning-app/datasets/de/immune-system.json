@@ -1,0 +1,4433 @@
+{
+ "meta": {
+  "title": "Human Immune System",
+  "label": "Immunsystem des Menschen",
+  "language": "Deutsch",
+  "description": "Barrieren, Abwehrzellen, lymphatische Organe und Lymphgefäße, Entzündung, Komplement, Botenstoffe, T- und B-Zellen, Antikörper, Gedächtnis und Impfung, Erreger, Allergie, Autoimmunität und Behandlung, mit Wortherkunft und Funktion."
+ },
+ "nodes": [
+  {
+   "id": "immune_system",
+   "name": "Immunsystem",
+   "parent": null,
+   "etymology": "Lateinisch immunis 'befreit, frei'",
+   "function": "Zellen, Organe und Proteine, die Keime, Fremdstoffe und kranke Körperzellen erkennen und beseitigen und gesundes Gewebe verschonen.",
+   "images": [],
+   "en": "Immune system",
+   "synonyms": [
+    "Abwehrsystem"
+   ]
+  },
+  {
+   "id": "body_barriers",
+   "name": "Schutzbarrieren des Körpers",
+   "parent": "immune_system",
+   "etymology": "Altfranzösisch barriere 'Hindernis'",
+   "function": "Erste Verteidigungslinie, die die meisten Keime von vornherein draußen hält.",
+   "images": [],
+   "en": "Barriers of the body"
+  },
+  {
+   "id": "immune_cells",
+   "name": "Zellen des Immunsystems",
+   "parent": "immune_system",
+   "etymology": "Lateinisch cellula 'kleiner Raum'",
+   "function": "Weiße Blutzellen und ihre Verwandten im Gewebe, fast alle aus dem Knochenmark.",
+   "images": [],
+   "en": "Cells of the immune system"
+  },
+  {
+   "id": "lymphoid_organs",
+   "name": "Lymphatische Organe",
+   "parent": "immune_system",
+   "etymology": "Lateinisch lympha 'klares Wasser'",
+   "function": "Orte, an denen Abwehrzellen gebildet, geschult und mit Fremdstoffen zusammengebracht werden.",
+   "images": [],
+   "en": "Lymphoid organs"
+  },
+  {
+   "id": "lymph_vessel_system",
+   "name": "Lymphgefäße",
+   "parent": "immune_system",
+   "etymology": "Lateinisch lympha 'klares Wasser'",
+   "function": "Einbahnwege, die Gewebsflüssigkeit ins Blut zurückführen und Keime und Zellen an den Filtern vorbeileiten.",
+   "images": [],
+   "en": "Lymphatic vessels"
+  },
+  {
+   "id": "innate_immunity",
+   "name": "Angeborene Abwehr",
+   "parent": "immune_system",
+   "etymology": "Lateinisch innatus 'angeboren'",
+   "function": "Schnelle, von Geburt an vorhandene Verteidigung; erkennt häufige Muster von Keimen binnen Minuten bis Stunden.",
+   "images": [],
+   "en": "Innate immunity",
+   "synonyms": [
+    "unspezifische Abwehr"
+   ]
+  },
+  {
+   "id": "complement_system",
+   "name": "Komplementsystem",
+   "parent": "immune_system",
+   "etymology": "Lateinisch complementum 'was auffüllt'",
+   "function": "Etwa 30 Plasmaproteine, die einander in einer Kette aktivieren, Keime markieren und Löcher in sie machen.",
+   "images": [],
+   "en": "Complement system"
+  },
+  {
+   "id": "immune_messengers",
+   "name": "Botenstoffe der Abwehr",
+   "parent": "immune_system",
+   "etymology": "Lateinisch missus 'gesandt'",
+   "function": "Kleine Proteine und Fette, mit denen die Zellen einander rufen, aktivieren und beruhigen.",
+   "images": [],
+   "en": "Messengers of defence"
+  },
+  {
+   "id": "antigen_recognition",
+   "name": "Antigene und ihre Präsentation",
+   "parent": "immune_system",
+   "etymology": "Griechisch anti 'gegen' + gennan 'erzeugen'",
+   "function": "Wie Fremdstoffe für die T-Zellen sichtbar gemacht werden.",
+   "images": [],
+   "en": "Antigens and their presentation"
+  },
+  {
+   "id": "t_cell_immunity",
+   "name": "T-Zell-Antwort",
+   "parent": "immune_system",
+   "etymology": "T für Thymus",
+   "function": "Teil der erworbenen Abwehr, in dem Zellen selbst helfen, töten oder beruhigen.",
+   "images": [],
+   "en": "T cell response",
+   "synonyms": [
+    "zelluläre Immunität"
+   ]
+  },
+  {
+   "id": "b_cell_immunity",
+   "name": "B-Zell-Antwort und Antikörper",
+   "parent": "immune_system",
+   "etymology": "B für Bursa Fabricii, ein Organ der Vögel",
+   "function": "Teil der erworbenen Abwehr, der über gelöste Proteine in Blut und Schleim wirkt.",
+   "images": [],
+   "en": "B cell response and antibodies",
+   "synonyms": [
+    "humorale Immunität"
+   ]
+  },
+  {
+   "id": "immune_memory_vaccination",
+   "name": "Immungedächtnis und Impfung",
+   "parent": "immune_system",
+   "etymology": "Lateinisch memoria 'Gedächtnis' + vacca 'Kuh'",
+   "function": "Warum wir viele Krankheiten nur einmal bekommen und wie man das nutzen kann, ohne krank zu werden.",
+   "images": [],
+   "en": "Immune memory and vaccination"
+  },
+  {
+   "id": "pathogens",
+   "name": "Krankheitserreger",
+   "parent": "immune_system",
+   "etymology": "Griechisch pathos 'Leiden' + gennan 'erzeugen'",
+   "function": "Lebende und nicht lebende Ursachen von Infektionen, gegen die sich die Abwehr richtet.",
+   "images": [],
+   "en": "Pathogens",
+   "synonyms": [
+    "Pathogene"
+   ]
+  },
+  {
+   "id": "immune_tolerance",
+   "name": "Immuntoleranz",
+   "parent": "immune_system",
+   "etymology": "Lateinisch tolerare 'tragen'",
+   "function": "Mechanismen, die verhindern, dass die Abwehr den eigenen Körper, Nahrung und nützliche Bakterien angreift.",
+   "images": [],
+   "en": "Immune tolerance"
+  },
+  {
+   "id": "immune_disorders",
+   "name": "Erkrankungen des Immunsystems",
+   "parent": "immune_system",
+   "etymology": "Altfranzösisch desordre 'Mangel an Ordnung'",
+   "function": "Abwehr, die zu stark oder zu schwach ist oder das falsche Ziel trifft.",
+   "images": [],
+   "en": "Disorders of the immune system"
+  },
+  {
+   "id": "immune_medicine",
+   "name": "Untersuchungen und Behandlungen",
+   "parent": "immune_system",
+   "etymology": "Lateinisch tractare 'handhaben'",
+   "function": "Wie der Zustand der Abwehr gemessen, gedämpft oder gestärkt wird.",
+   "images": [],
+   "en": "Tests and treatments"
+  },
+  {
+   "id": "skin_barrier",
+   "name": "Hautbarriere",
+   "parent": "body_barriers",
+   "etymology": "Altnordisch skinn 'Haut'",
+   "function": "Trockene, leicht saure und ständig erneuerte Hülle, die unverletzt kaum ein Keim überwindet.",
+   "images": [],
+   "en": "Skin barrier"
+  },
+  {
+   "id": "horny_layer",
+   "name": "Hornschicht",
+   "parent": "skin_barrier",
+   "etymology": "Altenglisch horn 'Horn'",
+   "function": "Tote, mit Fett abgedichtete Zellen der Oberfläche, die samt den Keimen darauf abgeschilfert werden.",
+   "images": [],
+   "en": "Horny layer",
+   "synonyms": [
+    "Stratum corneum"
+   ]
+  },
+  {
+   "id": "acid_mantle",
+   "name": "Säureschutzmantel",
+   "parent": "skin_barrier",
+   "etymology": "Lateinisch acidus 'sauer' + mantellum 'Mantel'",
+   "function": "Film aus Schweiß und Fett mit einem pH von etwa 5, der viele Bakterien bremst.",
+   "images": [],
+   "en": "Acid mantle"
+  },
+  {
+   "id": "mucosal_barrier",
+   "name": "Schleimhautbarriere",
+   "parent": "body_barriers",
+   "etymology": "Lateinisch mucus 'Schleim'",
+   "function": "Auskleidung von Atemwegen, Darm und Harnwegen, viel größer als die Haut, aber viel dünner.",
+   "images": [],
+   "en": "Mucosal barrier"
+  },
+  {
+   "id": "mucus_layer",
+   "name": "Schleimschicht",
+   "parent": "mucosal_barrier",
+   "etymology": "Lateinisch mucus 'Schleim'",
+   "function": "Klebriger Film, der Keime einfängt, bevor sie die Zellen erreichen.",
+   "images": [],
+   "en": "Mucus layer"
+  },
+  {
+   "id": "ciliary_clearance",
+   "name": "Flimmerreinigung",
+   "parent": "mucosal_barrier",
+   "etymology": "Lateinisch cilium 'Wimper'",
+   "function": "Schlagende Härchen der Atemwege, die den klebrigen Film zum Rachen befördern.",
+   "images": [],
+   "en": "Ciliary clearance",
+   "synonyms": [
+    "mukoziliäre Clearance"
+   ]
+  },
+  {
+   "id": "tight_junctions_immune",
+   "name": "Tight Junctions",
+   "parent": "mucosal_barrier",
+   "etymology": "Lateinisch iunctio 'verbindend'",
+   "function": "Dichtungen zwischen Deckzellen, die die Lücken gegen Keime verschließen.",
+   "images": [],
+   "en": "Tight junctions",
+   "synonyms": [
+    "Schlussleisten"
+   ]
+  },
+  {
+   "id": "chemical_barrier",
+   "name": "Chemische Abwehr",
+   "parent": "body_barriers",
+   "etymology": "Arabisch al-kimiya 'Kunst der Umwandlung'",
+   "function": "Stoffe in Körperflüssigkeiten, die Keime töten oder aushungern.",
+   "images": [],
+   "en": "Chemical defence"
+  },
+  {
+   "id": "gastric_acid_defence",
+   "name": "Magensäure",
+   "parent": "chemical_barrier",
+   "etymology": "Griechisch gaster 'Bauch'",
+   "function": "Sehr saurer Saft, der die meisten verschluckten Keime tötet.",
+   "images": [],
+   "en": "Gastric acid"
+  },
+  {
+   "id": "lysozyme",
+   "name": "Lysozym",
+   "parent": "chemical_barrier",
+   "etymology": "Griechisch lysis 'Lösung' + zyme 'Sauerteig'",
+   "function": "Enzym in Tränen, Speichel und Schleim, das die Wand von Bakterien spaltet.",
+   "images": [],
+   "en": "Lysozyme"
+  },
+  {
+   "id": "defensins",
+   "name": "Defensine",
+   "parent": "chemical_barrier",
+   "etymology": "Lateinisch defendere 'abwehren'",
+   "function": "Kleine geladene Proteine, die Löcher in die Membranen von Keimen stanzen.",
+   "images": [],
+   "en": "Defensins"
+  },
+  {
+   "id": "lactoferrin",
+   "name": "Laktoferrin",
+   "parent": "chemical_barrier",
+   "etymology": "Lateinisch lac 'Milch' + ferrum 'Eisen'",
+   "function": "Bindet Eisen in Milch und Schleim, sodass Bakterien es nicht nutzen können.",
+   "images": [],
+   "en": "Lactoferrin"
+  },
+  {
+   "id": "microbiota_barrier",
+   "name": "Schützende Mikrobiota",
+   "parent": "body_barriers",
+   "etymology": "Griechisch mikros 'klein' + bios 'Leben'",
+   "function": "Harmlose Bakterien auf Haut und Schleimhaut, die gefährlichen Platz und Nahrung wegnehmen.",
+   "images": [],
+   "en": "Protective microbiota"
+  },
+  {
+   "id": "defence_reflexes",
+   "name": "Schutzreflexe",
+   "parent": "body_barriers",
+   "etymology": "Lateinisch reflectere 'zurückbiegen'",
+   "function": "Husten, Niesen, Erbrechen und Tränen, die Eindringlinge hinausspülen.",
+   "images": [],
+   "en": "Protective reflexes"
+  },
+  {
+   "id": "haematopoietic_stem_cell",
+   "name": "Hämatopoetische Stammzelle",
+   "parent": "immune_cells",
+   "etymology": "Griechisch haima 'Blut' + poiein 'machen'",
+   "function": "Gemeinsamer Vorfahr aller Blutzellen im Knochenmark; erneuert sich lebenslang.",
+   "images": [],
+   "en": "Haematopoietic stem cell",
+   "synonyms": [
+    "Blutstammzelle"
+   ]
+  },
+  {
+   "id": "myeloid_progenitor",
+   "name": "Myeloische Vorläuferzelle",
+   "parent": "immune_cells",
+   "etymology": "Griechisch myelos 'Mark'",
+   "function": "Vorstufe von Granulozyten, Monozyten, roten Zellen und Blutplättchen.",
+   "images": [],
+   "en": "Myeloid progenitor"
+  },
+  {
+   "id": "lymphoid_progenitor",
+   "name": "Lymphoide Vorläuferzelle",
+   "parent": "immune_cells",
+   "etymology": "Lateinisch lympha 'klares Wasser'",
+   "function": "Vorstufe von T-, B- und natürlichen Killerzellen.",
+   "images": [],
+   "en": "Lymphoid progenitor"
+  },
+  {
+   "id": "granulocytes",
+   "name": "Granulozyten",
+   "parent": "immune_cells",
+   "etymology": "Lateinisch granulum 'Körnchen' + griechisch kytos 'hohles Gefäß'",
+   "function": "Weiße Zellen mit sichtbaren Körnchen und gelapptem Kern; drei Arten, nach ihrer Färbung benannt.",
+   "images": [],
+   "en": "Granulocytes"
+  },
+  {
+   "id": "neutrophils",
+   "name": "Neutrophile",
+   "parent": "granulocytes",
+   "etymology": "Lateinisch neuter 'keines von beiden' + griechisch philos 'liebend'",
+   "function": "Häufigste weiße Blutzellen (50 bis 70 Prozent); als Erste vor Ort, fressen Bakterien und sterben binnen Tagen.",
+   "images": [],
+   "en": "Neutrophils",
+   "synonyms": [
+    "neutrophile Granulozyten"
+   ]
+  },
+  {
+   "id": "eosinophils",
+   "name": "Eosinophile",
+   "parent": "granulocytes",
+   "etymology": "Eosin (Farbstoff), griechisch eos 'Morgenröte' + philos 'liebend'",
+   "function": "Greifen Würmer mit giftigen Proteinen an und sind an Allergie und Asthma beteiligt.",
+   "images": [],
+   "en": "Eosinophils",
+   "synonyms": [
+    "eosinophile Granulozyten"
+   ]
+  },
+  {
+   "id": "basophils",
+   "name": "Basophile",
+   "parent": "granulocytes",
+   "etymology": "Griechisch basis 'Fundament' + philos 'liebend'",
+   "function": "Seltenste weiße Blutzellen, unter 1 Prozent; enthalten Histamin und tragen IgE auf ihrer Oberfläche.",
+   "images": [],
+   "en": "Basophils",
+   "synonyms": [
+    "basophile Granulozyten"
+   ]
+  },
+  {
+   "id": "mast_cells",
+   "name": "Mastzellen",
+   "parent": "immune_cells",
+   "etymology": "Deutsch Mast 'Mästung' (sie sahen überfüttert aus)",
+   "function": "Langlebige Wächter neben Gefäßen in Haut und Schleimhaut; setzen Histamin in Sekunden frei.",
+   "images": [],
+   "en": "Mast cells"
+  },
+  {
+   "id": "mononuclear_phagocytes",
+   "name": "Mononukleäre Phagozyten",
+   "parent": "immune_cells",
+   "etymology": "Griechisch monos 'einzeln' + phagein 'essen'",
+   "function": "Fresszellen mit einem ungelappten Kern in Blut und Geweben.",
+   "images": [],
+   "en": "Mononuclear phagocytes"
+  },
+  {
+   "id": "monocytes",
+   "name": "Monozyten",
+   "parent": "mononuclear_phagocytes",
+   "etymology": "Griechisch monos 'einzeln' + kytos 'hohles Gefäß'",
+   "function": "Größte weiße Blutzellen; kreisen ein bis drei Tage und wandern dann ins Gewebe.",
+   "images": [],
+   "en": "Monocytes"
+  },
+  {
+   "id": "macrophages",
+   "name": "Makrophagen",
+   "parent": "mononuclear_phagocytes",
+   "etymology": "Griechisch makros 'groß' + phagein 'essen'",
+   "function": "Große Gewebefresser, die Keime und Trümmer beseitigen, Hilfe rufen und die Reparatur einleiten.",
+   "images": [],
+   "en": "Macrophages",
+   "synonyms": [
+    "große Fresszellen"
+   ]
+  },
+  {
+   "id": "kupffer_cells",
+   "name": "Kupffer-Zellen",
+   "parent": "macrophages",
+   "etymology": "Nach dem deutschen Anatomen Karl Wilhelm von Kupffer",
+   "function": "Ansässige Fresszellen in den Lebersinusoiden, die das Blut aus dem Darm reinigen.",
+   "images": [],
+   "en": "Kupffer cells"
+  },
+  {
+   "id": "alveolar_macrophages",
+   "name": "Alveolarmakrophagen",
+   "parent": "macrophages",
+   "etymology": "Lateinisch alveolus 'kleine Höhlung'",
+   "function": "Staubzellen der Lungenbläschen, die eingeatmete Teilchen verschlucken.",
+   "images": [],
+   "en": "Alveolar macrophages",
+   "synonyms": [
+    "Staubzellen"
+   ]
+  },
+  {
+   "id": "microglia",
+   "name": "Mikroglia",
+   "parent": "macrophages",
+   "etymology": "Griechisch mikros 'klein' + glia 'Leim'",
+   "function": "Ansässige Abwehrzellen von Gehirn und Rückenmark, die auch Synapsen zurechtstutzen.",
+   "images": [],
+   "en": "Microglia"
+  },
+  {
+   "id": "dendritic_cells",
+   "name": "Dendritische Zellen",
+   "parent": "immune_cells",
+   "etymology": "Griechisch dendron 'Baum'",
+   "function": "Verzweigte Späher, die im Gewebe Material sammeln und es im Lymphknoten den T-Zellen zeigen.",
+   "images": [],
+   "en": "Dendritic cells"
+  },
+  {
+   "id": "langerhans_cells",
+   "name": "Langerhans-Zellen",
+   "parent": "dendritic_cells",
+   "etymology": "Nach dem deutschen Arzt Paul Langerhans",
+   "function": "Späher der Oberhaut, die ein Netz zwischen den Hautzellen bilden.",
+   "images": [],
+   "en": "Langerhans cells"
+  },
+  {
+   "id": "lymphocytes",
+   "name": "Lymphozyten",
+   "parent": "immune_cells",
+   "etymology": "Lateinisch lympha 'klares Wasser' + griechisch kytos 'hohles Gefäß'",
+   "function": "Kleine runde Zellen, 20 bis 40 Prozent der weißen Blutzellen, die Ziele einzeln erkennen.",
+   "images": [],
+   "en": "Lymphocytes"
+  },
+  {
+   "id": "t_cells",
+   "name": "T-Zellen",
+   "parent": "lymphocytes",
+   "etymology": "T für Thymus",
+   "function": "Erkennen Proteinstücke auf anderen Zellen; etwa drei Viertel der kleinen runden Zellen im Blut.",
+   "images": [],
+   "en": "T cells",
+   "synonyms": [
+    "T-Lymphozyten"
+   ]
+  },
+  {
+   "id": "b_cells",
+   "name": "B-Zellen",
+   "parent": "lymphocytes",
+   "etymology": "B für Bursa Fabricii",
+   "function": "Erkennen ganze fremde Strukturen und werden später zu Antikörperfabriken.",
+   "images": [],
+   "en": "B cells",
+   "synonyms": [
+    "B-Lymphozyten"
+   ]
+  },
+  {
+   "id": "nk_cells",
+   "name": "Natürliche Killerzellen",
+   "parent": "lymphocytes",
+   "etymology": "Lateinisch natura 'Geburt, Natur'",
+   "function": "Töten virusinfizierte Zellen und Tumorzellen ohne früheren Kontakt.",
+   "images": [],
+   "en": "Natural killer cells",
+   "synonyms": [
+    "NK-Zellen"
+   ]
+  },
+  {
+   "id": "innate_lymphoid_cells",
+   "name": "Angeborene lymphoide Zellen",
+   "parent": "lymphocytes",
+   "etymology": "Lateinisch innatus 'angeboren'",
+   "function": "Helfer in der Schleimhaut ohne spezifischen Rezeptor, die schnell Botenstoffe freisetzen.",
+   "images": [],
+   "en": "Innate lymphoid cells",
+   "synonyms": [
+    "ILC"
+   ]
+  },
+  {
+   "id": "primary_lymphoid",
+   "name": "Primäre lymphatische Organe",
+   "parent": "lymphoid_organs",
+   "etymology": "Lateinisch primarius 'ersten Ranges'",
+   "function": "Orte, an denen Lymphozyten entstehen und lernen, Fremdes von Eigenem zu unterscheiden.",
+   "images": [],
+   "en": "Primary lymphoid organs"
+  },
+  {
+   "id": "bone_marrow_immune",
+   "name": "Knochenmark",
+   "parent": "primary_lymphoid",
+   "etymology": "Altenglisch mearg 'Mark'",
+   "function": "Geburtsort aller Abwehrzellen und Schulungsort der B-Zellen.",
+   "images": [],
+   "en": "Bone marrow"
+  },
+  {
+   "id": "thymus",
+   "name": "Thymus",
+   "parent": "primary_lymphoid",
+   "etymology": "Griechisch thymos 'warzige Wucherung' oder 'Geist'",
+   "function": "Organ hinter dem Brustbein, in dem T-Zellen reifen; bei Kindern groß, später meist Fett.",
+   "images": [],
+   "en": "Thymus"
+  },
+  {
+   "id": "thymic_cortex",
+   "name": "Thymusrinde",
+   "parent": "thymus",
+   "etymology": "Lateinisch cortex 'Rinde'",
+   "function": "Äußere Zone, in der junge Zellen geprüft werden, ob sie MHC überhaupt lesen können.",
+   "images": [],
+   "en": "Thymic cortex"
+  },
+  {
+   "id": "thymic_medulla",
+   "name": "Thymusmark",
+   "parent": "thymus",
+   "etymology": "Lateinisch medulla 'Mark'",
+   "function": "Innere Zone, in der Zellen aussortiert werden, die eigene Proteine angreifen.",
+   "images": [],
+   "en": "Thymic medulla"
+  },
+  {
+   "id": "hassall_corpuscles",
+   "name": "Hassall-Körperchen",
+   "parent": "thymus",
+   "etymology": "Nach dem englischen Arzt Arthur Hill Hassall",
+   "function": "Zwiebelartige Zellgruppen der inneren Zone, die beruhigende Zellen mitbilden helfen.",
+   "images": [],
+   "en": "Hassall corpuscles"
+  },
+  {
+   "id": "secondary_lymphoid",
+   "name": "Sekundäre lymphatische Organe",
+   "parent": "lymphoid_organs",
+   "etymology": "Lateinisch secundus 'folgend'",
+   "function": "Treffpunkte, an denen Lymphozyten auf ihr passendes Ziel warten.",
+   "images": [],
+   "en": "Secondary lymphoid organs"
+  },
+  {
+   "id": "lymph_node",
+   "name": "Lymphknoten",
+   "parent": "secondary_lymphoid",
+   "etymology": "Lateinisch nodus 'Knoten'",
+   "function": "Bohnenförmiger Filter, 600 oder mehr im Körper; schwillt an, wenn sein Gebiet infiziert ist.",
+   "images": [],
+   "en": "Lymph node"
+  },
+  {
+   "id": "node_cortex",
+   "name": "Rinde des Lymphknotens",
+   "parent": "lymph_node",
+   "etymology": "Lateinisch cortex 'Rinde'",
+   "function": "Äußere Zone mit den Follikeln der B-Zellen.",
+   "images": [],
+   "en": "Cortex of the node"
+  },
+  {
+   "id": "node_paracortex",
+   "name": "Parakortex",
+   "parent": "lymph_node",
+   "etymology": "Griechisch para 'neben' + lateinisch cortex 'Rinde'",
+   "function": "Mittlere Zone der T-Zellen und dendritischen Zellen.",
+   "images": [],
+   "en": "Paracortex"
+  },
+  {
+   "id": "high_endothelial_venules",
+   "name": "Hochendotheliale Venolen",
+   "parent": "node_paracortex",
+   "etymology": "Lateinisch venula 'kleine Vene'",
+   "function": "Besondere kleine Venen, durch deren Wand Lymphozyten das Blut verlassen.",
+   "images": [],
+   "en": "High endothelial venules",
+   "synonyms": [
+    "HEV"
+   ]
+  },
+  {
+   "id": "node_medulla",
+   "name": "Mark des Lymphknotens",
+   "parent": "lymph_node",
+   "etymology": "Lateinisch medulla 'Mark'",
+   "function": "Innere Zone mit Strängen aus Plasmazellen und Makrophagen nahe dem Ausgang.",
+   "images": [],
+   "en": "Medulla of the node"
+  },
+  {
+   "id": "lymphoid_follicle",
+   "name": "Lymphfollikel",
+   "parent": "lymph_node",
+   "etymology": "Lateinisch folliculus 'Täschchen'",
+   "function": "Rundes Nest aus B-Zellen, das nach Kontakt mit einem Ziel wächst.",
+   "images": [],
+   "en": "Lymphoid follicle"
+  },
+  {
+   "id": "germinal_centre",
+   "name": "Keimzentrum",
+   "parent": "lymphoid_follicle",
+   "etymology": "Lateinisch germen 'Spross'",
+   "function": "Helle Mitte des Nests, in der sich B-Zellen teilen, mutieren und ausgelesen werden.",
+   "images": [],
+   "en": "Germinal centre"
+  },
+  {
+   "id": "follicular_dendritic",
+   "name": "Follikuläre dendritische Zellen",
+   "parent": "lymphoid_follicle",
+   "etymology": "Griechisch dendron 'Baum'",
+   "function": "Halten Fremdstoffe monatelang auf ihrer Oberfläche und bieten sie B-Zellen an.",
+   "images": [],
+   "en": "Follicular dendritic cells"
+  },
+  {
+   "id": "spleen",
+   "name": "Milz",
+   "parent": "secondary_lymphoid",
+   "etymology": "Griechisch splen 'Milz'",
+   "function": "Faustgroßer Filter des Blutes unter den linken Rippen; bekämpft Keime und entfernt alte rote Zellen.",
+   "images": [],
+   "en": "Spleen"
+  },
+  {
+   "id": "white_pulp",
+   "name": "Weiße Pulpa",
+   "parent": "spleen",
+   "etymology": "Lateinisch pulpa 'Fleisch'",
+   "function": "Lymphozytenhüllen um kleine Arterien.",
+   "images": [],
+   "en": "White pulp"
+  },
+  {
+   "id": "red_pulp",
+   "name": "Rote Pulpa",
+   "parent": "spleen",
+   "etymology": "Lateinisch pulpa 'Fleisch'",
+   "function": "Blutgefülltes Maschenwerk, in dem Makrophagen die roten Zellen prüfen.",
+   "images": [],
+   "en": "Red pulp"
+  },
+  {
+   "id": "marginal_zone",
+   "name": "Marginalzone",
+   "parent": "spleen",
+   "etymology": "Lateinisch margo 'Rand'",
+   "function": "Grenzgebiet mit besonderen B-Zellen gegen Bakterien mit Kapsel.",
+   "images": [],
+   "en": "Marginal zone"
+  },
+  {
+   "id": "malt",
+   "name": "Schleimhautassoziiertes lymphatisches Gewebe",
+   "parent": "secondary_lymphoid",
+   "etymology": "Lateinisch mucus 'Schleim' + lympha 'klares Wasser'",
+   "function": "Abwehrgewebe direkt unter den Auskleidungen; enthält mehr als die Hälfte aller Lymphozyten.",
+   "images": [],
+   "en": "Mucosa-associated lymphoid tissue",
+   "synonyms": [
+    "MALT"
+   ]
+  },
+  {
+   "id": "tonsils",
+   "name": "Mandeln",
+   "parent": "malt",
+   "etymology": "Lateinisch tonsillae 'Mandeln'",
+   "function": "Ring aus Abwehrgewebe am Eingang von Rachen und Nase.",
+   "images": [],
+   "en": "Tonsils",
+   "synonyms": [
+    "Tonsillen"
+   ]
+  },
+  {
+   "id": "peyer_patches",
+   "name": "Peyer-Plaques",
+   "parent": "malt",
+   "etymology": "Nach dem schweizerischen Anatomen Johann Conrad Peyer",
+   "function": "Gruppen von Follikeln in der Wand des Ileums.",
+   "images": [],
+   "en": "Peyer patches"
+  },
+  {
+   "id": "m_cells",
+   "name": "M-Zellen",
+   "parent": "malt",
+   "etymology": "M für englisch microfold 'Mikrofalte'",
+   "function": "Deckzellen, die Proben aus dem Darm an das Abwehrgewebe darunter weitergeben.",
+   "images": [],
+   "en": "M cells"
+  },
+  {
+   "id": "appendix_immune",
+   "name": "Wurmfortsatz",
+   "parent": "malt",
+   "etymology": "Lateinisch appendere 'anhängen'",
+   "function": "Kleiner blinder Schlauch am Blinddarm, reich an Follikeln; möglicher Zufluchtsort nützlicher Bakterien.",
+   "images": [],
+   "en": "Appendix",
+   "synonyms": [
+    "Appendix vermiformis"
+   ]
+  },
+  {
+   "id": "lymph",
+   "name": "Lymphe",
+   "parent": "lymph_vessel_system",
+   "etymology": "Lateinisch lympha 'klares Wasser'",
+   "function": "Klare Flüssigkeit aus dem Gewebe mit Eiweiß, Fett und Zellen; 2 bis 4 Liter am Tag.",
+   "images": [],
+   "en": "Lymph"
+  },
+  {
+   "id": "lymph_capillaries",
+   "name": "Lymphkapillaren",
+   "parent": "lymph_vessel_system",
+   "etymology": "Lateinisch capillus 'Haar'",
+   "function": "Blind endende feine Röhrchen, deren Wandklappen Flüssigkeit hinein-, aber nicht hinauslassen.",
+   "images": [],
+   "en": "Lymphatic capillaries"
+  },
+  {
+   "id": "afferent_lymphatics",
+   "name": "Zuführende Lymphgefäße",
+   "parent": "lymph_vessel_system",
+   "etymology": "Lateinisch afferre 'herbeibringen'",
+   "function": "Mehrere Gefäße, die Flüssigkeit in eine Filterstation bringen.",
+   "images": [],
+   "en": "Afferent lymphatic vessels",
+   "synonyms": [
+    "afferente Lymphgefäße"
+   ]
+  },
+  {
+   "id": "efferent_lymphatics",
+   "name": "Abführende Lymphgefäße",
+   "parent": "lymph_vessel_system",
+   "etymology": "Lateinisch efferre 'hinaustragen'",
+   "function": "Wenige Gefäße am Hilus, die Zellen und gefilterte Flüssigkeit wegleiten.",
+   "images": [],
+   "en": "Efferent lymphatic vessels",
+   "synonyms": [
+    "efferente Lymphgefäße"
+   ]
+  },
+  {
+   "id": "lymph_trunks",
+   "name": "Lymphstämme",
+   "parent": "lymph_vessel_system",
+   "etymology": "Lateinisch truncus 'Stängel'",
+   "function": "Große Sammelgefäße aus Gliedmaßen, Brust und Bauch.",
+   "images": [],
+   "en": "Lymphatic trunks",
+   "synonyms": [
+    "Trunci lymphatici"
+   ]
+  },
+  {
+   "id": "cisterna_chyli",
+   "name": "Cisterna chyli",
+   "parent": "lymph_vessel_system",
+   "etymology": "Lateinisch cisterna 'Wasserbehälter' + griechisch chylos 'Saft'",
+   "function": "Erweiterter Anfang des Hauptgefäßes im Oberbauch, nach fettem Essen milchig.",
+   "images": [],
+   "en": "Cisterna chyli"
+  },
+  {
+   "id": "thoracic_duct",
+   "name": "Milchbrustgang",
+   "parent": "lymph_vessel_system",
+   "etymology": "Griechisch thorax 'Brustpanzer'",
+   "function": "Größtes Gefäß des Systems; leitet etwa drei Viertel des Körpers in den linken Venenwinkel ab.",
+   "images": [],
+   "en": "Thoracic duct",
+   "synonyms": [
+    "Ductus thoracicus"
+   ]
+  },
+  {
+   "id": "right_lymphatic_duct",
+   "name": "Rechter Lymphgang",
+   "parent": "lymph_vessel_system",
+   "etymology": "Lateinisch ductus 'Leitung'",
+   "function": "Kurzes Gefäß für den rechten Arm und die rechte Seite von Kopf und Brust.",
+   "images": [],
+   "en": "Right lymphatic duct",
+   "synonyms": [
+    "Ductus lymphaticus dexter"
+   ]
+  },
+  {
+   "id": "venous_angle",
+   "name": "Venenwinkel",
+   "parent": "lymph_vessel_system",
+   "etymology": "Lateinisch angulus 'Ecke'",
+   "function": "Zusammenfluss von innerer Drosselvene und Schlüsselbeinvene, wo die Flüssigkeit ins Blut zurückkehrt.",
+   "images": [],
+   "en": "Venous angle",
+   "synonyms": [
+    "Angulus venosus"
+   ]
+  },
+  {
+   "id": "pattern_recognition",
+   "name": "Mustererkennung",
+   "parent": "innate_immunity",
+   "etymology": "Altfranzösisch patron 'Modell'",
+   "function": "Feste Rezeptoren suchen nach Merkmalen, die bei Keimen vorkommen, aber nicht bei uns.",
+   "images": [],
+   "en": "Pattern recognition"
+  },
+  {
+   "id": "pamps",
+   "name": "PAMPs",
+   "parent": "pattern_recognition",
+   "etymology": "Englische Abkürzung: pathogen-associated molecular patterns",
+   "function": "Typische Bausteine von Keimen wie Endotoxin, Flagellin oder doppelsträngige RNA.",
+   "images": [],
+   "en": "PAMPs"
+  },
+  {
+   "id": "damps",
+   "name": "DAMPs",
+   "parent": "pattern_recognition",
+   "etymology": "Englische Abkürzung: damage-associated molecular patterns",
+   "function": "Stoffe wie ATP, die aus verletzten eigenen Zellen austreten und Gefahr melden.",
+   "images": [],
+   "en": "DAMPs"
+  },
+  {
+   "id": "toll_like_receptors",
+   "name": "Toll-like-Rezeptoren",
+   "parent": "pattern_recognition",
+   "etymology": "Deutsch toll 'erstaunlich' (Name eines Gens der Fruchtfliege)",
+   "function": "Fühler auf der Oberfläche und in Vesikeln; zehn Arten beim Menschen.",
+   "images": [],
+   "en": "Toll-like receptors",
+   "synonyms": [
+    "TLR"
+   ]
+  },
+  {
+   "id": "inflammasome",
+   "name": "Inflammasom",
+   "parent": "pattern_recognition",
+   "etymology": "Lateinisch inflammare 'anzünden' + griechisch soma 'Körper'",
+   "function": "Proteinrad in der Zelle, das Interleukin-1 aktiviert.",
+   "images": [],
+   "en": "Inflammasome"
+  },
+  {
+   "id": "phagocytosis",
+   "name": "Phagozytose",
+   "parent": "innate_immunity",
+   "etymology": "Griechisch phagein 'essen' + kytos 'hohles Gefäß'",
+   "function": "Verschlucken und Verdauen von Keimen in fünf Schritten.",
+   "images": [],
+   "en": "Phagocytosis"
+  },
+  {
+   "id": "chemotaxis",
+   "name": "Chemotaxis",
+   "parent": "phagocytosis",
+   "etymology": "Griechisch taxis 'Anordnung'",
+   "function": "Kriechen entlang einer Spur von Lockstoffen zum Keim.",
+   "images": [],
+   "en": "Chemotaxis"
+  },
+  {
+   "id": "opsonisation",
+   "name": "Opsonierung",
+   "parent": "phagocytosis",
+   "etymology": "Griechisch opson 'Beilage, Zukost'",
+   "function": "Markieren von Keimen mit Antikörper oder C3b, damit Fresszellen sie besser greifen können.",
+   "images": [],
+   "en": "Opsonisation"
+  },
+  {
+   "id": "phagosome",
+   "name": "Phagosom",
+   "parent": "phagocytosis",
+   "etymology": "Griechisch phagein 'essen' + soma 'Körper'",
+   "function": "Vesikel, das den verschluckten Keim umschließt.",
+   "images": [],
+   "en": "Phagosome"
+  },
+  {
+   "id": "phagolysosome",
+   "name": "Phagolysosom",
+   "parent": "phagocytosis",
+   "etymology": "Griechisch lysis 'Lösung' + soma 'Körper'",
+   "function": "Vesikel nach der Verschmelzung mit einem Lysosom, in dem der Keim abgebaut wird.",
+   "images": [],
+   "en": "Phagolysosome"
+  },
+  {
+   "id": "respiratory_burst",
+   "name": "Oxidativer Burst",
+   "parent": "phagocytosis",
+   "etymology": "Lateinisch respirare 'atmen'",
+   "function": "Plötzliche Bildung aggressiver Sauerstoffformen durch die NADPH-Oxidase.",
+   "images": [],
+   "en": "Respiratory burst",
+   "synonyms": [
+    "respiratorischer Burst"
+   ]
+  },
+  {
+   "id": "nets",
+   "name": "Extrazelluläre Fallen der Neutrophilen",
+   "parent": "phagocytosis",
+   "etymology": "Lateinisch extra 'außen'",
+   "function": "Von sterbenden Zellen ausgeworfene DNA-Fäden, in denen sich Bakterien verfangen.",
+   "images": [],
+   "en": "Neutrophil extracellular traps",
+   "synonyms": [
+    "NETs"
+   ]
+  },
+  {
+   "id": "leukocyte_migration",
+   "name": "Leukozytenwanderung",
+   "parent": "innate_immunity",
+   "etymology": "Griechisch leukos 'weiß' + lateinisch migrare 'wandern'",
+   "function": "Weg weißer Zellen aus dem Blut in festen Schritten.",
+   "images": [],
+   "en": "Leukocyte migration"
+  },
+  {
+   "id": "rolling",
+   "name": "Rollen",
+   "parent": "leukocyte_migration",
+   "etymology": "Lateinisch rotula 'Rädchen'",
+   "function": "Lockerer Kontakt über Selektine bremst die Zelle an der Gefäßwand ab.",
+   "images": [],
+   "en": "Rolling"
+  },
+  {
+   "id": "firm_adhesion",
+   "name": "Feste Anheftung",
+   "parent": "leukocyte_migration",
+   "etymology": "Lateinisch adhaerere 'ankleben'",
+   "function": "Integrine halten die Zelle nach einem Chemokinsignal fest.",
+   "images": [],
+   "en": "Firm adhesion"
+  },
+  {
+   "id": "diapedesis",
+   "name": "Diapedese",
+   "parent": "leukocyte_migration",
+   "etymology": "Griechisch dia 'durch' + pedan 'springen'",
+   "function": "Hindurchzwängen zwischen den Zellen der Gefäßwand.",
+   "images": [],
+   "en": "Diapedesis",
+   "synonyms": [
+    "Transmigration"
+   ]
+  },
+  {
+   "id": "inflammation",
+   "name": "Entzündung",
+   "parent": "innate_immunity",
+   "etymology": "Lateinisch inflammare 'anzünden'",
+   "function": "Örtliche Antwort auf Keime oder Verletzung, die Blut, Flüssigkeit und Zellen herbeibringt.",
+   "images": [],
+   "en": "Inflammation",
+   "synonyms": [
+    "Inflammation"
+   ]
+  },
+  {
+   "id": "vasodilation_immune",
+   "name": "Gefäßerweiterung",
+   "parent": "inflammation",
+   "etymology": "Lateinisch vas 'Gefäß' + dilatare 'weiten'",
+   "function": "Weitere Gefäße machen die Stelle rot und warm.",
+   "images": [],
+   "en": "Vasodilation",
+   "synonyms": [
+    "Vasodilatation"
+   ]
+  },
+  {
+   "id": "vascular_leak",
+   "name": "Erhöhte Gefäßdurchlässigkeit",
+   "parent": "inflammation",
+   "etymology": "Lateinisch permeare 'hindurchgehen'",
+   "function": "Lücken in der Gefäßwand lassen Flüssigkeit und Proteine austreten, und das Gewebe schwillt.",
+   "images": [],
+   "en": "Raised vessel permeability"
+  },
+  {
+   "id": "inflammatory_pain",
+   "name": "Entzündungsschmerz",
+   "parent": "inflammation",
+   "etymology": "Lateinisch poena 'Strafe'",
+   "function": "Prostaglandine und Bradykinin machen die Nervenendigungen empfindlicher.",
+   "images": [],
+   "en": "Inflammatory pain"
+  },
+  {
+   "id": "resolution_phase",
+   "name": "Abklingen und Reparatur",
+   "parent": "inflammation",
+   "etymology": "Lateinisch resolvere 'lösen'",
+   "function": "Tote Zellen werden beseitigt, der Alarm wird abgeschaltet, und neues Gewebe entsteht.",
+   "images": [],
+   "en": "Resolution and repair"
+  },
+  {
+   "id": "pus",
+   "name": "Eiter",
+   "parent": "inflammation",
+   "etymology": "Lateinisch pus 'Eiter'",
+   "function": "Dicke Flüssigkeit aus toten Neutrophilen, Bakterien und aufgelöstem Gewebe.",
+   "images": [],
+   "en": "Pus",
+   "synonyms": [
+    "Pus"
+   ]
+  },
+  {
+   "id": "systemic_response",
+   "name": "Reaktion des ganzen Körpers",
+   "parent": "innate_immunity",
+   "etymology": "Griechisch systema 'Ganzes aus mehreren Teilen'",
+   "function": "Veränderungen fern vom Ort, die den Kampf unterstützen.",
+   "images": [],
+   "en": "Response of the whole body"
+  },
+  {
+   "id": "fever",
+   "name": "Fieber",
+   "parent": "systemic_response",
+   "etymology": "Lateinisch febris 'Fieber'",
+   "function": "Erhöhter Sollwert der Körpertemperatur; bremst viele Keime und beschleunigt Abwehrzellen.",
+   "images": [],
+   "en": "Fever"
+  },
+  {
+   "id": "acute_phase_proteins",
+   "name": "Akute-Phase-Proteine",
+   "parent": "systemic_response",
+   "etymology": "Lateinisch acutus 'scharf'",
+   "function": "Leberproteine, die bei Entzündung schnell ansteigen.",
+   "images": [],
+   "en": "Acute phase proteins"
+  },
+  {
+   "id": "crp",
+   "name": "C-reaktives Protein",
+   "parent": "systemic_response",
+   "etymology": "Benannt nach der Reaktion mit der C-Substanz von Pneumokokken",
+   "function": "Markiert Bakterien und tote Zellen; üblicher Blutwert für Entzündung.",
+   "images": [],
+   "en": "C-reactive protein",
+   "synonyms": [
+    "CRP"
+   ]
+  },
+  {
+   "id": "leukocytosis",
+   "name": "Leukozytose",
+   "parent": "systemic_response",
+   "etymology": "Griechisch leukos 'weiß' + kytos 'hohles Gefäß'",
+   "function": "Mehr weiße Zellen im Blut, weil das Mark seine Reserve freigibt.",
+   "images": [],
+   "en": "Leukocytosis"
+  },
+  {
+   "id": "nk_mechanism",
+   "name": "Töten durch natürliche Killerzellen",
+   "parent": "innate_immunity",
+   "etymology": "Mittelenglisch killen 'schlagen'",
+   "function": "Das Verhältnis von stoppenden und aktivierenden Signalen entscheidet über den Angriff.",
+   "images": [],
+   "en": "Killing by natural killer cells"
+  },
+  {
+   "id": "missing_self",
+   "name": "Erkennung fehlender Selbstmerkmale",
+   "parent": "nk_mechanism",
+   "etymology": "Altenglisch self 'selbst'",
+   "function": "Zellen ohne MHC-Klasse I verlieren ihren Schutz und werden getötet.",
+   "images": [],
+   "en": "Missing-self recognition",
+   "synonyms": [
+    "Missing-Self-Erkennung"
+   ]
+  },
+  {
+   "id": "classical_pathway",
+   "name": "Klassischer Weg",
+   "parent": "complement_system",
+   "etymology": "Lateinisch classicus 'der ersten Klasse'",
+   "function": "Beginnt, wenn C1 an Antikörper auf einer Oberfläche bindet.",
+   "images": [],
+   "en": "Classical pathway"
+  },
+  {
+   "id": "lectin_pathway",
+   "name": "Lektinweg",
+   "parent": "complement_system",
+   "etymology": "Lateinisch legere 'auswählen'",
+   "function": "Beginnt, wenn ein Leberprotein Zuckerketten (Mannose) von Keimen greift.",
+   "images": [],
+   "en": "Lectin pathway"
+  },
+  {
+   "id": "alternative_pathway",
+   "name": "Alternativer Weg",
+   "parent": "complement_system",
+   "etymology": "Lateinisch alternare 'abwechselnd tun'",
+   "function": "Läuft ständig leise und flammt auf Oberflächen ohne Schutzproteine auf.",
+   "images": [],
+   "en": "Alternative pathway"
+  },
+  {
+   "id": "c3",
+   "name": "C3",
+   "parent": "complement_system",
+   "etymology": "C für Komplement",
+   "function": "Zentrales und häufigstes Protein der Kette, an dem sich alle drei Wege treffen.",
+   "images": [],
+   "en": "C3"
+  },
+  {
+   "id": "c3b",
+   "name": "C3b",
+   "parent": "complement_system",
+   "etymology": "C für Komplement, b für das größere Stück",
+   "function": "Großes Bruchstück, das an Keimen haftet und sie zum Fressen markiert.",
+   "images": [],
+   "en": "C3b"
+  },
+  {
+   "id": "c3a_c5a",
+   "name": "C3a und C5a",
+   "parent": "complement_system",
+   "etymology": "C für Komplement, a für das kleinere Stück",
+   "function": "Kleine Bruchstücke, die Zellen anlocken und Histamin freisetzen.",
+   "images": [],
+   "en": "C3a and C5a"
+  },
+  {
+   "id": "c5b",
+   "name": "C5b",
+   "parent": "complement_system",
+   "etymology": "C für Komplement, b für das größere Stück",
+   "function": "Keimpunkt, um den sich die letzten Proteine der Kette sammeln.",
+   "images": [],
+   "en": "C5b"
+  },
+  {
+   "id": "membrane_attack_complex",
+   "name": "Membranangriffskomplex",
+   "parent": "complement_system",
+   "etymology": "Lateinisch membrana 'dünne Haut' + complexus 'Umfassen'",
+   "function": "Ring aus C5b bis C9, der eine Pore in den Keim macht, worauf dieser platzt.",
+   "images": [],
+   "en": "Membrane attack complex",
+   "synonyms": [
+    "MAC",
+    "terminaler Komplementkomplex"
+   ]
+  },
+  {
+   "id": "complement_regulators",
+   "name": "Komplementregulatoren",
+   "parent": "complement_system",
+   "etymology": "Lateinisch regula 'Regel'",
+   "function": "Proteine wie CD55, CD59 und Faktor H, die eigene Zellen schützen.",
+   "images": [],
+   "en": "Complement regulators"
+  },
+  {
+   "id": "cytokines",
+   "name": "Zytokine",
+   "parent": "immune_messengers",
+   "etymology": "Griechisch kytos 'hohles Gefäß' + kinein 'bewegen'",
+   "function": "Sammelname für Proteinbotenstoffe der Abwehrzellen; wirken meist über kurze Strecken.",
+   "images": [],
+   "en": "Cytokines"
+  },
+  {
+   "id": "interleukin_1",
+   "name": "Interleukin-1",
+   "parent": "cytokines",
+   "etymology": "Lateinisch inter 'zwischen' + griechisch leukos 'weiß'",
+   "function": "Frühes Alarmsignal; verursacht Fieber und aktiviert die Gefäßwand.",
+   "images": [],
+   "en": "Interleukin-1",
+   "synonyms": [
+    "IL-1"
+   ]
+  },
+  {
+   "id": "interleukin_2",
+   "name": "Interleukin-2",
+   "parent": "cytokines",
+   "etymology": "Lateinisch inter 'zwischen' + griechisch leukos 'weiß'",
+   "function": "Wachstumssignal, das aktivierte T-Zellen sich vermehren lässt.",
+   "images": [],
+   "en": "Interleukin-2",
+   "synonyms": [
+    "IL-2"
+   ]
+  },
+  {
+   "id": "interleukin_4",
+   "name": "Interleukin-4",
+   "parent": "cytokines",
+   "etymology": "Lateinisch inter 'zwischen' + griechisch leukos 'weiß'",
+   "function": "Lenkt Helferzellen zu Typ 2 und B-Zellen zu IgE.",
+   "images": [],
+   "en": "Interleukin-4",
+   "synonyms": [
+    "IL-4"
+   ]
+  },
+  {
+   "id": "interleukin_6",
+   "name": "Interleukin-6",
+   "parent": "cytokines",
+   "etymology": "Lateinisch inter 'zwischen' + griechisch leukos 'weiß'",
+   "function": "Lässt die Leber Akute-Phase-Proteine bilden; erhöht auch die Temperatur.",
+   "images": [],
+   "en": "Interleukin-6",
+   "synonyms": [
+    "IL-6"
+   ]
+  },
+  {
+   "id": "interleukin_10",
+   "name": "Interleukin-10",
+   "parent": "cytokines",
+   "etymology": "Lateinisch inter 'zwischen' + griechisch leukos 'weiß'",
+   "function": "Beruhigendes Signal, das Entzündung beendet und das eigene Gewebe schützt.",
+   "images": [],
+   "en": "Interleukin-10",
+   "synonyms": [
+    "IL-10"
+   ]
+  },
+  {
+   "id": "interleukin_12",
+   "name": "Interleukin-12",
+   "parent": "cytokines",
+   "etymology": "Lateinisch inter 'zwischen' + griechisch leukos 'weiß'",
+   "function": "Aus dendritischen Zellen und Makrophagen; lenkt Helferzellen zu Typ 1.",
+   "images": [],
+   "en": "Interleukin-12",
+   "synonyms": [
+    "IL-12"
+   ]
+  },
+  {
+   "id": "interleukin_17",
+   "name": "Interleukin-17",
+   "parent": "cytokines",
+   "etymology": "Lateinisch inter 'zwischen' + griechisch leukos 'weiß'",
+   "function": "Ruft Neutrophile gegen Pilze und Bakterien zur Schleimhaut; aktiv bei Schuppenflechte.",
+   "images": [],
+   "en": "Interleukin-17",
+   "synonyms": [
+    "IL-17"
+   ]
+  },
+  {
+   "id": "tnf_alpha",
+   "name": "Tumornekrosefaktor alpha",
+   "parent": "cytokines",
+   "etymology": "Lateinisch tumor 'Schwellung' + griechisch nekrosis 'sterbend'",
+   "function": "Starkes Alarmsignal der Makrophagen; im Übermaß verursacht es Schock und Auszehrung.",
+   "images": [],
+   "en": "Tumour necrosis factor alpha",
+   "synonyms": [
+    "TNF"
+   ]
+  },
+  {
+   "id": "tgf_beta",
+   "name": "Transformierender Wachstumsfaktor beta",
+   "parent": "cytokines",
+   "etymology": "Lateinisch transformare 'die Gestalt ändern'",
+   "function": "Beruhigt T-Zellen, fördert IgA und Narbenbildung.",
+   "images": [],
+   "en": "Transforming growth factor beta",
+   "synonyms": [
+    "TGF-beta"
+   ]
+  },
+  {
+   "id": "interferons",
+   "name": "Interferone",
+   "parent": "immune_messengers",
+   "etymology": "Lateinisch inter 'zwischen' + ferire 'schlagen'",
+   "function": "Botenstoffe, benannt nach ihrer Fähigkeit, Viren zu stören.",
+   "images": [],
+   "en": "Interferons"
+  },
+  {
+   "id": "type_1_interferons",
+   "name": "Typ-I-Interferone",
+   "parent": "interferons",
+   "etymology": "Lateinisch inter 'zwischen' + ferire 'schlagen'",
+   "function": "Von infizierten Zellen freigesetzt; warnen die Nachbarn, die dann das Kopieren von Viren blockieren.",
+   "images": [],
+   "en": "Type I interferons"
+  },
+  {
+   "id": "interferon_gamma",
+   "name": "Interferon-gamma",
+   "parent": "interferons",
+   "etymology": "Griechisch Gamma, dritter Buchstabe",
+   "function": "Aus T- und NK-Zellen; lässt Makrophagen besser töten und mehr MHC zeigen.",
+   "images": [],
+   "en": "Interferon gamma",
+   "synonyms": [
+    "Typ-II-Interferon"
+   ]
+  },
+  {
+   "id": "chemokines",
+   "name": "Chemokine",
+   "parent": "immune_messengers",
+   "etymology": "Griechisch kinein 'bewegen'",
+   "function": "Lockstoffe, die weißen Blutzellen den Weg zu Lymphknoten oder entzündetem Gewebe zeigen.",
+   "images": [],
+   "en": "Chemokines"
+  },
+  {
+   "id": "cxcl8",
+   "name": "CXCL8",
+   "parent": "chemokines",
+   "etymology": "C-X-C beschreibt die Lage zweier Cysteine",
+   "function": "Ruft Neutrophile aus dem Blut zum Ort der Infektion.",
+   "images": [],
+   "en": "CXCL8",
+   "synonyms": [
+    "Interleukin-8",
+    "IL-8"
+   ]
+  },
+  {
+   "id": "inflammatory_mediators",
+   "name": "Schnelle Mediatoren",
+   "parent": "immune_messengers",
+   "etymology": "Lateinisch mediare 'in der Mitte sein'",
+   "function": "Kleine Moleküle, die in Sekunden bis Minuten wirken.",
+   "images": [],
+   "en": "Fast mediators"
+  },
+  {
+   "id": "histamine",
+   "name": "Histamin",
+   "parent": "inflammatory_mediators",
+   "etymology": "Griechisch histos 'Gewebe' + Amin",
+   "function": "Aus Mastzellen; weitet Gefäße, macht sie undicht und verursacht Juckreiz.",
+   "images": [],
+   "en": "Histamine"
+  },
+  {
+   "id": "prostaglandins_immune",
+   "name": "Prostaglandine",
+   "parent": "inflammatory_mediators",
+   "etymology": "Griechisch prostates 'einer, der davor steht' + lateinisch glandula 'Drüse'",
+   "function": "Von COX-Enzymen gebildete Fette; verursachen Schmerz, Fieber und weite Gefäße; durch Aspirin gehemmt.",
+   "images": [],
+   "en": "Prostaglandins"
+  },
+  {
+   "id": "leukotrienes",
+   "name": "Leukotriene",
+   "parent": "inflammatory_mediators",
+   "etymology": "Griechisch leukos 'weiß' + triene 'drei Doppelbindungen'",
+   "function": "Fette, die die Bronchien lange verengen und Zellen anlocken.",
+   "images": [],
+   "en": "Leukotrienes"
+  },
+  {
+   "id": "bradykinin",
+   "name": "Bradykinin",
+   "parent": "inflammatory_mediators",
+   "etymology": "Griechisch bradys 'langsam' + kinein 'bewegen'",
+   "function": "Peptid aus einem Plasmaprotein, das Schmerz und Schwellung verursacht.",
+   "images": [],
+   "en": "Bradykinin"
+  },
+  {
+   "id": "antigen",
+   "name": "Antigen",
+   "parent": "antigen_recognition",
+   "etymology": "Griechisch anti 'gegen' + gennan 'erzeugen'",
+   "function": "Jede Struktur, die von einem Antikörper oder T-Zell-Rezeptor gegriffen werden kann.",
+   "images": [],
+   "en": "Antigen"
+  },
+  {
+   "id": "epitope",
+   "name": "Epitop",
+   "parent": "antigen_recognition",
+   "etymology": "Griechisch epi 'auf' + topos 'Ort'",
+   "function": "Die kleine Stelle eines fremden Moleküls, die tatsächlich erkannt wird.",
+   "images": [],
+   "en": "Epitope",
+   "synonyms": [
+    "antigene Determinante"
+   ]
+  },
+  {
+   "id": "hapten",
+   "name": "Hapten",
+   "parent": "antigen_recognition",
+   "etymology": "Griechisch haptein 'befestigen'",
+   "function": "Molekül, das allein zu klein für eine Antwort ist; es muss erst an ein Protein binden, wie Penicillin.",
+   "images": [],
+   "en": "Hapten"
+  },
+  {
+   "id": "mhc",
+   "name": "MHC-Moleküle",
+   "parent": "antigen_recognition",
+   "etymology": "Englische Abkürzung: major histocompatibility complex",
+   "function": "Präsentierteller auf der Zelloberfläche, die Proteinstücke halten; bei fast jedem Menschen anders.",
+   "images": [],
+   "en": "MHC molecules",
+   "synonyms": [
+    "HLA-Moleküle"
+   ]
+  },
+  {
+   "id": "mhc_1",
+   "name": "MHC-Klasse I",
+   "parent": "mhc",
+   "etymology": "Lateinisch classis 'Teilung'",
+   "function": "Auf allen Zellen mit Kern; zeigt Killerzellen Stücke aus dem Zellinneren.",
+   "images": [],
+   "en": "MHC class I"
+  },
+  {
+   "id": "mhc_2",
+   "name": "MHC-Klasse II",
+   "parent": "mhc",
+   "etymology": "Lateinisch classis 'Teilung'",
+   "function": "Auf dendritischen Zellen, Makrophagen und B-Zellen; zeigt Helferzellen verschlucktes Material.",
+   "images": [],
+   "en": "MHC class II"
+  },
+  {
+   "id": "antigen_processing",
+   "name": "Antigenprozessierung",
+   "parent": "antigen_recognition",
+   "etymology": "Lateinisch processus 'Vorwärtsgehen'",
+   "function": "Zerschneiden von Proteinen in Stücke, die auf die Präsentierteller passen.",
+   "images": [],
+   "en": "Antigen processing"
+  },
+  {
+   "id": "proteasome_immune",
+   "name": "Proteasom",
+   "parent": "antigen_processing",
+   "etymology": "Griechisch protos 'erster' + soma 'Körper'",
+   "function": "Fass, das Proteine der Zellflüssigkeit zerschneidet, auch virale.",
+   "images": [],
+   "en": "Proteasome"
+  },
+  {
+   "id": "tap_transporter",
+   "name": "TAP-Transporter",
+   "parent": "antigen_processing",
+   "etymology": "Englische Abkürzung: transporter associated with antigen processing",
+   "function": "Pumpt die geschnittenen Stücke ins endoplasmatische Retikulum.",
+   "images": [],
+   "en": "TAP transporter"
+  },
+  {
+   "id": "endosomal_route",
+   "name": "Endosomaler Weg",
+   "parent": "antigen_processing",
+   "etymology": "Griechisch endon 'innerhalb' + soma 'Körper'",
+   "function": "Verschluckte Proteine werden in sauren Vesikeln zerschnitten.",
+   "images": [],
+   "en": "Endosomal route"
+  },
+  {
+   "id": "cross_presentation",
+   "name": "Kreuzpräsentation",
+   "parent": "antigen_processing",
+   "etymology": "Lateinisch praesentare 'davorstellen'",
+   "function": "Besondere Fähigkeit dendritischer Zellen, verschluckte Viren auch Killerzellen zu zeigen.",
+   "images": [],
+   "en": "Cross-presentation"
+  },
+  {
+   "id": "t_cell_receptor",
+   "name": "T-Zell-Rezeptor",
+   "parent": "t_cell_immunity",
+   "etymology": "Lateinisch recipere 'empfangen'",
+   "function": "Zwei Proteinketten, mit denen eine Zelle ein bestimmtes Stück auf MHC erkennt.",
+   "images": [],
+   "en": "T cell receptor",
+   "synonyms": [
+    "TCR"
+   ]
+  },
+  {
+   "id": "cd3",
+   "name": "CD3",
+   "parent": "t_cell_receptor",
+   "etymology": "Englische Abkürzung: cluster of differentiation 3",
+   "function": "Leitet das Signal der erkennenden Ketten in die Zelle; Marker aller T-Zellen.",
+   "images": [],
+   "en": "CD3"
+  },
+  {
+   "id": "t_cell_development",
+   "name": "Entwicklung der T-Zellen",
+   "parent": "t_cell_immunity",
+   "etymology": "Altfranzösisch desveloper 'auswickeln'",
+   "function": "Schulung im Thymus, die nur wenige Prozent überleben.",
+   "images": [],
+   "en": "Development of T cells"
+  },
+  {
+   "id": "thymocytes",
+   "name": "Thymozyten",
+   "parent": "t_cell_development",
+   "etymology": "Griechisch thymos 'warzige Wucherung' + kytos 'hohles Gefäß'",
+   "function": "Junge T-Zellen, die aus dem Mark gekommen und noch in der Schule sind.",
+   "images": [],
+   "en": "Thymocytes"
+  },
+  {
+   "id": "vdj_recombination",
+   "name": "V(D)J-Rekombination",
+   "parent": "t_cell_development",
+   "etymology": "V, D, J: englisch variable, diversity und joining, Genabschnitte für Variabilität, Vielfalt und Verbindung",
+   "function": "Zufälliges Verknüpfen von Genstücken, das Millionen verschiedener Rezeptoren schafft.",
+   "images": [],
+   "en": "V(D)J recombination"
+  },
+  {
+   "id": "positive_selection",
+   "name": "Positive Selektion",
+   "parent": "t_cell_development",
+   "etymology": "Lateinisch seligere 'wählen'",
+   "function": "Nur Zellen, die das eigene MHC lesen können, erhalten ein Überlebenssignal.",
+   "images": [],
+   "en": "Positive selection"
+  },
+  {
+   "id": "negative_selection",
+   "name": "Negative Selektion",
+   "parent": "t_cell_development",
+   "etymology": "Lateinisch negare 'verneinen'",
+   "function": "Zellen, die eigene Proteine zu fest binden, werden in den Tod geschickt.",
+   "images": [],
+   "en": "Negative selection"
+  },
+  {
+   "id": "aire",
+   "name": "AIRE",
+   "parent": "t_cell_development",
+   "etymology": "Englische Abkürzung: autoimmune regulator",
+   "function": "Lässt Thymuszellen für die Prüfung Proteine des ganzen Körpers zeigen.",
+   "images": [],
+   "en": "AIRE"
+  },
+  {
+   "id": "t_cell_activation",
+   "name": "Aktivierung von T-Zellen",
+   "parent": "t_cell_immunity",
+   "etymology": "Lateinisch activus 'beschäftigt'",
+   "function": "Braucht drei Signale, damit kein Angriff aus Versehen beginnt.",
+   "images": [],
+   "en": "Activation of T cells"
+  },
+  {
+   "id": "naive_t_cell",
+   "name": "Naive T-Zelle",
+   "parent": "t_cell_activation",
+   "etymology": "Lateinisch nativus 'angeboren'",
+   "function": "Reife Zelle, die ihr Ziel noch nicht getroffen hat und zwischen Blut und Lymphknoten kreist.",
+   "images": [],
+   "en": "Naive T cell"
+  },
+  {
+   "id": "signal_1",
+   "name": "Signal 1: Erkennung",
+   "parent": "t_cell_activation",
+   "etymology": "Lateinisch signum 'Zeichen'",
+   "function": "Der Rezeptor passt zu dem Stück auf dem MHC-Teller.",
+   "images": [],
+   "en": "Signal 1: recognition"
+  },
+  {
+   "id": "signal_2",
+   "name": "Signal 2: Kostimulation",
+   "parent": "t_cell_activation",
+   "etymology": "Lateinisch con 'zusammen' + stimulus 'Stachel'",
+   "function": "CD28 trifft CD80 oder CD86 einer dendritischen Zelle, die Gefahr gespürt hat.",
+   "images": [],
+   "en": "Signal 2: co-stimulation"
+  },
+  {
+   "id": "signal_3",
+   "name": "Signal 3: Zytokine",
+   "parent": "t_cell_activation",
+   "etymology": "Lateinisch signum 'Zeichen'",
+   "function": "Botenstoffe entscheiden, welche Art Arbeiter die Zelle wird.",
+   "images": [],
+   "en": "Signal 3: cytokines"
+  },
+  {
+   "id": "clonal_expansion",
+   "name": "Klonale Expansion",
+   "parent": "t_cell_activation",
+   "etymology": "Griechisch klon 'Zweig'",
+   "function": "Eine passende Zelle teilt sich binnen einer Woche in Tausende gleiche.",
+   "images": [],
+   "en": "Clonal expansion"
+  },
+  {
+   "id": "cd4_helper",
+   "name": "CD4-T-Helferzellen",
+   "parent": "t_cell_immunity",
+   "etymology": "Englische Abkürzung: cluster of differentiation 4",
+   "function": "Organisatoren der Abwehr; lesen MHC-Klasse II und lenken andere Zellen durch Botenstoffe.",
+   "images": [],
+   "en": "CD4 helper T cells",
+   "synonyms": [
+    "T-Helferzellen"
+   ]
+  },
+  {
+   "id": "th1",
+   "name": "Th1-Zellen",
+   "parent": "cd4_helper",
+   "etymology": "Th für T-Helfer",
+   "function": "Aktivieren Makrophagen gegen Keime, die in Zellen leben, wie Tuberkulose.",
+   "images": [],
+   "en": "Th1 cells"
+  },
+  {
+   "id": "th2",
+   "name": "Th2-Zellen",
+   "parent": "cd4_helper",
+   "etymology": "Th für T-Helfer",
+   "function": "Rufen Eosinophile und unterstützen IgE gegen Würmer; bei Allergie überaktiv.",
+   "images": [],
+   "en": "Th2 cells"
+  },
+  {
+   "id": "th17",
+   "name": "Th17-Zellen",
+   "parent": "cd4_helper",
+   "etymology": "Th für T-Helfer, 17 für ihr Interleukin",
+   "function": "Schützen die Schleimhaut, indem sie Neutrophile rufen; an Autoimmunkrankheiten beteiligt.",
+   "images": [],
+   "en": "Th17 cells"
+  },
+  {
+   "id": "tfh",
+   "name": "Follikuläre T-Helferzellen",
+   "parent": "cd4_helper",
+   "etymology": "Lateinisch folliculus 'Täschchen'",
+   "function": "Helfen B-Zellen im Keimzentrum, ihre Antikörper zu verbessern.",
+   "images": [],
+   "en": "Follicular helper T cells",
+   "synonyms": [
+    "Tfh-Zellen"
+   ]
+  },
+  {
+   "id": "regulatory_t_cells",
+   "name": "Regulatorische T-Zellen",
+   "parent": "t_cell_immunity",
+   "etymology": "Lateinisch regula 'Regel'",
+   "function": "Bremszellen mit dem Faktor FOXP3, die Angriffe auf den eigenen Körper zurückhalten.",
+   "images": [],
+   "en": "Regulatory T cells",
+   "synonyms": [
+    "Treg-Zellen"
+   ]
+  },
+  {
+   "id": "cd8_cytotoxic",
+   "name": "Zytotoxische CD8-T-Zellen",
+   "parent": "t_cell_immunity",
+   "etymology": "Griechisch kytos 'hohles Gefäß' + toxikon 'Pfeilgift'",
+   "function": "Töten virusinfizierte Zellen und Tumorzellen; lesen MHC-Klasse I.",
+   "images": [],
+   "en": "CD8 cytotoxic T cells",
+   "synonyms": [
+    "T-Killerzellen",
+    "zytotoxische T-Lymphozyten"
+   ]
+  },
+  {
+   "id": "perforin",
+   "name": "Perforin",
+   "parent": "cd8_cytotoxic",
+   "etymology": "Lateinisch perforare 'durchbohren'",
+   "function": "Macht eine Öffnung in die Membran der Zielzelle.",
+   "images": [],
+   "en": "Perforin"
+  },
+  {
+   "id": "granzymes",
+   "name": "Granzyme",
+   "parent": "cd8_cytotoxic",
+   "etymology": "Lateinisch granulum 'Körnchen' + griechisch zyme 'Sauerteig'",
+   "function": "Enzyme, die in das Ziel eindringen und seinen programmierten Tod starten.",
+   "images": [],
+   "en": "Granzymes"
+  },
+  {
+   "id": "fas_ligand",
+   "name": "Fas-Ligand",
+   "parent": "cd8_cytotoxic",
+   "etymology": "Lateinisch ligare 'binden'",
+   "function": "Oberflächenprotein, das durch Berühren des Ziels den Zelltod auslöst.",
+   "images": [],
+   "en": "Fas ligand",
+   "synonyms": [
+    "CD95-Ligand"
+   ]
+  },
+  {
+   "id": "immune_checkpoints",
+   "name": "Immun-Checkpoints",
+   "parent": "t_cell_immunity",
+   "etymology": "Altfranzösisch eschec 'Schach bieten'",
+   "function": "Eingebaute Bremsen, die eine Antwort beenden; Tumoren missbrauchen sie.",
+   "images": [],
+   "en": "Immune checkpoints"
+  },
+  {
+   "id": "ctla4",
+   "name": "CTLA-4",
+   "parent": "immune_checkpoints",
+   "etymology": "Englische Abkürzung: cytotoxic T-lymphocyte-associated protein 4",
+   "function": "Nimmt CD28 die Partner CD80 und CD86 weg und stoppt so den Start.",
+   "images": [],
+   "en": "CTLA-4"
+  },
+  {
+   "id": "pd1",
+   "name": "PD-1",
+   "parent": "immune_checkpoints",
+   "etymology": "Englische Abkürzung: programmed cell death protein 1",
+   "function": "Bremst erschöpfte Killer im Gewebe, wenn es auf PD-L1 trifft.",
+   "images": [],
+   "en": "PD-1"
+  },
+  {
+   "id": "b_cell_receptor",
+   "name": "B-Zell-Rezeptor",
+   "parent": "b_cell_immunity",
+   "etymology": "Lateinisch recipere 'empfangen'",
+   "function": "In der Membran verankerter Antikörper, mit dem die Zelle ihr Ziel fängt.",
+   "images": [],
+   "en": "B cell receptor",
+   "synonyms": [
+    "BCR"
+   ]
+  },
+  {
+   "id": "b_cell_development",
+   "name": "Entwicklung der B-Zellen",
+   "parent": "b_cell_immunity",
+   "etymology": "Altfranzösisch desveloper 'auswickeln'",
+   "function": "Findet im Mark statt; Zellen, die Eigenes binden, ändern ihren Rezeptor oder sterben.",
+   "images": [],
+   "en": "Development of B cells"
+  },
+  {
+   "id": "b_cell_activation",
+   "name": "Aktivierung von B-Zellen",
+   "parent": "b_cell_immunity",
+   "etymology": "Lateinisch activus 'beschäftigt'",
+   "function": "Braucht meist den Kontakt mit dem Ziel und Hilfe einer T-Zelle.",
+   "images": [],
+   "en": "Activation of B cells"
+  },
+  {
+   "id": "t_dependent",
+   "name": "T-Zell-abhängige Antwort",
+   "parent": "b_cell_activation",
+   "etymology": "Lateinisch dependere 'herabhängen'",
+   "function": "Gegen Proteine; stark, mit Gedächtnis und immer besseren Antikörpern.",
+   "images": [],
+   "en": "T-dependent response"
+  },
+  {
+   "id": "t_independent",
+   "name": "T-Zell-unabhängige Antwort",
+   "parent": "b_cell_activation",
+   "etymology": "Lateinisch in- 'nicht' + dependere 'herabhängen'",
+   "function": "Gegen lange Zuckerketten; schnell, meist IgM und kaum Gedächtnis.",
+   "images": [],
+   "en": "T-independent response"
+  },
+  {
+   "id": "cd40_signal",
+   "name": "CD40-Signal",
+   "parent": "b_cell_activation",
+   "etymology": "Englische Abkürzung: cluster of differentiation 40",
+   "function": "Berührung zwischen Helfer und B-Zelle, die Teilung und Klassenwechsel erlaubt.",
+   "images": [],
+   "en": "CD40 signal"
+  },
+  {
+   "id": "germinal_reactions",
+   "name": "Verfeinerung im Keimzentrum",
+   "parent": "b_cell_immunity",
+   "etymology": "Lateinisch germen 'Spross'",
+   "function": "Verbessert binnen Wochen Passform und Funktion der Antikörper.",
+   "images": [],
+   "en": "Refinement in the germinal centre"
+  },
+  {
+   "id": "somatic_hypermutation",
+   "name": "Somatische Hypermutation",
+   "parent": "germinal_reactions",
+   "etymology": "Griechisch soma 'Körper' + lateinisch mutare 'ändern'",
+   "function": "Zufällige kleine Änderungen an den Genen der Bindungsstelle durch das Enzym AID.",
+   "images": [],
+   "en": "Somatic hypermutation"
+  },
+  {
+   "id": "affinity_maturation",
+   "name": "Affinitätsreifung",
+   "parent": "germinal_reactions",
+   "etymology": "Lateinisch affinis 'verwandt' + maturus 'reif'",
+   "function": "Nur die Zellen mit der besten Passform bekommen Hilfe und überleben.",
+   "images": [],
+   "en": "Affinity maturation"
+  },
+  {
+   "id": "class_switching",
+   "name": "Klassenwechsel",
+   "parent": "germinal_reactions",
+   "etymology": "Lateinisch classis 'Teilung'",
+   "function": "Austausch des konstanten Teils von IgM zu IgG, IgA oder IgE; das Ziel bleibt gleich.",
+   "images": [],
+   "en": "Class switching",
+   "synonyms": [
+    "Isotypwechsel"
+   ]
+  },
+  {
+   "id": "plasma_cells",
+   "name": "Plasmazellen",
+   "parent": "b_cell_immunity",
+   "etymology": "Griechisch plasma 'Geformtes'",
+   "function": "Endstufe der B-Zellen, die pro Sekunde Tausende Antikörper abgibt.",
+   "images": [],
+   "en": "Plasma cells"
+  },
+  {
+   "id": "antibody_structure",
+   "name": "Aufbau der Antikörper",
+   "parent": "b_cell_immunity",
+   "etymology": "Griechisch anti 'gegen' + altenglisch bodig 'Körper'",
+   "function": "Y-förmiges Protein aus zwei schweren und zwei leichten Ketten.",
+   "images": [],
+   "en": "Structure of antibodies",
+   "synonyms": [
+    "Immunglobulinstruktur"
+   ]
+  },
+  {
+   "id": "heavy_chains",
+   "name": "Schwere Ketten",
+   "parent": "antibody_structure",
+   "etymology": "Altenglisch hefig 'schwer'",
+   "function": "Zwei lange Ketten, die die Klasse festlegen, etwa gamma, alpha oder my.",
+   "images": [],
+   "en": "Heavy chains"
+  },
+  {
+   "id": "light_chains",
+   "name": "Leichte Ketten",
+   "parent": "antibody_structure",
+   "etymology": "Altenglisch leoht 'nicht schwer'",
+   "function": "Zwei kurze Ketten der Art kappa oder lambda.",
+   "images": [],
+   "en": "Light chains"
+  },
+  {
+   "id": "fab_region",
+   "name": "Fab-Region",
+   "parent": "antibody_structure",
+   "etymology": "Englische Abkürzung: fragment, antigen-binding",
+   "function": "Die zwei Arme, die mit ihren variablen Spitzen das Ziel greifen.",
+   "images": [],
+   "en": "Fab region"
+  },
+  {
+   "id": "fc_region",
+   "name": "Fc-Region",
+   "parent": "antibody_structure",
+   "etymology": "Englische Abkürzung: fragment, crystallisable",
+   "function": "Der Stiel, der Komplement und Zellen bindet und die Plazenta passieren lässt.",
+   "images": [],
+   "en": "Fc region"
+  },
+  {
+   "id": "antibody_classes",
+   "name": "Antikörperklassen",
+   "parent": "b_cell_immunity",
+   "etymology": "Lateinisch classis 'Teilung'",
+   "function": "Fünf Formen mit verschiedenen Orten und Aufgaben.",
+   "images": [],
+   "en": "Classes of antibodies"
+  },
+  {
+   "id": "igm",
+   "name": "IgM",
+   "parent": "antibody_classes",
+   "etymology": "Englische Abkürzung: immunoglobulin M",
+   "function": "Erste Klasse jeder neuen Antwort; Stern aus fünf Einheiten und starker Auslöser des Komplements.",
+   "images": [],
+   "en": "IgM"
+  },
+  {
+   "id": "igg",
+   "name": "IgG",
+   "parent": "antibody_classes",
+   "etymology": "Englische Abkürzung: immunoglobulin G",
+   "function": "Häufigste Klasse im Blut, etwa 75 Prozent; langlebig und als einzige plazentagängig.",
+   "images": [],
+   "en": "IgG"
+  },
+  {
+   "id": "iga",
+   "name": "IgA",
+   "parent": "antibody_classes",
+   "etymology": "Englische Abkürzung: immunoglobulin A",
+   "function": "Beschützer der Schleimhaut, in Tränen, Speichel und Milch; meist als Paar.",
+   "images": [],
+   "en": "IgA"
+  },
+  {
+   "id": "ige",
+   "name": "IgE",
+   "parent": "antibody_classes",
+   "etymology": "Englische Abkürzung: immunoglobulin E",
+   "function": "Im Blut sehr selten; sitzt auf Mastzellen, wirkt gegen Würmer und bei Allergie.",
+   "images": [],
+   "en": "IgE"
+  },
+  {
+   "id": "igd",
+   "name": "IgD",
+   "parent": "antibody_classes",
+   "etymology": "Englische Abkürzung: immunoglobulin D",
+   "function": "Vor allem auf der Oberfläche von B-Zellen, die noch kein Ziel getroffen haben.",
+   "images": [],
+   "en": "IgD"
+  },
+  {
+   "id": "antibody_effects",
+   "name": "Wirkungen der Antikörper",
+   "parent": "b_cell_immunity",
+   "etymology": "Lateinisch effectus 'Leistung'",
+   "function": "Antikörper töten nicht selbst; sie blockieren, markieren und rufen.",
+   "images": [],
+   "en": "Effects of antibodies"
+  },
+  {
+   "id": "neutralisation",
+   "name": "Neutralisation",
+   "parent": "antibody_effects",
+   "etymology": "Lateinisch neuter 'keines von beiden'",
+   "function": "Bedeckt Viren und Gifte, sodass sie nicht an Zellen andocken können.",
+   "images": [],
+   "en": "Neutralisation"
+  },
+  {
+   "id": "agglutination",
+   "name": "Agglutination",
+   "parent": "antibody_effects",
+   "etymology": "Lateinisch gluten 'Leim'",
+   "function": "Verklebt Keime oder rote Blutzellen zu Klumpen.",
+   "images": [],
+   "en": "Agglutination"
+  },
+  {
+   "id": "adcc",
+   "name": "ADCC",
+   "parent": "antibody_effects",
+   "etymology": "Englische Abkürzung: antibody-dependent cellular cytotoxicity",
+   "function": "Markierte Zellen werden von NK-Zellen erkannt und getötet.",
+   "images": [],
+   "en": "ADCC"
+  },
+  {
+   "id": "secretory_component",
+   "name": "Sekretorische Komponente",
+   "parent": "b_cell_immunity",
+   "etymology": "Lateinisch secernere 'absondern'",
+   "function": "Protein der Deckzellen, das IgA nach außen trägt und vor Verdauung schützt.",
+   "images": [],
+   "en": "Secretory component"
+  },
+  {
+   "id": "primary_response",
+   "name": "Primärantwort",
+   "parent": "immune_memory_vaccination",
+   "etymology": "Lateinisch primus 'erster'",
+   "function": "Erster Kontakt: Antikörper erscheinen erst nach etwa 5 bis 10 Tagen, zuerst IgM.",
+   "images": [],
+   "en": "Primary response"
+  },
+  {
+   "id": "secondary_response",
+   "name": "Sekundärantwort",
+   "parent": "immune_memory_vaccination",
+   "etymology": "Lateinisch secundus 'folgend'",
+   "function": "Nächster Kontakt: binnen ein bis drei Tagen, viel stärker und vor allem IgG.",
+   "images": [],
+   "en": "Secondary response"
+  },
+  {
+   "id": "memory_b_cells",
+   "name": "B-Gedächtniszellen",
+   "parent": "immune_memory_vaccination",
+   "etymology": "Lateinisch memoria 'Gedächtnis'",
+   "function": "Ruhen jahrelang und werden beim nächsten Kontakt schnell zu Antikörperfabriken.",
+   "images": [],
+   "en": "Memory B cells"
+  },
+  {
+   "id": "memory_t_cells",
+   "name": "T-Gedächtniszellen",
+   "parent": "immune_memory_vaccination",
+   "etymology": "Lateinisch memoria 'Gedächtnis'",
+   "function": "Bleiben in Blut, Lymphknoten und Geweben und reagieren schneller als naive Zellen.",
+   "images": [],
+   "en": "Memory T cells"
+  },
+  {
+   "id": "long_lived_plasma_cells",
+   "name": "Langlebige Plasmazellen",
+   "parent": "immune_memory_vaccination",
+   "etymology": "Altenglisch lang 'lang'",
+   "function": "Sitzen im Knochenmark und halten den Antikörperspiegel jahrzehntelang aufrecht.",
+   "images": [],
+   "en": "Long-lived plasma cells"
+  },
+  {
+   "id": "active_immunisation",
+   "name": "Aktive Immunisierung",
+   "parent": "immune_memory_vaccination",
+   "etymology": "Lateinisch activus 'beschäftigt'",
+   "function": "Der Körper baut nach einer Impfung eigenen Schutz auf; langsam, aber dauerhaft.",
+   "images": [],
+   "en": "Active immunisation",
+   "synonyms": [
+    "aktive Impfung"
+   ]
+  },
+  {
+   "id": "live_vaccine",
+   "name": "Lebendimpfstoffe",
+   "parent": "active_immunisation",
+   "etymology": "Lateinisch attenuare 'schwächen'",
+   "function": "Abgeschwächte Keime, etwa gegen Masern; starke Wirkung, nicht für Menschen mit schwacher Abwehr.",
+   "images": [],
+   "en": "Live attenuated vaccines",
+   "synonyms": [
+    "attenuierte Impfstoffe"
+   ]
+  },
+  {
+   "id": "inactivated_vaccine",
+   "name": "Totimpfstoffe",
+   "parent": "active_immunisation",
+   "etymology": "Lateinisch in- 'nicht' + activus 'beschäftigt'",
+   "function": "Abgetötete Keime oder Teile davon; sicher, brauchen aber meist Auffrischungen.",
+   "images": [],
+   "en": "Inactivated and subunit vaccines",
+   "synonyms": [
+    "inaktivierte Impfstoffe"
+   ]
+  },
+  {
+   "id": "toxoid_vaccine",
+   "name": "Toxoidimpfstoffe",
+   "parent": "active_immunisation",
+   "etymology": "Griechisch toxikon 'Pfeilgift' + eidos 'Form'",
+   "function": "Unschädlich gemachte Gifte, etwa gegen Tetanus und Diphtherie.",
+   "images": [],
+   "en": "Toxoid vaccines"
+  },
+  {
+   "id": "conjugate_vaccine",
+   "name": "Konjugatimpfstoffe",
+   "parent": "active_immunisation",
+   "etymology": "Lateinisch coniugare 'zusammenfügen'",
+   "function": "An ein Protein gebundene Zuckerkette, damit auch Babys gute Antikörper bilden.",
+   "images": [],
+   "en": "Conjugate vaccines"
+  },
+  {
+   "id": "mrna_vaccine",
+   "name": "mRNA-Impfstoffe",
+   "parent": "active_immunisation",
+   "etymology": "Englische Abkürzung: messenger ribonucleic acid",
+   "function": "Bringen einen Bauplan, damit eigene Zellen kurze Zeit das fremde Protein herstellen.",
+   "images": [],
+   "en": "mRNA vaccines"
+  },
+  {
+   "id": "adjuvant",
+   "name": "Adjuvans",
+   "parent": "active_immunisation",
+   "etymology": "Lateinisch adiuvare 'helfen'",
+   "function": "Zusatz wie ein Aluminiumsalz, der Gefahrenfühler auslöst.",
+   "images": [],
+   "en": "Adjuvant",
+   "synonyms": [
+    "Wirkverstärker"
+   ]
+  },
+  {
+   "id": "booster",
+   "name": "Auffrischimpfung",
+   "parent": "active_immunisation",
+   "etymology": "Amerikanisches Englisch boost 'heben', Herkunft unbekannt",
+   "function": "Spätere Dosis, die den Schutz erneuert und verfeinert.",
+   "images": [],
+   "en": "Booster dose",
+   "synonyms": [
+    "Booster"
+   ]
+  },
+  {
+   "id": "passive_immunisation",
+   "name": "Passive Immunisierung",
+   "parent": "immune_memory_vaccination",
+   "etymology": "Lateinisch pati 'leiden, ertragen'",
+   "function": "Fertige Antikörper schützen sofort, aber nur für Wochen bis Monate.",
+   "images": [],
+   "en": "Passive immunisation",
+   "synonyms": [
+    "passive Impfung"
+   ]
+  },
+  {
+   "id": "maternal_antibodies",
+   "name": "Mütterliche Antikörper",
+   "parent": "passive_immunisation",
+   "etymology": "Lateinisch mater 'Mutter'",
+   "function": "IgG durch die Plazenta und IgA in der Milch schützen das Baby in den ersten Monaten.",
+   "images": [],
+   "en": "Maternal antibodies",
+   "synonyms": [
+    "Nestschutz"
+   ]
+  },
+  {
+   "id": "herd_immunity",
+   "name": "Herdenschutz",
+   "parent": "immune_memory_vaccination",
+   "etymology": "Altenglisch heord 'Herde'",
+   "function": "Sind genug Menschen geschützt, reißt die Kette ab, und die anderen sind auch sicher.",
+   "images": [],
+   "en": "Herd immunity",
+   "synonyms": [
+    "Gemeinschaftsschutz",
+    "Herdenimmunität"
+   ]
+  },
+  {
+   "id": "bacteria",
+   "name": "Bakterien",
+   "parent": "pathogens",
+   "etymology": "Griechisch bakterion 'kleiner Stab'",
+   "function": "Einzelzellen ohne Kern; die meisten sind harmlos, manche bilden Gifte oder dringen in Gewebe ein.",
+   "images": [],
+   "en": "Bacteria"
+  },
+  {
+   "id": "extracellular_bacteria",
+   "name": "Extrazelluläre Bakterien",
+   "parent": "bacteria",
+   "etymology": "Lateinisch extra 'außen'",
+   "function": "Leben zwischen den Zellen; von Antikörpern, Komplement und Neutrophilen bekämpft.",
+   "images": [],
+   "en": "Extracellular bacteria"
+  },
+  {
+   "id": "intracellular_bacteria",
+   "name": "Intrazelluläre Bakterien",
+   "parent": "bacteria",
+   "etymology": "Lateinisch intra 'innerhalb'",
+   "function": "Verstecken sich in Zellen, wie Tuberkulose; erfordern T-Zellen und aktivierte Makrophagen.",
+   "images": [],
+   "en": "Intracellular bacteria"
+  },
+  {
+   "id": "exotoxins",
+   "name": "Exotoxine",
+   "parent": "bacteria",
+   "etymology": "Griechisch exo 'außen' + toxikon 'Pfeilgift'",
+   "function": "Giftige Proteine, die lebende Keime abgeben, wie das Tetanusgift.",
+   "images": [],
+   "en": "Exotoxins"
+  },
+  {
+   "id": "endotoxin",
+   "name": "Endotoxin",
+   "parent": "bacteria",
+   "etymology": "Griechisch endon 'innerhalb' + toxikon 'Pfeilgift'",
+   "function": "Teil der Außenwand gramnegativer Keime (LPS); verursacht Fieber und Schock.",
+   "images": [],
+   "en": "Endotoxin",
+   "synonyms": [
+    "Lipopolysaccharid",
+    "LPS"
+   ]
+  },
+  {
+   "id": "viruses",
+   "name": "Viren",
+   "parent": "pathogens",
+   "etymology": "Lateinisch virus 'Gift, Schleim'",
+   "function": "Verpacktes Erbmaterial, das sich nur in Zellen vermehren kann.",
+   "images": [],
+   "en": "Viruses"
+  },
+  {
+   "id": "fungi",
+   "name": "Pilze",
+   "parent": "pathogens",
+   "etymology": "Lateinisch fungus 'Pilz'",
+   "function": "Hefen und Schimmel; vor allem für Menschen mit schwacher Abwehr gefährlich.",
+   "images": [],
+   "en": "Fungi"
+  },
+  {
+   "id": "parasites",
+   "name": "Parasiten",
+   "parent": "pathogens",
+   "etymology": "Griechisch para 'neben' + sitos 'Nahrung'",
+   "function": "Einzeller wie die Malariaerreger und Würmer, die auf unsere Kosten leben.",
+   "images": [],
+   "en": "Parasites"
+  },
+  {
+   "id": "prions",
+   "name": "Prionen",
+   "parent": "pathogens",
+   "etymology": "Aus englisch proteinaceous 'eiweißartig' und infectious 'ansteckend'",
+   "function": "Falsch gefaltete Proteine, die ihre Form weitergeben; lösen keine Immunantwort aus.",
+   "images": [],
+   "en": "Prions"
+  },
+  {
+   "id": "immune_evasion",
+   "name": "Immunevasion",
+   "parent": "pathogens",
+   "etymology": "Lateinisch evadere 'entkommen'",
+   "function": "Tricks, mit denen Keime sich vor der Abwehr verstecken, sie blockieren oder ihr entkommen.",
+   "images": [],
+   "en": "Immune evasion"
+  },
+  {
+   "id": "bacterial_capsule",
+   "name": "Bakterienkapsel",
+   "parent": "immune_evasion",
+   "etymology": "Lateinisch capsula 'kleiner Kasten'",
+   "function": "Rutschige Zuckerhülle, die das Fressen durch Phagozyten verhindert.",
+   "images": [],
+   "en": "Bacterial capsule"
+  },
+  {
+   "id": "antigenic_drift",
+   "name": "Antigenvariation",
+   "parent": "immune_evasion",
+   "etymology": "Lateinisch variare 'ändern'",
+   "function": "Ständiger Wechsel der Oberfläche, der Grund für einen neuen Grippeimpfstoff jedes Jahr.",
+   "images": [],
+   "en": "Antigenic variation"
+  },
+  {
+   "id": "viral_latency",
+   "name": "Viruslatenz",
+   "parent": "immune_evasion",
+   "etymology": "Lateinisch latere 'verborgen liegen'",
+   "function": "Das Virus ruht stumm in Zellen, wie Herpes in Nervenzellen.",
+   "images": [],
+   "en": "Viral latency"
+  },
+  {
+   "id": "central_tolerance",
+   "name": "Zentrale Toleranz",
+   "parent": "immune_tolerance",
+   "etymology": "Lateinisch centralis 'in der Mitte'",
+   "function": "Beseitigung selbstangreifender Zellen in Thymus und Mark, bevor sie entlassen werden.",
+   "images": [],
+   "en": "Central tolerance"
+  },
+  {
+   "id": "peripheral_tolerance",
+   "name": "Periphere Toleranz",
+   "parent": "immune_tolerance",
+   "etymology": "Griechisch periphereia 'Umfang'",
+   "function": "Kontrolle selbstangreifender Zellen, die ins Gewebe gelangt sind.",
+   "images": [],
+   "en": "Peripheral tolerance"
+  },
+  {
+   "id": "anergy",
+   "name": "Anergie",
+   "parent": "peripheral_tolerance",
+   "etymology": "Griechisch an- 'ohne' + ergon 'Arbeit'",
+   "function": "Eine Zelle, die ihr Ziel ohne Gefahrensignal sieht, reagiert nicht mehr.",
+   "images": [],
+   "en": "Anergy"
+  },
+  {
+   "id": "activation_death",
+   "name": "Aktivierungsinduzierter Zelltod",
+   "parent": "peripheral_tolerance",
+   "etymology": "Lateinisch activus 'beschäftigt'",
+   "function": "Zellen, die immer wieder gereizt werden, töten sich über Fas selbst.",
+   "images": [],
+   "en": "Activation-induced cell death"
+  },
+  {
+   "id": "oral_tolerance",
+   "name": "Orale Toleranz",
+   "parent": "immune_tolerance",
+   "etymology": "Lateinisch os, oris 'Mund'",
+   "function": "Proteine der Nahrung werden normalerweise von der Darmabwehr hingenommen.",
+   "images": [],
+   "en": "Oral tolerance"
+  },
+  {
+   "id": "fetal_tolerance",
+   "name": "Toleranz gegenüber dem Fetus",
+   "parent": "immune_tolerance",
+   "etymology": "Lateinisch fetus 'Nachkommen'",
+   "function": "Die Mutter nimmt das Kind an, obwohl die Hälfte seiner Gene fremd ist.",
+   "images": [],
+   "en": "Tolerance of the fetus"
+  },
+  {
+   "id": "immune_privilege",
+   "name": "Immunprivilegierte Orte",
+   "parent": "immune_tolerance",
+   "etymology": "Lateinisch privilegium 'Gesetz für einen Einzelnen'",
+   "function": "Auge, Gehirn und Hoden, wo Entzündung besonders gedämpft wird.",
+   "images": [],
+   "en": "Immune-privileged sites"
+  },
+  {
+   "id": "hypersensitivity",
+   "name": "Überempfindlichkeit",
+   "parent": "immune_disorders",
+   "etymology": "Griechisch hyper 'über' + lateinisch sentire 'fühlen'",
+   "function": "Übermäßige Reaktionen in vier Typen, die dem eigenen Gewebe schaden.",
+   "images": [],
+   "en": "Hypersensitivity",
+   "synonyms": [
+    "Hypersensitivität"
+   ]
+  },
+  {
+   "id": "type_1_hypersensitivity",
+   "name": "Typ I: Soforttyp-Allergie",
+   "parent": "hypersensitivity",
+   "etymology": "Griechisch allos 'anderer' + ergon 'Arbeit'",
+   "function": "IgE auf Mastzellen; Beschwerden binnen Minuten.",
+   "images": [],
+   "en": "Type I: immediate allergy",
+   "synonyms": [
+    "Soforttypreaktion"
+   ]
+  },
+  {
+   "id": "type_2_hypersensitivity",
+   "name": "Typ II: zellgebundene Antikörper",
+   "parent": "hypersensitivity",
+   "etymology": "Altenglisch bindan 'binden'",
+   "function": "IgG oder IgM gegen Oberflächen eigener oder übertragener Zellen.",
+   "images": [],
+   "en": "Type II: cell-bound antibodies"
+  },
+  {
+   "id": "type_3_hypersensitivity",
+   "name": "Typ III: Immunkomplexe",
+   "parent": "hypersensitivity",
+   "etymology": "Lateinisch complexus 'Umfassen'",
+   "function": "Klumpen aus Ziel und Antikörper lagern sich in Gefäßen, Gelenken und Nieren ab.",
+   "images": [],
+   "en": "Type III: immune complexes",
+   "synonyms": [
+    "Immunkomplexreaktion"
+   ]
+  },
+  {
+   "id": "type_4_hypersensitivity",
+   "name": "Typ IV: verzögerte T-Zell-Reaktion",
+   "parent": "hypersensitivity",
+   "etymology": "Lateinisch dilatus 'aufgeschoben'",
+   "function": "Erscheint erst nach ein bis drei Tagen, ohne Antikörper.",
+   "images": [],
+   "en": "Type IV: delayed T cell reaction",
+   "synonyms": [
+    "Spättypreaktion"
+   ]
+  },
+  {
+   "id": "allergic_diseases",
+   "name": "Allergische Krankheiten",
+   "parent": "immune_disorders",
+   "etymology": "Griechisch allos 'anderer' + ergon 'Arbeit'",
+   "function": "Angriffe auf harmlose Stoffe aus der Umwelt.",
+   "images": [],
+   "en": "Allergic diseases"
+  },
+  {
+   "id": "sensitisation",
+   "name": "Sensibilisierung",
+   "parent": "allergic_diseases",
+   "etymology": "Lateinisch sentire 'fühlen'",
+   "function": "Erster, unbemerkter Kontakt, bei dem IgE gebildet wird.",
+   "images": [],
+   "en": "Sensitisation"
+  },
+  {
+   "id": "hay_fever",
+   "name": "Heuschnupfen",
+   "parent": "allergic_diseases",
+   "etymology": "Altenglisch heg 'Heu'",
+   "function": "Niesen, laufende Nase und juckende Augen durch Pollen.",
+   "images": [],
+   "en": "Hay fever",
+   "synonyms": [
+    "allergische Rhinitis"
+   ]
+  },
+  {
+   "id": "allergic_asthma",
+   "name": "Allergisches Asthma",
+   "parent": "allergic_diseases",
+   "etymology": "Griechisch asthma 'Keuchen'",
+   "function": "Enge, geschwollene und verschleimte Bronchien nach Kontakt mit Milben, Pollen oder Tierhaaren.",
+   "images": [],
+   "en": "Allergic asthma"
+  },
+  {
+   "id": "atopic_dermatitis",
+   "name": "Neurodermitis",
+   "parent": "allergic_diseases",
+   "etymology": "Griechisch atopos 'fehl am Ort' + derma 'Haut'",
+   "function": "Trockene, juckende Haut mit schwacher Barriere, oft vom Säuglingsalter an.",
+   "images": [],
+   "en": "Atopic dermatitis",
+   "synonyms": [
+    "atopisches Ekzem",
+    "atopische Dermatitis"
+   ]
+  },
+  {
+   "id": "food_allergy",
+   "name": "Nahrungsmittelallergie",
+   "parent": "allergic_diseases",
+   "etymology": "Altenglisch foda 'Nahrung'",
+   "function": "Reaktion auf Nüsse, Milch, Ei oder Fisch; anders als eine Unverträglichkeit ohne IgE.",
+   "images": [],
+   "en": "Food allergy"
+  },
+  {
+   "id": "contact_dermatitis",
+   "name": "Kontaktekzem",
+   "parent": "allergic_diseases",
+   "etymology": "Lateinisch contactus 'berührend'",
+   "function": "Juckender Ausschlag, wo Nickel oder Duftstoffe die Haut berührten.",
+   "images": [],
+   "en": "Contact dermatitis",
+   "synonyms": [
+    "Kontaktdermatitis"
+   ]
+  },
+  {
+   "id": "anaphylaxis",
+   "name": "Anaphylaxie",
+   "parent": "allergic_diseases",
+   "etymology": "Griechisch ana 'gegen' + phylaxis 'Schutz'",
+   "function": "Lebensbedrohliche Reaktion des ganzen Körpers mit Blutdruckabfall und Atemnot.",
+   "images": [],
+   "en": "Anaphylaxis",
+   "synonyms": [
+    "anaphylaktischer Schock"
+   ]
+  },
+  {
+   "id": "autoimmune_diseases",
+   "name": "Autoimmunkrankheiten",
+   "parent": "immune_disorders",
+   "etymology": "Griechisch autos 'selbst' + lateinisch immunis 'befreit'",
+   "function": "Die Abwehr greift eigenes Gewebe an; etwa 5 Prozent der Menschen, meist Frauen.",
+   "images": [],
+   "en": "Autoimmune diseases"
+  },
+  {
+   "id": "rheumatoid_arthritis",
+   "name": "Rheumatoide Arthritis",
+   "parent": "autoimmune_diseases",
+   "etymology": "Griechisch rheuma 'Fluss' + arthron 'Gelenk'",
+   "function": "Dauernde Entzündung der Gelenkinnenhaut, typisch an beiden Händen.",
+   "images": [],
+   "en": "Rheumatoid arthritis",
+   "synonyms": [
+    "Rheuma"
+   ]
+  },
+  {
+   "id": "lupus",
+   "name": "Systemischer Lupus erythematodes",
+   "parent": "autoimmune_diseases",
+   "etymology": "Lateinisch lupus 'Wolf' + griechisch erythema 'Röte'",
+   "function": "Antikörper gegen Zellkerne; Haut, Gelenke und Nieren sind betroffen.",
+   "images": [],
+   "en": "Systemic lupus erythematosus",
+   "synonyms": [
+    "SLE"
+   ]
+  },
+  {
+   "id": "multiple_sclerosis_immune",
+   "name": "Multiple Sklerose",
+   "parent": "autoimmune_diseases",
+   "etymology": "Griechisch skleros 'hart'",
+   "function": "T- und B-Zellen zerstören das Myelin in Gehirn und Rückenmark.",
+   "images": [],
+   "en": "Multiple sclerosis",
+   "synonyms": [
+    "MS"
+   ]
+  },
+  {
+   "id": "type_1_diabetes_immune",
+   "name": "Typ-1-Diabetes",
+   "parent": "autoimmune_diseases",
+   "etymology": "Griechisch diabetes 'Hindurchgehen'",
+   "function": "Killerzellen zerstören die insulinbildenden Zellen der Bauchspeicheldrüse.",
+   "images": [],
+   "en": "Type 1 diabetes"
+  },
+  {
+   "id": "myasthenia_immune",
+   "name": "Myasthenia gravis",
+   "parent": "autoimmune_diseases",
+   "etymology": "Griechisch mys 'Muskel' + astheneia 'Schwäche'",
+   "function": "Antikörper blockieren die Acetylcholinrezeptoren der Muskeln.",
+   "images": [],
+   "en": "Myasthenia gravis"
+  },
+  {
+   "id": "coeliac_immune",
+   "name": "Zöliakie",
+   "parent": "autoimmune_diseases",
+   "etymology": "Griechisch koilia 'Bauch'",
+   "function": "Gluten führt zu einer Entzündung, die die Zotten des Dünndarms abflacht.",
+   "images": [],
+   "en": "Coeliac disease"
+  },
+  {
+   "id": "autoimmune_haemolysis",
+   "name": "Autoimmunhämolytische Anämie",
+   "parent": "autoimmune_diseases",
+   "etymology": "Griechisch haima 'Blut' + lysis 'Lösung'",
+   "function": "Eigene Antikörper markieren rote Zellen, die dann zu früh entfernt werden.",
+   "images": [],
+   "en": "Autoimmune haemolytic anaemia"
+  },
+  {
+   "id": "immunodeficiency",
+   "name": "Immunschwäche",
+   "parent": "immune_disorders",
+   "etymology": "Lateinisch deficere 'fehlen'",
+   "function": "Schwache Abwehr mit häufigen, schweren oder ungewöhnlichen Infektionen.",
+   "images": [],
+   "en": "Immunodeficiency",
+   "synonyms": [
+    "Immundefekt"
+   ]
+  },
+  {
+   "id": "scid",
+   "name": "Schwerer kombinierter Immundefekt",
+   "parent": "immunodeficiency",
+   "etymology": "Lateinisch severus 'straff'",
+   "function": "Angeborenes Fehlen von T- und oft B-Zellen; ohne Transplantation im Säuglingsalter tödlich.",
+   "images": [],
+   "en": "Severe combined immunodeficiency",
+   "synonyms": [
+    "SCID"
+   ]
+  },
+  {
+   "id": "agammaglobulinaemia",
+   "name": "X-chromosomale Agammaglobulinämie",
+   "parent": "immunodeficiency",
+   "etymology": "Griechisch a 'ohne' + haima 'Blut'",
+   "function": "Jungen bilden keine B-Zellen und damit keine Antikörper.",
+   "images": [],
+   "en": "X-linked agammaglobulinaemia",
+   "synonyms": [
+    "Bruton-Krankheit"
+   ]
+  },
+  {
+   "id": "iga_deficiency",
+   "name": "Selektiver IgA-Mangel",
+   "parent": "immunodeficiency",
+   "etymology": "Lateinisch deficere 'fehlen'",
+   "function": "Häufigster angeborener Defekt; die meisten Betroffenen merken ihn nicht.",
+   "images": [],
+   "en": "Selective IgA deficiency"
+  },
+  {
+   "id": "hiv",
+   "name": "HIV",
+   "parent": "immunodeficiency",
+   "etymology": "Englische Abkürzung: human immunodeficiency virus",
+   "function": "Befällt CD4-Zellen über den Rezeptor und einen Korezeptor und zerstört sie langsam.",
+   "images": [],
+   "en": "HIV"
+  },
+  {
+   "id": "aids",
+   "name": "AIDS",
+   "parent": "immunodeficiency",
+   "etymology": "Englische Abkürzung: acquired immunodeficiency syndrome",
+   "function": "Spätstadium mit weniger als 200 Helferzellen pro Mikroliter und seltenen Infektionen.",
+   "images": [],
+   "en": "AIDS"
+  },
+  {
+   "id": "neutropenia",
+   "name": "Neutropenie",
+   "parent": "immunodeficiency",
+   "etymology": "Lateinisch neuter 'keines von beiden' + griechisch penia 'Armut'",
+   "function": "Zu wenige der schnellen Fresszellen, oft nach Chemotherapie; Fieber ist ein Notfall.",
+   "images": [],
+   "en": "Neutropenia"
+  },
+  {
+   "id": "overwhelming_reactions",
+   "name": "Überschießende Reaktionen",
+   "parent": "immune_disorders",
+   "etymology": "Altenglisch ofer 'über'",
+   "function": "Die Abwehr selbst wird zur Gefahr und schädigt gesunde Organe.",
+   "images": [],
+   "en": "Overwhelming reactions"
+  },
+  {
+   "id": "sepsis",
+   "name": "Sepsis",
+   "parent": "overwhelming_reactions",
+   "etymology": "Griechisch sepsis 'Verfall'",
+   "function": "Organversagen durch eine fehlgeleitete Antwort auf eine Infektion; jede Stunde zählt.",
+   "images": [],
+   "en": "Sepsis",
+   "synonyms": [
+    "Blutvergiftung"
+   ]
+  },
+  {
+   "id": "cytokine_storm",
+   "name": "Zytokinsturm",
+   "parent": "overwhelming_reactions",
+   "etymology": "Griechisch kytos 'hohles Gefäß' + kinein 'bewegen'",
+   "function": "Flut von Alarmbotenstoffen bei schwerer Infektion oder nach Zelltherapie.",
+   "images": [],
+   "en": "Cytokine storm"
+  },
+  {
+   "id": "lymphoid_tumours",
+   "name": "Tumoren der Immunzellen",
+   "parent": "immune_disorders",
+   "etymology": "Lateinisch tumor 'Schwellung'",
+   "function": "Unkontrolliertes Wachstum weißer Blutzellen oder ihrer Vorstufen.",
+   "images": [],
+   "en": "Tumours of the immune cells"
+  },
+  {
+   "id": "leukaemia",
+   "name": "Leukämie",
+   "parent": "lymphoid_tumours",
+   "etymology": "Griechisch leukos 'weiß' + haima 'Blut'",
+   "function": "Unreife oder nutzlose weiße Zellen verdrängen die gesunde Blutbildung im Mark.",
+   "images": [],
+   "en": "Leukaemia",
+   "synonyms": [
+    "Blutkrebs"
+   ]
+  },
+  {
+   "id": "lymphoma",
+   "name": "Lymphom",
+   "parent": "lymphoid_tumours",
+   "etymology": "Lateinisch lympha 'klares Wasser' + griechisch -oma 'Schwellung'",
+   "function": "Schmerzlose Schwellung von Lymphknoten, manchmal mit Fieber, Nachtschweiß und Gewichtsverlust.",
+   "images": [],
+   "en": "Lymphoma",
+   "synonyms": [
+    "Lymphdrüsenkrebs"
+   ]
+  },
+  {
+   "id": "multiple_myeloma",
+   "name": "Multiples Myelom",
+   "parent": "lymphoid_tumours",
+   "etymology": "Griechisch myelos 'Mark' + -oma 'Schwellung'",
+   "function": "Ein Klon von Plasmazellen bildet einen nutzlosen Antikörper und löst Knochen auf.",
+   "images": [],
+   "en": "Multiple myeloma",
+   "synonyms": [
+    "Plasmozytom"
+   ]
+  },
+  {
+   "id": "lymphoedema",
+   "name": "Lymphödem",
+   "parent": "immune_disorders",
+   "etymology": "Lateinisch lympha 'klares Wasser' + griechisch oidema 'Schwellung'",
+   "function": "Feste Schwellung einer Gliedmaße, wenn der Abfluss blockiert ist oder Lymphknoten entfernt wurden.",
+   "images": [],
+   "en": "Lymphoedema"
+  },
+  {
+   "id": "transplant_rejection",
+   "name": "Transplantatabstoßung",
+   "parent": "immune_disorders",
+   "etymology": "Lateinisch reicere 'zurückwerfen'",
+   "function": "T-Zellen und Antikörper greifen das fremde MHC eines Spenderorgans an.",
+   "images": [],
+   "en": "Transplant rejection"
+  },
+  {
+   "id": "graft_versus_host",
+   "name": "Graft-versus-Host-Krankheit",
+   "parent": "immune_disorders",
+   "etymology": "Altfranzösisch greffe 'Pfropfreis, Griffel'",
+   "function": "T-Zellen des Spenders greifen nach einer Marktransplantation Haut, Darm und Leber des Empfängers an.",
+   "images": [],
+   "en": "Graft-versus-host disease",
+   "synonyms": [
+    "GvHD",
+    "Spender-gegen-Empfänger-Reaktion"
+   ]
+  },
+  {
+   "id": "immune_tests",
+   "name": "Laboruntersuchungen",
+   "parent": "immune_medicine",
+   "etymology": "Lateinisch laborare 'arbeiten'",
+   "function": "Werte, nach denen Abwehr und Entzündung beurteilt werden.",
+   "images": [],
+   "en": "Laboratory tests"
+  },
+  {
+   "id": "differential_count",
+   "name": "Differenzialblutbild",
+   "parent": "immune_tests",
+   "etymology": "Lateinisch differre 'verschieden sein'",
+   "function": "Anteile der fünf Arten weißer Blutzellen.",
+   "images": [],
+   "en": "Differential blood count"
+  },
+  {
+   "id": "antibody_titre",
+   "name": "Antikörpertiter",
+   "parent": "immune_tests",
+   "etymology": "Französisch titre 'Feingehalt einer Legierung'",
+   "function": "Menge eines bestimmten Antikörpers; zeigt Kontakt oder Impfschutz.",
+   "images": [],
+   "en": "Antibody titre"
+  },
+  {
+   "id": "flow_cytometry",
+   "name": "Durchflusszytometrie",
+   "parent": "immune_tests",
+   "etymology": "Griechisch kytos 'hohles Gefäß' + metron 'Maß'",
+   "function": "Zählt Zellen mit Laserlicht nach ihren CD-Markern.",
+   "images": [],
+   "en": "Flow cytometry"
+  },
+  {
+   "id": "tuberculin_test",
+   "name": "Tuberkulin-Hauttest",
+   "parent": "immune_tests",
+   "etymology": "Lateinisch tuberculum 'kleine Schwellung'",
+   "function": "Harte Schwellung nach zwei bis drei Tagen zeigt T-Zellen, die Tuberkulose kennen.",
+   "images": [],
+   "en": "Tuberculin skin test",
+   "synonyms": [
+    "Mendel-Mantoux-Test"
+   ]
+  },
+  {
+   "id": "prick_test",
+   "name": "Pricktest",
+   "parent": "immune_tests",
+   "etymology": "Altenglisch prica 'Punkt'",
+   "function": "Quaddel binnen 15 Minuten zeigt IgE gegen einen Stoff.",
+   "images": [],
+   "en": "Skin prick test"
+  },
+  {
+   "id": "hla_typing",
+   "name": "HLA-Typisierung",
+   "parent": "immune_tests",
+   "etymology": "Englische Abkürzung: human leukocyte antigen",
+   "function": "Vergleicht vor einer Transplantation die Präsentierteller von Spender und Empfänger.",
+   "images": [],
+   "en": "HLA typing"
+  },
+  {
+   "id": "immunosuppressants",
+   "name": "Immunsuppressiva",
+   "parent": "immune_medicine",
+   "etymology": "Lateinisch supprimere 'niederdrücken'",
+   "function": "Medikamente gegen Abstoßung und Autoimmunkrankheit; der Preis sind mehr Infektionen.",
+   "images": [],
+   "en": "Immunosuppressants"
+  },
+  {
+   "id": "glucocorticoids_immune",
+   "name": "Glukokortikoide",
+   "parent": "immunosuppressants",
+   "etymology": "Griechisch gleukos 'süßer Wein' + lateinisch cortex 'Rinde'",
+   "function": "Breite und schnelle Dämpfung fast aller Botenstoffe.",
+   "images": [],
+   "en": "Glucocorticoids",
+   "synonyms": [
+    "Kortison"
+   ]
+  },
+  {
+   "id": "calcineurin_inhibitors",
+   "name": "Calcineurin-Hemmer",
+   "parent": "immunosuppressants",
+   "etymology": "Lateinisch calx 'Kalk' + inhibere 'zurückhalten'",
+   "function": "Hindern die T-Zellen, Interleukin-2 zu bilden; Ciclosporin und Tacrolimus.",
+   "images": [],
+   "en": "Calcineurin inhibitors"
+  },
+  {
+   "id": "biologics",
+   "name": "Biologika",
+   "parent": "immunosuppressants",
+   "etymology": "Griechisch bios 'Leben'",
+   "function": "Hergestellte Antikörper, die einzelne Botenstoffe abfangen, etwa TNF-Blocker.",
+   "images": [],
+   "en": "Biologics"
+  },
+  {
+   "id": "antihistamines",
+   "name": "Antihistaminika",
+   "parent": "immune_medicine",
+   "etymology": "Griechisch anti 'gegen' + histos 'Gewebe'",
+   "function": "Blockieren den H1-Rezeptor und lindern Juckreiz und laufende Nase.",
+   "images": [],
+   "en": "Antihistamines"
+  },
+  {
+   "id": "adrenaline_emergency",
+   "name": "Adrenalin als Notfallmedikament",
+   "parent": "immune_medicine",
+   "etymology": "Lateinisch ad 'bei' + ren 'Niere'",
+   "function": "Bei schwerer allergischer Reaktion in den Oberschenkel gespritzt; hebt den Blutdruck und öffnet die Bronchien.",
+   "images": [],
+   "en": "Adrenaline as emergency drug"
+  },
+  {
+   "id": "allergen_immunotherapy",
+   "name": "Allergen-Immuntherapie",
+   "parent": "immune_medicine",
+   "etymology": "Griechisch allos 'anderer' + therapeia 'heilend'",
+   "function": "Steigende Dosen über etwa drei Jahre gewöhnen den Körper an einen Stoff.",
+   "images": [],
+   "en": "Allergen immunotherapy",
+   "synonyms": [
+    "Hyposensibilisierung"
+   ]
+  },
+  {
+   "id": "cancer_immunotherapy",
+   "name": "Krebsimmuntherapie",
+   "parent": "immune_medicine",
+   "etymology": "Lateinisch cancer 'Krebs' + griechisch therapeia 'heilend'",
+   "function": "Nutzt körpereigene Abwehrzellen und Antikörper gegen Tumoren.",
+   "images": [],
+   "en": "Cancer immunotherapy"
+  },
+  {
+   "id": "checkpoint_inhibitors",
+   "name": "Checkpoint-Hemmer",
+   "parent": "cancer_immunotherapy",
+   "etymology": "Lateinisch inhibere 'zurückhalten'",
+   "function": "Antikörper, die die Bremsen der T-Zellen lösen.",
+   "images": [],
+   "en": "Checkpoint inhibitors"
+  },
+  {
+   "id": "car_t_cells",
+   "name": "CAR-T-Zellen",
+   "parent": "cancer_immunotherapy",
+   "etymology": "Englische Abkürzung: chimeric antigen receptor",
+   "function": "Eigene T-Zellen, die im Labor einen künstlichen Rezeptor erhalten.",
+   "images": [],
+   "en": "CAR T cells"
+  },
+  {
+   "id": "stem_cell_transplant",
+   "name": "Stammzelltransplantation",
+   "parent": "immune_medicine",
+   "etymology": "Lateinisch transplantare 'verpflanzen'",
+   "function": "Baut Blutbildung und Abwehr aus den Zellen eines Spenders neu auf.",
+   "images": [],
+   "en": "Stem cell transplantation"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "haematopoietic_stem_cell",
+   "to": "myeloid_progenitor",
+   "name": "Wahl der Knochenmarklinie",
+   "etymology": "Griechisch myelos 'Mark'",
+   "function": "Erste Gabelung der Blutbildung, von Wachstumsfaktoren gelenkt.",
+   "images": [],
+   "en": "Choice of the marrow line"
+  },
+  {
+   "id": "e2",
+   "from": "haematopoietic_stem_cell",
+   "to": "lymphoid_progenitor",
+   "name": "Wahl der Linie der kleinen runden Zellen",
+   "etymology": "Lateinisch linea 'Faden'",
+   "function": "Der andere Ast der ersten Gabelung; Interleukin-7 unterstützt ihn.",
+   "images": [],
+   "en": "Choice of the small-round-cell line"
+  },
+  {
+   "id": "e3",
+   "from": "myeloid_progenitor",
+   "to": "granulocytes",
+   "name": "Reifung unter G-CSF",
+   "etymology": "Altenglisch ripe 'reif'",
+   "function": "Etwa 100 Milliarden Zellen am Tag; bei Infektion um ein Vielfaches mehr.",
+   "images": [],
+   "en": "Ripening under G-CSF"
+  },
+  {
+   "id": "e4",
+   "from": "myeloid_progenitor",
+   "to": "monocytes",
+   "name": "Reifung unter M-CSF",
+   "etymology": "Altenglisch ripe 'reif'",
+   "function": "Sie verlassen das Mark nach wenigen Tagen und treten ins Blut ein.",
+   "images": [],
+   "en": "Ripening under M-CSF"
+  },
+  {
+   "id": "e5",
+   "from": "myeloid_progenitor",
+   "to": "mast_cells",
+   "name": "Früher Abschied vom Mark",
+   "etymology": "Lateinisch partire 'teilen'",
+   "function": "Sie reifen erst in dem Gewebe, in dem sie bleiben.",
+   "images": [],
+   "en": "Early departure from the marrow"
+  },
+  {
+   "id": "e6",
+   "from": "monocytes",
+   "to": "macrophages",
+   "name": "Umzug ins Gewebe",
+   "etymology": "Lateinisch movere 'bewegen'",
+   "function": "Viele ansässige stammen jedoch aus der Zeit vor der Geburt und erneuern sich selbst.",
+   "images": [],
+   "en": "Move into the tissue"
+  },
+  {
+   "id": "e7",
+   "from": "lymphoid_progenitor",
+   "to": "thymocytes",
+   "name": "Reise zur Schule",
+   "etymology": "Griechisch schole 'Muße, Schule'",
+   "function": "Wenige Zellen am Tag verlassen das Mark und siedeln sich hinter dem Brustbein an.",
+   "images": [],
+   "en": "Journey to the school"
+  },
+  {
+   "id": "e8",
+   "from": "lymphoid_progenitor",
+   "to": "b_cells",
+   "name": "Reifung im Mark",
+   "etymology": "Altenglisch ripe 'reif'",
+   "function": "Findet in engem Kontakt mit Stützzellen statt.",
+   "images": [],
+   "en": "Ripening in the marrow"
+  },
+  {
+   "id": "e9",
+   "from": "lymphoid_progenitor",
+   "to": "nk_cells",
+   "name": "Reifung ohne umgebauten Rezeptor",
+   "etymology": "Lateinisch re 'Rücken' + altfranzösisch arangier 'in eine Reihe stellen'",
+   "function": "Diese Zellen behalten ihren festen Satz an Fühlern.",
+   "images": [],
+   "en": "Ripening without a rearranged receptor"
+  },
+  {
+   "id": "e10",
+   "from": "skin_barrier",
+   "to": "bacteria",
+   "name": "Aussperren an der Oberfläche",
+   "etymology": "Altenglisch utan 'außen'",
+   "function": "Nur Wunden, Verbrennungen oder Bisse öffnen den Weg.",
+   "images": [],
+   "en": "Keeping out at the surface"
+  },
+  {
+   "id": "e11",
+   "from": "mucus_layer",
+   "to": "ciliary_clearance",
+   "name": "Abtransport der gefangenen Keime",
+   "etymology": "Lateinisch transportare 'hinübertragen'",
+   "function": "Befördert etwa eine Tasse Schleim am Tag; Rauch lähmt dieses Förderband.",
+   "images": [],
+   "en": "Transport of the trapped germs"
+  },
+  {
+   "id": "e12",
+   "from": "lysozyme",
+   "to": "extracellular_bacteria",
+   "name": "Zerschneiden der Zellwand",
+   "etymology": "Mittelenglisch cutten 'schneiden'",
+   "function": "Wirkt am besten bei grampositiven Keimen, deren Wand offen liegt.",
+   "images": [],
+   "en": "Cutting of the cell wall"
+  },
+  {
+   "id": "e13",
+   "from": "bacteria",
+   "to": "pamps",
+   "name": "Verräterische Bausteine",
+   "etymology": "Altenglisch tellan 'zählen, erzählen'",
+   "function": "Keime können auf diese Teile nicht verzichten, ohne sich selbst zu schaden.",
+   "images": [],
+   "en": "Tell-tale building blocks"
+  },
+  {
+   "id": "e14",
+   "from": "viruses",
+   "to": "pamps",
+   "name": "Verräterische Nukleinsäuren",
+   "etymology": "Lateinisch nucleus 'Kern'",
+   "function": "Doppelsträngige RNA kommt in gesunden Zellen kaum vor.",
+   "images": [],
+   "en": "Tell-tale nucleic acids"
+  },
+  {
+   "id": "e15",
+   "from": "pamps",
+   "to": "toll_like_receptors",
+   "name": "Andocken an die Gefahrenfühler",
+   "etymology": "Mittelniederländisch docke 'Dock'",
+   "function": "Führt über NF-kappa-B zum Ablesen von Alarmgenen.",
+   "images": [],
+   "en": "Docking at the danger sensors"
+  },
+  {
+   "id": "e16",
+   "from": "damps",
+   "to": "inflammasome",
+   "name": "Meldung verletzter Zellen",
+   "etymology": "Lateinisch reportare 'zurücktragen'",
+   "function": "Harnsäurekristalle bei Gicht wirken auf dieselbe Weise.",
+   "images": [],
+   "en": "Report of injured cells"
+  },
+  {
+   "id": "e17",
+   "from": "inflammasome",
+   "to": "interleukin_1",
+   "name": "Schnitt der inaktiven Vorstufe",
+   "etymology": "Mittelenglisch cutten 'schneiden'",
+   "function": "Das Enzym Caspase-1 macht ihn; nur die geschnittene Form kann die Zelle verlassen und wirken.",
+   "images": [],
+   "en": "Cutting of the inactive precursor"
+  },
+  {
+   "id": "e18",
+   "from": "toll_like_receptors",
+   "to": "tnf_alpha",
+   "name": "Alarmgen eingeschaltet",
+   "etymology": "Italienisch all'arme 'zu den Waffen'",
+   "function": "Der erste Botenstoff erscheint nach etwa einer Stunde im Blut.",
+   "images": [],
+   "en": "Alarm gene switched on"
+  },
+  {
+   "id": "e19",
+   "from": "mast_cells",
+   "to": "histamine",
+   "name": "Entleerung der Granula",
+   "etymology": "Lateinisch granulum 'Körnchen'",
+   "function": "Ausgelöst durch IgE, C5a, Verletzung oder manche Medikamente.",
+   "images": [],
+   "en": "Emptying of the granules"
+  },
+  {
+   "id": "e20",
+   "from": "histamine",
+   "to": "vasodilation_immune",
+   "name": "Entspannen der Gefäßwand",
+   "etymology": "Lateinisch relaxare 'lösen'",
+   "function": "Wirkt über Stickstoffmonoxid der inneren Auskleidung.",
+   "images": [],
+   "en": "Relaxing of the vessel wall"
+  },
+  {
+   "id": "e21",
+   "from": "histamine",
+   "to": "vascular_leak",
+   "name": "Lücken zwischen den Deckzellen",
+   "etymology": "Altnordisch gap 'Kluft'",
+   "function": "Flüssigkeit mit Antikörpern und Komplement erreicht den Ort.",
+   "images": [],
+   "en": "Gaps between the lining cells"
+  },
+  {
+   "id": "e22",
+   "from": "prostaglandins_immune",
+   "to": "inflammatory_pain",
+   "name": "Niedrigere Schwelle der Nervenendigungen",
+   "etymology": "Altenglisch therscold 'Türschwelle'",
+   "function": "Dann schmerzt schon leichte Berührung; Aspirin und Ibuprofen greifen hier an.",
+   "images": [],
+   "en": "Lower threshold of the nerve endings"
+  },
+  {
+   "id": "e23",
+   "from": "bradykinin",
+   "to": "inflammatory_pain",
+   "name": "Direkte Erregung der Nervenendigungen",
+   "etymology": "Lateinisch excitare 'hervorrufen'",
+   "function": "Einer der stärksten Schmerzstoffe des Körpers.",
+   "images": [],
+   "en": "Direct excitation of the nerve endings"
+  },
+  {
+   "id": "e24",
+   "from": "tnf_alpha",
+   "to": "rolling",
+   "name": "Klebrige Gefäßwand",
+   "etymology": "Altenglisch stician 'durchbohren, stecken'",
+   "function": "Die Auskleidung bringt Selektine an ihre Oberfläche.",
+   "images": [],
+   "en": "Sticky vessel wall"
+  },
+  {
+   "id": "e25",
+   "from": "rolling",
+   "to": "firm_adhesion",
+   "name": "Vom Abbremsen zum Stillstand",
+   "etymology": "Altenglisch standan 'stehen'",
+   "function": "Chemokine an der Wand schalten die Integrine auf festen Griff.",
+   "images": [],
+   "en": "From slow-down to standstill"
+  },
+  {
+   "id": "e26",
+   "from": "firm_adhesion",
+   "to": "diapedesis",
+   "name": "Ausweg aus dem Gefäß",
+   "etymology": "Altenglisch weg 'Weg'",
+   "function": "Dauert nur wenige Minuten, meist in kleinen Venen.",
+   "images": [],
+   "en": "Way out of the vessel"
+  },
+  {
+   "id": "e27",
+   "from": "diapedesis",
+   "to": "chemotaxis",
+   "name": "Der Duftspur folgen",
+   "etymology": "Lateinisch trahere 'ziehen'",
+   "function": "Die Zelle kriecht zur höheren Konzentration.",
+   "images": [],
+   "en": "Following the scent trail"
+  },
+  {
+   "id": "e28",
+   "from": "cxcl8",
+   "to": "neutrophils",
+   "name": "Ruf nach den Ersthelfern",
+   "etymology": "Altnordisch kalla 'rufen'",
+   "function": "Die Ersten treffen binnen einer Stunde oder früher ein.",
+   "images": [],
+   "en": "Call for the first responders"
+  },
+  {
+   "id": "e29",
+   "from": "macrophages",
+   "to": "cxcl8",
+   "name": "Ansässige Wächter rufen Hilfe",
+   "etymology": "Lateinisch residere 'sitzen bleiben'",
+   "function": "Wächter allein werden mit vielen Keimen nicht fertig.",
+   "images": [],
+   "en": "Resident guards send for help"
+  },
+  {
+   "id": "e30",
+   "from": "chemotaxis",
+   "to": "phagosome",
+   "name": "Greifen und Umschließen",
+   "etymology": "Altenglisch gripan 'greifen'",
+   "function": "Die Membran legt sich wie ein Reißverschluss um den Keim.",
+   "images": [],
+   "en": "Gripping and enclosing"
+  },
+  {
+   "id": "e31",
+   "from": "phagosome",
+   "to": "phagolysosome",
+   "name": "Verschmelzen mit dem Verdauungsvesikel",
+   "etymology": "Lateinisch fundere 'schmelzen'",
+   "function": "Säure und Enzyme fließen ein; Tuberkulosekeime verhindern diesen Schritt.",
+   "images": [],
+   "en": "Fusion with the digesting vesicle"
+  },
+  {
+   "id": "e32",
+   "from": "respiratory_burst",
+   "to": "phagolysosome",
+   "name": "Angriff mit Sauerstoffradikalen",
+   "etymology": "Lateinisch radix 'Wurzel'",
+   "function": "Fehlt das Enzym, entsteht die chronische Granulomatose.",
+   "images": [],
+   "en": "Attack with oxygen radicals"
+  },
+  {
+   "id": "e33",
+   "from": "neutrophils",
+   "to": "pus",
+   "name": "Tod nach getaner Arbeit",
+   "etymology": "Altenglisch death 'Tod'",
+   "function": "Eine einzelne Zelle kann einige Dutzend Bakterien fressen.",
+   "images": [],
+   "en": "Death after the work"
+  },
+  {
+   "id": "e34",
+   "from": "macrophages",
+   "to": "resolution_phase",
+   "name": "Wechsel vom Kämpfer zum Reiniger",
+   "etymology": "Spätlateinisch cambiare 'austauschen'",
+   "function": "Das Fressen toter Zellen lässt sie beruhigende Botenstoffe abgeben.",
+   "images": [],
+   "en": "Change from fighter to cleaner"
+  },
+  {
+   "id": "e35",
+   "from": "interleukin_10",
+   "to": "macrophages",
+   "name": "Ende des Alarms",
+   "etymology": "Altenglisch ende 'Ende'",
+   "function": "Sie bilden weniger Botenstoffe und zeigen weniger MHC.",
+   "images": [],
+   "en": "End of the alarm"
+  },
+  {
+   "id": "e36",
+   "from": "interleukin_1",
+   "to": "fever",
+   "name": "Nachricht an den Hypothalamus",
+   "etymology": "Lateinisch missus 'gesandt'",
+   "function": "Prostaglandin E2 hebt dort den Sollwert; Fiebersenker stoppen seine Bildung.",
+   "images": [],
+   "en": "Message to the hypothalamus"
+  },
+  {
+   "id": "e37",
+   "from": "interleukin_6",
+   "to": "acute_phase_proteins",
+   "name": "Auftrag an die Leber",
+   "etymology": "Lateinisch ordo 'Reihe, Ordnung'",
+   "function": "Die Werte steigen nach 6 bis 12 Stunden, bis auf das Tausendfache.",
+   "images": [],
+   "en": "Order to the liver"
+  },
+  {
+   "id": "e38",
+   "from": "crp",
+   "to": "classical_pathway",
+   "name": "Start ohne Antikörper",
+   "etymology": "Altenglisch styrtan 'springen'",
+   "function": "Bindet C1q wie ein Antikörper, Tage bevor echte Antikörper bereitstehen.",
+   "images": [],
+   "en": "Start without antibody"
+  },
+  {
+   "id": "e39",
+   "from": "endotoxin",
+   "to": "sepsis",
+   "name": "Überflutung des Blutes mit Wandmaterial",
+   "etymology": "Altenglisch flod 'Flut'",
+   "function": "Überall weiten sich Gefäße, und der Blutdruck fällt.",
+   "images": [],
+   "en": "Flooding of the blood with wall material"
+  },
+  {
+   "id": "e40",
+   "from": "classical_pathway",
+   "to": "c3",
+   "name": "Spaltung nach Antikörperkontakt",
+   "etymology": "Mittelniederländisch splitten 'spalten'",
+   "function": "C1 schneidet C4 und C2, deren Stücke gemeinsam das schneidende Enzym bilden.",
+   "images": [],
+   "en": "Splitting after antibody contact"
+  },
+  {
+   "id": "e41",
+   "from": "lectin_pathway",
+   "to": "c3",
+   "name": "Spaltung nach Zuckerkontakt",
+   "etymology": "Mittelniederländisch splitten 'spalten'",
+   "function": "Nutzt dasselbe schneidende Enzym wie der Antikörperweg.",
+   "images": [],
+   "en": "Splitting after sugar contact"
+  },
+  {
+   "id": "e42",
+   "from": "alternative_pathway",
+   "to": "c3",
+   "name": "Spaltung auf nackten Oberflächen",
+   "etymology": "Mittelniederländisch splitten 'spalten'",
+   "function": "Die Faktoren B und D bauen ein anderes Enzym, das sich selbst verstärkt.",
+   "images": [],
+   "en": "Splitting on bare surfaces"
+  },
+  {
+   "id": "e43",
+   "from": "c3",
+   "to": "c3b",
+   "name": "Klebriges großes Bruchstück",
+   "etymology": "Lateinisch fragmentum 'Bruchstück'",
+   "function": "Es bindet binnen Mikrosekunden an jede nahe Oberfläche.",
+   "images": [],
+   "en": "Sticky large fragment"
+  },
+  {
+   "id": "e44",
+   "from": "c3",
+   "to": "c3a_c5a",
+   "name": "Kleine Alarmbruchstücke",
+   "etymology": "Lateinisch fragmentum 'Bruchstück'",
+   "function": "Das zweite von ihnen entsteht später in der Kette und ist das stärkste.",
+   "images": [],
+   "en": "Small alarm fragments"
+  },
+  {
+   "id": "e45",
+   "from": "c3b",
+   "to": "opsonisation",
+   "name": "Griff für die Fresszellen",
+   "etymology": "Altenglisch handle 'Teil zum Halten'",
+   "function": "Phagozyten tragen passende Rezeptoren und greifen den Keim viel besser.",
+   "images": [],
+   "en": "Handle for the eating cells"
+  },
+  {
+   "id": "e46",
+   "from": "c3b",
+   "to": "c5b",
+   "name": "Nächster Schnitt in der Kette",
+   "etymology": "Mittelenglisch cutten 'schneiden'",
+   "function": "Verändert das Enzym so, dass es nun C5 spaltet.",
+   "images": [],
+   "en": "Next cut in the chain"
+  },
+  {
+   "id": "e47",
+   "from": "c5b",
+   "to": "membrane_attack_complex",
+   "name": "Bau der Pore",
+   "etymology": "Altenglisch byldan 'bauen'",
+   "function": "C6, C7, C8 und viele C9 kommen nacheinander hinzu.",
+   "images": [],
+   "en": "Building of the pore"
+  },
+  {
+   "id": "e48",
+   "from": "membrane_attack_complex",
+   "to": "extracellular_bacteria",
+   "name": "Platzen des Keims",
+   "etymology": "Altenglisch berstan 'brechen'",
+   "function": "Vor allem gegen Meningokokken nötig; Menschen ohne C5 bis C9 bekommen sie immer wieder.",
+   "images": [],
+   "en": "Bursting of the germ"
+  },
+  {
+   "id": "e49",
+   "from": "c3a_c5a",
+   "to": "mast_cells",
+   "name": "Auftrag, die Körnchen zu leeren",
+   "etymology": "Lateinisch ordo 'Reihe, Ordnung'",
+   "function": "Verstärkt die Schwellung ganz ohne IgE.",
+   "images": [],
+   "en": "Order to empty the grains"
+  },
+  {
+   "id": "e50",
+   "from": "complement_regulators",
+   "to": "c3b",
+   "name": "Schutz eigener Zellen",
+   "etymology": "Lateinisch protegere 'bedecken'",
+   "function": "Eigene Oberflächen bauen das Bruchstück sofort ab.",
+   "images": [],
+   "en": "Protection of own cells"
+  },
+  {
+   "id": "e51",
+   "from": "antigen",
+   "to": "dendritic_cells",
+   "name": "Aufnahme im Gewebe",
+   "etymology": "Altenglisch up 'auf'",
+   "function": "Späher trinken ständig Proben ihrer Umgebung.",
+   "images": [],
+   "en": "Uptake in the tissue"
+  },
+  {
+   "id": "e52",
+   "from": "dendritic_cells",
+   "to": "afferent_lymphatics",
+   "name": "Reise mit der Neuigkeit",
+   "etymology": "Altfranzösisch nouveles 'Neuigkeit'",
+   "function": "Ein Gefahrensignal lässt sie aufbrechen; sie kommen nach etwa einem Tag an.",
+   "images": [],
+   "en": "Journey with the news"
+  },
+  {
+   "id": "e53",
+   "from": "lymph_capillaries",
+   "to": "afferent_lymphatics",
+   "name": "Abfluss der Gewebsflüssigkeit",
+   "etymology": "Altenglisch dreahnian 'entwässern'",
+   "function": "Muskelbewegung und Klappen treiben den Fluss an.",
+   "images": [],
+   "en": "Drainage of tissue fluid"
+  },
+  {
+   "id": "e54",
+   "from": "afferent_lymphatics",
+   "to": "lymph_node",
+   "name": "Eintritt durch die Kapsel",
+   "etymology": "Lateinisch intrare 'hineingehen'",
+   "function": "Die Flüssigkeit sickert langsam an den Makrophagen der Sinus vorbei.",
+   "images": [],
+   "en": "Entry through the capsule"
+  },
+  {
+   "id": "e55",
+   "from": "lymph_node",
+   "to": "efferent_lymphatics",
+   "name": "Austritt am Hilus",
+   "etymology": "Lateinisch exitus 'Weg hinaus'",
+   "function": "Fließt mit Lymphozyten und neuen Antikörpern ab.",
+   "images": [],
+   "en": "Exit at the hilum"
+  },
+  {
+   "id": "e56",
+   "from": "efferent_lymphatics",
+   "to": "lymph_trunks",
+   "name": "Sammeln des Abflusses",
+   "etymology": "Lateinisch collectio 'Versammlung'",
+   "function": "Meist liegen mehrere Filterstationen hintereinander.",
+   "images": [],
+   "en": "Collection of the outflow"
+  },
+  {
+   "id": "e57",
+   "from": "lymph_trunks",
+   "to": "cisterna_chyli",
+   "name": "Zufluss aus Beinen und Darm",
+   "etymology": "Altenglisch flowan 'fließen'",
+   "function": "Bringt Fetttröpfchen aus dem Dünndarm mit.",
+   "images": [],
+   "en": "Inflow from legs and gut"
+  },
+  {
+   "id": "e58",
+   "from": "cisterna_chyli",
+   "to": "thoracic_duct",
+   "name": "Aufstieg durch das Zwerchfell",
+   "etymology": "Altenglisch risan 'aufsteigen'",
+   "function": "Die Atmung saugt die Flüssigkeit nach oben, und Klappen verhindern das Zurücksinken.",
+   "images": [],
+   "en": "Rise through the diaphragm"
+  },
+  {
+   "id": "e59",
+   "from": "thoracic_duct",
+   "to": "venous_angle",
+   "name": "Rückkehr ins Blut auf der linken Seite",
+   "etymology": "Altfranzösisch retorner 'zurückwenden'",
+   "function": "Eine Klappe an der Gefäßmündung hält Blut vom Einströmen ab.",
+   "images": [],
+   "en": "Return to the blood on the left"
+  },
+  {
+   "id": "e60",
+   "from": "right_lymphatic_duct",
+   "to": "venous_angle",
+   "name": "Abfluss für ein Viertel des Körpers",
+   "etymology": "Altfranzösisch retorner 'zurückwenden'",
+   "function": "Führt die Flüssigkeit von Arm, Brust und Kopf nur einer Seite.",
+   "images": [],
+   "en": "Outflow for one quarter of the body"
+  },
+  {
+   "id": "e61",
+   "from": "naive_t_cell",
+   "to": "high_endothelial_venules",
+   "name": "Ausstieg aus dem Blut",
+   "etymology": "Altenglisch steppan 'treten'",
+   "function": "L-Selektin dient als Eintrittskarte.",
+   "images": [],
+   "en": "Stepping out of the blood"
+  },
+  {
+   "id": "e62",
+   "from": "m_cells",
+   "to": "peyer_patches",
+   "name": "Proben aus dem Darm",
+   "etymology": "Altfranzösisch essample 'Beispiel'",
+   "function": "Manche Keime wie Salmonellen missbrauchen dieses Tor.",
+   "images": [],
+   "en": "Samples from the gut"
+  },
+  {
+   "id": "e63",
+   "from": "proteasome_immune",
+   "to": "tap_transporter",
+   "name": "Proteinstücke zur Pumpe",
+   "etymology": "Niederländisch pompe 'Pumpe'",
+   "function": "Interferon lässt das Fass passendere Stücke schneiden.",
+   "images": [],
+   "en": "Protein pieces to the pump"
+  },
+  {
+   "id": "e64",
+   "from": "tap_transporter",
+   "to": "mhc_1",
+   "name": "Beladen des Tellers für inneres Material",
+   "etymology": "Altenglisch lad 'Weg, Last'",
+   "function": "Manche Viren blockieren diese Pumpe, um sich zu verstecken.",
+   "images": [],
+   "en": "Loading of the tray for inner material"
+  },
+  {
+   "id": "e65",
+   "from": "endosomal_route",
+   "to": "mhc_2",
+   "name": "Beladen des Tellers für verschlucktes Material",
+   "etymology": "Altenglisch lad 'Weg, Last'",
+   "function": "Eine Platzhalterkette hält die Furche bis dahin frei.",
+   "images": [],
+   "en": "Loading of the tray for swallowed material"
+  },
+  {
+   "id": "e66",
+   "from": "mhc_1",
+   "to": "cd8_cytotoxic",
+   "name": "Den Killern das Innenleben zeigen",
+   "etymology": "Altenglisch sceawian 'anschauen'",
+   "function": "Jede Zelle mit Kern wird so überprüft.",
+   "images": [],
+   "en": "Showing the inner life to the killers"
+  },
+  {
+   "id": "e67",
+   "from": "mhc_2",
+   "to": "cd4_helper",
+   "name": "Den Organisatoren den Fang zeigen",
+   "etymology": "Altenglisch sceawian 'anschauen'",
+   "function": "Nur professionelle Präsentierer besitzen diesen Teller.",
+   "images": [],
+   "en": "Showing the catch to the organisers"
+  },
+  {
+   "id": "e68",
+   "from": "cross_presentation",
+   "to": "cd8_cytotoxic",
+   "name": "Wappnen gegen Viren, die die Späher meiden",
+   "etymology": "Lateinisch arma 'Waffen'",
+   "function": "Auch für die Tumorabwehr wichtig.",
+   "images": [],
+   "en": "Arming against viruses that avoid the scouts"
+  },
+  {
+   "id": "e69",
+   "from": "vdj_recombination",
+   "to": "t_cell_receptor",
+   "name": "Zufälliger Bauplan",
+   "etymology": "Altfranzösisch randon 'Ungestüm'",
+   "function": "Die Enzyme RAG1 und RAG2 schneiden und verknüpfen die Genstücke.",
+   "images": [],
+   "en": "Random building plan"
+  },
+  {
+   "id": "e70",
+   "from": "thymocytes",
+   "to": "positive_selection",
+   "name": "Erste Prüfung",
+   "etymology": "Lateinisch examinare 'abwiegen, prüfen'",
+   "function": "Wer durchfällt, stirbt binnen Tagen mangels Signalen.",
+   "images": [],
+   "en": "First examination"
+  },
+  {
+   "id": "e71",
+   "from": "positive_selection",
+   "to": "negative_selection",
+   "name": "Weiter zur zweiten Prüfung",
+   "etymology": "Lateinisch movere 'bewegen'",
+   "function": "Die Zellen wandern von der äußeren in die innere Zone.",
+   "images": [],
+   "en": "Move on to the second examination"
+  },
+  {
+   "id": "e72",
+   "from": "aire",
+   "to": "negative_selection",
+   "name": "Proben aller Körperproteine",
+   "etymology": "Altfranzösisch essample 'Beispiel'",
+   "function": "Fehlt es, werden mehrere Drüsen zugleich angegriffen.",
+   "images": [],
+   "en": "Samples of all body proteins"
+  },
+  {
+   "id": "e73",
+   "from": "negative_selection",
+   "to": "naive_t_cell",
+   "name": "Entlassung der Überlebenden",
+   "etymology": "Lateinisch relaxare 'lösen'",
+   "function": "Nur etwa 2 bis 5 Prozent verlassen die Schule lebend.",
+   "images": [],
+   "en": "Release of the survivors"
+  },
+  {
+   "id": "e74",
+   "from": "negative_selection",
+   "to": "regulatory_t_cells",
+   "name": "Zweite Chance als Bremse",
+   "etymology": "Mittelniederländisch braeke 'Flachsbreche'",
+   "function": "Zellen mit mittelstarkem Griff an eigenen Proteinen nehmen diesen Weg.",
+   "images": [],
+   "en": "A second chance as a brake"
+  },
+  {
+   "id": "e75",
+   "from": "dendritic_cells",
+   "to": "signal_1",
+   "name": "Angebot des passenden Stücks",
+   "etymology": "Lateinisch offerre 'vorbringen'",
+   "function": "Ein Späher trifft Hunderte T-Zellen pro Stunde.",
+   "images": [],
+   "en": "Offer of the matching piece"
+  },
+  {
+   "id": "e76",
+   "from": "signal_1",
+   "to": "signal_2",
+   "name": "Prüfung: Besteht echte Gefahr?",
+   "etymology": "Altfranzösisch eschec 'Schach bieten'",
+   "function": "Ohne diese Bestätigung verstummt die Zelle.",
+   "images": [],
+   "en": "Check: is there real danger?"
+  },
+  {
+   "id": "e77",
+   "from": "signal_1",
+   "to": "anergy",
+   "name": "Kontakt ohne Alarm",
+   "etymology": "Lateinisch recognoscere 'wiedererkennen'",
+   "function": "Schützt eigenes Gewebe, das keinen Alarm zeigt.",
+   "images": [],
+   "en": "Contact without an alarm"
+  },
+  {
+   "id": "e78",
+   "from": "signal_2",
+   "to": "interleukin_2",
+   "name": "Wachstumsauftrag an sich selbst",
+   "etymology": "Altenglisch growan 'wachsen'",
+   "function": "Die Zelle bildet zugleich den Botenstoff und seinen Rezeptor.",
+   "images": [],
+   "en": "Growth order to oneself"
+  },
+  {
+   "id": "e79",
+   "from": "interleukin_2",
+   "to": "clonal_expansion",
+   "name": "Beginn der Massenteilung",
+   "etymology": "Lateinisch dividere 'teilen'",
+   "function": "Zwei bis drei Teilungen am Tag; der Lymphknoten schwillt an.",
+   "images": [],
+   "en": "Start of mass division"
+  },
+  {
+   "id": "e80",
+   "from": "interleukin_12",
+   "to": "th1",
+   "name": "Kurs gegen versteckte Keime",
+   "etymology": "Lateinisch cursus 'Laufen, Lauf'",
+   "function": "Die Späher geben es nach Kontakt mit Bakterien oder Viren ab.",
+   "images": [],
+   "en": "Course against hidden germs"
+  },
+  {
+   "id": "e81",
+   "from": "interleukin_4",
+   "to": "th2",
+   "name": "Kurs gegen Würmer",
+   "etymology": "Lateinisch cursus 'Laufen, Lauf'",
+   "function": "Unterdrückt zugleich den entgegengesetzten Kurs.",
+   "images": [],
+   "en": "Course against worms"
+  },
+  {
+   "id": "e82",
+   "from": "th1",
+   "to": "interferon_gamma",
+   "name": "Abgabe der Hauptwaffe",
+   "etymology": "Altenglisch waepen 'Waffe'",
+   "function": "Kommt in den ersten Tagen auch von NK-Zellen.",
+   "images": [],
+   "en": "Output of the main weapon"
+  },
+  {
+   "id": "e83",
+   "from": "interferon_gamma",
+   "to": "macrophages",
+   "name": "Schärfen der Fresszellen",
+   "etymology": "Altenglisch scearp 'scharf'",
+   "function": "Sie bilden Stickstoffmonoxid und verdauen Keime, die sich in ihnen versteckten.",
+   "images": [],
+   "en": "Sharpening of the eating cells"
+  },
+  {
+   "id": "e84",
+   "from": "macrophages",
+   "to": "interleukin_12",
+   "name": "Gegenseitige Verstärkung",
+   "etymology": "Lateinisch mutuus 'ausgetauscht'",
+   "function": "Eine Schleife, die den Angriff auf versteckte Keime in Gang hält.",
+   "images": [],
+   "en": "Mutual reinforcement"
+  },
+  {
+   "id": "e85",
+   "from": "macrophages",
+   "to": "intracellular_bacteria",
+   "name": "Einmauern als Granulom",
+   "etymology": "Lateinisch granulum 'Körnchen'",
+   "function": "Typisch für Tuberkulose, deren Keime dort jahrzehntelang ruhen können.",
+   "images": [],
+   "en": "Walling in as a granuloma"
+  },
+  {
+   "id": "e86",
+   "from": "th2",
+   "to": "eosinophils",
+   "name": "Ruf durch Interleukin-5",
+   "etymology": "Altnordisch kalla 'rufen'",
+   "function": "Sie sammeln sich um den Wurm, der zu groß zum Fressen ist.",
+   "images": [],
+   "en": "Call by interleukin-5"
+  },
+  {
+   "id": "e87",
+   "from": "th17",
+   "to": "interleukin_17",
+   "name": "Abgabe für die Schleimhaut",
+   "etymology": "Lateinisch mucus 'Schleim'",
+   "function": "Fehlt es, halten sich Hefepilzinfektionen hartnäckig.",
+   "images": [],
+   "en": "Output for the mucosa"
+  },
+  {
+   "id": "e88",
+   "from": "interleukin_17",
+   "to": "cxcl8",
+   "name": "Deckzellen stimmen in den Ruf ein",
+   "etymology": "Lateinisch iungere 'verbinden'",
+   "function": "So kommen mehr schnelle Fresszellen zu Haut und Schleimhaut.",
+   "images": [],
+   "en": "Lining cells join the call"
+  },
+  {
+   "id": "e89",
+   "from": "cd4_helper",
+   "to": "cd8_cytotoxic",
+   "name": "Unterstützung der Killer",
+   "etymology": "Lateinisch supportare 'hinauftragen'",
+   "function": "Helfer rüsten die Späher über CD40 aus; vor allem für dauerhaftes Gedächtnis nötig.",
+   "images": [],
+   "en": "Support of the killers"
+  },
+  {
+   "id": "e90",
+   "from": "nk_cells",
+   "to": "perforin",
+   "name": "Gezielte Entleerung an der Kontaktstelle",
+   "etymology": "Altfranzösisch targette 'kleiner Schild'",
+   "function": "Die T-Killerzellen nutzen dieselbe Waffe; gesunde Nachbarn bleiben verschont.",
+   "images": [],
+   "en": "Targeted emptying at the contact"
+  },
+  {
+   "id": "e91",
+   "from": "perforin",
+   "to": "granzymes",
+   "name": "Geöffnete Tür",
+   "etymology": "Altenglisch duru 'Tür'",
+   "function": "Lässt die Todesenzyme in die Zelle, die sich dann selbst zerlegt.",
+   "images": [],
+   "en": "Opened door"
+  },
+  {
+   "id": "e92",
+   "from": "granzymes",
+   "to": "viruses",
+   "name": "Tod der infizierten Fabrikzelle",
+   "etymology": "Lateinisch inficere 'färben'",
+   "function": "Das Virus braucht eine lebende Zelle; mit ihrem Tod endet das Kopieren.",
+   "images": [],
+   "en": "Death of the infected factory cell"
+  },
+  {
+   "id": "e93",
+   "from": "regulatory_t_cells",
+   "to": "interleukin_10",
+   "name": "Beruhigende Nachricht",
+   "etymology": "Griechisch kauma 'Wärme' (Ruhe in der Mittagshitze)",
+   "function": "Einer von mehreren Wegen, auf denen diese Zellen andere dämpfen.",
+   "images": [],
+   "en": "Calming message"
+  },
+  {
+   "id": "e94",
+   "from": "ctla4",
+   "to": "signal_2",
+   "name": "Wegnehmen der Gefahrenbestätigung",
+   "etymology": "Altenglisch stelan 'stehlen'",
+   "function": "Erscheint zwei bis drei Tage nach der Aktivierung auf der Zelle.",
+   "images": [],
+   "en": "Stealing the danger confirmation"
+  },
+  {
+   "id": "e95",
+   "from": "type_1_interferons",
+   "to": "viruses",
+   "name": "Warnung der Nachbarschaft",
+   "etymology": "Altenglisch warnian 'warnen'",
+   "function": "Nachbarzellen zerschneiden fremde RNA und stellen die Proteinbildung ein.",
+   "images": [],
+   "en": "Neighbourhood warning"
+  },
+  {
+   "id": "e96",
+   "from": "viruses",
+   "to": "type_1_interferons",
+   "name": "Alarm der infizierten Zelle",
+   "etymology": "Italienisch all'arme 'zu den Waffen'",
+   "function": "Binnen Stunden abgegeben, lange vor den ersten Antikörpern.",
+   "images": [],
+   "en": "Alarm of the infected cell"
+  },
+  {
+   "id": "e97",
+   "from": "missing_self",
+   "to": "nk_cells",
+   "name": "Erlaubnis zum Zuschlagen",
+   "etymology": "Lateinisch permittere 'hindurchlassen'",
+   "function": "Erwischt Viren, die sich durch Entfernen der Teller verstecken.",
+   "images": [],
+   "en": "Permission to strike"
+  },
+  {
+   "id": "e98",
+   "from": "antigen",
+   "to": "b_cell_receptor",
+   "name": "Fang des ganzen Moleküls",
+   "etymology": "Old North französisch cachier 'jagen'",
+   "function": "Eine Präsentation durch andere Zellen ist nicht nötig.",
+   "images": [],
+   "en": "Catch of the whole molecule"
+  },
+  {
+   "id": "e99",
+   "from": "b_cell_receptor",
+   "to": "endosomal_route",
+   "name": "Verschlucken des Fangs",
+   "etymology": "Altenglisch swelgan 'schlucken'",
+   "function": "Seine Stücke werden später dem Helfer gezeigt.",
+   "images": [],
+   "en": "Swallowing of the catch"
+  },
+  {
+   "id": "e100",
+   "from": "tfh",
+   "to": "cd40_signal",
+   "name": "Berührung, die grünes Licht gibt",
+   "etymology": "Altfranzösisch touchier 'berühren'",
+   "function": "Der CD40-Ligand des Helfers berührt CD40; die Erlaubnis für alle weiteren Schritte.",
+   "images": [],
+   "en": "Touch that gives the go-ahead"
+  },
+  {
+   "id": "e101",
+   "from": "cd40_signal",
+   "to": "germinal_centre",
+   "name": "Gründung des Trainingslagers",
+   "etymology": "Lateinisch campus 'Feld'",
+   "function": "Die sich teilenden B-Zellen werden etwa eine Woche nach der Infektion sichtbar.",
+   "images": [],
+   "en": "Foundation of the training camp"
+  },
+  {
+   "id": "e102",
+   "from": "cd40_signal",
+   "to": "class_switching",
+   "name": "Erlaubnis, den Stiel zu wechseln",
+   "etymology": "Lateinisch permittere 'hindurchlassen'",
+   "function": "Fehlt das Partnermolekül, wird nur IgM gebildet.",
+   "images": [],
+   "en": "Permission to change the stem"
+  },
+  {
+   "id": "e103",
+   "from": "germinal_centre",
+   "to": "somatic_hypermutation",
+   "name": "Kopieren mit absichtlichen Fehlern",
+   "etymology": "Lateinisch error 'wandernd'",
+   "function": "Bei der schnellen Teilung ändern sich die Gene der Bindungsstelle etwa eine Million Mal schneller als normal.",
+   "images": [],
+   "en": "Copying with deliberate errors"
+  },
+  {
+   "id": "e104",
+   "from": "follicular_dendritic",
+   "to": "affinity_maturation",
+   "name": "Wettbewerb um knappes Material",
+   "etymology": "Lateinisch competere 'zusammen streben'",
+   "function": "Nur Zellen, die gut greifen, können etwas davon abziehen.",
+   "images": [],
+   "en": "Competition for scarce material"
+  },
+  {
+   "id": "e105",
+   "from": "somatic_hypermutation",
+   "to": "affinity_maturation",
+   "name": "Neue Varianten zur Auswahl",
+   "etymology": "Lateinisch variare 'ändern'",
+   "function": "Die meisten Änderungen verschlechtern, wenige verbessern.",
+   "images": [],
+   "en": "New variants to choose from"
+  },
+  {
+   "id": "e106",
+   "from": "affinity_maturation",
+   "to": "memory_b_cells",
+   "name": "Einlagern der Besten",
+   "etymology": "Altfranzösisch estorer 'einlegen'",
+   "function": "Sie tragen den verbesserten Rezeptor auf ihrer Oberfläche.",
+   "images": [],
+   "en": "Storage of the best"
+  },
+  {
+   "id": "e107",
+   "from": "affinity_maturation",
+   "to": "long_lived_plasma_cells",
+   "name": "Umzug ins Mark",
+   "etymology": "Lateinisch movere 'bewegen'",
+   "function": "Dort finden sie eine Nische mit Überlebenssignalen.",
+   "images": [],
+   "en": "Move to the marrow"
+  },
+  {
+   "id": "e108",
+   "from": "b_cells",
+   "to": "plasma_cells",
+   "name": "Umbau zur Fabrik",
+   "etymology": "Lateinisch convertere 'umkehren'",
+   "function": "Die Zelle füllt sich mit rauem endoplasmatischem Retikulum.",
+   "images": [],
+   "en": "Conversion into a factory"
+  },
+  {
+   "id": "e109",
+   "from": "plasma_cells",
+   "to": "igm",
+   "name": "Erste Antikörperwelle",
+   "etymology": "Altenglisch wafian 'winken'",
+   "function": "Ein erhöhter Blutspiegel weist oft auf eine frische Infektion hin.",
+   "images": [],
+   "en": "First wave of antibodies"
+  },
+  {
+   "id": "e110",
+   "from": "class_switching",
+   "to": "igg",
+   "name": "Neuer Stiel für das Blut",
+   "etymology": "Lateinisch classis 'Teilung'",
+   "function": "Unterstützt durch Interferon-gamma und andere Botenstoffe der Helfer.",
+   "images": [],
+   "en": "New stem for the blood"
+  },
+  {
+   "id": "e111",
+   "from": "class_switching",
+   "to": "iga",
+   "name": "Neuer Stiel für die Schleimhaut",
+   "etymology": "Lateinisch mucus 'Schleim'",
+   "function": "Unterstützt durch TGF-beta, das in der Darmwand reichlich vorkommt.",
+   "images": [],
+   "en": "New stem for the mucosa"
+  },
+  {
+   "id": "e112",
+   "from": "class_switching",
+   "to": "ige",
+   "name": "Neuer Stiel gegen Würmer",
+   "etymology": "Altenglisch wyrm 'Schlange, Wurm'",
+   "function": "Unterstützt durch die Interleukine 4 und 13; geschieht bei Allergikern zu leicht.",
+   "images": [],
+   "en": "New stem against worms"
+  },
+  {
+   "id": "e113",
+   "from": "igm",
+   "to": "classical_pathway",
+   "name": "Fünf Stiele greifen C1",
+   "etymology": "Altenglisch gripan 'greifen'",
+   "function": "Ein einziger Stern genügt, um die Kette zu starten.",
+   "images": [],
+   "en": "Five stems grip C1"
+  },
+  {
+   "id": "e114",
+   "from": "igg",
+   "to": "neutralisation",
+   "name": "Abdecken der Andockstellen",
+   "etymology": "Lateinisch cooperire 'bedecken'",
+   "function": "Der wichtigste Schutz, den die meisten Impfungen geben.",
+   "images": [],
+   "en": "Covering of the docking sites"
+  },
+  {
+   "id": "e115",
+   "from": "igg",
+   "to": "opsonisation",
+   "name": "Stiel als Griff",
+   "etymology": "Altenglisch handle 'Teil zum Halten'",
+   "function": "Fc-Rezeptoren der Fresszellen greifen ihn.",
+   "images": [],
+   "en": "Stem as a handle"
+  },
+  {
+   "id": "e116",
+   "from": "igg",
+   "to": "adcc",
+   "name": "Markieren für die Killer",
+   "etymology": "Altenglisch mearc 'Zeichen'",
+   "function": "Viele Antikörpermedikamente gegen Krebs nutzen das.",
+   "images": [],
+   "en": "Marking for the killers"
+  },
+  {
+   "id": "e117",
+   "from": "igg",
+   "to": "maternal_antibodies",
+   "name": "Durchtritt durch die Plazenta",
+   "etymology": "Lateinisch passus 'Stufe'",
+   "function": "Der neonatale Fc-Rezeptor trägt es hinüber, vor allem in den letzten drei Monaten.",
+   "images": [],
+   "en": "Passage through the placenta"
+  },
+  {
+   "id": "e118",
+   "from": "iga",
+   "to": "secretory_component",
+   "name": "Übergabe nach außen",
+   "etymology": "Lateinisch transferre 'hinübertragen'",
+   "function": "Etwa 3 bis 5 g am Tag werden durch die Deckzellen in den Darm getragen.",
+   "images": [],
+   "en": "Transfer to the outside"
+  },
+  {
+   "id": "e119",
+   "from": "ige",
+   "to": "mast_cells",
+   "name": "Scharfmachen der Wächter",
+   "etymology": "Lateinisch primus 'erster'",
+   "function": "Der Stiel sitzt so fest, dass er wochenlang bleibt.",
+   "images": [],
+   "en": "Priming of the guards"
+  },
+  {
+   "id": "e120",
+   "from": "memory_b_cells",
+   "to": "secondary_response",
+   "name": "Vorsprung der Bekannten",
+   "etymology": "Lateinisch cognoscere 'wissen'",
+   "function": "Es gibt viel mehr passende Zellen als beim ersten Mal.",
+   "images": [],
+   "en": "Head start of the known"
+  },
+  {
+   "id": "e121",
+   "from": "memory_t_cells",
+   "to": "secondary_response",
+   "name": "Schnelle Hilfe",
+   "etymology": "Altenglisch cwic 'lebendig'",
+   "function": "Beendet eine Infektion oft, bevor wir sie bemerken.",
+   "images": [],
+   "en": "Quick help"
+  },
+  {
+   "id": "e122",
+   "from": "long_lived_plasma_cells",
+   "to": "igg",
+   "name": "Ständiger Nachschub über Jahrzehnte",
+   "etymology": "Lateinisch supplere 'auffüllen'",
+   "function": "Lässt sich als Titer im Blut messen.",
+   "images": [],
+   "en": "Steady supply for decades"
+  },
+  {
+   "id": "e123",
+   "from": "adjuvant",
+   "to": "dendritic_cells",
+   "name": "Künstliches Gefahrensignal",
+   "etymology": "Lateinisch ars 'Kunst, Fertigkeit'",
+   "function": "Ohne ihn würde reines Protein kaum bemerkt.",
+   "images": [],
+   "en": "Artificial danger signal"
+  },
+  {
+   "id": "e124",
+   "from": "active_immunisation",
+   "to": "memory_b_cells",
+   "name": "Übung ohne Krankheit",
+   "etymology": "Lateinisch trahere 'ziehen'",
+   "function": "Der gefährliche Erstkontakt wird durch einen harmlosen ersetzt.",
+   "images": [],
+   "en": "Training without illness"
+  },
+  {
+   "id": "e125",
+   "from": "toxoid_vaccine",
+   "to": "exotoxins",
+   "name": "Antikörper gegen das Gift",
+   "etymology": "Lateinisch potio 'Trank'",
+   "function": "Nicht der Keim selbst wird angegriffen, nur seine Waffe stumpf gemacht.",
+   "images": [],
+   "en": "Antibodies against the poison"
+  },
+  {
+   "id": "e126",
+   "from": "booster",
+   "to": "affinity_maturation",
+   "name": "Eine weitere Verbesserungsrunde",
+   "etymology": "Altfranzösisch emprouer 'sich zunutze machen'",
+   "function": "Deshalb sollte der Abstand nicht zu kurz sein.",
+   "images": [],
+   "en": "Another round of improvement"
+  },
+  {
+   "id": "e127",
+   "from": "bacterial_capsule",
+   "to": "phagocytosis",
+   "name": "Dem Griff entgleiten",
+   "etymology": "Mittelniederdeutsch slippen 'gleiten'",
+   "function": "Antikörper gegen die Zuckerhülle stellen den Griff wieder her.",
+   "images": [],
+   "en": "Slipping out of the grip"
+  },
+  {
+   "id": "e128",
+   "from": "pd1",
+   "to": "cd8_cytotoxic",
+   "name": "Bremse im Gewebe",
+   "etymology": "Mittelniederländisch braeke 'Flachsbreche'",
+   "function": "Schützt vor Schäden bei langen Infektionen.",
+   "images": [],
+   "en": "Brake in the tissue"
+  },
+  {
+   "id": "e129",
+   "from": "checkpoint_inhibitors",
+   "to": "pd1",
+   "name": "Lösen der Bremse",
+   "etymology": "Altnordisch lauss 'locker'",
+   "function": "Kann fortgeschrittenes Melanom heilen, verursacht aber auch Autoimmunwirkungen.",
+   "images": [],
+   "en": "Loosening of the brake"
+  },
+  {
+   "id": "e130",
+   "from": "sensitisation",
+   "to": "ige",
+   "name": "Stille Vorbereitung",
+   "etymology": "Lateinisch praeparare 'bereit machen'",
+   "function": "Der erste Bienenstich ist deshalb meist harmlos.",
+   "images": [],
+   "en": "Silent preparation"
+  },
+  {
+   "id": "e131",
+   "from": "ige",
+   "to": "type_1_hypersensitivity",
+   "name": "Vernetzung durch den Auslöser",
+   "etymology": "Niederländisch trekken 'ziehen'",
+   "function": "Zwei benachbarte Antikörper werden überbrückt, und die Zelle entleert sich sofort.",
+   "images": [],
+   "en": "Cross-linking by the trigger"
+  },
+  {
+   "id": "e132",
+   "from": "type_1_hypersensitivity",
+   "to": "anaphylaxis",
+   "name": "Ausbreitung auf den ganzen Körper",
+   "etymology": "Altenglisch spraedan 'ausbreiten'",
+   "function": "Nüsse, Insektengift und Medikamente sind die häufigsten Auslöser.",
+   "images": [],
+   "en": "Spread to the whole body"
+  },
+  {
+   "id": "e133",
+   "from": "leukotrienes",
+   "to": "allergic_asthma",
+   "name": "Lange Verengung der Bronchien",
+   "etymology": "Altenglisch nearu 'eng'",
+   "function": "Erklärt die Spätphase einige Stunden nach dem Kontakt.",
+   "images": [],
+   "en": "Long narrowing of the bronchi"
+  },
+  {
+   "id": "e134",
+   "from": "adrenaline_emergency",
+   "to": "anaphylaxis",
+   "name": "Lebensrettender Gegenspieler",
+   "etymology": "Lateinisch contra 'gegen'",
+   "function": "Muss zuerst gegeben werden, vor Antihistaminika und Kortison.",
+   "images": [],
+   "en": "Life-saving counter-agent"
+  },
+  {
+   "id": "e135",
+   "from": "antihistamines",
+   "to": "hay_fever",
+   "name": "Blockierte Andockstelle",
+   "etymology": "Mittelniederländisch blok 'Baumstamm'",
+   "function": "Wirkt am besten, wenn man es vor dem Pollenkontakt nimmt.",
+   "images": [],
+   "en": "Blocked docking site"
+  },
+  {
+   "id": "e136",
+   "from": "type_4_hypersensitivity",
+   "to": "contact_dermatitis",
+   "name": "T-Zellen gegen Nickelproteine",
+   "etymology": "Lateinisch contactus 'berührend'",
+   "function": "Das Metall bindet an eigene Proteine und lässt sie fremd aussehen.",
+   "images": [],
+   "en": "T cells against nickel proteins"
+  },
+  {
+   "id": "e137",
+   "from": "type_3_hypersensitivity",
+   "to": "lupus",
+   "name": "Ablagerungen in Niere und Haut",
+   "etymology": "Lateinisch deponere 'niederlegen'",
+   "function": "Sie aktivieren Komplement, dessen Spiegel dann fällt.",
+   "images": [],
+   "en": "Deposits in kidney and skin"
+  },
+  {
+   "id": "e138",
+   "from": "type_2_hypersensitivity",
+   "to": "autoimmune_haemolysis",
+   "name": "Markierung der roten Zellen",
+   "etymology": "Altenglisch mearc 'Zeichen'",
+   "function": "Die Milz entfernt sie; Gelbsucht und Müdigkeit folgen.",
+   "images": [],
+   "en": "Marking of the red cells"
+  },
+  {
+   "id": "e139",
+   "from": "tnf_alpha",
+   "to": "rheumatoid_arthritis",
+   "name": "Dauerfeuer im Gelenk",
+   "etymology": "Altenglisch fyr 'Feuer'",
+   "function": "Seine Blocker haben die Behandlung deutlich verbessert.",
+   "images": [],
+   "en": "Constant fire in the joint"
+  },
+  {
+   "id": "e140",
+   "from": "biologics",
+   "to": "tnf_alpha",
+   "name": "Abfangen des Botenstoffs",
+   "etymology": "Old North französisch cachier 'jagen'",
+   "function": "Eine ruhende Tuberkulose muss vorher ausgeschlossen werden.",
+   "images": [],
+   "en": "Catching of the messenger"
+  },
+  {
+   "id": "e141",
+   "from": "hiv",
+   "to": "cd4_helper",
+   "name": "Langsamer Verlust der Organisatoren",
+   "etymology": "Altenglisch los 'Verlust'",
+   "function": "Tabletten stoppen das Kopieren und halten die Zellen am Leben.",
+   "images": [],
+   "en": "Slow loss of the organisers"
+  },
+  {
+   "id": "e142",
+   "from": "hiv",
+   "to": "aids",
+   "name": "Verlauf ohne Behandlung",
+   "etymology": "Lateinisch cursus 'Laufen, Lauf'",
+   "function": "Dauert im Schnitt etwa zehn Jahre; mit Behandlung lässt er sich verhindern.",
+   "images": [],
+   "en": "Course without treatment"
+  },
+  {
+   "id": "e143",
+   "from": "calcineurin_inhibitors",
+   "to": "interleukin_2",
+   "name": "Stopp des Wachstumsauftrags",
+   "etymology": "Altenglisch stoppian 'verstopfen'",
+   "function": "Machte Organtransplantationen ab den 1980ern erfolgreich.",
+   "images": [],
+   "en": "Stop of the growth order"
+  },
+  {
+   "id": "e144",
+   "from": "hla_typing",
+   "to": "transplant_rejection",
+   "name": "Geringeres Risiko durch gute Übereinstimmung",
+   "etymology": "Altenglisch gemaecca 'Gefährte, gleich'",
+   "function": "Geschwister stimmen in einem Viertel der Fälle völlig überein.",
+   "images": [],
+   "en": "Lower risk by a good match"
+  },
+  {
+   "id": "e145",
+   "from": "leukocytosis",
+   "to": "differential_count",
+   "name": "Suche nach der Zellart",
+   "etymology": "Altfranzösisch cerchier 'herumgehen'",
+   "function": "Neutrophile sprechen für Bakterien, Lymphozyten eher für Viren.",
+   "images": [],
+   "en": "Search for the kind of cell"
+  }
+ ]
+}

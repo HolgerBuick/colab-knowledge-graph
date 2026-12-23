@@ -150,3 +150,11 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - **Ein Paar gilt nach drei fehlerfreien Runden an verschiedenen Tagen als unterschieden.** Es bleibt gespeichert, damit eine ältere Sicherung es nicht zurückbringt.
 - **Wortstämme werden aus den vorhandenen Herkunftsangaben gelesen**, keine eigene Datei. Deshalb die Schreibweise `Greek haima 'blood' + philos 'loving'` in den Quelltexten beibehalten. Feste Wendungen aus mehreren Wörtern zählen nicht als Stamm. Antworten mit ähnlicher Bedeutung (`ROOT_SAME`) stehen nie nebeneinander.
 - **Vorlesen ändert den Lernplan nicht** und endet beim Verlassen der Seite. Der Bildschirm bleibt an, weil viele Handys sonst verstummen.
+
+## 2026-12-23 · Deutsche Fassung
+- **Zwei Seiten, ein Speicher:** `de.html` wird aus `index.html` erzeugt. So gibt es nur einen Code, und der Bau bricht ab, sobald ein Text nicht übersetzt ist.
+- **Der deutsche Datensatz ist eine zweite Textfassung, kein zweiter Datensatz:** gleiche ids, gleicher Titel als Schlüssel. Nur deshalb überleben Lernstand, Notizen und Bilder das Umschalten.
+- **Deutscher Name zuerst, Fachwort als Zweitname oder in Klammern;** wo nur das lateinische Wort üblich ist, bleibt es. Der englische Name steht dabei und dient der Bildersuche.
+- **Herkunftsangaben werden mit einer Wortliste übersetzt** (rund 1.900 Bedeutungen), damit dasselbe Wort überall gleich übersetzt ist.
+- **Zahlen müssen in beiden Sprachen gleich sein;** der Bau prüft das bei jedem Text.
+- **Deutsch wird angeboten, nicht erzwungen** (nur bei deutscher Handysprache, bis man sich entschieden hat).

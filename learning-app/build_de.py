@@ -115,7 +115,7 @@ def build(listonly=False):
     def tr(t, where):
         if t in seg: used.add(t); return seg[t]
         if t in keep or t.startswith(pre): used.add(t); return t
-        if re.search('[äöüßÄÖÜ„“]', t) or t in dvals or any(t in b for b in done): return t
+        if re.search('[äöüßÄÖÜ„]', t) or t in dvals or any(t in b for b in done): return t
         miss.setdefault(t, where); return t
     dvals = set(seg.values()); pre = tuple(k[:-1] for k in keep if k.endswith('…')) or ('\0',)
     def conv(s, where, code, st=None):

@@ -1,0 +1,4626 @@
+{
+ "meta": {
+  "title": "Human Urinary System",
+  "label": "Harnsystem des Menschen",
+  "language": "Deutsch",
+  "description": "Nieren, Nephron und Harnwege: Filtration, Transport im Tubulus, Regelung von Wasser, Salz und Blutdruck, Säure-Basen-Haushalt, Hormone, Blasensteuerung, Entwicklung und häufige Krankheiten, mit Wortherkunft und Funktion."
+ },
+ "nodes": [
+  {
+   "id": "urinary_system",
+   "name": "Harnsystem",
+   "parent": null,
+   "etymology": "Griechisch ouron 'Harn'",
+   "function": "Reinigt das Blut, hält Wasser, Salze, Säuren und Blutdruck im Gleichgewicht und schafft die Abfallstoffe aus dem Körper.",
+   "images": [],
+   "en": "Urinary system",
+   "synonyms": [
+    "Nieren- und Harnwege"
+   ]
+  },
+  {
+   "id": "kidney",
+   "name": "Niere",
+   "parent": "urinary_system",
+   "etymology": "Mittelenglisch kidenei 'Niere'",
+   "function": "Bohnenförmiges Organ, etwa 11 cm lang, auf jeder Seite der Wirbelsäule; filtert das Plasma rund 60-mal am Tag und gibt Hormone ab.",
+   "images": [],
+   "en": "Kidney"
+  },
+  {
+   "id": "nephron",
+   "name": "Nephron",
+   "parent": "urinary_system",
+   "etymology": "Griechisch nephros 'Niere'",
+   "function": "Arbeitseinheit, die Blut filtert und das Filtrat zu Harn macht; etwa eine Million auf jeder Seite.",
+   "images": [],
+   "en": "Nephron"
+  },
+  {
+   "id": "collecting_system",
+   "name": "Sammelrohrsystem",
+   "parent": "urinary_system",
+   "etymology": "Lateinisch colligere 'sammeln'",
+   "function": "Gemeinsame Gänge vieler Filtereinheiten, in denen Hormone die endgültige Menge an Wasser, Salz und Säure festlegen.",
+   "images": [],
+   "en": "Collecting duct system"
+  },
+  {
+   "id": "renal_blood_supply",
+   "name": "Blutgefäße der Niere",
+   "parent": "urinary_system",
+   "etymology": "Lateinisch vas 'Gefäß'",
+   "function": "Bringen etwa ein Fünftel des Herzzeitvolumens und bilden zwei Kapillarnetze hintereinander.",
+   "images": [],
+   "en": "Blood vessels of the kidney"
+  },
+  {
+   "id": "urinary_tract",
+   "name": "Harnwege",
+   "parent": "urinary_system",
+   "etymology": "Griechisch ouron 'Harn' + lateinisch tractus 'Lauf'",
+   "function": "Der hohle Weg, der die fertige Flüssigkeit sammelt, speichert und ableitet, ohne sie noch stark zu verändern.",
+   "images": [],
+   "en": "Urinary tract"
+  },
+  {
+   "id": "filtration_topic",
+   "name": "Glomeruläre Filtration",
+   "parent": "urinary_system",
+   "etymology": "Lateinisch filtrum 'Filz, Sieb'",
+   "function": "Erster Schritt: Der Blutdruck presst Wasser und kleine Moleküle durch ein feines Sieb.",
+   "images": [],
+   "en": "Glomerular filtration"
+  },
+  {
+   "id": "tubular_transport",
+   "name": "Tubulärer Transport",
+   "parent": "urinary_system",
+   "etymology": "Lateinisch tubulus 'Röhrchen'",
+   "function": "Zweiter Schritt: Entlang des Kanälchens werden nützliche Stoffe zurückgeholt und unerwünschte hinzugefügt.",
+   "images": [],
+   "en": "Tubular transport"
+  },
+  {
+   "id": "water_balance",
+   "name": "Wasserhaushalt und Harnkonzentrierung",
+   "parent": "urinary_system",
+   "etymology": "Altenglisch waeter 'Wasser'",
+   "function": "Wie der Harn dick oder dünn wird, damit der Körper die richtige Menge Wasser behält.",
+   "images": [],
+   "en": "Water balance and concentration"
+  },
+  {
+   "id": "salt_pressure",
+   "name": "Salzhaushalt und Blutdruck",
+   "parent": "urinary_system",
+   "etymology": "Altenglisch sealt 'Salz'",
+   "function": "Hormone und Fühler, die Natrium, Blutvolumen und Druck miteinander verbinden.",
+   "images": [],
+   "en": "Salt balance and blood pressure"
+  },
+  {
+   "id": "acid_base",
+   "name": "Säure-Basen-Haushalt",
+   "parent": "urinary_system",
+   "etymology": "Lateinisch acidus 'sauer' + griechisch basis 'Fundament'",
+   "function": "Hält gemeinsam mit der Lunge den pH-Wert des Blutes nahe 7,4.",
+   "images": [],
+   "en": "Acid-base balance"
+  },
+  {
+   "id": "endocrine_metabolic",
+   "name": "Hormone und Stoffwechsel der Niere",
+   "parent": "urinary_system",
+   "etymology": "Griechisch horman 'in Bewegung setzen'",
+   "function": "Aufgaben neben der Harnbildung: Blutbildung, Knochenminerale und Glukose.",
+   "images": [],
+   "en": "Hormones and metabolism of the kidney"
+  },
+  {
+   "id": "urine_topic",
+   "name": "Harn und Nierenwerte",
+   "parent": "urinary_system",
+   "etymology": "Lateinisch urina 'Harn'",
+   "function": "Das Endprodukt und die Messwerte, die zeigen, wie gut das Organ arbeitet.",
+   "images": [],
+   "en": "Urine and kidney tests"
+  },
+  {
+   "id": "micturition",
+   "name": "Miktion",
+   "parent": "urinary_system",
+   "etymology": "Lateinisch micturire 'Harn lassen wollen'",
+   "function": "Speichern und Entleeren der Harnblase durch Reflexe und durch den Willen.",
+   "images": [],
+   "en": "Micturition",
+   "synonyms": [
+    "Harnlassen",
+    "Wasserlassen"
+   ]
+  },
+  {
+   "id": "urinary_development",
+   "name": "Entwicklung des Harnsystems",
+   "parent": "urinary_system",
+   "etymology": "Altfranzösisch desveloper 'auswickeln'",
+   "function": "Wie die Organe vor der Geburt entstehen, aufsteigen und reifen.",
+   "images": [],
+   "en": "Development of the urinary system"
+  },
+  {
+   "id": "urinary_disorders",
+   "name": "Erkrankungen des Harnsystems",
+   "parent": "urinary_system",
+   "etymology": "Altfranzösisch desordre 'Mangel an Ordnung'",
+   "function": "Häufige Krankheiten von Filter, Kanälchen und Abfluss und ihre Behandlung.",
+   "images": [],
+   "en": "Disorders of the urinary system"
+  },
+  {
+   "id": "kidney_coverings",
+   "name": "Hüllen der Niere",
+   "parent": "kidney",
+   "etymology": "Altfranzösisch covrir 'bedecken'",
+   "function": "Gewebeschichten, die das Organ schützen und hinter dem Bauchfell an seinem Platz halten.",
+   "images": [],
+   "en": "Coverings of the kidney"
+  },
+  {
+   "id": "renal_capsule",
+   "name": "Faserkapsel (Capsula fibrosa)",
+   "parent": "kidney_coverings",
+   "etymology": "Lateinisch capsula 'kleiner Kasten'",
+   "function": "Dünne, zähe Haut direkt auf der Oberfläche; lässt sich normalerweise leicht abziehen.",
+   "images": [],
+   "en": "Fibrous capsule"
+  },
+  {
+   "id": "perirenal_fat",
+   "name": "Nierenfettkapsel",
+   "parent": "kidney_coverings",
+   "etymology": "Griechisch peri 'um herum' + lateinisch ren 'Niere'",
+   "function": "Weiches Polster, das Stöße dämpft; schwindet es bei starker Abmagerung, kann das Organ absinken.",
+   "images": [],
+   "en": "Perirenal fat",
+   "synonyms": [
+    "perirenales Fett",
+    "Capsula adiposa"
+   ]
+  },
+  {
+   "id": "renal_fascia",
+   "name": "Nierenfaszie (Gerota-Faszie)",
+   "parent": "kidney_coverings",
+   "etymology": "Lateinisch fascia 'Band'",
+   "function": "Bindegewebshülle um Organ, Fett und Nebenniere, die alles in der Umgebung verankert.",
+   "images": [],
+   "en": "Renal fascia (Gerota fascia)",
+   "synonyms": [
+    "Fascia renalis"
+   ]
+  },
+  {
+   "id": "kidney_form",
+   "name": "Oberfläche und Hilum",
+   "parent": "kidney",
+   "etymology": "Lateinisch superficies 'Oberseite'",
+   "function": "Äußere Form mit zwei Polen, zwei Rändern und der Eintrittsstelle der Gefäße.",
+   "images": [],
+   "en": "Surface and hilum"
+  },
+  {
+   "id": "upper_pole",
+   "name": "Oberer Nierenpol",
+   "parent": "kidney_form",
+   "etymology": "Griechisch polos 'Achse'",
+   "function": "Rundes oberes Ende in Höhe des zwölften Brustwirbels; darauf sitzt die Nebenniere.",
+   "images": [],
+   "en": "Upper pole of the kidney"
+  },
+  {
+   "id": "lower_pole",
+   "name": "Unterer Nierenpol",
+   "parent": "kidney_form",
+   "etymology": "Griechisch polos 'Achse'",
+   "function": "Rundes unteres Ende etwa in Höhe des dritten Lendenwirbels; rechts liegt es wegen der Leber etwas tiefer.",
+   "images": [],
+   "en": "Lower pole of the kidney"
+  },
+  {
+   "id": "renal_hilum",
+   "name": "Nierenhilum",
+   "parent": "kidney_form",
+   "etymology": "Lateinisch hilum 'kleines Ding, Kleinigkeit'",
+   "function": "Einbuchtung am inneren Rand, durch die Arterie, Vene, Nerven und Harnleiter ziehen.",
+   "images": [],
+   "en": "Renal hilum",
+   "synonyms": [
+    "Nierenpforte"
+   ]
+  },
+  {
+   "id": "renal_sinus",
+   "name": "Nierensinus",
+   "parent": "kidney_form",
+   "etymology": "Lateinisch sinus 'Höhlung, Bucht'",
+   "function": "Raum innerhalb der Einbuchtung, gefüllt mit Fett, Gefäßen und den Ästen des Nierenbeckens.",
+   "images": [],
+   "en": "Renal sinus",
+   "synonyms": [
+    "Sinus renalis"
+   ]
+  },
+  {
+   "id": "renal_cortex",
+   "name": "Nierenrinde",
+   "parent": "kidney",
+   "etymology": "Lateinisch cortex 'Rinde'",
+   "function": "Körnige Außenschicht mit allen Glomeruli; erhält etwa 90 Prozent der Durchblutung.",
+   "images": [],
+   "en": "Renal cortex",
+   "synonyms": [
+    "Cortex renalis"
+   ]
+  },
+  {
+   "id": "cortical_labyrinth",
+   "name": "Rindenlabyrinth",
+   "parent": "renal_cortex",
+   "etymology": "Griechisch labyrinthos 'Labyrinth'",
+   "function": "Bereich zwischen den geraden Strahlen mit den runden Filtern und den gewundenen Kanälchen.",
+   "images": [],
+   "en": "Cortical labyrinth"
+  },
+  {
+   "id": "medullary_rays",
+   "name": "Markstrahlen",
+   "parent": "renal_cortex",
+   "etymology": "Lateinisch radius 'Strahl'",
+   "function": "Bündel aus geraden Kanälchen und Sammelrohren, die von innen zur Oberfläche ziehen.",
+   "images": [],
+   "en": "Medullary rays",
+   "synonyms": [
+    "Ferrein-Pyramiden"
+   ]
+  },
+  {
+   "id": "renal_columns",
+   "name": "Nierensäulen",
+   "parent": "renal_cortex",
+   "etymology": "Lateinisch columna 'Säule'",
+   "function": "Streifen aus äußerem Gewebe, die zwischen die Pyramiden hinabreichen und die größeren Gefäße führen.",
+   "images": [],
+   "en": "Renal columns",
+   "synonyms": [
+    "Bertin-Säulen",
+    "Columnae renales"
+   ]
+  },
+  {
+   "id": "renal_medulla",
+   "name": "Nierenmark",
+   "parent": "kidney",
+   "etymology": "Lateinisch medulla 'Mark'",
+   "function": "Gestreifte Innenzone mit Schleifen und Sammelrohren; ihr salziges Gewebe macht konzentrierten Harn möglich.",
+   "images": [],
+   "en": "Renal medulla",
+   "synonyms": [
+    "Medulla renalis"
+   ]
+  },
+  {
+   "id": "renal_pyramids",
+   "name": "Nierenpyramiden",
+   "parent": "renal_medulla",
+   "etymology": "Griechisch pyramis 'Pyramide'",
+   "function": "Etwa 8 bis 18 kegelförmige Blöcke, deren Spitzen auf die Nierenkelche zeigen.",
+   "images": [],
+   "en": "Renal pyramids"
+  },
+  {
+   "id": "outer_medulla",
+   "name": "Äußeres Mark",
+   "parent": "renal_medulla",
+   "etymology": "Lateinisch medulla 'Mark'",
+   "function": "Enthält die dicken aufsteigenden Schenkel; arbeitet nahe an der Grenze seiner Sauerstoffversorgung und wird leicht geschädigt.",
+   "images": [],
+   "en": "Outer medulla"
+  },
+  {
+   "id": "inner_medulla",
+   "name": "Inneres Mark",
+   "parent": "renal_medulla",
+   "etymology": "Lateinisch medulla 'Mark'",
+   "function": "Tiefster Teil mit dünnen Schleifen und der höchsten Osmolalität, bis etwa 1200 mosmol/kg.",
+   "images": [],
+   "en": "Inner medulla"
+  },
+  {
+   "id": "renal_papilla",
+   "name": "Nierenpapille",
+   "parent": "renal_medulla",
+   "etymology": "Lateinisch papilla 'Brustwarze'",
+   "function": "Spitze einer Pyramide, durchlöchert wie ein Sieb, aus der Harn in einen kleinen Kelch tropft.",
+   "images": [],
+   "en": "Renal papilla"
+  },
+  {
+   "id": "renal_lobe",
+   "name": "Nierenlappen",
+   "parent": "kidney",
+   "etymology": "Griechisch lobos 'Lappen'",
+   "function": "Eine Pyramide mit dem dazugehörigen äußeren Gewebe; bei Neugeborenen noch als Buckel sichtbar.",
+   "images": [],
+   "en": "Renal lobe"
+  },
+  {
+   "id": "renal_interstitium",
+   "name": "Niereninterstitium",
+   "parent": "kidney",
+   "etymology": "Lateinisch interstitium 'Zwischenraum'",
+   "function": "Lockeres Gewebe zwischen den Kanälchen mit Kapillaren, Abwehrzellen und hormonbildenden Fibroblasten.",
+   "images": [],
+   "en": "Renal interstitium"
+  },
+  {
+   "id": "renal_innervation",
+   "name": "Nierennerven",
+   "parent": "kidney",
+   "etymology": "Lateinisch nervus 'Sehne, Nerv'",
+   "function": "Vor allem sympathische Fasern aus T10 bis L1; sie verengen Gefäße, setzen Renin frei und steigern die Natriumaufnahme.",
+   "images": [],
+   "en": "Renal nerves"
+  },
+  {
+   "id": "renal_corpuscle",
+   "name": "Nierenkörperchen",
+   "parent": "nephron",
+   "etymology": "Lateinisch corpusculum 'Körperchen'",
+   "function": "Runde Filterstation, etwa 0,2 mm groß, aus einem Kapillarknäuel in einem Becher.",
+   "images": [],
+   "en": "Renal corpuscle",
+   "synonyms": [
+    "Malpighi-Körperchen"
+   ]
+  },
+  {
+   "id": "glomerulus",
+   "name": "Glomerulus",
+   "parent": "renal_corpuscle",
+   "etymology": "Lateinisch glomerulus 'kleines Knäuel'",
+   "function": "Knäuel aus Kapillarschlingen zwischen zwei Arteriolen, in dem das Plasma gefiltert wird.",
+   "images": [],
+   "en": "Glomerulus",
+   "synonyms": [
+    "Gefäßknäuel"
+   ]
+  },
+  {
+   "id": "bowman_capsule",
+   "name": "Bowman-Kapsel",
+   "parent": "renal_corpuscle",
+   "etymology": "Nach dem englischen Chirurgen William Bowman",
+   "function": "Doppelwandiger Becher um das Kapillarknäuel, der das Filtrat auffängt.",
+   "images": [],
+   "en": "Bowman capsule",
+   "synonyms": [
+    "Glomeruluskapsel"
+   ]
+  },
+  {
+   "id": "parietal_layer",
+   "name": "Parietales Blatt der Kapsel",
+   "parent": "bowman_capsule",
+   "etymology": "Lateinisch paries 'Wand'",
+   "function": "Flache äußere Zellen, die die Wand bilden; bei schwerer Entzündung vermehren sie sich zu Halbmonden.",
+   "images": [],
+   "en": "Parietal layer of the capsule"
+  },
+  {
+   "id": "bowman_space",
+   "name": "Bowman-Raum",
+   "parent": "bowman_capsule",
+   "etymology": "Nach dem englischen Chirurgen William Bowman",
+   "function": "Spalt zwischen den beiden Blättern, der den Primärharn aufnimmt.",
+   "images": [],
+   "en": "Bowman space",
+   "synonyms": [
+    "Kapselraum"
+   ]
+  },
+  {
+   "id": "mesangium",
+   "name": "Mesangium",
+   "parent": "renal_corpuscle",
+   "etymology": "Griechisch mesos 'mittlerer' + angeion 'Gefäß'",
+   "function": "Stützgewebe zwischen den Schlingen; seine Zellen ziehen sich zusammen, räumen Ablagerungen weg und bilden Matrix.",
+   "images": [],
+   "en": "Mesangium"
+  },
+  {
+   "id": "vascular_pole",
+   "name": "Gefäßpol",
+   "parent": "renal_corpuscle",
+   "etymology": "Lateinisch vasculum 'kleines Gefäß'",
+   "function": "Seite der Filterstation, an der die kleinen Arterien ein- und austreten.",
+   "images": [],
+   "en": "Vascular pole"
+  },
+  {
+   "id": "urinary_pole",
+   "name": "Harnpol",
+   "parent": "renal_corpuscle",
+   "etymology": "Griechisch polos 'Achse'",
+   "function": "Seite gegenüber den Gefäßen, an der das erste Kanälchen beginnt.",
+   "images": [],
+   "en": "Urinary pole"
+  },
+  {
+   "id": "renal_tubule",
+   "name": "Nierenkanälchen",
+   "parent": "nephron",
+   "etymology": "Lateinisch tubulus 'Röhrchen'",
+   "function": "Rohr aus einer einzigen Zellschicht, das das Filtrat Abschnitt für Abschnitt verändert.",
+   "images": [],
+   "en": "Renal tubule",
+   "synonyms": [
+    "Nierentubulus"
+   ]
+  },
+  {
+   "id": "proximal_tubule",
+   "name": "Proximaler Tubulus",
+   "parent": "renal_tubule",
+   "etymology": "Lateinisch proximus 'nächster'",
+   "function": "Erster und längster gewundener Abschnitt; holt etwa zwei Drittel von Wasser und Salz und fast alle Glukose und Aminosäuren zurück.",
+   "images": [],
+   "en": "Proximal tubule"
+  },
+  {
+   "id": "brush_border",
+   "name": "Bürstensaum",
+   "parent": "proximal_tubule",
+   "etymology": "Altfranzösisch brosse 'Bürste'",
+   "function": "Dichte Mikrovilli, die die innere Oberfläche für die Aufnahme um ein Vielfaches vergrößern.",
+   "images": [],
+   "en": "Brush border"
+  },
+  {
+   "id": "proximal_convoluted",
+   "name": "Proximales Konvolut",
+   "parent": "proximal_tubule",
+   "etymology": "Lateinisch convolutus 'zusammengerollt'",
+   "function": "Gewundener Teil direkt am Filter mit vielen Mitochondrien und der schnellsten Aufnahme.",
+   "images": [],
+   "en": "Proximal convoluted tubule",
+   "synonyms": [
+    "proximaler gewundener Tubulus"
+   ]
+  },
+  {
+   "id": "proximal_straight",
+   "name": "Gerader proximaler Tubulus",
+   "parent": "proximal_tubule",
+   "etymology": "Lateinisch proximus 'nächster'",
+   "function": "Gerades Endstück (S3), das die letzte Glukose einfängt und sehr empfindlich auf Sauerstoffmangel reagiert.",
+   "images": [],
+   "en": "Proximal straight tubule",
+   "synonyms": [
+    "Pars recta"
+   ]
+  },
+  {
+   "id": "loop_of_henle",
+   "name": "Henle-Schleife",
+   "parent": "renal_tubule",
+   "etymology": "Nach dem deutschen Anatomen Jakob Henle",
+   "function": "Haarnadel, die ins Innere des Organs eintaucht und dort das salzige Gewebe aufbaut.",
+   "images": [],
+   "en": "Loop of Henle"
+  },
+  {
+   "id": "thin_descending_limb",
+   "name": "Dünner absteigender Schenkel",
+   "parent": "loop_of_henle",
+   "etymology": "Lateinisch descendere 'hinabklettern'",
+   "function": "Lässt Wasser hinaus, aber kaum Salz; dadurch wird sein Inhalt immer stärker konzentriert.",
+   "images": [],
+   "en": "Thin descending limb"
+  },
+  {
+   "id": "thin_ascending_limb",
+   "name": "Dünner aufsteigender Schenkel",
+   "parent": "loop_of_henle",
+   "etymology": "Lateinisch ascendere 'hinaufklettern'",
+   "function": "Lässt Salz passiv hinaus, hält aber das Wasser zurück; kommt nur in langen Haarnadeln vor.",
+   "images": [],
+   "en": "Thin ascending limb"
+  },
+  {
+   "id": "thick_ascending_limb",
+   "name": "Dicker aufsteigender Schenkel",
+   "parent": "loop_of_henle",
+   "etymology": "Lateinisch ascendere 'hinaufklettern'",
+   "function": "Pumpt etwa ein Viertel des gefilterten Salzes hinaus, aber kein Wasser; sein Inhalt fließt verdünnt weiter.",
+   "images": [],
+   "en": "Thick ascending limb"
+  },
+  {
+   "id": "distal_tubule",
+   "name": "Distales Konvolut",
+   "parent": "renal_tubule",
+   "etymology": "Lateinisch distare 'abseits stehen'",
+   "function": "Kurzer gewundener Abschnitt, der 5 bis 7 Prozent des Salzes zurückholt und das Kalzium fein einstellt.",
+   "images": [],
+   "en": "Distal convoluted tubule",
+   "synonyms": [
+    "distaler gewundener Tubulus",
+    "distaler Tubulus"
+   ]
+  },
+  {
+   "id": "connecting_tubule",
+   "name": "Verbindungstubulus",
+   "parent": "renal_tubule",
+   "etymology": "Lateinisch conectere 'zusammenbinden'",
+   "function": "Verbindet das gewundene Endstück mit dem Sammelrohr; reagiert auf Aldosteron und Parathormon.",
+   "images": [],
+   "en": "Connecting tubule"
+  },
+  {
+   "id": "juxtaglomerular_apparatus",
+   "name": "Juxtaglomerulärer Apparat",
+   "parent": "nephron",
+   "etymology": "Lateinisch iuxta 'neben' + glomerulus 'kleiner Ball'",
+   "function": "Kontaktstelle zwischen Kanälchen und Arteriolen, die Salz und Druck misst und beide anpasst.",
+   "images": [],
+   "en": "Juxtaglomerular apparatus"
+  },
+  {
+   "id": "macula_densa",
+   "name": "Macula densa",
+   "parent": "juxtaglomerular_apparatus",
+   "etymology": "Lateinisch macula 'Fleck' + densa 'dicht'",
+   "function": "Dicht gedrängte Tubuluszellen, die den Salzgehalt der vorbeifließenden Flüssigkeit prüfen.",
+   "images": [],
+   "en": "Macula densa"
+  },
+  {
+   "id": "juxtaglomerular_cells",
+   "name": "Granulazellen",
+   "parent": "juxtaglomerular_apparatus",
+   "etymology": "Lateinisch granulum 'Körnchen'",
+   "function": "Umgebaute Muskelzellen in der Wand der zuführenden Arteriole, die Renin speichern und freisetzen.",
+   "images": [],
+   "en": "Granular cells",
+   "synonyms": [
+    "juxtaglomeruläre Zellen",
+    "epitheloide Zellen"
+   ]
+  },
+  {
+   "id": "extraglomerular_mesangium",
+   "name": "Extraglomeruläres Mesangium",
+   "parent": "juxtaglomerular_apparatus",
+   "etymology": "Lateinisch extra 'außen' + griechisch mesos 'mittlerer' + angeion 'Gefäß'",
+   "function": "Zellen zwischen den beiden Arteriolen, die Signale vom Kanälchen an die Gefäße weitergeben.",
+   "images": [],
+   "en": "Extraglomerular mesangium",
+   "synonyms": [
+    "Goormaghtigh-Zellen"
+   ]
+  },
+  {
+   "id": "nephron_types",
+   "name": "Nephrontypen",
+   "parent": "nephron",
+   "etymology": "Griechisch typos 'Abdruck, Modell'",
+   "function": "Zwei Formen, die sich in der Lage des Filters und der Länge der Haarnadel unterscheiden.",
+   "images": [],
+   "en": "Types of nephron"
+  },
+  {
+   "id": "cortical_nephron",
+   "name": "Kortikales Nephron",
+   "parent": "nephron_types",
+   "etymology": "Lateinisch cortex 'Rinde'",
+   "function": "Die übliche Form, etwa 85 Prozent; ihre kurze Schleife erreicht gerade eben die Innenzone.",
+   "images": [],
+   "en": "Cortical nephron"
+  },
+  {
+   "id": "juxtamedullary_nephron",
+   "name": "Juxtamedulläres Nephron",
+   "parent": "nephron_types",
+   "etymology": "Lateinisch iuxta 'neben' + medulla 'Mark'",
+   "function": "Etwa 15 Prozent; seine lange Schleife reicht tief ins Innere und macht starke Konzentrierung möglich.",
+   "images": [],
+   "en": "Juxtamedullary nephron"
+  },
+  {
+   "id": "collecting_duct",
+   "name": "Sammelrohr",
+   "parent": "collecting_system",
+   "etymology": "Lateinisch ductus 'Leitung'",
+   "function": "Nimmt die Flüssigkeit mehrerer Einheiten auf und führt sie durch die salzige Tiefe zur Papille.",
+   "images": [],
+   "en": "Collecting duct"
+  },
+  {
+   "id": "cortical_collecting_duct",
+   "name": "Kortikales Sammelrohr",
+   "parent": "collecting_duct",
+   "etymology": "Lateinisch cortex 'Rinde'",
+   "function": "Oberer Abschnitt, in dem Aldosteron die Natriumaufnahme und die Kaliumabgabe steuert.",
+   "images": [],
+   "en": "Cortical collecting duct"
+  },
+  {
+   "id": "medullary_collecting_duct",
+   "name": "Medulläres Sammelrohr",
+   "parent": "collecting_duct",
+   "etymology": "Lateinisch medulla 'Mark'",
+   "function": "Unterer Abschnitt, der Wasser an das salzige Gewebe zurückgibt, wenn ADH da ist.",
+   "images": [],
+   "en": "Medullary collecting duct"
+  },
+  {
+   "id": "papillary_duct",
+   "name": "Papillengang (Ductus papillaris, Bellini-Gang)",
+   "parent": "collecting_duct",
+   "etymology": "Lateinisch papilla 'Brustwarze'",
+   "function": "Weites letztes Stück aus mehreren vereinigten Gängen; mündet an der Spitze der Pyramide.",
+   "images": [],
+   "en": "Papillary duct (duct of Bellini)"
+  },
+  {
+   "id": "principal_cells",
+   "name": "Hauptzellen",
+   "parent": "collecting_system",
+   "etymology": "Lateinisch principalis 'erster, wichtigster'",
+   "function": "Häufigste Zellart der Sammelrohre; nehmen Natrium und Wasser auf und geben Kalium ab.",
+   "images": [],
+   "en": "Principal cells"
+  },
+  {
+   "id": "intercalated_cells",
+   "name": "Schaltzellen",
+   "parent": "collecting_system",
+   "etymology": "Lateinisch intercalare 'einfügen'",
+   "function": "Verstreute, mitochondrienreiche Zellen, die sich um Säuren und Basen kümmern.",
+   "images": [],
+   "en": "Intercalated cells"
+  },
+  {
+   "id": "type_a_intercalated",
+   "name": "Schaltzellen Typ A",
+   "parent": "intercalated_cells",
+   "etymology": "Lateinisch intercalare 'einfügen'",
+   "function": "Pumpen Säure in den Harn und geben neues Bikarbonat an das Blut zurück.",
+   "images": [],
+   "en": "Type A intercalated cells"
+  },
+  {
+   "id": "type_b_intercalated",
+   "name": "Schaltzellen Typ B",
+   "parent": "intercalated_cells",
+   "etymology": "Lateinisch intercalare 'einfügen'",
+   "function": "Geben Bikarbonat in den Harn ab, wenn das Blut zu basisch ist.",
+   "images": [],
+   "en": "Type B intercalated cells"
+  },
+  {
+   "id": "renal_arteries_group",
+   "name": "Arterien der Niere",
+   "parent": "renal_blood_supply",
+   "etymology": "Griechisch arteria 'Luftröhre, Arterie'",
+   "function": "Sich verzweigender Baum von der Aorta bis zu den kleinen Gefäßen vor dem Filter.",
+   "images": [],
+   "en": "Arteries of the kidney"
+  },
+  {
+   "id": "renal_artery",
+   "name": "Nierenarterie",
+   "parent": "renal_arteries_group",
+   "etymology": "Lateinisch ren 'Niere'",
+   "function": "Kurzer, dicker Ast der Bauchaorta in Höhe von L1 bis L2; der rechte zieht hinter der unteren Hohlvene vorbei.",
+   "images": [],
+   "en": "Renal artery",
+   "synonyms": [
+    "Arteria renalis"
+   ]
+  },
+  {
+   "id": "segmental_arteries",
+   "name": "Segmentarterien der Niere",
+   "parent": "renal_arteries_group",
+   "etymology": "Lateinisch segmentum 'abgeschnittenes Stück'",
+   "function": "Meist fünf Endarterien; wird eine verschlossen, stirbt ihr keilförmiges Gewebestück ab.",
+   "images": [],
+   "en": "Segmental arteries"
+  },
+  {
+   "id": "interlobar_arteries",
+   "name": "Interlobararterien",
+   "parent": "renal_arteries_group",
+   "etymology": "Lateinisch inter 'zwischen' + griechisch lobos 'Lappen'",
+   "function": "Laufen zwischen den Pyramiden zur Außenschicht.",
+   "images": [],
+   "en": "Interlobar arteries",
+   "synonyms": [
+    "Zwischenlappenarterien"
+   ]
+  },
+  {
+   "id": "arcuate_arteries",
+   "name": "Bogenarterien",
+   "parent": "renal_arteries_group",
+   "etymology": "Lateinisch arcuatus 'bogenförmig gebogen'",
+   "function": "Ziehen im Bogen über die Basis der Pyramiden an der Grenze der beiden Zonen.",
+   "images": [],
+   "en": "Arcuate arteries",
+   "synonyms": [
+    "Arteriae arcuatae"
+   ]
+  },
+  {
+   "id": "interlobular_arteries",
+   "name": "Radiäre Rindenarterien",
+   "parent": "renal_arteries_group",
+   "etymology": "Lateinisch radius 'Strahl'",
+   "function": "Steigen gerade zur Oberfläche auf und geben die Gefäße für die Filter ab.",
+   "images": [],
+   "en": "Cortical radiate arteries",
+   "synonyms": [
+    "Interlobulararterien"
+   ]
+  },
+  {
+   "id": "renal_microcirculation",
+   "name": "Mikrozirkulation der Niere",
+   "parent": "renal_blood_supply",
+   "etymology": "Griechisch mikros 'klein' + lateinisch circulatio 'Kreislauf'",
+   "function": "Zwei Widerstände und zwei Kapillarnetze hintereinander, die Filtration und Aufnahme steuern.",
+   "images": [],
+   "en": "Renal microcirculation"
+  },
+  {
+   "id": "afferent_arteriole",
+   "name": "Vas afferens (zuführende Arteriole)",
+   "parent": "renal_microcirculation",
+   "etymology": "Lateinisch afferre 'herbeibringen'",
+   "function": "Kleine Arterie, die Blut in den Filter führt; ihre Erweiterung steigert die Filtration.",
+   "images": [],
+   "en": "Afferent arteriole",
+   "synonyms": [
+    "afferente Arteriole"
+   ]
+  },
+  {
+   "id": "glomerular_capillaries",
+   "name": "Glomeruluskapillaren",
+   "parent": "renal_microcirculation",
+   "etymology": "Lateinisch capillus 'Haar'",
+   "function": "Erstes Kapillarnetz mit hohem Druck von etwa 50 bis 60 mmHg auf ganzer Länge.",
+   "images": [],
+   "en": "Glomerular capillaries"
+  },
+  {
+   "id": "efferent_arteriole",
+   "name": "Vas efferens (abführende Arteriole)",
+   "parent": "renal_microcirculation",
+   "etymology": "Lateinisch efferre 'hinaustragen'",
+   "function": "Kleine Arterie, die Blut aus dem Filter führt; ihre Verengung hält den Druck im Filter hoch.",
+   "images": [],
+   "en": "Efferent arteriole",
+   "synonyms": [
+    "efferente Arteriole"
+   ]
+  },
+  {
+   "id": "peritubular_capillaries",
+   "name": "Peritubuläre Kapillaren",
+   "parent": "renal_microcirculation",
+   "etymology": "Griechisch peri 'um herum' + lateinisch tubulus 'Röhrchen'",
+   "function": "Zweites Kapillarnetz mit niedrigem Druck, das aufnimmt, was die Kanälchen zurückholen.",
+   "images": [],
+   "en": "Peritubular capillaries"
+  },
+  {
+   "id": "vasa_recta",
+   "name": "Vasa recta",
+   "parent": "renal_microcirculation",
+   "etymology": "Lateinisch vas 'Gefäß' + rectus 'gerade'",
+   "function": "Lange, gerade Haarnadelgefäße der tiefen Zone, die sie versorgen, ohne das Salz auszuwaschen.",
+   "images": [],
+   "en": "Vasa recta"
+  },
+  {
+   "id": "renal_veins_group",
+   "name": "Venen der Niere",
+   "parent": "renal_blood_supply",
+   "etymology": "Lateinisch vena 'Vene'",
+   "function": "Sammeln das gereinigte Blut und begleiten meist die Arterien.",
+   "images": [],
+   "en": "Veins of the kidney"
+  },
+  {
+   "id": "interlobular_veins",
+   "name": "Radiäre Rindenvenen",
+   "parent": "renal_veins_group",
+   "etymology": "Lateinisch radius 'Strahl'",
+   "function": "Kleine Gefäße, die Blut aus der Außenschicht sammeln.",
+   "images": [],
+   "en": "Cortical radiate veins",
+   "synonyms": [
+    "Interlobularvenen"
+   ]
+  },
+  {
+   "id": "arcuate_veins",
+   "name": "Bogenvenen",
+   "parent": "renal_veins_group",
+   "etymology": "Lateinisch arcuatus 'bogenförmig gebogen'",
+   "function": "Gebogene Gefäße über den Pyramidenbasen, untereinander zu Bögen verbunden.",
+   "images": [],
+   "en": "Arcuate veins",
+   "synonyms": [
+    "Venae arcuatae"
+   ]
+  },
+  {
+   "id": "interlobar_veins",
+   "name": "Interlobarvenen",
+   "parent": "renal_veins_group",
+   "etymology": "Lateinisch inter 'zwischen' + griechisch lobos 'Lappen'",
+   "function": "Führen das Blut zwischen den Pyramiden ins Innere der Nierenpforte.",
+   "images": [],
+   "en": "Interlobar veins"
+  },
+  {
+   "id": "renal_vein",
+   "name": "Nierenvene",
+   "parent": "renal_veins_group",
+   "etymology": "Lateinisch vena 'Vene'",
+   "function": "Mündet in die untere Hohlvene; die linke ist länger und kreuzt vor der Aorta.",
+   "images": [],
+   "en": "Renal vein",
+   "synonyms": [
+    "Vena renalis"
+   ]
+  },
+  {
+   "id": "abdominal_aorta",
+   "name": "Bauchaorta",
+   "parent": "renal_blood_supply",
+   "etymology": "Griechisch aorte 'die große Arterie'",
+   "function": "Hauptarterie des Bauches, aus der beide Organe direkt versorgt werden.",
+   "images": [],
+   "en": "Abdominal aorta",
+   "synonyms": [
+    "Aorta abdominalis"
+   ]
+  },
+  {
+   "id": "inferior_vena_cava",
+   "name": "Untere Hohlvene",
+   "parent": "renal_blood_supply",
+   "etymology": "Lateinisch vena 'Vene' + cavus 'hohl'",
+   "function": "Große Vene rechts der Wirbelsäule, die das gereinigte Blut zum Herzen zurückbringt.",
+   "images": [],
+   "en": "Inferior vena cava",
+   "synonyms": [
+    "Vena cava inferior"
+   ]
+  },
+  {
+   "id": "upper_tract",
+   "name": "Obere Harnwege",
+   "parent": "urinary_tract",
+   "etymology": "Altenglisch uppe 'oberhalb'",
+   "function": "Abfluss von den Papillen bis zum Eingang der Harnblase.",
+   "images": [],
+   "en": "Upper urinary tract"
+  },
+  {
+   "id": "minor_calyx",
+   "name": "Kleine Nierenkelche",
+   "parent": "upper_tract",
+   "etymology": "Griechisch kalyx 'Blütenkelch'",
+   "function": "Etwa 7 bis 13 kleine Becher, die je eine Pyramidenspitze umfassen und den Harn auffangen.",
+   "images": [],
+   "en": "Minor calyces",
+   "synonyms": [
+    "Calices renales minores"
+   ]
+  },
+  {
+   "id": "major_calyx",
+   "name": "Große Nierenkelche",
+   "parent": "upper_tract",
+   "etymology": "Griechisch kalyx 'Blütenkelch'",
+   "function": "Zwei oder drei größere Äste, die die kleinen Becher vereinigen.",
+   "images": [],
+   "en": "Major calyces",
+   "synonyms": [
+    "Calices renales majores"
+   ]
+  },
+  {
+   "id": "renal_pelvis",
+   "name": "Nierenbecken",
+   "parent": "upper_tract",
+   "etymology": "Lateinisch pelvis 'Becken'",
+   "function": "Trichter am Ausgang des Organs, der nur etwa 5 bis 10 ml fasst.",
+   "images": [],
+   "en": "Renal pelvis",
+   "synonyms": [
+    "Pyelon",
+    "Pelvis renalis"
+   ]
+  },
+  {
+   "id": "ureter",
+   "name": "Harnleiter",
+   "parent": "upper_tract",
+   "etymology": "Griechisch oureter, von ouron 'Harn'",
+   "function": "Muskelschlauch, 25 bis 30 cm lang, der den Harn in Wellen nach unten befördert.",
+   "images": [],
+   "en": "Ureter",
+   "synonyms": [
+    "Ureter"
+   ]
+  },
+  {
+   "id": "pelviureteric_junction",
+   "name": "Nierenbecken-Harnleiter-Übergang",
+   "parent": "ureter",
+   "etymology": "Lateinisch iunctio 'verbindend'",
+   "function": "Erste Engstelle am Anfang des Schlauches, an der Steine oft stecken bleiben.",
+   "images": [],
+   "en": "Pelviureteric junction",
+   "synonyms": [
+    "pyeloureteraler Übergang"
+   ]
+  },
+  {
+   "id": "iliac_crossing",
+   "name": "Kreuzung der Beckengefäße",
+   "parent": "ureter",
+   "etymology": "Lateinisch crux 'Kreuz'",
+   "function": "Zweite Engstelle, an der der Schlauch über die großen Beckenarterien biegt.",
+   "images": [],
+   "en": "Crossing of the iliac vessels"
+  },
+  {
+   "id": "vesicoureteric_junction",
+   "name": "Harnleitermündung in die Blasenwand",
+   "parent": "ureter",
+   "etymology": "Lateinisch vesica 'Blase' + iunctio 'verbindend'",
+   "function": "Dritte und engste Stelle; ihr schräger Verlauf durch die Blasenwand wirkt als Ventil.",
+   "images": [],
+   "en": "Vesicoureteric junction",
+   "synonyms": [
+    "vesikoureteraler Übergang"
+   ]
+  },
+  {
+   "id": "ureteric_peristalsis",
+   "name": "Harnleiterperistaltik",
+   "parent": "ureter",
+   "etymology": "Griechisch peri 'um herum' + stalsis 'Einschnürung'",
+   "function": "Muskelwellen, eine bis sechs pro Minute, die kleine Portionen auch im Liegen nach unten drücken.",
+   "images": [],
+   "en": "Ureteric peristalsis"
+  },
+  {
+   "id": "bladder",
+   "name": "Harnblase",
+   "parent": "urinary_tract",
+   "etymology": "Altenglisch blaedre 'Bläschen, Blase'",
+   "function": "Dehnbarer Muskelspeicher hinter dem Schambein, der etwa 400 bis 600 ml fasst.",
+   "images": [],
+   "en": "Urinary bladder",
+   "synonyms": [
+    "Vesica urinaria"
+   ]
+  },
+  {
+   "id": "bladder_apex",
+   "name": "Blasenscheitel",
+   "parent": "bladder",
+   "etymology": "Lateinisch apex 'Spitze'",
+   "function": "Vordere obere Spitze, durch einen Bindegewebsstrang, den Rest des Urachus, mit dem Nabel verbunden.",
+   "images": [],
+   "en": "Apex of the bladder",
+   "synonyms": [
+    "Apex vesicae"
+   ]
+  },
+  {
+   "id": "bladder_body",
+   "name": "Blasenkörper",
+   "parent": "bladder",
+   "etymology": "Altenglisch bodig 'Stamm'",
+   "function": "Hauptteil, der bei voller Blase über das Schambein steigt.",
+   "images": [],
+   "en": "Body of the bladder",
+   "synonyms": [
+    "Corpus vesicae"
+   ]
+  },
+  {
+   "id": "bladder_trigone",
+   "name": "Blasendreieck",
+   "parent": "bladder",
+   "etymology": "Griechisch trigonon 'Dreieck'",
+   "function": "Glattes Feld zwischen den zwei Harnleitermündungen und dem Ausgang; faltet sich auch leer nicht.",
+   "images": [],
+   "en": "Trigone of the bladder",
+   "synonyms": [
+    "Trigonum vesicae"
+   ]
+  },
+  {
+   "id": "ureteric_orifices",
+   "name": "Harnleiteröffnungen",
+   "parent": "bladder",
+   "etymology": "Lateinisch orificium 'Mundöffnung'",
+   "function": "Zwei Schlitze an den hinteren Ecken, durch die der Harn einspritzt.",
+   "images": [],
+   "en": "Ureteric orifices",
+   "synonyms": [
+    "Ostia ureterum"
+   ]
+  },
+  {
+   "id": "bladder_neck",
+   "name": "Blasenhals",
+   "parent": "bladder",
+   "etymology": "Altenglisch hnecca 'Hals'",
+   "function": "Trichterförmiger unterster Teil, der in die Harnröhre übergeht.",
+   "images": [],
+   "en": "Bladder neck",
+   "synonyms": [
+    "Cervix vesicae"
+   ]
+  },
+  {
+   "id": "detrusor",
+   "name": "Detrusormuskel",
+   "parent": "bladder",
+   "etymology": "Lateinisch detrudere 'wegstoßen'",
+   "function": "Netz aus glatter Muskulatur in der Wand, das den Speicher beim Zusammenziehen entleert.",
+   "images": [],
+   "en": "Detrusor muscle",
+   "synonyms": [
+    "Musculus detrusor vesicae"
+   ]
+  },
+  {
+   "id": "urothelium",
+   "name": "Urothel",
+   "parent": "bladder",
+   "etymology": "Griechisch ouron 'Harn' + thele 'Brustwarze'",
+   "function": "Geschichtete Auskleidung mit großen Deckzellen, die sich dehnt und den Harn vom Gewebe fernhält.",
+   "images": [],
+   "en": "Urothelium",
+   "synonyms": [
+    "Übergangsepithel"
+   ]
+  },
+  {
+   "id": "umbrella_cells",
+   "name": "Deckzellen des Urothels",
+   "parent": "urothelium",
+   "etymology": "Italienisch ombrella 'kleiner Schatten'",
+   "function": "Große Oberflächenzellen mit steifen Membranplatten; sie flachen ab, wenn sich der Speicher füllt.",
+   "images": [],
+   "en": "Umbrella cells",
+   "synonyms": [
+    "Umbrella-Zellen",
+    "Schirmzellen"
+   ]
+  },
+  {
+   "id": "urethra",
+   "name": "Harnröhre",
+   "parent": "urinary_tract",
+   "etymology": "Griechisch ourethra, von ourein 'Harn lassen'",
+   "function": "Rohr, das von der Harnblase nach außen führt.",
+   "images": [],
+   "en": "Urethra",
+   "synonyms": [
+    "Urethra"
+   ]
+  },
+  {
+   "id": "female_urethra",
+   "name": "Weibliche Harnröhre",
+   "parent": "urethra",
+   "etymology": "Lateinisch femella 'junge Frau'",
+   "function": "Nur 3 bis 5 cm lang und gerade, deshalb gelangen Keime leichter in die Blase.",
+   "images": [],
+   "en": "Female urethra"
+  },
+  {
+   "id": "male_urethra",
+   "name": "Männliche Harnröhre",
+   "parent": "urethra",
+   "etymology": "Lateinisch masculus 'männlich'",
+   "function": "Etwa 20 cm lang mit zwei Biegungen; leitet Harn und Samen.",
+   "images": [],
+   "en": "Male urethra"
+  },
+  {
+   "id": "prostatic_urethra",
+   "name": "Harnröhre in der Prostata",
+   "parent": "male_urethra",
+   "etymology": "Griechisch prostates 'einer, der davor steht'",
+   "function": "Weitester Teil, der durch die Prostata zieht; hier münden die Samenwege.",
+   "images": [],
+   "en": "Prostatic urethra",
+   "synonyms": [
+    "Pars prostatica"
+   ]
+  },
+  {
+   "id": "membranous_urethra",
+   "name": "Harnröhre im Beckenboden",
+   "parent": "male_urethra",
+   "etymology": "Lateinisch membrana 'dünne Haut'",
+   "function": "Kürzester und am wenigsten dehnbarer Teil; durchquert den Beckenboden.",
+   "images": [],
+   "en": "Membranous urethra",
+   "synonyms": [
+    "Pars membranacea"
+   ]
+  },
+  {
+   "id": "spongy_urethra",
+   "name": "Harnröhre im Schwellkörper",
+   "parent": "male_urethra",
+   "etymology": "Griechisch spongia 'Schwamm'",
+   "function": "Längster Teil, im Schwellkörper des Penis.",
+   "images": [],
+   "en": "Spongy urethra",
+   "synonyms": [
+    "Pars spongiosa"
+   ]
+  },
+  {
+   "id": "urethral_sphincters",
+   "name": "Harnröhrenschließmuskeln",
+   "parent": "urinary_tract",
+   "etymology": "Griechisch sphinkter 'was fest bindet'",
+   "function": "Zwei Schließmuskeln, die den Harn zurückhalten, bis der Moment passt.",
+   "images": [],
+   "en": "Urethral sphincters"
+  },
+  {
+   "id": "internal_urethral_sphincter",
+   "name": "Innerer Harnröhrenschließmuskel",
+   "parent": "urethral_sphincters",
+   "etymology": "Lateinisch internus 'innerer'",
+   "function": "Glatte Muskulatur am Blasenhals, dem Willen nicht unterworfen; nur beim Mann deutlich ausgebildet.",
+   "images": [],
+   "en": "Internal urethral sphincter",
+   "synonyms": [
+    "Musculus sphincter urethrae internus"
+   ]
+  },
+  {
+   "id": "external_urethral_sphincter",
+   "name": "Äußerer Harnröhrenschließmuskel",
+   "parent": "urethral_sphincters",
+   "etymology": "Lateinisch externus 'äußerer'",
+   "function": "Ring aus quergestreifter Muskulatur im Beckenboden, den wir willentlich anspannen können.",
+   "images": [],
+   "en": "External urethral sphincter",
+   "synonyms": [
+    "Musculus sphincter urethrae externus"
+   ]
+  },
+  {
+   "id": "pelvic_floor",
+   "name": "Beckenboden",
+   "parent": "urinary_tract",
+   "etymology": "Lateinisch pelvis 'Becken'",
+   "function": "Muskelplatte, die die Blase trägt und ihren Verschluss beim Husten oder Heben unterstützt.",
+   "images": [],
+   "en": "Pelvic floor"
+  },
+  {
+   "id": "filtration_barrier",
+   "name": "Filtrationsbarriere",
+   "parent": "filtration_topic",
+   "etymology": "Altfranzösisch barriere 'Hindernis'",
+   "function": "Drei Schichten, die Wasser und kleine Moleküle durchlassen, Blutzellen und die meisten Eiweiße aber zurückhalten.",
+   "images": [],
+   "en": "Filtration barrier",
+   "synonyms": [
+    "glomerulärer Filter"
+   ]
+  },
+  {
+   "id": "fenestrated_endothelium",
+   "name": "Gefenstertes Endothel",
+   "parent": "filtration_barrier",
+   "etymology": "Lateinisch fenestra 'Fenster'",
+   "function": "Kapillarauskleidung mit Poren von 70 bis 100 nm, die nur die Blutzellen aufhalten.",
+   "images": [],
+   "en": "Fenestrated endothelium"
+  },
+  {
+   "id": "glomerular_basement_membrane",
+   "name": "Glomeruläre Basalmembran",
+   "parent": "filtration_barrier",
+   "etymology": "Lateinisch membrana 'dünne Haut'",
+   "function": "Dichte Mittelschicht aus Kollagen Typ IV mit negativen Ladungen, die Albumin abstoßen.",
+   "images": [],
+   "en": "Glomerular basement membrane",
+   "synonyms": [
+    "GBM"
+   ]
+  },
+  {
+   "id": "podocytes",
+   "name": "Podozyten",
+   "parent": "filtration_barrier",
+   "etymology": "Griechisch pous, podos 'Fuß' + kytos 'hohles Gefäß'",
+   "function": "Krakenartige Zellen, die die Kapillaren mit verzahnten Füßchen umfassen; sie werden kaum je ersetzt.",
+   "images": [],
+   "en": "Podocytes"
+  },
+  {
+   "id": "foot_processes",
+   "name": "Fußfortsätze",
+   "parent": "podocytes",
+   "etymology": "Lateinisch processus 'Vorwärtsgehen'",
+   "function": "Feine Enden, die wie ein Reißverschluss ineinandergreifen; bei Eiweißverlust verschmelzen sie.",
+   "images": [],
+   "en": "Foot processes"
+  },
+  {
+   "id": "slit_diaphragm",
+   "name": "Schlitzmembran",
+   "parent": "podocytes",
+   "etymology": "Griechisch diaphragma 'Scheidewand'",
+   "function": "Dünnes Netz zwischen benachbarten Füßchen, das das feinste Sieb bildet.",
+   "images": [],
+   "en": "Slit diaphragm",
+   "synonyms": [
+    "Schlitzdiaphragma"
+   ]
+  },
+  {
+   "id": "nephrin",
+   "name": "Nephrin",
+   "parent": "slit_diaphragm",
+   "etymology": "Griechisch nephros 'Niere'",
+   "function": "Eiweiß des feinen Netzes; fehlt es von Geburt an, geht viel Eiweiß verloren.",
+   "images": [],
+   "en": "Nephrin"
+  },
+  {
+   "id": "filtration_forces",
+   "name": "Kräfte der Filtration",
+   "parent": "filtration_topic",
+   "etymology": "Lateinisch fortis 'stark'",
+   "function": "Drücke, die Flüssigkeit aus den Kapillaren drücken oder darin halten (Starling-Kräfte).",
+   "images": [],
+   "en": "Forces of filtration"
+  },
+  {
+   "id": "glomerular_pressure",
+   "name": "Glomerulärer Kapillardruck",
+   "parent": "filtration_forces",
+   "etymology": "Griechisch hydor 'Wasser' + statikos 'zum Stehen bringend'",
+   "function": "Treibende Kraft von etwa 50 bis 60 mmHg, eingestellt durch die beiden Arteriolen.",
+   "images": [],
+   "en": "Glomerular hydrostatic pressure"
+  },
+  {
+   "id": "plasma_oncotic_pressure",
+   "name": "Kolloidosmotischer Druck des Plasmas",
+   "parent": "filtration_forces",
+   "etymology": "Griechisch onkos 'Masse, Größe'",
+   "function": "Sog der Plasmaproteine von etwa 25 bis 30 mmHg, der Wasser zurückhält.",
+   "images": [],
+   "en": "Plasma oncotic pressure",
+   "synonyms": [
+    "onkotischer Druck"
+   ]
+  },
+  {
+   "id": "capsular_pressure",
+   "name": "Kapseldruck",
+   "parent": "filtration_forces",
+   "etymology": "Lateinisch capsula 'kleiner Kasten'",
+   "function": "Gegendruck von etwa 15 mmHg im Becher; er steigt, wenn der Abfluss blockiert ist.",
+   "images": [],
+   "en": "Capsular pressure"
+  },
+  {
+   "id": "net_filtration_pressure",
+   "name": "Effektiver Filtrationsdruck",
+   "parent": "filtration_forces",
+   "etymology": "Lateinisch nitidus 'leuchtend', then 'klar, rein'",
+   "function": "Was übrig bleibt, um Flüssigkeit hinauszutreiben, nur etwa 10 bis 15 mmHg.",
+   "images": [],
+   "en": "Net filtration pressure"
+  },
+  {
+   "id": "gfr",
+   "name": "Glomeruläre Filtrationsrate",
+   "parent": "filtration_topic",
+   "etymology": "Lateinisch rata (pars) 'fester Anteil'",
+   "function": "Gefilterte Menge pro Minute, etwa 120 ml oder 180 Liter am Tag; das beste einzelne Maß für die Funktion.",
+   "images": [],
+   "en": "Glomerular filtration rate",
+   "synonyms": [
+    "GFR"
+   ]
+  },
+  {
+   "id": "primary_urine",
+   "name": "Primärharn",
+   "parent": "filtration_topic",
+   "etymology": "Lateinisch primarius 'ersten Ranges'",
+   "function": "Frisches Filtrat mit denselben kleinen Molekülen wie das Plasma, aber fast ohne Eiweiß.",
+   "images": [],
+   "en": "Primary urine"
+  },
+  {
+   "id": "renal_plasma_flow",
+   "name": "Renaler Plasmafluss",
+   "parent": "filtration_topic",
+   "etymology": "Griechisch plasma 'Geformtes'",
+   "function": "Etwa 600 ml Plasma, die pro Minute durch beide Organe strömen.",
+   "images": [],
+   "en": "Renal plasma flow",
+   "synonyms": [
+    "RPF"
+   ]
+  },
+  {
+   "id": "filtration_fraction",
+   "name": "Filtrationsfraktion",
+   "parent": "filtration_topic",
+   "etymology": "Lateinisch fractio 'Brechen'",
+   "function": "Anteil des Plasmastroms, der abgepresst wird, etwa 20 Prozent.",
+   "images": [],
+   "en": "Filtration fraction"
+  },
+  {
+   "id": "autoregulation",
+   "name": "Autoregulation der Nierendurchblutung",
+   "parent": "filtration_topic",
+   "etymology": "Griechisch autos 'selbst' + lateinisch regula 'Regel'",
+   "function": "Hält die Filtration gleich, solange der mittlere Druck zwischen etwa 80 und 180 mmHg schwankt.",
+   "images": [],
+   "en": "Autoregulation of renal blood flow"
+  },
+  {
+   "id": "myogenic_response",
+   "name": "Myogene Antwort",
+   "parent": "autoregulation",
+   "etymology": "Griechisch mys 'Muskel' + genes 'geboren aus'",
+   "function": "Die zuführende Arteriole verengt sich von selbst, wenn höherer Druck ihre Wand dehnt.",
+   "images": [],
+   "en": "Myogenic response",
+   "synonyms": [
+    "Bayliss-Effekt"
+   ]
+  },
+  {
+   "id": "tubuloglomerular_feedback",
+   "name": "Tubuloglomeruläre Rückkopplung",
+   "parent": "autoregulation",
+   "etymology": "Lateinisch tubulus 'Röhrchen' + glomerulus 'kleiner Ball'",
+   "function": "Zu viel Salz am Ende der Haarnadel verengt die zuführende Arteriole derselben Einheit.",
+   "images": [],
+   "en": "Tubuloglomerular feedback"
+  },
+  {
+   "id": "adenosine_renal",
+   "name": "Adenosin",
+   "parent": "autoregulation",
+   "etymology": "Von Adenin + Ribose; griechisch aden 'Drüse'",
+   "function": "Aus ATP gebildeter Botenstoff, der die zuführende Arteriole verengt; anderswo erweitert er Gefäße.",
+   "images": [],
+   "en": "Adenosine"
+  },
+  {
+   "id": "renal_prostaglandins",
+   "name": "Nierenprostaglandine",
+   "parent": "filtration_topic",
+   "etymology": "Griechisch prostates 'einer, der davor steht' + lateinisch glandula 'Drüse'",
+   "function": "Erweitern die zuführende Arteriole bei Blutmangel; Schmerzmittel wie Ibuprofen hemmen sie.",
+   "images": [],
+   "en": "Renal prostaglandins"
+  },
+  {
+   "id": "transport_steps",
+   "name": "Grundschritte der Harnbildung",
+   "parent": "tubular_transport",
+   "etymology": "Lateinisch formatio 'Formung'",
+   "function": "Was gefiltert wird, minus was zurückgeholt wird, plus was hinzukommt, ergibt, was den Körper verlässt.",
+   "images": [],
+   "en": "Basic steps of urine formation"
+  },
+  {
+   "id": "tubular_reabsorption",
+   "name": "Tubuläre Rückresorption",
+   "parent": "transport_steps",
+   "etymology": "Lateinisch re 'Rücken' + absorbere 'verschlingen'",
+   "function": "Rückkehr von Wasser und gelösten Stoffen aus dem Kanälchen ins Blut, 99 Prozent des gefilterten Wassers.",
+   "images": [],
+   "en": "Tubular reabsorption",
+   "synonyms": [
+    "Reabsorption"
+   ]
+  },
+  {
+   "id": "tubular_secretion",
+   "name": "Tubuläre Sekretion",
+   "parent": "transport_steps",
+   "etymology": "Lateinisch secernere 'absondern'",
+   "function": "Aktiver Transport von Stoffen aus dem Blut ins Kanälchen, etwa Säuren, Kalium und viele Medikamente.",
+   "images": [],
+   "en": "Tubular secretion"
+  },
+  {
+   "id": "renal_excretion",
+   "name": "Renale Ausscheidung",
+   "parent": "transport_steps",
+   "etymology": "Lateinisch excernere 'aussieben'",
+   "function": "Endgültiger Verlust eines Stoffes mit dem Harn.",
+   "images": [],
+   "en": "Renal excretion"
+  },
+  {
+   "id": "transport_routes",
+   "name": "Wege durch die Tubuluswand",
+   "parent": "tubular_transport",
+   "etymology": "Altfranzösisch route 'Weg'",
+   "function": "Stoffe gehen entweder durch die Zellen hindurch oder zwischen ihnen vorbei.",
+   "images": [],
+   "en": "Routes through the tubule wall"
+  },
+  {
+   "id": "transcellular_route",
+   "name": "Transzellulärer Weg",
+   "parent": "transport_routes",
+   "etymology": "Lateinisch trans 'quer über' + cellula 'kleiner Raum'",
+   "function": "Weg durch beide Membranen einer Zelle mithilfe von Transportern und Kanälen.",
+   "images": [],
+   "en": "Transcellular route"
+  },
+  {
+   "id": "paracellular_route",
+   "name": "Parazellulärer Weg",
+   "parent": "transport_routes",
+   "etymology": "Griechisch para 'neben' + lateinisch cellula 'kleiner Raum'",
+   "function": "Weg zwischen benachbarten Zellen durch die Tight Junctions.",
+   "images": [],
+   "en": "Paracellular route"
+  },
+  {
+   "id": "renal_transporters",
+   "name": "Transportproteine des Tubulus",
+   "parent": "tubular_transport",
+   "etymology": "Lateinisch transportare 'hinübertragen'",
+   "function": "Pumpen, Transporter und Kanäle, die sich von Abschnitt zu Abschnitt unterscheiden.",
+   "images": [],
+   "en": "Transport proteins of the tubule"
+  },
+  {
+   "id": "renal_na_k_atpase",
+   "name": "Natrium-Kalium-Pumpe",
+   "parent": "renal_transporters",
+   "etymology": "Niederländisch pompe 'Pumpe'",
+   "function": "Schiebt drei Natriumionen zur Blutseite hinaus und holt zwei Kaliumionen herein; treibt fast jeden anderen Transport an.",
+   "images": [],
+   "en": "Sodium-potassium pump",
+   "synonyms": [
+    "Na+/K+-ATPase"
+   ]
+  },
+  {
+   "id": "sglt2",
+   "name": "SGLT2",
+   "parent": "renal_transporters",
+   "etymology": "Englische Abkürzung: sodium-glucose linked transporter 2",
+   "function": "Holt im ersten Abschnitt etwa 90 Prozent der gefilterten Glukose zurück; Ziel moderner Medikamente gegen Diabetes und Herzschwäche.",
+   "images": [],
+   "en": "SGLT2"
+  },
+  {
+   "id": "sglt1_renal",
+   "name": "SGLT1",
+   "parent": "renal_transporters",
+   "etymology": "Englische Abkürzung: sodium-glucose linked transporter 1",
+   "function": "Fängt den Rest der Glukose im geraden Endstück ein, mit zwei Natriumionen pro Zucker.",
+   "images": [],
+   "en": "SGLT1"
+  },
+  {
+   "id": "nhe3",
+   "name": "NHE3",
+   "parent": "renal_transporters",
+   "etymology": "Englische Abkürzung: sodium-hydrogen exchanger 3",
+   "function": "Tauscht Natrium aus dem Filtrat gegen Säure aus der Zelle und spart so auch Bikarbonat.",
+   "images": [],
+   "en": "NHE3"
+  },
+  {
+   "id": "nkcc2",
+   "name": "NKCC2",
+   "parent": "renal_transporters",
+   "etymology": "Englische Abkürzung: Na-K-2Cl cotransporter",
+   "function": "Bringt ein Natrium-, ein Kalium- und zwei Chloridionen in die Zellen des dicken Schenkels.",
+   "images": [],
+   "en": "NKCC2",
+   "synonyms": [
+    "Natrium-Kalium-Chlorid-Kotransporter"
+   ]
+  },
+  {
+   "id": "romk",
+   "name": "ROMK-Kanal",
+   "parent": "renal_transporters",
+   "etymology": "Englische Abkürzung: renal outer medullary potassium channel",
+   "function": "Lässt Kalium ins Kanälchen zurückfließen, im dicken Schenkel ebenso wie im Sammelrohr.",
+   "images": [],
+   "en": "ROMK channel"
+  },
+  {
+   "id": "ncc",
+   "name": "NCC",
+   "parent": "renal_transporters",
+   "etymology": "Englische Abkürzung: sodium-chloride cotransporter",
+   "function": "Nimmt im distalen gewundenen Abschnitt Natrium mit Chlorid auf.",
+   "images": [],
+   "en": "NCC",
+   "synonyms": [
+    "thiazidempfindlicher Kotransporter"
+   ]
+  },
+  {
+   "id": "enac",
+   "name": "ENaC",
+   "parent": "renal_transporters",
+   "etymology": "Englische Abkürzung: epithelial sodium channel",
+   "function": "Lässt Natrium in die Hauptzellen der Sammelrohre; Aldosteron erhöht seine Zahl.",
+   "images": [],
+   "en": "ENaC",
+   "synonyms": [
+    "epithelialer Natriumkanal"
+   ]
+  },
+  {
+   "id": "aquaporin_1",
+   "name": "Aquaporin-1",
+   "parent": "renal_transporters",
+   "etymology": "Lateinisch aqua 'Wasser' + porus 'Durchgang'",
+   "function": "Immer offener Wasserkanal des ersten Abschnitts und des dünnen absteigenden Schenkels.",
+   "images": [],
+   "en": "Aquaporin-1",
+   "synonyms": [
+    "AQP1"
+   ]
+  },
+  {
+   "id": "aquaporin_2",
+   "name": "Aquaporin-2",
+   "parent": "renal_transporters",
+   "etymology": "Lateinisch aqua 'Wasser' + porus 'Durchgang'",
+   "function": "Wasserkanal, der in Bläschen des Sammelrohrs gespeichert und auf Befehl eingebaut wird.",
+   "images": [],
+   "en": "Aquaporin-2",
+   "synonyms": [
+    "AQP2"
+   ]
+  },
+  {
+   "id": "uromodulin",
+   "name": "Uromodulin (Tamm-Horsfall-Protein)",
+   "parent": "renal_transporters",
+   "etymology": "Griechisch ouron 'Harn' + lateinisch modulari 'regeln'",
+   "function": "Häufigstes Eiweiß des normalen Harns, im dicken Schenkel gebildet; schützt vor Keimen und Steinen.",
+   "images": [],
+   "en": "Uromodulin (Tamm-Horsfall protein)"
+  },
+  {
+   "id": "handled_substances",
+   "name": "Umgang mit einzelnen Stoffen",
+   "parent": "tubular_transport",
+   "etymology": "Lateinisch substantia 'Sein, Wesen'",
+   "function": "Wie die wichtigsten gelösten Stoffe auf ihrem Weg durch das Kanälchen behandelt werden.",
+   "images": [],
+   "en": "Handling of single substances"
+  },
+  {
+   "id": "sodium_handling",
+   "name": "Natriumtransport der Niere",
+   "parent": "handled_substances",
+   "etymology": "Mittellateinisch sodanum 'Kopfschmerzmittel' (Salzkraut)",
+   "function": "Mehr als 99 Prozent werden zurückgewonnen; die letzten Prozente entscheiden über das Volumen der Körperflüssigkeiten.",
+   "images": [],
+   "en": "Sodium handling"
+  },
+  {
+   "id": "potassium_handling",
+   "name": "Kaliumtransport der Niere",
+   "parent": "handled_substances",
+   "etymology": "Englisch potash 'Pottasche'",
+   "function": "Früh größtenteils zurückgewonnen, dann in den Sammelrohren je nach Bedarf wieder abgegeben.",
+   "images": [],
+   "en": "Potassium handling"
+  },
+  {
+   "id": "glucose_handling",
+   "name": "Glukosetransport der Niere",
+   "parent": "handled_substances",
+   "etymology": "Griechisch gleukos 'süßer Wein'",
+   "function": "Vollständige Rückgewinnung, bis die Transporter voll sind; dann erscheint Zucker im Harn.",
+   "images": [],
+   "en": "Glucose handling"
+  },
+  {
+   "id": "renal_threshold_glucose",
+   "name": "Nierenschwelle für Glukose",
+   "parent": "handled_substances",
+   "etymology": "Altenglisch therscold 'Türschwelle'",
+   "function": "Blutwert von etwa 10 mmol/l (180 mg/dl), über dem Zucker überläuft.",
+   "images": [],
+   "en": "Renal threshold for glucose"
+  },
+  {
+   "id": "amino_acid_handling",
+   "name": "Aminosäuretransport der Niere",
+   "parent": "handled_substances",
+   "etymology": "Von Ammoniak + lateinisch acidus 'sauer'",
+   "function": "Etwa 98 bis 99 Prozent werden im ersten Abschnitt zusammen mit Natrium zurückgeholt.",
+   "images": [],
+   "en": "Amino acid handling"
+  },
+  {
+   "id": "urea_handling",
+   "name": "Harnstofftransport der Niere",
+   "parent": "handled_substances",
+   "etymology": "Griechisch ouron 'Harn'",
+   "function": "Abfall aus Eiweiß, teilweise zurückgeholt; hilft, das tiefe Gewebe salzig zu machen.",
+   "images": [],
+   "en": "Urea handling"
+  },
+  {
+   "id": "uric_acid_handling",
+   "name": "Harnsäuretransport der Niere",
+   "parent": "handled_substances",
+   "etymology": "Griechisch ouron 'Harn' + lateinisch acidus 'sauer'",
+   "function": "Endprodukt der Purine, etwa 90 Prozent werden zurückgewonnen; zu viel davon führt zu Gicht.",
+   "images": [],
+   "en": "Uric acid handling"
+  },
+  {
+   "id": "calcium_handling",
+   "name": "Kalziumtransport der Niere",
+   "parent": "handled_substances",
+   "etymology": "Lateinisch calx 'Kalk'",
+   "function": "Größtenteils neben den Zellen zurückgewonnen; die Feineinstellung geschieht im distalen Abschnitt.",
+   "images": [],
+   "en": "Calcium handling"
+  },
+  {
+   "id": "phosphate_handling",
+   "name": "Phosphattransport der Niere",
+   "parent": "handled_substances",
+   "etymology": "Griechisch phosphoros 'Lichtbringer'",
+   "function": "Im ersten Abschnitt zurückgewonnen; die Hormone PTH und FGF23 bremsen das.",
+   "images": [],
+   "en": "Phosphate handling"
+  },
+  {
+   "id": "magnesium_handling",
+   "name": "Magnesiumtransport der Niere",
+   "parent": "handled_substances",
+   "etymology": "Griechisch Magnesia, eine Gegend in Thessalien",
+   "function": "Größtenteils zwischen den Zellen des dicken Schenkels zurückgewonnen.",
+   "images": [],
+   "en": "Magnesium handling"
+  },
+  {
+   "id": "organic_ion_secretion",
+   "name": "Sekretion organischer Ionen",
+   "parent": "handled_substances",
+   "etymology": "Griechisch organon 'Werkzeug'",
+   "function": "Transporter des ersten Abschnitts, die Medikamente, Gifte und Kreatinin aus dem Blut entfernen.",
+   "images": [],
+   "en": "Secretion of organic ions"
+  },
+  {
+   "id": "diuretics",
+   "name": "Diuretika",
+   "parent": "tubular_transport",
+   "etymology": "Griechisch dia 'durch' + ouron 'Harn'",
+   "function": "Medikamente, die mehr Salz und Wasser ausscheiden lassen, geordnet nach ihrem Wirkort.",
+   "images": [],
+   "en": "Diuretics",
+   "synonyms": [
+    "Wassertabletten",
+    "Entwässerungsmittel"
+   ]
+  },
+  {
+   "id": "loop_diuretics",
+   "name": "Schleifendiuretika",
+   "parent": "diuretics",
+   "etymology": "Mittelenglisch loupe 'Schlinge'",
+   "function": "Stärkste Gruppe (Furosemid); wirken im dicken aufsteigenden Schenkel und kosten viel Kalium.",
+   "images": [],
+   "en": "Loop diuretics"
+  },
+  {
+   "id": "thiazides",
+   "name": "Thiazide",
+   "parent": "diuretics",
+   "etymology": "Von griechisch theion 'Schwefel' + azo- 'Stickstoff'",
+   "function": "Wirken am distalen gewundenen Abschnitt; vor allem gegen Bluthochdruck eingesetzt.",
+   "images": [],
+   "en": "Thiazides"
+  },
+  {
+   "id": "potassium_sparing",
+   "name": "Kaliumsparende Diuretika",
+   "parent": "diuretics",
+   "etymology": "Altenglisch sparian 'schonen'",
+   "function": "Wirken an den Sammelrohren, indem sie den Natriumkanal oder den Aldosteronrezeptor blockieren.",
+   "images": [],
+   "en": "Potassium-sparing diuretics"
+  },
+  {
+   "id": "osmotic_diuretics",
+   "name": "Osmotische Diuretika",
+   "parent": "diuretics",
+   "etymology": "Griechisch osmos 'stoßen'",
+   "function": "Gefilterte, aber nicht zurückgeholte Zucker wie Mannit, die Wasser im Kanälchen festhalten.",
+   "images": [],
+   "en": "Osmotic diuretics"
+  },
+  {
+   "id": "sglt2_inhibitors",
+   "name": "SGLT2-Hemmer",
+   "parent": "diuretics",
+   "etymology": "Lateinisch inhibere 'zurückhalten'",
+   "function": "Lassen Glukose und Natrium in den Harn übertreten und schützen langfristig Herz und Niere.",
+   "images": [],
+   "en": "SGLT2 inhibitors",
+   "synonyms": [
+    "Gliflozine"
+   ]
+  },
+  {
+   "id": "body_fluids",
+   "name": "Körperflüssigkeiten",
+   "parent": "water_balance",
+   "etymology": "Lateinisch fluidus 'fließend'",
+   "function": "Wasser macht beim Mann etwa 60 Prozent und bei der Frau 50 Prozent des Körpergewichts aus.",
+   "images": [],
+   "en": "Body fluids"
+  },
+  {
+   "id": "intracellular_fluid",
+   "name": "Intrazelluläre Flüssigkeit",
+   "parent": "body_fluids",
+   "etymology": "Lateinisch intra 'innerhalb' + cellula 'kleiner Raum'",
+   "function": "Etwa zwei Drittel des Körperwassers, reich an Kalium.",
+   "images": [],
+   "en": "Intracellular fluid"
+  },
+  {
+   "id": "extracellular_fluid",
+   "name": "Extrazelluläre Flüssigkeit",
+   "parent": "body_fluids",
+   "etymology": "Lateinisch extra 'außen' + cellula 'kleiner Raum'",
+   "function": "Etwa ein Drittel des Körperwassers, reich an Natrium; besteht aus Plasma und Gewebsflüssigkeit.",
+   "images": [],
+   "en": "Extracellular fluid"
+  },
+  {
+   "id": "plasma_osmolality",
+   "name": "Plasmaosmolalität",
+   "parent": "body_fluids",
+   "etymology": "Griechisch osmos 'stoßen'",
+   "function": "Zahl der gelösten Teilchen, gehalten bei etwa 280 bis 295 mosmol/kg.",
+   "images": [],
+   "en": "Plasma osmolality"
+  },
+  {
+   "id": "countercurrent_system",
+   "name": "Gegenstromsystem",
+   "parent": "water_balance",
+   "etymology": "Lateinisch contra 'gegen' + currere 'laufen'",
+   "function": "Gegenläufige Ströme in benachbarten Haarnadeln, die ein steiles Salzgefälle aufbauen und erhalten.",
+   "images": [],
+   "en": "Countercurrent system"
+  },
+  {
+   "id": "countercurrent_multiplier",
+   "name": "Gegenstrommultiplikation",
+   "parent": "countercurrent_system",
+   "etymology": "Lateinisch multiplicare 'vervielfachen'",
+   "function": "Aktiver Salztransport in der Schleife wiederholt einen kleinen Unterschied, bis die Tiefe sehr salzig ist.",
+   "images": [],
+   "en": "Countercurrent multiplier"
+  },
+  {
+   "id": "countercurrent_exchange",
+   "name": "Gegenstromaustausch",
+   "parent": "countercurrent_system",
+   "etymology": "Altfranzösisch eschangier 'tauschen'",
+   "function": "Ab- und aufsteigende Gefäße tauschen Wasser und Salz, sodass das Blut das Gefälle nicht auswäscht.",
+   "images": [],
+   "en": "Countercurrent exchange"
+  },
+  {
+   "id": "medullary_gradient",
+   "name": "Kortikomedullärer Gradient",
+   "parent": "countercurrent_system",
+   "etymology": "Lateinisch gradus 'Stufe'",
+   "function": "Anstieg der Osmolalität im Gewebe von etwa 300 außen auf 1200 mosmol/kg an den Spitzen.",
+   "images": [],
+   "en": "Corticomedullary gradient",
+   "synonyms": [
+    "osmotischer Gradient des Nierenmarks"
+   ]
+  },
+  {
+   "id": "urea_recycling",
+   "name": "Harnstoffrezirkulation",
+   "parent": "countercurrent_system",
+   "etymology": "Griechisch ouron 'Harn' + kyklos 'Kreis'",
+   "function": "Harnstoff verlässt die tiefen Sammelrohre und tritt wieder in die Schleifen ein; er liefert bis zur Hälfte der tiefen Konzentration.",
+   "images": [],
+   "en": "Urea recycling"
+  },
+  {
+   "id": "adh_system",
+   "name": "ADH-System",
+   "parent": "water_balance",
+   "etymology": "Englische Abkürzung: antidiuretic hormone",
+   "function": "Misst, wie konzentriert das Blut ist, und steuert, wie viel Wasser behalten wird.",
+   "images": [],
+   "en": "ADH system"
+  },
+  {
+   "id": "osmoreceptors",
+   "name": "Osmorezeptoren",
+   "parent": "adh_system",
+   "etymology": "Griechisch osmos 'stoßen' + lateinisch recipere 'empfangen'",
+   "function": "Fühler im Hypothalamus, die schon auf eine Änderung von nur 1 bis 2 Prozent reagieren.",
+   "images": [],
+   "en": "Osmoreceptors"
+  },
+  {
+   "id": "thirst",
+   "name": "Durst",
+   "parent": "adh_system",
+   "etymology": "Altenglisch thurst 'Durst'",
+   "function": "Drang zu trinken, der einsetzt, wenn das Blut zu konzentriert oder sein Volumen zu klein ist.",
+   "images": [],
+   "en": "Thirst"
+  },
+  {
+   "id": "hypothalamus_adh",
+   "name": "Nucleus supraopticus und paraventricularis",
+   "parent": "adh_system",
+   "etymology": "Lateinisch nucleus 'Kern'",
+   "function": "Nervenzellgruppen im Hypothalamus, die das wassersparende Hormon bilden.",
+   "images": [],
+   "en": "Supraoptic and paraventricular nuclei"
+  },
+  {
+   "id": "posterior_pituitary",
+   "name": "Hypophysenhinterlappen",
+   "parent": "adh_system",
+   "etymology": "Lateinisch pituita 'Schleim'",
+   "function": "Speichert das Hormon aus dem Hypothalamus und gibt es ans Blut ab.",
+   "images": [],
+   "en": "Posterior pituitary",
+   "synonyms": [
+    "Neurohypophyse"
+   ]
+  },
+  {
+   "id": "adh",
+   "name": "Antidiuretisches Hormon (Vasopressin)",
+   "parent": "adh_system",
+   "etymology": "Griechisch anti 'gegen' + diourein 'Harn lassen'",
+   "function": "Macht die Sammelrohre wasserdurchlässig und verengt in hoher Menge die Gefäße.",
+   "images": [],
+   "en": "Antidiuretic hormone (vasopressin)",
+   "synonyms": [
+    "ADH",
+    "Adiuretin"
+   ]
+  },
+  {
+   "id": "v2_receptor",
+   "name": "V2-Rezeptor",
+   "parent": "adh_system",
+   "etymology": "Lateinisch recipere 'empfangen'",
+   "function": "Andockstelle an den Hauptzellen der Sammelrohre, die ein cAMP-Signal startet.",
+   "images": [],
+   "en": "V2 receptor"
+  },
+  {
+   "id": "urine_states",
+   "name": "Zustände der Wasserausscheidung",
+   "parent": "water_balance",
+   "etymology": "Lateinisch status 'Zustand'",
+   "function": "Spannweite von Menge und Konzentration des Endharns.",
+   "images": [],
+   "en": "Water output states"
+  },
+  {
+   "id": "antidiuresis",
+   "name": "Antidiurese",
+   "parent": "urine_states",
+   "etymology": "Griechisch anti 'gegen' + diourein 'Harn lassen'",
+   "function": "Zustand des Wassersparens mit wenig dunklem Harn von bis zu etwa 1200 mosmol/kg.",
+   "images": [],
+   "en": "Antidiuresis"
+  },
+  {
+   "id": "water_diuresis",
+   "name": "Wasserdiurese",
+   "parent": "urine_states",
+   "etymology": "Griechisch dia 'durch' + ouron 'Harn'",
+   "function": "Große Mengen blassen Harns bis hinab zu etwa 50 mosmol/kg nach vielem Trinken.",
+   "images": [],
+   "en": "Water diuresis"
+  },
+  {
+   "id": "free_water_clearance",
+   "name": "Freiwasser-Clearance",
+   "parent": "urine_states",
+   "etymology": "Lateinisch clarus 'klar'",
+   "function": "Menge an reinem Wasser, die pro Minute entfernt oder eingespart wird.",
+   "images": [],
+   "en": "Free water clearance"
+  },
+  {
+   "id": "obligatory_urine_volume",
+   "name": "Obligatorische Harnmenge",
+   "parent": "urine_states",
+   "etymology": "Lateinisch obligare 'binden'",
+   "function": "Kleinste Tagesmenge, etwa 0,5 Liter, die zum Entfernen der festen Abfallstoffe nötig ist.",
+   "images": [],
+   "en": "Obligatory urine volume"
+  },
+  {
+   "id": "raas",
+   "name": "Renin-Angiotensin-Aldosteron-System",
+   "parent": "salt_pressure",
+   "etymology": "Abkürzung RAAS, aus den Namen der drei Hormone",
+   "function": "Hormonkette, die den Blutdruck hebt und Salz spart, wenn das Volumen sinkt.",
+   "images": [],
+   "en": "Renin-angiotensin-aldosterone system",
+   "synonyms": [
+    "RAAS"
+   ]
+  },
+  {
+   "id": "renin",
+   "name": "Renin",
+   "parent": "raas",
+   "etymology": "Lateinisch ren 'Niere'",
+   "function": "Enzym aus den Granulazellen, das die Kette startet; seine Freisetzung bestimmt das Tempo.",
+   "images": [],
+   "en": "Renin"
+  },
+  {
+   "id": "angiotensinogen",
+   "name": "Angiotensinogen",
+   "parent": "raas",
+   "etymology": "Griechisch angeion 'Gefäß' + lateinisch tensio 'Dehnung' + griechisch gennan 'erzeugen'",
+   "function": "Inaktives Eiweiß aus der Leber, von dem das erste kleine Hormon abgeschnitten wird.",
+   "images": [],
+   "en": "Angiotensinogen"
+  },
+  {
+   "id": "angiotensin_1",
+   "name": "Angiotensin I",
+   "parent": "raas",
+   "etymology": "Griechisch angeion 'Gefäß' + lateinisch tensio 'Dehnung'",
+   "function": "Kette aus zehn Aminosäuren, die selbst kaum wirkt.",
+   "images": [],
+   "en": "Angiotensin I"
+  },
+  {
+   "id": "ace",
+   "name": "Angiotensin-Konversionsenzym",
+   "parent": "raas",
+   "etymology": "Griechisch en 'in' + zyme 'Sauerteig'",
+   "function": "Sitzt an Gefäßwänden, vor allem in der Lunge, und schneidet zwei Aminosäuren ab; baut auch Bradykinin ab.",
+   "images": [],
+   "en": "Angiotensin-converting enzyme",
+   "synonyms": [
+    "ACE",
+    "Kininase II"
+   ]
+  },
+  {
+   "id": "angiotensin_2",
+   "name": "Angiotensin II",
+   "parent": "raas",
+   "etymology": "Griechisch angeion 'Gefäß' + lateinisch tensio 'Dehnung'",
+   "function": "Verengt Gefäße, vor allem die abführende Arteriole, und regt Aldosteron, ADH und Durst an.",
+   "images": [],
+   "en": "Angiotensin II"
+  },
+  {
+   "id": "at1_receptor_renal",
+   "name": "AT1-Rezeptor",
+   "parent": "raas",
+   "etymology": "Lateinisch recipere 'empfangen'",
+   "function": "Andockstelle für die verengenden und salzsparenden Wirkungen; wird von den Sartanen blockiert.",
+   "images": [],
+   "en": "AT1 receptor"
+  },
+  {
+   "id": "aldosterone",
+   "name": "Aldosteron",
+   "parent": "raas",
+   "etymology": "Von Aldehyd + griechisch stereos 'fest'",
+   "function": "Steroid aus der Nebennierenrinde, das die Sammelrohre Natrium aufnehmen und Kalium abgeben lässt.",
+   "images": [],
+   "en": "Aldosterone"
+  },
+  {
+   "id": "adrenal_glomerulosa",
+   "name": "Zona glomerulosa der Nebenniere",
+   "parent": "raas",
+   "etymology": "Griechisch zone 'Gürtel' + lateinisch glomerulus 'kleiner Ball'",
+   "function": "Äußerste Schicht der Nebennierenrinde, die das salzsparende Steroid bildet.",
+   "images": [],
+   "en": "Zona glomerulosa of the adrenal gland"
+  },
+  {
+   "id": "mineralocorticoid_receptor",
+   "name": "Mineralokortikoidrezeptor",
+   "parent": "raas",
+   "etymology": "Lateinisch minera 'Erz' + cortex 'Rinde'",
+   "function": "Rezeptor im Inneren der Sammelrohrzellen, der Gene für Pumpen und Kanäle einschaltet.",
+   "images": [],
+   "en": "Mineralocorticoid receptor"
+  },
+  {
+   "id": "natriuretic_system",
+   "name": "Natriuretische Peptide und Gegenregulation",
+   "parent": "salt_pressure",
+   "etymology": "Lateinisch natrium 'Natrium' + griechisch ouron 'Harn'",
+   "function": "Signale, die Salz loswerden, wenn das Volumen zu groß ist.",
+   "images": [],
+   "en": "Natriuretic peptides and counter-regulation"
+  },
+  {
+   "id": "anp",
+   "name": "Atriales natriuretisches Peptid",
+   "parent": "natriuretic_system",
+   "etymology": "Lateinisch atrium 'Halle' + natrium 'Natrium'",
+   "function": "Aus gedehnten Herzvorhöfen; steigert die Filtration, senkt Renin und Salzaufnahme.",
+   "images": [],
+   "en": "Atrial natriuretic peptide",
+   "synonyms": [
+    "ANP"
+   ]
+  },
+  {
+   "id": "bnp",
+   "name": "B-Typ natriuretisches Peptid",
+   "parent": "natriuretic_system",
+   "etymology": "Benannt nach dem Schweinehirn (englisch brain), in dem es zuerst gefunden wurde",
+   "function": "Aus überlasteten Herzkammern; sein Blutwert hilft, eine Herzschwäche zu erkennen.",
+   "images": [],
+   "en": "Brain natriuretic peptide",
+   "synonyms": [
+    "BNP"
+   ]
+  },
+  {
+   "id": "pressure_natriuresis",
+   "name": "Druckdiurese",
+   "parent": "natriuretic_system",
+   "etymology": "Lateinisch pressura 'Drücken' + natrium 'Natrium'",
+   "function": "Höherer arterieller Druck lässt direkt mehr Salz mit dem Harn abgehen; Grundlage der Langzeitregelung.",
+   "images": [],
+   "en": "Pressure natriuresis",
+   "synonyms": [
+    "Drucknatriurese"
+   ]
+  },
+  {
+   "id": "renin_triggers",
+   "name": "Auslöser der Reninfreisetzung",
+   "parent": "salt_pressure",
+   "etymology": "Niederländisch trekken 'ziehen'",
+   "function": "Drei Signale, die den Granulazellen melden, dass der Kreislauf Hilfe braucht.",
+   "images": [],
+   "en": "Triggers of renin release"
+  },
+  {
+   "id": "renal_baroreceptor",
+   "name": "Barorezeptor der Niere",
+   "parent": "renin_triggers",
+   "etymology": "Griechisch baros 'Gewicht' + lateinisch recipere 'empfangen'",
+   "function": "Wandspannung der zuführenden Arteriole; weniger Dehnung bedeutet mehr Enzym.",
+   "images": [],
+   "en": "Renal baroreceptor"
+  },
+  {
+   "id": "low_salt_signal",
+   "name": "Wenig Salz an der Macula densa",
+   "parent": "renin_triggers",
+   "etymology": "Altenglisch sealt 'Salz'",
+   "function": "Wenig Natriumchlorid am Ende des dicken Schenkels führt über Prostaglandin E2 zur Freisetzung.",
+   "images": [],
+   "en": "Low salt at the macula densa"
+  },
+  {
+   "id": "beta1_renal",
+   "name": "Beta-1-Rezeptoren der Granulazellen",
+   "parent": "renin_triggers",
+   "etymology": "Griechisch Beta, zweiter Buchstabe",
+   "function": "Andockstelle für Noradrenalin aus den sympathischen Nerven; Betablocker dämpfen sie.",
+   "images": [],
+   "en": "Beta-1 receptors of the granular cells"
+  },
+  {
+   "id": "volume_control",
+   "name": "Effektives Kreislaufvolumen",
+   "parent": "salt_pressure",
+   "etymology": "Lateinisch volumen 'rollen'",
+   "function": "Teil des Blutes, der die Arterien wirklich füllt; die Fühler verteidigen ihn vor allem anderen.",
+   "images": [],
+   "en": "Effective circulating volume"
+  },
+  {
+   "id": "blood_pressure_renal",
+   "name": "Arterieller Blutdruck",
+   "parent": "salt_pressure",
+   "etymology": "Griechisch arteria 'Luftröhre, Arterie'",
+   "function": "Treibt die Filtration an und hängt auf Dauer davon ab, wie viel Salz behalten wird.",
+   "images": [],
+   "en": "Arterial blood pressure"
+  },
+  {
+   "id": "bicarbonate_recovery",
+   "name": "Bikarbonatrückgewinnung",
+   "parent": "acid_base",
+   "etymology": "Lateinisch bi- 'zwei' + carbo 'Kohle'",
+   "function": "Rettet den gefilterten Puffer, etwa 80 Prozent davon im ersten Abschnitt des Kanälchens.",
+   "images": [],
+   "en": "Bicarbonate reabsorption"
+  },
+  {
+   "id": "carbonic_anhydrase_renal",
+   "name": "Carboanhydrase",
+   "parent": "bicarbonate_recovery",
+   "etymology": "Lateinisch carbo 'Kohle' + griechisch an- 'ohne' + hydor 'Wasser'",
+   "function": "Enzym, das Kohlendioxid und Wasser schnell in Säure und Bikarbonat umwandelt und zurück.",
+   "images": [],
+   "en": "Carbonic anhydrase"
+  },
+  {
+   "id": "nbce1",
+   "name": "NBCe1",
+   "parent": "bicarbonate_recovery",
+   "etymology": "Englische Abkürzung: sodium-bicarbonate cotransporter, electrogenic",
+   "function": "Bringt den geretteten Puffer zusammen mit Natrium aus der Zelle zur Blutseite.",
+   "images": [],
+   "en": "NBCe1"
+  },
+  {
+   "id": "acid_excretion",
+   "name": "Säureausscheidung",
+   "parent": "acid_base",
+   "etymology": "Lateinisch acidus 'sauer'",
+   "function": "Entfernt die 50 bis 80 mmol fixer Säure, die der Stoffwechsel täglich bildet.",
+   "images": [],
+   "en": "Acid excretion"
+  },
+  {
+   "id": "h_atpase",
+   "name": "Protonenpumpe des Sammelrohrs",
+   "parent": "acid_excretion",
+   "etymology": "Griechisch protos 'erster'",
+   "function": "Schiebt Wasserstoffionen in den Harn und kann dessen pH-Wert bis auf etwa 4,5 senken.",
+   "images": [],
+   "en": "Proton pump of the collecting duct"
+  },
+  {
+   "id": "titratable_acid",
+   "name": "Titrierbare Säure",
+   "parent": "acid_excretion",
+   "etymology": "Französisch titre 'Feingehalt einer Legierung'",
+   "function": "Wasserstoffionen, die vor allem an Phosphat gebunden sind, etwa ein Drittel der Tageslast.",
+   "images": [],
+   "en": "Titratable acid"
+  },
+  {
+   "id": "ammoniagenesis",
+   "name": "Ammoniakbildung",
+   "parent": "acid_excretion",
+   "etymology": "Griechisch ammoniakon 'Salz des Ammon' + genesis 'Ursprung'",
+   "function": "Bildung von Ammonium aus Glutamin; der wichtigste Weg, bei langer Säurelast die Ausscheidung zu steigern.",
+   "images": [],
+   "en": "Ammoniagenesis",
+   "synonyms": [
+    "Ammoniagenese"
+   ]
+  },
+  {
+   "id": "ammonium",
+   "name": "Ammonium",
+   "parent": "acid_excretion",
+   "etymology": "Griechisch ammoniakon 'Salz des Ammon'",
+   "function": "Form, in der die meiste Säure den Körper verlässt.",
+   "images": [],
+   "en": "Ammonium"
+  },
+  {
+   "id": "acid_base_values",
+   "name": "Werte des Säure-Basen-Zustands",
+   "parent": "acid_base",
+   "etymology": "Lateinisch valere 'wert sein'",
+   "function": "Zahlen einer Blutgasanalyse, die zeigen, was aus dem Gleichgewicht ist.",
+   "images": [],
+   "en": "Values of the acid-base state"
+  },
+  {
+   "id": "blood_ph",
+   "name": "Blut-pH",
+   "parent": "acid_base_values",
+   "etymology": "Von lateinisch pondus oder potentia hydrogenii 'Gewicht oder Kraft des Wasserstoffs'",
+   "function": "Wird zwischen 7,35 und 7,45 gehalten; darunter liegt die Azidose, darüber die Alkalose.",
+   "images": [],
+   "en": "Blood pH"
+  },
+  {
+   "id": "plasma_bicarbonate",
+   "name": "Plasmabikarbonat",
+   "parent": "acid_base_values",
+   "etymology": "Lateinisch bi- 'zwei' + carbo 'Kohle'",
+   "function": "Etwa 24 mmol/l; der Teil des Puffers, den dieses Organ steuert.",
+   "images": [],
+   "en": "Plasma bicarbonate"
+  },
+  {
+   "id": "anion_gap",
+   "name": "Anionenlücke",
+   "parent": "acid_base_values",
+   "etymology": "Griechisch anion 'Hinaufgehen'",
+   "function": "Nicht gemessene negative Ionen; ein hoher Wert weist auf zusätzliche Säuren wie Laktat oder Ketone hin.",
+   "images": [],
+   "en": "Anion gap"
+  },
+  {
+   "id": "acid_base_disturbances",
+   "name": "Störungen des Säure-Basen-Haushalts",
+   "parent": "acid_base",
+   "etymology": "Lateinisch disturbare 'in Unordnung bringen'",
+   "function": "Verschiebungen des pH-Werts durch Stoffwechsel oder Atmung.",
+   "images": [],
+   "en": "Acid-base disturbances"
+  },
+  {
+   "id": "metabolic_acidosis",
+   "name": "Metabolische Azidose",
+   "parent": "acid_base_disturbances",
+   "etymology": "Griechisch metabole 'Wechsel' + lateinisch acidus 'sauer'",
+   "function": "Zu viel Säure oder Verlust von Bikarbonat; die Atmung wird zum Ausgleich tiefer.",
+   "images": [],
+   "en": "Metabolic acidosis"
+  },
+  {
+   "id": "metabolic_alkalosis",
+   "name": "Metabolische Alkalose",
+   "parent": "acid_base_disturbances",
+   "etymology": "Griechisch metabole 'Wechsel' + arabisch al-qali 'Pflanzenasche'",
+   "function": "Zu viel Bikarbonat, zum Beispiel nach Erbrechen oder starken Wassertabletten.",
+   "images": [],
+   "en": "Metabolic alkalosis"
+  },
+  {
+   "id": "renal_compensation",
+   "name": "Renale Kompensation",
+   "parent": "acid_base_disturbances",
+   "etymology": "Lateinisch compensare 'aufwiegen'",
+   "function": "Langsame Antwort auf ein Atemproblem; sie braucht zwei bis fünf Tage für die volle Wirkung.",
+   "images": [],
+   "en": "Renal compensation"
+  },
+  {
+   "id": "erythropoietin",
+   "name": "Erythropoetin",
+   "parent": "endocrine_metabolic",
+   "etymology": "Griechisch erythros 'rot' + poiein 'machen'",
+   "function": "Hormon, das bei Sauerstoffmangel freigesetzt wird; lässt das Knochenmark mehr rote Blutzellen bilden.",
+   "images": [],
+   "en": "Erythropoietin",
+   "synonyms": [
+    "EPO"
+   ]
+  },
+  {
+   "id": "epo_cells",
+   "name": "Sauerstoffmessende Fibroblasten",
+   "parent": "endocrine_metabolic",
+   "etymology": "Lateinisch fibra 'Faser' + griechisch blastos 'Keim'",
+   "function": "Zellen zwischen den Rindenkanälchen, die das Hormon für die Blutbildung herstellen.",
+   "images": [],
+   "en": "Oxygen-sensing fibroblasts"
+  },
+  {
+   "id": "hif_renal",
+   "name": "Hypoxie-induzierter Faktor",
+   "parent": "endocrine_metabolic",
+   "etymology": "Griechisch hypo 'unter' + oxys 'scharf' (Sauerstoff)",
+   "function": "Schalterprotein, das nur bei wenig Sauerstoff stabil ist und dann Gene einschaltet.",
+   "images": [],
+   "en": "Hypoxia-inducible factor",
+   "synonyms": [
+    "HIF"
+   ]
+  },
+  {
+   "id": "red_bone_marrow",
+   "name": "Rotes Knochenmark",
+   "parent": "endocrine_metabolic",
+   "etymology": "Altenglisch mearg 'Mark'",
+   "function": "Gewebe, das die Blutzellen bildet und binnen weniger Tage auf das Hormon antwortet.",
+   "images": [],
+   "en": "Red bone marrow"
+  },
+  {
+   "id": "vitamin_d_activation",
+   "name": "Aktivierung von Vitamin D",
+   "parent": "endocrine_metabolic",
+   "etymology": "Lateinisch vita 'Leben' + Amin",
+   "function": "Letzter Schritt im ersten Tubulusabschnitt, der die Speicherform in das aktive Hormon umwandelt.",
+   "images": [],
+   "en": "Activation of vitamin D"
+  },
+  {
+   "id": "alpha1_hydroxylase",
+   "name": "1-alpha-Hydroxylase",
+   "parent": "vitamin_d_activation",
+   "etymology": "Griechisch hydor 'Wasser' + oxys 'scharf'",
+   "function": "Enzym, das die letzte Hydroxylgruppe anfügt; PTH regt es an, FGF23 bremst es.",
+   "images": [],
+   "en": "1-alpha-hydroxylase"
+  },
+  {
+   "id": "calcitriol",
+   "name": "Calcitriol",
+   "parent": "vitamin_d_activation",
+   "etymology": "Lateinisch calx 'Kalk' + -triol 'drei OH-Gruppen'",
+   "function": "Aktive Form, die die Aufnahme von Kalzium und Phosphat aus dem Darm steigert.",
+   "images": [],
+   "en": "Calcitriol",
+   "synonyms": [
+    "1,25-Dihydroxyvitamin D"
+   ]
+  },
+  {
+   "id": "pth_renal",
+   "name": "Parathormon",
+   "parent": "endocrine_metabolic",
+   "etymology": "Griechisch para 'neben' + thyreos 'Schild'",
+   "function": "Hebt das Blutkalzium: spart Kalzium, entfernt Phosphat und regt Vitamin D an.",
+   "images": [],
+   "en": "Parathyroid hormone",
+   "synonyms": [
+    "PTH",
+    "Nebenschilddrüsenhormon"
+   ]
+  },
+  {
+   "id": "fgf23",
+   "name": "FGF23",
+   "parent": "endocrine_metabolic",
+   "etymology": "Englische Abkürzung: fibroblast growth factor 23",
+   "function": "Knochenhormon, das die Kanälchen Phosphat abgeben lässt; steigt bei Nierenschwäche früh an.",
+   "images": [],
+   "en": "FGF23"
+  },
+  {
+   "id": "renal_gluconeogenesis",
+   "name": "Glukoneogenese der Niere",
+   "parent": "endocrine_metabolic",
+   "etymology": "Griechisch gleukos 'süßer Wein' + neos 'neu' + genesis 'Ursprung'",
+   "function": "Bildet neuen Zucker aus Glutamin und Laktat, bei langem Fasten bis zu 40 Prozent der Gesamtmenge.",
+   "images": [],
+   "en": "Renal gluconeogenesis"
+  },
+  {
+   "id": "renal_hormone_breakdown",
+   "name": "Hormonabbau in der Niere",
+   "parent": "endocrine_metabolic",
+   "etymology": "Altenglisch brecan 'brechen'",
+   "function": "Kleine Eiweiße wie Insulin werden gefiltert und gespalten; bei Nierenversagen wirken sie länger.",
+   "images": [],
+   "en": "Breakdown of hormones"
+  },
+  {
+   "id": "final_urine",
+   "name": "Endharn",
+   "parent": "urine_topic",
+   "etymology": "Lateinisch finalis 'letzter'",
+   "function": "Etwa 1 bis 2 Liter am Tag aus Wasser mit Harnstoff, Salzen, Kreatinin und Farbstoffen.",
+   "images": [],
+   "en": "Final urine"
+  },
+  {
+   "id": "urine_components",
+   "name": "Bestandteile des Harns",
+   "parent": "urine_topic",
+   "etymology": "Lateinisch componere 'zusammensetzen'",
+   "function": "Normale Inhaltsstoffe und solche, die auf ein Problem hinweisen.",
+   "images": [],
+   "en": "Components of urine"
+  },
+  {
+   "id": "urea",
+   "name": "Harnstoff",
+   "parent": "urine_components",
+   "etymology": "Griechisch ouron 'Harn'",
+   "function": "Harmlose Transportform des Stickstoffs aus Eiweiß, in der Leber gebildet; etwa 20 bis 30 g am Tag.",
+   "images": [],
+   "en": "Urea"
+  },
+  {
+   "id": "creatinine",
+   "name": "Kreatinin",
+   "parent": "urine_components",
+   "etymology": "Griechisch kreas 'Fleisch'",
+   "function": "Abbauprodukt des Muskels, das gleichmäßig entsteht und kaum zurückgeholt wird.",
+   "images": [],
+   "en": "Creatinine"
+  },
+  {
+   "id": "uric_acid",
+   "name": "Harnsäure",
+   "parent": "urine_components",
+   "etymology": "Griechisch ouron 'Harn' + lateinisch acidus 'sauer'",
+   "function": "Schlecht lösliches Endprodukt der Purine, das in saurem Harn Kristalle bilden kann.",
+   "images": [],
+   "en": "Uric acid"
+  },
+  {
+   "id": "urobilin",
+   "name": "Urobilin",
+   "parent": "urine_components",
+   "etymology": "Griechisch ouron 'Harn' + lateinisch bilis 'Galle'",
+   "function": "Gelber Farbstoff, der aus dem Abbau von Hämoglobin stammt.",
+   "images": [],
+   "en": "Urobilin"
+  },
+  {
+   "id": "urine_volume_changes",
+   "name": "Veränderte Harnmengen",
+   "parent": "urine_topic",
+   "etymology": "Lateinisch volumen 'rollen'",
+   "function": "Begriffe für zu viel, zu wenig und nächtliche Ausscheidung.",
+   "images": [],
+   "en": "Changes in urine volume"
+  },
+  {
+   "id": "polyuria",
+   "name": "Polyurie",
+   "parent": "urine_volume_changes",
+   "etymology": "Griechisch polys 'viel' + ouron 'Harn'",
+   "function": "Mehr als etwa 3 Liter am Tag, zum Beispiel bei Diabetes.",
+   "images": [],
+   "en": "Polyuria"
+  },
+  {
+   "id": "oliguria",
+   "name": "Oligurie",
+   "parent": "urine_volume_changes",
+   "etymology": "Griechisch oligos 'klein' + ouron 'Harn'",
+   "function": "Weniger als etwa 400 bis 500 ml am Tag; ein Warnzeichen bei Schwerkranken.",
+   "images": [],
+   "en": "Oliguria"
+  },
+  {
+   "id": "anuria",
+   "name": "Anurie",
+   "parent": "urine_volume_changes",
+   "etymology": "Griechisch an- 'ohne' + ouron 'Harn'",
+   "function": "Weniger als 100 ml am Tag; bedeutet Schock, völligen Verschluss oder Organversagen.",
+   "images": [],
+   "en": "Anuria"
+  },
+  {
+   "id": "nocturia",
+   "name": "Nykturie",
+   "parent": "urine_volume_changes",
+   "etymology": "Lateinisch nox 'Nacht' + griechisch ouron 'Harn'",
+   "function": "Nächtliches Aufwachen zum Wasserlassen; häufig bei Herzschwäche und großer Prostata.",
+   "images": [],
+   "en": "Nocturia"
+  },
+  {
+   "id": "urine_findings",
+   "name": "Auffällige Harnbefunde",
+   "parent": "urine_topic",
+   "etymology": "Altenglisch findan 'finden'",
+   "function": "Zeichen, die man mit Teststreifen oder Mikroskop findet.",
+   "images": [],
+   "en": "Abnormal urine findings"
+  },
+  {
+   "id": "proteinuria",
+   "name": "Proteinurie",
+   "parent": "urine_findings",
+   "etymology": "Griechisch protos 'erster' + ouron 'Harn'",
+   "function": "Mehr als 150 mg Eiweiß am Tag; das Sieb oder die Kanälchen sind geschädigt.",
+   "images": [],
+   "en": "Proteinuria"
+  },
+  {
+   "id": "albuminuria",
+   "name": "Albuminurie",
+   "parent": "urine_findings",
+   "etymology": "Lateinisch albumen 'Eiweiß' + griechisch ouron 'Harn'",
+   "function": "Frühestes Zeichen eines Filterschadens bei Diabetes und Bluthochdruck.",
+   "images": [],
+   "en": "Albuminuria"
+  },
+  {
+   "id": "haematuria",
+   "name": "Hämaturie",
+   "parent": "urine_findings",
+   "etymology": "Griechisch haima 'Blut' + ouron 'Harn'",
+   "function": "Rote Blutzellen im Harn; ohne Schmerzen muss bei Älteren ein Tumor ausgeschlossen werden.",
+   "images": [],
+   "en": "Haematuria",
+   "synonyms": [
+    "Blut im Urin"
+   ]
+  },
+  {
+   "id": "glucosuria",
+   "name": "Glukosurie",
+   "parent": "urine_findings",
+   "etymology": "Griechisch gleukos 'süßer Wein' + ouron 'Harn'",
+   "function": "Zucker im Harn, weil der Blutwert zu hoch ist oder die Transporter blockiert sind.",
+   "images": [],
+   "en": "Glucosuria"
+  },
+  {
+   "id": "urinary_casts",
+   "name": "Harnzylinder",
+   "parent": "urine_findings",
+   "etymology": "Altnordisch kasta 'werfen' (in eine Form)",
+   "function": "Zylinderförmige Abdrücke der Kanälchen; solche mit roten Zellen beweisen eine Erkrankung des Filters.",
+   "images": [],
+   "en": "Urinary casts"
+  },
+  {
+   "id": "leukocyturia",
+   "name": "Leukozyturie",
+   "parent": "urine_findings",
+   "etymology": "Griechisch leukos 'weiß' + kytos 'hohles Gefäß' + ouron 'Harn'",
+   "function": "Weiße Blutzellen im Harn, meist durch eine Infektion.",
+   "images": [],
+   "en": "Leukocyturia",
+   "synonyms": [
+    "Pyurie"
+   ]
+  },
+  {
+   "id": "kidney_tests",
+   "name": "Nierenfunktionstests",
+   "parent": "urine_topic",
+   "etymology": "Lateinisch testum 'irdener Topf'",
+   "function": "Werte und Bilder, mit denen man beurteilt, wie gut das Organ arbeitet.",
+   "images": [],
+   "en": "Kidney function tests"
+  },
+  {
+   "id": "clearance",
+   "name": "Clearance",
+   "parent": "kidney_tests",
+   "etymology": "Lateinisch clarus 'klar'",
+   "function": "Plasmamenge, die pro Minute vollständig von einem Stoff befreit wird.",
+   "images": [],
+   "en": "Clearance"
+  },
+  {
+   "id": "inulin_clearance",
+   "name": "Inulin-Clearance",
+   "parent": "kidney_tests",
+   "etymology": "Lateinisch inula 'Alant' (Pflanze)",
+   "function": "Genaues Maß der Filtration, denn dieser Zucker wird nur gefiltert, nie zurückgeholt oder hinzugefügt.",
+   "images": [],
+   "en": "Inulin clearance"
+  },
+  {
+   "id": "pah_clearance",
+   "name": "PAH-Clearance",
+   "parent": "kidney_tests",
+   "etymology": "Englische Abkürzung: para-aminohippuric acid",
+   "function": "Misst den Plasmafluss, denn dieser Stoff wird bei einem Durchgang fast ganz entfernt.",
+   "images": [],
+   "en": "PAH clearance"
+  },
+  {
+   "id": "egfr",
+   "name": "Geschätzte GFR",
+   "parent": "kidney_tests",
+   "etymology": "Lateinisch aestimare 'schätzen'",
+   "function": "Aus Kreatinin, Alter und Geschlecht berechnete Filtration; normal über 90 ml/min.",
+   "images": [],
+   "en": "Estimated GFR",
+   "synonyms": [
+    "eGFR"
+   ]
+  },
+  {
+   "id": "cystatin_c",
+   "name": "Cystatin C",
+   "parent": "kidney_tests",
+   "etymology": "Griechisch kystis 'Blase' + statos 'stehend'",
+   "function": "Kleines Eiweiß aus allen Körperzellen; ein Blutwert, der nicht von der Muskelmasse abhängt.",
+   "images": [],
+   "en": "Cystatin C"
+  },
+  {
+   "id": "renal_ultrasound",
+   "name": "Nierenultraschall",
+   "parent": "kidney_tests",
+   "etymology": "Lateinisch ultra 'jenseits' + sonus 'Klang'",
+   "function": "Schmerzlose Bildgebung, die Größe, Stau, Zysten und Steine zeigt.",
+   "images": [],
+   "en": "Renal ultrasound"
+  },
+  {
+   "id": "renal_biopsy",
+   "name": "Nierenbiopsie",
+   "parent": "kidney_tests",
+   "etymology": "Griechisch bios 'Leben' + opsis 'Sehen'",
+   "function": "Kleine Gewebeprobe, mit einer Nadel entnommen, um eine Filterkrankheit zu benennen.",
+   "images": [],
+   "en": "Renal biopsy"
+  },
+  {
+   "id": "bladder_filling",
+   "name": "Speicherphase",
+   "parent": "micturition",
+   "etymology": "Altfranzösisch estorer 'einlegen'",
+   "function": "Der Speicher füllt sich bei niedrigem Druck, während die Wand entspannt und der Ausgang geschlossen bleibt.",
+   "images": [],
+   "en": "Storage phase"
+  },
+  {
+   "id": "bladder_emptying",
+   "name": "Entleerungsphase",
+   "parent": "micturition",
+   "etymology": "Altfranzösisch voide 'leer'",
+   "function": "Die Wand zieht sich zusammen und der Ausgang öffnet sich abgestimmt, bis fast nichts übrig ist.",
+   "images": [],
+   "en": "Voiding phase"
+  },
+  {
+   "id": "micturition_reflex",
+   "name": "Miktionsreflex",
+   "parent": "micturition",
+   "etymology": "Lateinisch reflectere 'zurückbiegen'",
+   "function": "Schleife von der gedehnten Wand über Sakralmark und Hirnstamm; bei Babys läuft sie ohne Kontrolle ab.",
+   "images": [],
+   "en": "Micturition reflex"
+  },
+  {
+   "id": "bladder_stretch_receptors",
+   "name": "Dehnungsrezeptoren der Harnblase",
+   "parent": "micturition",
+   "etymology": "Lateinisch recipere 'empfangen'",
+   "function": "Fühler in der Wand; der erste Drang wird bei etwa 150 bis 250 ml gespürt.",
+   "images": [],
+   "en": "Stretch receptors of the bladder"
+  },
+  {
+   "id": "bladder_nerves",
+   "name": "Nerven der Harnblase",
+   "parent": "micturition",
+   "etymology": "Lateinisch nervus 'Sehne, Nerv'",
+   "function": "Drei Nervengruppen, die sich die Arbeit zwischen Halten und Entleeren teilen.",
+   "images": [],
+   "en": "Nerves of the bladder"
+  },
+  {
+   "id": "pelvic_splanchnic",
+   "name": "Nervi splanchnici pelvici",
+   "parent": "bladder_nerves",
+   "etymology": "Griechisch splanchna 'Eingeweide'",
+   "function": "Parasympathische Fasern aus S2 bis S4, die die Wand zusammenziehen lassen.",
+   "images": [],
+   "en": "Pelvic splanchnic nerves",
+   "synonyms": [
+    "Beckeneingeweidenerven"
+   ]
+  },
+  {
+   "id": "hypogastric_nerve",
+   "name": "Nervus hypogastricus",
+   "parent": "bladder_nerves",
+   "etymology": "Griechisch hypo 'unter' + gaster 'Bauch'",
+   "function": "Sympathische Fasern aus T11 bis L2, die die Wand entspannen und den Hals schließen.",
+   "images": [],
+   "en": "Hypogastric nerve"
+  },
+  {
+   "id": "pudendal_nerve",
+   "name": "Nervus pudendus",
+   "parent": "bladder_nerves",
+   "etymology": "Lateinisch pudendus 'sich schämen'",
+   "function": "Somatischer Nerv aus S2 bis S4 für den willkürlichen Schließmuskel.",
+   "images": [],
+   "en": "Pudendal nerve",
+   "synonyms": [
+    "Schamnerv"
+   ]
+  },
+  {
+   "id": "bladder_centres",
+   "name": "Steuerzentren der Blasenentleerung",
+   "parent": "micturition",
+   "etymology": "Griechisch kentron 'Stachel, Mittelpunkt'",
+   "function": "Ebenen des Nervensystems, die die Entleerung zurückhalten oder erlauben.",
+   "images": [],
+   "en": "Control centres of voiding"
+  },
+  {
+   "id": "sacral_micturition_centre",
+   "name": "Sakrales Miktionszentrum",
+   "parent": "bladder_centres",
+   "etymology": "Lateinisch os sacrum 'heiliger Knochen'",
+   "function": "Zellen in S2 bis S4; ist das Rückenmark darüber durchtrennt, arbeiten sie allein als Reflexblase.",
+   "images": [],
+   "en": "Sacral micturition centre"
+  },
+  {
+   "id": "pontine_micturition_centre",
+   "name": "Pontines Miktionszentrum",
+   "parent": "bladder_centres",
+   "etymology": "Lateinisch pons 'Brücke'",
+   "function": "Schalter im Hirnstamm, der die Schließmuskeln genau dann entspannt, wenn sich die Wand zusammenzieht.",
+   "images": [],
+   "en": "Pontine micturition centre",
+   "synonyms": [
+    "Barrington-Kern"
+   ]
+  },
+  {
+   "id": "frontal_bladder_control",
+   "name": "Blasenkontrolle im Stirnhirn",
+   "parent": "bladder_centres",
+   "etymology": "Lateinisch frons 'Stirn'",
+   "function": "Teil des Stirnlappens, der den Drang aufschiebt; Kinder erwerben sie mit etwa zwei bis vier Jahren.",
+   "images": [],
+   "en": "Frontal bladder control"
+  },
+  {
+   "id": "bladder_receptors",
+   "name": "Rezeptoren der Harnblase",
+   "parent": "micturition",
+   "etymology": "Lateinisch recipere 'empfangen'",
+   "function": "Andockstellen, an denen Nerven und Medikamente wirken.",
+   "images": [],
+   "en": "Receptors of the bladder"
+  },
+  {
+   "id": "m3_bladder",
+   "name": "M3-Rezeptor des Detrusors",
+   "parent": "bladder_receptors",
+   "etymology": "Von Muscarin, lateinisch musca 'Fliege' (Fliegenpilz)",
+   "function": "Bindet Acetylcholin und zieht die Wand zusammen; wird von Mitteln gegen eine überaktive Blase blockiert.",
+   "images": [],
+   "en": "M3 receptor of the detrusor"
+  },
+  {
+   "id": "beta3_bladder",
+   "name": "Beta-3-Rezeptor des Detrusors",
+   "parent": "bladder_receptors",
+   "etymology": "Griechisch Beta, zweiter Buchstabe",
+   "function": "Bindet Noradrenalin und entspannt die Wand beim Füllen.",
+   "images": [],
+   "en": "Beta-3 receptor of the detrusor"
+  },
+  {
+   "id": "alpha1_bladder",
+   "name": "Alpha-1-Rezeptor des Blasenhalses",
+   "parent": "bladder_receptors",
+   "etymology": "Griechisch Alpha, erster Buchstabe",
+   "function": "Spannt den Ausgang an; seine Blocker erleichtern das Wasserlassen bei großer Prostata.",
+   "images": [],
+   "en": "Alpha-1 receptor of the bladder neck"
+  },
+  {
+   "id": "nephrogenic_cord",
+   "name": "Nephrogener Strang",
+   "parent": "urinary_development",
+   "etymology": "Griechisch nephros 'Niere' + genes 'geboren aus'",
+   "function": "Leiste aus intermediärem Mesoderm entlang des Embryos, aus der nacheinander drei Organanlagen entstehen.",
+   "images": [],
+   "en": "Nephrogenic cord"
+  },
+  {
+   "id": "pronephros",
+   "name": "Vorniere",
+   "parent": "nephrogenic_cord",
+   "etymology": "Griechisch pro 'vor' + nephros 'Niere'",
+   "function": "Erste Anlage im Halsbereich in Woche 4; sie arbeitet beim Menschen nie und verschwindet.",
+   "images": [],
+   "en": "Pronephros",
+   "synonyms": [
+    "Pronephros"
+   ]
+  },
+  {
+   "id": "mesonephros",
+   "name": "Urniere",
+   "parent": "nephrogenic_cord",
+   "etymology": "Griechisch mesos 'mittlerer' + nephros 'Niere'",
+   "function": "Zweite Anlage, die einige Wochen arbeitet; ihr Gang wird Teil der männlichen Geschlechtswege.",
+   "images": [],
+   "en": "Mesonephros",
+   "synonyms": [
+    "Mesonephros"
+   ]
+  },
+  {
+   "id": "metanephros",
+   "name": "Nachniere",
+   "parent": "nephrogenic_cord",
+   "etymology": "Griechisch meta 'nach' + nephros 'Niere'",
+   "function": "Dritte Anlage ab Woche 5, die ein Leben lang bleibt.",
+   "images": [],
+   "en": "Metanephros",
+   "synonyms": [
+    "Metanephros"
+   ]
+  },
+  {
+   "id": "ureteric_bud",
+   "name": "Ureterknospe",
+   "parent": "urinary_development",
+   "etymology": "Mittelenglisch budde 'Knospe'",
+   "function": "Auswuchs des Urnierengangs, der Harnleiter, Becken, Kelche und Sammelrohre bildet.",
+   "images": [],
+   "en": "Ureteric bud"
+  },
+  {
+   "id": "metanephric_blastema",
+   "name": "Metanephrogenes Mesenchym",
+   "parent": "urinary_development",
+   "etymology": "Griechisch mesos 'mittlerer' + enchyma 'Aufguss'",
+   "function": "Gewebekappe, die alle Teile vom Filter bis zum distalen Tubulus bildet.",
+   "images": [],
+   "en": "Metanephric mesenchyme",
+   "synonyms": [
+    "metanephrogenes Blastem"
+   ]
+  },
+  {
+   "id": "kidney_ascent",
+   "name": "Aufstieg der Nieren",
+   "parent": "urinary_development",
+   "etymology": "Lateinisch ascendere 'hinaufklettern'",
+   "function": "Aufsteigen vom Becken in die obere Lendengegend zwischen Woche 6 und 9.",
+   "images": [],
+   "en": "Ascent of the kidneys"
+  },
+  {
+   "id": "urogenital_sinus",
+   "name": "Sinus urogenitalis",
+   "parent": "urinary_development",
+   "etymology": "Griechisch ouron 'Harn' + lateinisch genitalis 'der Geburt'",
+   "function": "Vorderer Teil der Kloake, der zur Harnblase und zum größten Teil der Harnröhre wird.",
+   "images": [],
+   "en": "Urogenital sinus"
+  },
+  {
+   "id": "urachus",
+   "name": "Urachus",
+   "parent": "urinary_development",
+   "etymology": "Griechisch ourachos, von ouron 'Harn'",
+   "function": "Gang von der Blase zum Nabel, der sich vor der Geburt zu einem Bindegewebsstrang schließt.",
+   "images": [],
+   "en": "Urachus"
+  },
+  {
+   "id": "congenital_kidney_anomalies",
+   "name": "Angeborene Fehlbildungen der Niere",
+   "parent": "urinary_development",
+   "etymology": "Lateinisch congenitus 'angeboren'",
+   "function": "Fehler beim Anlegen, Aufsteigen oder Abfluss der Organe.",
+   "images": [],
+   "en": "Congenital anomalies"
+  },
+  {
+   "id": "horseshoe_kidney",
+   "name": "Hufeisenniere",
+   "parent": "congenital_kidney_anomalies",
+   "etymology": "Nach der Form benannt",
+   "function": "Die unteren Enden sind verwachsen und bleiben an der Arteria mesenterica inferior hängen; oft ohne Beschwerden.",
+   "images": [],
+   "en": "Horseshoe kidney"
+  },
+  {
+   "id": "renal_agenesis",
+   "name": "Nierenagenesie",
+   "parent": "congenital_kidney_anomalies",
+   "etymology": "Griechisch a 'ohne' + genesis 'Ursprung'",
+   "function": "Ein oder beide Organe fehlen; mit nur einem ist ein normales Leben möglich.",
+   "images": [],
+   "en": "Renal agenesis"
+  },
+  {
+   "id": "duplex_ureter",
+   "name": "Doppelter Harnleiter",
+   "parent": "congenital_kidney_anomalies",
+   "etymology": "Lateinisch duplex 'doppelt'",
+   "function": "Zwei Abflussrohre auf einer Seite, weil sich die Knospe früh teilte oder doppelt entstand.",
+   "images": [],
+   "en": "Duplex ureter",
+   "synonyms": [
+    "Ureter duplex"
+   ]
+  },
+  {
+   "id": "kidney_failure",
+   "name": "Verlust der Nierenfunktion",
+   "parent": "urinary_disorders",
+   "etymology": "Altenglisch los 'Verlust'",
+   "function": "Plötzliches oder langsames Versagen der Blutreinigung.",
+   "images": [],
+   "en": "Loss of kidney function"
+  },
+  {
+   "id": "acute_kidney_injury",
+   "name": "Akute Nierenschädigung",
+   "parent": "kidney_failure",
+   "etymology": "Lateinisch acutus 'scharf'",
+   "function": "Die Funktion fällt innerhalb von Stunden bis Tagen ab; oft umkehrbar, wenn die Ursache beseitigt wird.",
+   "images": [],
+   "en": "Acute kidney injury",
+   "synonyms": [
+    "akutes Nierenversagen",
+    "AKI"
+   ]
+  },
+  {
+   "id": "prerenal_injury",
+   "name": "Prärenale Ursache",
+   "parent": "acute_kidney_injury",
+   "etymology": "Lateinisch prae 'vor' + ren 'Niere'",
+   "function": "Es kommt zu wenig Blut an, zum Beispiel bei Austrocknung, Blutung oder Herzschwäche.",
+   "images": [],
+   "en": "Prerenal cause",
+   "synonyms": [
+    "prärenales Nierenversagen"
+   ]
+  },
+  {
+   "id": "intrarenal_injury",
+   "name": "Intrarenale Ursache",
+   "parent": "acute_kidney_injury",
+   "etymology": "Lateinisch intra 'innerhalb' + ren 'Niere'",
+   "function": "Schaden an Kanälchen, Filtern oder Gewebe; am häufigsten sterbende Tubuluszellen nach Schock oder Giften.",
+   "images": [],
+   "en": "Intrarenal cause"
+  },
+  {
+   "id": "postrenal_injury",
+   "name": "Postrenale Ursache",
+   "parent": "acute_kidney_injury",
+   "etymology": "Lateinisch post 'nach' + ren 'Niere'",
+   "function": "Blockierter Abfluss auf beiden Seiten, zum Beispiel durch eine große Prostata.",
+   "images": [],
+   "en": "Postrenal cause",
+   "synonyms": [
+    "postrenales Nierenversagen"
+   ]
+  },
+  {
+   "id": "chronic_kidney_disease",
+   "name": "Chronische Nierenkrankheit",
+   "parent": "kidney_failure",
+   "etymology": "Griechisch chronos 'Zeit'",
+   "function": "Dauerhafter Verlust über mehr als drei Monate, nach der Filtrationsrate in fünf Stadien eingeteilt.",
+   "images": [],
+   "en": "Chronic kidney disease",
+   "synonyms": [
+    "chronische Niereninsuffizienz",
+    "CKD"
+   ]
+  },
+  {
+   "id": "uraemia",
+   "name": "Urämie",
+   "parent": "kidney_failure",
+   "etymology": "Griechisch ouron 'Harn' + haima 'Blut'",
+   "function": "Vergiftung durch zurückgehaltene Abfallstoffe mit Juckreiz, Übelkeit, Müdigkeit und entzündetem Herzbeutel.",
+   "images": [],
+   "en": "Uraemia",
+   "synonyms": [
+    "Harnvergiftung"
+   ]
+  },
+  {
+   "id": "renal_anaemia",
+   "name": "Renale Anämie",
+   "parent": "kidney_failure",
+   "etymology": "Griechisch an- 'ohne' + haima 'Blut'",
+   "function": "Zu wenige rote Zellen, weil das Hormon für die Blutbildung fehlt.",
+   "images": [],
+   "en": "Renal anaemia"
+  },
+  {
+   "id": "ckd_mbd",
+   "name": "Renale Knochenerkrankung",
+   "parent": "kidney_failure",
+   "etymology": "Altenglisch ban 'Knochen'",
+   "function": "Wenig aktives Vitamin D und viel Phosphat steigern das Parathormon und schwächen das Skelett.",
+   "images": [],
+   "en": "Renal bone disease",
+   "synonyms": [
+    "renale Osteodystrophie"
+   ]
+  },
+  {
+   "id": "hyperkalaemia",
+   "name": "Hyperkaliämie",
+   "parent": "kidney_failure",
+   "etymology": "Griechisch hyper 'über' + lateinisch kalium 'Kalium'",
+   "function": "Zu viel Kalium im Blut; kann das Herz zum Stillstand bringen.",
+   "images": [],
+   "en": "Hyperkalaemia"
+  },
+  {
+   "id": "glomerular_disorders",
+   "name": "Erkrankungen des Glomerulus",
+   "parent": "urinary_disorders",
+   "etymology": "Lateinisch glomerulus 'kleiner Ball'",
+   "function": "Schaden am Filter mit Verlust von Eiweiß, Blut oder beidem.",
+   "images": [],
+   "en": "Diseases of the glomerulus"
+  },
+  {
+   "id": "nephrotic_syndrome",
+   "name": "Nephrotisches Syndrom",
+   "parent": "glomerular_disorders",
+   "etymology": "Griechisch nephros 'Niere' + syndrome 'Zusammenlaufen'",
+   "function": "Mehr als 3,5 g Eiweißverlust am Tag, wenig Albumin, Schwellungen und hohe Blutfette.",
+   "images": [],
+   "en": "Nephrotic syndrome"
+  },
+  {
+   "id": "nephritic_syndrome",
+   "name": "Nephritisches Syndrom",
+   "parent": "glomerular_disorders",
+   "etymology": "Griechisch nephros 'Niere' + -itis 'Entzündung'",
+   "function": "Entzündete Filter mit Blut im Harn, hohem Druck und sinkender Harnmenge.",
+   "images": [],
+   "en": "Nephritic syndrome"
+  },
+  {
+   "id": "iga_nephropathy",
+   "name": "IgA-Nephropathie",
+   "parent": "glomerular_disorders",
+   "etymology": "Griechisch nephros 'Niere' + pathos 'Leiden'",
+   "function": "Weltweit häufigste Entzündung der Filter; Blut im Harn oft während einer Erkältung.",
+   "images": [],
+   "en": "IgA nephropathy",
+   "synonyms": [
+    "Berger-Krankheit"
+   ]
+  },
+  {
+   "id": "diabetic_nephropathy",
+   "name": "Diabetische Nierenkrankheit",
+   "parent": "glomerular_disorders",
+   "etymology": "Griechisch diabetes 'Hindurchgehen'",
+   "function": "Hoher Blutzucker verdickt die Membran und vernarbt den Filter; häufigster Grund für eine Dialyse.",
+   "images": [],
+   "en": "Diabetic kidney disease",
+   "synonyms": [
+    "diabetische Nephropathie"
+   ]
+  },
+  {
+   "id": "hypertensive_nephropathy",
+   "name": "Hypertensive Nierenkrankheit",
+   "parent": "glomerular_disorders",
+   "etymology": "Griechisch hyper 'über' + lateinisch tensio 'Dehnung'",
+   "function": "Lange bestehender Bluthochdruck vernarbt kleine Arterien und Filter.",
+   "images": [],
+   "en": "Hypertensive kidney disease",
+   "synonyms": [
+    "hypertensive Nephropathie"
+   ]
+  },
+  {
+   "id": "tubular_disorders",
+   "name": "Erkrankungen von Kanälchen und Gewebe",
+   "parent": "urinary_disorders",
+   "etymology": "Lateinisch tubulus 'Röhrchen'",
+   "function": "Störungen von Transport, Entzündung oder Wachstum außerhalb des Filters.",
+   "images": [],
+   "en": "Diseases of tubules and tissue"
+  },
+  {
+   "id": "diabetes_insipidus",
+   "name": "Diabetes insipidus",
+   "parent": "tubular_disorders",
+   "etymology": "Griechisch diabetes 'Hindurchgehen' + lateinisch insipidus 'geschmacklos'",
+   "function": "ADH fehlt oder wirkt nicht; viele Liter dünner Harn und starker Durst.",
+   "images": [],
+   "en": "Diabetes insipidus",
+   "synonyms": [
+    "Wasserharnruhr"
+   ]
+  },
+  {
+   "id": "siadh",
+   "name": "Syndrom der inadäquaten ADH-Sekretion",
+   "parent": "tubular_disorders",
+   "etymology": "Griechisch syndrome 'Zusammenlaufen'",
+   "function": "Zu viel vom wassersparenden Hormon; das Blut wird verdünnt und das Natrium sinkt.",
+   "images": [],
+   "en": "Syndrome of inappropriate ADH secretion",
+   "synonyms": [
+    "SIADH"
+   ]
+  },
+  {
+   "id": "renal_tubular_acidosis",
+   "name": "Renale tubuläre Azidose",
+   "parent": "tubular_disorders",
+   "etymology": "Lateinisch acidus 'sauer'",
+   "function": "Die Kanälchen können Säure nicht entfernen oder Bikarbonat nicht retten, obwohl die Filtration normal ist.",
+   "images": [],
+   "en": "Renal tubular acidosis"
+  },
+  {
+   "id": "interstitial_nephritis",
+   "name": "Interstitielle Nephritis",
+   "parent": "tubular_disorders",
+   "etymology": "Lateinisch interstitium 'Zwischenraum' + griechisch -itis 'Entzündung'",
+   "function": "Entzündetes Gewebe zwischen den Kanälchen, oft eine allergische Reaktion auf ein Medikament.",
+   "images": [],
+   "en": "Interstitial nephritis"
+  },
+  {
+   "id": "polycystic_kidney",
+   "name": "Polyzystische Nierenkrankheit",
+   "parent": "tubular_disorders",
+   "etymology": "Griechisch polys 'viele' + kystis 'Blase'",
+   "function": "Erblich; unzählige flüssigkeitsgefüllte Blasen ersetzen über Jahrzehnte das gesunde Gewebe.",
+   "images": [],
+   "en": "Polycystic kidney disease",
+   "synonyms": [
+    "Zystennieren"
+   ]
+  },
+  {
+   "id": "tract_disorders",
+   "name": "Erkrankungen des Abflusses",
+   "parent": "urinary_disorders",
+   "etymology": "Altenglisch dreahnian 'entwässern'",
+   "function": "Infektionen, Steine, Stau und Tumoren entlang des Harnwegs.",
+   "images": [],
+   "en": "Diseases of the drainage"
+  },
+  {
+   "id": "cystitis",
+   "name": "Zystitis",
+   "parent": "tract_disorders",
+   "etymology": "Griechisch kystis 'Blase' + -itis 'Entzündung'",
+   "function": "Infektion der unteren Harnwege mit Brennen und häufigem Drang, meist durch E. coli.",
+   "images": [],
+   "en": "Cystitis",
+   "synonyms": [
+    "Blasenentzündung"
+   ]
+  },
+  {
+   "id": "pyelonephritis",
+   "name": "Pyelonephritis",
+   "parent": "tract_disorders",
+   "etymology": "Griechisch pyelos 'Becken' + nephros 'Niere' + -itis 'Entzündung'",
+   "function": "Infektion, die ins Nierenbecken und Gewebe aufgestiegen ist, mit Fieber und Flankenschmerz.",
+   "images": [],
+   "en": "Pyelonephritis",
+   "synonyms": [
+    "Nierenbeckenentzündung"
+   ]
+  },
+  {
+   "id": "nephrolithiasis",
+   "name": "Nierensteine",
+   "parent": "tract_disorders",
+   "etymology": "Griechisch nephros 'Niere' + lithos 'Stein'",
+   "function": "Kristalle, meist Kalziumoxalat; beim Wandern verursachen sie heftige Schmerzwellen.",
+   "images": [],
+   "en": "Kidney stones",
+   "synonyms": [
+    "Nephrolithiasis"
+   ]
+  },
+  {
+   "id": "hydronephrosis",
+   "name": "Hydronephrose",
+   "parent": "tract_disorders",
+   "etymology": "Griechisch hydor 'Wasser' + nephros 'Niere'",
+   "function": "Erweitertes Becken und erweiterte Kelche durch gestauten Harn; hält der Stau an, schwindet das Gewebe.",
+   "images": [],
+   "en": "Hydronephrosis",
+   "synonyms": [
+    "Harnstauungsniere"
+   ]
+  },
+  {
+   "id": "vesicoureteral_reflux",
+   "name": "Vesikoureteraler Reflux",
+   "parent": "tract_disorders",
+   "etymology": "Lateinisch vesica 'Blase' + refluere 'zurückfließen'",
+   "function": "Das Ventil an der Blasenwand ist schwach und Harn läuft zurück nach oben; häufig bei Kindern mit Infektionen.",
+   "images": [],
+   "en": "Vesicoureteral reflux"
+  },
+  {
+   "id": "bph",
+   "name": "Benigne Prostatahyperplasie",
+   "parent": "tract_disorders",
+   "etymology": "Griechisch hyper 'über' + plasis 'formend'",
+   "function": "Vergrößerte Prostata bei älteren Männern, die die Harnröhre einengt und den Strahl schwächt.",
+   "images": [],
+   "en": "Benign prostatic hyperplasia",
+   "synonyms": [
+    "BPH"
+   ]
+  },
+  {
+   "id": "incontinence",
+   "name": "Harninkontinenz",
+   "parent": "tract_disorders",
+   "etymology": "Lateinisch in- 'nicht' + continere 'zusammenhalten'",
+   "function": "Ungewollter Harnverlust bei Belastung, bei plötzlichem Drang oder durch Überlaufen.",
+   "images": [],
+   "en": "Urinary incontinence"
+  },
+  {
+   "id": "renal_cell_carcinoma",
+   "name": "Nierenzellkarzinom",
+   "parent": "tract_disorders",
+   "etymology": "Griechisch karkinos 'Krebs' + -oma 'Schwellung'",
+   "function": "Häufigster Krebs des Organs bei Erwachsenen; geht meist von Zellen des proximalen Tubulus aus.",
+   "images": [],
+   "en": "Renal cell carcinoma",
+   "synonyms": [
+    "Hypernephrom"
+   ]
+  },
+  {
+   "id": "bladder_cancer",
+   "name": "Harnblasenkrebs",
+   "parent": "tract_disorders",
+   "etymology": "Lateinisch cancer 'Krebs'",
+   "function": "Tumor der Auskleidung; Rauchen ist die Hauptursache, schmerzloses Blut das erste Zeichen.",
+   "images": [],
+   "en": "Bladder cancer"
+  },
+  {
+   "id": "kidney_replacement",
+   "name": "Nierenersatztherapie",
+   "parent": "urinary_disorders",
+   "etymology": "Griechisch therapeia 'Dienst, Heilung'",
+   "function": "Übernimmt die Blutreinigung, wenn die eigene Funktion nicht reicht.",
+   "images": [],
+   "en": "Kidney replacement therapy"
+  },
+  {
+   "id": "haemodialysis",
+   "name": "Hämodialyse",
+   "parent": "kidney_replacement",
+   "etymology": "Griechisch haima 'Blut' + dialysis 'Trennung'",
+   "function": "Blut fließt in einer Maschine an einer Membran vorbei, meist vier Stunden lang dreimal pro Woche.",
+   "images": [],
+   "en": "Haemodialysis",
+   "synonyms": [
+    "Blutwäsche"
+   ]
+  },
+  {
+   "id": "peritoneal_dialysis",
+   "name": "Peritonealdialyse",
+   "parent": "kidney_replacement",
+   "etymology": "Griechisch peritonaion 'herumgespannt' + dialysis 'Trennung'",
+   "function": "Das Bauchfell dient als Membran; die Flüssigkeit wird zu Hause gewechselt.",
+   "images": [],
+   "en": "Peritoneal dialysis",
+   "synonyms": [
+    "Bauchfelldialyse"
+   ]
+  },
+  {
+   "id": "kidney_transplant",
+   "name": "Nierentransplantation",
+   "parent": "kidney_replacement",
+   "etymology": "Lateinisch transplantare 'verpflanzen'",
+   "function": "Ein Spenderorgan wird in die Darmbeingrube eingesetzt; die alten bleiben meist im Körper.",
+   "images": [],
+   "en": "Kidney transplantation"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "glomerulus",
+   "to": "bowman_space",
+   "name": "Abpressen des Plasmawassers",
+   "etymology": "Lateinisch pressare 'drücken'",
+   "function": "Etwa 120 ml pro Minute verlassen die Kapillaren durch das dreischichtige Sieb.",
+   "images": [],
+   "en": "Pressing out of plasma water"
+  },
+  {
+   "id": "e2",
+   "from": "bowman_space",
+   "to": "proximal_convoluted",
+   "name": "Eintritt in die ersten Windungen",
+   "etymology": "Lateinisch intrare 'hineingehen'",
+   "function": "Das frische Filtrat beginnt mit derselben Konzentration wie das Plasma.",
+   "images": [],
+   "en": "Entry into the first coils"
+  },
+  {
+   "id": "e3",
+   "from": "proximal_convoluted",
+   "to": "proximal_straight",
+   "name": "Weiterfluss nach den Windungen",
+   "etymology": "Altenglisch flowan 'fließen'",
+   "function": "Die meisten nützlichen Stoffe sind schon ins Blut zurückgekehrt.",
+   "images": [],
+   "en": "Onward flow after the coils"
+  },
+  {
+   "id": "e4",
+   "from": "proximal_straight",
+   "to": "thin_descending_limb",
+   "name": "Weg hinab in die Tiefe",
+   "etymology": "Altenglisch weg 'Weg'",
+   "function": "An dieser Stelle ist noch etwa ein Drittel der gefilterten Menge übrig.",
+   "images": [],
+   "en": "Way down into the depth"
+  },
+  {
+   "id": "e5",
+   "from": "thin_descending_limb",
+   "to": "thin_ascending_limb",
+   "name": "Haarnadelkurve",
+   "etymology": "Griechisch tornos 'Drehbank'",
+   "function": "An der Spitze langer Schleifen ist die Flüssigkeit so salzig wie das Gewebe ringsum.",
+   "images": [],
+   "en": "Hairpin turn"
+  },
+  {
+   "id": "e6",
+   "from": "thin_ascending_limb",
+   "to": "thick_ascending_limb",
+   "name": "Wechsel zum aktiven Salztransport",
+   "etymology": "Spätlateinisch cambiare 'austauschen'",
+   "function": "Die Wand wird dick und voller Mitochondrien; ab hier übernehmen Pumpen die Arbeit.",
+   "images": [],
+   "en": "Change to active salt transport"
+  },
+  {
+   "id": "e7",
+   "from": "thick_ascending_limb",
+   "to": "macula_densa",
+   "name": "Kontrollpunkt am eigenen Filter",
+   "etymology": "Lateinisch punctum 'Punkt'",
+   "function": "Das Kanälchen kehrt zu seinem eigenen Filter zurück, wo der Salzgehalt gemessen wird.",
+   "images": [],
+   "en": "Control point at the own filter"
+  },
+  {
+   "id": "e8",
+   "from": "macula_densa",
+   "to": "distal_tubule",
+   "name": "Weiterfluss dünner Flüssigkeit",
+   "etymology": "Altenglisch flowan 'fließen'",
+   "function": "Die Flüssigkeit ist jetzt dünner als Plasma, etwa 100 mosmol/kg.",
+   "images": [],
+   "en": "Onward flow of thin fluid"
+  },
+  {
+   "id": "e9",
+   "from": "distal_tubule",
+   "to": "connecting_tubule",
+   "name": "Übergang in den hormongesteuerten Teil",
+   "etymology": "Lateinisch passus 'Stufe'",
+   "function": "Etwa 3 Prozent des gefilterten Salzes sind noch in der Flüssigkeit.",
+   "images": [],
+   "en": "Passage to the hormone-controlled part"
+  },
+  {
+   "id": "e10",
+   "from": "connecting_tubule",
+   "to": "cortical_collecting_duct",
+   "name": "Zusammenfluss mit anderen Einheiten",
+   "etymology": "Lateinisch iungere 'verbinden'",
+   "function": "Ab hier teilen sich mehrere Einheiten ein Rohr.",
+   "images": [],
+   "en": "Joining with other units"
+  },
+  {
+   "id": "e11",
+   "from": "cortical_collecting_duct",
+   "to": "medullary_collecting_duct",
+   "name": "Zweiter Weg hinab",
+   "etymology": "Altenglisch weg 'Weg'",
+   "function": "Die Flüssigkeit durchquert das salzige Gewebe noch einmal und kann nun Wasser abgeben.",
+   "images": [],
+   "en": "Second way down"
+  },
+  {
+   "id": "e12",
+   "from": "medullary_collecting_duct",
+   "to": "papillary_duct",
+   "name": "Vereinigung nahe der Spitze",
+   "etymology": "Lateinisch mergere 'eintauchen, tauchen'",
+   "function": "Gänge vereinigen sich zu weiten Rohren; die Zusammensetzung ist fast endgültig.",
+   "images": [],
+   "en": "Merging near the tip"
+  },
+  {
+   "id": "e13",
+   "from": "papillary_duct",
+   "to": "minor_calyx",
+   "name": "Tropfen in den Kelch",
+   "etymology": "Altenglisch dryppan 'in Tropfen fallen lassen'",
+   "function": "Ab hier wird die Flüssigkeit nicht mehr verändert.",
+   "images": [],
+   "en": "Dripping into the cup"
+  },
+  {
+   "id": "e14",
+   "from": "minor_calyx",
+   "to": "major_calyx",
+   "name": "Vereinigung der kleinen Kelche",
+   "etymology": "Lateinisch unio 'Einheit'",
+   "function": "Glatte Muskulatur in der Wand hilft, die Papille auszumelken.",
+   "images": [],
+   "en": "Union of the small cups"
+  },
+  {
+   "id": "e15",
+   "from": "major_calyx",
+   "to": "renal_pelvis",
+   "name": "Sammlung im Trichter",
+   "etymology": "Lateinisch collectio 'Versammlung'",
+   "function": "Schrittmacherzellen starten hier die Wellen des Abflussrohrs.",
+   "images": [],
+   "en": "Collection in the funnel"
+  },
+  {
+   "id": "e16",
+   "from": "renal_pelvis",
+   "to": "ureter",
+   "name": "Übergabe an den Muskelschlauch",
+   "etymology": "Altenglisch hand 'Hand'",
+   "function": "Mit jeder Welle werden kleine Portionen weitergeschoben.",
+   "images": [],
+   "en": "Handing over to the muscle tube"
+  },
+  {
+   "id": "e17",
+   "from": "ureter",
+   "to": "bladder",
+   "name": "Schübe in den Speicher",
+   "etymology": "Mittelhochdeutsch spürzen 'spucken'",
+   "function": "Harn kommt alle 10 bis 20 Sekunden in Strahlen an; der Druck im Speicher schließt den schrägen Kanal.",
+   "images": [],
+   "en": "Spurts into the store"
+  },
+  {
+   "id": "e18",
+   "from": "bladder",
+   "to": "urethra",
+   "name": "Abfluss beim Wasserlassen",
+   "etymology": "Altenglisch flowan 'fließen'",
+   "function": "Nur möglich, wenn sich die Wand zusammenzieht und beide Schließmuskeln öffnen.",
+   "images": [],
+   "en": "Outflow in voiding"
+  },
+  {
+   "id": "e19",
+   "from": "prostatic_urethra",
+   "to": "membranous_urethra",
+   "name": "Durchtritt durch den Beckenboden",
+   "etymology": "Lateinisch passus 'Stufe'",
+   "function": "Hier liegt der willkürliche Schließmuskel; Beckenverletzungen können diese Stelle zerreißen.",
+   "images": [],
+   "en": "Passage through the pelvic floor"
+  },
+  {
+   "id": "e20",
+   "from": "membranous_urethra",
+   "to": "spongy_urethra",
+   "name": "Eintritt in den Schwellkörper",
+   "etymology": "Lateinisch intrare 'hineingehen'",
+   "function": "Das Rohr macht hier seine erste Biegung nach vorn.",
+   "images": [],
+   "en": "Entry into the erectile body"
+  },
+  {
+   "id": "e21",
+   "from": "abdominal_aorta",
+   "to": "renal_artery",
+   "name": "Zufluss unter hohem Druck",
+   "etymology": "Altenglisch flowan 'fließen'",
+   "function": "Etwa 1 bis 1,2 Liter Blut pro Minute zweigen für beide Seiten ab.",
+   "images": [],
+   "en": "High-pressure inflow"
+  },
+  {
+   "id": "e22",
+   "from": "renal_artery",
+   "to": "segmental_arteries",
+   "name": "Aufteilung an der Pforte",
+   "etymology": "Lateinisch dividere 'teilen'",
+   "function": "Die Äste sind nicht miteinander verbunden.",
+   "images": [],
+   "en": "Division at the hilum"
+  },
+  {
+   "id": "e23",
+   "from": "segmental_arteries",
+   "to": "interlobar_arteries",
+   "name": "Verzweigung zwischen den Pyramiden",
+   "etymology": "Spätlateinisch branca 'Pfote'",
+   "function": "Die Gefäße laufen in den Säulen.",
+   "images": [],
+   "en": "Branching between the pyramids"
+  },
+  {
+   "id": "e24",
+   "from": "interlobar_arteries",
+   "to": "arcuate_arteries",
+   "name": "Biegung entlang der Grenzzone",
+   "etymology": "Altenglisch bendan 'biegen'",
+   "function": "An der Basis der Pyramiden biegen die Gefäße im rechten Winkel ab.",
+   "images": [],
+   "en": "Bend along the border zone"
+  },
+  {
+   "id": "e25",
+   "from": "arcuate_arteries",
+   "to": "interlobular_arteries",
+   "name": "Strahlen zur Oberfläche",
+   "etymology": "Lateinisch radius 'Strahl'",
+   "function": "Viele kleine Gefäße verlassen den Bogen im rechten Winkel.",
+   "images": [],
+   "en": "Rays towards the surface"
+  },
+  {
+   "id": "e26",
+   "from": "interlobular_arteries",
+   "to": "afferent_arteriole",
+   "name": "Versorgung der einzelnen Filter",
+   "etymology": "Lateinisch supplere 'auffüllen'",
+   "function": "Jeder Filter bekommt sein eigenes kleines Gefäß.",
+   "images": [],
+   "en": "Supply of the single filters"
+  },
+  {
+   "id": "e27",
+   "from": "afferent_arteriole",
+   "to": "glomerular_capillaries",
+   "name": "Eintritt ins erste Kapillarnetz",
+   "etymology": "Lateinisch intrare 'hineingehen'",
+   "function": "Die Weite dieses Gefäßes bestimmt Zufluss und Druck.",
+   "images": [],
+   "en": "Entry into the first capillary bed"
+  },
+  {
+   "id": "e28",
+   "from": "glomerular_capillaries",
+   "to": "efferent_arteriole",
+   "name": "Austritt des eingedickten Blutes",
+   "etymology": "Lateinisch exitus 'Weg hinaus'",
+   "function": "Ein Fünftel des Plasmas fehlt, deshalb ist der Eiweißgehalt jetzt höher.",
+   "images": [],
+   "en": "Exit of thickened blood"
+  },
+  {
+   "id": "e29",
+   "from": "efferent_arteriole",
+   "to": "peritubular_capillaries",
+   "name": "Versorgung des zweiten Kapillarnetzes",
+   "etymology": "Lateinisch supplere 'auffüllen'",
+   "function": "Niedriger Druck und dickes Plasma helfen, Flüssigkeit zurückzuziehen.",
+   "images": [],
+   "en": "Supply of the second capillary bed"
+  },
+  {
+   "id": "e30",
+   "from": "efferent_arteriole",
+   "to": "vasa_recta",
+   "name": "Versorgung der tiefen Zone",
+   "etymology": "Lateinisch supplere 'auffüllen'",
+   "function": "Kommt von den Einheiten nahe der Innenzone; nur ein kleiner Teil des Stroms.",
+   "images": [],
+   "en": "Supply of the deep zone"
+  },
+  {
+   "id": "e31",
+   "from": "peritubular_capillaries",
+   "to": "interlobular_veins",
+   "name": "Rückkehr des gereinigten Blutes",
+   "etymology": "Altfranzösisch retorner 'zurückwenden'",
+   "function": "Nimmt das zurückgewonnene Wasser, Salz und die Nährstoffe mit.",
+   "images": [],
+   "en": "Return of cleaned blood"
+  },
+  {
+   "id": "e32",
+   "from": "vasa_recta",
+   "to": "arcuate_veins",
+   "name": "Rückkehr aus der Tiefe",
+   "etymology": "Altfranzösisch retorner 'zurückwenden'",
+   "function": "Führt das in der tiefen Zone zurückgewonnene Wasser ab.",
+   "images": [],
+   "en": "Return from the depth"
+  },
+  {
+   "id": "e33",
+   "from": "interlobular_veins",
+   "to": "arcuate_veins",
+   "name": "Sammlung in den Bögen",
+   "etymology": "Lateinisch collectio 'Versammlung'",
+   "function": "Die venösen Bögen sind verbunden, anders als die Arterien.",
+   "images": [],
+   "en": "Collection in the arches"
+  },
+  {
+   "id": "e34",
+   "from": "arcuate_veins",
+   "to": "interlobar_veins",
+   "name": "Rückweg zwischen den Pyramiden",
+   "etymology": "Altenglisch weg 'Weg'",
+   "function": "Läuft neben der Arterie derselben Stelle.",
+   "images": [],
+   "en": "Way back between the pyramids"
+  },
+  {
+   "id": "e35",
+   "from": "interlobar_veins",
+   "to": "renal_vein",
+   "name": "Vereinigung im Sinus",
+   "etymology": "Lateinisch unio 'Einheit'",
+   "function": "Große Venen vereinigen sich vor dem Abflusstrichter.",
+   "images": [],
+   "en": "Union in the sinus"
+  },
+  {
+   "id": "e36",
+   "from": "renal_vein",
+   "to": "inferior_vena_cava",
+   "name": "Rückkehr in den großen Kreislauf",
+   "etymology": "Altfranzösisch retorner 'zurückwenden'",
+   "function": "Trägt auch Renin und Erythropoetin in den Körper.",
+   "images": [],
+   "en": "Return to the general circulation"
+  },
+  {
+   "id": "e37",
+   "from": "proximal_tubule",
+   "to": "peritubular_capillaries",
+   "name": "Rückgewinnung in großer Menge",
+   "etymology": "Altnordisch bulki 'Fracht'",
+   "function": "Etwa zwei Drittel von Wasser und Salz kehren zurück, ohne dass sich die Konzentration ändert.",
+   "images": [],
+   "en": "Bulk recovery"
+  },
+  {
+   "id": "e38",
+   "from": "peritubular_capillaries",
+   "to": "proximal_tubule",
+   "name": "Zugabe von Medikamenten und organischen Säuren",
+   "etymology": "Lateinisch additio 'hinzufügend'",
+   "function": "Transporter holen Penicillin, Diuretika, Urat und andere Stoffe aus dem Blut.",
+   "images": [],
+   "en": "Addition of drugs and organic acids"
+  },
+  {
+   "id": "e39",
+   "from": "sglt2",
+   "to": "sglt1_renal",
+   "name": "Weitergabe des restlichen Zuckers",
+   "etymology": "Lateinisch remanere 'zurückbleiben'",
+   "function": "Was der erste Transporter verpasst, fängt der zweite, stärkere ein.",
+   "images": [],
+   "en": "Remaining sugar passed on"
+  },
+  {
+   "id": "e40",
+   "from": "glucose_handling",
+   "to": "glucosuria",
+   "name": "Überlauf der Transporter",
+   "etymology": "Altenglisch oferflowan 'überfließen'",
+   "function": "Beginnt, wenn der Blutwert die Schwelle überschreitet.",
+   "images": [],
+   "en": "Overflow of the carriers"
+  },
+  {
+   "id": "e41",
+   "from": "nkcc2",
+   "to": "countercurrent_multiplier",
+   "name": "Motor des Salzgefälles",
+   "etymology": "Lateinisch ingenium 'Talent, Gerät'",
+   "function": "Salz ohne Wasser wird ins Gewebe gebracht; ohne das ist keine Konzentrierung möglich.",
+   "images": [],
+   "en": "Engine of the salt gradient"
+  },
+  {
+   "id": "e42",
+   "from": "countercurrent_multiplier",
+   "to": "medullary_gradient",
+   "name": "Aufbau der salzigen Tiefe",
+   "etymology": "Altenglisch byldan 'bauen'",
+   "function": "Jede Runde fügt etwas hinzu, bis die Spitzen das Vierfache des Plasmawerts erreichen.",
+   "images": [],
+   "en": "Building up the depth salinity"
+  },
+  {
+   "id": "e43",
+   "from": "urea_recycling",
+   "to": "medullary_gradient",
+   "name": "Zusätzliche Teilchen für die Tiefe",
+   "etymology": "Lateinisch extra 'außen'",
+   "function": "Eiweißreiche Kost verbessert deshalb die Fähigkeit zum Konzentrieren.",
+   "images": [],
+   "en": "Extra particles for the depth"
+  },
+  {
+   "id": "e44",
+   "from": "countercurrent_exchange",
+   "to": "medullary_gradient",
+   "name": "Schutz vor dem Auswaschen",
+   "etymology": "Lateinisch protegere 'bedecken'",
+   "function": "Der langsame Fluss in der Haarnadel lässt das Salz, wo es ist.",
+   "images": [],
+   "en": "Protection against washing out"
+  },
+  {
+   "id": "e45",
+   "from": "medullary_gradient",
+   "to": "medullary_collecting_duct",
+   "name": "Sog auf das Wasser",
+   "etymology": "Altenglisch pullian 'ziehen'",
+   "function": "Wirkt nur, wenn Wasserkanäle in die Wand eingebaut sind.",
+   "images": [],
+   "en": "Pull on the water"
+  },
+  {
+   "id": "e46",
+   "from": "medullary_collecting_duct",
+   "to": "vasa_recta",
+   "name": "Abtransport des gesparten Wassers",
+   "etymology": "Lateinisch removere 'zurückbewegen'",
+   "function": "Die Gefäße tragen das Wasser sofort fort, damit das Gewebe salzig bleibt.",
+   "images": [],
+   "en": "Removal of the saved water"
+  },
+  {
+   "id": "e47",
+   "from": "plasma_osmolality",
+   "to": "osmoreceptors",
+   "name": "Schrumpfen der Fühlerzellen",
+   "etymology": "Altenglisch scrincan 'schrumpfen'",
+   "function": "Ein Anstieg um 1 bis 2 Prozent genügt, um Alarm zu schlagen.",
+   "images": [],
+   "en": "Shrinking of the sensor cells"
+  },
+  {
+   "id": "e48",
+   "from": "osmoreceptors",
+   "to": "hypothalamus_adh",
+   "name": "Alarm: zu wenig Wasser",
+   "etymology": "Italienisch all'arme 'zu den Waffen'",
+   "function": "Die Nervenzellen feuern schneller und bilden mehr Hormon.",
+   "images": [],
+   "en": "Alarm: too little water"
+  },
+  {
+   "id": "e49",
+   "from": "osmoreceptors",
+   "to": "thirst",
+   "name": "Drang zu trinken",
+   "etymology": "Lateinisch urgere 'drücken'",
+   "function": "Setzt etwas später ein als die Hormonantwort.",
+   "images": [],
+   "en": "Urge to drink"
+  },
+  {
+   "id": "e50",
+   "from": "hypothalamus_adh",
+   "to": "posterior_pituitary",
+   "name": "Transport entlang der Axone",
+   "etymology": "Griechisch axon 'Achse'",
+   "function": "Das Hormon wandert in Bläschen hinab zum Speicher.",
+   "images": [],
+   "en": "Transport along the axons"
+  },
+  {
+   "id": "e51",
+   "from": "posterior_pituitary",
+   "to": "adh",
+   "name": "Abgabe ins Blut",
+   "etymology": "Lateinisch relaxare 'lösen'",
+   "function": "Wirkt innerhalb von Minuten und wird ebenso schnell abgebaut.",
+   "images": [],
+   "en": "Release into the blood"
+  },
+  {
+   "id": "e52",
+   "from": "adh",
+   "to": "v2_receptor",
+   "name": "Andocken an der Sammelrohrzelle",
+   "etymology": "Mittelniederländisch docke 'Dock'",
+   "function": "Findet auf der Blutseite der Zelle statt.",
+   "images": [],
+   "en": "Docking at the duct cell"
+  },
+  {
+   "id": "e53",
+   "from": "v2_receptor",
+   "to": "aquaporin_2",
+   "name": "Befehl zum Einbau der Kanäle",
+   "etymology": "Lateinisch commendare 'anvertrauen'",
+   "function": "Über cAMP und Proteinkinase A verschmelzen Bläschen mit der inneren Membran.",
+   "images": [],
+   "en": "Command to build in channels"
+  },
+  {
+   "id": "e54",
+   "from": "aquaporin_2",
+   "to": "antidiuresis",
+   "name": "Wassersparen",
+   "etymology": "Altfranzösisch sauver 'sicher aufbewahren'",
+   "function": "Wasser verlässt das Rohr, und der Harn wird dunkel und konzentriert.",
+   "images": [],
+   "en": "Water saving"
+  },
+  {
+   "id": "e55",
+   "from": "v2_receptor",
+   "to": "nkcc2",
+   "name": "Verstärkung des Salzmotors",
+   "etymology": "Herkunft unbekannt, amerikanisches Englisch 'heben'",
+   "function": "Das Hormon stärkt auch das Gefälle, das das Wasser zieht.",
+   "images": [],
+   "en": "Boost of the salt engine"
+  },
+  {
+   "id": "e56",
+   "from": "volume_control",
+   "to": "hypothalamus_adh",
+   "name": "Alarm: zu wenig Füllung",
+   "etymology": "Italienisch all'arme 'zu den Waffen'",
+   "function": "Ein Verlust von mehr als etwa 10 Prozent hat Vorrang vor dem osmotischen Signal.",
+   "images": [],
+   "en": "Alarm: too little filling"
+  },
+  {
+   "id": "e57",
+   "from": "volume_control",
+   "to": "renal_baroreceptor",
+   "name": "Weniger Dehnung in der Wand",
+   "etymology": "Altenglisch streccan 'dehnen'",
+   "function": "Weniger Füllung bedeutet weniger Spannung im zuführenden Gefäß.",
+   "images": [],
+   "en": "Less stretch in the wall"
+  },
+  {
+   "id": "e58",
+   "from": "renal_baroreceptor",
+   "to": "juxtaglomerular_cells",
+   "name": "Dehnungssignal an die Granula",
+   "etymology": "Lateinisch signum 'Zeichen'",
+   "function": "Weniger Kalzium in diesen Zellen bedeutet mehr Freisetzung, umgekehrt wie bei den meisten Drüsen.",
+   "images": [],
+   "en": "Stretch signal to the granules"
+  },
+  {
+   "id": "e59",
+   "from": "beta1_renal",
+   "to": "juxtaglomerular_cells",
+   "name": "Stresssignal an die Granula",
+   "etymology": "Lateinisch stringere 'straff ziehen'",
+   "function": "Aufstehen, Bluten oder Angst starten es in Sekunden.",
+   "images": [],
+   "en": "Stress signal to the granules"
+  },
+  {
+   "id": "e60",
+   "from": "macula_densa",
+   "to": "low_salt_signal",
+   "name": "Meldung: zu wenig Salz",
+   "etymology": "Lateinisch reportare 'zurücktragen'",
+   "function": "Die Zellen bilden Prostaglandin E2, wenn weniger Natriumchlorid vorbeikommt.",
+   "images": [],
+   "en": "Report of too little salt"
+  },
+  {
+   "id": "e61",
+   "from": "low_salt_signal",
+   "to": "juxtaglomerular_cells",
+   "name": "Chemischer Ruf nach dem Enzym",
+   "etymology": "Altnordisch kalla 'rufen'",
+   "function": "Prostaglandin E2 erhöht das cAMP in den Granulazellen.",
+   "images": [],
+   "en": "Chemical call for the enzyme"
+  },
+  {
+   "id": "e62",
+   "from": "renal_innervation",
+   "to": "beta1_renal",
+   "name": "Noradrenalin am Filterpol",
+   "etymology": "Lateinisch ad 'bei' + ren 'Niere'",
+   "function": "Verbindet Stress und Körperhaltung direkt mit der Hormonkette.",
+   "images": [],
+   "en": "Noradrenaline on the filter pole"
+  },
+  {
+   "id": "e63",
+   "from": "juxtaglomerular_cells",
+   "to": "renin",
+   "name": "Entleerung der Granula",
+   "etymology": "Lateinisch granulum 'Körnchen'",
+   "function": "Hier entscheidet sich das Tempo der ganzen Hormonkette.",
+   "images": [],
+   "en": "Emptying of the granules"
+  },
+  {
+   "id": "e64",
+   "from": "renin",
+   "to": "angiotensinogen",
+   "name": "Erster Schnitt",
+   "etymology": "Mittelenglisch cutten 'schneiden'",
+   "function": "Vom Ende des Lebereiweißes werden zehn Aminosäuren abgeschnitten.",
+   "images": [],
+   "en": "First cut"
+  },
+  {
+   "id": "e65",
+   "from": "angiotensinogen",
+   "to": "angiotensin_1",
+   "name": "Kleines Bruchstück wird frei",
+   "etymology": "Lateinisch frangere 'brechen'",
+   "function": "Für den Rest des Eiweißes ist keine Aufgabe bekannt.",
+   "images": [],
+   "en": "Small fragment set free"
+  },
+  {
+   "id": "e66",
+   "from": "angiotensin_1",
+   "to": "angiotensin_2",
+   "name": "Zweiter Schnitt in den Lungengefäßen",
+   "etymology": "Mittelenglisch cutten 'schneiden'",
+   "function": "Entfernt zwei weitere Aminosäuren; ACE-Hemmer stoppen diesen Schritt.",
+   "images": [],
+   "en": "Second cut in the lung vessels"
+  },
+  {
+   "id": "e67",
+   "from": "ace",
+   "to": "angiotensin_2",
+   "name": "Herstellung des aktiven Hormons",
+   "etymology": "Altenglisch macian 'machen'",
+   "function": "Gelingt bei einem einzigen Durchgang durch die Lunge.",
+   "images": [],
+   "en": "Making of the active hormone"
+  },
+  {
+   "id": "e68",
+   "from": "angiotensin_2",
+   "to": "at1_receptor_renal",
+   "name": "Andocken am Hauptziel",
+   "etymology": "Mittelniederländisch docke 'Dock'",
+   "function": "Wirkt über Kalzium in Muskel- und Drüsenzellen.",
+   "images": [],
+   "en": "Docking at its main target"
+  },
+  {
+   "id": "e69",
+   "from": "at1_receptor_renal",
+   "to": "efferent_arteriole",
+   "name": "Verengung hinter dem Filter",
+   "etymology": "Altenglisch nearu 'eng'",
+   "function": "Hält die Filtration in Gang, obwohl weniger Blut ankommt.",
+   "images": [],
+   "en": "Narrowing behind the filter"
+  },
+  {
+   "id": "e70",
+   "from": "at1_receptor_renal",
+   "to": "adrenal_glomerulosa",
+   "name": "Befehl an die Nebennierenrinde",
+   "etymology": "Lateinisch ordo 'Reihe, Ordnung'",
+   "function": "Kalium im Blut gibt denselben Befehl direkt.",
+   "images": [],
+   "en": "Order to the adrenal cortex"
+  },
+  {
+   "id": "e71",
+   "from": "adrenal_glomerulosa",
+   "to": "aldosterone",
+   "name": "Freisetzung des Steroids",
+   "etymology": "Lateinisch relaxare 'lösen'",
+   "function": "Es wird nicht gespeichert, sondern bei Bedarf gebildet.",
+   "images": [],
+   "en": "Release of the steroid"
+  },
+  {
+   "id": "e72",
+   "from": "aldosterone",
+   "to": "mineralocorticoid_receptor",
+   "name": "Eintritt in die Zelle",
+   "etymology": "Lateinisch intrare 'hineingehen'",
+   "function": "Es ist fettlöslich und durchquert die Membran deshalb von selbst.",
+   "images": [],
+   "en": "Entry into the cell"
+  },
+  {
+   "id": "e73",
+   "from": "mineralocorticoid_receptor",
+   "to": "enac",
+   "name": "Mehr Natriumkanäle",
+   "etymology": "Lateinisch canalis 'Rohr'",
+   "function": "Dauert etwa eine Stunde, weil neue Proteine gebildet werden müssen.",
+   "images": [],
+   "en": "More sodium channels"
+  },
+  {
+   "id": "e74",
+   "from": "enac",
+   "to": "romk",
+   "name": "Elektrischer Zug auf das Kalium",
+   "etymology": "Griechisch elektron 'Bernstein'",
+   "function": "Die Natriumaufnahme lässt das Rohrinnere negativ zurück, und das zieht Kalium aus den Zellen.",
+   "images": [],
+   "en": "Electrical pull on potassium"
+  },
+  {
+   "id": "e75",
+   "from": "mineralocorticoid_receptor",
+   "to": "h_atpase",
+   "name": "Mehr Säurepumpen",
+   "etymology": "Niederländisch pompe 'Pumpe'",
+   "function": "Zu viel von dem Hormon macht das Blut deshalb basisch.",
+   "images": [],
+   "en": "More acid pumping"
+  },
+  {
+   "id": "e76",
+   "from": "aldosterone",
+   "to": "volume_control",
+   "name": "Auffüllen mit Salz und Wasser",
+   "etymology": "Altenglisch fyllan 'füllen'",
+   "function": "Schließt den Kreis: Bei genug Volumen verstummt der Alarm.",
+   "images": [],
+   "en": "Filling up with salt and water"
+  },
+  {
+   "id": "e77",
+   "from": "volume_control",
+   "to": "blood_pressure_renal",
+   "name": "Mehr Füllung, mehr Druck",
+   "etymology": "Altenglisch fyllan 'füllen'",
+   "function": "Es fließt mehr Blut zum Herzen zurück, das dann mehr auswirft.",
+   "images": [],
+   "en": "More filling, more pressure"
+  },
+  {
+   "id": "e78",
+   "from": "at1_receptor_renal",
+   "to": "blood_pressure_renal",
+   "name": "Anstieg durch engere Gefäße",
+   "etymology": "Altenglisch risan 'aufsteigen'",
+   "function": "Der schnelle Teil der Antwort, binnen Minuten.",
+   "images": [],
+   "en": "Rise through narrower vessels"
+  },
+  {
+   "id": "e79",
+   "from": "volume_control",
+   "to": "anp",
+   "name": "Dehnung der Herzvorhöfe",
+   "etymology": "Altenglisch streccan 'dehnen'",
+   "function": "Zu viel Volumen setzt den Gegenspieler der salzsparenden Kette frei.",
+   "images": [],
+   "en": "Stretch of the heart atria"
+  },
+  {
+   "id": "e80",
+   "from": "anp",
+   "to": "afferent_arteriole",
+   "name": "Erweiterung vor dem Filter",
+   "etymology": "Altenglisch wid 'weit'",
+   "function": "Es wird mehr gefiltert, und mehr Salz geht verloren.",
+   "images": [],
+   "en": "Widening before the filter"
+  },
+  {
+   "id": "e81",
+   "from": "anp",
+   "to": "juxtaglomerular_cells",
+   "name": "Bremse der Hormonkette",
+   "etymology": "Mittelniederländisch braeke 'Flachsbreche'",
+   "function": "Weniger Enzym und später weniger Aldosteron.",
+   "images": [],
+   "en": "Brake on the hormone chain"
+  },
+  {
+   "id": "e82",
+   "from": "blood_pressure_renal",
+   "to": "pressure_natriuresis",
+   "name": "Direktes Hinausdrücken von Salz",
+   "etymology": "Lateinisch pulsare 'stoßen'",
+   "function": "Funktioniert ohne Hormone und korrigiert das Volumen über Tage.",
+   "images": [],
+   "en": "Direct push of salt"
+  },
+  {
+   "id": "e83",
+   "from": "blood_pressure_renal",
+   "to": "myogenic_response",
+   "name": "Dehnung des zuführenden Gefäßes",
+   "etymology": "Altenglisch streccan 'dehnen'",
+   "function": "Der erste Schutz des Filters, binnen Sekunden.",
+   "images": [],
+   "en": "Stretch of the inflow vessel"
+  },
+  {
+   "id": "e84",
+   "from": "myogenic_response",
+   "to": "afferent_arteriole",
+   "name": "Verengung unter Spannung",
+   "etymology": "Altenglisch nearu 'eng'",
+   "function": "Verhindert, dass Druckspitzen die Kapillaren erreichen.",
+   "images": [],
+   "en": "Narrowing under tension"
+  },
+  {
+   "id": "e85",
+   "from": "macula_densa",
+   "to": "adenosine_renal",
+   "name": "Meldung: zu viel Salz",
+   "etymology": "Lateinisch reportare 'zurücktragen'",
+   "function": "Die Zellen geben ATP ab, aus dem der Botenstoff entsteht.",
+   "images": [],
+   "en": "Report of too much salt"
+  },
+  {
+   "id": "e86",
+   "from": "adenosine_renal",
+   "to": "afferent_arteriole",
+   "name": "Drossel für den eigenen Filter",
+   "etymology": "Mittelenglisch throtel 'Kehle'",
+   "function": "Es wird weniger gefiltert, bis das Kanälchen wieder nachkommt.",
+   "images": [],
+   "en": "Throttle for the own filter"
+  },
+  {
+   "id": "e87",
+   "from": "renal_prostaglandins",
+   "to": "afferent_arteriole",
+   "name": "Offenhalten des Zuflusses",
+   "etymology": "Altenglisch open 'offen'",
+   "function": "Wichtig bei Austrocknung; Schmerzmittel nehmen diesen Schutz weg.",
+   "images": [],
+   "en": "Keeping the inflow open"
+  },
+  {
+   "id": "e88",
+   "from": "glomerular_pressure",
+   "to": "net_filtration_pressure",
+   "name": "Druck nach außen",
+   "etymology": "Altenglisch utweard 'nach außen'",
+   "function": "Die einzige große Kraft, die die Filtration fördert.",
+   "images": [],
+   "en": "Outward push"
+  },
+  {
+   "id": "e89",
+   "from": "plasma_oncotic_pressure",
+   "to": "net_filtration_pressure",
+   "name": "Zug nach innen",
+   "etymology": "Altenglisch inweard 'einwärts'",
+   "function": "Wächst entlang der Kapillare, weil das Eiweiß zurückbleibt.",
+   "images": [],
+   "en": "Inward pull"
+  },
+  {
+   "id": "e90",
+   "from": "capsular_pressure",
+   "to": "net_filtration_pressure",
+   "name": "Druck von der Abflussseite",
+   "etymology": "Altenglisch baec 'Rücken'",
+   "function": "Steigt bei einem Stein oder großer Prostata und kann die Filtration stoppen.",
+   "images": [],
+   "en": "Push from the drainage side"
+  },
+  {
+   "id": "e91",
+   "from": "net_filtration_pressure",
+   "to": "gfr",
+   "name": "Bildung des Filtrats",
+   "etymology": "Altenglisch macian 'machen'",
+   "function": "Mal Fläche und Durchlässigkeit ergibt das die gefilterte Menge.",
+   "images": [],
+   "en": "Making of the filtrate"
+  },
+  {
+   "id": "e92",
+   "from": "nhe3",
+   "to": "carbonic_anhydrase_renal",
+   "name": "Säure zur Rettung des Puffers",
+   "etymology": "Altfranzösisch rescourre 'freisetzen'",
+   "function": "Im Kanälchen verbindet sich die Säure mit Bikarbonat zu Kohlendioxid und Wasser.",
+   "images": [],
+   "en": "Acid for the rescue of the buffer"
+  },
+  {
+   "id": "e93",
+   "from": "carbonic_anhydrase_renal",
+   "to": "nbce1",
+   "name": "Bikarbonat wird in der Zelle frei",
+   "etymology": "Lateinisch carbo 'Kohle'",
+   "function": "Das Enzym arbeitet im Inneren der Zelle ein zweites Mal.",
+   "images": [],
+   "en": "Bicarbonate set free in the cell"
+  },
+  {
+   "id": "e94",
+   "from": "ammoniagenesis",
+   "to": "ammonium",
+   "name": "Stickstoff für den Säuretransport",
+   "etymology": "Griechisch nitron 'Soda' + genes 'geboren aus'",
+   "function": "Für jedes Ion, das den Körper verlässt, gewinnt er ein neues Bikarbonat.",
+   "images": [],
+   "en": "Nitrogen for acid transport"
+  },
+  {
+   "id": "e95",
+   "from": "h_atpase",
+   "to": "titratable_acid",
+   "name": "Beladung des Phosphatpuffers",
+   "etymology": "Altenglisch lad 'Weg, Last'",
+   "function": "Ohne Puffer wäre der Harn bald zu sauer für die Pumpe.",
+   "images": [],
+   "en": "Loading of the phosphate buffer"
+  },
+  {
+   "id": "e96",
+   "from": "type_a_intercalated",
+   "to": "plasma_bicarbonate",
+   "name": "Neuer Puffer für das Blut",
+   "etymology": "Mittelenglisch buffen 'sanft anschlagen'",
+   "function": "Jedes hinausgepumpte Wasserstoffion hinterlässt ein Bikarbonat für das Blut.",
+   "images": [],
+   "en": "New buffer for the blood"
+  },
+  {
+   "id": "e97",
+   "from": "hif_renal",
+   "to": "erythropoietin",
+   "name": "Gen durch Sauerstoffmangel eingeschaltet",
+   "etymology": "Griechisch genos 'Geburt, Art'",
+   "function": "Bei genug Sauerstoff wird das Schalterprotein binnen Minuten zerstört.",
+   "images": [],
+   "en": "Gene switched on by oxygen shortage"
+  },
+  {
+   "id": "e98",
+   "from": "erythropoietin",
+   "to": "red_bone_marrow",
+   "name": "Auftrag für mehr rote Zellen",
+   "etymology": "Lateinisch ordo 'Reihe, Ordnung'",
+   "function": "Schützt die Vorläuferzellen vor dem Absterben; nach einigen Tagen erscheinen mehr Zellen.",
+   "images": [],
+   "en": "Order for more red cells"
+  },
+  {
+   "id": "e99",
+   "from": "pth_renal",
+   "to": "alpha1_hydroxylase",
+   "name": "Befehl zur Fertigstellung von Vitamin D",
+   "etymology": "Lateinisch commendare 'anvertrauen'",
+   "function": "Niedriges Blutkalzium startet diese Kette.",
+   "images": [],
+   "en": "Command to finish vitamin D"
+  },
+  {
+   "id": "e100",
+   "from": "alpha1_hydroxylase",
+   "to": "calcitriol",
+   "name": "Letzte Hydroxylgruppe",
+   "etymology": "Lateinisch ultimus 'letzter'",
+   "function": "Die Speicherform kommt aus der Leber.",
+   "images": [],
+   "en": "Last hydroxyl group"
+  },
+  {
+   "id": "e101",
+   "from": "fgf23",
+   "to": "alpha1_hydroxylase",
+   "name": "Bremse für Vitamin D",
+   "etymology": "Mittelniederländisch braeke 'Flachsbreche'",
+   "function": "Verhindert, dass zu viel Phosphat aus der Nahrung aufgenommen wird.",
+   "images": [],
+   "en": "Brake on vitamin D"
+  },
+  {
+   "id": "e102",
+   "from": "fgf23",
+   "to": "phosphate_handling",
+   "name": "Weniger Rückgewinnung des Minerals",
+   "etymology": "Mittellateinisch minerale 'Ausgegrabenes'",
+   "function": "Der Überschuss geht mit dem Harn ab; das Hormon braucht das Helferprotein Klotho.",
+   "images": [],
+   "en": "Less recovery of the mineral"
+  },
+  {
+   "id": "e103",
+   "from": "pth_renal",
+   "to": "calcium_handling",
+   "name": "Öffnen der distalen Kanäle",
+   "etymology": "Lateinisch canalis 'Rohr'",
+   "function": "Im distalen Abschnitt arbeiten mehr TRPV5-Kanäle, sodass weniger Kalzium verloren geht.",
+   "images": [],
+   "en": "Opening of distal channels"
+  },
+  {
+   "id": "e104",
+   "from": "bladder_stretch_receptors",
+   "to": "sacral_micturition_centre",
+   "name": "Meldung: Der Speicher ist voll",
+   "etymology": "Lateinisch reportare 'zurücktragen'",
+   "function": "Läuft in denselben Nerven, die später den Befehl zum Entleeren geben.",
+   "images": [],
+   "en": "Report: the store is full"
+  },
+  {
+   "id": "e105",
+   "from": "sacral_micturition_centre",
+   "to": "pontine_micturition_centre",
+   "name": "Nachricht an den Hirnstamm",
+   "etymology": "Lateinisch missus 'gesandt'",
+   "function": "Ab etwa 300 ml lässt sich die Nachricht schwer überhören.",
+   "images": [],
+   "en": "Message to the brainstem"
+  },
+  {
+   "id": "e106",
+   "from": "pontine_micturition_centre",
+   "to": "frontal_bladder_control",
+   "name": "Frage an den Willen",
+   "etymology": "Lateinisch quaerere 'fragen'",
+   "function": "Der Drang wird bewusst.",
+   "images": [],
+   "en": "Question to the will"
+  },
+  {
+   "id": "e107",
+   "from": "frontal_bladder_control",
+   "to": "pontine_micturition_centre",
+   "name": "Erlaubnis oder Aufschub",
+   "etymology": "Lateinisch permittere 'hindurchlassen'",
+   "function": "Bremst den Schalter, bis Zeit und Ort passen.",
+   "images": [],
+   "en": "Permission or delay"
+  },
+  {
+   "id": "e108",
+   "from": "pontine_micturition_centre",
+   "to": "pelvic_splanchnic",
+   "name": "Startsignal zum Entleeren",
+   "etymology": "Lateinisch signum 'Zeichen'",
+   "function": "Gleichzeitig werden die Nerven für den Verschluss stummgeschaltet.",
+   "images": [],
+   "en": "Go signal for emptying"
+  },
+  {
+   "id": "e109",
+   "from": "pelvic_splanchnic",
+   "to": "m3_bladder",
+   "name": "Acetylcholin an der Wand",
+   "etymology": "Lateinisch acetum 'Essig' + griechisch chole 'Galle'",
+   "function": "Wird direkt an der glatten Muskulatur freigesetzt.",
+   "images": [],
+   "en": "Acetylcholine on the wall"
+  },
+  {
+   "id": "e110",
+   "from": "m3_bladder",
+   "to": "bladder_emptying",
+   "name": "Zusammenpressen der Wand",
+   "etymology": "Altenglisch cwysan 'quetschen'",
+   "function": "Der Druck steigt auf etwa 40 bis 60 cmH2O.",
+   "images": [],
+   "en": "Squeeze of the wall"
+  },
+  {
+   "id": "e111",
+   "from": "hypogastric_nerve",
+   "to": "beta3_bladder",
+   "name": "Noradrenalin für das Füllen",
+   "etymology": "Lateinisch ad 'bei' + ren 'Niere'",
+   "function": "Hält den Druck niedrig, während das Volumen wächst.",
+   "images": [],
+   "en": "Noradrenaline for filling"
+  },
+  {
+   "id": "e112",
+   "from": "hypogastric_nerve",
+   "to": "alpha1_bladder",
+   "name": "Anspannen des Halses",
+   "etymology": "Altnordisch thettr 'dicht, eng'",
+   "function": "Beim Mann verhindert es auch, dass Samen rückwärts fließt.",
+   "images": [],
+   "en": "Tightening of the neck"
+  },
+  {
+   "id": "e113",
+   "from": "beta3_bladder",
+   "to": "bladder_filling",
+   "name": "Schlaffe Wand",
+   "etymology": "Altenglisch slaec 'locker'",
+   "function": "Lässt den Speicher mehrere hundert Milliliter bei niedrigem Druck aufnehmen.",
+   "images": [],
+   "en": "Slack wall"
+  },
+  {
+   "id": "e114",
+   "from": "pudendal_nerve",
+   "to": "external_urethral_sphincter",
+   "name": "Willkürliches Schließen",
+   "etymology": "Lateinisch voluntas 'Wille'",
+   "function": "Damit können wir auch einen starken Drang eine Weile zurückhalten.",
+   "images": [],
+   "en": "Voluntary closing"
+  },
+  {
+   "id": "e115",
+   "from": "ureteric_bud",
+   "to": "metanephric_blastema",
+   "name": "Ruf zur Bildung von Kanälchen",
+   "etymology": "Altnordisch kalla 'rufen'",
+   "function": "Beide Gewebe brauchen einander; fehlt ein Signal, entsteht kein Organ.",
+   "images": [],
+   "en": "Call to form tubules"
+  },
+  {
+   "id": "e116",
+   "from": "pronephros",
+   "to": "mesonephros",
+   "name": "Ablösung in der mittleren Region",
+   "etymology": "Altfranzösisch re- 'wieder' + place 'Ort'",
+   "function": "Die spätere Anlage erscheint weiter unten im Körper.",
+   "images": [],
+   "en": "Replacement in the middle region"
+  },
+  {
+   "id": "e117",
+   "from": "mesonephros",
+   "to": "metanephros",
+   "name": "Ablösung durch das bleibende Organ",
+   "etymology": "Altfranzösisch re- 'wieder' + place 'Ort'",
+   "function": "Der erste Harn fließt etwa ab Woche 10 und bildet später das Fruchtwasser.",
+   "images": [],
+   "en": "Replacement by the lasting organ"
+  },
+  {
+   "id": "e118",
+   "from": "diabetic_nephropathy",
+   "to": "albuminuria",
+   "name": "Erstes Leck im Sieb",
+   "etymology": "Altnordisch leka 'tropfen'",
+   "function": "Wird Jahre vor dem Abfall der Filtration gefunden, deshalb testet man es einmal im Jahr.",
+   "images": [],
+   "en": "First leak in the sieve"
+  },
+  {
+   "id": "e119",
+   "from": "bph",
+   "to": "postrenal_injury",
+   "name": "Damm vor dem Ausgang",
+   "etymology": "Mittelniederländisch dam 'Damm'",
+   "function": "Der Harn staut sich auf beiden Seiten zurück.",
+   "images": [],
+   "en": "Dam before the outlet"
+  },
+  {
+   "id": "e120",
+   "from": "nephrolithiasis",
+   "to": "hydronephrosis",
+   "name": "Gestauter Harn über dem Stein",
+   "etymology": "Mittelniederländisch dam 'Damm'",
+   "function": "Meist nur auf einer Seite, mit kolikartigen Schmerzen.",
+   "images": [],
+   "en": "Dammed-up urine above the stone"
+  },
+  {
+   "id": "e121",
+   "from": "vesicoureteral_reflux",
+   "to": "pyelonephritis",
+   "name": "Nach oben getragene Keime",
+   "etymology": "Lateinisch germen 'Spross'",
+   "function": "Wiederholte Infektionen hinterlassen im Kindesalter Narben.",
+   "images": [],
+   "en": "Germs carried upwards"
+  },
+  {
+   "id": "e122",
+   "from": "cystitis",
+   "to": "pyelonephritis",
+   "name": "Aufsteigende Infektion",
+   "etymology": "Lateinisch inficere 'färben'",
+   "function": "Fieber und Flankenschmerz zeigen, dass sie nicht mehr harmlos ist.",
+   "images": [],
+   "en": "Rising infection"
+  },
+  {
+   "id": "e123",
+   "from": "chronic_kidney_disease",
+   "to": "renal_anaemia",
+   "name": "Fehlendes Blutbildungshormon",
+   "etymology": "Griechisch horman 'in Bewegung setzen'",
+   "function": "Tritt meist unterhalb einer Filtration von 30 bis 45 ml/min auf.",
+   "images": [],
+   "en": "Missing blood-forming hormone"
+  },
+  {
+   "id": "e124",
+   "from": "chronic_kidney_disease",
+   "to": "ckd_mbd",
+   "name": "Fehlendes aktives Vitamin D",
+   "etymology": "Lateinisch vita 'Leben'",
+   "function": "Das Kalzium sinkt, das Phosphat steigt, und die Nebenschilddrüsen wachsen.",
+   "images": [],
+   "en": "Missing active vitamin D"
+  },
+  {
+   "id": "e125",
+   "from": "chronic_kidney_disease",
+   "to": "haemodialysis",
+   "name": "Die Maschine übernimmt",
+   "etymology": "Griechisch mechane 'Vorrichtung'",
+   "function": "Beginnt meist, wenn die Filtration unter etwa 10 ml/min liegt oder bei schweren Beschwerden.",
+   "images": [],
+   "en": "Machine takes over"
+  }
+ ]
+}

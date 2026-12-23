@@ -3,7 +3,8 @@
 Aufruf: python3 learning-app/datasets/build_cases.py
 Format:  # id | Titel | Schwierigkeit 1-3     > Geschichte     ? Frage     + richtig | Erklaerung     - falsch | warum nicht
          @ sys:Name; sys:Name (Strukturen zur Frage)     ~ sys:Name | Schritt (Ablauf in der richtigen Reihenfolge, 4-6 Schritte)
-Namen werden ueber Name oder Zweitnamen im Datensatz gefunden; unbekannte Namen brechen den Bau ab."""
+Namen werden ueber Name oder Zweitnamen im Datensatz gefunden; unbekannte Namen brechen den Bau ab.
+Deutsch: cases/de.txt (gleiche Reihenfolge, ohne @ und Schwierigkeit) -> datasets/de/cases.json; Strukturen und Zahl der Zeilen kommen aus dem Englischen."""
 import json, re, sys, difflib
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -22,6 +23,35 @@ def index():
         names[d['meta']['title']]={n['id']:re.sub(r' *\(.*?\)','',n['name']) for n in d['nodes']}
         out[k]=(d['meta']['title'],m)
     return out
+def german(cases):
+    """deutsche Fassung: Texte aus cases/de.txt, alles andere aus den englischen Faellen"""
+    f=HERE/'cases/de.txt'; errs=[]; G=[]; c=None
+    if not f.exists(): return
+    nm={}
+    for x in SYS.values():
+        d=json.loads((HERE/'de'/(x+'.json')).read_text(encoding='utf-8')); nm[d['meta']['title']]={n['id']:re.sub(r' *\(.*?\)','',n['name']) for n in d['nodes']}
+    for no,l in enumerate(f.read_text(encoding='utf-8').splitlines(),1):
+        if not l.strip() or l[0]=='%': continue
+        t,b=l[0],l[2:].strip()
+        if t=='#': i,_,title=b.partition(' | '); c={'id':i.strip(),'title':title.strip(),'story':'','qs':[],'chain':[]}; G.append(c)
+        elif t=='>': c['story']=(c['story']+' '+b).strip()
+        elif t=='?': c['qs'].append({'q':b,'o':[]})
+        elif t in '+-':
+            x,_,y=b.partition(' | '); o=c['qs'][-1]['o']
+            if not y.strip() or (t=='+')!=(not o): errs.append(f'de.txt:{no}: explanation or order wrong')
+            o.append([x.strip(),y.strip()])
+        elif t=='~': c['chain'].append(b)
+        else: errs.append(f'de.txt:{no}: unknown line')
+    if [c['id'] for c in G]!=[c['id'] for c in cases]: errs.append('de.txt: other cases than in cases_*.txt')
+    out=[]
+    for e,g in zip(cases,G):
+        if len(e['qs'])!=len(g['qs']) or len(e['chain'])!=len(g['chain']) or any(len(q['o'])!=4 or len({norm(o[0]) for o in q['o']})!=4 for q in g['qs']): errs.append(g['id']+': number of questions, options or steps differs'); continue
+        R=lambda r:[r[0],r[1],nm[r[0]][r[1]]]
+        out.append({**e,'title':g['title'],'story':g['story'],'qs':[{'q':b['q'],'o':b['o'],'refs':[R(r) for r in a['refs']]} for a,b in zip(e['qs'],g['qs'])],'chain':[[R(a[0]),b] for a,b in zip(e['chain'],g['chain'])]})
+    if errs: print('\n'.join('ERROR '+e for e in errs)); sys.exit(1)
+    long=sum(len(q['o'][0][0])==max(len(o[0]) for o in q['o']) for c in out for q in c['qs']); tot=sum(len(c['qs']) for c in out)
+    (HERE/'de/cases.json').write_text(json.dumps({'type':'wg-cases','version':1,'cases':out},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    print(f'   German: {len(out)} cases (right answer is the longest one in {long} of {tot})')
 def main():
     IDX,errs,cases,c=index(),[],[],None
     def ref(s,where):
@@ -60,5 +90,5 @@ def main():
     if errs: print('\n'.join('ERROR '+e for e in errs)); sys.exit(1)
     if longest>tot*.4: print(f'   hint: the right answer is the longest one in {longest} of {tot} questions')
     (HERE/'cases/cases.json').write_text(json.dumps({'type':'wg-cases','version':1,'cases':cases},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
-    print(f'ok: {len(cases)} cases, {tot} questions')
+    print(f'ok: {len(cases)} cases, {tot} questions'); german(cases)
 if __name__=='__main__': main()
