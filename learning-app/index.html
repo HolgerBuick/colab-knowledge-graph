@@ -87,6 +87,7 @@ button.tag{border:0;cursor:pointer;font:inherit;font-size:12px;padding:2px 10px;
 .mb{position:absolute;padding:3px 6px;min-height:0;font-size:12.5px;font-size:calc(12.5px * var(--fz,1));line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 1px 3px #0002}.mb span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .mb.mid{background:var(--ac);border-color:var(--ac);color:var(--acx);font-weight:600}.mb.more{border-style:dashed;color:var(--mut)}
 .mb.far,.rt0.far{border-color:var(--ac);border-style:dashed;background:var(--acl)}.mb.far{flex-direction:column}.mb.far span{-webkit-line-clamp:2}.mb small{font-size:9.5px;color:var(--mut);line-height:1.1;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.box{border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:12px 14px;margin:0 0 12px}.deck.slim{display:flex;gap:8px;align-items:center;padding:8px 12px;margin-bottom:8px}.deck.slim>div{flex:1;min-width:0}.deck.slim h3{margin:0;font-size:15px}
 .ml{fill:none;stroke:var(--mut);stroke-width:1.3;opacity:.55}.ml.own{stroke:var(--ac);stroke-width:2;opacity:.9}.ml.on{stroke:var(--badb);stroke-width:3.5;opacity:1}.ml.back{stroke-dasharray:5 4}
 .mh1{fill:none;stroke:transparent;stroke-width:22;cursor:pointer;pointer-events:stroke}.mk0{fill:var(--mut)}.mk1{fill:var(--ac)}
 .tpr{margin:8px 0}.tpr>div:first-child{display:flex;justify-content:space-between;gap:10px}.tpr .bar{margin:2px 0}.tpr .bar .st{background:#9db4ff}
@@ -192,7 +193,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 <dialog id="dMenu"><h3>Menu</h3><div class="menu">
   <div class="mh">Learn</div><div class="mg">
     <button data-m="study">★ My study list</button><button data-m="prog">📈 Progress</button>
-    <button data-m="cards">🃏 Flashcards</button><button data-m="quiz">🎲 Quiz</button><button data-m="practice" class="full">🎮 Practice: test, pairs, path, speed round</button>
+    <button data-m="cards">🃏 Flashcards</button><button data-m="quiz">🎲 Quiz</button><button data-m="cases" class="full">🩺 Cases: what happened to this patient?</button><button data-m="practice" class="full">🎮 Practice: test, pairs, path, speed round</button>
     <button data-m="srs" class="full">⚙ Study settings (daily limits, steps)</button></div>
   <div class="mh">Datasets</div><div class="mg">
     <button data-m="lib">📚 Library</button><button data-m="cat">🌐 Catalog</button>
@@ -327,6 +328,7 @@ const sayBtn=t=>canSay?`<button class="say" data-say="${esc(t)}" aria-label="Pro
 const hrow=(t,attr='')=>`<div class="hrow"><h2${attr}>${esc(t)}</h2>${sayBtn(t)}</div>`;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
+let caseList=[],caseSha='',caseProg={},caseIdx=null;   /* cases: stories across datasets */
 let data,N={},E={},kids={},collapsed=new Set(),selId=null,selE=null,curTitle='',lib={},ed=null,curQ=null,score={right:0,total:0},loadNotes=[];
 
 /* ---------- Storage: IndexedDB (localStorage only as a fallback) ---------- */
@@ -395,6 +397,8 @@ async function initStore(){
   }
   lib={};
   for(const k of Object.keys(all))if(k.startsWith('g:')&&all[k]&&all[k].data&&Array.isArray(all[k].data.nodes))lib[k.slice(2)]=all[k];
+  if(all.cases&&Array.isArray(all.cases.list)){caseList=all.cases.list;caseSha=all.cases.sha||''}
+  for(const [k,v] of Object.entries(all.caseProg||{})){const x=caseClean(v);if(x)caseProg[k]=x}
   prog=all.prog||{};last=all.last||'';lastExport=all.lastExport||0;
   srs=sanitizeSrs(all.srs);hist=(all.hist&&typeof all.hist==='object')?all.hist:{};
   firstUse=all.firstUse||Date.now();if(!all.firstUse)await kvSet('firstUse',firstUse);
@@ -556,6 +560,7 @@ ${gallery(n)}
 ${sub}
 <details class="dsec" open><summary>Connections &amp; pathways (${cons.length})</summary>${cons.length?connRows(cons.filter(e=>e.from===id),'out','Leads to')+connRows(cons.filter(e=>e.to===id&&e.from!==id),'in','Comes from'):'<span class="hint">—</span>'}<div class="hint" style="margin-top:6px">${cons.length?'Tap a name to go there. ⓘ shows the connection itself.':''}</div></details>
 ${alsoHtml(n)}
+${casesHtml(n)}
 <details class="dsec ed"><summary>Edit</summary><div class="row" style="margin-top:0"><button data-act="edit-n">✎ Edit</button><button data-act="add-sub">＋ Substructure</button><button data-act="add-edge">＋ Connection</button></div></details>
 ${qboxHtml()}`;
   nextQ();goTab('d');$('#pDetail').scrollTop=0;hydrateImgs();
@@ -1535,6 +1540,9 @@ function deckInfo(title){
 const daysFor=n=>{const d=Math.ceil(n/Math.max(1,srs.newPerDay));return d<14?d+' day'+(d===1?'':'s'):d<70?'about '+Math.round(d/7)+' weeks':'about '+Math.round(d/30)+' months'};
 const coreNote=infos=>{const a=infos.filter(i=>i.learned||i.title===curTitle),left=a.reduce((s,i)=>s+i.total-i.learned,0);return 'The main topics and the structures most pathways run through. '+(left?left+' cards left in your started datasets: '+daysFor(left)+' at '+srs.newPerDay+' new a day.':'You have started all of them ✓. Switch to everything for the details.')};
 const inWords=ms=>{const h=Math.round(ms/36e5);return h<1?'less than an hour':h<24?'about '+h+' hour'+(h>1?'s':''):'about '+Math.round(h/24)+' day'+(h>=36?'s':'')};
+/* datasets without any answer yet take one line each, so that Today stays short */
+const slim=i=>Object.keys(lib).length>3&&!i.learned&&i.title!==curTitle&&!i.listed;
+const slimDeck=i=>`<div class="deck slim"><div><h3>${esc(i.title)}${i.core?' <span class="tag">⭐ essentials</span>':''}</h3><span class="hint">${i.total} cards${i.fresh?' · '+i.fresh+' new today':i.capped?' · Daily limit reached ✓':''}</span></div><button data-open="${esc(i.title)}" aria-label="Browse ${esc(i.title)}">☰</button>${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 new</button>`:`<button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'} aria-label="Learn ${esc(i.title)}">🎓 Learn</button>`}</div>`;
 function showToday(){
   selE=null;ed=null;
   const titles=Object.keys(lib).sort((a,b)=>(b===curTitle)-(a===curTitle));
@@ -1547,14 +1555,14 @@ function showToday(){
   $('#detail').innerHTML='<h2>Today</h2><div class="goal"><div class="bar" title="Daily goal"><i style="width:'+goalPct+'%"></i></div><span class="hint">'+(dn>=srs.goal?'✓ Goal reached: ':'')+dn+' of '+srs.goal+' answers today'+(sk?' · 🔥 '+sk+' day'+(sk>1?'s':'')+' in a row':'')+'</span></div><p class="hint">'+(totalDue?totalDue+' card'+(totalDue>1?'s':'')+' to study'+(infos.length>1?' in '+infos.length+' datasets: '+repeat+' to repeat, '+newLeft+' new (your choice from which dataset)':''):'Nothing due. Come back later, or browse and explore.')+'</p>'+
     (infos.length?`<div class="row" style="margin:0 0 12px;align-items:center"><button data-act="corescope" aria-pressed="${cardScope==='core'}">${cardScope==='core'?'⭐ Essentials only · switch to everything':'⭐ Start with the essentials'}</button></div>${cardScope==='core'?'<p class="hint" style="margin-top:-4px">'+coreNote(infos)+'</p>':''}`:'')+
     (()=>{if(infos.length<2)return '';const m=mixPlan();return m.due&&m.decks>1?'<div class="row" style="margin:0 0 12px"><button class="p" data-act="learnall" style="flex:1;min-height:50px;font-weight:600">🎓 Learn all together ('+Math.min(m.due,20)+')</button></div>':''})()+
-    '<div id="updn">'+updHtml()+'</div>'+
-    infos.map(i=>`<div class="deck${i.title===curTitle?' cur':''}"><h3>${esc(i.title)}${i.title===curTitle?' <span class="hint">· open</span>':''}${i.core?' <span class="tag">⭐ essentials</span>':''}${i.listed?` <button class="tag" data-slist="${esc(i.title)}">★ study list</button>`:''}</h3>`+
+    '<div id="updn">'+updHtml()+'</div>'+caseBox()+
+    infos.map((i,k)=>(slim(i)&&!slim(infos[k-1]||{learned:1})?`<div class="sec" style="margin-bottom:8px"><b>Not started yet (${infos.filter(slim).length})</b></div>`:'')+(slim(i)?slimDeck(i):`<div class="deck${i.title===curTitle?' cur':''}"><h3>${esc(i.title)}${i.title===curTitle?' <span class="hint">· open</span>':''}${i.core?' <span class="tag">⭐ essentials</span>':''}${i.listed?` <button class="tag" data-slist="${esc(i.title)}">★ study list</button>`:''}</h3>`+
       `<div class="stats">${i.due?`${[['new',i.fresh,'new'],['learning',i.learning,'learning'],['review',i.review,'to review']].map(([k,n,l])=>n?`<button class="tag" data-lonly="${esc(i.title)}|${k}">${n} ${l}</button>`:`<span class="tag off">${n} ${l}</span>`).join('')}`:`<span class="tag">${i.capped?'Daily limit reached ✓':'All caught up ✓'}</span>`}</div>`+
       `<div class="bar" title="${i.mastered} of ${i.total} cards mature"><i style="width:${i.total?Math.round(i.mastered/i.total*100):0}%"></i></div>`+
       `<span class="hint">${i.learned} of ${i.total} cards started · ${i.mastered} mature${!i.due&&i.next<Infinity?' · next card in '+inWords(i.next-Date.now()):''}</span>`+
-      `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Learn${i.due?' ('+Math.min(i.due,20)+')':''}</button>${!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Study ahead (${Math.min(i.ahead,20)})</button>`:''}${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 more new</button>`:''}<button data-open="${esc(i.title)}">☰ Browse</button></div><div class="row r3">${[['cards','🃏 Flashcards'],['quiz','🎲 Quiz'],['practice','🎮 Practice']].map(([k,l])=>`<button data-deckact="${esc(i.title)}|${k}">${l}</button>`).join('')}</div></div>`).join('')+
+      `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Learn${i.due?' ('+Math.min(i.due,20)+')':''}</button>${!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Study ahead (${Math.min(i.ahead,20)})</button>`:''}${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 more new</button>`:''}<button data-open="${esc(i.title)}">☰ Browse</button></div><div class="row r3">${[['cards','🃏 Flashcards'],['quiz','🎲 Quiz'],['practice','🎮 Practice']].map(([k,l])=>`<button data-deckact="${esc(i.title)}|${k}">${l}</button>`).join('')}</div></div>`)).join('')+
     (infos.length?'':'<p class="hint">No datasets yet.</p>')+
-    `<div class="row"><button data-act="cprog">📈 Progress</button><button data-m="practice">🎮 Practice</button><button data-m="lib">📚 Library</button><button data-m="cat">🌐 Dataset catalog</button></div>`;
+    `<div class="row"><button data-act="cprog">📈 Progress</button><button data-m="practice">🎮 Practice</button><button data-act="cases">🩺 Cases</button><button data-m="lib">📚 Library</button><button data-m="cat">🌐 Dataset catalog</button></div>`;
   goTab('t');$('#pDetail').scrollTop=0;
   lastDetail={k:'t'};pushView(lastDetail);
 }
@@ -1905,6 +1913,7 @@ const ACT={
   'edit-e':()=>editEdge(E[selE]),
   'save-n':saveNode,'save-e':saveEdge,'del-n':delNode,'del-e':delEdge,
   cancel:()=>{ed=null;draft=null;selE?showEdge(selE):selId?showNode(selId):clearDetail()},
+  cases:showCases,casenext:caseNext,casestudy:caseStudy,caseagain:()=>showCase(cr.id,true),caseget:()=>caseGet($('[data-act=caseget]')),
   mapx:()=>{mapX=!mapX;try{localStorage.setItem('wg_mapx',mapX?'1':'0')}catch(e){}mapAll=new Set();showMap(mapId)},
   corescope:()=>{cardScope=cardScope==='core'?'all':'core';try{localStorage.setItem('wg_cscope',cardScope)}catch(e){}showToday()},
   rswap:()=>{const v=curView;if(v&&v.k==='r'&&v.to)showRoute(v.to,v.id)},route:()=>showRoute(mapId),
@@ -2101,10 +2110,10 @@ async function copyText(t,okMsg){
   catch(e){$('#err').textContent='';$('#paste').value=t;dlg.data.showModal();toast('Copy was blocked. Select the text and copy it by hand.');return false}
 }
 async function copyJSON(){await copyText(JSON.stringify(data,null,2),'JSON copied to the clipboard')}
-const progressText=()=>JSON.stringify({type:'wg-progress',version:1,exported:new Date().toISOString(),progress:prog,history:hist,settings:{srs,learnMode,extraQ}},null,2);
+const progressText=()=>JSON.stringify({type:'wg-progress',version:1,exported:new Date().toISOString(),progress:prog,history:hist,cases:caseProg,settings:{srs,learnMode,extraQ}},null,2);
 async function exportProgress(){if(await saveText('flashcard-progress-'+todayStr()+'.json',progressText()))markExport()}
 /* everything in one file; restore it with ☰ → Import dataset (same file picker) */
-const backupText=()=>JSON.stringify({type:'wg-backup',version:1,exported:new Date().toISOString(),datasets:Object.keys(lib).map(t=>({title:t,saved:lib[t].saved||0,data:lib[t].data,...(lib[t].src?{src:lib[t].src}:{})})),progress:prog,history:hist,settings:{srs,learnMode,extraQ}});
+const backupText=()=>JSON.stringify({type:'wg-backup',version:1,exported:new Date().toISOString(),datasets:Object.keys(lib).map(t=>({title:t,saved:lib[t].saved||0,data:lib[t].data,...(lib[t].src?{src:lib[t].src}:{})})),progress:prog,history:hist,cases:caseProg,settings:{srs,learnMode,extraQ}});
 const backupName=()=>'study-backup-'+todayStr()+'.json';
 async function backupAll(){
   if(!Object.keys(lib).length){toast('There is nothing to back up yet.');return}
@@ -2182,6 +2191,8 @@ function mergeProgress(inc){
     if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&Number.isFinite(v)&&v>0&&v<100000&&v>(hist[k]|0)){hist[k]=v|0;days++}
   }
   if(days)kvSet('hist',hist);
+  /* solved cases: the copy with more attempts wins */
+  if(inc.cases&&typeof inc.cases==='object'){let ch=false;for(const [k,v] of Object.entries(inc.cases)){const x=caseClean(v);if(x&&/^[\w-]+$/.test(k)&&x.n>((caseProg[k]||{}).n|0)){caseProg[k]=x;ch=true}}if(ch)kvSet('caseProg',caseProg)}
   /* study settings come along only on a device that still has the defaults, so a merge never overwrites your own choices */
   let sett=false;const st=inc.settings;
   if(st&&typeof st==='object'&&JSON.stringify(srs)===JSON.stringify(SRS_DEF)&&learnMode==='mix'&&extraQ){
@@ -2330,12 +2341,14 @@ let catItems=[],catBase='datasets/';
    Opened from a file, there is no such address, so it comes straight from GitHub. */
 const GH_BASE='https://raw.githubusercontent.com/HolgerBuick/colab-knowledge-graph/main/learning-app/datasets/';
 const webVersion=()=>location.protocol==='http:'||location.protocol==='https:';
+let caseSrc=null;
 async function loadIndex(){
   catBase=webVersion()?'datasets/':GH_BASE;
   const r=await fetch(catBase+'index.json',{cache:'no-store'});
   if(!r.ok)throw new Error('HTTP '+r.status);
   const c=await r.json();
   if(!c||!Array.isArray(c.datasets))throw new Error('unexpected format');
+  caseSrc=c.cases&&typeof c.cases.file==='string'&&/^[\w.-]+\/[\w.-]+\.json$/.test(c.cases.file)?c.cases:null;
   catItems=c.datasets.filter(e=>e&&typeof e.title==='string'&&typeof e.file==='string'&&/^[\w.-]+\.json$/.test(e.file));
 }
 /* one dataset file; the fingerprint must match the catalog, so that an older saved copy never counts as the new version */
@@ -2368,6 +2381,7 @@ async function getAll(btn){
       try{const j=parseDataset(await fetchDataset(l[i]));j.meta.title=l[i].title;if(!lib[l[i].title]&&await addDataset(j,l[i].sha1))n++}catch(e){bad.push(l[i].title+': '+e.message)}
     }
     await markSeen(catItems.map(e=>e.title));
+    try{await loadCases()}catch(e){}
   }catch(e){bad.push('Could not load the catalog'+(navigator.onLine===false?' (you are offline)':'')+': '+e.message)}
   getting=false;
   if(n&&!curTitle){const e=catItems.find(e=>lib[e.title]);load(clone(lib[e.title].data),true);showToday()}
@@ -2435,7 +2449,9 @@ async function lookForDataUpdates(){
   try{catSeen=await kvGet('catSeen')||[];if(!Array.isArray(catSeen))catSeen=[];await loadIndex()}catch(e){return}
   if(!Object.keys(lib).length){const w=$('#welInfo');if(w)w.textContent=welInfo();return}
   await markSeen(Object.keys(lib).filter(x=>catItems.some(e=>e.title===x)));
-  updNote();await autoUpdate();
+  updNote();
+  try{if(await loadCases()&&curView&&curView.k==='t'&&!document.querySelector('dialog[open]'))showToday()}catch(e){}
+  await autoUpdate();
 }
 async function addFromCatalog(i,btn){
   const e=catItems[i];if(!e)return;
@@ -2647,6 +2663,100 @@ function showPractice(g,n){
   if(pg_.g==='speed')spdTimer=setInterval(speedTick,250);
   lastDetail={k:'g',g:pg_.g==='menu'?undefined:pg_.g};pushView(lastDetail);
 }
+/* ---------- Cases: short patient stories that connect several datasets ----------
+   Content: datasets/cases/cases.json, listed in the catalog index, kept on the device (kv "cases"). Results: kv "caseProg"
+   {id:{n attempts, r right, of, ivl days, due}}. A solved case returns after 14, 45 and 120 days, a weak one after 3. */
+const caseClean=v=>v&&Number.isFinite(v.due)&&v.n>0&&v.of>0?{n:v.n|0,r:Math.min(v.r|0,v.of|0),of:v.of|0,ivl:v.ivl|0,due:v.due}:null;
+async function loadCases(){
+  if(!caseSrc||caseSrc.sha1===caseSha)return false;
+  const j=JSON.parse(await fetchDataset(caseSrc)),str=x=>typeof x==='string',ref=x=>Array.isArray(x)&&x.length>2&&x.every(str);
+  if(!j||j.type!=='wg-cases'||!Array.isArray(j.cases))throw new Error('unexpected format');
+  const l=j.cases.filter(c=>c&&str(c.id)&&/^[\w-]+$/.test(c.id)&&str(c.title)&&str(c.story)&&Array.isArray(c.systems)&&c.systems.every(str)&&Array.isArray(c.qs)&&c.qs.length&&c.qs.every(q=>str(q.q)&&Array.isArray(q.o)&&q.o.length>1&&q.o.every(o=>Array.isArray(o)&&str(o[0])&&str(o[1]))&&Array.isArray(q.refs)&&q.refs.every(ref))&&Array.isArray(c.chain)&&c.chain.every(s=>ref(s[0])&&str(s[1])));
+  caseList=l;caseSha=caseSrc.sha1||'';caseIdx=null;return await kvSet('cases',{sha:caseSha,list:l});
+}
+const caseOf=id=>caseList.find(c=>c.id===id);
+const caseDue=c=>{const p=caseProg[c.id];return !!p&&p.due<=Date.now()};
+/* the next useful case: one to repeat, otherwise a new one, easy ones and those about started datasets first */
+function nextCase(not){
+  const l=caseList.filter(c=>c.id!==not),d=l.filter(caseDue).sort((a,b)=>caseProg[a.id].due-caseProg[b.id].due);if(d.length)return d[0];
+  const st=t=>t===curTitle||!!(prog[t]&&prog[t].cards&&Object.keys(prog[t].cards).length),w=c=>c.systems.filter(st).length/c.systems.length-(c.level|0)*.5;
+  return l.filter(c=>!caseProg[c.id]).sort((a,b)=>w(b)-w(a))[0]||null;
+}
+const caseSys=c=>c.systems.map(dsShort).join(' · ');
+function caseBox(){const c=nextCase();return c?`<div class="box" id="caseBox">🩺 <b>Case: ${esc(c.title)}</b><br><span class="hint">${caseDue(c)?'Time to repeat · ':''}connects ${esc(caseSys(c))}</span><div class="row" style="margin:8px 0 0"><button class="p" data-case="${esc(c.id)}">Solve it</button><button data-act="cases">All cases</button></div></div>`:''}
+/* a structure named in a case: opens in its dataset; plain text while that dataset is not on the device */
+const caseRef=r=>lib[r[0]]&&lib[r[0]].data.nodes.some(n=>n.id===r[1])?`<span class="lk" data-xgo="${esc(r[1])}" data-xt="${esc(r[0])}" tabindex="0" role="link">${esc(r[2])}</span>`:`<span class="tag off">${esc(r[2])}</span>`;
+function casesWith(n){
+  if(!caseList.length)return [];
+  if(!caseIdx){caseIdx=new Map();caseList.forEach(c=>[...c.qs.flatMap(q=>q.refs),...c.chain.map(s=>s[0])].forEach(r=>{const k=r[0]+'|'+r[1];caseIdx.has(k)||caseIdx.set(k,new Set());caseIdx.get(k).add(c)}))}
+  const out=new Set();[{t:curTitle,n},...alsoIn(n)].forEach(x=>(caseIdx.get(x.t+'|'+x.n.id)||[]).forEach(c=>out.add(c)));return [...out];
+}
+const casesHtml=n=>{const l=casesWith(n);return l.length?`<details class="dsec" id="ncases" open><summary>In cases (${l.length})</summary>${l.map(c=>`<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>🩺 ${esc(c.title)}</b><small>${esc(caseSys(c))}</small></button></div>`).join('')}</details>`:''};
+let cr=null;
+function showCases(){
+  selE=null;ed=null;$('#crumbs').textContent='Cases';
+  const g=[['To repeat',caseDue],['New',c=>!caseProg[c.id]],['Done',c=>caseProg[c.id]&&!caseDue(c)]],full=caseList.filter(c=>caseProg[c.id]&&caseProg[c.id].r===caseProg[c.id].of).length;
+  $('#detail').innerHTML='<h2>🩺 Cases</h2><p class="hint">Short stories in which several systems work together. Find out what happened and put the events in order.</p>'+
+    (caseList.length?`<div class="bar"><i style="width:${Math.round(full/caseList.length*100)}%"></i></div><p class="hint">${full} of ${caseList.length} solved without a mistake</p>`+g.map(([t,f])=>{const l=caseList.filter(f).sort((a,b)=>(a.level|0)-(b.level|0));return l.length?`<div class="sec"><b>${t} (${l.length})</b>${l.map(c=>{const p=caseProg[c.id];return `<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>${esc(c.title)}</b><small>${'●'.repeat(Math.min(3,c.level|0))}${p?` · last ${p.r} of ${p.of}${p.r===p.of?' ✓':''}`:''} · ${esc(caseSys(c))}</small></button></div>`}).join('')}</div>`:''}).join('')+'<p class="hint">Made-up stories for learning, not medical advice.</p>'
+    :'<div class="row"><button class="p" data-act="caseget">⬇ Get the cases</button></div><div id="caseMsg" aria-live="polite"></div>');
+  goTab('l');$('#pDetail').scrollTop=0;lastDetail={k:'c'};pushView(lastDetail);
+}
+function showCase(id,again){
+  const c=caseOf(id);if(!c)return showCases();
+  selE=null;ed=null;
+  if(again||!cr||cr.id!==id||cr.sha!==caseSha)cr={id,sha:caseSha,i:0,qs:c.qs.map(q=>({ord:shuffle(q.o.map((_,i)=>i)),pick:-1})),ord:shuffle(c.chain.map((_,i)=>i)),k:0,miss:0,bad:-1,over:false};
+  if(cr.k===0&&cr.ord.every((x,i)=>x===i))cr.ord.reverse();
+  drawCase();goTab('l');$('#pDetail').scrollTop=0;lastDetail={k:'c',id};pushView(lastDetail);
+}
+function drawCase(){
+  const c=caseOf(cr.id),nq=c.qs.length;$('#crumbs').textContent='Case';
+  let h=`<h2>🩺 ${esc(c.title)}</h2><div class="hint" style="margin-bottom:8px">${esc(caseSys(c))}</div><div class="sec note" style="font-size:1.03em;line-height:1.5">${esc(c.story)}</div>`;
+  for(let k=0;k<=Math.min(cr.i,nq-1);k++){
+    const q=c.qs[k],s=cr.qs[k],an=s.pick>=0;
+    h+=`<div class="fc" id="cq${k}" style="min-height:0"><span class="hint">Question ${k+1} of ${nq}</span><p style="margin-top:4px"><b>${esc(q.q)}</b></p>${s.ord.map(o=>`<button class="qo${an?(o===0?' ok':o===s.pick?' no':''):''}" data-cpick="${o}"${an?' disabled':''}>${esc(q.o[o][0])}</button>`).join('')}`+
+      (an?`<div class="fdb ${s.pick===0?'ok':'no'}">${s.pick===0?'<b>✓ Correct.</b> ':`<b>✗ Not quite.</b> ${esc(q.o[s.pick][1])}<br><b>${esc(q.o[0][0])}:</b> `}${esc(q.o[0][1])}</div><div class="chips">${q.refs.map(caseRef).join('')}</div>`:'')+
+      (an&&k===cr.i?`<div class="row"><button class="p" data-act="casenext" style="flex:1;min-height:48px">${k<nq-1?'Next question':'Put the events in order'}</button></div>`:'')+'</div>';
+  }
+  if(cr.i>=nq){
+    h+=`<div class="fc" id="cq${nq}" style="min-height:0"><p style="margin-top:0"><b>${cr.over?'How it hangs together':'What came first? Tap the events in order.'}</b></p>`+
+      c.chain.slice(0,cr.k).map((s,i)=>`<div class="rst"><i>${i+1}</i><div>${esc(s[1])}${cr.over?`<div style="margin-top:2px">${caseRef(s[0])}</div>`:''}</div></div>`).join('')+
+      cr.ord.filter(o=>o>=cr.k).map(o=>`<button class="pgb${cr.bad===o?' no':''}" data-cord="${o}">${esc(c.chain[o][1])}</button>`).join('')+(cr.bad>=0?'<p class="hint">Not yet, something else happens before that.</p>':'')+'</div>';
+    if(cr.over){
+      const p=caseProg[c.id],n=caseMissed(c).length,nx=nextCase(c.id);
+      h+=`<div class="fdb ${cr.r===cr.of?'ok':'no'}"><b>${cr.r===cr.of?'✓ Case solved without a mistake':cr.r+' of '+cr.of+' right'}</b><br><span class="hint">${cr.r===cr.of?'':(cr.miss>1?cr.miss+' wrong taps in the order. ':'')}Comes back in ${p.ivl} days.</span></div>`+
+        `<div class="row">${n?`<button data-act="casestudy">★ Add ${n} structure${n>1?'s':''} to my study list</button>`:''}<button data-act="caseagain">↻ Again</button></div><div class="row">${nx?`<button class="p" data-case="${esc(nx.id)}">Next case: ${esc(nx.title)}</button>`:''}<button data-act="cases">All cases</button></div>`;
+    }
+  }
+  $('#detail').innerHTML=h;
+}
+/* structures of the questions that went wrong, as far as their datasets are on the device */
+function caseMissed(c){
+  const m=new Map();c.qs.forEach((q,k)=>{if(cr.qs[k].pick>0)q.refs.forEach(r=>{if(lib[r[0]]&&lib[r[0]].data.nodes.some(n=>n.id===r[1]))m.set(r[0]+'|'+r[1],r)})});return [...m.values()];
+}
+const caseTo=k=>{const el=$('#cq'+k);if(el)el.scrollIntoView({block:'start',behavior:'smooth'})};
+function casePick(o){const s=cr&&cr.qs[cr.i];if(!s||s.pick>=0)return;s.pick=o;histBump(1);drawCase()}
+function caseNext(){if(!cr||!cr.qs[cr.i]||cr.qs[cr.i].pick<0)return;cr.i++;drawCase();caseTo(cr.i)}
+function caseOrder(o){
+  const c=caseOf(cr&&cr.id);if(!c||cr.over)return;
+  if(o!==cr.k){cr.bad=o;cr.miss++;drawCase();return}
+  cr.k++;cr.bad=-1;
+  if(cr.k>=c.chain.length-1){   /* the last one is left over */
+    cr.k=c.chain.length;cr.over=true;histBump(1);cr.of=c.qs.length+1;cr.r=cr.qs.filter(s=>s.pick===0).length+(cr.miss<=1?1:0);
+    const p=caseProg[c.id],full=cr.r===cr.of,ivl=!full?3:!p||p.ivl<14?14:p.due>Date.now()?p.ivl:p.ivl<45?45:120;   /* repeating early does not lengthen the interval */
+    caseProg[c.id]={n:(p?p.n:0)+1,r:cr.r,of:cr.of,ivl,due:dayStart()+ivl*DAY};kvSet('caseProg',caseProg);
+  }
+  drawCase();if(cr.over)caseTo(cr.i);
+}
+function caseStudy(){
+  const c=caseOf(cr&&cr.id);if(!c)return;const by={};caseMissed(c).forEach(r=>(by[r[0]]??=[]).push(r[1]));
+  for(const [t,l] of Object.entries(by))withDeck(t,()=>{const s=studySet();l.forEach(i=>s.add(i));saveStudy(s)});
+  renderTree();toast('Added to the study list of '+Object.keys(by).map(dsShort).join(', ')+'.');
+}
+async function caseGet(b){
+  b.disabled=true;b.textContent='Loading…';
+  try{await loadIndex();await loadCases();if(!caseList.length)throw new Error('no cases found');showCases()}
+  catch(e){b.disabled=false;b.textContent='⬇ Get the cases';$('#caseMsg').innerHTML='<p style="color:var(--dng)">Could not load the cases'+(navigator.onLine===false?' (you are offline)':'')+': '+esc(e.message)+'</p>'}
+}
 function drawPractice(){
   const sc=cardScopeNow(),o=scopeOptions(!!(selId&&N[selId])),P_=pg_;
   $('#crumbs').textContent='Practice';
@@ -2766,7 +2876,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{if(e.target.id==='sb_ds'){if(switchTo(e.target.value))rerenderView()}});
 const MENU={
   lib:openLib,
-  cat:openCatalog,inst:showInstall,srs:openSrs,study:need(showStudy),practice:need(()=>showPractice()),theme:cycleTheme,upd:checkUpdate,fresh:reloadFresh,quiz:need(()=>{quizScope='all';showQuiz()}),
+  cat:openCatalog,inst:showInstall,srs:openSrs,study:need(showStudy),practice:need(()=>showPractice()),cases:need(showCases),theme:cycleTheme,upd:checkUpdate,fresh:reloadFresh,quiz:need(()=>{quizScope='all';showQuiz()}),
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();dlg.prompt.showModal()},
   cards:need(showCards),chk:need(showCheck),prog:need(showProgress),img:need(()=>prefetchImages(true)),
@@ -2847,6 +2957,9 @@ document.addEventListener('click',e=>{
   if(selMode&&(x=t.closest('#tree .tr[data-go]'))){toggleOne(x.dataset.go);renderTree();selUpdate();return}
   if(x=t.closest('[data-xedge]')){const id=x.dataset.xedge;if(switchTo(x.dataset.xt)){renderTree();showEdge(id)}return}
   if(!t.closest('[data-go]')&&(x=t.closest('.cov [data-uncov]'))){x.classList.toggle('open');return}
+  if(x=t.closest('[data-case]')){const c=x.dataset.case;showCase(c,!!(cr&&cr.id===c&&cr.over));return}
+  if(x=t.closest('[data-cpick]')){casePick(+x.dataset.cpick);return}
+  if(x=t.closest('[data-cord]')){caseOrder(+x.dataset.cord);return}
   if(x=t.closest('[data-xmap]')){const id=x.dataset.xmap;if(switchTo(x.dataset.xt))showMap(id);return}
   if(x=t.closest('[data-map]'))return showMap(x.dataset.map);
   if(x=t.closest('[data-mapmore]')){mapAll.add(x.dataset.mapmore);return drawMap()}
@@ -2902,6 +3015,7 @@ function restoreView(v){
     else if(v&&v.k==='q')showQuiz();
     else if(v&&v.k==='f')showCards();
     else if(v&&v.k==='p')showProgress();
+    else if(v&&v.k==='c')v.id?showCase(v.id):showCases();
     else if(v&&v.k==='s')showStudy();
     else if(v&&v.k==='t')showToday();
     else if(v&&v.k==='g')showPractice(v.g);

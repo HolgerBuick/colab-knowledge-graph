@@ -22,7 +22,7 @@ class H(http.server.SimpleHTTPRequestHandler):
             for d in c['datasets']:
                 if d['file'] in state['body']: d['sha1']=hashlib.sha1(state['body'][d['file']]).hexdigest()[:12]
             b=json.dumps(c).encode()
-        else: b=state.get('stale',{}).get(f) or state['body'].get(f) or (APP/'datasets'/f).read_bytes()
+        else: b=state.get('stale',{}).get(f) or state['body'].get(f) or (APP/'datasets'/('cases' if f=='cases.json' else '')/f).read_bytes()
         s.send_response(200); s.send_header('Content-Type','application/json'); s.send_header('Content-Length',str(len(b))); s.end_headers(); s.wfile.write(b)
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),H); threading.Thread(target=srv.serve_forever,daemon=True).start()
 URL='http://127.0.0.1:%d/index.html'%srv.server_address[1]

@@ -134,3 +134,10 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - **Essentials werden berechnet statt von Hand gepflegt.** 4.377 Strukturen sind bei 20 neuen Karten am Tag fast ein Jahr; der Einstieg über das Wichtigste ist in Wochen zu schaffen. Eine fachliche Auswahl kann später dazukommen.
 - **Datensatz-Updates kommen von selbst** (Wunsch von Holger, ersetzt „nur auf Knopfdruck“). Eigenes bleibt, der Rückweg auch; wer zurückgeht, bekommt dieselbe Fassung nicht erneut. Nie mitten im Lernen. Datensätze ohne Katalog-Herkunft werden nur angeboten, weil eigene Texte dort nicht erkennbar sind.
 - **Beim ersten Öffnen fragt die App auf der Startseite**, statt ungefragt zu laden. Neue Datensätze werden einmal angeboten, gelöschte nicht wieder.
+
+## 2026-12-23 · Fallbeispiele
+- **Fälle sind eine eigene Datei, kein Datensatz,** weil sie Strukturen aus mehreren Datensätzen verbinden. Der Bau bricht ab, wenn eine genannte Struktur fehlt.
+- **Jede falsche Antwort hat eine eigene Begründung,** und am Ende werden die Ereignisse geordnet: Ursache und Wirkung sind das eigentliche Lernziel.
+- **Die richtige Antwort darf nicht an der Länge erkennbar sein** (Test: höchstens 40 % sind die längste).
+- **Fälle kommen seltener wieder als Karten** (14, 45, 120 Tage, nach Fehlern 3). Zu frühes Wiederholen verlängert den Abstand nicht.
+- **Hinweis „keine medizinische Beratung“** steht auf der Übersichtsseite.

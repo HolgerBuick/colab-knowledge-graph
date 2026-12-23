@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Baut datasets/cases/cases.json (Fallbeispiele ueber mehrere Datensaetze) aus cases/cases_*.txt. Danach build_catalog.py.
+Aufruf: python3 learning-app/datasets/build_cases.py
+Format:  # id | Titel | Schwierigkeit 1-3     > Geschichte     ? Frage     + richtig | Erklaerung     - falsch | warum nicht
+         @ sys:Name; sys:Name (Strukturen zur Frage)     ~ sys:Name | Schritt (Ablauf in der richtigen Reihenfolge, 4-6 Schritte)
+Namen werden ueber Name oder Zweitnamen im Datensatz gefunden; unbekannte Namen brechen den Bau ab."""
+import json, re, sys, difflib
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+SYS={'nerv':'nervous-system','card':'cardiovascular-system','cell':'cell-biology','skel':'skeletal-system','musc':'muscular-system','resp':'respiratory-system',
+     'dige':'digestive-system','urin':'urinary-system','endo':'endocrine-system','immu':'immune-system','repr':'reproductive-system','skin':'skin-and-senses'}
+norm=lambda s:re.sub(r'[^a-z0-9]+',' ',s.lower()).strip()
+names={}
+def index():
+    out={}
+    for k,f in SYS.items():
+        d=json.loads((HERE/(f+'.json')).read_text(encoding='utf-8')); m={}
+        for n in d['nodes']:
+            for s in (n['name'],re.sub(r'\(.*?\)','',n['name'])): m.setdefault(norm(s),n['id'])
+        for n in d['nodes']:
+            for s in n.get('synonyms',[])+re.findall(r'\((.*?)\)',n['name']): m.setdefault(norm(s),n['id'])
+        names[d['meta']['title']]={n['id']:re.sub(r' *\(.*?\)','',n['name']) for n in d['nodes']}
+        out[k]=(d['meta']['title'],m)
+    return out
+def main():
+    IDX,errs,cases,c=index(),[],[],None
+    def ref(s,where):
+        k,_,name=s.strip().partition(':')
+        if k not in IDX: errs.append(f'{where}: unknown system "{s}"'); return None
+        t,m=IDX[k]; i=m.get(norm(name))
+        if not i: errs.append(f'{where}: "{name}" not in {t}; near: '+', '.join(difflib.get_close_matches(norm(name),m,4,.5))); return None
+        return [t,i,names[t][i]]
+    for f in sorted((HERE/'cases').glob('cases_*.txt')):
+        for no,l in enumerate(f.read_text(encoding='utf-8').splitlines(),1):
+            if not l.strip(): continue
+            w=f'{f.name}:{no}'; tag,body=l[0],l[2:].strip()
+            if tag=='#':
+                p=[x.strip() for x in body.split('|')]; c={'id':p[0],'title':p[1],'level':int(p[2]),'story':'','qs':[],'chain':[]}; cases.append(c)
+            elif tag=='>': c['story']=(c['story']+' '+body).strip()
+            elif tag=='?': c['qs'].append({'q':body,'o':[],'refs':[]})
+            elif tag in '+-':
+                a,_,b=body.partition(' | '); o=c['qs'][-1]['o']
+                if not b: errs.append(w+': explanation missing')
+                if (tag=='+')!=(not o): errs.append(w+': the right answer (+) comes first and once')
+                o.append([a.strip(),b.strip()])
+            elif tag=='@': c['qs'][-1]['refs']=[r for r in (ref(s,w) for s in body.split(';') if s.strip()) if r]
+            elif tag=='~':
+                a,_,b=body.partition(' | '); c['chain'].append([ref(a,w),b.strip()])
+            else: errs.append(w+': unknown line')
+    ids=[c['id'] for c in cases]; errs+=[f'duplicate id {i}' for i in set(ids) if ids.count(i)>1]
+    longest=tot=0
+    for c in cases:
+        if len(c['qs'])<3 or not 4<=len(c['chain'])<=6 or len(c['story'])<60: errs.append(c['id']+': too few questions, steps or text')
+        for q in c['qs']:
+            if len(q['o'])!=4 or len({norm(o[0]) for o in q['o']})!=4: errs.append(c['id']+': four different options needed: '+q['q'])
+            if not q['refs']: errs.append(c['id']+': no structures: '+q['q'])
+            tot+=1; L=[len(o[0]) for o in q['o']]; longest+=L[0]==max(L)
+        c['systems']=sorted({r[0] for q in c['qs'] for r in q['refs']}|{s[0][0] for s in c['chain'] if s[0]})
+        if len(c['systems'])<2: errs.append(c['id']+': a case should connect at least two datasets')
+    if errs: print('\n'.join('ERROR '+e for e in errs)); sys.exit(1)
+    if longest>tot*.4: print(f'   hint: the right answer is the longest one in {longest} of {tot} questions')
+    (HERE/'cases/cases.json').write_text(json.dumps({'type':'wg-cases','version':1,'cases':cases},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    print(f'ok: {len(cases)} cases, {tot} questions')
+if __name__=='__main__': main()
