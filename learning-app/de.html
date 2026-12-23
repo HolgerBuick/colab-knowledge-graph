@@ -163,6 +163,12 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
  .tabs{display:flex}.tr{min-height:46px}.ta{height:46px;width:44px}
  #detail h2{font-size:calc(20px * var(--fz,1))}
 }
+.sbt{display:flex;gap:8px;margin:0 0 10px}.sbt button{min-height:40px;font-size:14px;padding:4px 12px}#sbTog{flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}#sbTx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}
+#sbTog[aria-expanded=true]{border-color:var(--ac)}#sbTog[aria-expanded=true] #sbTx{white-space:normal}
+html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{display:none}
+.ways{display:grid;gap:8px;margin:10px 0}.ways button{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 12px;min-height:56px;width:100%;background:var(--card)}.ways i{font-style:normal;font-size:22px;flex:none;width:28px;text-align:center}.ways b{display:block;font-size:15px}.ways small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.menu h3{margin-top:0}.row.sm button{min-height:38px;padding:4px 12px;font-size:14px}.mg .p{text-align:center;font-weight:600}
+@media(max-width:800px){#crumbs:not(:has(*)){display:none}}
 </style>
 </head>
 <body>
@@ -173,7 +179,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 </header>
 <div id="warn" role="alert" hidden><span id="warnTx"></span><button id="warnGo" class="p" hidden></button><button id="warnX" aria-label="Ausblenden">✕</button></div>
 <div id="upd" role="status" hidden><span>Eine neue Version der App ist bereit.</span><button class="p" id="updGo">Aktualisieren</button><button id="updX" aria-label="Später">✕</button></div>
-<div id="inst" role="status" hidden><span>📲 Installiere die App auf deinem Gerät, dann läuft sie auch ohne Internet.</span><button class="p" id="instHow">Wie?</button><button id="instX" aria-label="Ausblenden">✕</button></div>
+<div id="inst" role="status" hidden><span>📲 App installieren: geht auch ohne Internet.</span><button class="p" id="instHow">Wie?</button><button id="instX" aria-label="Ausblenden">✕</button></div>
 <div id="panes">
   <section id="pOutline">
     <div class="ph"><h1 id="title">Wissensgraph</h1><div class="b">
@@ -193,31 +199,32 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 </div>
 
 <div id="toast" role="status"></div>
-<dialog id="dMenu"><h3>Menü</h3><div class="menu">
-  <div class="mh">Lernen</div><div class="mg">
-    <button data-m="study">★ Meine Studienliste</button><button data-m="prog">📈 Fortschritt</button>
-    <button data-m="cards">🃏 Karten</button><button data-m="quiz">🎲 Quiz</button><button data-m="cases" class="full">🩺 Fälle: Was ist hier passiert?</button><button data-m="practice" class="full">🎮 Üben: Test, Paare, Weg, Schnellrunde</button>
-    <button data-m="hear">🎧 Vorlesen</button><button data-m="roots">🏛 Wortstämme</button><button data-m="conf" class="full">🔀 Verwechslungen: was du durcheinanderbringst</button>
+<dialog id="dMenu"><div class="menu" data-page="1"><h3>Menü</h3>
+  <div class="mg">
+    <button data-m="practice" class="full p">🎮 Alle Lernwege</button>
+    <button data-m="prog">📈 Fortschritt</button><button data-m="study">★ Meine Studienliste</button>
     <button data-m="srs" class="full">⚙ Lerneinstellungen (Tagesmenge, Schritte)</button></div>
   <div class="mh">Datensätze</div><div class="mg">
     <button data-m="lib">📚 Bibliothek</button><button data-m="cat">🌐 Katalog</button>
     <button data-m="data" class="full">📂 Datensatz importieren (Datei oder Text)</button></div>
-  <div class="mh">Bearbeiten</div><div class="mg">
+  <div class="mh">App</div><div class="mg">
+    <button data-m="lang" lang="en">🇬🇧 App in English</button><button data-m="upd">🔄 Nach neuer Version sehen</button>
+    <button data-m="fz" id="mFz">🔠 Schrift: Normal</button><button data-m="theme" id="mTheme">🌓 Farben: Auto</button>
+    <button data-m="backup">💾 Alles sichern</button><button data-m="shareapp">🔗 App teilen</button>
+    <button data-m="inst" id="mInst" class="full" style="display:none">📲 App installieren</button></div>
+  <div class="row"><button data-mp="2" style="flex:1">🛠 Mehr: Bearbeiten, Dateien, Bilder</button><button data-close>Schließen</button></div></div>
+<div class="menu" data-page="2" hidden><h3>Mehr</h3>
+  <div class="mg">
     <button data-m="addN">＋ Struktur</button><button data-m="addE">＋ Verbindung</button>
-    <button data-m="prompt" class="full">✨ KI-Auftrag für neue Themen</button></div>
-  <div class="mh">Teilen</div><div class="mg">
-    <button data-m="shareapp" class="full">🔗 App mit jemandem teilen</button></div>
-  <div class="mh">Sicherung</div><div class="mg">
-    <button data-m="backup" class="full">💾 Alles sichern (Datensätze, Lernstand, Einstellungen)</button><button data-m="share" id="mShare" class="full" style="display:none">📤 Sicherung teilen (Drive, Mail, …)</button>
+    <button data-m="prompt">✨ KI-Auftrag für neue Themen</button><button data-m="chk">🩺 Datenprüfung</button></div>
+  <div class="mh">Dateien</div><div class="mg">
     <button data-m="exp">⬇ Datensatz speichern</button><button data-m="copy">📋 JSON kopieren</button>
-    <button data-m="link" id="mLink" class="full">🔗 Datei verknüpfen (speichert selbst)</button><button data-m="unlink" id="mUnlink" class="full" style="display:none">✖ Datei lösen</button></div>
-  <div class="mh">Bilder und Werkzeuge</div><div class="mg">
+    <button data-m="link" id="mLink" class="full">🔗 Datei verknüpfen (speichert selbst)</button><button data-m="unlink" id="mUnlink" class="full" style="display:none">✖ Datei lösen</button>
+    <button data-m="share" id="mShare" class="full" style="display:none">📤 Sicherung teilen (Drive, Mail, …)</button></div>
+  <div class="mh">Bilder und Speicher</div><div class="mg">
     <button data-m="img" id="mImg">🖼 Offline-Bilder</button><button data-m="imgst">📁 Speicher &amp; SD-Karte</button>
-    <button data-m="imgclear">🗑 Alle Bilder löschen</button><button data-m="fz" id="mFz">🔠 Schrift: Normal</button>
-    <button data-m="lang" lang="en" class="full">🇬🇧 App in English</button>
-    <button data-m="chk">🩺 Datenprüfung</button><button data-m="theme" id="mTheme">🌓 Farben: Auto</button><button data-m="inst" id="mInst" style="display:none">📲 App installieren</button>
-    <button data-m="upd">🔄 Nach neuer Version sehen</button><button data-m="fresh">♻ App neu laden</button></div>
-</div><div class="row"><button data-close>Schließen</button></div></dialog>
+    <button data-m="imgclear">🗑 Alle Bilder löschen</button><button data-m="fresh">♻ App neu laden</button></div>
+  <div class="row"><button data-mp="1" style="flex:1">← Zurück</button><button data-close>Schließen</button></div></div></dialog>
 
 <dialog id="dImgSt"><h3>Speicher und Bilder</h3>
   <p class="hint" id="ist_quota" style="margin-top:0"></p>
@@ -487,7 +494,7 @@ function load(d,noSave,keep){
   if(selMode){selMode=false;$('#pOutline').classList.remove('selmode');$('#bSel').classList.remove('on')}
   $('#title').textContent=dsN(curTitle);renderTree();if(keep){selId=selE=null;ed=null}else clearDetail();
   clearTimeout(pfT);pfT=setTimeout(prefetchImages,800);
-  {const n=dataIssues(false).length;if(n)toast('Geladen mit '+n+' Hinweis'+(n>1?'en':'')+'. Siehe ☰ → Datenprüfung.')}
+  {const n=dataIssues(false).length;if(n)toast('Geladen mit '+n+' Hinweis'+(n>1?'en':'')+'. Siehe ☰ → Mehr → Datenprüfung.')}
   return true;
 }
 
@@ -527,7 +534,7 @@ function renderTree(){
     $('#tcount').textContent=hit.length+' von '+data.nodes.length+' Strukturen angezeigt';
   }else $('#tcount').textContent='';
   $('#bStar').classList.toggle('on',!!treeVis);
-  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Willkommen 👋</h2><p>Lerne Anatomie und Physiologie mit Karteikarten, Quiz und Übersichtskarten.</p><p class="hint" id="welInfo">'+welInfo()+'</p><div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600">⬇ Alle Datensätze holen</button><button data-wcat>🌐 Aus dem Katalog wählen</button><button data-wel>📂 Datei(en) importieren</button></div><div id="welMsg" aria-live="polite"></div></div>':data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">Noch keine Strukturen. Nutze ☰ → Struktur.</p>';
+  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Willkommen 👋</h2><p>Lerne Anatomie und Physiologie mit Karteikarten, Quiz und Übersichtskarten.</p><p class="hint" id="welInfo">'+welInfo()+'</p><div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600">⬇ Alle Datensätze holen</button><button data-wcat>🌐 Aus dem Katalog wählen</button><button data-wel>📂 Datei(en) importieren</button></div><div id="welMsg" aria-live="polite"></div></div>':data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">Noch keine Strukturen. Nutze ☰ → Mehr → ＋ Struktur.</p>';
   t.scrollTop=st;
 }
 function clearDetail(){
@@ -556,16 +563,16 @@ function showNode(id){
   const chain=[];for(let c=n;c;c=c.parent?N[c.parent]:null)chain.unshift(c);
   $('#crumbs').innerHTML=chain.map(c=>link(c.id,c.name)).join(' › ');
   const ks=kids[id]||[],cons=data.edges.filter(e=>e.from===id||e.to===id);
-  const sub=ks.length?`<details class="dsec" open><summary>Besteht aus (${ks.length})</summary><div class="chips">${ks.map(k=>link(k,N[k].name)).join('')}</div></details>`:'';
+  const sub=ks.length?`<details class="dsec" open><summary>Besteht aus (${ks.length})</summary><div class="chips">${ks.map(k=>link(k,N[k].name)).join('')}</div><div class="row sm"><button data-act="sum">📄 Zusammenfassung</button><button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'★ Alle auf der Studienliste · entfernen':'☆ Alle auf die Studienliste ('+branchIds(id).length+')'}</button></div></details>`:'';
   $('#detail').innerHTML=`${hrow(n.name)}${n.parent&&N[n.parent]?`<span class="hint">Teil von</span> ${plink(n.parent)}`:'<span class="tag">Oberste Ebene</span>'}
-${synOf(n).length?`<div class="hint" style="margin-top:4px">Auch genannt: ${esc(synOf(n).join(', '))}</div>`:''}${n.en?`<div class="hint" id="nen">Englisch: ${esc(n.en)}</div>`:''}${hasOther(n)?`<div style="margin-top:6px"><button class="olang" data-act="othl" aria-expanded="false" aria-label="${LANG==='de'?'Diesen Text auf Englisch zeigen':'Diesen Text auf Deutsch zeigen'}">🌐 ${LANG==='de'?'EN':'DE'}</button></div><div id="oth"></div>`:''}
-<div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Das lernen</button><button data-act="study-toggle">${studySet().has(id)?'★ Auf der Studienliste · entfernen':'☆ Auf die Studienliste'}</button>${(kids[id]||[]).length?`<button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'− Samt Unterstrukturen entfernen':'＋ Mit Unterstrukturen ('+(branchIds(id).length-1)+')'}</button>`:''}${cons.length||branchIds(id).some(i=>i!==id&&data.edges.some(e=>e.from===i||e.to===i))?`<button data-map="${esc(id)}">🗺 Karte</button>`:''}${(kids[id]||[]).length?'<button data-act="sum">📄 Zusammenfassung</button>':''}<button data-cmp="${esc(id)}">⚖ Vergleichen</button></div>
+${synOf(n).length?`<div class="hint" style="margin-top:4px">Auch genannt: ${esc(synOf(n).join(', '))}</div>`:''}${n.en?`<div class="hint" id="nen">Englisch: ${esc(n.en)}</div>`:''}
+<div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Das lernen</button><button data-act="study-toggle" aria-label="${studySet().has(id)?'Auf der Studienliste, entfernen':'Auf die Studienliste'}">${studySet().has(id)?'★ Auf der Studienliste':'☆ Studienliste'}</button>${hasOther(n)?`<button class="olang" data-act="othl" aria-expanded="false" aria-label="${LANG==='de'?'Diesen Text auf Englisch zeigen':'Diesen Text auf Deutsch zeigen'}">🌐 ${LANG==='de'?'EN':'DE'}</button>`:''}</div>${hasOther(n)?'<div id="oth"></div>':''}
 <div class="sec"><b>Funktion &amp; Beschreibung</b>${n.function?esc(n.function):'<span class="hint">Noch nichts eingetragen.</span>'}</div>
 ${n.note?`<div class="sec note"><b>Meine Notiz</b>${esc(n.note)}</div>`:''}
 ${n.etymology?`<div class="sec"><b>Wortherkunft</b>${esc(n.etymology)}${rootChips(n)}</div>`:''}
 ${gallery(n)}
 ${sub}
-<details class="dsec" open><summary>Verbindungen &amp; Wege (${cons.length})</summary>${cons.length?connRows(cons.filter(e=>e.from===id),'out','Führt zu')+connRows(cons.filter(e=>e.to===id&&e.from!==id),'in','Kommt von'):'<span class="hint">—</span>'}<div class="hint" style="margin-top:6px">${cons.length?'Tippe auf einen Namen, um dorthin zu gehen. ⓘ zeigt die Verbindung selbst.':''}</div></details>
+<details class="dsec" open><summary>Verbindungen &amp; Wege (${cons.length})</summary>${cons.length?connRows(cons.filter(e=>e.from===id),'out','Führt zu')+connRows(cons.filter(e=>e.to===id&&e.from!==id),'in','Kommt von')+'<div class="hint" style="margin-top:6px">Tippe auf einen Namen, um dorthin zu gehen. ⓘ zeigt die Verbindung selbst.</div>':''}<div class="row sm">${cons.length||branchIds(id).some(i=>i!==id&&data.edges.some(e=>e.from===i||e.to===i))?`<button data-map="${esc(id)}">🗺 Karte</button>`:''}<button data-cmp="${esc(id)}">⚖ Vergleichen</button></div></details>
 ${alsoHtml(n)}
 ${casesHtml(n)}
 <details class="dsec ed"><summary>Bearbeiten</summary><div class="row" style="margin-top:0"><button data-act="edit-n">✎ Bearbeiten</button><button data-act="add-sub">＋ Unterstruktur</button><button data-act="add-edge">＋ Verbindung</button></div></details>
@@ -856,7 +863,7 @@ $('#sq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();c
 
 /* ---------- Quiz ---------- */
 /* a picture for a question or card: the same figure as in the gallery, without a caption (the caption could give the answer away) */
-const figHtml=(im,cls='')=>`<figure class="fg qfig ${cls}"><img data-u="${esc(im.url)}" alt="Bild" referrerpolicy="no-referrer" data-img="1"><div class="ib">Bild konnte nicht geladen werden<br>(dafür braucht es einmal Internet, oder speichere es mit ☰ → Offline-Bilder)</div></figure>`;
+const figHtml=(im,cls='')=>`<figure class="fg qfig ${cls}"><img data-u="${esc(im.url)}" alt="Bild" referrerpolicy="no-referrer" data-img="1"><div class="ib">Bild konnte nicht geladen werden<br>(dafür braucht es einmal Internet, oder speichere es mit ☰ → Mehr → Offline-Bilder)</div></figure>`;
 function questions(id,forceExtra){
   const n=N[id],qs=[],others=data.nodes.filter(x=>x.id!==id);
   /* never offer a second right answer: no wrong option may contain the structure or share its text or picture;
@@ -951,7 +958,7 @@ const curScope=()=>quizScope==='core'?'core':quizScope==='list'?(hasList(curTitl
 const scopeSel=(id,label,sc,o)=>`<select id="${id}" aria-label="${label}">${o.map(([k,t])=>`<option value="${k}"${k===sc?' selected':''}>${esc(t)}</option>`).join('')}</select>`;
 function qboxHtml(){
   const sc=curScope(),has=!!(selId&&N[selId]);
-  return `<div id="qbox"><div class="qh"><h3>🧠 Kurz abgefragt</h3>${scopeSel('qscope','Umfang des Quiz',sc,scopeOptions(has))}</div><div id="qc"></div></div>`;
+  return `<div id="qbox"><h3>🧠 Kurz abgefragt</h3><div class="qh cfgx">${scopeSel('qscope','Umfang des Quiz',sc,scopeOptions(has))}</div><div id="qc"></div></div>`;
 }
 function pickQ(){
   const sc=curScope();let ids;
@@ -1101,7 +1108,7 @@ function setImgStat(){
 async function prefetchImages(manual){
   if(imgJob||!data)return;
   if(navigator.onLine===false){if(manual)toast('Du bist offline. Die Bilder werden gespeichert, wenn du die App das nächste Mal mit Internet öffnest.');return}
-  await imgReady;if(IMG.mode==='dir'&&IMG.need){if(manual)toast('Der Bilderordner braucht erst deine Erlaubnis (☰ → Speicher & SD-Karte → Zugriff erlauben).');return}
+  await imgReady;if(IMG.mode==='dir'&&IMG.need){if(manual)toast('Der Bilderordner braucht erst deine Erlaubnis (☰ → Mehr → Speicher & SD-Karte → Zugriff erlauben).');return}
   const urls=imgUrls(),todo=[];
   for(const u of urls)if(!(await imgHas(u)))todo.push(u);
   if(!todo.length){imgLast={total:urls.length,saved:urls.length,failed:0};setImgStat();if(manual)toast('Alle '+urls.length+' Bilder sind offline gespeichert.');return}
@@ -1113,7 +1120,7 @@ async function prefetchImages(manual){
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   hydrateImgs();
   /* failures in the background are mentioned once per session; the menu entry keeps showing them (tap to retry) */
-  if(manual||(imgLast.failed&&!imgWarned)){if(!manual)imgWarned=true;toast(imgLast.failed?imgLast.failed+' Bild(er) konnten nicht gespeichert werden (gesperrt oder offline). ☰ → Offline-Bilder versucht es noch einmal.':'Bilder für offline gespeichert.')}
+  if(manual||(imgLast.failed&&!imgWarned)){if(!manual)imgWarned=true;toast(imgLast.failed?imgLast.failed+' Bild(er) konnten nicht gespeichert werden (gesperrt oder offline). ☰ → Mehr → Offline-Bilder versucht es noch einmal.':'Bilder für offline gespeichert.')}
 }
 window.addEventListener('online',()=>prefetchImages());
 
@@ -1437,7 +1444,7 @@ function drawCard(){
   const box=$('#fbox');if(!box)return;
   const has=!!(selId&&N[selId]),sc=cardScopeNow();
   const o=scopeOptions(has);
-  const head=`<div class="qh"><span class="hint">${cs.all} Karten · ${cs.due} fällig</span>${scopeSel('cscope','Umfang der Karteikarten',sc,o)}</div>`;
+  const head=`<div class="qh cfgx"><span class="hint">${cs.all} Karten · ${cs.due} fällig</span>${scopeSel('cscope','Umfang der Karteikarten',sc,o)}</div>`;
   if(!cs.all){box.innerHTML=head+'<p class="hint">In diesem Umfang gibt es noch keine Karten. Eine Karte braucht Beschreibung, Wortherkunft, Unterstrukturen oder Verbindungen.</p>';return}
   if(!cs.queue.length){
     box.innerHTML=head+`<div class="fc"><h2>${cs.total?'Runde geschafft ✓':'Nichts fällig ✓'}</h2><p class="hint">${cs.total?`Du hast ${cs.total} Karte${cs.total>1?'n':''} wiederholt.`:'In diesem Umfang ist heute nichts mehr fällig.'} Karten, die du kannst, kommen nach längeren Pausen wieder.</p><div class="row">${nextBtn()}<button${nextDeck()?"":' class="p"'} data-act="crestart">Noch einmal</button><button data-act="cprog">📈 Fortschritt</button></div></div>`;
@@ -1556,8 +1563,8 @@ const daysFor=n=>{const d=Math.ceil(n/Math.max(1,srs.newPerDay));return d<14?d+'
 const coreNote=infos=>{const a=infos.filter(i=>i.learned||i.title===curTitle),left=a.reduce((s,i)=>s+i.total-i.learned,0);return 'Die Hauptthemen und die Strukturen, durch die die meisten Wege führen. '+(left?'In deinen begonnenen Datensätzen sind noch '+left+' Karten übrig, bei '+srs.newPerDay+' neuen am Tag zu schaffen in '+daysFor(left)+'.':'Du hast alle begonnen ✓. Schalte auf alles um, dann kommen die Einzelheiten.')};
 const inWords=ms=>{const h=Math.round(ms/36e5);return h<1?'weniger als einer Stunde':h<24?'etwa '+h+' Stunde'+(h>1?'n':''):'etwa '+Math.round(h/24)+' Tag'+(h>=36?'en':'')};
 /* datasets without any answer yet take one line each, so that Today stays short */
-const slim=i=>Object.keys(lib).length>3&&!i.learned&&i.title!==curTitle&&!i.listed;
-const slimDeck=i=>`<div class="deck slim"><div><h3>${esc(dsN(i.title))}${i.core?' <span class="tag">⭐ das Wichtigste</span>':''}</h3><span class="hint">${i.total} Karten${i.fresh?' · '+i.fresh+' neue heute':i.capped?' · Tagesmenge erreicht ✓':''}</span></div><button data-open="${esc(i.title)}" aria-label="${esc(dsN(i.title))} ansehen">☰</button>${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 neue</button>`:`<button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'} aria-label="${esc(dsN(i.title))} lernen">🎓 Lernen</button>`}</div>`;
+const slim=i=>Object.keys(lib).length>3&&i.title!==curTitle;
+const slimDeck=i=>`<div class="deck slim"><div><h3>${esc(dsShort(i.title))}${i.core?' ⭐':''}${i.listed?` <button class="tag" data-slist="${esc(i.title)}">★ Studienliste</button>`:''}</h3><span class="hint">${i.learned?(i.learning+i.review?`<button class="tag" data-lonly="${esc(i.title)}|${i.review?'review':'learning'}">${i.learning+i.review} zu wiederholen</button>`:i.learned+' / '+i.total):i.total+' Karten'}${i.capped&&!i.due?' · Tagesmenge erreicht ✓':''}</span></div><button data-open="${esc(i.title)}" aria-label="${esc(dsN(i.title))} ansehen">☰</button>${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 neue</button>`:!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Voraus</button>`:`<button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'} aria-label="${esc(dsN(i.title))} lernen">🎓 Lernen</button>`}</div>`;
 function showToday(){
   if(!autoBusy&&!(langSt&&langSt.fail)&&catItems.some(e=>langOff(e)&&turnable(e)))setTimeout(autoUpdate,300);   /* the change of language was interrupted: go on */
   selE=null;ed=null;
@@ -1568,17 +1575,19 @@ function showToday(){
   const newLeft=Math.min(quota('').new,infos.reduce((s,i)=>s+i.fresh,0)),repeat=infos.reduce((s,i)=>s+i.learning+i.review,0),totalDue=newLeft+repeat;
   $('#crumbs').textContent='Heute';
   const dn=todayCount(),sk=streakDays(),goalPct=Math.min(100,Math.round(dn/srs.goal*100));
-  $('#detail').innerHTML='<h2>Heute</h2><div class="goal"><div class="bar" title="Tagesziel"><i style="width:'+goalPct+'%"></i></div><span class="hint">'+(dn>=srs.goal?'✓ Ziel erreicht: ':'')+dn+' von '+srs.goal+' Antworten heute'+(sk?' · 🔥 '+sk+' Tag'+(sk>1?'e':'')+' in Folge':'')+'</span></div><p class="hint">'+(totalDue?totalDue+' Karte'+(totalDue>1?'n':'')+' zu lernen'+(infos.length>1?' in '+infos.length+' Datensätzen: '+repeat+' zu wiederholen, '+newLeft+' neue (aus welchem Datensatz, bestimmst du)':''):'Nichts fällig. Komm später wieder oder stöbere ein wenig.')+'</p>'+
-    (infos.length?`<div class="row" style="margin:0 0 12px;align-items:center"><button data-act="corescope" aria-pressed="${cardScope==='core'}">${cardScope==='core'?'⭐ Nur das Wichtigste · auf alles umschalten':'⭐ Mit dem Wichtigsten anfangen'}</button></div>${cardScope==='core'?'<p class="hint" style="margin-top:-4px">'+coreNote(infos)+'</p>':''}`:'')+
-    (()=>{if(infos.length<2)return '';const m=mixPlan();return m.due&&m.decks>1?'<div class="row" style="margin:0 0 12px"><button class="p" data-act="learnall" style="flex:1;min-height:50px;font-weight:600">🎓 Alles zusammen lernen ('+Math.min(m.due,20)+')</button></div>':''})()+
-    '<div id="updn">'+updHtml()+'</div>'+caseBox()+confBox()+
-    infos.map((i,k)=>(slim(i)&&!slim(infos[k-1]||{learned:1})?`<div class="sec" style="margin-bottom:8px"><b>Noch nicht begonnen (${infos.filter(slim).length})</b></div>`:'')+(slim(i)?slimDeck(i):`<div class="deck${i.title===curTitle?' cur':''}"><h3>${esc(dsN(i.title))}${i.title===curTitle?' <span class="hint">· geöffnet</span>':''}${i.core?' <span class="tag">⭐ das Wichtigste</span>':''}${i.listed?` <button class="tag" data-slist="${esc(i.title)}">★ Studienliste</button>`:''}</h3>`+
-      `<div class="stats">${i.due?`${[['new',i.fresh,'neu'],['learning',i.learning,'im Lernen'],['review',i.review,'zu wiederholen']].map(([k,n,l])=>n?`<button class="tag" data-lonly="${esc(i.title)}|${k}">${n} ${l}</button>`:`<span class="tag off">${n} ${l}</span>`).join('')}`:`<span class="tag">${i.capped?'Tagesmenge erreicht ✓':'Alles erledigt ✓'}</span>`}</div>`+
+  const deck=i=>slim(i)?slimDeck(i):`<div class="deck${i.title===curTitle?' cur':''}"><h3>${esc(dsShort(i.title))}${i.title===curTitle?' <span class="hint">· geöffnet</span>':''}${i.core?' <span class="tag">⭐ das Wichtigste</span>':''}${i.listed?` <button class="tag" data-slist="${esc(i.title)}">★ Studienliste</button>`:''}</h3>`+
+      `<div class="stats">${i.due?`${[['new',i.fresh,'neu'],['learning',i.learning,'im Lernen'],['review',i.review,'zu wiederholen']].map(([k,n,l])=>n?`<button class="tag" data-lonly="${esc(i.title)}|${k}">${n} ${l}</button>`:'').join('')}`:`<span class="tag">${i.capped?'Tagesmenge erreicht ✓':'Alles erledigt ✓'}</span>`}</div>`+
       `<div class="bar" title="${i.mastered} von ${i.total} Karten sicher"><i style="width:${i.total?Math.round(i.mastered/i.total*100):0}%"></i></div>`+
       `<span class="hint">${i.learned} von ${i.total} Karten begonnen · ${i.mastered} sicher${!i.due&&i.next<Infinity?' · nächste Karte in '+inWords(i.next-Date.now()):''}</span>`+
-      `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Lernen${i.due?' ('+Math.min(i.due,20)+')':''}</button>${!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Vorauslernen (${Math.min(i.ahead,20)})</button>`:''}${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 weitere neue</button>`:''}<button data-open="${esc(i.title)}">☰ Ansehen</button></div><div class="row r3">${[['cards','🃏 Karten'],['quiz','🎲 Quiz'],['practice','🎮 Üben']].map(([k,l])=>`<button data-deckact="${esc(i.title)}|${k}">${l}</button>`).join('')}</div></div>`)).join('')+
-    (infos.length?'':'<p class="hint">Noch keine Datensätze.</p>')+
-    `<div class="row"><button data-act="cprog">📈 Fortschritt</button><button data-m="practice">🎮 Üben</button><button data-act="cases">🩺 Fälle</button><button data-act="hear">🎧 Vorlesen</button><button data-act="roots">🏛 Wortstämme</button><button data-m="lib">📚 Bibliothek</button><button data-m="cat">🌐 Datensatz-Katalog</button></div>`;
+      `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Lernen${i.due?' ('+Math.min(i.due,20)+')':''}</button>${!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Vorauslernen (${Math.min(i.ahead,20)})</button>`:''}${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 weitere neue</button>`:''}<button data-open="${esc(i.title)}">☰ Ansehen</button><button data-deckact="${esc(i.title)}|practice" aria-label="Alle Lernwege">🎮</button></div></div>`;
+  const mix=infos.length>1?mixPlan():null,rest=infos.filter(i=>slim(i)&&!i.learned&&!i.listed),first=infos.filter(i=>!rest.includes(i));
+  $('#detail').innerHTML='<h2>Heute</h2><div class="goal"><div class="bar" title="Tagesziel"><i style="width:'+goalPct+'%"></i></div><span class="hint">'+(dn>=srs.goal?'✓ Ziel erreicht: ':'')+dn+' von '+srs.goal+' Antworten heute'+(sk?' · 🔥 '+sk+' Tag'+(sk>1?'e':'')+' in Folge':'')+'</span></div>'+
+    '<p class="hint">'+(totalDue?(repeat?repeat+' zu wiederholen · ':'')+newLeft+' neue heute':'Nichts fällig. Komm später wieder oder stöbere ein wenig.')+'</p>'+
+    (mix&&mix.due&&mix.decks>1?'<div class="row" style="margin:0 0 12px"><button class="p" data-act="learnall" style="flex:1;min-height:50px;font-weight:600">🎓 Alles zusammen lernen ('+Math.min(mix.due,20)+')</button></div>':'')+
+    '<div id="updn">'+updHtml()+'</div>'+first.map(deck).join('')+caseBox()+confBox()+
+    (rest.length?`<details class="dsec" id="unstarted"${first.some(i=>i.learned)?'':' open'}><summary>Noch nicht begonnen (${rest.length})</summary>${rest.map(deck).join('')}</details>`:'')+
+    (infos.length?`<div class="row" style="align-items:center"><button data-act="corescope" aria-pressed="${cardScope==='core'}">${cardScope==='core'?'⭐ Nur das Wichtigste · auf alles umschalten':'⭐ Mit dem Wichtigsten anfangen'}</button></div>${cardScope==='core'?'<p class="hint">'+coreNote(infos)+'</p>':''}`:'<p class="hint">Noch keine Datensätze.</p>')+
+    `<div class="row"><button data-m="practice">🎮 Alle Lernwege</button><button data-act="cprog">📈 Fortschritt</button><button data-m="lib">📚 Bibliothek</button></div>`;
   goTab('t');$('#pDetail').scrollTop=0;
   lastDetail={k:'t'};pushView(lastDetail);
 }
@@ -1720,7 +1729,7 @@ function showMix(fresh){
   selE=null;ed=null;
   const go=fresh!==true&&canResumeMix();
   $('#crumbs').textContent='Lernen';
-  $('#detail').innerHTML='<h2>Lernen: alle Datensätze</h2><div id="lbox"></div>';
+  $('#detail').innerHTML='<h2>Lernen: alle Datensätze</h2>'+cfgBar()+'<div id="lbox"></div>';
   go?drawLearn():startMix();goTab('l');$('#pDetail').scrollTop=0;
   lastDetail={k:'l',mix:1};pushView(lastDetail);
 }
@@ -1750,8 +1759,8 @@ function drawLearn(){
   ls.at=Date.now();ls.st={};{const pc=P().cards;ls.queue.forEach(c=>{ls.st[ckey(c)]=JSON.stringify((ls.mix?((prog[c.t]||{}).cards||{}):pc)[c.key]||null)})}
   const has=!!(selId&&N[selId]),sc=cardScopeNow();
   const o=scopeOptions(has);
-  const howTo=`<div class="qh" style="margin-top:6px"><span class="hint">Wie lernen</span><select id="lmode" aria-label="Lernart">${LMODES.map(([k,t])=>`<option value="${k}"${k===learnMode?' selected':''}>${t}</option>`).join('')}</select></div>`;
-  const head=ls.mix?(ls.queue.length?`<div style="margin-top:4px"><span class="tag" id="lds">${esc(dsN(curTitle))}</span></div>`:'')+howTo:`<div class="qh"><span class="hint">${esc(dsN(curTitle))} · ${learnAhead?'vorausgelernt · ':''}${ls.due} ${learnAhead?'demnächst dran':'fällig'}</span>${scopeSel('lscope','Umfang beim Lernen',sc,o)}</div>`+howTo;
+  const howTo=`<div class="qh cfgx" style="margin-top:6px"><span class="hint">Wie lernen</span><select id="lmode" aria-label="Lernart">${LMODES.map(([k,t])=>`<option value="${k}"${k===learnMode?' selected':''}>${t}</option>`).join('')}</select></div>`;
+  const head=ls.mix?(ls.queue.length?`<div style="margin-top:4px"><span class="tag" id="lds">${esc(dsN(curTitle))}</span></div>`:'')+howTo:`<div class="qh cfgx"><span class="hint">${esc(dsN(curTitle))} · ${learnAhead?'vorausgelernt · ':''}${ls.due} ${learnAhead?'demnächst dran':'fällig'}</span>${scopeSel('lscope','Umfang beim Lernen',sc,o)}</div>`+howTo;
   if(!ls.all){box.innerHTML=head+'<p class="hint">'+(LFILTER[learnMode]?'Für diese Lernart gibt es in diesem Umfang noch keine Karten ('+(LMODES.find(m=>m[0]===learnMode)||[])[1]+'). Versuche einen anderen Umfang oder eine andere Lernart.':'In diesem Umfang gibt es noch keine Karten.')+'</p>';return}
   if(!ls.queue.length&&ls.mix){
     const left=mixPlan().due;
@@ -2863,15 +2872,23 @@ function drawPractice(){
   const sc=cardScopeNow(),o=scopeOptions(!!(selId&&N[selId])),P_=pg_;
   $('#crumbs').textContent='Üben';
   const inTest=P_.g==='test',rnd={pair:'🔀 Unterscheiden',root:'🏛 Wortstämme'}[P_.g];
-  const head=inTest?'<h2>📝 Test</h2>':rnd?`<h2>${rnd}</h2>`:'<h2>🎮 Üben</h2>'+scopeBarHtml()+'<div class="qh"><span class="hint">Umfang</span>'+scopeSel('pscope','Umfang beim Üben',sc,o)+'</div>';
+  const head=inTest?'<h2>📝 Test</h2>':rnd?`<h2>${rnd}</h2>`:(P_.g==='menu'?'<h2>Alle Lernwege</h2>':'<h2>🎮 Üben</h2>')+scopeBarHtml(P_.g==='menu'?'m':'')+'<div class="qh cfgx"><span class="hint">Umfang</span>'+scopeSel('pscope','Umfang beim Üben',sc,o)+'</div>';
   let h=head;
   if(P_.g==='menu'){
-    h+=(P_.msg?`<p class="hint">${esc(P_.msg)}</p>`:'')+'<p class="hint">Kurze Spiele zum Wiederholen. Sie zählen für dein Tagesziel, ändern aber nicht den Zeitplan deiner Karten.</p>'+
-      '<div class="row"><button class="p" data-pg="start-match">🔗 Paare finden</button><button class="p" data-pg="start-path">🧭 Weg ordnen</button><button class="p" data-pg="start-speed">⏱ Schnellrunde</button></div>'+
-      '<p class="hint"><b>Paare finden:</b> Tippe auf einen Namen, dann auf die passende Beschreibung.<br><b>Weg ordnen:</b> Tippe die Strukturen in der Reihenfolge an, in der ein Signal oder das Blut hindurchläuft.<br><b>Schnellrunde:</b> Beantworte so viele Fragen wie möglich in '+Math.round(SPEED_MS/1000)+' Sekunden'+((P().speed|0)?' (dein Bestwert: '+(P().speed|0)+')':'')+'.</p>';
-    const ts=(P().tests||[]).slice(-5);
-    h+='<div class="sec"><b>Teste dich</b><p class="hint" style="margin:0">Wie eine Prüfung: erst alle Fragen, dann das Ergebnis mit deinen schwachen Themen. Es gilt der oben gewählte Umfang.</p><div class="row">'+[10,20,40].map(n=>`<button data-pg="start-test" data-n="${n}">📝 ${n} Fragen</button>`).join('')+'</div>'+(ts.length?'<p class="hint">Deine letzten Ergebnisse: '+ts.map(x=>Math.round(x.r/x.n*100)+'%').join(' · ')+'</p>':'')+'</div>'+
-      '<div class="sec"><b>Mehr Wege zu lernen</b><div class="row"><button data-act="hear">🎧 Vorlesen</button><button data-act="roots">🏛 Wortstämme</button><button data-act="conf">🔀 Verwechslungen</button><button data-act="cases">🩺 Fälle</button></div></div>';
+    const ts=(P().tests||[]).slice(-5),sp=P().speed|0,way=(at,ic,t,d)=>`<button ${at}><i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${d}</small></span></button>`;
+    h+=(P_.msg?`<p class="hint">${esc(P_.msg)}</p>`:'')+
+      '<div class="sec"><b>Nach deinem Zeitplan</b><div class="ways">'+way('data-pg="learn"','🎓','Lernen','Karten und Fragen, was heute dran ist')+way('data-m="cards"','🃏','Karteikarten','Überlegen, umdrehen, selbst bewerten')+'</div></div>'+
+      '<div class="sec"><b>Frei üben</b><div class="ways">'+
+        way('data-m="quiz"','🎲','Quiz','Fragen ohne Ende mit vier Antworten')+
+        way('data-m="cases"','🩺','Fälle','Was ist diesem Menschen passiert?')+
+        way('data-pg="start-match"','🔗','Paare finden','Tippe auf einen Namen, dann auf die Beschreibung')+
+        way('data-pg="start-path"','🧭','Weg ordnen','In welcher Reihenfolge fließt das Blut oder das Signal?')+
+        way('data-pg="start-speed"','⏱','Schnellrunde','So viele du schaffst in '+Math.round(SPEED_MS/1000)+' Sekunden'+(sp?' · dein Rekord: '+sp:''))+
+        way('data-m="conf"','🔀','Verwechslungen','Was du verwechselt hast, nebeneinander')+
+        way('data-m="roots"','🏛','Wortstämme','Griechische und lateinische Namen verstehen')+
+        way('data-m="hear"','🎧','Vorlesen','Zuhören, Hände frei')+'</div></div>'+
+      '<div class="sec"><b>Teste dich</b><p class="hint" style="margin:0">Wie eine Prüfung: erst alle Fragen, dann das Ergebnis mit deinen schwachen Themen.</p><div class="row">'+[10,20,40].map(n=>`<button data-pg="start-test" data-n="${n}">📝 ${n} Fragen</button>`).join('')+'</div>'+(ts.length?'<p class="hint">Deine letzten Ergebnisse: '+ts.map(x=>Math.round(x.r/x.n*100)+'%').join(' · ')+'</p>':'')+'</div>'+
+      '<p class="hint">Freies Üben zählt für dein Tagesziel, ändert aber nicht den Zeitplan deiner Karten.</p>';
   }else if(inTest){h+=testHtml(P_);
   }else if(rnd){h+=roundHtml(P_);
   }else if(P_.g==='speed'){
@@ -2901,6 +2918,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-pg]');if(!b||!pg_)return;
   const a=b.dataset.pg;
   if(a==='menu'&&pg_.g!=='test')return showPractice();
+  if(a==='learn')return learnTab();
   if(a==='start-match')return showPractice('match');
   if(a==='start-path')return showPractice('path');
   if(a==='start-speed')return showPractice('speed');
@@ -3179,7 +3197,7 @@ function showHear(){
   selE=null;ed=null;$('#crumbs').textContent='Vorlesen';
   const sig=hearSig();if(!he||he.sig!==sig||he.ids.some(i=>!N[i])){hearStop();he={sig,ids:hearIds(),i:0,on:false,tok:0}}
   const s=(id,lab,v,o)=>`<div class="qh"><span class="hint">${lab}</span>${scopeSel(id,lab,v,o)}</div>`;
-  $('#detail').innerHTML='<h2>🎧 Vorlesen</h2>'+(canSay?scopeBarHtml()+s('hscope','Umfang',cardScopeNow(),scopeOptions(!!(selId&&N[selId])))+'<div id="hear"></div>'+
+  $('#detail').innerHTML='<h2>🎧 Vorlesen</h2>'+(canSay?scopeBarHtml()+s('hscope','Umfang',cardScopeNow(),scopeOptions(!!(selId&&N[selId]))).replace('"qh"','"qh cfgx"')+'<div id="hear"></div>'+
     `<details class="dsec"><summary>Einstellungen</summary>${s('hdir','Was kommt zuerst',hp.dir,[['nf','Name, dann Beschreibung'],['fn','Beschreibung, dann Name']])}${s('hgap','Zeit zum Überlegen',String(hp.gap),[['1','1 Sekunde'],['3','3 Sekunden'],['6','6 Sekunden']])}${s('hrate','Tempo',String(hp.rate),[['0.7','Langsam'],['0.9','Normal'],['1.1','Schnell']])}${s('hmix','Reihenfolge',hp.mix?'1':'0',[['1','Gemischt'],['0','Wie in der Gliederung']])}</details><p class="hint">Nutzt die Stimme deines Geräts und lässt den Bildschirm an, weil viele Handys sonst verstummen. Vorlesen ändert den Zeitplan deiner Karten nicht.</p>`
     :'<p>Dieser Browser kann nicht vorlesen. Versuche Chrome auf Android oder Safari auf dem iPhone.</p>');
   hearDraw();goTab('l');$('#pDetail').scrollTop=0;lastDetail={k:'h'};pushView(lastDetail);
@@ -3203,9 +3221,22 @@ function hearAct(a){
 /* the structure field shows a name only while that structure is really the scope (not when "Whole dataset" is chosen) */
 let sbKind='';
 const sbCur=()=>{const sc=sbKind==='q'?curScope():cardScopeNow();return selId&&N[selId]&&(sc==='branch'||sc==='node')?N[selId].name:''};
-function sbSync(){const el=document.querySelector('.sbar');if(el)el.outerHTML=scopeBarHtml(sbKind)}
+function sbSync(){const el=document.querySelector('.sbar');if(el)el.outerHTML=sbarHtml()}
+/* one line says what is being learned; a tap opens the choices (dataset, structure, scope, method). Closed after a start of the app. */
+const cfgBar=more=>`<div class="sbt"><button id="sbTog" aria-expanded="${document.documentElement.classList.contains('cfg')}"><span id="sbTx"></span><span aria-hidden="true">⚙</span></button>${more?'<button data-m="practice" aria-label="Alle Lernwege" title="Alle Lernwege">🎮</button>':''}</div>`;
+function cfgText(){
+  const t=$('#sbTx');if(!t)return;
+  const v=[...document.querySelectorAll('#detail .cfgx select')].map(x=>x.selectedOptions[0]&&x.value!=='all'?x.selectedOptions[0].textContent:''),b=$('#sb_t'),
+    l=[$('#detail .sbar')?dsShort(curTitle):'',b&&b.value&&!v.some(x=>x.includes(b.value))?b.value:'',$('#lscope')&&learnAhead?'vorauslernen':'',...v].filter(Boolean).join(' · ');
+  if(t.textContent!==l)t.textContent=l;
+}
+new MutationObserver(cfgText).observe($('#detail'),{childList:true,subtree:true});
+document.addEventListener('click',e=>{const b=e.target.closest('#sbTog');if(b)b.setAttribute('aria-expanded',document.documentElement.classList.toggle('cfg'))});
 function scopeBarHtml(kind){
   sbKind=kind||'';
+  return cfgBar(kind!=='m')+sbarHtml();
+}
+function sbarHtml(){
   const titles=Object.keys(lib),cur=sbCur();
   return '<div class="sbar">'+(titles.length>1?`<select id="sb_ds" aria-label="Datensatz">${titles.map(t=>`<option value="${esc(t)}"${t===curTitle?' selected':''}>${esc(dsN(t))}</option>`).join('')}</select>`:`<div class="hint">${esc(dsN(curTitle))}</div>`)+
     `<div class="sbrow"><input id="sb_t" autocomplete="off" placeholder="Struktur (freiwillig): tippen zum Suchen…" value="${esc(cur)}" aria-label="Struktur">${cur?'<button id="sb_x" aria-label="Struktur entfernen" title="Zurück zum ganzen Datensatz">✕</button>':''}</div><div id="sb_l" class="pkl" hidden></div></div>`;
@@ -3298,7 +3329,9 @@ const MENU={lang:()=>setLang(LANG==='de'?'en':'de'),
   addN:need(()=>editNode({id:uid(),name:'',parent:selId,etymology:'',function:''},true)),
   addE:need(()=>editEdge({id:uid(),from:selId,to:'',name:'',etymology:'',function:''},true))
 };
-$('#bMenu').onclick=()=>dlg.menu.showModal();
+const menuPage=n=>{dlg.menu.querySelectorAll('[data-page]').forEach(x=>{x.hidden=x.dataset.page!==String(n)});dlg.menu.scrollTop=0};
+$('#bMenu').onclick=()=>{menuPage(1);dlg.menu.showModal()};
+dlg.menu.addEventListener('click',e=>{const b=e.target.closest('[data-mp]');if(b)menuPage(b.dataset.mp)});
 $('#title').onclick=()=>openLib();
 $('#bOpen').onclick=()=>{collapsed.clear();renderTree()};
 $('#bShut').onclick=()=>{collapsed=new Set(Object.keys(kids));renderTree()};

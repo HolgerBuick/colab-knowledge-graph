@@ -20,6 +20,7 @@ M=60000; D=864e5
 with sync_playwright() as pw:
     b=pw.chromium.launch()
     ctx=b.new_context(viewport={'width':390,'height':800},is_mobile=True); pg=ctx.new_page(); je=[]
+    pg.add_init_script("document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.add('cfg'))")   # choices above the card are open
     pg.on('pageerror',lambda e:je.append(str(e)))
     pg.goto(URL); ready(pg)
     pg.evaluate("FUZZ=false")
@@ -49,7 +50,7 @@ with sync_playwright() as pw:
     pg.click('[data-wel]'); pg.set_input_files('#file',[str(fa)]); pg.wait_for_function("document.querySelector('#title').textContent==='Alpha set'")
     pg.evaluate("srs.newPerDay=5"); pg.click('[data-tab=t]')
     t=pg.locator('.deck').first.inner_text().lower()
-    check('Today limits new cards per day (5 new)','5 new' in t and '0 to review' in t,t[:120])
+    check('Today limits new cards per day (5 new)','5 new' in t and 'to review' not in t,t[:120])
     pg.click('[data-tab=l]'); pg.wait_for_selector('#lbox .fc')
     check('session holds only the 5 allowed new cards',pg.evaluate("ls.queue.length")==5)
     pg.click('[data-act=lflip]')

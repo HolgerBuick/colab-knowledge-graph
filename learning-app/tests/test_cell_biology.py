@@ -48,7 +48,7 @@ with sync_playwright() as pw:
     pg.click('[data-lonly$="|new"]'); pg.wait_for_timeout(500)
     check('"new" tag starts a session with new cards only',pg.evaluate("learnOnly")=='new' and pg.evaluate("ls&&ls.total>0"))
     pg.evaluate("showToday()"); pg.wait_for_timeout(300)
-    check('empty tags are not buttons',pg.locator('.tag.off').count()==2)
+    check('empty tags are left out',pg.locator('.deck .stats .tag').count()==1)
     check('no JS errors',not logs,logs)
     ctx.close(); b.close()
 print('FAILED:',', '.join(errs) if errs else 'none')

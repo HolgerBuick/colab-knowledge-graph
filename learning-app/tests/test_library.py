@@ -29,8 +29,8 @@ with sync_playwright() as pw:
     # ---- empty start
     check('starts empty with welcome text and import button',pg.inner_text('#title')=='Study app' and pg.is_visible('[data-wel]') and 'Welcome' in pg.inner_text('#tree'))
     check('nothing saved yet',titles(pg)==[])
-    pg.click('#bMenu'); pg.click('[data-m=cards]')
-    check('flashcards without a dataset only explain what to do','Import a dataset first' in pg.inner_text('#toast'),pg.inner_text('#toast'))
+    pg.click('#bMenu'); pg.click('[data-m=practice]')
+    check('learning without a dataset only explain what to do','Import a dataset first' in pg.inner_text('#toast'),pg.inner_text('#toast'))
     pg.click('#bRand')
     check('quiz without a dataset only explains what to do','Import a dataset first' in pg.inner_text('#toast') and not pg.query_selector('#qbox'))
     pg.click('#bMenu'); pg.click('[data-m=lib]')

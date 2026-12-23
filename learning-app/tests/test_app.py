@@ -17,6 +17,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch()
     ctx=b.new_context(viewport={'width':390,'height':800},is_mobile=True)
     pg=ctx.new_page()
+    pg.add_init_script("document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.add('cfg'))")   # choices above the card are open
     logs=[]
     pg.on('pageerror',lambda e:logs.append('pageerror: '+str(e)))
     pg.on('console',lambda m:logs.append('console.'+m.type+': '+m.text) if m.type=='error' else None)
@@ -92,7 +93,7 @@ with sync_playwright() as pw:
     check('replacing imports and closes the dialog',not pg.is_visible('#dData'))
     # copy JSON
     ctx.grant_permissions(['clipboard-read','clipboard-write'])
-    pg.click('#bMenu'); pg.click('[data-m=copy]')
+    pg.click('#bMenu'); pg.click('[data-mp="2"]'); pg.click('[data-m=copy]')
     clip=pg.evaluate("navigator.clipboard.readText()")
     check('copy JSON puts the graph on the clipboard','"nodes"' in clip,clip[:40])
     # desktop layout

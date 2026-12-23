@@ -1,9 +1,7 @@
 # Deutsche Texte der Lern-App. Format: siehe build_de.py. Nach jeder Änderung: build_de.py, dann stamp_sw.py.
 == const LANG='en'; ==> const LANG='de';
-== <button data-m="lang" lang="de" class="full">🇩🇪 App auf Deutsch</button> ==> <button data-m="lang" lang="en" class="full">🇬🇧 App in English</button>
 == href="manifest.webmanifest" ==> href="manifest-de.webmanifest"
 # ---- Mehrzahl und Satzbau
-== 'Loaded with '+n+' note'+(n>1?'s':'')+'. See ☰ → Data check.' ==> 'Geladen mit '+n+' Hinweis'+(n>1?'en':'')+'. Siehe ☰ → Datenprüfung.'
 == 'Node #'+(i+1)+' needs "id" and "name".' ==> 'Struktur Nr. '+(i+1)+' braucht "id" und "name".'
 == 'chosen':sOn?'some inside chosen':'not chosen' ==> 'gewählt':sOn?'teilweise gewählt':'nicht gewählt'
 == hit.length+' of '+data.nodes.length+' structures shown' ==> hit.length+' von '+data.nodes.length+' Strukturen angezeigt'
@@ -24,11 +22,9 @@
 == d<14?d+' day'+(d===1?'':'s'):d<70?'about '+Math.round(d/7)+' weeks':'about '+Math.round(d/30)+' months' ==> d<14?d+' Tag'+(d===1?'':'en'):d<70?'etwa '+Math.round(d/7)+' Wochen':'etwa '+Math.round(d/30)+' Monaten'
 == left+' cards left in your started datasets: '+daysFor(left)+' at '+srs.newPerDay+' new a day.' ==> 'In deinen begonnenen Datensätzen sind noch '+left+' Karten übrig, bei '+srs.newPerDay+' neuen am Tag zu schaffen in '+daysFor(left)+'.'
 == h<1?'less than an hour':h<24?'about '+h+' hour'+(h>1?'s':''):'about '+Math.round(h/24)+' day'+(h>=36?'s':'') ==> h<1?'weniger als einer Stunde':h<24?'etwa '+h+' Stunde'+(h>1?'n':''):'etwa '+Math.round(h/24)+' Tag'+(h>=36?'en':'')
-== ' · '+i.fresh+' new today' ==> ' · '+i.fresh+' neue heute'
 == aria-label="Browse ${esc(dsN(i.title))}" ==> aria-label="${esc(dsN(i.title))} ansehen"
 == aria-label="Learn ${esc(dsN(i.title))}" ==> aria-label="${esc(dsN(i.title))} lernen"
 == dn+' of '+srs.goal+' answers today'+(sk?' · 🔥 '+sk+' day'+(sk>1?'s':'')+' in a row':'') ==> dn+' von '+srs.goal+' Antworten heute'+(sk?' · 🔥 '+sk+' Tag'+(sk>1?'e':'')+' in Folge':'')
-== totalDue+' card'+(totalDue>1?'s':'')+' to study'+(infos.length>1?' in '+infos.length+' datasets: '+repeat+' to repeat, '+newLeft+' new (your choice from which dataset)':'') ==> totalDue+' Karte'+(totalDue>1?'n':'')+' zu lernen'+(infos.length>1?' in '+infos.length+' Datensätzen: '+repeat+' zu wiederholen, '+newLeft+' neue (aus welchem Datensatz, bestimmst du)':'')
 == [['new',i.fresh,'new'],['learning',i.learning,'learning'],['review',i.review,'to review']] ==> [['new',i.fresh,'neu'],['learning',i.learning,'im Lernen'],['review',i.review,'zu wiederholen']]
 == learnAhead?'coming up':'due' ==> learnAhead?'demnächst dran':'fällig'
 == ${ls.done} card${ls.done>1?'s':''} studied, ${ls.firstTry} right the first time. ==> ${ls.done} Karte${ls.done>1?'n':''} gelernt, ${ls.firstTry} gleich beim ersten Mal richtig.
@@ -102,7 +98,6 @@ Menu => Menü
 A new version of the app is ready. => Eine neue Version der App ist bereit.
 Update => Aktualisieren
 Later => Später
-📲 Install this app on your device to use it offline. => 📲 Installiere die App auf deinem Gerät, dann läuft sie auch ohne Internet.
 How? => Wie?
 Hide => Ausblenden
 Knowledge graph => Wissensgraph
@@ -127,22 +122,16 @@ With my note => Mit meiner Notiz
 List => Liste
 None => Keine
 ☰ Outline => ☰ Gliederung
-🩺 Cases: what happened to this patient? => 🩺 Fälle: Was ist hier passiert?
-🎮 Practice: test, pairs, path, speed round => 🎮 Üben: Test, Paare, Weg, Schnellrunde
-🔀 Mix-ups: what you confuse => 🔀 Verwechslungen: was du durcheinanderbringst
 ⚙ Study settings (daily limits, steps) => ⚙ Lerneinstellungen (Tagesmenge, Schritte)
 Datasets => Datensätze
 🌐 Catalog => 🌐 Katalog
 📂 Import dataset (file or paste) => 📂 Datensatz importieren (Datei oder Text)
 ＋ Structure => ＋ Struktur
 ✨ AI prompt generator => ✨ KI-Auftrag für neue Themen
-🔗 Share this app with someone => 🔗 App mit jemandem teilen
-💾 Back up everything (datasets, progress, settings) => 💾 Alles sichern (Datensätze, Lernstand, Einstellungen)
 📤 Share a backup (Drive, mail, …) => 📤 Sicherung teilen (Drive, Mail, …)
 ⬇ Export this dataset => ⬇ Datensatz speichern
 📋 Copy JSON => 📋 JSON kopieren
 ✖ Unlink file => ✖ Datei lösen
-Images and tools => Bilder und Werkzeuge
 📁 Storage &amp; SD card => 📁 Speicher &amp; SD-Karte
 🗑 Clear all images => 🗑 Alle Bilder löschen
 🔠 Text size: Normal => 🔠 Schrift: Normal
@@ -265,7 +254,6 @@ Learn anatomy and physiology with flashcards, quizzes and maps. => Lerne Anatomi
 ⬇ Get all datasets => ⬇ Alle Datensätze holen
 🌐 Choose from the catalog => 🌐 Aus dem Katalog wählen
 📂 Import file(s) => 📂 Datei(en) importieren
-No structures yet. Use ☰ → Add structure. => Noch keine Strukturen. Nutze ☰ → Struktur.
 Select a structure from the outline to see its details and quiz questions. => Wähle in der Gliederung eine Struktur, um Einzelheiten und Fragen dazu zu sehen.
 Import a dataset to see its structures here. => Importiere einen Datensatz, dann stehen hier seine Strukturen.
 Overview => Übersicht
@@ -277,10 +265,7 @@ Top-level structure => Oberste Ebene
 Also called: => Auch genannt:
 Also called => Auch genannt
 🎓 Learn this => 🎓 Das lernen
-★ In study list · remove => ★ Auf der Studienliste · entfernen
 ☆ Add to study list => ☆ Auf die Studienliste
-− Remove with substructures => − Samt Unterstrukturen entfernen
-＋ Add with substructures ( => ＋ Mit Unterstrukturen (
 🗺 Map => 🗺 Karte
 📄 Summary => 📄 Zusammenfassung
 ⚖ Compare => ⚖ Vergleichen
@@ -342,7 +327,6 @@ Search failed ( => Suche fehlgeschlagen (
 No images found. Try another search term (e.g. the English or Latin name). => Keine Bilder gefunden. Versuche ein anderes Suchwort (zum Beispiel den englischen oder lateinischen Namen).
 Not reachable: => Nicht erreichbar:
 Image => Bild
-(it needs the internet once, or save it with ☰ → Offline images) => (dafür braucht es einmal Internet, oder speichere es mit ☰ → Offline-Bilder)
 Which structure is shown in this image? => Welche Struktur zeigt dieses Bild?
 Which structure matches this function? => Zu welcher Struktur passt diese Beschreibung?
 Which term has this origin? => Welcher Begriff hat diese Herkunft?
@@ -365,8 +349,6 @@ Next question ➔ => Nächste Frage ➔
 saved => gespeichert
 failed (tap to retry) => fehlgeschlagen (tippen für neuen Versuch)
 You are offline. Images will be saved the next time you open the app online. => Du bist offline. Die Bilder werden gespeichert, wenn du die App das nächste Mal mit Internet öffnest.
-The image folder needs your permission first (☰ → Image storage → Allow access). => Der Bilderordner braucht erst deine Erlaubnis (☰ → Speicher & SD-Karte → Zugriff erlauben).
-image(s) could not be saved (blocked or offline). ☰ → Offline images tries again. => Bild(er) konnten nicht gespeichert werden (gesperrt oder offline). ☰ → Offline-Bilder versucht es noch einmal.
 Images saved for offline use. => Bilder für offline gespeichert.
 This app uses => Diese App belegt
 on this device => auf diesem Gerät
@@ -478,7 +460,6 @@ Progress lives on this device only. A backup keeps it safe and moves it to anoth
 The main topics and the structures most pathways run through. => Die Hauptthemen und die Strukturen, durch die die meisten Wege führen.
 You have started all of them ✓. Switch to everything for the details. => Du hast alle begonnen ✓. Schalte auf alles um, dann kommen die Einzelheiten.
 ⭐ essentials => ⭐ das Wichtigste
-cards => Karten
 · Daily limit reached ✓ => · Tagesmenge erreicht ✓
 Daily limit reached ✓ => Tagesmenge erreicht ✓
 All caught up ✓ => Alles erledigt ✓
@@ -500,7 +481,6 @@ cards started · => Karten begonnen ·
 ⏩ Study ahead => ⏩ Vorauslernen
 ＋ 20 more new => ＋ 20 weitere neue
 ☰ Browse => ☰ Ansehen
-🃏 Flashcards => 🃏 Karten
 ! 🎲 Quiz
 ! Quiz
 🎮 Practice => 🎮 Üben
@@ -778,23 +758,10 @@ Practice => Üben
 📝 Test => 📝 Test
 Scope => Umfang
 Practice scope => Umfang beim Üben
-Short games for revision. They count for your daily goal but do not change your card schedule. => Kurze Spiele zum Wiederholen. Sie zählen für dein Tagesziel, ändern aber nicht den Zeitplan deiner Karten.
-🔗 Match pairs => 🔗 Paare finden
-🧭 Order the path => 🧭 Weg ordnen
-⏱ Speed round => ⏱ Schnellrunde
-Match pairs: => Paare finden:
-tap a name, then the description that belongs to it. => Tippe auf einen Namen, dann auf die passende Beschreibung.
-Order the path: => Weg ordnen:
-tap the structures in the order a signal or blood flows through them, from start to end. => Tippe die Strukturen in der Reihenfolge an, in der ein Signal oder das Blut hindurchläuft.
-Speed round: => Schnellrunde:
-answer as many questions as you can in => Beantworte so viele Fragen wie möglich in
 seconds => Sekunden
-(your best: => (dein Bestwert:
 Test yourself => Teste dich
-Like an exam: all questions first, then the result with your weak topics. Uses the scope chosen above. => Wie eine Prüfung: erst alle Fragen, dann das Ergebnis mit deinen schwachen Themen. Es gilt der oben gewählte Umfang.
 questions => Fragen
 Your last results: => Deine letzten Ergebnisse:
-More ways to learn => Mehr Wege zu lernen
 🔀 Mix-ups => 🔀 Verwechslungen
 ⏱ Time is up! => ⏱ Zeit ist um!
 right, => richtig,
@@ -1066,6 +1033,10 @@ Sharing did not work here. Use “Copy link” instead. => Teilen hat hier nicht
 Sharing did not work here. Use “Back up everything” instead. => Teilen hat hier nicht geklappt. Nimm stattdessen „Alles sichern“.
 == <span class="tag">open</span> ==> <span class="tag">geöffnet</span>
 == data-act="selall">All</button> ==> data-act="selall">Alle</button>
+== <button data-m="lang" lang="de">🇩🇪 App auf Deutsch</button> ==> <button data-m="lang" lang="en">🇬🇧 App in English</button>
+== 'Loaded with '+n+' note'+(n>1?'s':'')+'. See ☰ → More → Data check.' ==> 'Geladen mit '+n+' Hinweis'+(n>1?'en':'')+'. Siehe ☰ → Mehr → Datenprüfung.'
+== i.learned+' / '+i.total):i.total+' cards' ==> i.learned+' / '+i.total):i.total+' Karten'
+== newLeft+' new today' ==> newLeft+' neue heute'
 ! Content-Type
 ! no saved catalog
 ! Deutsch
@@ -1077,3 +1048,47 @@ This text does not exist in the other language. => Diesen Text gibt es in der an
 Could not load the other language. The app needs the internet once for this. => Die andere Sprache konnte nicht geladen werden. Dafür braucht die App einmal Internet.
 ! EN
 ! DE
+No structures yet. Use ☰ → More → ＋ Structure. => Noch keine Strukturen. Nutze ☰ → Mehr → ＋ Struktur.
+★ All in study list · remove => ★ Alle auf der Studienliste · entfernen
+☆ All to study list ( => ☆ Alle auf die Studienliste (
+In study list, remove => Auf der Studienliste, entfernen
+Add to study list => Auf die Studienliste
+☆ Study list => ☆ Studienliste
+(it needs the internet once, or save it with ☰ → More → Offline images) => (dafür braucht es einmal Internet, oder speichere es mit ☰ → Mehr → Offline-Bilder)
+The image folder needs your permission first (☰ → More → Storage → Allow access). => Der Bilderordner braucht erst deine Erlaubnis (☰ → Mehr → Speicher & SD-Karte → Zugriff erlauben).
+image(s) could not be saved (blocked or offline). ☰ → More → Offline images tries again. => Bild(er) konnten nicht gespeichert werden (gesperrt oder offline). ☰ → Mehr → Offline-Bilder versucht es noch einmal.
+to repeat => zu wiederholen
+to repeat · => zu wiederholen ·
+⏩ Ahead => ⏩ Voraus
+All ways to learn => Alle Lernwege
+🎮 All ways to learn => 🎮 Alle Lernwege
+Follows your schedule => Nach deinem Zeitplan
+Cards and questions, whatever is due today => Karten und Fragen, was heute dran ist
+Think, turn over, rate yourself => Überlegen, umdrehen, selbst bewerten
+Practise freely => Frei üben
+Endless questions with four answers => Fragen ohne Ende mit vier Antworten
+What happened to this patient? => Was ist diesem Menschen passiert?
+Match pairs => Paare finden
+Tap a name, then its description => Tippe auf einen Namen, dann auf die Beschreibung
+Order the path => Weg ordnen
+In which order does the blood or the signal flow? => In welcher Reihenfolge fließt das Blut oder das Signal?
+Speed round => Schnellrunde
+As many as you can in => So viele du schaffst in
+· your best: => · dein Rekord:
+What you have confused, side by side => Was du verwechselt hast, nebeneinander
+Understand Greek and Latin names => Griechische und lateinische Namen verstehen
+Hear it read aloud, hands free => Zuhören, Hände frei
+Like an exam: all questions first, then the result with your weak topics. => Wie eine Prüfung: erst alle Fragen, dann das Ergebnis mit deinen schwachen Themen.
+Free practice counts for your daily goal but does not change your card schedule. => Freies Üben zählt für dein Tagesziel, ändert aber nicht den Zeitplan deiner Karten.
+! "qh"
+! "qh cfgx"
+! #detail .cfgx select
+! #detail .sbar
+📲 Install the app: it also works offline. => 📲 App installieren: geht auch ohne Internet.
+! 🇩🇪 App auf Deutsch
+🔗 Share this app => 🔗 App teilen
+🛠 More: edit, files, images => 🛠 Mehr: Bearbeiten, Dateien, Bilder
+More => Mehr
+Files => Dateien
+Images and storage => Bilder und Speicher
+studying ahead => vorauslernen

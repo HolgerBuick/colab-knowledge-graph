@@ -22,6 +22,7 @@ ev=lambda pg,js:pg.evaluate(js)
 with sync_playwright() as pw:
     b=pw.chromium.launch()
     pg=b.new_context(viewport={'width':390,'height':800},is_mobile=True).new_page(); je=[]
+    pg.add_init_script("document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.add('cfg'))")   # choices above the card are open
     pg.on('pageerror',lambda e:je.append(str(e)))
     pg.goto(URL); pg.wait_for_selector('html[data-ready]'); pg.evaluate('extraQ=true'); pg.click('[data-wel]'); pg.set_input_files('#file',str(f)); pg.wait_for_function("document.querySelector('#title').textContent==='Path test'")
     # reverse question
@@ -29,7 +30,7 @@ with sync_playwright() as pw:
     check('name-to-description question exists with 3 distinct wrong answers',rv and all(len(q['w'])==3 and q['correct'] not in q['w'] and 'Retina' in q['q'] for q in rv),rv[:1])
     # menu
     pg.click('#bMenu'); pg.click('[data-m=practice]'); pg.wait_for_selector('[data-pg=start-match]')
-    check('practice page opens with three games and the test',pg.locator('[data-pg^=start].p').count()==3 and pg.locator('[data-pg=start-test]').count()==3)
+    check('the page shows every way to learn and the test',pg.locator('.ways button').count()==10 and pg.locator('[data-pg=start-test]').count()==3)
     pg.click('[data-pg=start-match]'); pg.wait_for_selector('[data-pg=m]')
     check('match: 5 pairs shown as names and descriptions',pg.locator('[data-pg=m][data-side=l]').count()==5 and pg.locator('[data-pg=m][data-side=r]').count()==5)
     check('descriptions do not contain the name of the structure',all('Retina' not in t for t in pg.locator('[data-side=r]').all_inner_texts()))

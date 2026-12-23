@@ -39,7 +39,7 @@ def run(pw,mode):
         w=pg.evaluate("document.querySelector('img[data-img]').naturalWidth")
         check(mode+': offline shows image from cache (blob URL, decoded)',w==1,w)
         if mode=='direct':
-            pg.click('#bMenu'); pg.click('[data-m=imgclear]'); pg.click('#askYes')
+            pg.click('#bMenu'); pg.click('[data-mp="2"]'); pg.click('[data-m=imgclear]'); pg.click('#askYes')
             check('clear removes cached images',count(pg)==0,count(pg))
     else:
         check('blocked: failures counted, no crash',st['failed']==2 and st['saved']==0 and n==0,st)

@@ -17,6 +17,7 @@ f=Path(tempfile.mkdtemp())/'g.json'; f.write_text(json.dumps(G))
 with sync_playwright() as pw:
     b=pw.chromium.launch()
     pg=b.new_context(viewport={'width':390,'height':800},is_mobile=True).new_page(); je=[]
+    pg.add_init_script("document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.add('cfg'))")   # choices above the card are open
     pg.on('pageerror',lambda e:je.append(str(e)))
     pg.goto(URL); pg.wait_for_selector('html[data-ready]'); pg.evaluate('extraQ=false'); pg.click('[data-wel]'); pg.set_input_files('#file',str(f)); pg.wait_for_function("document.querySelector('#title').textContent==='Heart test'"); pg.wait_for_timeout(800)
     pg.click('[data-tab=o]'); pg.evaluate("document.querySelector('#bOpen').click()")

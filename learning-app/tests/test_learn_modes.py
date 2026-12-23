@@ -11,6 +11,7 @@ def check(n,c,x=''):
     if not c: fails.append(n)
 with sync_playwright() as pw:
     b=pw.chromium.launch(); pg=b.new_context(viewport={'width':390,'height':800}).new_page(); errs=[]
+    pg.add_init_script("document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.add('cfg'))")   # choices above the card are open
     pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.route('**/*',lambda r: r.abort() if r.request.url.startswith('http') else r.continue_())
     pg.goto(URL); pg.wait_for_selector('html[data-ready]')

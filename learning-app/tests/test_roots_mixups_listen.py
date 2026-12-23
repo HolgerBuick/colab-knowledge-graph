@@ -34,7 +34,7 @@ with sync_playwright() as pw:
     ev("showToday()"); check('Today offers them',pg.locator('#confBox').count()==1)
     # ---- telling them apart
     ev("prog={};confAdd('ureter','urethra');confAdd('ureter','urethra')"); ev("load(clone(lib['Human Cardiovascular System'].data),true)")
-    pg.click('#bMenu'); pg.click('[data-m=conf]'); check('pairs of other datasets are listed','Ureter ⇄ Urethra' in txt() and 'mixed up 2×' in txt(),txt()[-160:])
+    pg.click('#bMenu'); pg.click('[data-m=practice]'); pg.click('[data-m=conf]'); check('pairs of other datasets are listed','Ureter ⇄ Urethra' in txt() and 'mixed up 2×' in txt(),txt()[-160:])
     def rnd(right=True):
         n=0
         while pg.locator('#rnd').count():
@@ -69,7 +69,7 @@ with sync_playwright() as pw:
     r=ev("t=>{Object.assign(prog['Human Urinary System'].conf['ureter|urethra'],{ok:3,d:Date.now()+5});mergeProgress(JSON.parse(t));return confAll().length}",bk); check('an older backup does not bring a solved pair back',r==0,r)
     r=ev("()=>{mergeProgress({progress:{X:{conf:{q:{a:1},z:null,y:{a:'a',b:'a',n:1,d:1}}}},roots:{'<b>':{b:1,due:1},ok:{b:'x'}}});return[Object.keys((prog.X||{}).conf||{}).length,Object.keys(rootProg).length]}"); check('damaged entries are ignored',r==[0,10],r)
     # ---- listen
-    pg.click('#bMenu'); pg.click('[data-m=hear]'); check('quiet until Play',ev("spoken.length")==0 and pg.locator('[data-hear=play]').count()==1)
+    pg.click('#bMenu'); pg.click('#dMenu [data-m=practice]'); pg.click('.ways [data-m=hear]'); check('quiet until Play',ev("spoken.length")==0 and pg.locator('[data-hear=play]').count()==1)
     ev("hp.gap=.05"); first=ev("N[he.ids[0]]"); pg.click('[data-hear=play]'); pg.wait_for_function("he.i>=1",timeout=8000); s=ev("spoken"); clean=lambda t:' '.join(t.split())
     check('name first, then the whole description',s[0] in first['name'] and clean(first['function'])==clean(' '.join(s[1:1+ev("hearCut(%s).length"%json.dumps(first['function']))])),s[:3])
     pg.click('[data-hear=play]'); n=ev("spoken.length"); pg.wait_for_timeout(1500); check('pause is quiet',ev("spoken.length")==n and ev("he.on")==False)

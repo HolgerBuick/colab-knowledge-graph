@@ -27,7 +27,7 @@ def names(pg):
 def dbcount(pg):
     return pg.evaluate("new Promise(res=>{const r=indexedDB.open('wg_images');r.onsuccess=()=>{const q=r.result.transaction('b').objectStore('b').count();q.onsuccess=()=>res(q.result)}})")
 def menu(pg,m):
-    pg.click('#bMenu'); pg.click('[data-m=%s]'%m)
+    pg.click('#bMenu'); pg.click('[data-mp="2"]'); pg.click('[data-m=%s]'%m)
 with sync_playwright() as pw:
     b=pw.chromium.launch(); ctx=b.new_context(viewport={'width':390,'height':800},service_workers='block'); pg=ctx.new_page()
     errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))

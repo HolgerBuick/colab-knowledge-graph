@@ -11,6 +11,7 @@ def check(name,cond,extra=''):
 ALL=[json.loads(f.read_text(encoding='utf-8')) for f in sorted((ROOT/'datasets').glob('*.json')) if f.name!='index.json']
 with sync_playwright() as pw:
     b=pw.chromium.launch(); pg=b.new_context(viewport={'width':390,'height':800}).new_page(); je=[]; pg.on('pageerror',lambda e:je.append(str(e)))
+    pg.add_init_script("document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.add('cfg'))")   # choices above the card are open
     ev=pg.evaluate; op=lambda t:ev("t=>load(clone(lib[t].data),true)",t)
     pg.goto((ROOT/'index.html').as_uri()); pg.wait_for_selector('html[data-ready]'); ev("extraQ=false;FUZZ=false")
     ev("d=>addDataset(d)",ALL[0]); op(ALL[0]['meta']['title']); check('one dataset alone: no switch for all datasets',not ev("manyDs()"))

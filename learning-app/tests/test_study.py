@@ -28,6 +28,7 @@ def keys(pg,scope): return sorted(pg.evaluate("cardList(%s).map(c=>c.key)"%json.
 with sync_playwright() as pw:
     b=pw.chromium.launch()
     ctx=b.new_context(viewport={'width':390,'height':800},is_mobile=True); pg=ctx.new_page(); je=[]
+    pg.add_init_script("document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.add('cfg'))")   # choices above the card are open
     pg.on('pageerror',lambda e:je.append(str(e)))
     pg.goto(URL); ready(pg); pg.click('[data-wel]'); pg.set_input_files('#file',str(f)); pg.wait_for_function("document.querySelector('#title').textContent==='Heart test'")
 
@@ -82,9 +83,9 @@ with sync_playwright() as pw:
 
     # ---- node page buttons
     pg.evaluate("selectNode('a1')")
-    check('node page: add button for a structure outside the list','Add to study list' in pg.inner_text('[data-act=study-toggle]'))
+    check('node page: add button for a structure outside the list','☆ Study list' in pg.inner_text('[data-act=study-toggle]'))
     pg.click('[data-act=study-toggle]')
-    check('node page: adding works and the button flips',ev(pg,"studySet().has('a1')") and 'remove' in pg.inner_text('[data-act=study-toggle]'))
+    check('node page: adding works and the button flips',ev(pg,"studySet().has('a1')") and '★ In study list' in pg.inner_text('[data-act=study-toggle]'))
     pg.click('[data-act=study-toggle]'); check('node page: removing works',not ev(pg,"studySet().has('a1')"))
     pg.evaluate("selectNode('c')"); pg.click('[data-act=learn-here]'); pg.wait_for_selector('#lbox .fc')
     check('"Learn this" opens a session for this structure and what is below it',ev(pg,"cardScopeNow()")=='branch' and sorted(pg.evaluate("ls.queue.map(c=>c.key)"))==['n:c'],pg.evaluate("ls.queue.map(c=>c.key)"))

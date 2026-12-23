@@ -160,3 +160,9 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - **Deutsch wird angeboten, nicht erzwungen** (nur bei deutscher Handysprache, bis man sich entschieden hat).
 - **Kein Umschalten ohne Neuladen der Seite:** großer Umbau für etwa eine Sekunde Gewinn. Stattdessen merkt sich die App die Stelle und kehrt dorthin zurück. Ein laufendes Quiz oder ein Fall beginnt dabei neu, eine Lernrunde nicht.
 - **Den Knopf „EN / DE“ gibt es nur auf der Strukturseite,** nicht auf Lernkarten, damit diese übersichtlich bleiben und nichts verraten.
+
+## 2026-12-23 · Aufräumen der Oberfläche
+- **Jede Funktion hat einen festen Ort:** Lernarten auf „Alle Lernwege“, Alltägliches auf der ersten Menüseite, Seltenes (Bearbeiten, Dateien, Bilder) auf der zweiten. Neue Lernarten kommen auf die Seite „Alle Lernwege“, nicht ins Menü.
+- **Knöpfe stehen dort, wo sie hingehören:** Zusammenfassung bei „Besteht aus“, Karte und Vergleich bei „Verbindungen“. Oben nur Lernen, Studienliste, Sprache.
+- **Erst die Frage, dann die Einstellungen:** Datensatz, Struktur, Umfang und Lernart stehen in einer Zeile und klappen auf Tippen auf.
+- **Today:** nur der geöffnete Datensatz ausführlich, die übrigen als Zeile (ab vier Datensätzen), nicht begonnene eingeklappt.

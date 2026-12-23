@@ -23,6 +23,7 @@ fb=tmp/'b.json'; fb.write_text(json.dumps(small('Beta set',5)),encoding='utf-8')
 with sync_playwright() as pw:
     b=pw.chromium.launch()
     ctx=b.new_context(viewport={'width':390,'height':800},is_mobile=True); pg=ctx.new_page(); je=[]
+    pg.add_init_script("document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.add('cfg'))")   # choices above the card are open
     pg.on('pageerror',lambda e:je.append(str(e)))
     pg.goto(URL); ready(pg)
     check('empty start: bottom bar has Today, Outline, Details, Learn',pg.locator('.tabs button').all_inner_texts()==['🏠 Today','☰ Outline','📖 Details','🎓 Learn'])

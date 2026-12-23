@@ -29,6 +29,7 @@ G={"meta":{"title":TITLE},
 tmp=Path(tempfile.mkdtemp()); gf=tmp/'g.json'; gf.write_text(json.dumps(G))
 def start(b,mobile=True):
     ctx=b.new_context(viewport={'width':390,'height':800},is_mobile=mobile,accept_downloads=True); pg=ctx.new_page(); errs=[]
+    pg.add_init_script("document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.add('cfg'))")   # choices above the card are open
     pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.route('**/*',lambda r: r.abort() if r.request.url.startswith('http') else r.continue_())
     pg.goto(URL); pg.wait_for_selector('html[data-ready]'); pg.evaluate('extraQ=false;FUZZ=false')
@@ -87,7 +88,7 @@ with sync_playwright() as pw:
     check('data check reports a name used twice',any('more than one structure' in t for t in ev(pg,"dataIssues()")))
     # ---- keyboard: learn, flashcards, quiz, outline
     ev(pg,"Object.keys(P().cards).forEach(k=>delete P().cards[k]);P().day=null;saveProg();learnMode='cards';cardScope='all';showLearn()"); pg.wait_for_selector('#lbox [data-act=lflip]')
-    pg.click('#crumbs'); pg.keyboard.press('Space'); check('Space shows the answer in Learn',ev(pg,"ls.step&&ls.step.shown")==True)
+    pg.click('#detail h2'); pg.keyboard.press('Space'); check('Space shows the answer in Learn',ev(pg,"ls.step&&ls.step.shown")==True)
     d0=ev(pg,"Object.keys(P().cards).length"); pg.keyboard.press('3'); check('3 rates the card Good',ev(pg,"Object.keys(P().cards).length")==d0+1)
     ev(pg,"showCards()"); pg.wait_for_selector('#fbox [data-act=cflip]'); pg.keyboard.press('Enter'); check('Enter turns a flashcard',ev(pg,"cs.shown")==True)
     n0=ev(pg,"cs.queue.length"); pg.keyboard.press('1'); check('1 rates the flashcard Again (it comes back)',ev(pg,"cs.queue.length")==n0 and ev(pg,"cs.shown")==False)

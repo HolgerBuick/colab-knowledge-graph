@@ -38,7 +38,7 @@ with sync_playwright() as pw:
     check('dangling edge to unknown node is kept',d['e']==['e1','e2'],d)
     check('unknown parent is kept',d['p']=='outside_skull',d)
     check('edge without an end is skipped and reported',any('without a start or an end' in t for t in pg.evaluate('dataIssues()')))
-    pg.click('#bMenu'); pg.click('[data-m=chk]')
+    pg.click('#bMenu'); pg.click('[data-mp="2"]'); pg.click('[data-m=chk]')
     ct=pg.inner_text('#chkBody')
     check('data check lists the open parent',"outside_skull" in ct and 'not loaded' in ct,ct[:200])
     check('data check lists the open connection','heart_ext' in ct or 'point to structures' in ct,ct[:300])

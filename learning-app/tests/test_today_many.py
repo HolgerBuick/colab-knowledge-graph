@@ -14,23 +14,23 @@ with sync_playwright() as pw:
     pg.goto(URL); pg.wait_for_selector('html[data-ready]'); ev("extraQ=false;FUZZ=false")
     for t in ('Aaa','Bbb','Ccc','Ddd'): ev("d=>addDataset(d)",ds(t))
     ev("load(clone(lib.Aaa.data),true)"); ev("showToday()")
-    t=pg.inner_text('#detail'); check('four datasets still give 20 new cards a day, not 80','20 cards to study in 4 datasets: 0 to repeat, 20 new' in t,t[:120])
+    t=pg.inner_text('#detail'); check('four datasets still give 20 new cards a day, not 80','20 new today' in t and 'to repeat' not in t,t[:120])
     # learn 15 cards in Aaa: 5 are left for every dataset
     ev("startCards()"); ev("(()=>{const c=cardList?1:0;const r=dayRec(P());r.n=15;saveProg();showToday()})()")
-    check('what is learned in one dataset counts for all',ev("['Aaa','Bbb','Ddd'].map(t=>quota(t).new)")==[5,5,5] and '5 new' in pg.locator('.deck').nth(1).inner_text())
+    check('what is learned in one dataset counts for all',ev("['Aaa','Bbb','Ddd'].map(t=>quota(t).new)")==[5,5,5] and '5 new today' in pg.inner_text('#detail'))
     # Ccc has cards to repeat, Ddd is started without any due
     ev("""(()=>{const now=Date.now(),c=(iv,due)=>({st:'review',ivl:iv,ease:2.5,step:0,due,lapses:0,seen:3});prog.Ccc={cards:{'n:n1':c(5,now-1000),'n:n2':c(5,now-1000)},quiz:{right:0,total:0}};prog.Ddd={cards:{'n:n1':c(9,now+9*864e5)},quiz:{right:0,total:0}};showToday()})()""")
-    od=[x.split('\n')[0].replace(' · open','') for x in pg.locator('.deck').all_inner_texts()]
+    od=ev("[...document.querySelectorAll('.deck h3')].map(x=>x.firstChild.textContent.trim())")
     check('order: open, cards to repeat, started, new',od==['Aaa','Ccc','Ddd','Bbb'],od)
-    check('header counts repeats and new cards','7 cards to study in 4 datasets: 2 to repeat, 5 new' in pg.inner_text('#detail'))
+    check('header counts repeats and new cards','2 to repeat · 5 new today' in pg.inner_text('#detail'))
     # limit used up: other datasets can still get more on request
     ev("dayRec(P()).n=20;saveProg();showToday()")
-    check('limit reached: header counts only repeats','2 cards to study' in pg.inner_text('#detail'))
-    check('limit reached: a new dataset offers 20 more',pg.locator('[data-more="Bbb"]').count()==1 and 'Daily limit reached' in pg.locator('.deck').nth(3).inner_text() and pg.locator('[data-more="Ccc"]').count()==0)
+    check('limit reached: header counts only repeats','2 to repeat · 0 new today' in pg.inner_text('#detail'))
+    check('limit reached: a new dataset offers 20 more',pg.locator('[data-more="Bbb"]').count()==1 and 'Daily limit reached' in pg.locator('.deck').nth(3).text_content() and pg.locator('[data-more="Ccc"]').count()==0)
     # an empty session in Aaa leads to the dataset with repeats
     ev("showLearn(false)"); check('after a session the next dataset is offered','Next: Ccc (2 to repeat)' in pg.inner_text('#lbox'),pg.inner_text('#lbox')[:200])
     pg.click('#lbox [data-learn="Ccc"]'); check('the button opens it and starts',ev("curTitle")=='Ccc' and ev("ls.queue.length")==2)
-    ev("showToday()"); pg.click('[data-more="Bbb"]'); check('20 more new cards start in the chosen dataset',ev("curTitle")=='Bbb' and ev("ls.queue.length")==20)
+    ev("showToday()"); check('datasets not started yet are folded away',not pg.is_visible('[data-more="Bbb"]')); pg.click('#unstarted summary'); pg.click('[data-more="Bbb"]'); check('20 more new cards start in the chosen dataset',ev("curTitle")=='Bbb' and ev("ls.queue.length")==20)
     ev("(async()=>{dlg.cat.showModal();catItems=[{title:'Aaa',file:'a.json'},{title:'Zzz',file:'z.json'}];renderCatalog()})()")
     c=pg.locator('#catList .li').all_inner_texts(); check('catalog: what is not in the library comes first, button still belongs to its dataset','Zzz' in c[0] and pg.locator('#catList .li').nth(0).locator('[data-cadd="1"]').count()==1)
     check('no page overflow',ev("document.documentElement.scrollWidth")<=390); check('no JS errors',not je,je); b.close()
