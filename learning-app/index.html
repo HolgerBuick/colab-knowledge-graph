@@ -107,6 +107,8 @@ blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--ac);backgro
 dialog{border:1px solid var(--bd);border-radius:16px;padding:18px;width:min(720px,calc(100vw - 20px));max-height:90vh;max-height:90dvh;overflow:auto;background:var(--card);color:var(--tx);box-shadow:0 20px 60px #0005}
 dialog::backdrop{background:#0007}
 dialog h3{margin:0 0 10px}
+.r3{flex-wrap:nowrap}.r3 button{flex:1 1 auto;padding-left:6px;padding-right:6px;white-space:nowrap}
+#updn .box{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:12px}#updn button{margin-left:6px}
 dialog .sgrp,dialog .box{border:1px solid var(--bd);border-radius:12px;padding:6px 12px 12px;margin-top:10px}.sgrp>b,.box>b{font-size:13px}.adv{margin-top:10px}.adv summary{cursor:pointer;color:var(--ac)}
 dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 .menu .mh{margin:14px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.menu .mh:first-child{margin-top:0}
@@ -202,6 +204,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
   <p class="hint" id="ist_quota" style="margin-top:0"></p>
   <p id="ist_now"></p><p class="hint" id="ist_stat"></p>
   <div class="row"><button class="p" id="ist_dir">📁 Choose folder / SD card</button><button id="ist_perm" hidden>🔓 Allow access</button><button id="ist_db">Use browser storage</button></div>
+  <p class="hint" id="ist_auto"></p>
   <p class="hint" id="ist_help"></p>
   <div class="box"><b>Unused images</b>
     <p class="hint">A picture is kept under its web address, once. If you delete a dataset, its pictures stay, so they are there again when you import it again. This removes the pictures that no dataset in your library uses.</p>
@@ -391,7 +394,7 @@ function markExport(){lastExport=Date.now();kvSet('lastExport',lastExport);if(ti
 $('#warnX').onclick=()=>{$('#warn').hidden=true};
 const store=()=>{if(curTitle)kvSet('last',curTitle)};
 let pfT=0;
-const persist=()=>{if(curTitle){lib[curTitle]={saved:Date.now(),data:clone(data)};kvSet('g:'+curTitle,lib[curTitle]);store();schedWrite();clearTimeout(pfT);pfT=setTimeout(prefetchImages,1500)}};
+const persist=()=>{if(curTitle){lib[curTitle]={...(lib[curTitle]||{}),saved:Date.now(),data:clone(data)};kvSet('g:'+curTitle,lib[curTitle]);store();schedWrite();clearTimeout(pfT);pfT=setTimeout(prefetchImages,1500)}};
 
 /* ---------- Data ---------- */
 function validate(d){
@@ -403,6 +406,7 @@ function validate(d){
     n.id=String(n.id);if(m[n.id])throw new Error('Duplicate node id: '+n.id);
     m[n.id]=n;n.name=String(n.name);n.parent=n.parent?String(n.parent):null;
     n.etymology=n.etymology||'';n.function=n.function||'';n.note=String(n.note||'');n.images=normImgs(n.images??n.image);
+    if(n.synonyms!=null){const s=[].concat(n.synonyms).map(x=>String(x).trim()).filter(Boolean);if(s.length)n.synonyms=s;else delete n.synonyms}
   });
   /* Parents and connection ends that name structures not in this file are KEPT (they may live in another dataset). */
   d.nodes.forEach(n=>{if(n.parent===n.id){notes.push('"'+n.name+'" was its own parent and was moved to the top level.');n.parent=null}});
@@ -527,6 +531,7 @@ function showNode(id){
   const ks=kids[id]||[],cons=data.edges.filter(e=>e.from===id||e.to===id);
   const sub=ks.length?`<details class="dsec" open><summary>Consists of (${ks.length})</summary><div class="chips">${ks.map(k=>link(k,N[k].name)).join('')}</div></details>`:'';
   $('#detail').innerHTML=`${hrow(n.name)}${n.parent&&N[n.parent]?`<span class="hint">Part of</span> ${plink(n.parent)}`:'<span class="tag">Top-level structure</span>'}
+${synOf(n).length?`<div class="hint" style="margin-top:4px">Also called: ${esc(synOf(n).join(', '))}</div>`:''}
 <div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Learn this</button><button data-act="study-toggle">${studySet().has(id)?'★ In study list · remove':'☆ Add to study list'}</button>${(kids[id]||[]).length?`<button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'− Remove with substructures':'＋ Add with substructures ('+(branchIds(id).length-1)+')'}</button>`:''}</div>
 <div class="sec"><b>Function &amp; description</b>${n.function?esc(n.function):'<span class="hint">Nothing written yet.</span>'}</div>
 ${n.note?`<div class="sec note"><b>My note</b>${esc(n.note)}</div>`:''}
@@ -760,7 +765,7 @@ function showQuiz(){
   selE=null;ed=null;
   $('#crumbs').textContent='Quiz';
   $('#detail').innerHTML='<h2>Quiz</h2>'+scopeBarHtml('q')+qboxHtml();
-  nextQ();goTab('d');$('#pDetail').scrollTop=0;
+  nextQ();goTab('l');$('#pDetail').scrollTop=0;
   lastDetail={k:'q'};pushView(lastDetail);
 }
 document.addEventListener('change',e=>{
@@ -771,7 +776,7 @@ document.addEventListener('change',e=>{
 function answer(btn){
   if(!curQ||curQ.done)return;curQ.done=true;
   const i=+btn.dataset.opt;score.total++;if(i===curQ.ok)score.right++;
-  {const pq=P().quiz;pq.total++;if(i===curQ.ok)pq.right++;saveProg()}
+  {const pq=P().quiz;pq.total++;if(i===curQ.ok)pq.right++;saveProg();histBump(1)}
   document.querySelectorAll('.qo').forEach(b=>{b.disabled=true;if(+b.dataset.opt===curQ.ok)b.classList.add('ok')});
   if(i!==curQ.ok)btn.classList.add('no');
   $('#qs').textContent=scoreText();
@@ -923,6 +928,7 @@ async function renderImgSt(){
   $('#ist_perm').hidden=!(dirM&&IMG.need);$('#ist_db').hidden=!dirM;$('#ist_dir').hidden=!sup;
   $('#ist_dir').textContent=dirM?'📁 Choose another folder':'📁 Choose folder / SD card';
   $('#ist_help').textContent=sup?'Tip for the SD card: in the picker tap the menu at the top left, choose the SD card, create a new folder (for example “Images”) and confirm “Use this folder”. Pictures that are already saved are moved there. After a restart Android may ask for access again; then tap “Allow access”.':'This browser cannot choose a folder. On Android it works in Chrome or Edge with the installed app (☰ → Install app).';
+  $('#ist_auto').textContent=!sup?'':!dirM?'With a folder the app also saves a backup of everything there once a day.':IMG.need?'':autoLast?'💾 Automatic backup: once a day into this folder. Latest: '+autoLast+'. To restore it: ☰ → Import dataset.':'💾 Automatic backup: once a day into this folder.';
   if(dirM&&IMG.need){$('#ist_stat').textContent='The folder needs your permission. Tap “Allow access”. Until then pictures are loaded from the web.';$('#ist_clean').disabled=true;return}
   $('#ist_clean').disabled=false;
   $('#ist_stat').textContent='Counting…';
@@ -955,12 +961,12 @@ $('#ist_dir').onclick=async()=>{
       r={moved,left,failed};
     }
     await imgMeta('dir',h);await imgMeta('mode','dir');
-    objUrls.clear();toast('Pictures are now stored in “'+h.name+'”. '+moveMsg(r));
+    objUrls.clear();toast('Pictures are now stored in “'+h.name+'”. '+moveMsg(r));await autoBackup();
   }catch(e){IMG.dir=oldDir;IMG.mode=oldMode;IMG.idx=oldIdx;IMG.need=oldNeed;toast('Could not use that folder: '+(e&&e.message||e))}
   renderImgSt();hydrateImgs();prefetchImages();
 };
 $('#ist_perm').onclick=async()=>{
-  if(await dirPerm(true)){try{await dirScan();IMG.need=false;toast('Access allowed.')}catch(e){toast('The folder cannot be read.')}}else toast('Access was not allowed.');
+  if(await dirPerm(true)){try{await dirScan();IMG.need=false;toast('Access allowed.');await autoBackup()}catch(e){toast('The folder cannot be read.')}}else toast('Access was not allowed.');
   renderImgSt();hydrateImgs();
 };
 $('#ist_db').onclick=async()=>{
@@ -1105,7 +1111,7 @@ function showStudy(){
      +`<div class="row"><button class="p" data-act="studylearn">🎓 Learn this list</button><button data-act="studyedit">☑ Choose in outline</button><button data-act="studytree">${treeOnly?'☰ Show whole outline':'★ Outline: only my list'}</button><button class="d" data-act="studyclear">Clear list</button></div>`
      +`<div class="sec"><b>Chosen structures</b>${rows.map(([id,d])=>`<div class="srow" style="padding-left:${Math.min(d,6)*14}px">${link(id,nm(id))}<button data-unstudy="${esc(id)}" aria-label="Remove ${esc(nm(id))} from the list">✕</button></div>`).join('')}</div>`
     :`<p class="hint">Your list is empty, so Learn, flashcards and quiz use the whole dataset. Choose structures to focus on exactly what you want to learn: tap ☑ in the outline, or “Add to study list” on a structure page.</p><div class="row"><button class="p" data-act="studyedit">☑ Choose in outline</button></div>`);
-  goTab('d');$('#pDetail').scrollTop=0;
+  goTab('l');$('#pDetail').scrollTop=0;
   lastDetail={k:'s'};pushView(lastDetail);
 }
 function selUpdate(){
@@ -1145,7 +1151,7 @@ const backOf=c=>(c.imgFront?hrow(nm(c.id)):'')+cardBack(c);
 function cardFront(c){
   if(c.imgFront)return figHtml(N[c.id].images[0])+'<h2 style="margin-top:4px">Which structure is this?</h2><span class="tag">Name it, then show the answer</span>';
   if(c.kind==='n'){const n=N[c.id];return `${hrow(n.name)}<span class="tag">${n.parent?'Part of '+esc(nm(n.parent)):'Top-level structure'}</span>`}
-  const e=E[c.id];return `<h2>${esc(e.name)}</h2><span class="tag">Connection / pathway</span>`;
+  const e=E[c.id];return `<h2>${esc(e.name)}</h2><span class="tag">Connection / pathway</span><div class="hint" style="margin-top:12px">Where does it start, where does it lead, and what does it do?</div>`;
 }
 function cardBack(c){
   const out=[];
@@ -1153,6 +1159,7 @@ function cardBack(c){
     const n=N[c.id];if(!n)return '';
     const ks=kids[c.id]||[],cons=data.edges.filter(e=>e.from===c.id||e.to===c.id);
     if(n.function)out.push(csec('Function',esc(n.function)));
+    if(synOf(n).length)out.push(csec('Also called',esc(synOf(n).join(', '))));
     if(n.note)out.push(csec('My note',esc(n.note)));
     if((n.images||[]).length&&!c.imgFront)out.push(figHtml(n.images[0]));
     if(n.etymology)out.push(csec('Etymology',esc(n.etymology)));
@@ -1173,7 +1180,7 @@ function showCards(){
   selE=null;ed=null;
   $('#crumbs').textContent='Flashcards';
   $('#detail').innerHTML='<h2>Flashcards</h2>'+scopeBarHtml()+'<div id="fbox"></div>';
-  startCards();goTab('d');$('#pDetail').scrollTop=0;
+  startCards();goTab('l');$('#pDetail').scrollTop=0;
   lastDetail={k:'f'};pushView(lastDetail);
 }
 function startCards(){
@@ -1256,7 +1263,7 @@ function showProgress(){
     `<div class="sec"><b>Quiz</b>${qz.total?`${qz.right} of ${qz.total} answers correct (${Math.round(qz.right/qz.total*100)}%)`:'<span class="hint">No quiz answers yet.</span>'}</div>`+
     `<div class="row"><button class="p" data-act="cstart">🃏 Study flashcards</button><button data-m="srs">⚙ Study settings</button><button class="d" data-act="preset">Reset progress</button></div>`+
     `<div class="sec"><b>Backup</b><span class="hint">Progress lives on this device only. A backup keeps it safe and moves it to another device.</span><div class="row"><button class="p" data-m="backup">💾 Back up everything</button><button data-act="pexp">⬇ Export progress</button><button data-act="pcopy">📋 Copy</button><button data-act="pimp">⬆ Import</button></div></div>`;
-  goTab('d');$('#pDetail').scrollTop=0;
+  goTab('t');$('#pDetail').scrollTop=0;
   lastDetail={k:'p'};pushView(lastDetail);
 }
 document.addEventListener('change',e=>{
@@ -1298,11 +1305,12 @@ function showToday(){
   $('#crumbs').textContent='Today';
   const dn=todayCount(),sk=streakDays(),goalPct=Math.min(100,Math.round(dn/srs.goal*100));
   $('#detail').innerHTML='<h2>Today</h2><div class="goal"><div class="bar" title="Daily goal"><i style="width:'+goalPct+'%"></i></div><span class="hint">'+(dn>=srs.goal?'✓ Goal reached: ':'')+dn+' of '+srs.goal+' answers today'+(sk?' · 🔥 '+sk+' day'+(sk>1?'s':'')+' in a row':'')+'</span></div><p class="hint">'+(totalDue?totalDue+' card'+(totalDue>1?'s':'')+' to study'+(infos.length>1?' in '+infos.length+' datasets':''):'Nothing due. Come back later, or browse and explore.')+'</p>'+
+    '<div id="updn">'+updHtml()+'</div>'+
     infos.map(i=>`<div class="deck${i.title===curTitle?' cur':''}"><h3>${esc(i.title)}${i.title===curTitle?' <span class="hint">· open</span>':''}${i.listed?` <button class="tag" data-slist="${esc(i.title)}">★ study list</button>`:''}</h3>`+
       `<div class="stats">${i.due?`${[['new',i.fresh,'new'],['learning',i.learning,'learning'],['review',i.review,'to review']].map(([k,n,l])=>n?`<button class="tag" data-lonly="${esc(i.title)}|${k}">${n} ${l}</button>`:`<span class="tag off">${n} ${l}</span>`).join('')}`:`<span class="tag">${i.capped?'Daily limit reached ✓':'All caught up ✓'}</span>`}</div>`+
       `<div class="bar" title="${i.mastered} of ${i.total} cards mature"><i style="width:${i.total?Math.round(i.mastered/i.total*100):0}%"></i></div>`+
       `<span class="hint">${i.learned} of ${i.total} cards started · ${i.mastered} mature${!i.due&&i.next<Infinity?' · next card in '+inWords(i.next-Date.now()):''}</span>`+
-      `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Learn${i.due?' ('+Math.min(i.due,20)+')':''}</button>${!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Study ahead (${Math.min(i.ahead,20)})</button>`:''}<button data-open="${esc(i.title)}">☰ Browse</button></div><div class="row">${[['cards','🃏 Flashcards'],['quiz','🎲 Quiz'],['practice','🎮 Practice']].map(([k,l])=>`<button data-deckact="${esc(i.title)}|${k}">${l}</button>`).join('')}</div></div>`).join('')+
+      `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Learn${i.due?' ('+Math.min(i.due,20)+')':''}</button>${!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Study ahead (${Math.min(i.ahead,20)})</button>`:''}<button data-open="${esc(i.title)}">☰ Browse</button></div><div class="row r3">${[['cards','🃏 Flashcards'],['quiz','🎲 Quiz'],['practice','🎮 Practice']].map(([k,l])=>`<button data-deckact="${esc(i.title)}|${k}">${l}</button>`).join('')}</div></div>`).join('')+
     (infos.length?'':'<p class="hint">No datasets yet.</p>')+
     `<div class="row"><button data-act="cprog">📈 Progress</button><button data-m="practice">🎮 Practice</button><button data-m="lib">📚 Library</button><button data-m="cat">🌐 Dataset catalog</button></div>`;
   goTab('t');$('#pDetail').scrollTop=0;
@@ -1357,12 +1365,15 @@ const modeCardOk=c=>{
 };
 const LMODE_INFO={mix:'New cards come as flashcards; once you have seen them they come back as questions (multiple choice, true or false, fill the gap).',cards:'Every card is a flashcard: you think of the answer, flip, and rate yourself.',quiz:'Every card is a question (multiple choice, true or false, fill the gap), new ones too.',name:'Multiple choice: which structure is this? You get the picture, the function or the origin of the name and pick the right name.',desc:'Multiple choice the other way round: you see a name and pick the right description of its function.',rel:'Multiple choice about how things fit together: which larger structure something belongs to, where a connection leads, what a connection is called.',pic:'Only structures that have a picture: which structure is shown in this image? Add pictures with Suggest images.',type:'You see the function (and picture) and type the name of the structure. Small typing slips are accepted. Connections come as questions.'};
 const normTxt=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+/* one spelling for British and American names, so "hemoglobin" finds "Haemoglobin" */
+const usTxt=s=>s.replace(/ae|oe/g,'e').replace(/our\b/g,'or').replace(/([bt])re\b/g,'$1er').replace(/([bt])res\b/g,'$1ers').replace(/grey/g,'gray').replace(/sulph/g,'sulf').replace(/([iy])s(e|ed|es|ing|ation)\b/g,'$1z$2').replace(/ll(ing|ed)\b/g,'l$1');
+const synOf=n=>Array.isArray(n.synonyms)?n.synonyms:[];
 function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
 /* a typed name counts when it equals the name (or the name without its bracket) or is within a small typing slip */
-function typedOk(typed,name){
+function typedOk(typed,name,syn=[]){
   const x=normTxt(typed);if(!x)return false;
-  const alts=[name,name.replace(/\(.*?\)/g,' '),...(name.match(/\((.*?)\)/g)||[]).map(s=>s.slice(1,-1))].map(normTxt).filter(Boolean);
-  return alts.some(a=>a===x||lev(a,x)<=(a.length>=8?2:a.length>=4?1:0));
+  const alts=[name,name.replace(/\(.*?\)/g,' '),...(name.match(/\((.*?)\)/g)||[]).map(s=>s.slice(1,-1)),...syn].map(normTxt).filter(Boolean),ux=usTxt(x);
+  return alts.some(a=>a===x||usTxt(a)===ux||lev(a,x)<=(a.length>=8?2:a.length>=4?1:0));
 }
 /* the function text of a structure with its own name blanked out */
 function maskName(n){
@@ -1430,7 +1441,7 @@ function learnType(skip){
   if(!ls||!ls.queue.length||!ls.step||ls.step.mode!=='t'||ls.step.picked>=0)return;
   const st=ls.step,c=ls.queue[0],v=skip?'':($('#ltype')||{value:''}).value.trim();
   if(!skip&&!v)return;
-  st.typed=v;st.right=!skip&&typedOk(v,N[c.id].name);st.picked=0;
+  st.typed=v;st.right=!skip&&typedOk(v,N[c.id].name,synOf(N[c.id]));st.picked=0;
   {const pq=P().quiz;pq.total++;if(st.right)pq.right++}
   if(!st.right){c.nu=gradeCard(c,1)}else saveProg();
   drawLearn();
@@ -1487,7 +1498,7 @@ function wirePick(id,items,top,onset){
     const q=t.value.trim().toLowerCase();let rows='';
     if(!q){rows=top?`<button type="button" data-v="">${esc(top)}</button>`:'';rows+='<div class="hint pad">Type a name to search…</div>'}
     else{
-      const m=items.filter(i=>i.name.toLowerCase().includes(q)||i.path.toLowerCase().includes(q)).sort((a,b)=>(b.name.toLowerCase().startsWith(q)-a.name.toLowerCase().startsWith(q))||a.name.localeCompare(b.name));
+      const m=items.filter(i=>i.name.toLowerCase().includes(q)||i.path.toLowerCase().includes(q)||[i.name,...synOf(N[i.id]||{})].some(v=>nameScore(both(v),both(q))>=0)).sort((a,b)=>(b.name.toLowerCase().startsWith(q)-a.name.toLowerCase().startsWith(q))||a.name.localeCompare(b.name));
       rows=m.slice(0,8).map(i=>`<button type="button" data-v="${esc(i.id)}"><b>${esc(i.name)}</b>${i.path?`<span class="hint">in ${esc(i.path)}</span>`:''}</button>`).join('');
       if(!m.length)rows='<div class="hint pad">No match.</div>';else if(m.length>8)rows+=`<div class="hint pad">${m.length-8} more — keep typing…</div>`;
     }
@@ -1508,7 +1519,7 @@ function editNode(n,isNew){
   const bad=new Set([n.id]);let ch=true;
   while(ch){ch=false;data.nodes.forEach(x=>{if(x.parent&&bad.has(x.parent)&&!bad.has(x.id)){bad.add(x.id);ch=true}})}
   const pitems=pickItems(data.nodes.filter(x=>!bad.has(x.id)),n.parent&&!N[n.parent]?[n.parent]:[]);
-  $('#detail').innerHTML=`<h2>${isNew?'New structure':'Edit structure'}</h2>`+fld('Name','f_name',n.name)+
+  $('#detail').innerHTML=`<h2>${isNew?'New structure':'Edit structure'}</h2>`+fld('Name','f_name',n.name)+fld('Other names (separated by ;)','f_syn',synOf(n).join('; '))+
   pickFld('Part of','f_par',n.parent||'',pitems,'Top level — or type to search…')+
   fld('Etymology','f_et',n.etymology,1)+fld('Function','f_fn',n.function,1)+fld('My note (mnemonic, own words)','f_note',n.note||'',1)+imgFld(n)+
   `<div class="row"><button class="p" data-act="save-n">Save</button><button data-act="cancel">Cancel</button>${isNew?'':'<button class="d" data-act="del-n">Delete</button>'}</div>`;
@@ -1526,7 +1537,7 @@ function editEdge(e,isNew){
 function saveNode(){
   const n=ed.n,name=$('#f_name').value.trim();
   if(!name){$('#f_name').focus();return}
-  n.name=name;n.parent=$('#f_par').value||null;n.etymology=$('#f_et').value.trim();n.function=$('#f_fn').value.trim();n.note=$('#f_note').value.trim();n.images=parseImgs($('#f_im').value);
+  n.name=name;{const s=$('#f_syn').value.split(';').map(x=>x.trim()).filter(Boolean);if(s.length)n.synonyms=s;else delete n.synonyms}n.parent=$('#f_par').value||null;n.etymology=$('#f_et').value.trim();n.function=$('#f_fn').value.trim();n.note=$('#f_note').value.trim();n.images=parseImgs($('#f_im').value);
   if(ed.isNew)data.nodes.push(n);
   ed=null;index();persist();selectNode(n.id);
 }
@@ -1605,21 +1616,49 @@ const ACT={
 /* ---------- Search ---------- */
 const q=$('#q'),list=$('#list');
 /* rank: exact name, name starts with it, a word starts with it, contained, all words contained; then a match in the description */
+/* name score: 0 exact … 4 all words somewhere, -1 no match; tried in both spellings (British and American) */
+const nameScore=(v,s)=>{let best=-1;for(const [x,y] of [[v.p,s.p],[v.u,s.u]]){const k=x===y?0:x.startsWith(y)?1:(' '+x).includes(' '+y)?2:x.includes(y)?3:y.split(' ').every(w=>x.includes(w))?4:-1;if(k>=0&&(best<0||k<best))best=k}return best};
+const both=s=>{const p=normTxt(s);return{p,u:usTxt(p)}};
+/* prepared names of a whole dataset; rebuilt when its data object changes */
+const searchIdx=new WeakMap();
+function idxOf(g){
+  let x=searchIdx.get(g);
+  if(!x){x=g.nodes.map(n=>({n,names:[n.name,...synOf(n)].map(both)}));searchIdx.set(g,x)}
+  return x;
+}
 function searchHits(raw){
-  const t=normTxt(raw);if(!t||!data)return [];
-  const ws=t.split(' '),out=[];
-  const score=s=>{const v=normTxt(s);if(v===t)return 0;if(v.startsWith(t))return 1;if((' '+v).includes(' '+t))return 2;if(v.includes(t))return 3;return ws.every(w=>v.includes(w))?4:-1};
-  data.nodes.forEach(n=>{let s=score(n.name);if(s<0&&t.length>=3&&n.function){const f=normTxt(n.function+' '+n.etymology);if(ws.every(w=>f.includes(w)))s=6}if(s>=0)out.push({s,n})});
-  data.edges.forEach(e=>{const s=score(e.name);if(s>=0)out.push({s:s+.5,e})});
+  const s=both(raw);if(!s.p||!data)return [];
+  const ws=s.p.split(' '),uw=s.u.split(' '),out=[];
+  data.nodes.forEach(n=>{
+    let k=nameScore(both(n.name),s),syn='';
+    synOf(n).forEach(y=>{const j=nameScore(both(y),s);if(j>=0&&(k<0||j<k)){k=j+.2;syn=y}});
+    if(k<0&&s.p.length>=3&&n.function){const f=both(n.function+' '+n.etymology);if(ws.every(w=>f.p.includes(w))||uw.every(w=>f.u.includes(w)))k=6}
+    if(k>=0)out.push({s:k,n,syn});
+  });
+  data.edges.forEach(e=>{const k=nameScore(both(e.name),s);if(k>=0)out.push({s:k+.5,e})});
+  /* nothing has all the words: offer names that contain one of them */
+  if(!out.length&&ws.length>1)data.nodes.forEach(n=>{const v=both([n.name,...synOf(n)].join(' ')),c=uw.filter(w=>w.length>2&&(' '+v.u).includes(' '+w)).length;if(c)out.push({s:8-c*.1,n,syn:''})});
   return out.sort((a,b)=>a.s-b.s||(a.n||a.e).name.length-(b.n||b.e).name.length).slice(0,12);
 }
+/* the same names in the other datasets of the library */
+function otherHits(raw){
+  const s=both(raw),out=[];if(s.p.length<3)return out;
+  Object.keys(lib).forEach(t=>{if(t!==curTitle&&!/ \(backup \d{4}-/.test(t))idxOf(lib[t].data).forEach(x=>{let k=-1;x.names.forEach(v=>{const j=nameScore(v,s);if(j>=0&&(k<0||j<k))k=j});if(k>=0)out.push({s:k,n:x.n,t})})});
+  return out.sort((a,b)=>a.s-b.s||a.n.name.length-b.n.name.length).slice(0,4);
+}
 q.addEventListener('input',()=>{
-  const hits=searchHits(q.value);
-  list.innerHTML=hits.map(h=>h.n?`<div data-go="${esc(h.n.id)}">${esc(h.n.name)}${h.n.parent&&N[h.n.parent]||h.s===6?`<small>${h.n.parent&&N[h.n.parent]?'in '+esc(N[h.n.parent].name):''}${h.s===6?(h.n.parent&&N[h.n.parent]?' · ':'')+'found in the description':''}</small>`:''}</div>`
-    :`<div data-edge="${esc(h.e.id)}">↔ ${esc(h.e.name)}<small>${esc(nm(h.e.from))} → ${esc(nm(h.e.to))}</small></div>`).join('')||(q.value.trim()?'<div class="none">No match</div>':'');
+  const hits=searchHits(q.value),oth=otherHits(q.value),part=hits.length&&hits[0].s>7;
+  const rows=hits.map(h=>{
+    if(h.e)return `<div data-edge="${esc(h.e.id)}">↔ ${esc(h.e.name)}<small>${esc(nm(h.e.from))} → ${esc(nm(h.e.to))}</small></div>`;
+    const inf=[h.n.parent&&N[h.n.parent]?'in '+esc(N[h.n.parent].name):'',h.syn?'also called “'+esc(h.syn)+'”':'',h.s===6?'found in the description':''].filter(Boolean).join(' · ');
+    return `<div data-go="${esc(h.n.id)}">${esc(h.n.name)}${inf?`<small>${inf}</small>`:''}</div>`;
+  }).join('');
+  const orow=oth.map(h=>`<div data-xgo="${esc(h.n.id)}" data-xt="${esc(h.t)}">${esc(h.n.name)}<small>in dataset ${esc(h.t)}</small></div>`).join('');
+  const none=q.value.trim()&&(!hits.length||part)?`<div class="none">No match${curTitle?' in '+esc(curTitle):''}${part?'. Similar:':orow?'. Found elsewhere:':''}</div>`:'';
+  list.innerHTML=none+(part?orow+rows:rows+orow);
   list.style.display=list.innerHTML?'block':'none';
 });
-q.addEventListener('keydown',e=>{if(e.key==='Enter')list.querySelector('[data-go],[data-edge]')?.click();if(e.key==='Escape'){q.value='';list.style.display='none'}});
+q.addEventListener('keydown',e=>{if(e.key==='Enter')list.querySelector('[data-go],[data-edge],[data-xgo]')?.click();if(e.key==='Escape'){q.value='';list.style.display='none'}});
 
 /* ---------- AI prompt ---------- */
 function genPrompt(){
@@ -1699,7 +1738,7 @@ const dlg={share:$('#dShareApp'),inst:$('#dInst'),menu:$('#dMenu'),lib:$('#dLib'
 function openLib(){
   const k=Object.keys(lib);
   $('#libList').innerHTML=(k.length?k.map(t=>{const g=lib[t].data;
-    return `<div class="li"><div><b>${esc(t)}</b>${t===curTitle?' <span class="tag">open</span>':''}<br><span class="hint">${g.nodes.length} structures · ${g.edges.length} connections</span></div><div class="row" style="margin:0"><button data-lload="${esc(t)}">Open</button><button class="d" data-ldel="${esc(t)}" aria-label="Delete">🗑</button></div></div>`}).join(''):'<p class="hint">No datasets yet. Import a dataset file to start.</p>')
+    return `<div class="li"><div><b>${esc(t)}</b>${t===curTitle?' <span class="tag">open</span>':''}<br><span class="hint">${g.nodes.length} structures · ${g.edges.length} connections</span>${lib[t].old?`<br><button style="margin-top:6px" data-lundo="${esc(t)}" title="Go back to the version before the last update">↩ Undo update</button>`:''}</div><div class="row" style="margin:0"><button data-lload="${esc(t)}">Open</button><button class="d" data-ldel="${esc(t)}" aria-label="Delete">🗑</button></div></div>`}).join(''):'<p class="hint">No datasets yet. Import a dataset file to start.</p>')
     +'<div class="row"><button class="p" data-lcat>🌐 Dataset catalog</button><button data-limp>📂 Import file(s)</button></div>';
   dlg.lib.showModal();
 }
@@ -1727,11 +1766,31 @@ async function copyJSON(){if(await copyText(JSON.stringify(data,null,2),'JSON co
 const progressText=()=>JSON.stringify({type:'wg-progress',version:1,exported:new Date().toISOString(),progress:prog,history:hist,settings:{srs,learnMode,extraQ}},null,2);
 async function exportProgress(){if(await saveText('flashcard-progress-'+todayStr()+'.json',progressText()))markExport()}
 /* everything in one file; restore it with ☰ → Import dataset (same file picker) */
-const backupText=()=>JSON.stringify({type:'wg-backup',version:1,exported:new Date().toISOString(),datasets:Object.keys(lib).map(t=>({title:t,saved:lib[t].saved||0,data:lib[t].data})),progress:prog,history:hist,settings:{srs,learnMode,extraQ}});
+const backupText=()=>JSON.stringify({type:'wg-backup',version:1,exported:new Date().toISOString(),datasets:Object.keys(lib).map(t=>({title:t,saved:lib[t].saved||0,data:lib[t].data,...(lib[t].src?{src:lib[t].src}:{})})),progress:prog,history:hist,settings:{srs,learnMode,extraQ}});
 const backupName=()=>'study-backup-'+todayStr()+'.json';
 async function backupAll(){
   if(!Object.keys(lib).length){toast('There is nothing to back up yet.');return}
   if(await saveText(backupName(),backupText())){markExport();toast('Backup saved: '+backupName()+' (in your Downloads). Keep it somewhere safe, e.g. on Google Drive.')}
+}
+/* When a folder (SD card) is chosen for pictures, a backup goes there once a day. The newest three are kept, and always the
+   largest one, so a nearly empty app can never push out a full backup. */
+const AUTO_RX=/^study-backup-auto-\d{4}-\d\d-\d\d\.json$/;
+let autoLast='';
+async function autoBackup(){
+  try{
+    await imgReady;
+    if(IMG.mode!=='dir'||IMG.need||!Object.keys(lib).length)return false;
+    const name='study-backup-auto-'+todayStr()+'.json',files=[];
+    for await(const [n,h] of IMG.dir.entries())if(h.kind==='file'&&AUTO_RX.test(n))files.push({n,size:(await h.getFile()).size});
+    if(!files.some(f=>f.n===name&&f.size)){
+      const txt=backupText(),w=await (await IMG.dir.getFileHandle(name,{create:true})).createWritable();await w.write(txt);await w.close();
+      files.push({n:name,size:txt.length});
+    }
+    autoLast=name;markExport();
+    const uniq=files.filter((f,i)=>files.findIndex(g=>g.n===f.n)===i||f.size).sort((a,b)=>b.n.localeCompare(a.n)),big=uniq.reduce((a,f)=>f.size>a.size?f:a,uniq[0]);
+    for(const f of uniq.slice(3))if(f.n!==big.n&&f.n!==name)await IMG.dir.removeEntry(f.n);
+    return true;
+  }catch(e){return false}
 }
 const canShareFiles=()=>{try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File(['{}'],'x.json',{type:'application/json'})]}))}catch(e){return false}};
 /* the app's own web address; opened from a file (or a preview) it falls back to the GitHub Pages address */
@@ -1756,7 +1815,7 @@ async function restoreBackup(j){
     d.meta=d.meta&&typeof d.meta==='object'?d.meta:{};d.meta.title=String(ds.title||d.meta.title||'Untitled');
     validate(d);
     if(lib[d.meta.title]&&JSON.stringify(lib[d.meta.title].data)===JSON.stringify(d)){same++;continue}
-    (await addDataset(d))?added++:skipped++;
+    const nt=await addDataset(d);if(nt){added++;if(ds.src&&ds.src.base){lib[nt].src=ds.src;await kvSet('g:'+nt,lib[nt])}}else skipped++;
   }
   return {added,same,skipped,...mergeProgress(j)};
 }
@@ -1825,7 +1884,53 @@ function dupChoice(title){
   });
 }
 /* Saves one dataset into the library without opening it. Returns its title, or null when the user skipped it. */
-async function addDataset(d){
+/* A dataset from the catalog remembers its version (sha) and a fingerprint of every original text (base). So an update can tell
+   own changes from old catalog texts: own changes win, everything else is taken from the new version. */
+const fpOf=s=>{let a=5381,b=52711;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*33^c)>>>0;b=(b*31^c)>>>0}return a.toString(36)+b.toString(36)};
+const ekey=e=>'e:'+e.from+'>'+e.to+'|'+e.name,nkey=n=>'n:'+n.id;
+const nfp=n=>fpOf([n.name,n.parent||'',n.etymology||'',n.function||'',synOf(n).join(';')].join('\u0001')),efp=e=>fpOf([e.etymology||'',e.function||''].join('\u0001'));
+function baseOf(d){const b={};d.nodes.forEach(n=>{b[nkey(n)]=nfp(n)});d.edges.forEach(e=>{b[ekey(e)]=efp(e)});return b}
+function mergeUpdate(old,base,neu){
+  const st={changed:0,added:0,removed:0,kept:0},out={...neu,meta:{...neu.meta,title:old.meta.title}};
+  const part=(oldL,newL,key,fp,own)=>{
+    const om=new Map(oldL.map(o=>[key(o),o])),nm_=new Set(newL.map(key)),ids=new Set(oldL.map(o=>o.id)),res=[];
+    newL.forEach(n=>{
+      const k=key(n),o=om.get(k);
+      if(!o){if(base&&base[k]!==undefined)return;   /* deleted or renamed by the user */
+        st.added++;res.push(ids.has(n.id)?{...n,id:uid()}:n);return}
+      const mine=!!base&&base[k]!==fp(o),r={...n,id:o.id};
+      if(mine){st.kept++;own(r,o)}else if(fp(o)!==fp(n))st.changed++;
+      r.note=o.note||n.note||'';
+      const im=normImgs(o.images),seen=new Set(im.map(i=>i.url));r.images=im.concat(normImgs(n.images).filter(i=>!seen.has(i.url)));
+      res.push(r);
+    });
+    oldL.forEach(o=>{const k=key(o);if(nm_.has(k))return;if(base&&base[k]===fp(o)&&!o.note&&!normImgs(o.images).length)st.removed++;else{res.push(o);st.kept++}});
+    return res;
+  };
+  out.nodes=part(old.nodes,neu.nodes,nkey,nfp,(r,o)=>{r.name=o.name;r.parent=o.parent;r.etymology=o.etymology;r.function=o.function;if(synOf(o).length)r.synonyms=o.synonyms;else delete r.synonyms});
+  out.edges=part(old.edges,neu.edges,ekey,efp,(r,o)=>{r.etymology=o.etymology;r.function=o.function});
+  return {data:out,...st};
+}
+async function saveEntry(title,entry){
+  const prev=lib[title];lib[title]=entry;
+  if(!(await kvSet('g:'+title,entry))){lib[title]=prev;throw new Error('Could not save on this device, nothing was changed.')}
+  if(title===curTitle){const home=curView&&curView.k==='t';load(clone(entry.data),true);if(home)showToday()}
+}
+async function updateDataset(title,neu,sha){
+  validate(neu);const cur=lib[title],r=mergeUpdate(clone(cur.data),cur.src&&cur.src.base,neu);
+  validate(r.data);
+  const {old,...was}=cur;   /* one step back is enough */
+  await saveEntry(title,{saved:Date.now(),data:r.data,src:{sha,base:baseOf(neu)},old:was});
+  return r;
+}
+async function undoUpdate(title){
+  const o=lib[title]&&lib[title].old;if(!o)return;
+  if(!(await ask('Go back to the version of "'+title+'" from before the last update? Changes you made to this dataset since then are lost. Your learning progress stays.','Go back')))return;
+  try{await saveEntry(title,o);toast('The earlier version is back.')}catch(e){toast(e.message)}
+  openLib();
+}
+const needsUpdate=e=>!!(e.sha1&&lib[e.title]&&(!lib[e.title].src||lib[e.title].src.sha!==e.sha1));
+async function addDataset(d,sha){
   validate(d);
   let title=d.meta.title;const prev=lib[title],prevProg=prog[title];
   if(prev){
@@ -1838,7 +1943,7 @@ async function addDataset(d){
       if(prevProg){prog[bt]=clone(prevProg);saveProg()}
     }else{title=uniqueTitle(title);d.meta.title=title}
   }
-  lib[title]={saved:Date.now(),data:d};
+  lib[title]={saved:Date.now(),data:d,...(sha?{src:{sha,base:baseOf(d)}}:{})};
   if(!(await kvSet('g:'+title,lib[title]))){if(prev)lib[title]=prev;else delete lib[title];throw new Error('Could not save on this device.')}
   return title;
 }
@@ -1849,7 +1954,7 @@ async function importTexts(items){
       const j=parseDataset(it.text);
       if(j&&j.type==='wg-backup'){const r=await restoreBackup(j);other=true;notes.push('Backup restored: '+r.added+' dataset(s) added'+(r.same?', '+r.same+' already here':'')+(r.skipped?', '+r.skipped+' skipped':'')+', '+r.cards+' card(s) of progress updated.');continue}
       if(j&&j.type==='wg-progress'){const r=mergeProgress(j);other=true;notes.push('Progress imported: '+r.cards+' card(s) updated.');continue}
-      const t=await addDataset(j);if(t){n++;first=first||t}
+      const t=await addDataset(j,it.sha);if(t){n++;first=first||t}
     }
     catch(e){errs.push(it.name+': '+(e instanceof SyntaxError?'this is not valid JSON.':e.message))}
   }
@@ -1900,9 +2005,31 @@ async function openCatalog(){
   }
 }
 function renderCatalog(){
-  $('#catList').innerHTML=catItems.length?catItems.map((e,i)=>{
-    const inLib=!!lib[e.title];
-    return `<div class="li"><div><b>${esc(e.title)}</b>${inLib?' <span class="tag">in library</span>':''}<br><span class="hint">${+e.structures||0} structures · ${+e.connections||0} connections${e.language?' · '+esc(e.language):''}${e.bytes?' · '+Math.round(e.bytes/1024)+' KB':''}</span>${e.description?'<div class="hint" style="margin-top:4px">'+esc(e.description)+'</div>':''}</div><div class="row" style="margin:0"><button class="p" data-cadd="${i}">${inLib?'Get again':'Add'}</button></div></div>`}).join(''):'<p class="hint">The catalog is empty.</p>';
+  const ups=catItems.filter(needsUpdate).length;
+  $('#catList').innerHTML=(ups?`<div class="box"><b>${ups} update${ups>1?'s':''} available</b><p class="hint">Corrected and improved texts. Your learning progress, notes, pictures and own entries stay. You can go back in ☰ → Library.</p>${ups>1?'<button class="p" data-cupall>🔄 Update all</button>':''}</div>`:'')+(catItems.length?catItems.map((e,i)=>{
+    const inLib=!!lib[e.title],up=needsUpdate(e);
+    return `<div class="li"><div><b>${esc(e.title)}</b>${inLib?` <span class="tag">${up?'update available':'in library'}</span>`:''}<br><span class="hint">${+e.structures||0} structures · ${+e.connections||0} connections${e.language?' · '+esc(e.language):''}${e.bytes?' · '+Math.round(e.bytes/1024)+' KB':''}</span>${e.description?'<div class="hint" style="margin-top:4px">'+esc(e.description)+'</div>':''}</div><div class="row" style="margin:0">${up?`<button class="p" data-cupd="${i}">🔄 Update</button>`:`<button class="p" data-cadd="${i}">${inLib?'Get again':'Add'}</button>`}</div></div>`}).join(''):'<p class="hint">The catalog is empty.</p>');
+}
+async function updateFromCatalog(items,btn){
+  btn.disabled=true;btn.textContent='Updating…';
+  const done=[],bad=[];
+  for(const e of items){
+    try{
+      const r=await fetch(catBase+e.file,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
+      const j=parseDataset(await r.text()),s=await updateDataset(e.title,j,e.sha1);
+      done.push(e.title+': '+[s.changed+' text'+(s.changed===1?'':'s')+' improved',s.added?s.added+' new':'',s.removed?s.removed+' removed':'',s.kept?s.kept+' own kept':''].filter(Boolean).join(', '));
+    }catch(err){bad.push(e.title+': '+err.message+(navigator.onLine===false?' (you are offline)':''))}
+  }
+  renderCatalog();updNote();
+  $('#catList').insertAdjacentHTML('afterbegin',(done.length?`<div class="fdb ok"><b>✓ Updated</b><br>${done.map(esc).join('<br>')}</div>`:'')+(bad.length?`<p style="color:var(--dng)">Not updated: ${bad.map(esc).join('; ')}</p>`:''));
+}
+/* web version: look once per start whether the catalog has newer versions and say so on Today */
+let updCount=0;
+function updNote(){updCount=catItems.filter(needsUpdate).length;const el=$('#updn');if(el)el.innerHTML=updHtml()}
+const updHtml=()=>updCount?`<div class="box">🔄 <b>${updCount} dataset update${updCount>1?'s':''}</b> with improved texts. <button data-m="cat">Show</button></div>`:'';
+async function lookForDataUpdates(){
+  if(!webVersion()||navigator.onLine===false||!Object.keys(lib).length)return;
+  try{const c=await (await fetch('datasets/index.json',{cache:'no-store'})).json();if(!Array.isArray(c.datasets))return;updCount=c.datasets.filter(needsUpdate).length;const el=$('#updn');if(el)el.innerHTML=updHtml()}catch(e){}
 }
 async function addFromCatalog(i,btn){
   const e=catItems[i];if(!e)return;
@@ -1911,7 +2038,7 @@ async function addFromCatalog(i,btn){
     const r=await fetch(catBase+e.file,{cache:'no-store'});
     if(!r.ok)throw new Error('HTTP '+r.status);
     const text=await r.text();
-    await importTexts([{name:e.file,text}]);
+    await importTexts([{name:e.file,text,sha:e.sha1}]);
     if(dlg.cat.open)renderCatalog();
     if(!$('#err').textContent)dlg.cat.close();
   }catch(err){
@@ -2081,7 +2208,7 @@ function showPractice(g){
   else if(g==='speed')pg_=newSpeed()||{g:'menu',msg:'Not enough data for questions in this scope.'};
   else pg_={g:'menu'};
   clearInterval(spdTimer);
-  drawPractice();goTab('d');$('#pDetail').scrollTop=0;
+  drawPractice();goTab('l');$('#pDetail').scrollTop=0;
   if(pg_.g==='speed')spdTimer=setInterval(speedTick,250);
   lastDetail={k:'g',g:pg_.g==='menu'?undefined:pg_.g};pushView(lastDetail);
 }
@@ -2091,7 +2218,7 @@ function drawPractice(){
   const head='<h2>🎮 Practice</h2>'+scopeBarHtml()+'<div class="qh"><span class="hint">Scope</span>'+scopeSel('pscope','Practice scope',sc,o)+'</div>';
   let h=head;
   if(P_.g==='menu'){
-    h+=(P_.msg?`<p class="hint">${esc(P_.msg)}</p>`:'')+'<p class="hint">Short games for revision. They do not change your card schedule.</p>'+
+    h+=(P_.msg?`<p class="hint">${esc(P_.msg)}</p>`:'')+'<p class="hint">Short games for revision. They count for your daily goal but do not change your card schedule.</p>'+
       '<div class="row"><button class="p" data-pg="start-match">🔗 Match pairs</button><button class="p" data-pg="start-path">🧭 Order the path</button><button class="p" data-pg="start-speed">⏱ Speed round</button></div>'+
       '<p class="hint"><b>Match pairs:</b> tap a name, then the description that belongs to it.<br><b>Order the path:</b> tap the structures in the order a signal or blood flows through them, from start to end.<br><b>Speed round:</b> answer as many questions as you can in '+Math.round(SPEED_MS/1000)+' seconds'+((P().speed|0)?' (your best: '+(P().speed|0)+')':'')+'.</p>';
   }else if(P_.g==='speed'){
@@ -2126,7 +2253,7 @@ document.addEventListener('click',e=>{
   if(a==='start-speed')return showPractice('speed');
   if(a==='s'&&pg_.g==='speed'){
     const P_=pg_,c=P_.cur;if(P_.over||c.picked>=0)return;
-    c.picked=+b.dataset.i;const ok=c.picked===c.ok;ok?P_.right++:P_.wrong++;drawPractice();
+    c.picked=+b.dataset.i;const ok=c.picked===c.ok;ok?P_.right++:P_.wrong++;histBump(1);drawPractice();
     setTimeout(()=>{if(pg_===P_&&!P_.over&&$('#spdT')){P_.cur=speedQ()||c;if(P_.cur===c)c.picked=-1;drawPractice()}},ok?350:1100);
     return;
   }
@@ -2134,12 +2261,12 @@ document.addEventListener('click',e=>{
   if(a==='m'&&pg_.g==='match'){
     const side=b.dataset.side,id=b.dataset.id;
     if(!pg_.sel||pg_.sel.side===side){pg_.sel={side,id};drawPractice();return}
-    if(pg_.sel.id===id){pg_.done.add(id);pg_.sel=null;drawPractice()}
+    if(pg_.sel.id===id){pg_.done.add(id);pg_.sel=null;histBump(1);drawPractice()}
     else{pg_.miss++;pg_.bad=[pg_.sel.side+pg_.sel.id,side+id];pg_.sel=null;flash()}
   }
   if(a==='p'&&pg_.g==='path'){
     const id=b.dataset.id;
-    if(id===pg_.ch[pg_.next]){pg_.next++;drawPractice()}else{pg_.miss++;pg_.bad=id;flash()}
+    if(id===pg_.ch[pg_.next]){pg_.next++;histBump(1);drawPractice()}else{pg_.miss++;pg_.bad=id;flash()}
   }
 });
 /* ---------- Common choice of dataset, structure and scope (Learn, Flashcards, Quiz, Practice) ---------- */
@@ -2163,7 +2290,7 @@ function sbList(){
   const q=t.value.trim().toLowerCase();let rows='';
   if(!q||q===sbCur().toLowerCase())rows='<div class="hint pad">Type a name to search. Everything inside the structure is included.</div>';
   else{
-    const m=data.nodes.map(x=>({id:x.id,name:x.name,path:pathOf(x)})).filter(i=>i.name.toLowerCase().includes(q)||i.path.toLowerCase().includes(q)).sort((a,b)=>(b.name.toLowerCase().startsWith(q)-a.name.toLowerCase().startsWith(q))||a.name.localeCompare(b.name));
+    const m=data.nodes.map(x=>({id:x.id,name:x.name,path:pathOf(x)})).filter(i=>i.name.toLowerCase().includes(q)||i.path.toLowerCase().includes(q)||[i.name,...synOf(N[i.id]||{})].some(v=>nameScore(both(v),both(q))>=0)).sort((a,b)=>(b.name.toLowerCase().startsWith(q)-a.name.toLowerCase().startsWith(q))||a.name.localeCompare(b.name));
     rows=m.slice(0,8).map(i=>`<button type="button" data-sbpick="${esc(i.id)}"><b>${esc(i.name)}</b>${i.path?`<span class="hint">in ${esc(i.path)}</span>`:''}</button>`).join('')||'<div class="hint pad">No match.</div>';
     if(m.length>8)rows+=`<div class="hint pad">${m.length-8} more — keep typing…</div>`;
   }
@@ -2265,6 +2392,7 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-act]'))return ACT[x.dataset.act]?.();
   if(selMode&&(x=t.closest('#tree [data-branch]'))){toggleBranch(x.dataset.branch);renderTree();selUpdate();return}
   if(selMode&&(x=t.closest('#tree .tr[data-go]'))){toggleOne(x.dataset.go);renderTree();selUpdate();return}
+  if(x=t.closest('[data-xgo]')){const id=x.dataset.xgo;if(switchTo(x.dataset.xt)){q.value='';list.style.display='none';selectNode(id)}return}
   if(x=t.closest('[data-go]'))return selectNode(x.dataset.go);
   if(x=t.closest('[data-edge]'))return showEdge(x.dataset.edge);
   if(x=t.closest('[data-tab]')){const tb=x.dataset.tab;if(tb==='t')return need(showToday)();if(tb==='l')return need(showLearn)();goTab(tb);pushView(tb==='o'?{k:'o'}:(lastDetail||{k:'o'}));return}
@@ -2273,6 +2401,9 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-wel]')){MENU.data();return}
   if(t.closest('[data-lcat]')){dlg.lib.close();dlg.data.close();MENU.cat();return}
   if(t.closest('[data-wcat]')){MENU.cat();return}
+  if(x=t.closest('[data-cupd]')){updateFromCatalog([catItems[+x.dataset.cupd]],x);return}
+  if(x=t.closest('[data-cupall]')){updateFromCatalog(catItems.filter(needsUpdate),x);return}
+  if(x=t.closest('[data-lundo]')){undoUpdate(x.dataset.lundo);return}
   if(x=t.closest('[data-cadd]')){addFromCatalog(+x.dataset.cadd,x);return}
   if(x=t.closest('[data-lload]')){if(load(clone(lib[x.dataset.lload].data),true))dlg.lib.close();return}
   if(x=t.closest('[data-ldel]')){
@@ -2365,7 +2496,7 @@ function showEmpty(){
   await initStore();
   const t=lib[last]?last:Object.keys(lib)[0];
   if(t){load(clone(lib[t].data),true);showToday()}else showEmpty();
-  backupReminder();setupSW();setupInstall();
+  autoBackup().then(backupReminder);lookForDataUpdates();setupSW();setupInstall();
   if(canShareFiles())$('#mShare').style.display='';
   $('#saShare').onclick=shareApp;$('#saCopy').onclick=()=>copyText(appUrl(),'Link copied: '+appUrl());$('#saUrl').onfocus=e=>e.target.select();
   document.documentElement.dataset.ready='1';

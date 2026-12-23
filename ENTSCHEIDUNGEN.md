@@ -76,3 +76,11 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 ## 2026-12-19 · App teilen
 - ☰ → „Share this app with someone“ öffnet einen Dialog mit dem Link, „Share…“ (Teilen-Menü des Handys, nur wenn vorhanden) und „Copy link“. Geteilt wird nur der Link, nie eigene Datensätze oder Fortschritt (dafür gibt es die Sicherung); der Empfänger holt Datensätze aus dem Katalog.
 - Link = die eigene Web-Adresse der App; aus einer Datei, der Chat-Vorschau oder localhost geöffnet, gilt die GitHub-Pages-Adresse `https://holgerbuick.github.io/colab-knowledge-graph/learning-app/` (`APP_URL`). Kein QR-Code (bräuchte eine fremde Bibliothek oder viel eigenen Code).
+
+## 2026-12-23 · Datensatz-Updates, Suche, automatische Sicherung
+- **Update statt „Get again“:** Ein Katalog-Datensatz merkt sich Version (`src.sha`) und einen Fingerabdruck jedes Originaltexts (`src.base`). So erkennt das Update eigene Änderungen: Sie gewinnen, alles andere kommt aus der neuen Version. Notizen, Bilder, eigene und selbst gelöschte Einträge bleiben, wie sie sind. Verbindungen werden über Anfang, Ende und Name erkannt, nicht über die laufende Nummer, damit der Lernfortschritt an der richtigen Karte bleibt.
+- **Kopien ohne Version (vor heute geholt):** Eigene Textänderungen sind dort nicht erkennbar, die neuen Texte gewinnen. Deshalb behält jedes Update die vorige Fassung im selben Eintrag (`old`), Rückweg über ☰ → Library → „Undo update“. Bewusst keine Sicherungskopie als eigener Datensatz, weil sie „Today“ verdoppeln würde.
+- **Nie automatisch:** „Today“ weist nur hin, geändert wird erst auf Knopfdruck („was auf dem Handy liegt, gehört dem Nutzer“).
+- **Zweitnamen nur, wenn sie wirklich dasselbe bezeichnen**, weil sie auch als getippte Antwort gelten. Krankheiten („heart attack“) sind keine; dafür zeigt die Suche ähnliche Namen.
+- **Automatische Sicherung nur mit gewähltem Ordner**, einmal am Tag. Es bleiben die neuesten drei und immer die größte Datei, damit eine fast leere App nie eine volle Sicherung verdrängt.
+- **Quiz und Spiele zählen für Tagesziel und Serie**, ändern aber weiterhin keinen Kartenplan.

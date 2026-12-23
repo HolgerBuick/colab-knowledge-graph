@@ -23,7 +23,7 @@ FileSystemDirectoryHandle.prototype.requestPermission=async()=>{sessionStorage.p
 window.showDirectoryPicker=async()=>{const r=await navigator.storage.getDirectory();return r.getDirectoryHandle('sd',{create:true})};
 """
 def names(pg):
-    return pg.evaluate("(async()=>{const d=await (await navigator.storage.getDirectory()).getDirectoryHandle('sd',{create:true});const o=[];for await(const [n] of d.entries())o.push(n);return o.sort()})()")
+    return pg.evaluate("(async()=>{const d=await (await navigator.storage.getDirectory()).getDirectoryHandle('sd',{create:true});const o=[];for await(const [n] of d.entries())if(!n.startsWith('study-backup-auto-'))o.push(n);return o.sort()})()")
 def dbcount(pg):
     return pg.evaluate("new Promise(res=>{const r=indexedDB.open('wg_images');r.onsuccess=()=>{const q=r.result.transaction('b').objectStore('b').count();q.onsuccess=()=>res(q.result)}})")
 def menu(pg,m):

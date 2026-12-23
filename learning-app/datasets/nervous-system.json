@@ -11,7 +11,10 @@
    "parent": null,
    "etymology": "Latin nervus 'sinew, nerve' (Greek neuron 'cord'); Greek systema 'organised whole'",
    "function": "Detects stimuli, integrates information and coordinates the body's responses by electrical and chemical signalling.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "nerves"
+   ]
   },
   {
    "id": "cns",
@@ -19,13 +22,16 @@
    "parent": "nervous_system",
    "etymology": "Latin centralis 'of the centre'",
    "function": "Brain and spinal cord; integrates sensory input and generates motor output.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "CNS"
+   ]
   },
   {
    "id": "brain",
    "name": "Brain",
    "parent": "cns",
-   "etymology": "Old English brægen",
+   "etymology": "Old English brægen 'brain'",
    "function": "Controls movement, homeostasis, sensation and cognition; seat of emotion and memory.",
    "images": []
   },
@@ -35,7 +41,10 @@
    "parent": "nervous_system",
    "etymology": "Greek peri 'around' + pherein 'to carry'",
    "function": "Nerves and ganglia outside the brain and spinal cord; connect the CNS with receptors, muscles and glands.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "PNS"
+   ]
   },
   {
    "id": "cerebrum",
@@ -51,7 +60,11 @@
    "parent": "cerebrum",
    "etymology": "Latin cortex 'bark, rind'",
    "function": "Folded 2-4 mm sheet of grey matter carrying out higher sensory, motor and cognitive processing.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "grey matter of the cerebrum",
+    "cortex"
+   ]
   },
   {
    "id": "cortical_layers",
@@ -121,9 +134,14 @@
    "id": "precentral_gyrus",
    "name": "Precentral gyrus (primary motor cortex)",
    "parent": "frontal_lobe",
-   "etymology": "Greek gyros 'circle'; Latin prae 'before' + centralis",
+   "etymology": "Greek gyros 'circle'; Latin prae 'before' + centralis 'of the centre'",
    "function": "Brodmann area 4. Initiates voluntary movement of the opposite body half in a somatotopic map (motor homunculus).",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "primary motor cortex",
+    "motor cortex",
+    "M1"
+   ]
   },
   {
    "id": "premotor_cortex",
@@ -139,7 +157,10 @@
    "parent": "frontal_lobe",
    "etymology": "Latin supplementum 'a filling up'",
    "function": "Medial part of area 6. Plans and sequences internally generated and two-handed movements.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "SMA"
+   ]
   },
   {
    "id": "frontal_eye_field",
@@ -179,7 +200,10 @@
    "parent": "inferior_frontal_gyrus",
    "etymology": "Paul Broca, French physician (1824-1880)",
    "function": "Areas 44 and 45, usually in the left hemisphere. Speech production and grammar; damage causes non-fluent (Broca) aphasia.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "motor speech area"
+   ]
   },
   {
    "id": "prefrontal_cortex",
@@ -195,13 +219,16 @@
    "parent": "prefrontal_cortex",
    "etymology": "Latin dorsum 'back' + latus 'side'",
    "function": "Working memory, attention and cognitive flexibility.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "DLPFC"
+   ]
   },
   {
    "id": "vmpfc",
    "name": "Ventromedial prefrontal cortex",
    "parent": "prefrontal_cortex",
-   "etymology": "Latin venter 'belly, underside' + medialis",
+   "etymology": "Latin venter 'belly, underside' + medialis 'of the middle'",
    "function": "Value-based decisions and emotion regulation; strongly linked to the amygdala.",
    "images": []
   },
@@ -233,9 +260,14 @@
    "id": "postcentral_gyrus",
    "name": "Postcentral gyrus (primary somatosensory cortex)",
    "parent": "parietal_lobe",
-   "etymology": "Latin post 'behind' + centralis",
+   "etymology": "Latin post 'behind' + centralis 'of the centre'",
    "function": "Areas 3, 1 and 2. Receives touch, position sense, pain and temperature from the opposite body half (sensory homunculus).",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "primary somatosensory cortex",
+    "somatosensory cortex",
+    "S1"
+   ]
   },
   {
    "id": "secondary_somatosensory_cortex",
@@ -307,7 +339,12 @@
    "parent": "superior_temporal_gyrus",
    "etymology": "Richard Heschl, Austrian anatomist (1824-1881)",
    "function": "Areas 41 and 42 in the transverse temporal gyrus. Receives sound input in a tonotopic map (pitch order).",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "Heschl's gyrus",
+    "A1",
+    "hearing centre"
+   ]
   },
   {
    "id": "wernickes_area",
@@ -315,7 +352,10 @@
    "parent": "superior_temporal_gyrus",
    "etymology": "Carl Wernicke, German neurologist (1848-1905)",
    "function": "Posterior superior temporal gyrus (area 22), usually left. Comprehension of language; damage causes fluent (Wernicke) aphasia.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "sensory speech area"
+   ]
   },
   {
    "id": "middle_temporal_gyrus",
@@ -371,7 +411,10 @@
    "parent": "temporal_lobe",
    "etymology": "Greek hippokampos 'seahorse'",
    "function": "Forms new declarative memories and supports spatial navigation; bilateral damage causes anterograde amnesia.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "hippocampus"
+   ]
   },
   {
    "id": "dentate_gyrus",
@@ -425,7 +468,7 @@
    "id": "basolateral_amygdala",
    "name": "Basolateral amygdala",
    "parent": "amygdala",
-   "etymology": "Latin basis + lateralis",
+   "etymology": "Latin basis 'base' + lateralis 'at the side'",
    "function": "Receives sensory input and links stimuli to emotional value.",
    "images": []
   },
@@ -433,7 +476,7 @@
    "id": "central_amygdala",
    "name": "Central nucleus of the amygdala",
    "parent": "amygdala",
-   "etymology": "Latin centralis",
+   "etymology": "Latin centralis 'of the centre'",
    "function": "Output nucleus driving autonomic and behavioural fear responses via hypothalamus and brainstem.",
    "images": []
   },
@@ -441,7 +484,7 @@
    "id": "corticomedial_amygdala",
    "name": "Corticomedial amygdala",
    "parent": "amygdala",
-   "etymology": "Latin cortex + medialis",
+   "etymology": "Latin cortex 'bark, rind' + medialis 'of the middle'",
    "function": "Processes olfactory and pheromonal input; social and reproductive behaviour in animals.",
    "images": []
   },
@@ -459,7 +502,12 @@
    "parent": "occipital_lobe",
    "etymology": "Latin striatus 'striped' (stripe of Gennari)",
    "function": "Area 17, striate cortex along the calcarine sulcus. Receives retinotopic input from the LGN; analyses edges, orientation and contrast.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "V1",
+    "striate cortex",
+    "visual centre"
+   ]
   },
   {
    "id": "visual_area_v2",
@@ -483,7 +531,10 @@
    "parent": "occipital_lobe",
    "etymology": "Latin visus 'sight'; MT 'middle temporal'",
    "function": "Perception of motion; damage causes akinetopsia (motion blindness).",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "MT"
+   ]
   },
   {
    "id": "calcarine_sulcus",
@@ -515,7 +566,10 @@
    "parent": "cerebral_cortex",
    "etymology": "Latin insula 'island'",
    "function": "Hidden in the lateral sulcus; integrates body state (interoception), taste, pain and emotional awareness.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "insula"
+   ]
   },
   {
    "id": "anterior_insula",
@@ -587,7 +641,10 @@
    "parent": "cerebral_white_matter",
    "etymology": "Latin corpus 'body' + callosus 'thick-skinned'",
    "function": "Largest commissure, about 200 million axons; connects homologous areas of the two hemispheres.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "callosal commissure"
+   ]
   },
   {
    "id": "cc_rostrum",
@@ -609,7 +666,7 @@
    "id": "cc_body",
    "name": "Body of the corpus callosum",
    "parent": "corpus_callosum",
-   "etymology": "Latin truncus 'trunk'",
+   "etymology": "Latin corpus 'body'; also called truncus 'trunk'",
    "function": "Middle part; connects motor, sensory and association areas of both hemispheres.",
    "images": []
   },
@@ -747,7 +804,10 @@
    "parent": "cerebrum",
    "etymology": "Greek ganglion 'knot, swelling'",
    "function": "Deep nuclei that select and gate movements and take part in habit learning and reward.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "basal nuclei"
+   ]
   },
   {
    "id": "striatum",
@@ -803,7 +863,10 @@
    "parent": "striatum",
    "etymology": "Latin accumbere 'to lie beside' (the septum)",
    "function": "Ventral striatum; hub of reward, motivation and reinforcement.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "reward centre"
+   ]
   },
   {
    "id": "globus_pallidus",
@@ -811,7 +874,10 @@
    "parent": "basal_ganglia",
    "etymology": "Latin globus 'sphere' + pallidus 'pale'",
    "function": "Output nucleus; GABAergic inhibition of thalamus and brainstem.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "pallidum"
+   ]
   },
   {
    "id": "gpe",
@@ -819,7 +885,11 @@
    "parent": "globus_pallidus",
    "etymology": "Latin externus 'outer'",
    "function": "Relay of the indirect pathway; inhibits the subthalamic nucleus.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "GPe",
+    "external globus pallidus"
+   ]
   },
   {
    "id": "gpi",
@@ -827,7 +897,11 @@
    "parent": "globus_pallidus",
    "etymology": "Latin internus 'inner'",
    "function": "Main output of the basal ganglia to the thalamus; the direct pathway releases its tonic inhibition and so permits movement.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "GPi",
+    "internal globus pallidus"
+   ]
   },
   {
    "id": "basal_forebrain",
@@ -891,7 +965,10 @@
    "parent": "brain",
    "etymology": "Greek dia 'between' + enkephalos 'brain'",
    "function": "Central brain region between cerebrum and brainstem: thalamus, hypothalamus, epithalamus and subthalamus.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "interbrain"
+   ]
   },
   {
    "id": "thalamus",
@@ -905,17 +982,23 @@
    "id": "vpl",
    "name": "Ventral posterolateral nucleus",
    "parent": "thalamus",
-   "etymology": "Latin ventralis 'of the belly side' + posterior + lateralis",
+   "etymology": "Latin ventralis 'of the belly side' + posterior 'behind' + lateralis 'at the side'",
    "function": "Relays touch, position sense and pain from the body (medial lemniscus, spinothalamic tract) to the somatosensory cortex.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "VPL"
+   ]
   },
   {
    "id": "vpm",
    "name": "Ventral posteromedial nucleus",
    "parent": "thalamus",
-   "etymology": "Latin ventralis + posterior + medialis",
+   "etymology": "Latin ventralis 'of the belly side' + posterior 'behind' + medialis 'of the middle'",
    "function": "Relays touch, pain and temperature from the face and taste to the cortex.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "VPM"
+   ]
   },
   {
    "id": "lgn",
@@ -923,7 +1006,11 @@
    "parent": "thalamus",
    "etymology": "Latin geniculatus 'bent like a knee'",
    "function": "Six-layered relay of visual input from the retina to the primary visual cortex.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "LGN",
+    "lateral geniculate body"
+   ]
   },
   {
    "id": "mgn",
@@ -931,13 +1018,17 @@
    "parent": "thalamus",
    "etymology": "Latin geniculatus 'bent like a knee'",
    "function": "Relays auditory input from the inferior colliculus to the primary auditory cortex.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "MGN",
+    "medial geniculate body"
+   ]
   },
   {
    "id": "vl",
    "name": "Ventral lateral nucleus",
    "parent": "thalamus",
-   "etymology": "Latin ventralis + lateralis",
+   "etymology": "Latin ventralis 'of the belly side' + lateralis 'at the side'",
    "function": "Relays cerebellar and basal ganglia output to the motor cortex; movement planning.",
    "images": []
   },
@@ -945,7 +1036,7 @@
    "id": "va",
    "name": "Ventral anterior nucleus",
    "parent": "thalamus",
-   "etymology": "Latin ventralis + anterior",
+   "etymology": "Latin ventralis 'of the belly side' + anterior 'before'",
    "function": "Relays basal ganglia output (GPi) to premotor and prefrontal cortex; movement initiation.",
    "images": []
   },
@@ -961,7 +1052,7 @@
    "id": "mediodorsal_nucleus",
    "name": "Mediodorsal nucleus",
    "parent": "thalamus",
-   "etymology": "Latin medialis + dorsalis",
+   "etymology": "Latin medialis 'of the middle' + dorsalis 'of the back'",
    "function": "Reciprocal links with prefrontal cortex; memory, emotion and executive function.",
    "images": []
   },
@@ -993,7 +1084,7 @@
    "id": "hypothalamus",
    "name": "Hypothalamus",
    "parent": "diencephalon",
-   "etymology": "Greek hypo 'under' + thalamos",
+   "etymology": "Greek hypo 'under' + thalamos 'inner chamber'",
    "function": "Controls homeostasis: temperature, hunger, thirst, sleep-wake cycle, hormones and autonomic output.",
    "images": []
   },
@@ -1017,7 +1108,7 @@
    "id": "paraventricular_nucleus",
    "name": "Paraventricular nucleus",
    "parent": "hypothalamus",
-   "etymology": "Greek para 'beside' + Latin ventriculus",
+   "etymology": "Greek para 'beside' + Latin ventriculus 'little belly'",
    "function": "Makes oxytocin and vasopressin; releasing hormones (CRH, TRH) for the anterior pituitary; drives autonomic output.",
    "images": []
   },
@@ -1025,9 +1116,14 @@
    "id": "suprachiasmatic_nucleus",
    "name": "Suprachiasmatic nucleus",
    "parent": "hypothalamus",
-   "etymology": "Latin supra + Greek chiasma 'cross'",
+   "etymology": "Latin supra 'above' + Greek chiasma 'cross'",
    "function": "Master circadian clock; receives retinal light input.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "SCN",
+    "internal clock",
+    "body clock"
+   ]
   },
   {
    "id": "arcuate_nucleus",
@@ -1041,7 +1137,7 @@
    "id": "ventromedial_nucleus",
    "name": "Ventromedial nucleus",
    "parent": "hypothalamus",
-   "etymology": "Latin ventralis + medialis",
+   "etymology": "Latin ventralis 'of the belly side' + medialis 'of the middle'",
    "function": "Satiety centre; a lesion causes overeating and obesity.",
    "images": []
   },
@@ -1049,7 +1145,7 @@
    "id": "dorsomedial_nucleus",
    "name": "Dorsomedial nucleus",
    "parent": "hypothalamus",
-   "etymology": "Latin dorsalis + medialis",
+   "etymology": "Latin dorsalis 'of the back' + medialis 'of the middle'",
    "function": "Circadian rhythms, feeding and stress responses.",
    "images": []
   },
@@ -1091,7 +1187,10 @@
    "parent": "hypothalamus",
    "etymology": "Latin mamilla 'nipple'",
    "function": "Receive hippocampal input via the fornix and relay to the anterior thalamus (Papez circuit); damaged in Wernicke-Korsakoff syndrome.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "mamillary bodies"
+   ]
   },
   {
    "id": "median_eminence",
@@ -1105,7 +1204,7 @@
    "id": "epithalamus",
    "name": "Epithalamus",
    "parent": "diencephalon",
-   "etymology": "Greek epi 'upon' + thalamos",
+   "etymology": "Greek epi 'upon' + thalamos 'inner chamber'",
    "function": "Dorsal diencephalon: pineal gland, habenula and posterior commissure.",
    "images": []
   },
@@ -1115,7 +1214,11 @@
    "parent": "epithalamus",
    "etymology": "Latin pinea 'pine cone'",
    "function": "Secretes melatonin at night under circadian control.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "epiphysis cerebri",
+    "pineal body"
+   ]
   },
   {
    "id": "habenula",
@@ -1137,7 +1240,7 @@
    "id": "subthalamus",
    "name": "Subthalamus",
    "parent": "diencephalon",
-   "etymology": "Latin sub 'under' + thalamos",
+   "etymology": "Latin sub 'under' + thalamos 'inner chamber'",
    "function": "Region beneath the thalamus containing the subthalamic nucleus and zona incerta.",
    "images": []
   },
@@ -1145,7 +1248,7 @@
    "id": "subthalamic_nucleus",
    "name": "Subthalamic nucleus",
    "parent": "subthalamus",
-   "etymology": "Latin sub 'under' + thalamos",
+   "etymology": "Latin sub 'under' + thalamos 'inner chamber'",
    "function": "Only excitatory (glutamatergic) nucleus of the basal ganglia; drives GPi; target of deep brain stimulation in Parkinson's disease; a lesion causes hemiballismus.",
    "images": []
   },
@@ -1163,15 +1266,22 @@
    "parent": "cns",
    "etymology": "Greek hypo 'under' + phyein 'to grow'",
    "function": "Endocrine gland in the sella turcica, attached to the hypothalamus; the posterior lobe is neural tissue.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "hypophysis",
+    "pituitary"
+   ]
   },
   {
    "id": "anterior_pituitary",
    "name": "Anterior pituitary (adenohypophysis)",
    "parent": "pituitary_gland",
-   "etymology": "Greek aden 'gland' + hypophysis",
+   "etymology": "Greek aden 'gland' + hypophysis 'growth underneath'",
    "function": "Not neural tissue; hormone release is controlled by hypothalamic releasing hormones through the portal vessels.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "adenohypophysis"
+   ]
   },
   {
    "id": "pituitary_stalk",
@@ -1179,15 +1289,21 @@
    "parent": "pituitary_gland",
    "etymology": "Latin infundibulum 'funnel'",
    "function": "Links hypothalamus and pituitary; carries hypothalamo-hypophyseal axons and the portal vessels.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "infundibulum"
+   ]
   },
   {
    "id": "posterior_pituitary",
    "name": "Posterior pituitary (neurohypophysis)",
    "parent": "pituitary_gland",
-   "etymology": "Greek neuron + hypophysis",
+   "etymology": "Greek neuron 'sinew, nerve' + hypophysis 'growth underneath'",
    "function": "Stores and releases oxytocin and vasopressin made in the hypothalamus.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "neurohypophysis"
+   ]
   },
   {
    "id": "brainstem",
@@ -1203,7 +1319,10 @@
    "parent": "brainstem",
    "etymology": "Greek mesos 'middle' + enkephalos 'brain'",
    "function": "Visual and auditory reflexes, eye movement, motor control and arousal.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "mesencephalon"
+   ]
   },
   {
    "id": "tectum",
@@ -1219,7 +1338,10 @@
    "parent": "tectum",
    "etymology": "Latin colliculus 'small hill'",
    "function": "Orients eyes and head towards visual stimuli (saccades); receives retinal and cortical input.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "optic tectum"
+   ]
   },
   {
    "id": "inferior_colliculus",
@@ -1233,7 +1355,7 @@
    "id": "pretectal_area",
    "name": "Pretectal area",
    "parent": "midbrain",
-   "etymology": "Latin prae 'before' + tectum",
+   "etymology": "Latin prae 'before' + tectum 'roof'",
    "function": "Midbrain region in front of the superior colliculus; receives retinal input and drives the pupillary light reflex via the Edinger-Westphal nucleus.",
    "images": []
   },
@@ -1243,7 +1365,10 @@
    "parent": "midbrain",
    "etymology": "Latin crus 'leg'",
    "function": "Ventral bundles carrying corticospinal, corticobulbar and corticopontine fibres.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "cerebral peduncle"
+   ]
   },
   {
    "id": "substantia_nigra",
@@ -1275,7 +1400,10 @@
    "parent": "midbrain",
    "etymology": "Latin tegmentum 'covering'",
    "function": "Dopamine neurons of the mesolimbic and mesocortical pathways; reward and motivation.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "VTA"
+   ]
   },
   {
    "id": "red_nucleus",
@@ -1291,7 +1419,11 @@
    "parent": "midbrain",
    "etymology": "Latin aquaeductus 'water channel'",
    "function": "Descending pain modulation (opioid), defensive behaviour and vocalisation.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "PAG",
+    "central grey"
+   ]
   },
   {
    "id": "interpeduncular_nucleus",
@@ -1329,7 +1461,7 @@
    "id": "mesencephalic_nucleus_v",
    "name": "Mesencephalic nucleus of V",
    "parent": "midbrain",
-   "etymology": "Greek mesos 'middle' + enkephalos",
+   "etymology": "Greek mesos 'middle' + enkephalos 'brain'",
    "function": "Proprioceptive neurons from jaw muscles and teeth; cell bodies of primary afferents lying inside the CNS.",
    "images": []
   },
@@ -1339,7 +1471,10 @@
    "parent": "midbrain",
    "etymology": "Latin fasciculus 'small bundle'",
    "function": "Links CN III, IV, VI and vestibular nuclei for coordinated gaze; a lesion causes internuclear ophthalmoplegia.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "MLF"
+   ]
   },
   {
    "id": "pons",
@@ -1409,7 +1544,7 @@
    "id": "superior_salivatory_nucleus",
    "name": "Superior salivatory nucleus",
    "parent": "pons",
-   "etymology": "Latin saliva",
+   "etymology": "Latin saliva 'spittle'",
    "function": "Parasympathetic neurons of CN VII for lacrimal, submandibular and sublingual glands.",
    "images": []
   },
@@ -1459,7 +1594,11 @@
    "parent": "brainstem",
    "etymology": "Latin medulla 'marrow' + oblongus 'elongated'",
    "function": "Controls breathing, heart rate and blood pressure; reflexes such as swallowing, coughing and vomiting.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "medulla",
+    "myelencephalon"
+   ]
   },
   {
    "id": "medullary_pyramids",
@@ -1515,7 +1654,12 @@
    "parent": "medulla",
    "etymology": "Latin solitarius 'alone'",
    "function": "Receives taste (VII, IX, X) and visceral input; baroreceptor reflex and cardiorespiratory control.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "nucleus tractus solitarii",
+    "NTS",
+    "solitary nucleus"
+   ]
   },
   {
    "id": "dorsal_motor_nucleus_vagus",
@@ -1553,7 +1697,7 @@
    "id": "inferior_salivatory_nucleus",
    "name": "Inferior salivatory nucleus",
    "parent": "medulla",
-   "etymology": "Latin saliva",
+   "etymology": "Latin saliva 'spittle'",
    "function": "Parasympathetic neurons of CN IX for the parotid gland.",
    "images": []
   },
@@ -1563,7 +1707,11 @@
    "parent": "medulla",
    "etymology": "Latin 'area behind'",
    "function": "Chemoreceptor trigger zone without blood-brain barrier; triggers vomiting.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "chemoreceptor trigger zone",
+    "vomiting centre"
+   ]
   },
   {
    "id": "prebotzinger_complex",
@@ -1571,7 +1719,10 @@
    "parent": "medulla",
    "etymology": "Located just before (Latin prae) the Botzinger respiratory group",
    "function": "Generates the inspiratory rhythm of breathing.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "respiratory rhythm generator"
+   ]
   },
   {
    "id": "reticular_formation",
@@ -1579,7 +1730,10 @@
    "parent": "brainstem",
    "etymology": "Latin reticulum 'little net'",
    "function": "Diffuse network through the brainstem core; arousal, sleep, muscle tone, pain modulation and cardiorespiratory reflexes.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "arousal system"
+   ]
   },
   {
    "id": "dorsal_raphe_nucleus",
@@ -1601,7 +1755,7 @@
    "id": "gigantocellular_nucleus",
    "name": "Gigantocellular reticular nucleus",
    "parent": "reticular_formation",
-   "etymology": "Latin giganteus 'giant' + cellula",
+   "etymology": "Latin giganteus 'giant' + cellula 'small room'",
    "function": "Origin of the lateral reticulospinal tract; motor control and arousal.",
    "images": []
   },
@@ -1609,7 +1763,7 @@
    "id": "pedunculopontine_nucleus",
    "name": "Pedunculopontine nucleus",
    "parent": "reticular_formation",
-   "etymology": "Latin pedunculus 'little foot' + pons",
+   "etymology": "Latin pedunculus 'little foot' + pons 'bridge'",
    "function": "Cholinergic nucleus for locomotion and REM sleep; a target of deep brain stimulation.",
    "images": []
   },
@@ -1619,7 +1773,10 @@
    "parent": "brain",
    "etymology": "Latin 'little brain'",
    "function": "Coordinates movement, posture and balance; motor learning and timing.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "little brain"
+   ]
   },
   {
    "id": "cerebellar_cortex",
@@ -1747,7 +1904,10 @@
    "parent": "cerebellum",
    "etymology": "Latin pedunculus 'little foot'",
    "function": "Main output route to red nucleus and thalamus; carries ventral spinocerebellar fibres.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "brachium conjunctivum"
+   ]
   },
   {
    "id": "middle_cerebellar_peduncle",
@@ -1755,7 +1915,10 @@
    "parent": "cerebellum",
    "etymology": "Latin pedunculus 'little foot'",
    "function": "Largest; carries pontocerebellar input from the pontine nuclei.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "brachium pontis"
+   ]
   },
   {
    "id": "inferior_cerebellar_peduncle",
@@ -1763,7 +1926,10 @@
    "parent": "cerebellum",
    "etymology": "Latin pedunculus 'little foot'",
    "function": "Carries spinal, olivary and vestibular input; the restiform body.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "restiform body"
+   ]
   },
   {
    "id": "spinal_cord",
@@ -1865,7 +2031,7 @@
    "id": "posteromarginal_nucleus",
    "name": "Posteromarginal nucleus (lamina I)",
    "parent": "dorsal_horn",
-   "etymology": "Latin posterior + margo 'edge'",
+   "etymology": "Latin posterior 'behind' + margo 'edge'",
    "function": "Projects pain and temperature information to the thalamus.",
    "images": []
   },
@@ -1891,7 +2057,10 @@
    "parent": "dorsal_horn",
    "etymology": "Jacob Lockhart Clarke, English neuroanatomist (1817-1880)",
    "function": "C8-L3. Origin of the dorsal spinocerebellar tract (leg proprioception).",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "posterior thoracic nucleus"
+   ]
   },
   {
    "id": "intermediate_zone",
@@ -1913,7 +2082,7 @@
    "id": "sacral_parasympathetic_nucleus",
    "name": "Sacral parasympathetic nucleus",
    "parent": "intermediate_zone",
-   "etymology": "Latin sacer + Greek para 'beside'",
+   "etymology": "Latin sacer 'sacred' + Greek para 'beside'",
    "function": "S2-S4. Parasympathetic preganglionic neurons for pelvic organs.",
    "images": []
   },
@@ -1953,7 +2122,7 @@
    "id": "onuf_nucleus",
    "name": "Onuf's nucleus",
    "parent": "ventral_horn",
-   "etymology": "Onufrowicz (Onuf), Polish-born neurologist (1863-1928)",
+   "etymology": "Bronislaw Onuf-Onufrowicz, neurologist in New York (1863-1928)",
    "function": "S2-S4. Motor neurons of the external urethral and anal sphincters; relatively spared in ALS.",
    "images": []
   },
@@ -2003,7 +2172,10 @@
    "parent": "dorsal_funiculus",
    "etymology": "Latin fasciculus 'small bundle' + gracilis 'slender'",
    "function": "Touch, vibration and position sense from the lower body (below T6); uncrossed until the medulla.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "gracile fasciculus"
+   ]
   },
   {
    "id": "fasciculus_cuneatus",
@@ -2011,7 +2183,10 @@
    "parent": "dorsal_funiculus",
    "etymology": "Latin cuneatus 'wedge-shaped'",
    "function": "Touch, vibration and position sense from the upper body (T6 and above) and arms.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "cuneate fasciculus"
+   ]
   },
   {
    "id": "lateral_funiculus",
@@ -2025,9 +2200,12 @@
    "id": "lateral_corticospinal_tract",
    "name": "Lateral corticospinal tract",
    "parent": "lateral_funiculus",
-   "etymology": "Latin cortex + spina",
+   "etymology": "Latin cortex 'bark, rind' + spina 'thorn, spine'",
    "function": "Crossed descending pathway for voluntary movement of the distal limbs.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "pyramidal tract"
+   ]
   },
   {
    "id": "rubrospinal_tract",
@@ -2049,7 +2227,7 @@
    "id": "lateral_spinothalamic_tract",
    "name": "Lateral spinothalamic tract",
    "parent": "lateral_funiculus",
-   "etymology": "Latin spina + Greek thalamos",
+   "etymology": "Latin spina 'thorn, spine' + Greek thalamos 'inner chamber'",
    "function": "Crossed ascending pathway for pain and temperature.",
    "images": []
   },
@@ -2057,7 +2235,7 @@
    "id": "dorsal_spinocerebellar_tract",
    "name": "Dorsal spinocerebellar tract",
    "parent": "lateral_funiculus",
-   "etymology": "Latin spina + cerebellum",
+   "etymology": "Latin spina 'thorn, spine' + cerebellum 'little brain'",
    "function": "Uncrossed; leg proprioception from Clarke's nucleus to the cerebellum via the inferior peduncle.",
    "images": []
   },
@@ -2065,7 +2243,7 @@
    "id": "ventral_spinocerebellar_tract",
    "name": "Ventral spinocerebellar tract",
    "parent": "lateral_funiculus",
-   "etymology": "Latin spina + cerebellum",
+   "etymology": "Latin spina 'thorn, spine' + cerebellum 'little brain'",
    "function": "Doubly crossed; carries activity of spinal interneurons to the cerebellum via the superior peduncle.",
    "images": []
   },
@@ -2081,7 +2259,7 @@
    "id": "anterior_corticospinal_tract",
    "name": "Anterior corticospinal tract",
    "parent": "ventral_funiculus",
-   "etymology": "Latin cortex + spina",
+   "etymology": "Latin cortex 'bark, rind' + spina 'thorn, spine'",
    "function": "Crosses at the segmental level; controls axial and proximal muscles.",
    "images": []
   },
@@ -2089,7 +2267,7 @@
    "id": "anterior_spinothalamic_tract",
    "name": "Anterior spinothalamic tract",
    "parent": "ventral_funiculus",
-   "etymology": "Latin spina + Greek thalamos",
+   "etymology": "Latin spina 'thorn, spine' + Greek thalamos 'inner chamber'",
    "function": "Crossed ascending pathway for crude touch and pressure.",
    "images": []
   },
@@ -2137,7 +2315,7 @@
    "id": "falx_cerebri",
    "name": "Falx cerebri",
    "parent": "dura_mater",
-   "etymology": "Latin falx 'sickle' + cerebrum",
+   "etymology": "Latin falx 'sickle' + cerebrum 'brain'",
    "function": "Sickle-shaped fold of dura mater in the longitudinal fissure; separates the two cerebral hemispheres and holds the sagittal sinuses.",
    "images": []
   },
@@ -2243,7 +2421,10 @@
    "parent": "ventricular_system",
    "etymology": "Latin lateralis 'at the side'",
    "function": "Paired C-shaped cavities, one in each hemisphere.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "side ventricles"
+   ]
   },
   {
    "id": "frontal_horn",
@@ -2291,7 +2472,10 @@
    "parent": "ventricular_system",
    "etymology": "Alexander Monro secundus, Scottish anatomist (1733-1817)",
    "function": "Connects each lateral ventricle with the third ventricle.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "foramen of Monro"
+   ]
   },
   {
    "id": "third_ventricle",
@@ -2307,7 +2491,10 @@
    "parent": "ventricular_system",
    "etymology": "Latin aquaeductus 'water channel'; Franciscus Sylvius (1614-1672)",
    "function": "Channel through the midbrain; stenosis causes obstructive hydrocephalus.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "aqueduct of Sylvius"
+   ]
   },
   {
    "id": "fourth_ventricle",
@@ -2353,9 +2540,14 @@
    "id": "csf",
    "name": "Cerebrospinal fluid",
    "parent": "ventricular_system",
-   "etymology": "Latin cerebrum + spina; fluidus 'flowing'",
+   "etymology": "Latin cerebrum 'brain' + spina 'thorn, spine'; fluidus 'flowing'",
    "function": "Clear fluid (about 150 mL in total) that cushions the CNS, carries away waste and keeps its chemical environment stable.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "CSF",
+    "liquor",
+    "brain fluid"
+   ]
   },
   {
    "id": "nervous_tissue",
@@ -2371,7 +2563,10 @@
    "parent": "nervous_tissue",
    "etymology": "Greek neuron 'cord, nerve'",
    "function": "Excitable cell that receives, integrates and transmits signals.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "nerve cell"
+   ]
   },
   {
    "id": "soma",
@@ -2379,7 +2574,11 @@
    "parent": "neuron",
    "etymology": "Greek soma 'body'",
    "function": "Contains nucleus and organelles; integrates inputs.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "cell body",
+    "perikaryon"
+   ]
   },
   {
    "id": "nissl_bodies",
@@ -2419,7 +2618,10 @@
    "parent": "neuron",
    "etymology": "Greek axon 'axis'",
    "function": "Long process that conducts action potentials away from the soma.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "nerve fibre"
+   ]
   },
   {
    "id": "myelin_sheath",
@@ -2435,7 +2637,10 @@
    "parent": "axon",
    "etymology": "Louis-Antoine Ranvier, French pathologist (1835-1922)",
    "function": "Gap in the myelin with many voltage-gated sodium channels; allows saltatory conduction.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "myelin sheath gap"
+   ]
   },
   {
    "id": "axon_terminal",
@@ -2457,7 +2662,7 @@
    "id": "chemical_synapse",
    "name": "Chemical synapse",
    "parent": "synapse",
-   "etymology": "Greek chemeia",
+   "etymology": "Greek chemeia 'chemistry'",
    "function": "Transmitter released across a cleft; one-way and modifiable.",
    "images": []
   },
@@ -2547,7 +2752,10 @@
    "parent": "neuron_types",
    "etymology": "Latin motor 'mover'",
    "function": "Cell bodies in motor cortex or brainstem that control lower motor neurons; damage causes spasticity, hyperreflexia and a Babinski sign.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "UMN"
+   ]
   },
   {
    "id": "lower_motor_neuron",
@@ -2555,7 +2763,10 @@
    "parent": "neuron_types",
    "etymology": "Latin motor 'mover'",
    "function": "Alpha motor neuron in spinal cord or brainstem; damage causes flaccid paralysis, atrophy and fasciculations.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "LMN"
+   ]
   },
   {
    "id": "glia",
@@ -2563,7 +2774,11 @@
    "parent": "nervous_tissue",
    "etymology": "Greek glia 'glue'",
    "function": "Non-neuronal cells that support, insulate and protect neurons, maintain the extracellular environment and take part in repair.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "neuroglia",
+    "glial cells"
+   ]
   },
   {
    "id": "astrocyte",
@@ -2577,7 +2792,7 @@
    "id": "oligodendrocyte",
    "name": "Oligodendrocyte",
    "parent": "glia",
-   "etymology": "Greek oligos 'few' + dendron 'tree' + kytos",
+   "etymology": "Greek oligos 'few' + dendron 'tree' + kytos 'cell'",
    "function": "CNS glial cell that wraps myelin around several axons, speeding up conduction.",
    "images": []
   },
@@ -2585,7 +2800,7 @@
    "id": "microglia",
    "name": "Microglia",
    "parent": "glia",
-   "etymology": "Greek mikros 'small' + glia",
+   "etymology": "Greek mikros 'small' + glia 'glue'",
    "function": "Resident immune cells of the CNS; clear debris and prune synapses.",
    "images": []
   },
@@ -2625,7 +2840,7 @@
    "id": "a_alpha_fibres",
    "name": "A-alpha fibres",
    "parent": "nerve_fibre_types",
-   "etymology": "Greek alpha",
+   "etymology": "Group A of the Erlanger-Gasser classification + Greek alpha, first letter (fastest)",
    "function": "13-20 micrometres, 80-120 m/s; proprioception (Ia, Ib) and somatic motor.",
    "images": []
   },
@@ -2633,7 +2848,7 @@
    "id": "a_beta_fibres",
    "name": "A-beta fibres",
    "parent": "nerve_fibre_types",
-   "etymology": "Greek beta",
+   "etymology": "Group A of the Erlanger-Gasser classification + Greek beta, second letter",
    "function": "6-12 micrometres, 35-75 m/s; touch and pressure.",
    "images": []
   },
@@ -2641,7 +2856,7 @@
    "id": "a_delta_fibres",
    "name": "A-delta fibres",
    "parent": "nerve_fibre_types",
-   "etymology": "Greek delta",
+   "etymology": "Group A of the Erlanger-Gasser classification + Greek delta, fourth letter",
    "function": "1-5 micrometres, 5-30 m/s; sharp fast pain and cold.",
    "images": []
   },
@@ -2649,7 +2864,7 @@
    "id": "b_fibres",
    "name": "B fibres",
    "parent": "nerve_fibre_types",
-   "etymology": "Greek beta",
+   "etymology": "Letter B of the Erlanger-Gasser classification of nerve fibres",
    "function": "Lightly myelinated; preganglionic autonomic fibres.",
    "images": []
   },
@@ -2683,7 +2898,10 @@
    "parent": "nervous_tissue",
    "etymology": "Named for its position between blood and brain; shown with dyes by Paul Ehrlich (1885) and Edwin Goldmann",
    "function": "Tight junctions between capillary endothelial cells, supported by astrocyte end-feet; restricts passage of substances from blood into brain tissue.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "BBB"
+   ]
   },
   {
    "id": "cranial_nerves",
@@ -2699,7 +2917,12 @@
    "parent": "cranial_nerves",
    "etymology": "Latin olfacere 'to smell'",
    "function": "Special sensory (smell). Receptor axons pass through the cribriform plate to the olfactory bulb.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "CN I",
+    "first cranial nerve",
+    "smell nerve"
+   ]
   },
   {
    "id": "cn2",
@@ -2707,7 +2930,12 @@
    "parent": "cranial_nerves",
    "etymology": "Greek optikos 'of sight'",
    "function": "Special sensory (vision). Axons of retinal ganglion cells; a CNS tract, myelinated by oligodendrocytes; passes through the optic canal.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "CN II",
+    "second cranial nerve",
+    "eye nerve"
+   ]
   },
   {
    "id": "optic_chiasm",
@@ -2723,7 +2951,11 @@
    "parent": "cranial_nerves",
    "etymology": "Latin oculus 'eye' + motor 'mover'",
    "function": "Motor to levator palpebrae and four extraocular muscles; parasympathetic to pupil constrictor and ciliary muscle.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "CN III",
+    "third cranial nerve"
+   ]
   },
   {
    "id": "cn4",
@@ -2731,7 +2963,11 @@
    "parent": "cranial_nerves",
    "etymology": "Greek trochileia 'pulley'",
    "function": "Motor to the superior oblique; the only cranial nerve to leave the brainstem dorsally.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "CN IV",
+    "fourth cranial nerve"
+   ]
   },
   {
    "id": "cn5",
@@ -2739,7 +2975,11 @@
    "parent": "cranial_nerves",
    "etymology": "Latin trigeminus 'triplet'",
    "function": "Facial sensation and motor supply of the muscles of mastication.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "CN V",
+    "fifth cranial nerve"
+   ]
   },
   {
    "id": "cn5_v1",
@@ -2747,7 +2987,10 @@
    "parent": "cn5",
    "etymology": "Greek ophthalmos 'eye'",
    "function": "Sensory to forehead, scalp and cornea; leaves through the superior orbital fissure.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "ophthalmic division"
+   ]
   },
   {
    "id": "cn5_v2",
@@ -2755,7 +2998,10 @@
    "parent": "cn5",
    "etymology": "Latin maxilla 'jaw'",
    "function": "Sensory to mid-face and upper teeth; passes through the foramen rotundum.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "maxillary division"
+   ]
   },
   {
    "id": "cn5_v3",
@@ -2763,7 +3009,10 @@
    "parent": "cn5",
    "etymology": "Latin mandere 'to chew'",
    "function": "Sensory to lower face, lower teeth and tongue (general); motor to muscles of mastication; foramen ovale.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "mandibular division"
+   ]
   },
   {
    "id": "cn6",
@@ -2771,7 +3020,11 @@
    "parent": "cranial_nerves",
    "etymology": "Latin abducere 'to lead away'",
    "function": "Motor to the lateral rectus; its long course makes it vulnerable to raised intracranial pressure.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "CN VI",
+    "sixth cranial nerve"
+   ]
   },
   {
    "id": "cn7",
@@ -2779,7 +3032,11 @@
    "parent": "cranial_nerves",
    "etymology": "Latin facies 'face'",
    "function": "Motor to muscles of facial expression; taste from the anterior two thirds of the tongue; parasympathetic to lacrimal and salivary glands.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "CN VII",
+    "seventh cranial nerve"
+   ]
   },
   {
    "id": "chorda_tympani",
@@ -2819,7 +3076,12 @@
    "parent": "cranial_nerves",
    "etymology": "Latin vestibulum 'entrance hall' + Greek kochlias 'snail'",
    "function": "Purely sensory cranial nerve carrying hearing (cochlear part) and balance (vestibular part) from the inner ear to the brainstem.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "CN VIII",
+    "eighth cranial nerve",
+    "acoustic nerve"
+   ]
   },
   {
    "id": "cochlear_nerve",
@@ -2843,7 +3105,11 @@
    "parent": "cranial_nerves",
    "etymology": "Greek glossa 'tongue' + pharynx 'throat'",
    "function": "Taste and general sensation from the posterior third of the tongue and pharynx; motor to stylopharyngeus; parasympathetic to the parotid gland.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "CN IX",
+    "ninth cranial nerve"
+   ]
   },
   {
    "id": "carotid_sinus_nerve",
@@ -2867,13 +3133,18 @@
    "parent": "cranial_nerves",
    "etymology": "Latin vagus 'wandering'",
    "function": "Longest cranial nerve; parasympathetic supply of thoracic and abdominal organs down to the left colic flexure; motor to pharynx and larynx.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "CN X",
+    "tenth cranial nerve",
+    "vagus"
+   ]
   },
   {
    "id": "superior_laryngeal_nerve",
    "name": "Superior laryngeal nerve",
    "parent": "cn10",
-   "etymology": "Latin larynx",
+   "etymology": "Latin larynx 'voice box'",
    "function": "Internal branch: sensory above the vocal folds; external branch: motor to cricothyroid.",
    "images": []
   },
@@ -2883,7 +3154,11 @@
    "parent": "cn10",
    "etymology": "Latin recurrere 'to run back'",
    "function": "Motor to all laryngeal muscles except cricothyroid; the left loops under the aortic arch; injury causes hoarseness.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "voice nerve",
+    "inferior laryngeal nerve"
+   ]
   },
   {
    "id": "cn11",
@@ -2891,7 +3166,12 @@
    "parent": "cranial_nerves",
    "etymology": "Latin accessorius 'additional'",
    "function": "Motor to sternocleidomastoid and trapezius; its spinal root (C1-C5) enters the skull through the foramen magnum.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "CN XI",
+    "eleventh cranial nerve",
+    "spinal accessory nerve"
+   ]
   },
   {
    "id": "cn12",
@@ -2899,7 +3179,11 @@
    "parent": "cranial_nerves",
    "etymology": "Greek hypo 'under' + glossa 'tongue'",
    "function": "Motor to the tongue muscles; a lesion makes the tongue deviate towards the affected side.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "CN XII",
+    "twelfth cranial nerve"
+   ]
   },
   {
    "id": "cranial_ganglia",
@@ -2915,7 +3199,11 @@
    "parent": "cranial_ganglia",
    "etymology": "Latin trigeminus 'triplet'; Johann Gasser (1723-1765)",
    "function": "Cell bodies of facial sensory neurons; lies in Meckel's cave.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "Gasserian ganglion",
+    "semilunar ganglion"
+   ]
   },
   {
    "id": "geniculate_ganglion",
@@ -2937,7 +3225,7 @@
    "id": "vestibular_ganglion",
    "name": "Vestibular ganglion (Scarpa)",
    "parent": "cranial_ganglia",
-   "etymology": "Latin vestibulum; Antonio Scarpa (1752-1832)",
+   "etymology": "Latin vestibulum 'entrance court'; Antonio Scarpa (1752-1832)",
    "function": "Bipolar neurons of the vestibular nerve in the internal acoustic meatus.",
    "images": []
   },
@@ -2963,7 +3251,10 @@
    "parent": "spinal_nerves",
    "etymology": "Latin dorsum 'back'",
    "function": "Sensory afferent fibres entering the dorsal horn.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "posterior root"
+   ]
   },
   {
    "id": "dorsal_root_ganglion",
@@ -2971,7 +3262,11 @@
    "parent": "spinal_nerves",
    "etymology": "Greek ganglion 'knot'",
    "function": "Pseudounipolar sensory cell bodies; there are no synapses here.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "DRG",
+    "spinal ganglion"
+   ]
   },
   {
    "id": "ventral_root",
@@ -2979,7 +3274,10 @@
    "parent": "spinal_nerves",
    "etymology": "Latin ventralis 'of the belly side'",
    "function": "Motor root of a spinal nerve; carries efferent axons of somatic motor neurons and autonomic preganglionic neurons out of the cord.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "anterior root"
+   ]
   },
   {
    "id": "dorsal_ramus",
@@ -3009,7 +3307,7 @@
    "id": "gray_ramus_communicans",
    "name": "Grey ramus communicans",
    "parent": "spinal_nerves",
-   "etymology": "Latin ramus + communicare",
+   "etymology": "Latin ramus 'branch' + communicare 'to share'",
    "function": "Unmyelinated postganglionic sympathetic fibres rejoining the spinal nerve at every level.",
    "images": []
   },
@@ -3105,7 +3403,7 @@
    "id": "bp_divisions",
    "name": "Divisions of the brachial plexus",
    "parent": "brachial_plexus",
-   "etymology": "Latin divisio",
+   "etymology": "Latin divisio 'a splitting'",
    "function": "Each trunk splits into an anterior and a posterior division behind the clavicle.",
    "images": []
   },
@@ -3129,7 +3427,7 @@
    "id": "suprascapular_nerve",
    "name": "Suprascapular nerve",
    "parent": "brachial_plexus",
-   "etymology": "Latin supra 'above' + scapula",
+   "etymology": "Latin supra 'above' + scapula 'shoulder blade'",
    "function": "C5-C6 nerve to the supraspinatus and infraspinatus; these muscles start arm abduction and rotate the arm outwards.",
    "images": []
   },
@@ -3137,7 +3435,7 @@
    "id": "subscapular_nerves",
    "name": "Upper and lower subscapular nerves",
    "parent": "brachial_plexus",
-   "etymology": "Latin sub 'under' + scapula",
+   "etymology": "Latin sub 'under' + scapula 'shoulder blade'",
    "function": "Upper and lower subscapular nerves supply the subscapularis (medial rotation of the arm) and teres major.",
    "images": []
   },
@@ -3145,7 +3443,7 @@
    "id": "thoracodorsal_nerve",
    "name": "Thoracodorsal nerve",
    "parent": "brachial_plexus",
-   "etymology": "Greek thorax + Latin dorsum",
+   "etymology": "Greek thorax 'chest' + Latin dorsum 'back'",
    "function": "C6-C8 nerve to the latissimus dorsi, which extends, adducts and medially rotates the arm.",
    "images": []
   },
@@ -3161,7 +3459,7 @@
    "id": "musculocutaneous_nerve",
    "name": "Musculocutaneous nerve",
    "parent": "brachial_plexus",
-   "etymology": "Latin musculus + cutis 'skin'",
+   "etymology": "Latin musculus 'little mouse' + cutis 'skin'",
    "function": "C5-C7. Biceps, brachialis and coracobrachialis; skin of the lateral forearm.",
    "images": []
   },
@@ -3241,7 +3539,7 @@
    "id": "iliohypogastric_nerve",
    "name": "Iliohypogastric nerve",
    "parent": "lumbar_plexus",
-   "etymology": "Latin ilium + Greek hypo + gaster",
+   "etymology": "Latin ilium 'flank' + Greek hypo 'under' + gaster 'belly, stomach'",
    "function": "L1. Lower abdominal wall muscles and skin above the pubis.",
    "images": []
   },
@@ -3249,7 +3547,7 @@
    "id": "ilioinguinal_nerve",
    "name": "Ilioinguinal nerve",
    "parent": "lumbar_plexus",
-   "etymology": "Latin ilium + inguen 'groin'",
+   "etymology": "Latin ilium 'flank' + inguen 'groin'",
    "function": "L1. Passes through the inguinal canal; skin of upper medial thigh and genitals.",
    "images": []
   },
@@ -3257,7 +3555,7 @@
    "id": "genitofemoral_nerve",
    "name": "Genitofemoral nerve",
    "parent": "lumbar_plexus",
-   "etymology": "Latin genitalis + femur 'thigh'",
+   "etymology": "Latin genitalis 'of birth' + femur 'thigh'",
    "function": "L1-L2. Cremaster muscle (cremasteric reflex) and skin of the femoral triangle.",
    "images": []
   },
@@ -3265,7 +3563,7 @@
    "id": "lateral_femoral_cutaneous_nerve",
    "name": "Lateral femoral cutaneous nerve",
    "parent": "lumbar_plexus",
-   "etymology": "Latin lateralis + femur + cutis",
+   "etymology": "Latin lateralis 'at the side' + femur 'thigh' + cutis 'skin'",
    "function": "L2-L3. Skin of the lateral thigh; compression causes meralgia paraesthetica.",
    "images": []
   },
@@ -3281,7 +3579,7 @@
    "id": "saphenous_nerve",
    "name": "Saphenous nerve",
    "parent": "femoral_nerve",
-   "etymology": "Greek saphenes 'clear, manifest'",
+   "etymology": "Disputed: Greek saphenes 'clearly visible' or Arabic safin 'hidden'",
    "function": "Longest cutaneous branch of the femoral nerve; skin of the medial leg and foot.",
    "images": []
   },
@@ -3331,7 +3629,10 @@
    "parent": "sacral_plexus",
    "etymology": "Greek ischion 'hip joint'",
    "function": "L4-S3. Largest nerve of the body; hamstrings; divides into tibial and common fibular nerves.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "ischiadic nerve"
+   ]
   },
   {
    "id": "tibial_nerve",
@@ -3371,7 +3672,10 @@
    "parent": "sciatic_nerve",
    "etymology": "Latin fibula 'clasp'; Greek perone 'pin'",
    "function": "L4-S2. Winds around the fibular neck, where it is easily injured; divides into superficial and deep branches.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "common peroneal nerve"
+   ]
   },
   {
    "id": "superficial_fibular_nerve",
@@ -3379,7 +3683,10 @@
    "parent": "common_fibular_nerve",
    "etymology": "Latin fibula 'clasp'",
    "function": "Evertors of the foot and skin of the dorsum of the foot.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "superficial peroneal nerve"
+   ]
   },
   {
    "id": "deep_fibular_nerve",
@@ -3387,13 +3694,16 @@
    "parent": "common_fibular_nerve",
    "etymology": "Latin fibula 'clasp'",
    "function": "Dorsiflexors of the ankle and toes; injury causes foot drop.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "deep peroneal nerve"
+   ]
   },
   {
    "id": "posterior_femoral_cutaneous_nerve",
    "name": "Posterior femoral cutaneous nerve",
    "parent": "sacral_plexus",
-   "etymology": "Latin posterior + femur + cutis",
+   "etymology": "Latin posterior 'behind' + femur 'thigh' + cutis 'skin'",
    "function": "S1-S3. Skin of the posterior thigh and perineum.",
    "images": []
   },
@@ -3419,7 +3729,11 @@
    "parent": "pns",
    "etymology": "Greek autonomos 'self-governing'",
    "function": "Involuntary control of smooth muscle, heart muscle and glands through a chain of two neurons.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "ANS",
+    "vegetative nervous system"
+   ]
   },
   {
    "id": "sympathetic_division",
@@ -3427,7 +3741,11 @@
    "parent": "autonomic_nervous_system",
    "etymology": "Greek sympatheia 'feeling with'",
    "function": "Thoracolumbar outflow (T1-L2); the 'fight or flight' response.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "sympathetic nervous system",
+    "fight or flight system"
+   ]
   },
   {
    "id": "sympathetic_trunk",
@@ -3459,7 +3777,10 @@
    "parent": "sympathetic_trunk",
    "etymology": "Latin stella 'star'",
    "function": "Fused inferior cervical and first thoracic ganglia; sympathetic supply of upper limb and heart.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "cervicothoracic ganglion"
+   ]
   },
   {
    "id": "splanchnic_nerves",
@@ -3505,7 +3826,7 @@
    "id": "prevertebral_ganglia",
    "name": "Prevertebral ganglia",
    "parent": "sympathetic_division",
-   "etymology": "Latin prae 'before' + vertebra",
+   "etymology": "Latin prae 'before' + vertebra 'joint'",
    "function": "Unpaired ganglia around the roots of the aortic branches.",
    "images": []
   },
@@ -3529,7 +3850,7 @@
    "id": "inferior_mesenteric_ganglion",
    "name": "Inferior mesenteric ganglion",
    "parent": "prevertebral_ganglia",
-   "etymology": "Greek mesenterion",
+   "etymology": "Greek mesenterion 'middle of the intestine'",
    "function": "Hindgut: distal colon, rectum and pelvic organs.",
    "images": []
   },
@@ -3537,7 +3858,7 @@
    "id": "aorticorenal_ganglion",
    "name": "Aorticorenal ganglion",
    "parent": "prevertebral_ganglia",
-   "etymology": "Latin aorta + ren 'kidney'",
+   "etymology": "Latin aorta 'great artery' + ren 'kidney'",
    "function": "Prevertebral sympathetic ganglion near the renal artery origin; gives postganglionic fibres to the kidney.",
    "images": []
   },
@@ -3555,7 +3876,11 @@
    "parent": "autonomic_nervous_system",
    "etymology": "Greek para 'beside' + sympathetic",
    "function": "Craniosacral outflow (CN III, VII, IX, X and S2-S4); 'rest and digest'.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "parasympathetic nervous system",
+    "rest and digest system"
+   ]
   },
   {
    "id": "ciliary_ganglion",
@@ -3569,7 +3894,7 @@
    "id": "pterygopalatine_ganglion",
    "name": "Pterygopalatine ganglion",
    "parent": "parasympathetic_division",
-   "etymology": "Greek pteryx 'wing' + Latin palatum",
+   "etymology": "Greek pteryx 'wing' + Latin palatum 'palate'",
    "function": "Relay for CN VII to lacrimal, nasal and palatine glands.",
    "images": []
   },
@@ -3593,7 +3918,7 @@
    "id": "pelvic_splanchnic_nerves",
    "name": "Pelvic splanchnic nerves",
    "parent": "parasympathetic_division",
-   "etymology": "Latin pelvis 'basin' + Greek splanchna",
+   "etymology": "Latin pelvis 'basin' + Greek splanchna 'viscera'",
    "function": "S2-S4 preganglionic fibres to hindgut, bladder and genital organs; mediate erection.",
    "images": []
   },
@@ -3611,15 +3936,22 @@
    "parent": "autonomic_nervous_system",
    "etymology": "Greek enteron 'intestine'",
    "function": "About 500 million neurons in the gut wall; controls motility and secretion largely on its own.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "ENS",
+    "gut brain"
+   ]
   },
   {
    "id": "myenteric_plexus",
    "name": "Myenteric plexus (Auerbach)",
    "parent": "enteric_nervous_system",
-   "etymology": "Greek mys 'muscle' + enteron; Leopold Auerbach (1828-1897)",
+   "etymology": "Greek mys 'muscle' + enteron 'intestine'; Leopold Auerbach (1828-1897)",
    "function": "Lies between the muscle layers; controls gut motility.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "Auerbach's plexus"
+   ]
   },
   {
    "id": "submucosal_plexus",
@@ -3627,7 +3959,10 @@
    "parent": "enteric_nervous_system",
    "etymology": "Latin sub 'under' + mucosa; Georg Meissner (1829-1905)",
    "function": "Lies in the submucosa; controls secretion and local blood flow.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "Meissner's plexus"
+   ]
   },
   {
    "id": "autonomic_plexuses",
@@ -3659,7 +3994,10 @@
    "parent": "autonomic_plexuses",
    "etymology": "Greek koilia 'belly'",
    "function": "Network around the celiac trunk supplying upper abdominal organs.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "solar plexus"
+   ]
   },
   {
    "id": "superior_hypogastric_plexus",
@@ -3673,7 +4011,7 @@
    "id": "inferior_hypogastric_plexus",
    "name": "Inferior hypogastric (pelvic) plexus",
    "parent": "autonomic_plexuses",
-   "etymology": "Greek hypo + gaster",
+   "etymology": "Greek hypo 'under' + gaster 'belly, stomach'",
    "function": "Mixed supply of bladder, rectum and genital organs; carries pelvic splanchnic fibres.",
    "images": []
   },
@@ -3691,7 +4029,10 @@
    "parent": "sensory_receptors",
    "etymology": "Georg Meissner, German anatomist (1829-1905)",
    "function": "Rapidly adapting; light touch and flutter in hairless skin.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "tactile corpuscle"
+   ]
   },
   {
    "id": "pacinian_corpuscle",
@@ -3699,7 +4040,10 @@
    "parent": "sensory_receptors",
    "etymology": "Filippo Pacini, Italian anatomist (1812-1883)",
    "function": "Rapidly adapting; deep pressure and high-frequency vibration; onion-like capsule.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "lamellar corpuscle"
+   ]
   },
   {
    "id": "merkel_disc",
@@ -3785,9 +4129,13 @@
    "id": "rods",
    "name": "Rod photoreceptors",
    "parent": "retina",
-   "etymology": "Latin virga 'rod'",
+   "etymology": "Old English rodd 'rod', from their shape",
    "function": "About 120 million; very light-sensitive, night vision without colour.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "rods",
+    "rod cells"
+   ]
   },
   {
    "id": "cones",
@@ -3795,7 +4143,11 @@
    "parent": "retina",
    "etymology": "Greek konos 'cone'",
    "function": "About 6 million; colour vision and acuity in bright light; densest in the fovea.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "cones",
+    "cone cells"
+   ]
   },
   {
    "id": "bipolar_cells",
@@ -3809,7 +4161,7 @@
    "id": "horizontal_cells",
    "name": "Horizontal cells",
    "parent": "retina",
-   "etymology": "Greek horizon",
+   "etymology": "Greek horizon 'limiting line'",
    "function": "Lateral inhibition between photoreceptors; sharpens contrast.",
    "images": []
   },
@@ -3835,7 +4187,10 @@
    "parent": "retina",
    "etymology": "Latin fovea 'pit'",
    "function": "Cone-packed pit in the macula giving the sharpest vision.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "yellow spot centre"
+   ]
   },
   {
    "id": "cochlea",
@@ -3851,7 +4206,10 @@
    "parent": "cochlea",
    "etymology": "Alfonso Corti, Italian anatomist (1822-1876)",
    "function": "Sensory epithelium on the basilar membrane that holds the hair cells.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "spiral organ"
+   ]
   },
   {
    "id": "inner_hair_cells",
@@ -3891,15 +4249,22 @@
    "parent": "vestibular_apparatus",
    "etymology": "Greek ous 'ear' + lithos 'stone'",
    "function": "Sense linear acceleration and head tilt; maculae with otoconia.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "utricle and saccule"
+   ]
   },
   {
    "id": "neuromuscular_junction",
    "name": "Neuromuscular junction",
    "parent": "pns",
-   "etymology": "Latin musculus + nervus",
+   "etymology": "Latin musculus 'little mouse' + nervus 'sinew, nerve'",
    "function": "Synapse between a motor neuron and a muscle fibre; acetylcholine acts on nicotinic receptors of the motor end plate.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "motor end plate",
+    "NMJ"
+   ]
   },
   {
    "id": "motor_unit",
@@ -3979,7 +4344,7 @@
    "from": "dorsal_horn",
    "to": "vpl",
    "name": "Spinothalamic tract (anterolateral system)",
-   "etymology": "Latin spina + Greek thalamos",
+   "etymology": "Latin spina 'thorn, spine' + Greek thalamos 'inner chamber'",
    "function": "Pain, temperature and crude touch cross in the anterior white commissure and ascend to the thalamus.",
    "images": []
   },
@@ -3988,7 +4353,7 @@
    "from": "vpl",
    "to": "postcentral_gyrus",
    "name": "Thalamocortical somatosensory radiation",
-   "etymology": "Greek thalamos + Latin cortex",
+   "etymology": "Greek thalamos 'inner chamber' + Latin cortex 'bark, rind'",
    "function": "Passes through the posterior limb of the internal capsule to the primary somatosensory cortex.",
    "images": []
   },
@@ -4006,7 +4371,7 @@
    "from": "clarkes_nucleus",
    "to": "anterior_lobe",
    "name": "Dorsal spinocerebellar tract",
-   "etymology": "Latin spina + cerebellum",
+   "etymology": "Latin spina 'thorn, spine' + cerebellum 'little brain'",
    "function": "Carries leg proprioception, uncrossed, to the cerebellum through the inferior peduncle.",
    "images": []
   },
@@ -4015,7 +4380,7 @@
    "from": "intermediate_zone",
    "to": "anterior_lobe",
    "name": "Ventral spinocerebellar tract",
-   "etymology": "Latin spina + cerebellum",
+   "etymology": "Latin spina 'thorn, spine' + cerebellum 'little brain'",
    "function": "Doubly crossed route that reports spinal motor activity to the cerebellum.",
    "images": []
   },
@@ -4042,7 +4407,7 @@
    "from": "principal_sensory_nucleus_v",
    "to": "vpm",
    "name": "Trigeminothalamic tract (touch)",
-   "etymology": "Latin trigeminus + Greek thalamos",
+   "etymology": "Latin trigeminus 'triplet' + Greek thalamos 'inner chamber'",
    "function": "Touch and pressure from the face run from the principal sensory nucleus, mostly crossing, to the VPM nucleus and on to the face area of the somatosensory cortex.",
    "images": []
   },
@@ -4051,7 +4416,7 @@
    "from": "spinal_trigeminal_nucleus",
    "to": "vpm",
    "name": "Trigeminothalamic tract (pain and temperature)",
-   "etymology": "Latin trigeminus + Greek thalamos",
+   "etymology": "Latin trigeminus 'triplet' + Greek thalamos 'inner chamber'",
    "function": "Crossed pathway for face pain and temperature to the thalamus.",
    "images": []
   },
@@ -4060,7 +4425,7 @@
    "from": "vpm",
    "to": "postcentral_gyrus",
    "name": "Thalamocortical radiation of the face",
-   "etymology": "Greek thalamos + Latin cortex",
+   "etymology": "Greek thalamos 'inner chamber' + Latin cortex 'bark, rind'",
    "function": "Relays face sensation to the lower part of the somatosensory cortex.",
    "images": []
   },
@@ -4087,7 +4452,7 @@
    "from": "periaqueductal_gray",
    "to": "nucleus_raphe_magnus",
    "name": "Descending pain modulation (PAG to raphe)",
-   "etymology": "Latin aquaeductus + Greek raphe",
+   "etymology": "Latin aquaeductus 'water channel' + Greek raphe 'seam'",
    "function": "Opioid-sensitive circuit that switches on descending pain inhibition.",
    "images": []
   },
@@ -4123,7 +4488,7 @@
    "from": "dorsal_root_ganglion",
    "to": "alpha_motor_neurons",
    "name": "Monosynaptic stretch reflex arc",
-   "etymology": "Greek monos 'single' + synapsis",
+   "etymology": "Greek monos 'single' + synapsis 'junction'",
    "function": "Ia afferents excite the alpha motor neuron of the same muscle (e.g. the knee jerk).",
    "images": []
   },
@@ -4141,7 +4506,7 @@
    "from": "gamma_motor_neurons",
    "to": "muscle_spindle",
    "name": "Fusimotor fibres",
-   "etymology": "Latin fusus 'spindle' + motor",
+   "etymology": "Latin fusus 'spindle' + motor 'mover'",
    "function": "Adjust the sensitivity of the muscle spindle.",
    "images": []
   },
@@ -4168,7 +4533,7 @@
    "from": "mesencephalic_nucleus_v",
    "to": "trigeminal_motor_nucleus",
    "name": "Jaw jerk reflex",
-   "etymology": "Greek mesos 'middle' + enkephalos",
+   "etymology": "Greek mesos 'middle' + enkephalos 'brain'",
    "function": "Monosynaptic stretch reflex of the masseter.",
    "images": []
   },
@@ -4186,7 +4551,7 @@
    "from": "supplementary_motor_area",
    "to": "precentral_gyrus",
    "name": "Premotor-to-motor projections",
-   "etymology": "Latin prae 'before' + motor",
+   "etymology": "Latin prae 'before' + motor 'mover'",
    "function": "Premotor areas pass prepared movement plans to the primary motor cortex.",
    "images": []
   },
@@ -4195,7 +4560,7 @@
    "from": "precentral_gyrus",
    "to": "ventral_horn",
    "name": "Lateral corticospinal tract (pyramidal tract)",
-   "etymology": "Latin cortex + spina",
+   "etymology": "Latin cortex 'bark, rind' + spina 'thorn, spine'",
    "function": "Crosses at the pyramidal decussation; drives voluntary movement of the opposite distal limbs.",
    "images": []
   },
@@ -4204,7 +4569,7 @@
    "from": "precentral_gyrus",
    "to": "ventral_horn",
    "name": "Anterior corticospinal tract",
-   "etymology": "Latin cortex + spina",
+   "etymology": "Latin cortex 'bark, rind' + spina 'thorn, spine'",
    "function": "Uncrossed until the segmental level; axial and proximal muscles.",
    "images": []
   },
@@ -4213,7 +4578,7 @@
    "from": "precentral_gyrus",
    "to": "facial_motor_nucleus",
    "name": "Corticobulbar fibres to the facial nucleus",
-   "etymology": "Latin cortex + bulbus",
+   "etymology": "Latin cortex 'bark, rind' + bulbus 'onion'",
    "function": "Lower face is supplied from the opposite cortex only; upper face from both sides.",
    "images": []
   },
@@ -4222,7 +4587,7 @@
    "from": "precentral_gyrus",
    "to": "hypoglossal_nucleus",
    "name": "Corticobulbar fibres to the hypoglossal nucleus",
-   "etymology": "Latin cortex + bulbus",
+   "etymology": "Latin cortex 'bark, rind' + bulbus 'onion'",
    "function": "Mainly crossed; the tongue pushes towards the side opposite a cortical lesion.",
    "images": []
   },
@@ -4231,7 +4596,7 @@
    "from": "precentral_gyrus",
    "to": "nucleus_ambiguus",
    "name": "Corticobulbar fibres to nucleus ambiguus",
-   "etymology": "Latin cortex + bulbus",
+   "etymology": "Latin cortex 'bark, rind' + bulbus 'onion'",
    "function": "Bilateral supply for swallowing and phonation.",
    "images": []
   },
@@ -4240,7 +4605,7 @@
    "from": "red_nucleus",
    "to": "ventral_horn",
    "name": "Rubrospinal tract",
-   "etymology": "Latin ruber 'red' + spina",
+   "etymology": "Latin ruber 'red' + spina 'thorn, spine'",
    "function": "Crossed; supports flexor tone of the upper limb.",
    "images": []
   },
@@ -4249,7 +4614,7 @@
    "from": "gigantocellular_nucleus",
    "to": "ventral_horn",
    "name": "Lateral reticulospinal tract",
-   "etymology": "Latin reticulum + spina",
+   "etymology": "Latin reticulum 'little net' + spina 'thorn, spine'",
    "function": "Inhibits extensor tone and modulates reflexes.",
    "images": []
   },
@@ -4258,7 +4623,7 @@
    "from": "pontine_reticular_nuclei",
    "to": "ventral_horn",
    "name": "Medial reticulospinal tract",
-   "etymology": "Latin reticulum + spina",
+   "etymology": "Latin reticulum 'little net' + spina 'thorn, spine'",
    "function": "Facilitates extensor tone for posture and locomotion.",
    "images": []
   },
@@ -4267,7 +4632,7 @@
    "from": "superior_colliculus",
    "to": "ventral_horn",
    "name": "Tectospinal tract",
-   "etymology": "Latin tectum + spina",
+   "etymology": "Latin tectum 'roof' + spina 'thorn, spine'",
    "function": "Crossed; turns head and neck towards visual stimuli (cervical levels).",
    "images": []
   },
@@ -4276,7 +4641,7 @@
    "from": "vestibular_nuclei",
    "to": "ventral_horn",
    "name": "Lateral vestibulospinal pathway",
-   "etymology": "Latin vestibulum + spina",
+   "etymology": "Latin vestibulum 'entrance court' + spina 'thorn, spine'",
    "function": "Ipsilateral extensor tone for posture and balance.",
    "images": []
   },
@@ -4285,7 +4650,7 @@
    "from": "hypothalamus",
    "to": "lateral_horn",
    "name": "Hypothalamospinal tract",
-   "etymology": "Greek hypo + thalamos + Latin spina",
+   "etymology": "Greek hypo 'under' + thalamos 'inner chamber' + Latin spina 'thorn, spine'",
    "function": "Descending autonomic pathway; also the first neuron of the sympathetic pupil pathway.",
    "images": []
   },
@@ -4294,7 +4659,7 @@
    "from": "paraventricular_nucleus",
    "to": "lateral_horn",
    "name": "Paraventriculospinal fibres",
-   "etymology": "Latin ventriculus + spina",
+   "etymology": "Latin ventriculus 'little belly' + spina 'thorn, spine'",
    "function": "Direct hypothalamic control of sympathetic preganglionic neurons.",
    "images": []
   },
@@ -4321,7 +4686,7 @@
    "from": "cerebral_cortex",
    "to": "pontine_nuclei",
    "name": "Corticopontine fibres",
-   "etymology": "Latin cortex + pons",
+   "etymology": "Latin cortex 'bark, rind' + pons 'bridge'",
    "function": "Descend in the crus cerebri to the pons.",
    "images": []
   },
@@ -4330,7 +4695,7 @@
    "from": "pontine_nuclei",
    "to": "cerebellar_hemispheres",
    "name": "Pontocerebellar fibres (mossy fibres)",
-   "etymology": "Latin pons + cerebellum",
+   "etymology": "Latin pons 'bridge' + cerebellum 'little brain'",
    "function": "Cross to the opposite cerebellar hemisphere through the middle peduncle.",
    "images": []
   },
@@ -4357,7 +4722,7 @@
    "from": "dentate_nucleus",
    "to": "vl",
    "name": "Dentatothalamic tract",
-   "etymology": "Latin dentatus + Greek thalamos",
+   "etymology": "Latin dentatus 'toothed' + Greek thalamos 'inner chamber'",
    "function": "Crosses in the superior peduncle; sends cerebellar output for movement planning to the thalamus.",
    "images": []
   },
@@ -4366,7 +4731,7 @@
    "from": "vl",
    "to": "precentral_gyrus",
    "name": "Thalamocortical motor projection",
-   "etymology": "Greek thalamos + Latin cortex",
+   "etymology": "Greek thalamos 'inner chamber' + Latin cortex 'bark, rind'",
    "function": "Relays cerebellar output to the primary motor cortex.",
    "images": []
   },
@@ -4384,7 +4749,7 @@
    "from": "fastigial_nucleus",
    "to": "vestibular_nuclei",
    "name": "Fastigiobulbar fibres",
-   "etymology": "Latin fastigium + bulbus",
+   "etymology": "Latin fastigium 'summit' + bulbus 'onion'",
    "function": "The fastigial nucleus, output of the vermis, projects to the vestibular nuclei and reticular formation and adjusts their spinal tracts for balance, posture and gait.",
    "images": []
   },
@@ -4393,7 +4758,7 @@
    "from": "flocculonodular_lobe",
    "to": "vestibular_nuclei",
    "name": "Flocculonodular projection to the vestibular nuclei",
-   "etymology": "Latin flocculus + nodulus",
+   "etymology": "Latin flocculus 'small tuft' + nodulus 'small knot'",
    "function": "Tunes the vestibulo-ocular reflex and balance.",
    "images": []
   },
@@ -4402,7 +4767,7 @@
    "from": "cerebral_cortex",
    "to": "striatum",
    "name": "Corticostriatal projection",
-   "etymology": "Latin cortex + striatus",
+   "etymology": "Latin cortex 'bark, rind' + striatus 'striped'",
    "function": "Excitatory (glutamate) input from nearly all cortical areas.",
    "images": []
   },
@@ -4447,7 +4812,7 @@
    "from": "gpi",
    "to": "va",
    "name": "Pallidothalamic tract",
-   "etymology": "Latin pallidus + Greek thalamos",
+   "etymology": "Latin pallidus 'pale' + Greek thalamos 'inner chamber'",
    "function": "Tonic GABAergic inhibition of the thalamus (lenticular fasciculus and ansa lenticularis).",
    "images": []
   },
@@ -4456,7 +4821,7 @@
    "from": "va",
    "to": "supplementary_motor_area",
    "name": "Basal ganglia thalamocortical motor loop",
-   "etymology": "Greek thalamos + Latin cortex",
+   "etymology": "Greek thalamos 'inner chamber' + Latin cortex 'bark, rind'",
    "function": "Returns basal ganglia output to premotor areas.",
    "images": []
   },
@@ -4465,7 +4830,7 @@
    "from": "snpc",
    "to": "striatum",
    "name": "Nigrostriatal pathway",
-   "etymology": "Latin substantia nigra + striatus",
+   "etymology": "Latin substantia nigra + striatus 'striped'",
    "function": "Dopamine excites the direct and inhibits the indirect pathway; lost in Parkinson's disease.",
    "images": []
   },
@@ -4474,7 +4839,7 @@
    "from": "striatum",
    "to": "snpr",
    "name": "Striatonigral fibres",
-   "etymology": "Latin striatus + niger 'black'",
+   "etymology": "Latin striatus 'striped' + niger 'black'",
    "function": "Feedback of the striatum to the substantia nigra.",
    "images": []
   },
@@ -4483,7 +4848,7 @@
    "from": "snpr",
    "to": "superior_colliculus",
    "name": "Nigrotectal pathway",
-   "etymology": "Latin niger + tectum",
+   "etymology": "Latin niger 'black' + tectum 'roof'",
    "function": "Basal ganglia control of saccadic eye movements.",
    "images": []
   },
@@ -4492,7 +4857,7 @@
    "from": "ventral_tegmental_area",
    "to": "nucleus_accumbens",
    "name": "Mesolimbic dopamine pathway",
-   "etymology": "Greek mesos 'middle' + Latin limbus",
+   "etymology": "Greek mesos 'middle' + Latin limbus 'edge'",
    "function": "Reward, motivation and reinforcement; implicated in addiction.",
    "images": []
   },
@@ -4501,7 +4866,7 @@
    "from": "ventral_tegmental_area",
    "to": "prefrontal_cortex",
    "name": "Mesocortical dopamine pathway",
-   "etymology": "Greek mesos + Latin cortex",
+   "etymology": "Greek mesos 'middle' + Latin cortex 'bark, rind'",
    "function": "Motivation and executive function; dysfunction implicated in schizophrenia.",
    "images": []
   },
@@ -4573,7 +4938,7 @@
    "from": "pedunculopontine_nucleus",
    "to": "thalamus",
    "name": "Cholinergic brainstem-to-thalamus projection",
-   "etymology": "Latin pedunculus + pons",
+   "etymology": "Latin pedunculus 'little foot' + pons 'bridge'",
    "function": "Cholinergic neurons of the pedunculopontine nucleus excite thalamic relay neurons; active in waking and REM sleep, they help produce the alert, desynchronised EEG.",
    "images": []
   },
@@ -4582,7 +4947,7 @@
    "from": "intralaminar_nuclei",
    "to": "cerebral_cortex",
    "name": "Intralaminar thalamocortical projection",
-   "etymology": "Latin intra + lamina",
+   "etymology": "Latin intra 'within' + lamina 'thin plate'",
    "function": "Diffuse arousal and attention signal to the cortex.",
    "images": []
   },
@@ -4591,7 +4956,7 @@
    "from": "thalamus",
    "to": "cerebral_cortex",
    "name": "Thalamocortical radiations",
-   "etymology": "Greek thalamos + Latin cortex",
+   "etymology": "Greek thalamos 'inner chamber' + Latin cortex 'bark, rind'",
    "function": "Project thalamic relay signals to the cortex.",
    "images": []
   },
@@ -4600,7 +4965,7 @@
    "from": "cerebral_cortex",
    "to": "thalamus",
    "name": "Corticothalamic projection",
-   "etymology": "Latin cortex + Greek thalamos",
+   "etymology": "Latin cortex 'bark, rind' + Greek thalamos 'inner chamber'",
    "function": "Layer VI feedback that regulates thalamic transmission.",
    "images": []
   },
@@ -4609,7 +4974,7 @@
    "from": "retinal_ganglion_cells",
    "to": "lgn",
    "name": "Retinogeniculate pathway",
-   "etymology": "Latin rete + geniculatus",
+   "etymology": "Latin rete 'net' + geniculatus 'bent like a knee'",
    "function": "Optic nerve, chiasm and optic tract carry vision to the lateral geniculate nucleus.",
    "images": []
   },
@@ -4636,7 +5001,7 @@
    "from": "retinal_ganglion_cells",
    "to": "superior_colliculus",
    "name": "Retinotectal pathway",
-   "etymology": "Latin rete + tectum",
+   "etymology": "Latin rete 'net' + tectum 'roof'",
    "function": "Some optic fibres bypass the lateral geniculate nucleus and end in the superior colliculus, which turns eyes and head reflexly toward sudden movement or light.",
    "images": []
   },
@@ -4645,7 +5010,7 @@
    "from": "retinal_ganglion_cells",
    "to": "pretectal_area",
    "name": "Retinopretectal pathway",
-   "etymology": "Latin rete + prae + tectum",
+   "etymology": "Latin rete 'net' + prae 'before' + tectum 'roof'",
    "function": "Afferent limb of the pupillary light reflex.",
    "images": []
   },
@@ -4654,7 +5019,7 @@
    "from": "pretectal_area",
    "to": "edinger_westphal_nucleus",
    "name": "Pretectal-Edinger-Westphal connection",
-   "etymology": "Latin prae + tectum",
+   "etymology": "Latin prae 'before' + tectum 'roof'",
    "function": "Bilateral connection that makes both pupils constrict to light in one eye.",
    "images": []
   },
@@ -4663,7 +5028,7 @@
    "from": "edinger_westphal_nucleus",
    "to": "ciliary_ganglion",
    "name": "Parasympathetic fibres of the oculomotor nerve",
-   "etymology": "Greek para + sympatheia",
+   "etymology": "Greek para 'beside' + sympatheia 'feeling with'",
    "function": "Efferent limb of the light reflex; constricts the pupil and accommodates the lens.",
    "images": []
   },
@@ -4672,7 +5037,7 @@
    "from": "retinal_ganglion_cells",
    "to": "suprachiasmatic_nucleus",
    "name": "Retinohypothalamic tract",
-   "etymology": "Latin rete + Greek hypo + thalamos",
+   "etymology": "Latin rete 'net' + Greek hypo 'under' + thalamos 'inner chamber'",
    "function": "Light signal that sets the circadian clock.",
    "images": []
   },
@@ -4690,7 +5055,7 @@
    "from": "superior_cervical_ganglion",
    "to": "pineal_gland",
    "name": "Sympathetic innervation of the pineal gland",
-   "etymology": "Greek sympatheia",
+   "etymology": "Greek sympatheia 'feeling with'",
    "function": "Noradrenaline at night drives melatonin synthesis.",
    "images": []
   },
@@ -4699,7 +5064,7 @@
    "from": "frontal_eye_field",
    "to": "superior_colliculus",
    "name": "Frontotectal pathway",
-   "etymology": "Latin frons + tectum",
+   "etymology": "Latin frons 'forehead' + tectum 'roof'",
    "function": "The frontal eye field drives the superior colliculus (and brainstem gaze centres) to make voluntary saccades, quick eye movements to a chosen target.",
    "images": []
   },
@@ -4708,7 +5073,7 @@
    "from": "abducens_nucleus",
    "to": "oculomotor_nucleus",
    "name": "Medial longitudinal fasciculus (conjugate gaze)",
-   "etymology": "Latin fasciculus",
+   "etymology": "Latin fasciculus 'small bundle'",
    "function": "Coordinates the two eyes during horizontal gaze.",
    "images": []
   },
@@ -4717,7 +5082,7 @@
    "from": "vestibular_nuclei",
    "to": "abducens_nucleus",
    "name": "Vestibulo-ocular reflex pathway",
-   "etymology": "Latin vestibulum + oculus",
+   "etymology": "Latin vestibulum 'entrance court' + oculus 'eye'",
    "function": "Moves the eyes opposite to head rotation to keep the image still.",
    "images": []
   },
@@ -4726,7 +5091,7 @@
    "from": "visual_area_v4",
    "to": "inferior_temporal_gyrus",
    "name": "Ventral visual stream ('what')",
-   "etymology": "Latin ventralis",
+   "etymology": "Latin ventralis 'of the belly side'",
    "function": "Colour and shape information from V4 flows to the inferior temporal cortex, where neurons respond to whole objects and faces; damage causes visual agnosia.",
    "images": []
   },
@@ -4735,7 +5100,7 @@
    "from": "visual_area_v5",
    "to": "superior_parietal_lobule",
    "name": "Dorsal visual stream ('where/how')",
-   "etymology": "Latin dorsalis",
+   "etymology": "Latin dorsalis 'of the back'",
    "function": "Motion and spatial processing for guiding movement.",
    "images": []
   },
@@ -4789,7 +5154,7 @@
    "from": "mgn",
    "to": "primary_auditory_cortex",
    "name": "Auditory radiation",
-   "etymology": "Latin radiatio",
+   "etymology": "Latin radiatio 'beaming out'",
    "function": "Passes through the sublenticular internal capsule to Heschl's gyrus.",
    "images": []
   },
@@ -4798,7 +5163,7 @@
    "from": "vestibular_ganglion",
    "to": "vestibular_nuclei",
    "name": "Vestibular nerve fibres",
-   "etymology": "Latin vestibulum",
+   "etymology": "Latin vestibulum 'entrance court'",
    "function": "Carry head position and motion into the brainstem.",
    "images": []
   },
@@ -4816,7 +5181,7 @@
    "from": "olfactory_bulb",
    "to": "piriform_cortex",
    "name": "Lateral olfactory tract",
-   "etymology": "Latin olfacere + tractus",
+   "etymology": "Latin olfacere 'to smell' + tractus 'drawing out'",
    "function": "Direct route to the primary olfactory cortex, without thalamic relay.",
    "images": []
   },
@@ -4834,7 +5199,7 @@
    "from": "mediodorsal_nucleus",
    "to": "orbitofrontal_cortex",
    "name": "Mediodorsal-orbitofrontal projection",
-   "etymology": "Latin medialis + dorsalis",
+   "etymology": "Latin medialis 'of the middle' + dorsalis 'of the back'",
    "function": "One route by which smell reaches awareness: relayed through the mediodorsal nucleus to the orbitofrontal cortex, odour joins taste as flavour and is judged pleasant or not.",
    "images": []
   },
@@ -4870,7 +5235,7 @@
    "from": "frontal_lobe",
    "to": "occipital_lobe",
    "name": "Inferior fronto-occipital fasciculus",
-   "etymology": "Latin frons + occiput",
+   "etymology": "Latin frons 'forehead' + occiput 'back of the head'",
    "function": "Long association bundle for visual and semantic processing.",
    "images": []
   },
@@ -4888,7 +5253,7 @@
    "from": "mediodorsal_nucleus",
    "to": "prefrontal_cortex",
    "name": "Mediodorsal-prefrontal projection",
-   "etymology": "Latin medialis + dorsalis",
+   "etymology": "Latin medialis 'of the middle' + dorsalis 'of the back'",
    "function": "Reciprocal loop between the mediodorsal nucleus and prefrontal cortex, also carrying amygdala input; it supports working memory, planning and emotional behaviour.",
    "images": []
   },
@@ -4906,7 +5271,7 @@
    "from": "mammillary_bodies",
    "to": "anterior_thalamic_nucleus",
    "name": "Mammillothalamic tract (of Vicq d'Azyr)",
-   "etymology": "Latin mamilla + Greek thalamos; Felix Vicq d'Azyr",
+   "etymology": "Latin mamilla 'nipple' + Greek thalamos 'inner chamber'; Felix Vicq d'Azyr",
    "function": "Second stage of the Papez circuit; lesions impair memory.",
    "images": []
   },
@@ -4960,7 +5325,7 @@
    "from": "ca1",
    "to": "subiculum",
    "name": "CA1-subiculum projection",
-   "etymology": "Latin subiculum",
+   "etymology": "Latin subiculum 'support, foundation'",
    "function": "Passes processed information to the main output structure.",
    "images": []
   },
@@ -4969,7 +5334,7 @@
    "from": "subiculum",
    "to": "entorhinal_cortex",
    "name": "Hippocampal return projection",
-   "etymology": "Latin subiculum",
+   "etymology": "Latin subiculum 'support, foundation'",
    "function": "Sends hippocampal output back to the cortex.",
    "images": []
   },
@@ -4978,7 +5343,7 @@
    "from": "habenula",
    "to": "interpeduncular_nucleus",
    "name": "Fasciculus retroflexus",
-   "etymology": "Latin fasciculus + retroflexus 'bent back'",
+   "etymology": "Latin fasciculus 'small bundle' + retroflexus 'bent back'",
    "function": "The habenula sends its output down the fasciculus retroflexus to the interpeduncular nucleus; this pathway signals aversion and is involved in nicotine withdrawal.",
    "images": []
   },
@@ -4987,7 +5352,7 @@
    "from": "septal_nuclei",
    "to": "habenula",
    "name": "Stria medullaris",
-   "etymology": "Latin stria 'furrow' + medulla",
+   "etymology": "Latin stria 'furrow' + medulla 'marrow'",
    "function": "Fibres from the septal nuclei and other forebrain areas run along the medial edge of the thalamus to the habenula, linking the limbic system to the midbrain.",
    "images": []
   },
@@ -4996,7 +5361,7 @@
    "from": "basolateral_amygdala",
    "to": "central_amygdala",
    "name": "Intra-amygdaloid projection",
-   "etymology": "Latin basis + lateralis",
+   "etymology": "Latin basis 'base' + lateralis 'at the side'",
    "function": "Passes learned threat associations to the output nucleus.",
    "images": []
   },
@@ -5005,7 +5370,7 @@
    "from": "central_amygdala",
    "to": "periaqueductal_gray",
    "name": "Amygdala-PAG fear output",
-   "etymology": "Latin aquaeductus",
+   "etymology": "Latin aquaeductus 'water channel'",
    "function": "Triggers freezing and defensive behaviour.",
    "images": []
   },
@@ -5014,7 +5379,7 @@
    "from": "amygdala",
    "to": "hypothalamus",
    "name": "Stria terminalis and ventral amygdalofugal pathway",
-   "etymology": "Latin stria + terminus",
+   "etymology": "Latin stria 'furrow' + terminus 'boundary'",
    "function": "Link emotion to autonomic and endocrine responses.",
    "images": []
   },
@@ -5023,7 +5388,7 @@
    "from": "basolateral_amygdala",
    "to": "orbitofrontal_cortex",
    "name": "Amygdalo-orbitofrontal projection",
-   "etymology": "Latin basis + orbita",
+   "etymology": "Latin basis 'base' + orbita 'track, eye socket'",
    "function": "Links emotional value with decision making.",
    "images": []
   },
@@ -5032,7 +5397,7 @@
    "from": "supraoptic_nucleus",
    "to": "posterior_pituitary",
    "name": "Supraopticohypophyseal tract",
-   "etymology": "Latin supra + opticus + Greek hypophysis",
+   "etymology": "Latin supra 'above' + opticus + Greek hypophysis 'growth underneath'",
    "function": "Carries vasopressin and oxytocin to the posterior pituitary.",
    "images": []
   },
@@ -5041,7 +5406,7 @@
    "from": "paraventricular_nucleus",
    "to": "posterior_pituitary",
    "name": "Paraventriculohypophyseal tract",
-   "etymology": "Latin para + ventriculus",
+   "etymology": "Greek para 'beside' + Latin ventriculus 'little belly'",
    "function": "Carries oxytocin and vasopressin to the posterior pituitary.",
    "images": []
   },
@@ -5050,7 +5415,7 @@
    "from": "paraventricular_nucleus",
    "to": "median_eminence",
    "name": "Parvocellular neurosecretory projection",
-   "etymology": "Latin parvus 'small' + cellula",
+   "etymology": "Latin parvus 'small' + cellula 'small room'",
    "function": "Releases CRH and TRH into the portal vessels.",
    "images": []
   },
@@ -5059,7 +5424,7 @@
    "from": "arcuate_nucleus",
    "to": "median_eminence",
    "name": "Tuberoinfundibular tract",
-   "etymology": "Latin tuber 'swelling' + infundibulum",
+   "etymology": "Latin tuber 'swelling' + infundibulum 'funnel'",
    "function": "Releases dopamine and GHRH; dopamine inhibits prolactin.",
    "images": []
   },
@@ -5068,7 +5433,7 @@
    "from": "median_eminence",
    "to": "anterior_pituitary",
    "name": "Hypophyseal portal system",
-   "etymology": "Greek hypophysis + Latin porta 'gate'",
+   "etymology": "Greek hypophysis 'growth underneath' + Latin porta 'gate'",
    "function": "Blood vessels carrying releasing hormones to the anterior pituitary.",
    "images": []
   },
@@ -5077,7 +5442,7 @@
    "from": "lateral_horn",
    "to": "sympathetic_trunk",
    "name": "Preganglionic sympathetic outflow",
-   "etymology": "Greek pre + ganglion",
+   "etymology": "Latin prae 'before' + Greek ganglion 'knot'",
    "function": "Cholinergic fibres leave through the ventral root and white rami (T1-L2).",
    "images": []
   },
@@ -5086,7 +5451,7 @@
    "from": "lateral_horn",
    "to": "greater_splanchnic_nerve",
    "name": "Preganglionic fibres to the greater splanchnic nerve",
-   "etymology": "Greek splanchna",
+   "etymology": "Greek splanchna 'viscera'",
    "function": "Pass through the trunk without synapsing (T5-T9).",
    "images": []
   },
@@ -5095,7 +5460,7 @@
    "from": "lateral_horn",
    "to": "lesser_splanchnic_nerve",
    "name": "Preganglionic fibres to the lesser splanchnic nerve",
-   "etymology": "Greek splanchna",
+   "etymology": "Greek splanchna 'viscera'",
    "function": "Preganglionic fibres from segments T10 and T11 pass through the sympathetic chain without synapsing and form the lesser splanchnic nerve.",
    "images": []
   },
@@ -5104,7 +5469,7 @@
    "from": "lateral_horn",
    "to": "least_splanchnic_nerve",
    "name": "Preganglionic fibres to the least splanchnic nerve",
-   "etymology": "Greek splanchna",
+   "etymology": "Greek splanchna 'viscera'",
    "function": "Preganglionic fibres from segment T12 pass through the sympathetic chain without synapsing and form the least splanchnic nerve to the renal plexus.",
    "images": []
   },
@@ -5113,7 +5478,7 @@
    "from": "lateral_horn",
    "to": "lumbar_splanchnic_nerves",
    "name": "Preganglionic fibres to the lumbar splanchnic nerves",
-   "etymology": "Greek splanchna",
+   "etymology": "Greek splanchna 'viscera'",
    "function": "Preganglionic fibres from L1 and L2 pass through the lumbar sympathetic chain without synapsing and leave it as the lumbar splanchnic nerves.",
    "images": []
   },
@@ -5131,7 +5496,7 @@
    "from": "lesser_splanchnic_nerve",
    "to": "superior_mesenteric_ganglion",
    "name": "Lesser splanchnic synapse",
-   "etymology": "Greek mesenterion",
+   "etymology": "Greek mesenterion 'middle of the intestine'",
    "function": "Synapse in the superior mesenteric ganglion; postganglionic fibres follow the superior mesenteric artery to the midgut (small intestine to proximal transverse colon).",
    "images": []
   },
@@ -5140,7 +5505,7 @@
    "from": "least_splanchnic_nerve",
    "to": "aorticorenal_ganglion",
    "name": "Least splanchnic synapse",
-   "etymology": "Latin aorta + ren",
+   "etymology": "Latin aorta 'great artery' + ren 'kidney'",
    "function": "Synapse in the aorticorenal ganglion; postganglionic fibres reach the kidney via the renal plexus, narrowing its vessels and raising renin release.",
    "images": []
   },
@@ -5149,7 +5514,7 @@
    "from": "lumbar_splanchnic_nerves",
    "to": "inferior_mesenteric_ganglion",
    "name": "Lumbar splanchnic synapse",
-   "etymology": "Greek mesenterion",
+   "etymology": "Greek mesenterion 'middle of the intestine'",
    "function": "Synapse in the inferior mesenteric ganglion and hypogastric plexus; postganglionic fibres supply the hindgut, bladder and genital organs (for example ejaculation).",
    "images": []
   },
@@ -5158,7 +5523,7 @@
    "from": "greater_splanchnic_nerve",
    "to": "adrenal_medulla",
    "name": "Splanchnic input to the adrenal medulla",
-   "etymology": "Greek splanchna",
+   "etymology": "Greek splanchna 'viscera'",
    "function": "Preganglionic fibres that stimulate adrenaline release directly.",
    "images": []
   },
@@ -5185,7 +5550,7 @@
    "from": "cn10",
    "to": "terminal_ganglia",
    "name": "Vagal preganglionic fibres",
-   "etymology": "Latin vagus",
+   "etymology": "Latin vagus 'wandering'",
    "function": "Cholinergic fibres to ganglia in the walls of thoracic and abdominal organs.",
    "images": []
   },
@@ -5194,7 +5559,7 @@
    "from": "nucleus_solitarius",
    "to": "dorsal_motor_nucleus_vagus",
    "name": "Baroreceptor reflex pathway",
-   "etymology": "Greek baros 'weight' + Latin recipere",
+   "etymology": "Greek baros 'weight' + Latin recipere 'to receive'",
    "function": "Rising blood pressure increases vagal outflow and lowers heart rate.",
    "images": []
   },
@@ -5221,7 +5586,7 @@
    "from": "carotid_body",
    "to": "carotid_sinus_nerve",
    "name": "Chemoreceptor afferent fibres",
-   "etymology": "Greek chemeia",
+   "etymology": "Greek chemeia 'chemistry'",
    "function": "Signal low oxygen and high carbon dioxide.",
    "images": []
   },
@@ -5230,7 +5595,7 @@
    "from": "carotid_sinus_nerve",
    "to": "nucleus_solitarius",
    "name": "Glossopharyngeal afferent input",
-   "etymology": "Greek glossa + pharynx",
+   "etymology": "Greek glossa 'tongue' + pharynx 'throat'",
    "function": "First central relay of the baroreceptor reflex.",
    "images": []
   },
@@ -5248,7 +5613,7 @@
    "from": "sacral_parasympathetic_nucleus",
    "to": "pelvic_splanchnic_nerves",
    "name": "Sacral parasympathetic outflow",
-   "etymology": "Latin sacer + Greek splanchna",
+   "etymology": "Latin sacer 'sacred' + Greek splanchna 'viscera'",
    "function": "Drives bladder contraction, defecation and erection.",
    "images": []
   },
@@ -5266,7 +5631,7 @@
    "from": "trochlear_nucleus",
    "to": "cn4",
    "name": "Efferent fibres of CN IV",
-   "etymology": "Latin efferre",
+   "etymology": "Latin efferre 'to carry out'",
    "function": "Cross and exit dorsally to the superior oblique.",
    "images": []
   },
@@ -5275,7 +5640,7 @@
    "from": "trigeminal_motor_nucleus",
    "to": "cn5_v3",
    "name": "Efferent fibres of the mandibular nerve",
-   "etymology": "Latin efferre",
+   "etymology": "Latin efferre 'to carry out'",
    "function": "Motor supply of the muscles of mastication.",
    "images": []
   },
@@ -5284,7 +5649,7 @@
    "from": "abducens_nucleus",
    "to": "cn6",
    "name": "Efferent fibres of CN VI",
-   "etymology": "Latin efferre",
+   "etymology": "Latin efferre 'to carry out'",
    "function": "Motor neurons in the pons send axons as the abducens nerve to the lateral rectus, which turns the eye outward; a lesion causes double vision looking to that side.",
    "images": []
   },
@@ -5293,7 +5658,7 @@
    "from": "facial_motor_nucleus",
    "to": "cn7",
    "name": "Efferent fibres of CN VII",
-   "etymology": "Latin efferre",
+   "etymology": "Latin efferre 'to carry out'",
    "function": "Motor supply of muscles of facial expression.",
    "images": []
   },
@@ -5302,7 +5667,7 @@
    "from": "superior_salivatory_nucleus",
    "to": "greater_petrosal_nerve",
    "name": "Parasympathetic fibres to lacrimal and nasal glands",
-   "etymology": "Greek para + sympatheia",
+   "etymology": "Greek para 'beside' + sympatheia 'feeling with'",
    "function": "Preganglionic fibres leave with the facial nerve as the greater petrosal nerve and synapse in the pterygopalatine ganglion, which drives the lacrimal and nasal glands.",
    "images": []
   },
@@ -5311,7 +5676,7 @@
    "from": "superior_salivatory_nucleus",
    "to": "chorda_tympani",
    "name": "Parasympathetic fibres to salivary glands",
-   "etymology": "Greek para + sympatheia",
+   "etymology": "Greek para 'beside' + sympatheia 'feeling with'",
    "function": "Preganglionic fibres run in the chorda tympani and lingual nerve to the submandibular ganglion, which drives the submandibular and sublingual salivary glands.",
    "images": []
   },
@@ -5320,7 +5685,7 @@
    "from": "inferior_salivatory_nucleus",
    "to": "tympanic_nerve",
    "name": "Parasympathetic fibres to the parotid gland",
-   "etymology": "Greek para + sympatheia",
+   "etymology": "Greek para 'beside' + sympatheia 'feeling with'",
    "function": "Parotid secretion via the lesser petrosal nerve and otic ganglion.",
    "images": []
   },
@@ -5329,7 +5694,7 @@
    "from": "hypoglossal_nucleus",
    "to": "cn12",
    "name": "Efferent fibres of CN XII",
-   "etymology": "Latin efferre",
+   "etymology": "Latin efferre 'to carry out'",
    "function": "Motor neurons in the medulla supply all tongue muscles except palatoglossus; after a nerve lesion the protruded tongue deviates toward the weak side.",
    "images": []
   },

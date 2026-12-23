@@ -2,7 +2,7 @@
 
 Claude Code liest diese Datei beim Start automatisch. Sie ist die **aktuelle Kurzfassung**. Gründe für Entscheidungen: `ENTSCHEIDUNGEN.md` (hier ergänzen). Lange Chronik: `docs/archiv/MASTERPLAN_*.md` — **nie ganz lesen, nur gezielt mit `grep`** (§ = Abschnittsnummer dort). Details: `learning-app/KONZEPT.md`, `learning-app/REVIEW.md`.
 
-Stand: 2026-12-11.
+Stand: 2026-12-23.
 
 ## 1. Mit wem du arbeitest
 
@@ -21,7 +21,7 @@ Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Rep
 
 ## 3. Lern-App: Aufbau (Kurzfassung)
 
-- **Eine einzige Datei `learning-app/index.html`** (Vanilla JS, kein Build, offline). Kein eingebauter Datensatz: JSON in `learning-app/datasets/`, Import über ☰. Was auf dem Handy liegt, gehört dem Nutzer (keine automatische Zusammenführung).
+- **Eine einzige Datei `learning-app/index.html`** (Vanilla JS, kein Build, offline). Kein eingebauter Datensatz: JSON in `learning-app/datasets/`, Import über ☰. Was auf dem Handy liegt, gehört dem Nutzer (Updates aus dem Katalog nur auf Knopfdruck; eigene Einträge bleiben, siehe `mergeUpdate`).
 - Speicher: IndexedDB (`wg_main`, `wg_images`), Fallback localStorage. PWA mit `sw.js`; **`stamp_sw.py` nach jeder Änderung an index.html/Manifest/Symbolen.**
 - Lernen: Today, einheitliche Lernsitzung, Spaced Repetition (Anki V2), Studienliste, Quiz/Karten/Practice, Bilder-Vorschläge.
 - **Stolperfallen (nicht vergessen):** Tests warten auf `html[data-ready]`; Tests klicken `#bCards`, `#bRand`, `#bSel`, `#bStar` und `[data-m=…]`, also Menüpunkte nie hinter einem Einklapp-Element verstecken; `FUZZ` ist in Tests abschaltbar; keine erfundenen Bild-URLs.
@@ -32,19 +32,19 @@ Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Rep
 - Knoten: `id, name, parent, etymology, function, images[], note`. Kanten: `id, from, to, name, etymology, function, images[], note`.
 - **„Enthält / Teil von“ gehört nur in `parent` (Baum), niemals in eine Kante.** Kanten sind echte Verbindungen (Bahnen, Flüsse) zwischen getrennten Strukturen. Datencheck der App und `build_dataset.py` melden Verstöße.
 - Verweise auf Strukturen außerhalb der geladenen Datei bleiben erhalten („not loaded“).
-- Offen: optionales `type` an Kanten, `synonyms` für die Suche. Brücke zur Wissensdatenbank: `parent` ↔ `part_of`.
+- Optional an Knoten: `synonyms` (Liste echter Zweitnamen; Suche und getippte Antworten). Offen: `type` an Kanten. Brücke zur Wissensdatenbank: `parent` ↔ `part_of`.
 
 ## 5. Datensätze
 
 **Human Nervous System** (488 Strukturen, 159 Verbindungen), **Human Cardiovascular System** (445/246), **Cell Biology** (337/101), **Human Skeletal System** (337/54; Verbindungen = Gelenke und Knochenbildungswege). Inhalte aus Fachwissen, **nicht gegen ein Lehrbuch geprüft**; von Holger gemeldete Fehler in den Textquellen korrigieren.
 
-- Quelle: `learning-app/datasets/<name>/*.txt` (eine Struktur pro Zeile `id | Name | Etymologie | Funktion`, Einrückung = Unterstruktur, `@ parent_id`, `edges.txt` mit `von > nach | Name | Etymologie | Funktion`).
+- Quelle: `learning-app/datasets/<name>/*.txt` (eine Struktur pro Zeile `id | Name | Etymologie | Funktion`, Einrückung = Unterstruktur, `@ parent_id`, `edges.txt` mit `von > nach | Name | Etymologie | Funktion`, `synonyms.txt` mit `id | Name; Name`).
 - `python3 learning-app/datasets/build_dataset.py [name]` prüft und schreibt die JSON (bricht bei Fehlern ab); danach `build_catalog.py` für `index.json`. Neuer Datensatz: Eintrag in `DATASETS`, Quellordner, Test nach dem Muster `test_cardiovascular.py`.
 
 ## 6. Befehle
 
 ```
-for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 24 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
+for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 25 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
 python3 learning-app/datasets/build_dataset.py
 python3 learning-app/datasets/build_catalog.py
 python3 learning-app/stamp_sw.py        # nach JEDER Änderung an index.html/Manifest/Symbolen

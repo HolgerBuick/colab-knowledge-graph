@@ -7,6 +7,7 @@ Text format (one structure per line, two spaces of indentation per level):
   @ parent_id            following unindented lines become children of parent_id ('@ -' = top level)
   id | Name | etymology | function
 Connections (edges.txt):  from_id > to_id | Name | etymology | function
+Other names (synonyms.txt, optional):  id | name; name
 Containment ("is part of") belongs in the tree, never in edges.
 """
 import json, re, sys
@@ -67,8 +68,24 @@ def parse_edges(ids,anc):
         edges.append({'id':f'e{len(edges)+1}','from':a,'to':b,'name':name,'etymology':ety,'function':fn,'images':[]})
     return edges,errs
 
+def parse_synonyms(nodes):
+    """synonyms.txt: other real names of a structure. The app searches them and accepts them as typed answers."""
+    errs=[];by={n['id']:n for n in nodes};f=SRC/'synonyms.txt'
+    if not f.exists(): return errs
+    for ln,raw in enumerate(f.read_text(encoding='utf-8').splitlines(),1):
+        if not raw.strip() or raw.lstrip().startswith('#'): continue
+        parts=[p.strip() for p in raw.split('|')]
+        if len(parts)!=2 or not parts[1]: errs.append(f'synonyms.txt:{ln} expected "id | name; name"'); continue
+        n=by.get(parts[0])
+        if not n: errs.append(f'synonyms.txt:{ln} unknown node {parts[0]}'); continue
+        if 'synonyms' in n: errs.append(f'synonyms.txt:{ln} {parts[0]} is listed twice'); continue
+        syn=[s.strip() for s in parts[1].split(';') if s.strip() and s.strip().lower()!=n['name'].lower()]
+        if syn: n['synonyms']=syn
+    return errs
+
 def run():
     nodes,errs=parse_tree()
+    errs+=parse_synonyms(nodes)
     ids={n['id'] for n in nodes}; par={n['id']:n['parent'] for n in nodes}
     for n in nodes:
         if n['parent'] and n['parent'] not in ids: errs.append(f"{n['id']}: unknown parent {n['parent']}")

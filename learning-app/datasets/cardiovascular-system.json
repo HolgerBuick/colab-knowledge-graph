@@ -11,13 +11,16 @@
    "parent": null,
    "etymology": "Greek kardia 'heart' + Latin vasculum 'small vessel'",
    "function": "Pumps and distributes blood to deliver oxygen and nutrients, remove carbon dioxide and wastes, carry hormones and heat, and support immune defence.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "circulatory system"
+   ]
   },
   {
    "id": "heart",
    "name": "Heart",
    "parent": "cardiovascular_system",
-   "etymology": "Old English heorte; Greek kardia",
+   "etymology": "Old English heorte 'heart'; Greek kardia 'heart'",
    "function": "Muscular double pump that drives blood through the pulmonary and systemic circuits.",
    "images": []
   },
@@ -27,13 +30,17 @@
    "parent": "cardiovascular_system",
    "etymology": "Latin vasculum 'small vessel'",
    "function": "Closed network of arteries, capillaries and veins that conducts, distributes and exchanges blood.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "vasculature",
+    "vessels"
+   ]
   },
   {
    "id": "blood",
    "name": "Blood",
    "parent": "cardiovascular_system",
-   "etymology": "Old English blod",
+   "etymology": "Old English blod 'blood'",
    "function": "Fluid connective tissue that carries gases, nutrients, hormones, wastes and heat, and contains the cells of haemostasis and defence.",
    "images": []
   },
@@ -67,7 +74,12 @@
    "parent": "cardiovascular_system",
    "etymology": "Greek elektron 'amber' + kardia 'heart' + graphein 'to write'",
    "function": "Recording of the heart's electrical activity from the body surface.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "ECG",
+    "EKG",
+    "electrocardiogram"
+   ]
   },
   {
    "id": "haemodynamics",
@@ -123,7 +135,10 @@
    "parent": "serous_pericardium",
    "etymology": "Latin viscera 'internal organs'",
    "function": "Inner serous layer directly on the heart surface; carries the coronary vessels and fat.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "visceral layer of the serous pericardium"
+   ]
   },
   {
    "id": "pericardial_cavity",
@@ -161,7 +176,7 @@
    "id": "heart_wall",
    "name": "Heart wall",
    "parent": "heart",
-   "etymology": "Old English weall",
+   "etymology": "Old English weall 'wall'",
    "function": "Three layers that form the walls of the four chambers.",
    "images": []
   },
@@ -169,7 +184,7 @@
    "id": "epicardium_layer",
    "name": "Epicardium",
    "parent": "heart_wall",
-   "etymology": "Greek epi 'upon' + kardia",
+   "etymology": "Greek epi 'upon' + kardia 'heart'",
    "function": "Outer layer; the visceral serous pericardium with fat and coronary vessels.",
    "images": []
   },
@@ -177,7 +192,7 @@
    "id": "myocardium",
    "name": "Myocardium",
    "parent": "heart_wall",
-   "etymology": "Greek mys 'muscle' + kardia",
+   "etymology": "Greek mys 'muscle' + kardia 'heart'",
    "function": "Thick middle layer of cardiac muscle that does the pumping work; thickest in the left ventricle.",
    "images": []
   },
@@ -185,7 +200,7 @@
    "id": "endocardium",
    "name": "Endocardium",
    "parent": "heart_wall",
-   "etymology": "Greek endon 'within' + kardia",
+   "etymology": "Greek endon 'within' + kardia 'heart'",
    "function": "Endothelium lining the chambers and covering the valves; continuous with the vessel intima.",
    "images": []
   },
@@ -217,7 +232,7 @@
    "id": "left_fibrous_trigone",
    "name": "Left fibrous trigone",
    "parent": "cardiac_skeleton",
-   "etymology": "Greek tri + gonia",
+   "etymology": "Greek tri 'three' + gonia 'angle'",
    "function": "Fibrous junction of the aortic and left AV rings.",
    "images": []
   },
@@ -227,7 +242,10 @@
    "parent": "heart",
    "etymology": "Latin atrium 'entrance hall'",
    "function": "Receives deoxygenated blood from the vena cavae and coronary sinus and passes it to the right ventricle.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "RA"
+   ]
   },
   {
    "id": "right_auricle",
@@ -235,7 +253,10 @@
    "parent": "right_atrium",
    "etymology": "Latin auricula 'little ear'",
    "function": "Ear-shaped pouch that enlarges atrial volume; lined with pectinate muscles.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "right atrial appendage"
+   ]
   },
   {
    "id": "sinus_venarum",
@@ -283,7 +304,10 @@
    "parent": "heart",
    "etymology": "Latin ventriculus 'little belly'",
    "function": "Pumps blood at low pressure through the lungs; crescent-shaped wall about 3 to 5 mm thick.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "RV"
+   ]
   },
   {
    "id": "trabeculae_carneae",
@@ -329,17 +353,23 @@
    "id": "left_atrium",
    "name": "Left atrium",
    "parent": "heart",
-   "etymology": "Latin atrium",
+   "etymology": "Latin atrium 'entrance hall'",
    "function": "Receives oxygenated blood from four pulmonary veins and passes it to the left ventricle; the most posterior chamber.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "LA"
+   ]
   },
   {
    "id": "left_auricle",
    "name": "Left auricle",
    "parent": "left_atrium",
-   "etymology": "Latin auricula",
+   "etymology": "Latin auricula 'little ear'",
    "function": "Long narrow pouch; a common site for thrombus formation in atrial fibrillation.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "left atrial appendage"
+   ]
   },
   {
    "id": "pulmonary_vein_ostia",
@@ -353,15 +383,18 @@
    "id": "left_ventricle",
    "name": "Left ventricle",
    "parent": "heart",
-   "etymology": "Latin ventriculus",
+   "etymology": "Latin ventriculus 'little belly'",
    "function": "Generates the high pressure needed for the systemic circulation; wall about 8 to 12 mm thick.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "LV"
+   ]
   },
   {
    "id": "papillary_muscles_lv",
    "name": "Papillary muscles of the left ventricle",
    "parent": "left_ventricle",
-   "etymology": "Latin papilla",
+   "etymology": "Latin papilla 'nipple'",
    "function": "Two large muscles (anterior and posterior) tensioning the mitral valve through chordae.",
    "images": []
   },
@@ -393,7 +426,7 @@
    "id": "interventricular_septum",
    "name": "Interventricular septum",
    "parent": "heart",
-   "etymology": "Latin septum",
+   "etymology": "Latin septum 'partition'",
    "function": "Wall between the ventricles, bulging into the right ventricle.",
    "images": []
   },
@@ -425,9 +458,12 @@
    "id": "atrioventricular_valves",
    "name": "Atrioventricular valves",
    "parent": "valves",
-   "etymology": "Latin atrium + ventriculus",
+   "etymology": "Latin atrium 'entrance hall' + ventriculus 'little belly'",
    "function": "Valves between atria and ventricles with chordae and papillary muscles.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "AV valves"
+   ]
   },
   {
    "id": "chordae_tendineae",
@@ -435,7 +471,11 @@
    "parent": "atrioventricular_valves",
    "etymology": "Latin chorda 'cord' + tendere 'to stretch'",
    "function": "Tendinous strings from papillary muscles to the cusp edges in both ventricles; they prevent valve eversion (prolapse) in systole.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "heart strings",
+    "tendinous cords"
+   ]
   },
   {
    "id": "tricuspid_valve",
@@ -443,7 +483,10 @@
    "parent": "atrioventricular_valves",
    "etymology": "Latin tri 'three' + cuspis 'point'",
    "function": "Right AV valve with three cusps; closes at the start of ventricular systole.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "right atrioventricular valve"
+   ]
   },
   {
    "id": "tv_anterior_cusp",
@@ -465,7 +508,7 @@
    "id": "tv_septal_cusp",
    "name": "Septal tricuspid cusp",
    "parent": "tricuspid_valve",
-   "etymology": "Latin septum",
+   "etymology": "Latin septum 'partition'",
    "function": "Cusp attached to the septum, close to the AV node.",
    "images": []
   },
@@ -475,13 +518,17 @@
    "parent": "atrioventricular_valves",
    "etymology": "Latin mitra 'bishop's hat'",
    "function": "Left AV valve with two cusps; closes against the highest ventricular pressure.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "bicuspid valve",
+    "left atrioventricular valve"
+   ]
   },
   {
    "id": "mv_anterior_leaflet",
    "name": "Anterior mitral leaflet",
    "parent": "mitral_valve",
-   "etymology": "Latin anterior",
+   "etymology": "Latin anterior 'before'",
    "function": "Larger, mobile leaflet continuous with the aortic valve wall.",
    "images": []
   },
@@ -489,7 +536,7 @@
    "id": "mv_posterior_leaflet",
    "name": "Posterior mitral leaflet",
    "parent": "mitral_valve",
-   "etymology": "Latin posterior",
+   "etymology": "Latin posterior 'behind'",
    "function": "Shorter leaflet attached along most of the annulus.",
    "images": []
   },
@@ -507,7 +554,10 @@
    "parent": "semilunar_valves",
    "etymology": "Latin pulmo 'lung'",
    "function": "Prevents backflow from the pulmonary trunk into the right ventricle in diastole.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "pulmonic valve"
+   ]
   },
   {
    "id": "aortic_valve",
@@ -547,7 +597,10 @@
    "parent": "semilunar_valves",
    "etymology": "Antonio Valsalva, Italian anatomist (1666-1723)",
    "function": "Pouches behind each aortic cusp; eddies here keep the cusps off the coronary openings.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "sinuses of Valsalva"
+   ]
   },
   {
    "id": "coronary_vessels",
@@ -555,7 +608,10 @@
    "parent": "heart",
    "etymology": "Latin corona 'crown'",
    "function": "Arteries and veins that nourish the heart wall itself.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "heart vessels"
+   ]
   },
   {
    "id": "left_coronary_artery",
@@ -563,7 +619,11 @@
    "parent": "coronary_vessels",
    "etymology": "Latin coronarius 'of a crown'",
    "function": "Arises from the left aortic sinus; supplies most of the left ventricle and septum.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "left main coronary artery",
+    "LCA"
+   ]
   },
   {
    "id": "lad_artery",
@@ -571,7 +631,11 @@
    "parent": "left_coronary_artery",
    "etymology": "Latin descendere 'to go down'",
    "function": "Runs in the anterior interventricular groove; supplies the anterior left ventricle, apex and most of the septum.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "LAD",
+    "anterior interventricular artery"
+   ]
   },
   {
    "id": "circumflex_artery",
@@ -579,7 +643,11 @@
    "parent": "left_coronary_artery",
    "etymology": "Latin circumflexus 'bent around'",
    "function": "Winds around the left AV groove; supplies the lateral and posterior left ventricle.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "LCX",
+    "circumflex artery"
+   ]
   },
   {
    "id": "obtuse_marginal_artery",
@@ -601,9 +669,12 @@
    "id": "right_coronary_artery",
    "name": "Right coronary artery",
    "parent": "coronary_vessels",
-   "etymology": "Latin dexter",
+   "etymology": "Latin dexter 'right'",
    "function": "Arises from the right aortic sinus; runs in the right AV groove.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "RCA"
+   ]
   },
   {
    "id": "acute_marginal_artery",
@@ -617,15 +688,19 @@
    "id": "posterior_descending_artery",
    "name": "Posterior descending artery",
    "parent": "right_coronary_artery",
-   "etymology": "Latin posterior",
+   "etymology": "Latin posterior 'behind'",
    "function": "Runs in the posterior interventricular groove; supplies the inferior septum and ventricle walls.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "PDA",
+    "posterior interventricular artery"
+   ]
   },
   {
    "id": "sa_nodal_artery",
    "name": "Sinoatrial nodal artery",
    "parent": "right_coronary_artery",
-   "etymology": "Latin sinus + atrium",
+   "etymology": "Latin sinus 'curve' + atrium 'entrance hall'",
    "function": "Supplies the sinoatrial node; arises from the right coronary artery in about 60 percent of people.",
    "images": []
   },
@@ -633,7 +708,7 @@
    "id": "av_nodal_artery",
    "name": "Atrioventricular nodal artery",
    "parent": "right_coronary_artery",
-   "etymology": "Latin atrium + ventriculus",
+   "etymology": "Latin atrium 'entrance hall' + ventriculus 'little belly'",
    "function": "Supplies the AV node, usually from the posterior descending artery.",
    "images": []
   },
@@ -665,7 +740,7 @@
    "id": "anterior_cardiac_veins",
    "name": "Anterior cardiac veins",
    "parent": "coronary_vessels",
-   "etymology": "Latin anterior",
+   "etymology": "Latin anterior 'before'",
    "function": "Small veins that drain the right ventricle directly into the right atrium.",
    "images": []
   },
@@ -673,7 +748,7 @@
    "id": "coronary_sinus",
    "name": "Coronary sinus",
    "parent": "coronary_vessels",
-   "etymology": "Latin corona",
+   "etymology": "Latin corona 'crown'",
    "function": "Large venous channel in the posterior AV groove that collects about 60 percent of cardiac venous blood.",
    "images": []
   },
@@ -691,15 +766,23 @@
    "parent": "heart",
    "etymology": "Latin conducere 'to lead together'",
    "function": "Specialised muscle cells that start and spread the heartbeat.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "electrical system of the heart"
+   ]
   },
   {
    "id": "sa_node",
    "name": "Sinoatrial (SA) node",
    "parent": "conduction_system",
-   "etymology": "Latin sinus 'curve' + atrium",
+   "etymology": "Latin sinus 'curve' + atrium 'entrance hall'",
    "function": "The natural pacemaker at the top of the crista terminalis; fires 60 to 100 times per minute.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "sinus node",
+    "sinuatrial node",
+    "pacemaker"
+   ]
   },
   {
    "id": "bachmann_bundle",
@@ -721,9 +804,12 @@
    "id": "av_node",
    "name": "Atrioventricular (AV) node",
    "parent": "conduction_system",
-   "etymology": "Latin atrium + ventriculus",
+   "etymology": "Latin atrium 'entrance hall' + ventriculus 'little belly'",
    "function": "Delays conduction by about 0.1 s so the ventricles fill before they contract; backup pacemaker (40 to 60 per minute).",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "atrioventricular node"
+   ]
   },
   {
    "id": "av_bundle",
@@ -731,13 +817,17 @@
    "parent": "conduction_system",
    "etymology": "Wilhelm His Jr, Swiss cardiologist (1863-1934)",
    "function": "Only electrical link between atria and ventricles; passes through the fibrous skeleton.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "His bundle",
+    "bundle of His"
+   ]
   },
   {
    "id": "right_bundle_branch",
    "name": "Right bundle branch",
    "parent": "av_bundle",
-   "etymology": "Latin dexter",
+   "etymology": "Latin dexter 'right'",
    "function": "Slender branch down the right side of the septum to the right ventricle.",
    "images": []
   },
@@ -745,7 +835,7 @@
    "id": "left_bundle_branch",
    "name": "Left bundle branch",
    "parent": "av_bundle",
-   "etymology": "Latin sinister",
+   "etymology": "Latin sinister 'left'",
    "function": "Broad branch that fans out over the left septum and left ventricle.",
    "images": []
   },
@@ -761,7 +851,7 @@
    "id": "left_posterior_fascicle",
    "name": "Left posterior fascicle",
    "parent": "left_bundle_branch",
-   "etymology": "Latin posterior",
+   "etymology": "Latin posterior 'behind'",
    "function": "Supplies the posterior and inferior left ventricle.",
    "images": []
   },
@@ -771,13 +861,16 @@
    "parent": "conduction_system",
    "etymology": "Jan Evangelista Purkyně, Czech anatomist (1787-1869)",
    "function": "Large fast-conducting cells that spread excitation through the ventricular muscle, apex first.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "subendocardial branches"
+   ]
   },
   {
    "id": "cardiac_cells",
    "name": "Cardiac cell types",
    "parent": "cardiac_physiology",
-   "etymology": "Greek kardia + Latin cellula 'small room'",
+   "etymology": "Greek kardia 'heart' + Latin cellula 'small room'",
    "function": "Specialised muscle cells with different electrical and mechanical roles.",
    "images": []
   },
@@ -787,7 +880,11 @@
    "parent": "cardiac_cells",
    "etymology": "Greek mys 'muscle' + kytos 'cell'",
    "function": "Striated, branched, usually single-nucleus cell that contracts to pump blood; depends on aerobic metabolism.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "heart muscle cell",
+    "cardiac muscle cell"
+   ]
   },
   {
    "id": "pacemaker_cell",
@@ -803,7 +900,10 @@
    "parent": "cardiac_cells",
    "etymology": "Latin intercalare 'to insert'",
    "function": "Cell-to-cell junction joining myocytes end to end; holds gap junctions and desmosomes.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "intercalated disk"
+   ]
   },
   {
    "id": "gap_junction",
@@ -825,7 +925,7 @@
    "id": "cardiac_sarcoplasmic_reticulum",
    "name": "Sarcoplasmic reticulum",
    "parent": "cardiac_cells",
-   "etymology": "Greek sarx 'flesh' + plasma + Latin reticulum 'little net'",
+   "etymology": "Greek sarx 'flesh' + plasma 'something moulded' + Latin reticulum 'little net'",
    "function": "Calcium store; releases calcium through ryanodine receptors during excitation.",
    "images": []
   },
@@ -833,7 +933,7 @@
    "id": "cardiac_sarcomere",
    "name": "Cardiac sarcomere",
    "parent": "cardiac_cells",
-   "etymology": "Greek sarx + meros 'part'",
+   "etymology": "Greek sarx 'flesh' + meros 'part'",
    "function": "Contractile unit of actin and myosin between two Z-discs.",
    "images": []
   },
@@ -849,7 +949,7 @@
    "id": "pacemaker_potential",
    "name": "Pacemaker potential",
    "parent": "membrane_potentials",
-   "etymology": "Latin potentia",
+   "etymology": "Latin potentia 'power'",
    "function": "Slow diastolic depolarisation (phase 4) in nodal cells that brings the membrane to threshold.",
    "images": []
   },
@@ -881,7 +981,7 @@
    "id": "ventricular_action_potential",
    "name": "Ventricular action potential",
    "parent": "membrane_potentials",
-   "etymology": "Latin ventriculus",
+   "etymology": "Latin ventriculus 'little belly'",
    "function": "Long plateau potential (about 250 to 300 ms) that gives the sustained contraction.",
    "images": []
   },
@@ -897,7 +997,7 @@
    "id": "phase_1",
    "name": "Phase 1: early repolarisation",
    "parent": "ventricular_action_potential",
-   "etymology": "Greek phasis",
+   "etymology": "Greek phasis 'appearance'",
    "function": "Na+ channels inactivate and transient K+ outward current produces a small notch.",
    "images": []
   },
@@ -921,7 +1021,7 @@
    "id": "phase_4",
    "name": "Phase 4: resting potential",
    "parent": "ventricular_action_potential",
-   "etymology": "Latin potentia",
+   "etymology": "Latin potentia 'power'",
    "function": "About -90 mV held by the inward rectifier K+ current; Na+/K+ ATPase restores ion gradients.",
    "images": []
   },
@@ -945,7 +1045,7 @@
    "id": "relative_refractory",
    "name": "Relative refractory period",
    "parent": "refractory_periods",
-   "etymology": "Latin relativus",
+   "etymology": "Latin relativus 'referring to something'",
    "function": "Only a stronger-than-normal stimulus can start an action potential.",
    "images": []
   },
@@ -1009,7 +1109,7 @@
    "id": "phospholamban",
    "name": "Phospholamban",
    "parent": "excitation_contraction",
-   "etymology": "Greek phos 'light' + lambanein 'to take'",
+   "etymology": "phospho- (phosphate) + Greek lambanein 'to take'",
    "function": "Brake on SERCA; phosphorylation by beta-adrenergic signalling releases the brake and speeds relaxation.",
    "images": []
   },
@@ -1017,7 +1117,7 @@
    "id": "pump_function",
    "name": "Pump function",
    "parent": "cardiac_physiology",
-   "etymology": "Middle English pumpe",
+   "etymology": "Middle English pumpe 'pump'",
    "function": "Quantities that describe how much blood the heart moves.",
    "images": []
   },
@@ -1027,7 +1127,10 @@
    "parent": "pump_function",
    "etymology": "Latin rata 'fixed amount'",
    "function": "Number of heartbeats per minute; resting adult rate is 60 to 100, set mainly by the sinoatrial node and modulated by sympathetic and vagal input.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "pulse rate"
+   ]
   },
   {
    "id": "stroke_volume",
@@ -1043,7 +1146,10 @@
    "parent": "pump_function",
    "etymology": "Greek diastole 'expansion'",
    "function": "Volume in the ventricle at the end of filling; about 120 mL.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "EDV"
+   ]
   },
   {
    "id": "end_systolic_volume",
@@ -1051,7 +1157,10 @@
    "parent": "pump_function",
    "etymology": "Greek systole 'contraction'",
    "function": "Blood volume remaining in a ventricle after ejection, about 50 mL; stroke volume is end-diastolic volume minus end-systolic volume.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "ESV"
+   ]
   },
   {
    "id": "ejection_fraction",
@@ -1059,7 +1168,10 @@
    "parent": "pump_function",
    "etymology": "Latin eicere 'to throw out'",
    "function": "Stroke volume divided by end-diastolic volume; normally 55 to 70 percent.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "EF"
+   ]
   },
   {
    "id": "cardiac_output",
@@ -1067,7 +1179,11 @@
    "parent": "pump_function",
    "etymology": "English out + put",
    "function": "Heart rate times stroke volume; about 5 L/min at rest, over 20 L/min in athletes at peak.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "CO",
+    "heart minute volume"
+   ]
   },
   {
    "id": "cardiac_index",
@@ -1105,7 +1221,7 @@
    "id": "contractility",
    "name": "Contractility",
    "parent": "pump_function",
-   "etymology": "Latin contrahere",
+   "etymology": "Latin contrahere 'to draw together'",
    "function": "Intrinsic strength of contraction at a given preload; raised by sympathetic stimulation.",
    "images": []
   },
@@ -1115,7 +1231,11 @@
    "parent": "pump_function",
    "etymology": "Otto Frank, Ernest Starling",
    "function": "More filling stretches the sarcomeres and gives a stronger beat, matching the outputs of both ventricles.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "Starling's law of the heart",
+    "Frank-Starling mechanism"
+   ]
   },
   {
    "id": "ventricular_pressure_volume_loop",
@@ -1137,7 +1257,7 @@
    "id": "atrial_systole",
    "name": "Atrial systole",
    "parent": "cardiac_cycle",
-   "etymology": "Greek systole",
+   "etymology": "Greek systole 'contraction'",
    "function": "Atria contract and add the last 10 to 20 percent of ventricular filling.",
    "images": []
   },
@@ -1153,7 +1273,7 @@
    "id": "rapid_ejection",
    "name": "Rapid ejection",
    "parent": "cardiac_cycle",
-   "etymology": "Latin eicere",
+   "etymology": "Latin eicere 'to throw out'",
    "function": "Semilunar valves open; most of the stroke volume leaves the ventricle.",
    "images": []
   },
@@ -1177,7 +1297,7 @@
    "id": "rapid_filling",
    "name": "Rapid filling",
    "parent": "cardiac_cycle",
-   "etymology": "Old English fyllan",
+   "etymology": "Old English fyllan 'to fill'",
    "function": "AV valves open and blood flows from atrium to ventricle by a pressure gradient.",
    "images": []
   },
@@ -1194,7 +1314,7 @@
    "name": "Dicrotic notch (incisura)",
    "parent": "cardiac_cycle",
    "etymology": "Greek dis 'twice' + krotos 'beat'",
-   "function": "Brief rise in aortic pressure after valve closure.",
+   "function": "Small dip in the falling aortic pressure curve at the moment the aortic valve closes, followed by a brief rise (dicrotic wave).",
    "images": []
   },
   {
@@ -1209,23 +1329,31 @@
    "id": "s1",
    "name": "First heart sound (S1)",
    "parent": "heart_sounds",
-   "etymology": "Latin primus",
+   "etymology": "Latin primus 'first'",
    "function": "'Lub'; closure of the mitral and tricuspid valves at the start of systole.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "S1",
+    "lub"
+   ]
   },
   {
    "id": "s2",
    "name": "Second heart sound (S2)",
    "parent": "heart_sounds",
-   "etymology": "Latin secundus",
+   "etymology": "Latin secundus 'second'",
    "function": "'Dub'; closure of the aortic and pulmonary valves at the start of diastole; splits on inspiration.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "S2",
+    "dub"
+   ]
   },
   {
    "id": "s3",
    "name": "Third heart sound (S3)",
    "parent": "heart_sounds",
-   "etymology": "Latin tertius",
+   "etymology": "Latin tertius 'third'",
    "function": "Low sound during rapid filling; normal in young people, a sign of volume overload when pathological.",
    "images": []
   },
@@ -1233,7 +1361,7 @@
    "id": "s4",
    "name": "Fourth heart sound (S4)",
    "parent": "heart_sounds",
-   "etymology": "Latin quartus",
+   "etymology": "Latin quartus 'fourth'",
    "function": "Sound of atrial contraction into a stiff ventricle.",
    "images": []
   },
@@ -1363,7 +1491,10 @@
    "parent": "vessel_wall",
    "etymology": "Latin tunica 'coat' + intimus 'innermost'",
    "function": "Innermost layer: endothelium on a basement membrane with a thin subendothelial layer.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "intima"
+   ]
   },
   {
    "id": "endothelium",
@@ -1387,13 +1518,16 @@
    "parent": "vessel_wall",
    "etymology": "Latin medius 'middle'",
    "function": "Smooth muscle and elastic fibres; sets vessel diameter and strength; thickest in arteries.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "media"
+   ]
   },
   {
    "id": "vascular_smooth_muscle",
    "name": "Vascular smooth muscle",
    "parent": "tunica_media",
-   "etymology": "Latin musculus",
+   "etymology": "Latin musculus 'little mouse'",
    "function": "Cells whose contraction narrows the vessel and raises resistance.",
    "images": []
   },
@@ -1401,7 +1535,7 @@
    "id": "external_elastic_lamina",
    "name": "External elastic lamina",
    "parent": "tunica_media",
-   "etymology": "Greek elastos",
+   "etymology": "Greek elastos 'beaten ductile'",
    "function": "Elastic layer separating media from adventitia, prominent in muscular arteries.",
    "images": []
   },
@@ -1411,7 +1545,11 @@
    "parent": "vessel_wall",
    "etymology": "Latin adventicius 'coming from abroad'",
    "function": "Outer connective tissue coat that anchors the vessel and carries the vasa vasorum and nerves.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "adventitia",
+    "tunica externa"
+   ]
   },
   {
    "id": "vasa_vasorum",
@@ -1433,7 +1571,7 @@
    "id": "vessel_types",
    "name": "Vessel types by function",
    "parent": "vascular_tree",
-   "etymology": "Latin typus",
+   "etymology": "Latin typus 'impression'",
    "function": "Classes that differ in wall structure and role.",
    "images": []
   },
@@ -1449,7 +1587,7 @@
    "id": "muscular_arteries",
    "name": "Muscular arteries",
    "parent": "vessel_types",
-   "etymology": "Latin musculus",
+   "etymology": "Latin musculus 'little mouse'",
    "function": "Distributing arteries with thick smooth muscle media; regulate regional blood flow.",
    "images": []
   },
@@ -1489,7 +1627,7 @@
    "id": "continuous_capillaries",
    "name": "Continuous capillaries",
    "parent": "capillaries",
-   "etymology": "Latin continuus",
+   "etymology": "Latin continuus 'unbroken'",
    "function": "Tight, complete endothelium (muscle, skin, brain); the brain type forms the blood-brain barrier.",
    "images": []
   },
@@ -1529,7 +1667,7 @@
    "id": "venous_valves",
    "name": "Venous valves",
    "parent": "vessel_types",
-   "etymology": "Latin valva",
+   "etymology": "Latin valva 'leaf of a door'",
    "function": "Paired endothelial flaps that prevent backflow in limb veins.",
    "images": []
   },
@@ -1561,7 +1699,7 @@
    "id": "coronary_circulation",
    "name": "Coronary circulation",
    "parent": "circulation_routes",
-   "etymology": "Latin corona",
+   "etymology": "Latin corona 'crown'",
    "function": "The heart's own blood supply; flows mainly in diastole and receives 4 to 5 percent of cardiac output.",
    "images": []
   },
@@ -1587,7 +1725,10 @@
    "parent": "circulation_routes",
    "etymology": "Greek splanchna 'viscera'",
    "function": "Blood supply to the digestive organs, about 25 percent of cardiac output after a meal.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "gut circulation"
+   ]
   },
   {
    "id": "hepatic_portal_circulation",
@@ -1595,7 +1736,10 @@
    "parent": "circulation_routes",
    "etymology": "Greek hepar 'liver'",
    "function": "Carries absorbed nutrients from the gut to the liver before they reach the general circulation.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "portal circulation"
+   ]
   },
   {
    "id": "renal_circulation",
@@ -1617,7 +1761,7 @@
    "id": "skeletal_muscle_circulation",
    "name": "Skeletal muscle circulation",
    "parent": "circulation_routes",
-   "etymology": "Greek skeletos",
+   "etymology": "Greek skeletos 'dried up'",
    "function": "Flow rises more than tenfold in exercise through local metabolic vasodilation.",
    "images": []
   },
@@ -1641,7 +1785,7 @@
    "id": "umbilical_arteries",
    "name": "Umbilical arteries",
    "parent": "fetal_circulation",
-   "etymology": "Latin umbilicus",
+   "etymology": "Latin umbilicus 'navel'",
    "function": "Two arteries returning deoxygenated blood from the fetus to the placenta.",
    "images": []
   },
@@ -1665,7 +1809,7 @@
    "id": "ductus_arteriosus",
    "name": "Ductus arteriosus",
    "parent": "fetal_circulation",
-   "etymology": "Latin ductus + arteriosus",
+   "etymology": "Latin ductus 'duct' + arteriosus 'of an artery'",
    "function": "Shunts blood from the pulmonary trunk to the aorta; becomes the ligamentum arteriosum.",
    "images": []
   },
@@ -1673,7 +1817,7 @@
    "id": "arterial_tree",
    "name": "Arteries",
    "parent": "vascular_tree",
-   "etymology": "Latin arteria",
+   "etymology": "Latin arteria 'windpipe, artery'",
    "function": "Vessels that carry blood away from the heart under pressure.",
    "images": []
   },
@@ -1689,7 +1833,7 @@
    "id": "right_pulmonary_artery",
    "name": "Right pulmonary artery",
    "parent": "pulmonary_trunk",
-   "etymology": "Latin dexter",
+   "etymology": "Latin dexter 'right'",
    "function": "Passes behind the ascending aorta and superior vena cava to the right lung.",
    "images": []
   },
@@ -1697,7 +1841,7 @@
    "id": "left_pulmonary_artery",
    "name": "Left pulmonary artery",
    "parent": "pulmonary_trunk",
-   "etymology": "Latin sinister",
+   "etymology": "Latin sinister 'left'",
    "function": "Arches over the left main bronchus to the left lung.",
    "images": []
   },
@@ -1707,13 +1851,16 @@
    "parent": "arterial_tree",
    "etymology": "Greek aorte 'that which is hung'",
    "function": "Largest artery; distributes oxygenated blood from the left ventricle to the body.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "main artery"
+   ]
   },
   {
    "id": "ascending_aorta",
    "name": "Ascending aorta",
    "parent": "aorta",
-   "etymology": "Latin ascendere",
+   "etymology": "Latin ascendere 'to climb'",
    "function": "About 5 cm; gives rise to the coronary arteries.",
    "images": []
   },
@@ -1723,7 +1870,10 @@
    "parent": "aorta",
    "etymology": "Latin arcus 'bow'",
    "function": "Curved part that gives off the head and arm vessels; baroreceptors lie here.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "arch of the aorta"
+   ]
   },
   {
    "id": "brachiocephalic_trunk",
@@ -1731,7 +1881,11 @@
    "parent": "aortic_arch",
    "etymology": "Greek brachion 'arm' + kephale 'head'",
    "function": "First branch; divides into the right subclavian and right common carotid arteries.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "innominate artery",
+    "brachiocephalic artery"
+   ]
   },
   {
    "id": "left_common_carotid",
@@ -1761,7 +1915,7 @@
    "id": "abdominal_aorta",
    "name": "Abdominal aorta",
    "parent": "aorta",
-   "etymology": "Latin abdomen",
+   "etymology": "Latin abdomen 'belly'",
    "function": "Passes through the diaphragm at T12 and ends at L4 by dividing into the common iliac arteries.",
    "images": []
   },
@@ -1777,7 +1931,7 @@
    "id": "right_common_carotid",
    "name": "Right common carotid artery",
    "parent": "carotid_system",
-   "etymology": "Greek karos",
+   "etymology": "Greek karos 'heavy sleep'",
    "function": "Artery to the right side of the head and neck; arises from the brachiocephalic trunk and divides into internal and external carotid arteries.",
    "images": []
   },
@@ -1785,7 +1939,7 @@
    "id": "carotid_sinus",
    "name": "Carotid sinus",
    "parent": "carotid_system",
-   "etymology": "Latin sinus",
+   "etymology": "Latin sinus 'curve'",
    "function": "Swelling at the carotid bifurcation that houses baroreceptors.",
    "images": []
   },
@@ -1817,7 +1971,7 @@
    "id": "vertebral_artery",
    "name": "Vertebral artery",
    "parent": "vertebrobasilar_system",
-   "etymology": "Latin vertebra",
+   "etymology": "Latin vertebra 'joint'",
    "function": "Branch of the subclavian artery that ascends through the cervical transverse foramina.",
    "images": []
   },
@@ -1835,13 +1989,16 @@
    "parent": "arterial_tree",
    "etymology": "Thomas Willis, English physician (1621-1675)",
    "function": "Anastomotic ring at the base of the brain that gives collateral flow between carotid and vertebrobasilar supply.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "cerebral arterial circle"
+   ]
   },
   {
    "id": "anterior_cerebral",
    "name": "Anterior cerebral artery",
    "parent": "circle_of_willis",
-   "etymology": "Latin cerebrum",
+   "etymology": "Latin cerebrum 'brain'",
    "function": "Supplies the medial frontal and parietal lobes.",
    "images": []
   },
@@ -1849,7 +2006,7 @@
    "id": "middle_cerebral",
    "name": "Middle cerebral artery",
    "parent": "circle_of_willis",
-   "etymology": "Latin medius",
+   "etymology": "Latin medius 'middle'",
    "function": "Largest branch of the internal carotid; supplies the lateral cerebral hemisphere.",
    "images": []
   },
@@ -1857,7 +2014,7 @@
    "id": "posterior_cerebral",
    "name": "Posterior cerebral artery",
    "parent": "circle_of_willis",
-   "etymology": "Latin posterior",
+   "etymology": "Latin posterior 'behind'",
    "function": "Terminal branches of the basilar artery; supply the occipital lobe and inferior temporal lobe.",
    "images": []
   },
@@ -1873,7 +2030,7 @@
    "id": "posterior_communicating",
    "name": "Posterior communicating artery",
    "parent": "circle_of_willis",
-   "etymology": "Latin communicare",
+   "etymology": "Latin communicare 'to share'",
    "function": "Links the internal carotid and posterior cerebral arteries.",
    "images": []
   },
@@ -1889,7 +2046,7 @@
    "id": "right_subclavian_artery",
    "name": "Right subclavian artery",
    "parent": "upper_limb_arteries",
-   "etymology": "Latin sub + clavis",
+   "etymology": "Latin sub 'under' + clavis 'key'",
    "function": "Artery to the right arm; arises from the brachiocephalic trunk and gives off the vertebral artery that supplies the brain.",
    "images": []
   },
@@ -1937,7 +2094,7 @@
    "id": "thoracic_arteries",
    "name": "Thoracic branches",
    "parent": "arterial_tree",
-   "etymology": "Greek thorax",
+   "etymology": "Greek thorax 'chest'",
    "function": "Branches of the thoracic aorta and subclavian arteries.",
    "images": []
   },
@@ -1945,7 +2102,7 @@
    "id": "intercostal_arteries",
    "name": "Posterior intercostal arteries",
    "parent": "thoracic_arteries",
-   "etymology": "Latin inter + costa 'rib'",
+   "etymology": "Latin inter 'between' + costa 'rib'",
    "function": "Pairs of arteries from the thoracic aorta that supply the chest wall; each runs beneath a rib together with a vein and a nerve.",
    "images": []
   },
@@ -1953,7 +2110,7 @@
    "id": "bronchial_arteries",
    "name": "Bronchial arteries",
    "parent": "thoracic_arteries",
-   "etymology": "Greek bronchos",
+   "etymology": "Greek bronchos 'windpipe'",
    "function": "Small arteries from the thoracic aorta that deliver oxygenated blood to the bronchi and lung tissue, separate from the pulmonary circulation.",
    "images": []
   },
@@ -1961,15 +2118,18 @@
    "id": "internal_thoracic",
    "name": "Internal thoracic artery",
    "parent": "thoracic_arteries",
-   "etymology": "Latin internus",
+   "etymology": "Latin internus 'inner'",
    "function": "Runs behind the costal cartilages; widely used as a bypass graft.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "internal mammary artery"
+   ]
   },
   {
    "id": "abdominal_arteries",
    "name": "Abdominal branches",
    "parent": "arterial_tree",
-   "etymology": "Latin abdomen",
+   "etymology": "Latin abdomen 'belly'",
    "function": "Branches of the abdominal aorta that supply the gut, kidneys and pelvis.",
    "images": []
   },
@@ -1979,7 +2139,10 @@
    "parent": "abdominal_arteries",
    "etymology": "Greek koilia 'belly'",
    "function": "Supplies the foregut: stomach, liver, spleen, upper pancreas and duodenum.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "coeliac artery"
+   ]
   },
   {
    "id": "left_gastric_artery",
@@ -2011,7 +2174,10 @@
    "parent": "abdominal_arteries",
    "etymology": "Greek mesos 'middle' + enteron 'intestine'",
    "function": "Supplies the midgut: small intestine, ascending and most of the transverse colon.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "SMA"
+   ]
   },
   {
    "id": "inferior_mesenteric_artery",
@@ -2019,13 +2185,16 @@
    "parent": "abdominal_arteries",
    "etymology": "Latin inferior 'lower'",
    "function": "Supplies the hindgut: distal transverse colon to upper rectum.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "IMA"
+   ]
   },
   {
    "id": "renal_artery",
    "name": "Renal arteries",
    "parent": "abdominal_arteries",
-   "etymology": "Latin ren",
+   "etymology": "Latin ren 'kidney'",
    "function": "Short, wide artery from the abdominal aorta to each kidney; the kidneys receive about a fifth of cardiac output.",
    "images": []
   },
@@ -2049,7 +2218,7 @@
    "id": "median_sacral_artery",
    "name": "Median sacral artery",
    "parent": "abdominal_arteries",
-   "etymology": "Latin sacrum",
+   "etymology": "Latin sacrum 'sacred bone'",
    "function": "Small unpaired vessel to the sacrum and coccyx.",
    "images": []
   },
@@ -2073,7 +2242,7 @@
    "id": "internal_iliac_artery",
    "name": "Internal iliac artery",
    "parent": "pelvic_and_lower_limb_arteries",
-   "etymology": "Latin internus",
+   "etymology": "Latin internus 'inner'",
    "function": "Supplies the pelvic organs and gluteal region.",
    "images": []
   },
@@ -2081,7 +2250,7 @@
    "id": "external_iliac_artery",
    "name": "External iliac artery",
    "parent": "pelvic_and_lower_limb_arteries",
-   "etymology": "Latin externus",
+   "etymology": "Latin externus 'outer'",
    "function": "Passes under the inguinal ligament and becomes the femoral artery.",
    "images": []
   },
@@ -2091,7 +2260,10 @@
    "parent": "pelvic_and_lower_limb_arteries",
    "etymology": "Latin femur 'thigh'",
    "function": "Main artery of the thigh; palpable in the groin.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "thigh artery"
+   ]
   },
   {
    "id": "popliteal_artery",
@@ -2113,7 +2285,7 @@
    "id": "posterior_tibial",
    "name": "Posterior tibial artery",
    "parent": "pelvic_and_lower_limb_arteries",
-   "etymology": "Latin tibia",
+   "etymology": "Latin tibia 'pipe'",
    "function": "Supplies the posterior leg and the sole of the foot.",
    "images": []
   },
@@ -2123,7 +2295,10 @@
    "parent": "pelvic_and_lower_limb_arteries",
    "etymology": "Latin fibula 'clasp'",
    "function": "Branch of the posterior tibial; supplies the lateral leg.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "peroneal artery"
+   ]
   },
   {
    "id": "dorsalis_pedis",
@@ -2131,13 +2306,16 @@
    "parent": "pelvic_and_lower_limb_arteries",
    "etymology": "Latin dorsum 'back' + pes 'foot'",
    "function": "Palpable on top of the foot; used to check peripheral perfusion.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "dorsal artery of the foot"
+   ]
   },
   {
    "id": "venous_tree",
    "name": "Veins of the body",
    "parent": "vascular_tree",
-   "etymology": "Latin vena",
+   "etymology": "Latin vena 'vein'",
    "function": "Vessels that return blood to the heart at low pressure.",
    "images": []
   },
@@ -2147,13 +2325,16 @@
    "parent": "venous_tree",
    "etymology": "Latin vena cava 'hollow vein'",
    "function": "Collects blood from the head, neck, arms and chest; enters the right atrium.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "SVC"
+   ]
   },
   {
    "id": "brachiocephalic_veins",
    "name": "Brachiocephalic veins",
    "parent": "superior_vena_cava",
-   "etymology": "Greek brachion + kephale",
+   "etymology": "Greek brachion 'arm' + kephale 'head'",
    "function": "Formed by the union of the internal jugular and subclavian veins; join to form the SVC.",
    "images": []
   },
@@ -2169,7 +2350,7 @@
    "id": "external_jugular_vein",
    "name": "External jugular vein",
    "parent": "superior_vena_cava",
-   "etymology": "Latin jugulum",
+   "etymology": "Latin jugulum 'collar bone, throat'",
    "function": "Superficial vein of the neck; becomes prominent in raised venous pressure.",
    "images": []
   },
@@ -2177,7 +2358,7 @@
    "id": "subclavian_vein",
    "name": "Subclavian vein",
    "parent": "superior_vena_cava",
-   "etymology": "Latin sub + clavis",
+   "etymology": "Latin sub 'under' + clavis 'key'",
    "function": "Continuation of the axillary vein; a common site for central venous access.",
    "images": []
   },
@@ -2201,7 +2382,7 @@
    "id": "arm_veins",
    "name": "Veins of the arm",
    "parent": "venous_tree",
-   "etymology": "Latin brachium",
+   "etymology": "Latin brachium 'arm'",
    "function": "Superficial and deep veins of the upper limb.",
    "images": []
   },
@@ -2227,13 +2408,16 @@
    "parent": "arm_veins",
    "etymology": "Latin cubitum 'elbow'",
    "function": "Links cephalic and basilic veins; the usual site for venepuncture.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "vein of the elbow"
+   ]
   },
   {
    "id": "brachial_veins",
    "name": "Brachial veins",
    "parent": "arm_veins",
-   "etymology": "Latin brachium",
+   "etymology": "Latin brachium 'arm'",
    "function": "Paired deep veins that accompany the brachial artery.",
    "images": []
   },
@@ -2243,13 +2427,16 @@
    "parent": "venous_tree",
    "etymology": "Latin inferior 'lower'",
    "function": "Largest vein; returns blood from below the diaphragm to the right atrium.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "IVC"
+   ]
   },
   {
    "id": "hepatic_veins",
    "name": "Hepatic veins",
    "parent": "inferior_vena_cava",
-   "etymology": "Greek hepar",
+   "etymology": "Greek hepar 'liver'",
    "function": "Drain the liver directly into the inferior vena cava.",
    "images": []
   },
@@ -2257,7 +2444,7 @@
    "id": "renal_veins",
    "name": "Renal veins",
    "parent": "inferior_vena_cava",
-   "etymology": "Latin ren",
+   "etymology": "Latin ren 'kidney'",
    "function": "Drain the kidneys; the left is longer and passes in front of the aorta.",
    "images": []
   },
@@ -2265,7 +2452,7 @@
    "id": "gonadal_veins",
    "name": "Gonadal veins",
    "parent": "inferior_vena_cava",
-   "etymology": "Greek gone",
+   "etymology": "Greek gone 'seed'",
    "function": "Drain the testes or ovaries; the right enters the IVC, the left the left renal vein.",
    "images": []
   },
@@ -2273,7 +2460,7 @@
    "id": "lumbar_veins",
    "name": "Lumbar veins",
    "parent": "inferior_vena_cava",
-   "etymology": "Latin lumbus",
+   "etymology": "Latin lumbus 'loin'",
    "function": "Veins that drain the posterior abdominal wall and empty into the inferior vena cava and the ascending lumbar veins.",
    "images": []
   },
@@ -2281,7 +2468,7 @@
    "id": "common_iliac_vein",
    "name": "Common iliac vein",
    "parent": "inferior_vena_cava",
-   "etymology": "Latin ilia",
+   "etymology": "Latin ilia 'flanks'",
    "function": "The two common iliac veins join at L5 to form the IVC.",
    "images": []
   },
@@ -2289,7 +2476,7 @@
    "id": "internal_iliac_vein",
    "name": "Internal iliac vein",
    "parent": "inferior_vena_cava",
-   "etymology": "Latin internus",
+   "etymology": "Latin internus 'inner'",
    "function": "Vein that drains the pelvic organs and gluteal region; joins the external iliac vein to form the common iliac vein.",
    "images": []
   },
@@ -2297,7 +2484,7 @@
    "id": "external_iliac_vein",
    "name": "External iliac vein",
    "parent": "inferior_vena_cava",
-   "etymology": "Latin externus",
+   "etymology": "Latin externus 'outer'",
    "function": "Continuation of the femoral vein from the inguinal ligament.",
    "images": []
   },
@@ -2305,7 +2492,7 @@
    "id": "leg_veins",
    "name": "Veins of the leg",
    "parent": "venous_tree",
-   "etymology": "Latin crus",
+   "etymology": "Latin crus 'leg'",
    "function": "Deep and superficial veins of the lower limb.",
    "images": []
   },
@@ -2313,7 +2500,7 @@
    "id": "femoral_vein",
    "name": "Femoral vein",
    "parent": "leg_veins",
-   "etymology": "Latin femur",
+   "etymology": "Latin femur 'thigh'",
    "function": "Main deep vein of the thigh; carries blood from the leg towards the external iliac vein and is a common site for deep vein thrombosis.",
    "images": []
   },
@@ -2321,7 +2508,7 @@
    "id": "popliteal_vein",
    "name": "Popliteal vein",
    "parent": "leg_veins",
-   "etymology": "Latin poples",
+   "etymology": "Latin poples 'knee'",
    "function": "Deep vein behind the knee, formed by the tibial veins; continues upward as the femoral vein.",
    "images": []
   },
@@ -2329,7 +2516,7 @@
    "id": "anterior_tibial_vein",
    "name": "Anterior tibial vein",
    "parent": "leg_veins",
-   "etymology": "Latin tibia",
+   "etymology": "Latin tibia 'pipe'",
    "function": "Deep vein of the front of the lower leg; joins the posterior tibial vein to form the popliteal vein.",
    "images": []
   },
@@ -2337,7 +2524,7 @@
    "id": "posterior_tibial_vein",
    "name": "Posterior tibial vein",
    "parent": "leg_veins",
-   "etymology": "Latin tibia",
+   "etymology": "Latin tibia 'pipe'",
    "function": "Deep vein of the back of the lower leg; unites with the anterior tibial vein to form the popliteal vein.",
    "images": []
   },
@@ -2345,17 +2532,23 @@
    "id": "great_saphenous_vein",
    "name": "Great saphenous vein",
    "parent": "leg_veins",
-   "etymology": "Arabic safin 'hidden'",
+   "etymology": "Disputed: Arabic safin 'hidden' or Greek saphenes 'clearly visible'",
    "function": "Longest vein of the body; runs along the medial leg and thigh; used as a bypass graft.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "long saphenous vein"
+   ]
   },
   {
    "id": "small_saphenous_vein",
    "name": "Small saphenous vein",
    "parent": "leg_veins",
-   "etymology": "Arabic safin",
+   "etymology": "Disputed: Arabic safin 'hidden' or Greek saphenes 'clearly visible'",
    "function": "Runs up the back of the calf to the popliteal vein.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "short saphenous vein"
+   ]
   },
   {
    "id": "perforating_veins",
@@ -2377,15 +2570,18 @@
    "id": "hepatic_portal_vein",
    "name": "Hepatic portal vein",
    "parent": "hepatic_portal_system",
-   "etymology": "Latin porta",
+   "etymology": "Latin porta 'gate'",
    "function": "Formed behind the pancreas neck by the splenic and superior mesenteric veins.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "portal vein"
+   ]
   },
   {
    "id": "splenic_vein",
    "name": "Splenic vein",
    "parent": "hepatic_portal_system",
-   "etymology": "Greek splen",
+   "etymology": "Greek splen 'spleen'",
    "function": "Vein that drains the spleen, pancreas and part of the stomach; joins the superior mesenteric vein to form the hepatic portal vein.",
    "images": []
   },
@@ -2393,7 +2589,7 @@
    "id": "superior_mesenteric_vein",
    "name": "Superior mesenteric vein",
    "parent": "hepatic_portal_system",
-   "etymology": "Greek mesos + enteron",
+   "etymology": "Greek mesos 'middle' + enteron 'intestine'",
    "function": "Drains the small intestine and the right colon.",
    "images": []
   },
@@ -2401,7 +2597,7 @@
    "id": "inferior_mesenteric_vein",
    "name": "Inferior mesenteric vein",
    "parent": "hepatic_portal_system",
-   "etymology": "Latin inferior",
+   "etymology": "Latin inferior 'lower'",
    "function": "Drains the left colon and rectum; joins the splenic vein.",
    "images": []
   },
@@ -2409,7 +2605,7 @@
    "id": "portosystemic_anastomoses",
    "name": "Portosystemic anastomoses",
    "parent": "hepatic_portal_system",
-   "etymology": "Latin porta + Greek systema",
+   "etymology": "Latin porta 'gate' + Greek systema 'organised whole'",
    "function": "Connections between portal and systemic veins (oesophagus, rectum, umbilicus); enlarge in portal hypertension.",
    "images": []
   },
@@ -2417,15 +2613,15 @@
    "id": "pulmonary_veins",
    "name": "Pulmonary veins",
    "parent": "venous_tree",
-   "etymology": "Latin pulmo",
-   "function": "Four veins carrying oxygenated blood from the lungs to the left atrium; the only veins carrying oxygenated blood.",
+   "etymology": "Latin pulmo 'lung'",
+   "function": "Four veins carrying oxygenated blood from the lungs to the left atrium; after birth they are the only veins that carry oxygenated blood.",
    "images": []
   },
   {
    "id": "cerebral_venous_system",
    "name": "Cerebral venous system",
    "parent": "venous_tree",
-   "etymology": "Latin cerebrum",
+   "etymology": "Latin cerebrum 'brain'",
    "function": "Brain veins drain into dural sinuses and then the internal jugular veins.",
    "images": []
   },
@@ -2459,7 +2655,10 @@
    "parent": "circulation_routes",
    "etymology": "Greek mikros 'small'",
    "function": "Flow through arterioles, capillaries and venules where exchange happens.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "small vessel circulation"
+   ]
   },
   {
    "id": "starling_forces",
@@ -2483,7 +2682,10 @@
    "parent": "starling_forces",
    "etymology": "Greek onkos 'bulk'",
    "function": "Pull of plasma proteins (mainly albumin), about 25 mmHg, that draws fluid back in.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "colloid osmotic pressure"
+   ]
   },
   {
    "id": "interstitial_hydrostatic_pressure",
@@ -2497,7 +2699,7 @@
    "id": "interstitial_oncotic_pressure",
    "name": "Interstitial oncotic pressure",
    "parent": "starling_forces",
-   "etymology": "Greek onkos",
+   "etymology": "Greek onkos 'bulk'",
    "function": "Small inward-pulling force from the few proteins in tissue fluid; it opposes the plasma oncotic pressure in the Starling balance.",
    "images": []
   },
@@ -2515,13 +2717,16 @@
    "parent": "microcirculation",
    "etymology": "Greek oidema 'swelling'",
    "function": "Excess tissue fluid when filtration exceeds drainage.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "swelling"
+   ]
   },
   {
    "id": "lymphatic_capillaries",
    "name": "Lymphatic capillaries",
    "parent": "lymphatic_drainage",
-   "etymology": "Latin lympha",
+   "etymology": "Latin lympha 'clear water'",
    "function": "Blind-ended, highly permeable tubes that take up interstitial fluid.",
    "images": []
   },
@@ -2529,7 +2734,7 @@
    "id": "lymphatic_vessels",
    "name": "Lymphatic vessels",
    "parent": "lymphatic_drainage",
-   "etymology": "Latin lympha",
+   "etymology": "Latin lympha 'clear water'",
    "function": "Valved vessels that carry lymph; muscle and pulsation push it forward.",
    "images": []
   },
@@ -2539,7 +2744,10 @@
    "parent": "lymphatic_drainage",
    "etymology": "Latin nodus 'knot'",
    "function": "Filter lymph and house lymphocytes for immune responses.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "lymph glands"
+   ]
   },
   {
    "id": "lacteals",
@@ -2553,16 +2761,16 @@
    "id": "thoracic_duct",
    "name": "Thoracic duct",
    "parent": "lymphatic_drainage",
-   "etymology": "Latin ductus",
-   "function": "Drains lymph from the left side of the head and the whole body below the diaphragm into the left venous angle.",
+   "etymology": "Latin ductus 'duct'",
+   "function": "Drains lymph from both legs, the abdomen, the left side of the chest, the left arm and the left side of the head into the left venous angle.",
    "images": []
   },
   {
    "id": "right_lymphatic_duct",
    "name": "Right lymphatic duct",
    "parent": "lymphatic_drainage",
-   "etymology": "Latin ductus",
-   "function": "Drains the right upper body into the right venous angle.",
+   "etymology": "Latin ductus 'duct'",
+   "function": "Drains the right arm and the right side of the chest, neck and head into the right venous angle.",
    "images": []
   },
   {
@@ -2587,7 +2795,10 @@
    "parent": "blood",
    "etymology": "Greek plasma 'something moulded'",
    "function": "Straw-coloured fluid, about 55 percent of blood volume, about 92 percent water.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "blood plasma"
+   ]
   },
   {
    "id": "albumin",
@@ -2609,17 +2820,23 @@
    "id": "fibrinogen",
    "name": "Fibrinogen",
    "parent": "plasma",
-   "etymology": "Latin fibra + Greek -gen 'producer'",
+   "etymology": "Latin fibra 'fibre' + Greek -gen 'producer'",
    "function": "Clotting factor I; converted to fibrin by thrombin.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "factor I"
+   ]
   },
   {
    "id": "plasma_electrolytes",
    "name": "Plasma electrolytes",
    "parent": "plasma",
-   "etymology": "Greek elektron + lytos 'loosened'",
+   "etymology": "Greek elektron 'amber' + lytos 'loosened'",
    "function": "Mainly sodium, chloride and bicarbonate; set osmolality and acid-base balance.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "blood salts"
+   ]
   },
   {
    "id": "formed_elements",
@@ -2635,7 +2852,12 @@
    "parent": "formed_elements",
    "etymology": "Greek erythros 'red' + kytos 'cell'",
    "function": "Biconcave, anucleate cells packed with haemoglobin; carry oxygen and some carbon dioxide; lifespan about 120 days.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "red blood cells",
+    "RBC",
+    "red cells"
+   ]
   },
   {
    "id": "leukocytes",
@@ -2643,7 +2865,12 @@
    "parent": "formed_elements",
    "etymology": "Greek leukos 'white'",
    "function": "Nucleated blood cells of immune defence (neutrophils, lymphocytes, monocytes, eosinophils, basophils); about 4 to 11 thousand per microlitre.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "white blood cells",
+    "WBC",
+    "white cells"
+   ]
   },
   {
    "id": "neutrophils",
@@ -2673,7 +2900,7 @@
    "id": "lymphocytes",
    "name": "Lymphocytes",
    "parent": "leukocytes",
-   "etymology": "Latin lympha",
+   "etymology": "Latin lympha 'clear water'",
    "function": "Adaptive immunity: B cells (antibodies), T cells (cell-mediated) and NK cells.",
    "images": []
   },
@@ -2689,9 +2916,13 @@
    "id": "platelets",
    "name": "Platelets (thrombocytes)",
    "parent": "formed_elements",
-   "etymology": "Old French plate; Greek thrombos 'clot'",
+   "etymology": "Old French plate 'flat piece'; Greek thrombos 'clot'",
    "function": "Anucleate fragments of megakaryocytes that form the first haemostatic plug; lifespan about 10 days.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "thrombocytes",
+    "blood platelets"
+   ]
   },
   {
    "id": "haemoglobin_group",
@@ -2699,13 +2930,16 @@
    "parent": "blood",
    "etymology": "Greek haima 'blood' + Latin globus 'sphere'",
    "function": "Iron-containing tetramer in red cells; each of four haem groups binds one oxygen molecule.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "Hb"
+   ]
   },
   {
    "id": "haemoglobin_a",
    "name": "Haemoglobin A",
    "parent": "haemoglobin_group",
-   "etymology": "Latin adultus",
+   "etymology": "Latin adultus 'grown up'",
    "function": "Adult haemoglobin with two alpha and two beta chains.",
    "images": []
   },
@@ -2713,7 +2947,7 @@
    "id": "haemoglobin_f",
    "name": "Haemoglobin F",
    "parent": "haemoglobin_group",
-   "etymology": "Latin fetus",
+   "etymology": "Latin fetus 'offspring'",
    "function": "Fetal haemoglobin with higher oxygen affinity; takes oxygen across the placenta.",
    "images": []
   },
@@ -2723,13 +2957,18 @@
    "parent": "haemoglobin_group",
    "etymology": "Latin bis 'twice'",
    "function": "Red-cell metabolite that lowers haemoglobin oxygen affinity and favours oxygen release.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "2,3-BPG",
+    "2,3-DPG",
+    "diphosphoglycerate"
+   ]
   },
   {
    "id": "haem_iron",
    "name": "Haem iron",
    "parent": "haemoglobin_group",
-   "etymology": "Greek haima",
+   "etymology": "Greek haima 'blood'",
    "function": "Ferrous iron in the porphyrin ring that binds oxygen reversibly.",
    "images": []
   },
@@ -2737,7 +2976,7 @@
    "id": "carboxyhaemoglobin",
    "name": "Carboxyhaemoglobin",
    "parent": "haemoglobin_group",
-   "etymology": "Latin carbo 'coal' + Greek oxys 'sharp' + haima",
+   "etymology": "Latin carbo 'coal' + Greek oxys 'sharp' + haima 'blood'",
    "function": "Haemoglobin bound to carbon monoxide, which it binds about 200 times more strongly than oxygen.",
    "images": []
   },
@@ -2793,7 +3032,7 @@
    "id": "carbonic_anhydrase",
    "name": "Carbonic anhydrase",
    "parent": "gas_transport",
-   "etymology": "Latin carbo + Greek an 'without' + hydor 'water'",
+   "etymology": "Latin carbo 'coal' + Greek an 'without' + hydor 'water'",
    "function": "Red-cell enzyme that interconverts carbon dioxide and bicarbonate.",
    "images": []
   },
@@ -2801,9 +3040,13 @@
    "id": "haematopoiesis",
    "name": "Haematopoiesis",
    "parent": "blood",
-   "etymology": "Greek haima + poiein 'to make'",
+   "etymology": "Greek haima 'blood' + poiein 'to make'",
    "function": "Formation of all blood cells from stem cells in the red bone marrow; in the fetus the liver and spleen also contribute.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "blood formation",
+    "blood cell formation"
+   ]
   },
   {
    "id": "haematopoietic_stem_cell",
@@ -2817,7 +3060,7 @@
    "id": "bone_marrow",
    "name": "Red bone marrow",
    "parent": "haematopoiesis",
-   "etymology": "Old English mearg",
+   "etymology": "Old English mearg 'marrow'",
    "function": "Main site of blood cell production in adults (pelvis, sternum, vertebrae, skull).",
    "images": []
   },
@@ -2825,23 +3068,29 @@
    "id": "erythropoietin",
    "name": "Erythropoietin",
    "parent": "haematopoiesis",
-   "etymology": "Greek erythros + poiein",
+   "etymology": "Greek erythros 'red' + poiein 'to make'",
    "function": "Kidney hormone released in hypoxia; stimulates red cell production.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "EPO"
+   ]
   },
   {
    "id": "thrombopoietin",
    "name": "Thrombopoietin",
    "parent": "haematopoiesis",
-   "etymology": "Greek thrombos + poiein",
+   "etymology": "Greek thrombos 'clot' + poiein 'to make'",
    "function": "Liver hormone that drives megakaryocyte and platelet production.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "TPO"
+   ]
   },
   {
    "id": "megakaryocyte",
    "name": "Megakaryocyte",
    "parent": "haematopoiesis",
-   "etymology": "Greek megas 'large' + karyon 'nucleus' + kytos",
+   "etymology": "Greek megas 'large' + karyon 'nucleus' + kytos 'cell'",
    "function": "Giant polyploid marrow cell that breaks off cytoplasmic fragments, the platelets, which are needed for clotting.",
    "images": []
   },
@@ -2857,15 +3106,18 @@
    "id": "haemostasis",
    "name": "Haemostasis",
    "parent": "blood",
-   "etymology": "Greek haima + stasis 'standing'",
+   "etymology": "Greek haima 'blood' + stasis 'standing'",
    "function": "Stopping bleeding by a vessel spasm, platelet plug and clot.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "stopping of bleeding"
+   ]
   },
   {
    "id": "vascular_spasm",
    "name": "Vascular spasm",
    "parent": "haemostasis",
-   "etymology": "Latin spasmus",
+   "etymology": "Latin spasmus 'cramp'",
    "function": "Immediate smooth muscle constriction of an injured vessel.",
    "images": []
   },
@@ -2873,7 +3125,7 @@
    "id": "platelet_plug",
    "name": "Platelet plug",
    "parent": "haemostasis",
-   "etymology": "Old French plate",
+   "etymology": "Old French plate 'flat piece'",
    "function": "Platelets adhere through von Willebrand factor, are activated and aggregate.",
    "images": []
   },
@@ -2883,7 +3135,10 @@
    "parent": "haemostasis",
    "etymology": "Erik von Willebrand, Finnish physician",
    "function": "Plasma glycoprotein that anchors platelets to exposed collagen and carries factor VIII.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "VWF"
+   ]
   },
   {
    "id": "coagulation_cascade",
@@ -2891,7 +3146,11 @@
    "parent": "haemostasis",
    "etymology": "Latin coagulare 'to curdle'",
    "function": "Enzyme cascade that makes fibrin around the platelet plug.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "blood clotting",
+    "clotting cascade"
+   ]
   },
   {
    "id": "intrinsic_pathway",
@@ -2913,7 +3172,7 @@
    "id": "common_pathway",
    "name": "Common pathway",
    "parent": "coagulation_cascade",
-   "etymology": "Latin communis",
+   "etymology": "Latin communis 'shared'",
    "function": "Factor X activation, prothrombin to thrombin, fibrinogen to fibrin.",
    "images": []
   },
@@ -2923,21 +3182,28 @@
    "parent": "coagulation_cascade",
    "etymology": "Latin textus 'woven'",
    "function": "Membrane protein exposed on injury that starts the extrinsic pathway.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "factor III",
+    "thromboplastin"
+   ]
   },
   {
    "id": "thrombin",
    "name": "Thrombin",
    "parent": "coagulation_cascade",
-   "etymology": "Greek thrombos",
+   "etymology": "Greek thrombos 'clot'",
    "function": "Central enzyme that cleaves fibrinogen, activates platelets and amplifies the cascade.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "factor IIa"
+   ]
   },
   {
    "id": "fibrin",
    "name": "Fibrin",
    "parent": "coagulation_cascade",
-   "etymology": "Latin fibra",
+   "etymology": "Latin fibra 'fibre'",
    "function": "Insoluble protein mesh of the clot, cross-linked by factor XIII.",
    "images": []
   },
@@ -2945,7 +3211,7 @@
    "id": "vitamin_k",
    "name": "Vitamin K",
    "parent": "coagulation_cascade",
-   "etymology": "Danish Koagulation",
+   "etymology": "K for German and Danish Koagulation 'clotting'",
    "function": "Needed to make factors II, VII, IX, X and proteins C and S; its antagonist warfarin is an anticoagulant.",
    "images": []
   },
@@ -2953,7 +3219,7 @@
    "id": "fibrinolysis",
    "name": "Fibrinolysis",
    "parent": "haemostasis",
-   "etymology": "Latin fibra + Greek lysis 'loosening'",
+   "etymology": "Latin fibra 'fibre' + Greek lysis 'loosening'",
    "function": "Breakdown of the fibrin clot once the vessel wall is repaired, mainly by plasmin; prevents clots from growing and blocking vessels.",
    "images": []
   },
@@ -2961,7 +3227,7 @@
    "id": "plasmin",
    "name": "Plasmin",
    "parent": "fibrinolysis",
-   "etymology": "Latin plasma",
+   "etymology": "Greek plasma 'something moulded'",
    "function": "Enzyme formed from plasminogen by tissue plasminogen activator; digests fibrin into soluble fragments (including D-dimer).",
    "images": []
   },
@@ -2969,9 +3235,13 @@
    "id": "tpa",
    "name": "Tissue plasminogen activator",
    "parent": "fibrinolysis",
-   "etymology": "Latin textus + plasma + genes 'producing'",
+   "etymology": "Latin textus 'woven' + plasma 'something moulded' + genes 'producing'",
    "function": "Activates plasminogen to plasmin; used as a clot-busting drug.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "tPA",
+    "alteplase"
+   ]
   },
   {
    "id": "anticoagulants_natural",
@@ -2985,7 +3255,7 @@
    "id": "blood_groups",
    "name": "Blood groups",
    "parent": "blood",
-   "etymology": "Old English blod",
+   "etymology": "Old English blod 'blood'",
    "function": "Surface antigens that decide transfusion compatibility.",
    "images": []
   },
@@ -2995,7 +3265,10 @@
    "parent": "blood_groups",
    "etymology": "Letters A, B, O",
    "function": "Antigens A and B on red cells; plasma carries antibodies against the missing antigens.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "ABO blood group"
+   ]
   },
   {
    "id": "rhesus_system",
@@ -3003,13 +3276,17 @@
    "parent": "blood_groups",
    "etymology": "Rhesus macaque",
    "function": "D antigen present (Rh positive) or absent; anti-D can cause haemolytic disease of the newborn.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "Rh factor",
+    "rhesus factor"
+   ]
   },
   {
    "id": "blood_properties",
    "name": "Blood properties",
    "parent": "blood",
-   "etymology": "Latin proprietas",
+   "etymology": "Latin proprietas 'quality'",
    "function": "Basic values of blood: volume about 5 L in an adult, haematocrit around 40 to 45 %, pH 7.35 to 7.45 and viscosity about three times that of water.",
    "images": []
   },
@@ -3017,9 +3294,13 @@
    "id": "haematocrit",
    "name": "Haematocrit",
    "parent": "blood_properties",
-   "etymology": "Greek haima + krites 'judge'",
+   "etymology": "Greek haima 'blood' + krites 'judge'",
    "function": "Percentage of blood volume occupied by red cells; about 45 percent in men and 40 percent in women.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "packed cell volume",
+    "PCV"
+   ]
   },
   {
    "id": "blood_viscosity",
@@ -3043,7 +3324,10 @@
    "parent": "haemodynamics",
    "etymology": "Latin pressio 'a pressing'",
    "function": "Force blood exerts on vessel walls; the driving force for flow.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "BP"
+   ]
   },
   {
    "id": "systolic_pressure",
@@ -3073,9 +3357,12 @@
    "id": "mean_arterial_pressure",
    "name": "Mean arterial pressure",
    "parent": "blood_pressure",
-   "etymology": "Latin arteria",
+   "etymology": "Latin arteria 'windpipe, artery'",
    "function": "Average driving pressure: diastolic plus one third of pulse pressure; about 93 mmHg.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "MAP"
+   ]
   },
   {
    "id": "central_venous_pressure",
@@ -3083,13 +3370,16 @@
    "parent": "blood_pressure",
    "etymology": "Latin centrum 'middle'",
    "function": "Pressure in the great veins at the right atrium; about 0 to 8 mmHg; sets right-ventricular preload.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "CVP"
+   ]
   },
   {
    "id": "pulmonary_pressure",
    "name": "Pulmonary arterial pressure",
    "parent": "blood_pressure",
-   "etymology": "Latin pulmo",
+   "etymology": "Latin pulmo 'lung'",
    "function": "Pressure in the pulmonary artery, about 25/10 mmHg; the pulmonary circuit is a low-pressure, low-resistance system.",
    "images": []
   },
@@ -3115,7 +3405,12 @@
    "parent": "flow_and_resistance",
    "etymology": "Greek peripheria 'circumference'",
    "function": "Combined resistance of all systemic vessels; mostly in arterioles.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "systemic vascular resistance",
+    "SVR",
+    "TPR"
+   ]
   },
   {
    "id": "poiseuille_law",
@@ -3177,7 +3472,7 @@
    "id": "blood_velocity",
    "name": "Blood velocity",
    "parent": "flow_and_resistance",
-   "etymology": "Latin velocitas",
+   "etymology": "Latin velocitas 'speed'",
    "function": "Inversely proportional to total cross-sectional area; slowest in capillaries, which allows exchange.",
    "images": []
   },
@@ -3193,9 +3488,13 @@
    "id": "skeletal_muscle_pump",
    "name": "Skeletal muscle pump",
    "parent": "flow_and_resistance",
-   "etymology": "Latin musculus",
+   "etymology": "Latin musculus 'little mouse'",
    "function": "Leg muscle contraction squeezes veins and, with the valves, pushes blood to the heart.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "calf pump",
+    "muscle pump"
+   ]
   },
   {
    "id": "respiratory_pump",
@@ -3209,7 +3508,7 @@
    "id": "pulse_wave",
    "name": "Pulse wave",
    "parent": "flow_and_resistance",
-   "etymology": "Latin pulsus",
+   "etymology": "Latin pulsus 'beat'",
    "function": "Pressure wave that moves along the arteries faster than the blood itself, about 5 to 10 m/s.",
    "images": []
   },
@@ -3225,7 +3524,7 @@
    "id": "cardiovascular_centre",
    "name": "Cardiovascular centre",
    "parent": "neural_control",
-   "etymology": "Latin centrum",
+   "etymology": "Latin centrum 'middle'",
    "function": "Medullary integrating area for heart rate, contractility and vessel tone.",
    "images": []
   },
@@ -3251,7 +3550,12 @@
    "parent": "cardiovascular_centre",
    "etymology": "Latin solitarius 'alone'",
    "function": "Medullary relay that receives baroreceptor input.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "nucleus tractus solitarii",
+    "NTS",
+    "solitary nucleus"
+   ]
   },
   {
    "id": "sympathetic_cardiac_nerves",
@@ -3273,7 +3577,7 @@
    "id": "sympathetic_vasomotor_nerves",
    "name": "Sympathetic vasomotor nerves",
    "parent": "neural_control",
-   "etymology": "Latin vas + motor 'mover'",
+   "etymology": "Latin vas 'vessel' + motor 'mover'",
    "function": "Constant tonic release of noradrenaline that gives resting vessel tone.",
    "images": []
   },
@@ -3281,9 +3585,13 @@
    "id": "beta1_receptor",
    "name": "Beta-1 adrenergic receptor",
    "parent": "neural_control",
-   "etymology": "Greek beta; Latin ad + renes 'at the kidneys'",
+   "etymology": "Greek beta 'second letter'; Latin ad 'near' + renes 'at the kidneys'",
    "function": "Cardiac receptor that raises rate and contractility through cAMP.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "beta-1 receptor",
+    "beta-1 adrenoceptor"
+   ]
   },
   {
    "id": "m2_receptor",
@@ -3297,17 +3605,25 @@
    "id": "alpha1_receptor",
    "name": "Alpha-1 adrenergic receptor",
    "parent": "neural_control",
-   "etymology": "Greek alpha",
+   "etymology": "Greek alpha 'first letter'",
    "function": "Vascular smooth muscle receptor; mediates vasoconstriction.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "alpha-1 receptor",
+    "alpha-1 adrenoceptor"
+   ]
   },
   {
    "id": "beta2_receptor",
    "name": "Beta-2 adrenergic receptor",
    "parent": "neural_control",
-   "etymology": "Greek beta",
+   "etymology": "Greek beta 'second letter'",
    "function": "Mediates vasodilation in skeletal muscle and coronary vessels.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "beta-2 receptor",
+    "beta-2 adrenoceptor"
+   ]
   },
   {
    "id": "baroreceptors",
@@ -3321,7 +3637,7 @@
    "id": "carotid_sinus_nerve",
    "name": "Carotid sinus nerve",
    "parent": "baroreceptors",
-   "etymology": "Latin sinus",
+   "etymology": "Latin sinus 'curve'",
    "function": "Branch of the glossopharyngeal nerve (IX) carrying carotid baroreceptor signals.",
    "images": []
   },
@@ -3337,9 +3653,12 @@
    "id": "baroreceptor_reflex",
    "name": "Baroreceptor reflex",
    "parent": "neural_control",
-   "etymology": "Greek baros + Latin reflectere 'to bend back'",
+   "etymology": "Greek baros 'weight' + Latin reflectere 'to bend back'",
    "function": "Rapid negative feedback: a rise in pressure raises firing, reduces sympathetic output and slows the heart.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "baroreflex"
+   ]
   },
   {
    "id": "chemoreceptors",
@@ -3353,7 +3672,7 @@
    "id": "atrial_receptors",
    "name": "Atrial stretch receptors",
    "parent": "neural_control",
-   "etymology": "Latin atrium",
+   "etymology": "Latin atrium 'entrance hall'",
    "function": "Low-pressure volume receptors in the atria; mediate the Bainbridge reflex and release of ANP.",
    "images": []
   },
@@ -3393,9 +3712,12 @@
    "id": "raas",
    "name": "Renin-angiotensin-aldosterone system",
    "parent": "hormonal_control",
-   "etymology": "Latin ren + angio + Greek tonos",
+   "etymology": "Latin ren 'kidney' + Greek aggeion 'vessel' + tonos 'tension'",
    "function": "Hormone cascade that raises blood pressure and blood volume.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "RAAS"
+   ]
   },
   {
    "id": "juxtaglomerular_cells",
@@ -3425,7 +3747,7 @@
    "id": "angiotensin_i",
    "name": "Angiotensin I",
    "parent": "raas",
-   "etymology": "Greek aggeion + Latin tensio",
+   "etymology": "Greek aggeion 'vessel' + Latin tensio 'tension'",
    "function": "Inactive decapeptide made when renin cleaves angiotensinogen; angiotensin-converting enzyme turns it into active angiotensin II.",
    "images": []
   },
@@ -3435,13 +3757,16 @@
    "parent": "raas",
    "etymology": "Latin convertere 'to turn around'",
    "function": "Mostly in the pulmonary capillary endothelium; converts angiotensin I to II and breaks down bradykinin.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "ACE"
+   ]
   },
   {
    "id": "angiotensin_ii",
    "name": "Angiotensin II",
    "parent": "raas",
-   "etymology": "Greek aggeion + Latin tensio",
+   "etymology": "Greek aggeion 'vessel' + Latin tensio 'tension'",
    "function": "Potent vasoconstrictor; stimulates aldosterone, ADH and thirst; acts on AT1 receptors.",
    "images": []
   },
@@ -3465,15 +3790,20 @@
    "id": "adh",
    "name": "Antidiuretic hormone (vasopressin)",
    "parent": "hormonal_control",
-   "etymology": "Greek anti + dia + ouron 'urine'",
+   "etymology": "Greek anti 'against' + dia 'through' + ouron 'urine'",
    "function": "Posterior pituitary hormone; retains water in the kidney and constricts vessels in high doses.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "ADH",
+    "vasopressin",
+    "arginine vasopressin"
+   ]
   },
   {
    "id": "natriuretic_peptides",
    "name": "Natriuretic peptides (ANP, BNP)",
    "parent": "hormonal_control",
-   "etymology": "Latin natrium + Greek ouron",
+   "etymology": "Latin natrium 'sodium' + Greek ouron 'urine'",
    "function": "Released by atrial (ANP) and ventricular (BNP) stretch; cause sodium and water loss and vasodilation; BNP is a heart failure marker.",
    "images": []
   },
@@ -3481,15 +3811,18 @@
    "id": "adrenaline",
    "name": "Adrenaline (epinephrine)",
    "parent": "hormonal_control",
-   "etymology": "Latin ad + ren; Greek epi + nephros 'kidney'",
+   "etymology": "Latin ad 'near' + ren 'kidney'; Greek epi 'upon' + nephros 'kidney'",
    "function": "Adrenal medullary hormone; raises heart rate and contractility, dilates muscle vessels.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "epinephrine"
+   ]
   },
   {
    "id": "local_control",
    "name": "Local control",
    "parent": "cv_regulation",
-   "etymology": "Latin localis",
+   "etymology": "Latin localis 'of a place'",
    "function": "Tissue-level adjustment of flow to metabolic need.",
    "images": []
   },
@@ -3505,7 +3838,7 @@
    "id": "myogenic_response",
    "name": "Myogenic response",
    "parent": "local_control",
-   "etymology": "Greek mys + genes 'born'",
+   "etymology": "Greek mys 'muscle' + genes 'born'",
    "function": "Stretch of vascular smooth muscle causes contraction; keeps flow steady.",
    "images": []
   },
@@ -3521,7 +3854,7 @@
    "id": "active_hyperaemia",
    "name": "Active hyperaemia",
    "parent": "local_control",
-   "etymology": "Greek hyper 'over' + haima",
+   "etymology": "Greek hyper 'over' + haima 'blood'",
    "function": "Higher flow matching increased tissue activity (exercise).",
    "images": []
   },
@@ -3529,7 +3862,7 @@
    "id": "reactive_hyperaemia",
    "name": "Reactive hyperaemia",
    "parent": "local_control",
-   "etymology": "Latin reagere",
+   "etymology": "Latin reagere 'to act back'",
    "function": "Surge of blood flow after a period of blocked flow; built-up vasodilator metabolites open the vessels, then flow returns to normal.",
    "images": []
   },
@@ -3539,7 +3872,11 @@
    "parent": "local_control",
    "etymology": "Greek nitron 'natron'",
    "function": "Endothelial vasodilator; stimulated by shear stress and acetylcholine.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "NO",
+    "endothelium-derived relaxing factor"
+   ]
   },
   {
    "id": "prostacyclin",
@@ -3547,13 +3884,16 @@
    "parent": "local_control",
    "etymology": "prostaglandin + cyclic ring",
    "function": "Endothelial vasodilator and inhibitor of platelet aggregation.",
-   "images": []
+   "images": [],
+   "synonyms": [
+    "PGI2"
+   ]
   },
   {
    "id": "endothelin_1",
    "name": "Endothelin-1",
    "parent": "local_control",
-   "etymology": "Greek endon + thele",
+   "etymology": "Greek endon 'within' + thele 'nipple, tissue'",
    "function": "Powerful vasoconstrictor peptide released by endothelial cells; raises vascular tone and blood pressure and counterbalances nitric oxide.",
    "images": []
   },
@@ -3581,7 +3921,7 @@
    "from": "inferior_vena_cava",
    "to": "right_atrium",
    "name": "Venous return from the lower body",
-   "etymology": "Latin vena",
+   "etymology": "Latin vena 'vein'",
    "function": "Brings deoxygenated blood from the abdomen and legs to the right atrium.",
    "images": []
   },
@@ -3590,7 +3930,7 @@
    "from": "coronary_sinus",
    "to": "right_atrium",
    "name": "Cardiac venous drainage",
-   "etymology": "Latin corona",
+   "etymology": "Latin corona 'crown'",
    "function": "Returns the heart's own venous blood to the right atrium.",
    "images": []
   },
@@ -3599,7 +3939,7 @@
    "from": "right_atrium",
    "to": "tricuspid_valve",
    "name": "Atrial emptying",
-   "etymology": "Latin atrium",
+   "etymology": "Latin atrium 'entrance hall'",
    "function": "Blood passes through the open valve down a pressure gradient in diastole.",
    "images": []
   },
@@ -3608,7 +3948,7 @@
    "from": "tricuspid_valve",
    "to": "right_ventricle",
    "name": "Right ventricular filling",
-   "etymology": "Latin ventriculus",
+   "etymology": "Latin ventriculus 'little belly'",
    "function": "Blood enters the right ventricle; the valve closes when the ventricle contracts.",
    "images": []
   },
@@ -3617,7 +3957,7 @@
    "from": "right_ventricle",
    "to": "pulmonary_valve",
    "name": "Right ventricular ejection",
-   "etymology": "Latin eicere",
+   "etymology": "Latin eicere 'to throw out'",
    "function": "The ventricle opens the valve and pushes blood into the pulmonary trunk.",
    "images": []
   },
@@ -3626,7 +3966,7 @@
    "from": "pulmonary_valve",
    "to": "pulmonary_trunk",
    "name": "Pulmonary outflow",
-   "etymology": "Latin pulmo",
+   "etymology": "Latin pulmo 'lung'",
    "function": "Blood leaves the heart toward the lungs.",
    "images": []
   },
@@ -3635,7 +3975,7 @@
    "from": "right_pulmonary_artery",
    "to": "pulmonary_veins",
    "name": "Right lung gas exchange",
-   "etymology": "Latin pulmo",
+   "etymology": "Latin pulmo 'lung'",
    "function": "Blood crosses the lung capillaries, takes up oxygen and gives off carbon dioxide.",
    "images": []
   },
@@ -3644,7 +3984,7 @@
    "from": "left_pulmonary_artery",
    "to": "pulmonary_veins",
    "name": "Left lung gas exchange",
-   "etymology": "Latin pulmo",
+   "etymology": "Latin pulmo 'lung'",
    "function": "Blood crosses the lung capillaries, takes up oxygen and gives off carbon dioxide.",
    "images": []
   },
@@ -3653,7 +3993,7 @@
    "from": "pulmonary_veins",
    "to": "left_atrium",
    "name": "Pulmonary venous return",
-   "etymology": "Latin pulmo",
+   "etymology": "Latin pulmo 'lung'",
    "function": "Oxygenated blood enters the left atrium.",
    "images": []
   },
@@ -3662,7 +4002,7 @@
    "from": "left_atrium",
    "to": "mitral_valve",
    "name": "Left atrial emptying",
-   "etymology": "Latin atrium",
+   "etymology": "Latin atrium 'entrance hall'",
    "function": "Blood flows through the open mitral valve.",
    "images": []
   },
@@ -3671,7 +4011,7 @@
    "from": "mitral_valve",
    "to": "left_ventricle",
    "name": "Left ventricular filling",
-   "etymology": "Latin ventriculus",
+   "etymology": "Latin ventriculus 'little belly'",
    "function": "Blood enters the left ventricle; the valve closes at the start of systole.",
    "images": []
   },
@@ -3680,7 +4020,7 @@
    "from": "left_ventricle",
    "to": "aortic_valve",
    "name": "Left ventricular ejection",
-   "etymology": "Latin eicere",
+   "etymology": "Latin eicere 'to throw out'",
    "function": "The ventricle opens the valve and pushes blood into the aorta at high pressure.",
    "images": []
   },
@@ -3689,7 +4029,7 @@
    "from": "aortic_valve",
    "to": "ascending_aorta",
    "name": "Systemic outflow",
-   "etymology": "Greek systema",
+   "etymology": "Greek systema 'organised whole'",
    "function": "In systole oxygen-rich blood passes from the left ventricle through the open aortic valve into the ascending aorta; the valve closes in diastole to stop backflow.",
    "images": []
   },
@@ -3698,7 +4038,7 @@
    "from": "chordae_tendineae",
    "to": "mitral_valve",
    "name": "Tension on the mitral leaflets",
-   "etymology": "Latin chorda",
+   "etymology": "Latin chorda 'cord'",
    "function": "Hold the leaflets closed against ventricular pressure.",
    "images": []
   },
@@ -3707,7 +4047,7 @@
    "from": "chordae_tendineae",
    "to": "tricuspid_valve",
    "name": "Tension on the tricuspid cusps",
-   "etymology": "Latin chorda",
+   "etymology": "Latin chorda 'cord'",
    "function": "Cords from the papillary muscles keep the tricuspid cusps from turning back into the right atrium when the right ventricle contracts, so the valve stays closed.",
    "images": []
   },
@@ -3716,7 +4056,7 @@
    "from": "papillary_muscles_rv",
    "to": "chordae_tendineae",
    "name": "Right-side papillary traction",
-   "etymology": "Latin papilla",
+   "etymology": "Latin papilla 'nipple'",
    "function": "Contract with the ventricle to keep tension on the chords.",
    "images": []
   },
@@ -3725,7 +4065,7 @@
    "from": "papillary_muscles_lv",
    "to": "chordae_tendineae",
    "name": "Left-side papillary traction",
-   "etymology": "Latin papilla",
+   "etymology": "Latin papilla 'nipple'",
    "function": "Contract with the ventricle to keep tension on the chords.",
    "images": []
   },
@@ -3734,7 +4074,7 @@
    "from": "mitral_valve",
    "to": "s1",
    "name": "Mitral closure sound",
-   "etymology": "Latin primus",
+   "etymology": "Latin primus 'first'",
    "function": "Closure of the mitral valve contributes the first heart sound.",
    "images": []
   },
@@ -3743,7 +4083,7 @@
    "from": "tricuspid_valve",
    "to": "s1",
    "name": "Tricuspid closure sound",
-   "etymology": "Latin primus",
+   "etymology": "Latin primus 'first'",
    "function": "Closure of the tricuspid valve contributes the first heart sound.",
    "images": []
   },
@@ -3752,7 +4092,7 @@
    "from": "aortic_valve",
    "to": "s2",
    "name": "Aortic closure sound",
-   "etymology": "Latin secundus",
+   "etymology": "Latin secundus 'second'",
    "function": "Closure of the aortic valve produces the aortic component (A2) of the second heart sound.",
    "images": []
   },
@@ -3761,7 +4101,7 @@
    "from": "pulmonary_valve",
    "to": "s2",
    "name": "Pulmonary closure sound",
-   "etymology": "Latin secundus",
+   "etymology": "Latin secundus 'second'",
    "function": "Closure of the pulmonary valve produces the pulmonary component (P2) of the second heart sound.",
    "images": []
   },
@@ -3770,7 +4110,7 @@
    "from": "aortic_valve",
    "to": "dicrotic_notch",
    "name": "Valve closure artefact",
-   "etymology": "Greek dis + krotos",
+   "etymology": "Greek dis 'twice' + krotos 'beat'",
    "function": "Closing of the aortic valve and recoil cause a small notch in the aortic pressure curve.",
    "images": []
   },
@@ -3779,7 +4119,7 @@
    "from": "aortic_sinuses",
    "to": "left_coronary_artery",
    "name": "Left coronary origin",
-   "etymology": "Latin corona",
+   "etymology": "Latin corona 'crown'",
    "function": "Blood enters the left coronary artery from the left aortic sinus, mainly in diastole.",
    "images": []
   },
@@ -3788,7 +4128,7 @@
    "from": "aortic_sinuses",
    "to": "right_coronary_artery",
    "name": "Right coronary origin",
-   "etymology": "Latin corona",
+   "etymology": "Latin corona 'crown'",
    "function": "Blood enters the right coronary artery from the right aortic sinus.",
    "images": []
   },
@@ -3797,7 +4137,7 @@
    "from": "lad_artery",
    "to": "great_cardiac_vein",
    "name": "Anterior myocardial perfusion",
-   "etymology": "Latin myocardium",
+   "etymology": "Greek mys 'muscle' + kardia 'heart'",
    "function": "After passing the anterior wall capillaries, blood is collected by the great cardiac vein.",
    "images": []
   },
@@ -3806,7 +4146,7 @@
    "from": "posterior_descending_artery",
    "to": "middle_cardiac_vein",
    "name": "Inferior myocardial perfusion",
-   "etymology": "Latin posterior",
+   "etymology": "Latin posterior 'behind'",
    "function": "Blood crosses the inferior wall capillaries and drains to the middle cardiac vein.",
    "images": []
   },
@@ -3815,7 +4155,7 @@
    "from": "acute_marginal_artery",
    "to": "small_cardiac_vein",
    "name": "Right ventricular perfusion",
-   "etymology": "Latin acutus",
+   "etymology": "Latin acutus 'sharp'",
    "function": "Blood crosses the right ventricular wall and drains to the small cardiac vein.",
    "images": []
   },
@@ -3824,7 +4164,7 @@
    "from": "great_cardiac_vein",
    "to": "coronary_sinus",
    "name": "Anterior venous drainage",
-   "etymology": "Latin magnus",
+   "etymology": "Latin magnus 'great'",
    "function": "Runs up the anterior interventricular groove beside the anterior interventricular (LAD) artery, curves left in the coronary groove and continues as the coronary sinus.",
    "images": []
   },
@@ -3833,7 +4173,7 @@
    "from": "middle_cardiac_vein",
    "to": "coronary_sinus",
    "name": "Posterior venous drainage",
-   "etymology": "Latin medius",
+   "etymology": "Latin medius 'middle'",
    "function": "Runs in the posterior interventricular groove beside the posterior interventricular artery and drains the back of both ventricles into the end of the coronary sinus.",
    "images": []
   },
@@ -3842,7 +4182,7 @@
    "from": "small_cardiac_vein",
    "to": "coronary_sinus",
    "name": "Right-sided venous drainage",
-   "etymology": "Latin parvus",
+   "etymology": "Latin parvus 'small'",
    "function": "Follows the right marginal artery and the right coronary groove, draining the right atrium and the right ventricle's margin into the end of the coronary sinus.",
    "images": []
   },
@@ -3851,7 +4191,7 @@
    "from": "sa_nodal_artery",
    "to": "sa_node",
    "name": "Pacemaker blood supply",
-   "etymology": "Latin sinus",
+   "etymology": "Latin sinus 'curve'",
    "function": "Usually a branch of the right coronary artery, in about 40% of people of the circumflex; it reaches the SA node near the opening of the superior vena cava.",
    "images": []
   },
@@ -3860,7 +4200,7 @@
    "from": "av_nodal_artery",
    "to": "av_node",
    "name": "AV node blood supply",
-   "etymology": "Latin atrium",
+   "etymology": "Latin atrium 'entrance hall'",
    "function": "Usually comes from the right coronary artery at the crux on the back of the heart, which is why a heart attack of the inferior wall can cause AV block.",
    "images": []
   },
@@ -3869,7 +4209,7 @@
    "from": "sa_node",
    "to": "bachmann_bundle",
    "name": "Atrial impulse spread, left",
-   "etymology": "Latin sinus",
+   "etymology": "Latin sinus 'curve'",
    "function": "The impulse spreads quickly to the left atrium.",
    "images": []
   },
@@ -3878,7 +4218,7 @@
    "from": "sa_node",
    "to": "internodal_tracts",
    "name": "Atrial impulse spread, right",
-   "etymology": "Latin inter + nodus",
+   "etymology": "Latin inter 'between' + nodus 'knot'",
    "function": "The impulse reaches the AV node through preferential atrial routes.",
    "images": []
   },
@@ -3887,7 +4227,7 @@
    "from": "bachmann_bundle",
    "to": "left_atrium",
    "name": "Left atrial activation",
-   "etymology": "Latin sinister",
+   "etymology": "Latin sinister 'left'",
    "function": "Activates the left atrial muscle so both atria contract together.",
    "images": []
   },
@@ -3896,7 +4236,7 @@
    "from": "internodal_tracts",
    "to": "av_node",
    "name": "Impulse arrival at the AV node",
-   "etymology": "Latin inter + nodus",
+   "etymology": "Latin inter 'between' + nodus 'knot'",
    "function": "Delivers the impulse to the only gateway to the ventricles.",
    "images": []
   },
@@ -3905,7 +4245,7 @@
    "from": "av_node",
    "to": "av_bundle",
    "name": "AV delay and transmission",
-   "etymology": "Latin atrium + ventriculus",
+   "etymology": "Latin atrium 'entrance hall' + ventriculus 'little belly'",
    "function": "After a 0.1 s delay the impulse passes to the bundle of His.",
    "images": []
   },
@@ -3914,7 +4254,7 @@
    "from": "av_bundle",
    "to": "purkinje_fibres",
    "name": "Ventricular impulse distribution through the bundle branches",
-   "etymology": "Latin fasciculus",
+   "etymology": "Latin fasciculus 'small bundle'",
    "function": "The bundle splits into the right and left bundle branches, which carry the impulse to the Purkinje network.",
    "images": []
   },
@@ -3923,7 +4263,7 @@
    "from": "right_bundle_branch",
    "to": "moderator_band",
    "name": "Right branch crossing the ventricle",
-   "etymology": "Latin moderare",
+   "etymology": "Latin moderare 'to restrain'",
    "function": "Carries the impulse across the right ventricle to the anterior papillary muscle.",
    "images": []
   },
@@ -3932,7 +4272,7 @@
    "from": "right_bundle_branch",
    "to": "purkinje_fibres",
    "name": "Right ventricular activation",
-   "etymology": "Greek en 'in' + Latin ventriculus",
+   "etymology": "Greek en 'in' + Latin ventriculus 'little belly'",
    "function": "Delivers the impulse to the Purkinje network of the right ventricle.",
    "images": []
   },
@@ -3941,7 +4281,7 @@
    "from": "left_anterior_fascicle",
    "to": "purkinje_fibres",
    "name": "Anterior left ventricular activation",
-   "etymology": "Latin fasciculus",
+   "etymology": "Latin fasciculus 'small bundle'",
    "function": "Delivers the impulse to the anterolateral left ventricle.",
    "images": []
   },
@@ -3950,7 +4290,7 @@
    "from": "left_posterior_fascicle",
    "to": "purkinje_fibres",
    "name": "Posterior left ventricular activation",
-   "etymology": "Latin fasciculus",
+   "etymology": "Latin fasciculus 'small bundle'",
    "function": "Delivers the impulse to the posteroinferior left ventricle.",
    "images": []
   },
@@ -3959,7 +4299,7 @@
    "from": "purkinje_fibres",
    "to": "myocardium",
    "name": "Ventricular muscle activation",
-   "etymology": "Greek mys 'muscle' + kardia",
+   "etymology": "Greek mys 'muscle' + kardia 'heart'",
    "function": "Spreads excitation from endocardium to epicardium so the ventricles contract nearly together.",
    "images": []
   },
@@ -3968,7 +4308,7 @@
    "from": "gap_junction",
    "to": "cardiomyocyte",
    "name": "Cell-to-cell coupling",
-   "etymology": "Old Norse gap",
+   "etymology": "Old Norse gap 'chasm'",
    "function": "Passes ions from cell to cell so excitation spreads like a wave.",
    "images": []
   },
@@ -3977,7 +4317,7 @@
    "from": "pacemaker_cell",
    "to": "pacemaker_potential",
    "name": "Spontaneous depolarisation",
-   "etymology": "Latin passus + macian",
+   "etymology": "Latin passus 'step' + macian 'to make'",
    "function": "Pacemaker cells generate the slow diastolic depolarisation that sets heart rate.",
    "images": []
   },
@@ -4013,7 +4353,7 @@
    "from": "ryanodine_receptor",
    "to": "troponin_c",
    "name": "Calcium released to myofilaments",
-   "etymology": "Latin calx",
+   "etymology": "Latin calx 'lime'",
    "function": "The large Ca2+ release binds troponin C and unmasks the actin binding sites.",
    "images": []
   },
@@ -4022,7 +4362,7 @@
    "from": "troponin_c",
    "to": "cardiac_sarcomere",
    "name": "Cross-bridge activation",
-   "etymology": "Greek tropos",
+   "etymology": "Greek tropos 'turn'",
    "function": "Calcium-bound troponin allows actin-myosin cycling and shortening.",
    "images": []
   },
@@ -4031,7 +4371,7 @@
    "from": "cardiac_sarcoplasmic_reticulum",
    "to": "ryanodine_receptor",
    "name": "Calcium store feeds release",
-   "etymology": "Greek sarx",
+   "etymology": "Greek sarx 'flesh'",
    "function": "The sarcoplasmic reticulum is the source of most of the activator calcium.",
    "images": []
   },
@@ -4040,7 +4380,7 @@
    "from": "serca",
    "to": "cardiac_sarcoplasmic_reticulum",
    "name": "Calcium reuptake",
-   "etymology": "Latin calx",
+   "etymology": "Latin calx 'lime'",
    "function": "Pumps Ca2+ back into the store, ending the contraction and refilling the store.",
    "images": []
   },
@@ -4049,7 +4389,7 @@
    "from": "phospholamban",
    "to": "serca",
    "name": "Brake on calcium reuptake",
-   "etymology": "Greek phos + lambanein",
+   "etymology": "Greek phos 'light' + lambanein 'to take'",
    "function": "Unphosphorylated phospholamban slows SERCA; phosphorylation lifts the brake.",
    "images": []
   },
@@ -4058,7 +4398,7 @@
    "from": "beta1_receptor",
    "to": "funny_current",
    "name": "Raises pacemaker current",
-   "etymology": "Greek beta",
+   "etymology": "Greek beta 'second letter'",
    "function": "Noradrenaline raises cAMP, which opens HCN channels and speeds the pacemaker.",
    "images": []
   },
@@ -4076,7 +4416,7 @@
    "from": "beta1_receptor",
    "to": "l_type_calcium_channel",
    "name": "Raises calcium entry",
-   "etymology": "Greek beta",
+   "etymology": "Greek beta 'second letter'",
    "function": "Phosphorylation increases Ca2+ entry and contractility.",
    "images": []
   },
@@ -4085,7 +4425,7 @@
    "from": "beta1_receptor",
    "to": "phospholamban",
    "name": "Phosphorylates phospholamban",
-   "etymology": "Greek beta",
+   "etymology": "Greek beta 'second letter'",
    "function": "Speeds relaxation so filling time is not lost at higher rates.",
    "images": []
   },
@@ -4094,7 +4434,7 @@
    "from": "phase_0",
    "to": "qrs_complex",
    "name": "Depolarisation on the ECG",
-   "etymology": "Greek phasis",
+   "etymology": "Greek phasis 'appearance'",
    "function": "The ventricular upstroke is seen as the QRS complex.",
    "images": []
   },
@@ -4103,7 +4443,7 @@
    "from": "phase_2",
    "to": "st_segment",
    "name": "Plateau on the ECG",
-   "etymology": "Old French plat",
+   "etymology": "Old French plat 'flat'",
    "function": "The plateau is seen as the isoelectric ST segment.",
    "images": []
   },
@@ -4112,7 +4452,7 @@
    "from": "phase_3",
    "to": "t_wave",
    "name": "Repolarisation on the ECG",
-   "etymology": "Latin re + polus",
+   "etymology": "Latin re 'again' + polus 'pole'",
    "function": "Ventricular repolarisation is seen as the T wave.",
    "images": []
   },
@@ -4121,7 +4461,7 @@
    "from": "sa_node",
    "to": "p_wave",
    "name": "Atrial depolarisation on the ECG",
-   "etymology": "Latin sinus",
+   "etymology": "Latin sinus 'curve'",
    "function": "The spread of excitation through the atria is seen as the P wave.",
    "images": []
   },
@@ -4130,7 +4470,7 @@
    "from": "av_node",
    "to": "pr_interval",
    "name": "AV delay on the ECG",
-   "etymology": "Latin atrium + ventriculus",
+   "etymology": "Latin atrium 'entrance hall' + ventriculus 'little belly'",
    "function": "The conduction delay at the AV node makes up most of the PR interval.",
    "images": []
   },
@@ -4139,7 +4479,7 @@
    "from": "atrial_systole",
    "to": "isovolumetric_contraction",
    "name": "Cycle: atrial kick to ventricular contraction",
-   "etymology": "Greek systole",
+   "etymology": "Greek systole 'contraction'",
    "function": "After atrial contraction the ventricle starts to contract with all valves closed.",
    "images": []
   },
@@ -4148,7 +4488,7 @@
    "from": "isovolumetric_contraction",
    "to": "rapid_ejection",
    "name": "Cycle: valve opening",
-   "etymology": "Latin eicere",
+   "etymology": "Latin eicere 'to throw out'",
    "function": "When ventricular pressure exceeds aortic pressure the valves open.",
    "images": []
   },
@@ -4157,7 +4497,7 @@
    "from": "rapid_ejection",
    "to": "reduced_ejection",
    "name": "Cycle: ejection slows",
-   "etymology": "Latin reducere",
+   "etymology": "Latin reducere 'to lead back'",
    "function": "After the pressure peak the ventricle starts to relax and outflow slows; blood keeps moving on its momentum until the aortic valve closes. The T wave falls here.",
    "images": []
   },
@@ -4166,7 +4506,7 @@
    "from": "reduced_ejection",
    "to": "isovolumetric_relaxation",
    "name": "Cycle: valve closure",
-   "etymology": "Latin relaxare",
+   "etymology": "Latin relaxare 'to loosen'",
    "function": "The semilunar valves close and the ventricle relaxes.",
    "images": []
   },
@@ -4175,7 +4515,7 @@
    "from": "isovolumetric_relaxation",
    "to": "rapid_filling",
    "name": "Cycle: AV valve opening",
-   "etymology": "Old English fyllan",
+   "etymology": "Old English fyllan 'to fill'",
    "function": "When ventricular pressure falls below atrial pressure the AV valves open.",
    "images": []
   },
@@ -4184,7 +4524,7 @@
    "from": "rapid_filling",
    "to": "diastasis",
    "name": "Cycle: filling slows",
-   "etymology": "Greek diastasis",
+   "etymology": "Greek diastasis 'separation'",
    "function": "When atrial and ventricular pressures have nearly equalised, filling slows to a trickle of venous return; diastasis gets shorter as the heart rate rises.",
    "images": []
   },
@@ -4193,7 +4533,7 @@
    "from": "diastasis",
    "to": "atrial_systole",
    "name": "Cycle: next beat",
-   "etymology": "Greek systole",
+   "etymology": "Greek systole 'contraction'",
    "function": "The next SA node impulse starts the next atrial contraction.",
    "images": []
   },
@@ -4202,7 +4542,7 @@
    "from": "isovolumetric_relaxation",
    "to": "dicrotic_notch",
    "name": "Relaxation notch",
-   "etymology": "Greek dis + krotos",
+   "etymology": "Greek dis 'twice' + krotos 'beat'",
    "function": "The brief rise in aortic pressure follows valve closure.",
    "images": []
   },
@@ -4211,7 +4551,7 @@
    "from": "preload",
    "to": "stroke_volume",
    "name": "Frank-Starling mechanism",
-   "etymology": "Latin prae + Old English hlād",
+   "etymology": "Latin prae 'before' + Old English hlād 'load'",
    "function": "More filling stretches the heart muscle fibres to a better actin-myosin overlap and higher calcium sensitivity, so the next beat is stronger and ejects more blood.",
    "images": []
   },
@@ -4220,7 +4560,7 @@
    "from": "contractility",
    "to": "stroke_volume",
    "name": "Inotropic effect",
-   "etymology": "Greek is 'fibre' + tropos",
+   "etymology": "Greek is 'fibre' + tropos 'turn'",
    "function": "Stronger contraction ejects more blood and leaves a lower end-systolic volume.",
    "images": []
   },
@@ -4229,7 +4569,7 @@
    "from": "afterload",
    "to": "stroke_volume",
    "name": "Opposing ejection",
-   "etymology": "Old English æfter",
+   "etymology": "Old English æfter 'behind'",
    "function": "Higher pressure to be overcome lowers stroke volume.",
    "images": []
   },
@@ -4238,7 +4578,7 @@
    "from": "stroke_volume",
    "to": "cardiac_output",
    "name": "Volume per beat",
-   "etymology": "Old English strācian",
+   "etymology": "Old English strācian 'to strike'",
    "function": "Stroke volume times heart rate makes cardiac output.",
    "images": []
   },
@@ -4247,7 +4587,7 @@
    "from": "heart_rate",
    "to": "cardiac_output",
    "name": "Beats per minute",
-   "etymology": "Latin rata",
+   "etymology": "Latin rata 'fixed amount'",
    "function": "Heart rate times stroke volume makes cardiac output.",
    "images": []
   },
@@ -4256,7 +4596,7 @@
    "from": "cardiac_output",
    "to": "blood_pressure",
    "name": "Flow times resistance",
-   "etymology": "Latin pressio",
+   "etymology": "Latin pressio 'a pressing'",
    "function": "Mean arterial pressure equals cardiac output times total peripheral resistance.",
    "images": []
   },
@@ -4265,7 +4605,7 @@
    "from": "total_peripheral_resistance",
    "to": "blood_pressure",
    "name": "Resistance raises pressure",
-   "etymology": "Greek peripheria",
+   "etymology": "Greek peripheria 'circumference'",
    "function": "Higher resistance at a given output raises pressure.",
    "images": []
   },
@@ -4274,7 +4614,7 @@
    "from": "arterioles",
    "to": "total_peripheral_resistance",
    "name": "Main resistance vessels",
-   "etymology": "Latin arteriola",
+   "etymology": "Latin arteriola 'small artery'",
    "function": "The radius of arterioles sets most of the resistance.",
    "images": []
   },
@@ -4292,7 +4632,7 @@
    "from": "vascular_smooth_muscle",
    "to": "arterioles",
    "name": "Vessel tone",
-   "etymology": "Latin musculus",
+   "etymology": "Latin musculus 'little mouse'",
    "function": "Smooth muscle contraction narrows the arteriole.",
    "images": []
   },
@@ -4301,7 +4641,7 @@
    "from": "venous_return",
    "to": "preload",
    "name": "Filling sets preload",
-   "etymology": "Latin venire",
+   "etymology": "Latin venire 'to come'",
    "function": "Blood returning to the heart sets the end-diastolic volume.",
    "images": []
   },
@@ -4310,7 +4650,7 @@
    "from": "blood_volume",
    "to": "venous_return",
    "name": "Volume sets return",
-   "etymology": "Latin volumen",
+   "etymology": "Latin volumen 'roll'",
    "function": "Higher blood volume raises mean filling pressure and venous return.",
    "images": []
   },
@@ -4319,7 +4659,7 @@
    "from": "skeletal_muscle_pump",
    "to": "venous_return",
    "name": "Muscle pump",
-   "etymology": "Latin musculus",
+   "etymology": "Latin musculus 'little mouse'",
    "function": "Leg muscle contraction squeezes the veins and assists return.",
    "images": []
   },
@@ -4328,7 +4668,7 @@
    "from": "respiratory_pump",
    "to": "venous_return",
    "name": "Breathing pump",
-   "etymology": "Latin respirare",
+   "etymology": "Latin respirare 'to breathe'",
    "function": "Inspiration lowers chest pressure and draws blood into the thorax.",
    "images": []
   },
@@ -4337,7 +4677,7 @@
    "from": "venous_valves",
    "to": "venous_return",
    "name": "One-way flow",
-   "etymology": "Latin valva",
+   "etymology": "Latin valva 'leaf of a door'",
    "function": "Valves turn the squeeze of the muscle pump into forward flow.",
    "images": []
   },
@@ -4346,7 +4686,7 @@
    "from": "ascending_aorta",
    "to": "aortic_arch",
    "name": "Aortic continuation",
-   "etymology": "Latin ascendere",
+   "etymology": "Latin ascendere 'to climb'",
    "function": "The ascending aorta rises behind the sternum and becomes the arch at the level of the sternal angle; its only branches are the two coronary arteries.",
    "images": []
   },
@@ -4355,7 +4695,7 @@
    "from": "aortic_arch",
    "to": "descending_thoracic_aorta",
    "name": "Aortic continuation",
-   "etymology": "Latin arcus",
+   "etymology": "Latin arcus 'bow'",
    "function": "After giving off the vessels for head and arms, the arch curves back over the left main bronchus and continues as the descending aorta at T4.",
    "images": []
   },
@@ -4364,7 +4704,7 @@
    "from": "descending_thoracic_aorta",
    "to": "abdominal_aorta",
    "name": "Aortic continuation",
-   "etymology": "Greek thorax",
+   "etymology": "Greek thorax 'chest'",
    "function": "The aorta passes behind the diaphragm through the aortic hiatus at T12 and continues as the abdominal aorta on the posterior abdominal wall.",
    "images": []
   },
@@ -4373,7 +4713,7 @@
    "from": "abdominal_aorta",
    "to": "coeliac_trunk",
    "name": "Foregut supply",
-   "etymology": "Greek koilia",
+   "etymology": "Greek koilia 'belly'",
    "function": "Short trunk from the front of the aorta at T12; its left gastric, common hepatic and splenic branches supply stomach, liver, gallbladder, pancreas, upper duodenum and spleen.",
    "images": []
   },
@@ -4382,7 +4722,7 @@
    "from": "abdominal_aorta",
    "to": "superior_mesenteric_artery",
    "name": "Midgut supply",
-   "etymology": "Greek mesos + enteron",
+   "etymology": "Greek mesos 'middle' + enteron 'intestine'",
    "function": "Supplies the small intestine and right colon.",
    "images": []
   },
@@ -4391,7 +4731,7 @@
    "from": "abdominal_aorta",
    "to": "inferior_mesenteric_artery",
    "name": "Hindgut supply",
-   "etymology": "Latin inferior",
+   "etymology": "Latin inferior 'lower'",
    "function": "Leaves the aorta at L3 and supplies the hindgut: the left third of the transverse colon, the descending and sigmoid colon and the upper rectum.",
    "images": []
   },
@@ -4400,7 +4740,7 @@
    "from": "abdominal_aorta",
    "to": "renal_artery",
    "name": "Renal supply",
-   "etymology": "Latin ren",
+   "etymology": "Latin ren 'kidney'",
    "function": "Delivers about 20 percent of cardiac output to the kidneys.",
    "images": []
   },
@@ -4409,7 +4749,7 @@
    "from": "abdominal_aorta",
    "to": "gonadal_arteries",
    "name": "Gonadal supply",
-   "etymology": "Greek gone",
+   "etymology": "Greek gone 'seed'",
    "function": "Thin paired arteries from the aorta at about L2; they are long because testes and ovaries develop high on the back wall of the abdomen and later descend.",
    "images": []
   },
@@ -4418,7 +4758,7 @@
    "from": "abdominal_aorta",
    "to": "common_iliac_artery",
    "name": "Pelvic and leg supply",
-   "etymology": "Latin ilia",
+   "etymology": "Latin ilia 'flanks'",
    "function": "Terminal division into the two iliac arteries.",
    "images": []
   },
@@ -4427,7 +4767,7 @@
    "from": "brachiocephalic_trunk",
    "to": "right_subclavian_artery",
    "name": "Right arm supply",
-   "etymology": "Greek brachion + kephale",
+   "etymology": "Greek brachion 'arm' + kephale 'head'",
    "function": "Gives the right arm and right vertebral artery.",
    "images": []
   },
@@ -4436,7 +4776,7 @@
    "from": "brachiocephalic_trunk",
    "to": "right_common_carotid",
    "name": "Right head supply",
-   "etymology": "Greek karos",
+   "etymology": "Greek karos 'heavy sleep'",
    "function": "Behind the right sternoclavicular joint the trunk divides into the right subclavian and right common carotid arteries; the left carotid comes straight from the arch.",
    "images": []
   },
@@ -4445,7 +4785,7 @@
    "from": "right_subclavian_artery",
    "to": "axillary_artery",
    "name": "Arm supply",
-   "etymology": "Latin axilla",
+   "etymology": "Latin axilla 'armpit'",
    "function": "Becomes the axillary artery at the first rib.",
    "images": []
   },
@@ -4454,7 +4794,7 @@
    "from": "left_subclavian_artery",
    "to": "axillary_artery",
    "name": "Arm supply",
-   "etymology": "Latin axilla",
+   "etymology": "Latin axilla 'armpit'",
    "function": "Becomes the axillary artery at the first rib.",
    "images": []
   },
@@ -4463,7 +4803,7 @@
    "from": "axillary_artery",
    "to": "brachial_artery",
    "name": "Arm supply",
-   "etymology": "Greek brachion",
+   "etymology": "Greek brachion 'arm'",
    "function": "At the lower border of teres major the axillary artery becomes the brachial artery, whose pulse at the elbow is used to measure blood pressure.",
    "images": []
   },
@@ -4472,7 +4812,7 @@
    "from": "brachial_artery",
    "to": "radial_artery",
    "name": "Lateral forearm supply",
-   "etymology": "Latin radius",
+   "etymology": "Latin radius 'spoke'",
    "function": "Divides at the elbow into radial and ulnar arteries.",
    "images": []
   },
@@ -4481,7 +4821,7 @@
    "from": "brachial_artery",
    "to": "ulnar_artery",
    "name": "Medial forearm supply",
-   "etymology": "Latin ulna",
+   "etymology": "Latin ulna 'elbow'",
    "function": "Divides at the elbow into radial and ulnar arteries.",
    "images": []
   },
@@ -4490,7 +4830,7 @@
    "from": "radial_artery",
    "to": "palmar_arches",
    "name": "Deep palmar supply",
-   "etymology": "Latin palma",
+   "etymology": "Latin palma 'palm'",
    "function": "The radial artery passes through the anatomical snuffbox and between the first two metacarpals into the palm, where it forms most of the deep palmar arch.",
    "images": []
   },
@@ -4499,7 +4839,7 @@
    "from": "ulnar_artery",
    "to": "palmar_arches",
    "name": "Superficial palmar supply",
-   "etymology": "Latin palma",
+   "etymology": "Latin palma 'palm'",
    "function": "The ulnar artery passes beside the pisiform (Guyon's canal) into the palm and forms most of the superficial palmar arch, which supplies the fingers.",
    "images": []
   },
@@ -4508,7 +4848,7 @@
    "from": "right_subclavian_artery",
    "to": "vertebral_artery",
    "name": "Posterior brain supply",
-   "etymology": "Latin vertebra",
+   "etymology": "Latin vertebra 'joint'",
    "function": "First branch of the subclavian; it climbs through the transverse foramina of C6 to C1 and the foramen magnum, then joins its partner to form the basilar artery.",
    "images": []
   },
@@ -4517,7 +4857,7 @@
    "from": "left_subclavian_artery",
    "to": "vertebral_artery",
    "name": "Posterior brain supply",
-   "etymology": "Latin vertebra",
+   "etymology": "Latin vertebra 'joint'",
    "function": "The left vertebral artery, first branch of the left subclavian, takes the same route through C6 to C1 and the foramen magnum to the basilar artery.",
    "images": []
   },
@@ -4526,7 +4866,7 @@
    "from": "vertebral_artery",
    "to": "basilar_artery",
    "name": "Union of vertebral arteries",
-   "etymology": "Greek basis",
+   "etymology": "Greek basis 'base'",
    "function": "The two vertebral arteries merge into the basilar artery.",
    "images": []
   },
@@ -4535,7 +4875,7 @@
    "from": "basilar_artery",
    "to": "posterior_cerebral",
    "name": "Posterior cerebral supply",
-   "etymology": "Latin posterior",
+   "etymology": "Latin posterior 'behind'",
    "function": "Divides into the two posterior cerebral arteries.",
    "images": []
   },
@@ -4544,7 +4884,7 @@
    "from": "right_common_carotid",
    "to": "carotid_sinus",
    "name": "Carotid bifurcation",
-   "etymology": "Latin sinus",
+   "etymology": "Latin sinus 'curve'",
    "function": "The carotid sinus lies at the origin of the internal carotid artery.",
    "images": []
   },
@@ -4553,7 +4893,7 @@
    "from": "left_common_carotid",
    "to": "carotid_sinus",
    "name": "Carotid bifurcation",
-   "etymology": "Latin sinus",
+   "etymology": "Latin sinus 'curve'",
    "function": "The carotid sinus lies at the origin of the internal carotid artery.",
    "images": []
   },
@@ -4562,7 +4902,7 @@
    "from": "right_common_carotid",
    "to": "internal_carotid",
    "name": "Brain supply",
-   "etymology": "Latin internus",
+   "etymology": "Latin internus 'inner'",
    "function": "Divides into internal and external carotid arteries.",
    "images": []
   },
@@ -4571,7 +4911,7 @@
    "from": "right_common_carotid",
    "to": "external_carotid",
    "name": "Face and scalp supply",
-   "etymology": "Latin externus",
+   "etymology": "Latin externus 'outer'",
    "function": "Divides into internal and external carotid arteries.",
    "images": []
   },
@@ -4580,7 +4920,7 @@
    "from": "internal_carotid",
    "to": "anterior_cerebral",
    "name": "Anterior cerebral supply",
-   "etymology": "Latin cerebrum",
+   "etymology": "Latin cerebrum 'brain'",
    "function": "Terminal branch supplying the medial hemisphere.",
    "images": []
   },
@@ -4589,7 +4929,7 @@
    "from": "internal_carotid",
    "to": "middle_cerebral",
    "name": "Lateral cerebral supply",
-   "etymology": "Latin medius",
+   "etymology": "Latin medius 'middle'",
    "function": "Largest branch of the internal carotid; it runs in the lateral sulcus and supplies most of the lateral hemisphere, including face and arm areas and language areas.",
    "images": []
   },
@@ -4598,7 +4938,7 @@
    "from": "internal_carotid",
    "to": "posterior_communicating",
    "name": "Anterior-posterior link",
-   "etymology": "Latin communicare",
+   "etymology": "Latin communicare 'to share'",
    "function": "Joins the carotid and vertebrobasilar systems.",
    "images": []
   },
@@ -4607,7 +4947,7 @@
    "from": "posterior_communicating",
    "to": "posterior_cerebral",
    "name": "Anterior-posterior link",
-   "etymology": "Latin communicare",
+   "etymology": "Latin communicare 'to share'",
    "function": "Completes the posterior side of the circle of Willis.",
    "images": []
   },
@@ -4616,7 +4956,7 @@
    "from": "anterior_cerebral",
    "to": "anterior_communicating",
    "name": "Left-right link",
-   "etymology": "Latin communicare",
+   "etymology": "Latin communicare 'to share'",
    "function": "Completes the anterior side of the circle of Willis.",
    "images": []
   },
@@ -4625,7 +4965,7 @@
    "from": "common_iliac_artery",
    "to": "internal_iliac_artery",
    "name": "Pelvic supply",
-   "etymology": "Latin internus",
+   "etymology": "Latin internus 'inner'",
    "function": "Divides into internal and external iliac arteries.",
    "images": []
   },
@@ -4634,7 +4974,7 @@
    "from": "common_iliac_artery",
    "to": "external_iliac_artery",
    "name": "Leg supply",
-   "etymology": "Latin externus",
+   "etymology": "Latin externus 'outer'",
    "function": "Divides into internal and external iliac arteries.",
    "images": []
   },
@@ -4643,7 +4983,7 @@
    "from": "external_iliac_artery",
    "to": "femoral_artery",
    "name": "Thigh supply",
-   "etymology": "Latin femur",
+   "etymology": "Latin femur 'thigh'",
    "function": "The external iliac artery becomes the femoral artery under the inguinal ligament at the mid-inguinal point, where the femoral pulse is felt.",
    "images": []
   },
@@ -4652,7 +4992,7 @@
    "from": "femoral_artery",
    "to": "popliteal_artery",
    "name": "Knee supply",
-   "etymology": "Latin poples",
+   "etymology": "Latin poples 'knee'",
    "function": "The femoral artery runs through the adductor canal and becomes the popliteal artery after passing through the adductor hiatus behind the knee.",
    "images": []
   },
@@ -4661,7 +5001,7 @@
    "from": "popliteal_artery",
    "to": "anterior_tibial",
    "name": "Anterior leg supply",
-   "etymology": "Latin tibia",
+   "etymology": "Latin tibia 'pipe'",
    "function": "Divides into anterior and posterior tibial arteries.",
    "images": []
   },
@@ -4670,7 +5010,7 @@
    "from": "popliteal_artery",
    "to": "posterior_tibial",
    "name": "Posterior leg supply",
-   "etymology": "Latin tibia",
+   "etymology": "Latin tibia 'pipe'",
    "function": "Divides into anterior and posterior tibial arteries.",
    "images": []
   },
@@ -4679,7 +5019,7 @@
    "from": "posterior_tibial",
    "to": "fibular_artery",
    "name": "Lateral leg supply",
-   "etymology": "Latin fibula",
+   "etymology": "Latin fibula 'clasp'",
    "function": "Branches off just below the popliteus and runs along the fibula, supplying the lateral and posterior leg muscles and the fibula itself.",
    "images": []
   },
@@ -4688,7 +5028,7 @@
    "from": "anterior_tibial",
    "to": "dorsalis_pedis",
    "name": "Foot supply",
-   "etymology": "Latin dorsum + pes",
+   "etymology": "Latin dorsum 'back' + pes 'foot'",
    "function": "At the ankle, midway between the malleoli, it continues onto the top of the foot; the dorsalis pedis pulse is felt lateral to the extensor hallucis longus tendon.",
    "images": []
   },
@@ -4697,7 +5037,7 @@
    "from": "internal_iliac_artery",
    "to": "umbilical_arteries",
    "name": "Fetal return to the placenta",
-   "etymology": "Latin umbilicus",
+   "etymology": "Latin umbilicus 'navel'",
    "function": "In the fetus, the internal iliac arteries continue as the umbilical arteries.",
    "images": []
   },
@@ -4706,7 +5046,7 @@
    "from": "elastic_arteries",
    "to": "muscular_arteries",
    "name": "Conducting to distributing arteries",
-   "etymology": "Latin arteria",
+   "etymology": "Latin arteria 'windpipe, artery'",
    "function": "Blood moves from the large stretching arteries to the muscular distributing arteries.",
    "images": []
   },
@@ -4715,7 +5055,7 @@
    "from": "muscular_arteries",
    "to": "arterioles",
    "name": "Distributing to resistance vessels",
-   "etymology": "Latin musculus",
+   "etymology": "Latin musculus 'little mouse'",
    "function": "Distributing arteries branch into arterioles, whose muscular walls give the most resistance; here blood pressure drops most and organ blood flow is set.",
    "images": []
   },
@@ -4724,7 +5064,7 @@
    "from": "arterioles",
    "to": "metarterioles",
    "name": "Entry to the capillary bed",
-   "etymology": "Greek meta",
+   "etymology": "Greek meta 'beyond'",
    "function": "Terminal arterioles give off metarterioles, short vessels with scattered smooth muscle that feed the capillary bed or let blood bypass it to the venules.",
    "images": []
   },
@@ -4733,7 +5073,7 @@
    "from": "metarterioles",
    "to": "capillaries",
    "name": "Capillary feed",
-   "etymology": "Latin capillaris",
+   "etymology": "Latin capillaris 'hair-like'",
    "function": "True capillaries branch off the metarterioles; precapillary sphincters at their entry open and close to control how much blood each part of the bed gets.",
    "images": []
   },
@@ -4742,7 +5082,7 @@
    "from": "precapillary_sphincters",
    "to": "capillaries",
    "name": "Gate to the capillary bed",
-   "etymology": "Greek sphinkter",
+   "etymology": "Greek sphinkter 'that which binds tight'",
    "function": "Open or close the entry to individual capillaries.",
    "images": []
   },
@@ -4751,7 +5091,7 @@
    "from": "arterioles",
    "to": "venules",
    "name": "Shunt bypassing capillaries",
-   "etymology": "Greek anastomosis",
+   "etymology": "Greek anastomosis 'opening'",
    "function": "In skin, blood bypasses the capillaries to lose heat.",
    "images": []
   },
@@ -4760,7 +5100,7 @@
    "from": "capillaries",
    "to": "venules",
    "name": "Exchange then collection",
-   "etymology": "Latin venula",
+   "etymology": "Latin venula 'little vein'",
    "function": "Blood leaves the exchange vessels into the venules.",
    "images": []
   },
@@ -4769,7 +5109,7 @@
    "from": "venules",
    "to": "veins",
    "name": "Return towards the heart",
-   "etymology": "Latin vena",
+   "etymology": "Latin vena 'vein'",
    "function": "Blood collects in progressively larger veins.",
    "images": []
   },
@@ -4778,7 +5118,7 @@
    "from": "capillary_hydrostatic_pressure",
    "to": "capillary_exchange",
    "name": "Filtration",
-   "etymology": "Greek hydor + statikos",
+   "etymology": "Greek hydor 'water' + statikos 'causing to stand'",
    "function": "Pushes fluid out of the capillary, mainly at the arterial end.",
    "images": []
   },
@@ -4787,7 +5127,7 @@
    "from": "plasma_oncotic_pressure",
    "to": "capillary_exchange",
    "name": "Reabsorption",
-   "etymology": "Greek onkos",
+   "etymology": "Greek onkos 'bulk'",
    "function": "Draws fluid back into the capillary, mainly at the venous end.",
    "images": []
   },
@@ -4796,7 +5136,7 @@
    "from": "capillary_exchange",
    "to": "oedema",
    "name": "Excess filtration",
-   "etymology": "Greek oidema",
+   "etymology": "Greek oidema 'swelling'",
    "function": "When filtration exceeds drainage, tissue fluid collects.",
    "images": []
   },
@@ -4805,7 +5145,7 @@
    "from": "capillary_exchange",
    "to": "lymphatic_capillaries",
    "name": "Fluid not reabsorbed drains",
-   "etymology": "Latin lympha",
+   "etymology": "Latin lympha 'clear water'",
    "function": "About 3 L a day of filtered fluid is taken up by lymphatics.",
    "images": []
   },
@@ -4814,7 +5154,7 @@
    "from": "internal_jugular_vein",
    "to": "brachiocephalic_veins",
    "name": "Head and neck return",
-   "etymology": "Latin jugulum",
+   "etymology": "Latin jugulum 'collar bone, throat'",
    "function": "Joins the subclavian vein to form the brachiocephalic vein.",
    "images": []
   },
@@ -4823,7 +5163,7 @@
    "from": "subclavian_vein",
    "to": "brachiocephalic_veins",
    "name": "Arm return",
-   "etymology": "Latin sub + clavis",
+   "etymology": "Latin sub 'under' + clavis 'key'",
    "function": "Joins the internal jugular vein to form the brachiocephalic vein.",
    "images": []
   },
@@ -4832,7 +5172,7 @@
    "from": "external_jugular_vein",
    "to": "subclavian_vein",
    "name": "Superficial neck return",
-   "etymology": "Latin jugulum",
+   "etymology": "Latin jugulum 'collar bone, throat'",
    "function": "Crosses the sternocleidomastoid under the skin and ends in the subclavian vein above the clavicle; it swells visibly when venous pressure is high.",
    "images": []
   },
@@ -4841,7 +5181,7 @@
    "from": "hemiazygos_veins",
    "to": "azygos_vein",
    "name": "Left chest wall return",
-   "etymology": "Greek hemi",
+   "etymology": "Greek hemi 'half'",
    "function": "The hemiazygos veins drain the left posterior chest wall and cross behind the aorta at about T7 to T9 to join the azygos vein, which ends in the superior vena cava.",
    "images": []
   },
@@ -4850,7 +5190,7 @@
    "from": "cephalic_vein",
    "to": "subclavian_vein",
    "name": "Lateral arm return",
-   "etymology": "Greek kephale",
+   "etymology": "Greek kephale 'head'",
    "function": "Drains superficial arm blood into the axillary and subclavian veins.",
    "images": []
   },
@@ -4859,7 +5199,7 @@
    "from": "basilic_vein",
    "to": "brachial_veins",
    "name": "Medial arm return",
-   "etymology": "Greek basilikos",
+   "etymology": "Greek basilikos 'royal'",
    "function": "The superficial basilic vein runs up the medial arm, pierces the deep fascia at mid-arm and unites with the brachial veins to form the axillary vein.",
    "images": []
   },
@@ -4868,7 +5208,7 @@
    "from": "brachial_veins",
    "to": "subclavian_vein",
    "name": "Deep arm return",
-   "etymology": "Latin brachium",
+   "etymology": "Latin brachium 'arm'",
    "function": "Continues as the axillary and subclavian veins.",
    "images": []
   },
@@ -4877,7 +5217,7 @@
    "from": "median_cubital_vein",
    "to": "cephalic_vein",
    "name": "Superficial arm link",
-   "etymology": "Latin cubitum",
+   "etymology": "Latin cubitum 'elbow'",
    "function": "Shunts blood between the superficial veins.",
    "images": []
   },
@@ -4886,7 +5226,7 @@
    "from": "median_cubital_vein",
    "to": "basilic_vein",
    "name": "Superficial arm link",
-   "etymology": "Latin cubitum",
+   "etymology": "Latin cubitum 'elbow'",
    "function": "Shunts blood between the superficial veins.",
    "images": []
   },
@@ -4895,7 +5235,7 @@
    "from": "great_saphenous_vein",
    "to": "femoral_vein",
    "name": "Superficial leg return",
-   "etymology": "Arabic safin",
+   "etymology": "Arabic safin 'hidden'",
    "function": "Joins the femoral vein at the saphenofemoral junction.",
    "images": []
   },
@@ -4904,7 +5244,7 @@
    "from": "small_saphenous_vein",
    "to": "popliteal_vein",
    "name": "Calf return",
-   "etymology": "Arabic safin",
+   "etymology": "Arabic safin 'hidden'",
    "function": "Joins the popliteal vein behind the knee.",
    "images": []
   },
@@ -4913,7 +5253,7 @@
    "from": "anterior_tibial_vein",
    "to": "popliteal_vein",
    "name": "Deep leg return",
-   "etymology": "Latin tibia",
+   "etymology": "Latin tibia 'pipe'",
    "function": "Paired deep veins with the anterior tibial artery drain the front of the leg, pass through the interosseous membrane and join the posterior tibial veins as the popliteal vein.",
    "images": []
   },
@@ -4922,7 +5262,7 @@
    "from": "posterior_tibial_vein",
    "to": "popliteal_vein",
    "name": "Deep leg return",
-   "etymology": "Latin tibia",
+   "etymology": "Latin tibia 'pipe'",
    "function": "Deep veins of the sole and calf; contracting calf muscles squeeze them (calf muscle pump) and valves keep the blood moving up into the popliteal vein.",
    "images": []
   },
@@ -4931,7 +5271,7 @@
    "from": "popliteal_vein",
    "to": "femoral_vein",
    "name": "Deep leg return",
-   "etymology": "Latin poples",
+   "etymology": "Latin poples 'knee'",
    "function": "The popliteal vein, which also receives the small saphenous vein, passes through the adductor hiatus and becomes the femoral vein.",
    "images": []
   },
@@ -4940,7 +5280,7 @@
    "from": "femoral_vein",
    "to": "external_iliac_vein",
    "name": "Leg return",
-   "etymology": "Latin femur",
+   "etymology": "Latin femur 'thigh'",
    "function": "After receiving the great saphenous vein in the groin, the femoral vein passes under the inguinal ligament, medial to the artery, as the external iliac vein.",
    "images": []
   },
@@ -4949,7 +5289,7 @@
    "from": "external_iliac_vein",
    "to": "common_iliac_vein",
    "name": "Leg return",
-   "etymology": "Latin externus",
+   "etymology": "Latin externus 'outer'",
    "function": "In front of the sacroiliac joint it unites with the internal iliac vein to form the common iliac vein; both common iliac veins form the inferior vena cava at L5.",
    "images": []
   },
@@ -4958,7 +5298,7 @@
    "from": "internal_iliac_vein",
    "to": "common_iliac_vein",
    "name": "Pelvic return",
-   "etymology": "Latin internus",
+   "etymology": "Latin internus 'inner'",
    "function": "Collects blood from the pelvic organs, buttock and perineum and joins the external iliac vein in front of the sacroiliac joint to form the common iliac vein.",
    "images": []
   },
@@ -4967,7 +5307,7 @@
    "from": "perforating_veins",
    "to": "femoral_vein",
    "name": "Superficial to deep drainage",
-   "etymology": "Latin perforare",
+   "etymology": "Latin perforare 'to bore through'",
    "function": "Direct blood from superficial to deep veins.",
    "images": []
   },
@@ -4976,7 +5316,7 @@
    "from": "superior_mesenteric_vein",
    "to": "hepatic_portal_vein",
    "name": "Small intestine portal return",
-   "etymology": "Greek mesos + enteron",
+   "etymology": "Greek mesos 'middle' + enteron 'intestine'",
    "function": "Carries absorbed nutrients to the portal vein.",
    "images": []
   },
@@ -4985,7 +5325,7 @@
    "from": "splenic_vein",
    "to": "hepatic_portal_vein",
    "name": "Spleen portal return",
-   "etymology": "Greek splen",
+   "etymology": "Greek splen 'spleen'",
    "function": "Carries blood from the spleen to the portal vein.",
    "images": []
   },
@@ -4994,7 +5334,7 @@
    "from": "inferior_mesenteric_vein",
    "to": "splenic_vein",
    "name": "Colon portal return",
-   "etymology": "Latin inferior",
+   "etymology": "Latin inferior 'lower'",
    "function": "Drains the left colon and upper rectum and usually ends in the splenic vein behind the pancreas; the blood then reaches the liver through the portal vein.",
    "images": []
   },
@@ -5003,7 +5343,7 @@
    "from": "hepatic_portal_vein",
    "to": "sinusoidal_capillaries",
    "name": "Liver processing",
-   "etymology": "Latin porta",
+   "etymology": "Latin porta 'gate'",
    "function": "Portal blood is filtered through the liver sinusoids.",
    "images": []
   },
@@ -5012,7 +5352,7 @@
    "from": "sinusoidal_capillaries",
    "to": "hepatic_veins",
    "name": "Liver outflow",
-   "etymology": "Latin sinus",
+   "etymology": "Latin sinus 'curve'",
    "function": "Blood leaves the liver through the hepatic veins.",
    "images": []
   },
@@ -5021,7 +5361,7 @@
    "from": "renal_artery",
    "to": "fenestrated_capillaries",
    "name": "Glomerular filtration",
-   "etymology": "Latin fenestra",
+   "etymology": "Latin fenestra 'window'",
    "function": "Blood is filtered through fenestrated glomerular capillaries.",
    "images": []
   },
@@ -5030,7 +5370,7 @@
    "from": "fenestrated_capillaries",
    "to": "renal_veins",
    "name": "Renal outflow",
-   "etymology": "Latin fenestra",
+   "etymology": "Latin fenestra 'window'",
    "function": "Blood leaves the kidney in the renal veins.",
    "images": []
   },
@@ -5039,7 +5379,7 @@
    "from": "lacteals",
    "to": "lymphatic_vessels",
    "name": "Fat absorption",
-   "etymology": "Latin lacteus",
+   "etymology": "Latin lacteus 'milky'",
    "function": "Absorbed fats are packed into chylomicrons, too large for blood capillaries; they enter the lacteals and travel as milky chyle in the lymph toward the cisterna chyli.",
    "images": []
   },
@@ -5048,7 +5388,7 @@
    "from": "lymphatic_capillaries",
    "to": "lymphatic_vessels",
    "name": "Lymph collection",
-   "etymology": "Latin lympha",
+   "etymology": "Latin lympha 'clear water'",
    "function": "Blind-ended lymph capillaries take up excess tissue fluid, proteins and cells through flap-like gaps and pass this lymph into larger vessels with valves.",
    "images": []
   },
@@ -5057,7 +5397,7 @@
    "from": "lymphatic_vessels",
    "to": "lymph_nodes",
    "name": "Lymph filtration",
-   "etymology": "Latin nodus",
+   "etymology": "Latin nodus 'knot'",
    "function": "Lymph is filtered and monitored by immune cells.",
    "images": []
   },
@@ -5066,7 +5406,7 @@
    "from": "lymph_nodes",
    "to": "thoracic_duct",
    "name": "Left lymph return",
-   "etymology": "Latin ductus",
+   "etymology": "Latin ductus 'duct'",
    "function": "Most lymph is collected by the thoracic duct.",
    "images": []
   },
@@ -5075,7 +5415,7 @@
    "from": "lymph_nodes",
    "to": "right_lymphatic_duct",
    "name": "Right upper lymph return",
-   "etymology": "Latin ductus",
+   "etymology": "Latin ductus 'duct'",
    "function": "Lymph from the right side of the head and neck, the right arm and the right chest passes its regional nodes and collects in the short right lymphatic duct.",
    "images": []
   },
@@ -5084,7 +5424,7 @@
    "from": "cisterna_chyli",
    "to": "thoracic_duct",
    "name": "Lymph passes upward",
-   "etymology": "Greek chylos",
+   "etymology": "Greek chylos 'juice'",
    "function": "The cisterna chyli, a sac at L1 to L2 collecting lymph from legs, pelvis and gut, continues upward through the aortic hiatus as the thoracic duct.",
    "images": []
   },
@@ -5093,7 +5433,7 @@
    "from": "thoracic_duct",
    "to": "subclavian_vein",
    "name": "Lymph returns to blood",
-   "etymology": "Latin ductus",
+   "etymology": "Latin ductus 'duct'",
    "function": "Carries lymph from about three quarters of the body and empties at the left venous angle, where the left subclavian and internal jugular veins meet.",
    "images": []
   },
@@ -5102,7 +5442,7 @@
    "from": "right_lymphatic_duct",
    "to": "subclavian_vein",
    "name": "Lymph returns to blood",
-   "etymology": "Latin ductus",
+   "etymology": "Latin ductus 'duct'",
    "function": "Empties at the right venous angle, where the right subclavian and internal jugular veins meet, returning lymph from the right upper quarter of the body.",
    "images": []
   },
@@ -5111,7 +5451,7 @@
    "from": "umbilical_vein",
    "to": "ductus_venosus",
    "name": "Oxygenated placental blood bypasses the liver",
-   "etymology": "Latin ductus",
+   "etymology": "Latin ductus 'duct'",
    "function": "About half of the umbilical blood skips the liver.",
    "images": []
   },
@@ -5120,7 +5460,7 @@
    "from": "ductus_venosus",
    "to": "inferior_vena_cava",
    "name": "Placental blood to the heart",
-   "etymology": "Latin venosus",
+   "etymology": "Latin venosus 'venous'",
    "function": "Before birth much oxygen-rich placental blood bypasses the liver through the ductus venosus into the inferior vena cava; after birth it becomes the ligamentum venosum.",
    "images": []
   },
@@ -5129,7 +5469,7 @@
    "from": "right_atrium",
    "to": "foramen_ovale",
    "name": "Right-to-left atrial shunt",
-   "etymology": "Latin ovum",
+   "etymology": "Latin ovum 'egg'",
    "function": "Blood bypasses the lungs through this opening.",
    "images": []
   },
@@ -5138,7 +5478,7 @@
    "from": "foramen_ovale",
    "to": "left_atrium",
    "name": "Right-to-left atrial shunt",
-   "etymology": "Latin ovum",
+   "etymology": "Latin ovum 'egg'",
    "function": "Oxygenated blood reaches the left side and the head.",
    "images": []
   },
@@ -5147,7 +5487,7 @@
    "from": "pulmonary_trunk",
    "to": "ductus_arteriosus",
    "name": "Pulmonary bypass",
-   "etymology": "Latin ductus",
+   "etymology": "Latin ductus 'duct'",
    "function": "Blood bypasses the high-resistance lungs.",
    "images": []
   },
@@ -5156,7 +5496,7 @@
    "from": "ductus_arteriosus",
    "to": "aortic_arch",
    "name": "Pulmonary bypass",
-   "etymology": "Latin arteriosus",
+   "etymology": "Latin arteriosus 'of an artery'",
    "function": "Blood joins the aorta beyond the head vessels.",
    "images": []
   },
@@ -5165,7 +5505,7 @@
    "from": "carotid_sinus",
    "to": "carotid_sinus_nerve",
    "name": "Carotid pressure signal",
-   "etymology": "Latin sinus",
+   "etymology": "Latin sinus 'curve'",
    "function": "Stretch of the carotid sinus wall changes the firing rate.",
    "images": []
   },
@@ -5174,7 +5514,7 @@
    "from": "aortic_arch",
    "to": "aortic_depressor_nerve",
    "name": "Aortic pressure signal",
-   "etymology": "Latin arcus",
+   "etymology": "Latin arcus 'bow'",
    "function": "Stretch of the aortic arch changes the firing rate.",
    "images": []
   },
@@ -5192,7 +5532,7 @@
    "from": "aortic_depressor_nerve",
    "to": "nts",
    "name": "Afferent limb (vagus nerve)",
-   "etymology": "Latin afferre",
+   "etymology": "Latin afferre 'to carry to'",
    "function": "Carries aortic pressure signals to the medulla.",
    "images": []
   },
@@ -5201,7 +5541,7 @@
    "from": "nts",
    "to": "cardioinhibitory_centre",
    "name": "Excites vagal neurons",
-   "etymology": "Latin inhibere",
+   "etymology": "Latin inhibere 'to restrain'",
    "function": "Raised pressure increases the parasympathetic drive to the heart.",
    "images": []
   },
@@ -5210,7 +5550,7 @@
    "from": "nts",
    "to": "cardioacceleratory_centre",
    "name": "Inhibits sympathetic neurons",
-   "etymology": "Latin accelerare",
+   "etymology": "Latin accelerare 'to quicken'",
    "function": "Raised pressure reduces the sympathetic drive through an inhibitory interneuron.",
    "images": []
   },
@@ -5219,7 +5559,7 @@
    "from": "cardioinhibitory_centre",
    "to": "cardiac_vagal_fibres",
    "name": "Vagal outflow",
-   "etymology": "Latin vagus",
+   "etymology": "Latin vagus 'wandering'",
    "function": "Vagal neurons of the medulla (mainly nucleus ambiguus) send parasympathetic fibres to the heart; their constant activity keeps the resting rate below the SA node's own.",
    "images": []
   },
@@ -5228,7 +5568,7 @@
    "from": "cardioacceleratory_centre",
    "to": "sympathetic_cardiac_nerves",
    "name": "Sympathetic outflow to the heart",
-   "etymology": "Greek sympathes",
+   "etymology": "Greek sympathes 'having common feeling'",
    "function": "Sympathetic efferents raise heart rate and contractility.",
    "images": []
   },
@@ -5237,7 +5577,7 @@
    "from": "cardioacceleratory_centre",
    "to": "sympathetic_vasomotor_nerves",
    "name": "Sympathetic outflow to vessels",
-   "etymology": "Latin motor",
+   "etymology": "Latin motor 'mover'",
    "function": "Sympathetic neurons of the medulla drive the spinal outflow to vessels; this steady activity keeps arterioles partly constricted (vasomotor tone) and supports blood pressure.",
    "images": []
   },
@@ -5246,7 +5586,7 @@
    "from": "cardiac_vagal_fibres",
    "to": "sa_node",
    "name": "Vagal slowing of heart rate",
-   "etymology": "Latin vagus",
+   "etymology": "Latin vagus 'wandering'",
    "function": "Acetylcholine hyperpolarises and slows the SA node.",
    "images": []
   },
@@ -5255,7 +5595,7 @@
    "from": "cardiac_vagal_fibres",
    "to": "av_node",
    "name": "Vagal slowing of conduction",
-   "etymology": "Latin vagus",
+   "etymology": "Latin vagus 'wandering'",
    "function": "Acetylcholine slows conduction through the AV node and lengthens the delay (longer PR interval); strong vagal activity can block conduction briefly.",
    "images": []
   },
@@ -5264,7 +5604,7 @@
    "from": "sympathetic_cardiac_nerves",
    "to": "sa_node",
    "name": "Sympathetic speeding of heart rate",
-   "etymology": "Greek sympathes",
+   "etymology": "Greek sympathes 'having common feeling'",
    "function": "Noradrenaline steepens the pacemaker potential.",
    "images": []
   },
@@ -5273,7 +5613,7 @@
    "from": "sympathetic_cardiac_nerves",
    "to": "av_node",
    "name": "Sympathetic speeding of conduction",
-   "etymology": "Greek sympathes",
+   "etymology": "Greek sympathes 'having common feeling'",
    "function": "Noradrenaline on beta-1 receptors speeds conduction through the AV node and shortens the delay (shorter PR interval), so the ventricles can follow fast atrial rates.",
    "images": []
   },
@@ -5282,7 +5622,7 @@
    "from": "sympathetic_cardiac_nerves",
    "to": "myocardium",
    "name": "Sympathetic contractility",
-   "etymology": "Greek sympathes",
+   "etymology": "Greek sympathes 'having common feeling'",
    "function": "Noradrenaline on beta-1 receptors raises calcium entry and storage in heart muscle cells, so each beat is stronger, relaxation is faster and stroke volume rises.",
    "images": []
   },
@@ -5291,7 +5631,7 @@
    "from": "sympathetic_cardiac_nerves",
    "to": "beta1_receptor",
    "name": "Noradrenaline signal",
-   "etymology": "Greek beta",
+   "etymology": "Greek beta 'second letter'",
    "function": "Noradrenaline from sympathetic nerve endings binds beta-1 receptors on nodal and muscle cells; via Gs, cAMP and protein kinase A it raises rate, conduction and force.",
    "images": []
   },
@@ -5309,7 +5649,7 @@
    "from": "sympathetic_vasomotor_nerves",
    "to": "perivascular_nerves",
    "name": "Peripheral release",
-   "etymology": "Greek peri",
+   "etymology": "Greek peri 'around'",
    "function": "Postganglionic sympathetic fibres form a network in the outer layer (adventitia) of arteries and arterioles and release noradrenaline from their varicosities.",
    "images": []
   },
@@ -5318,7 +5658,7 @@
    "from": "perivascular_nerves",
    "to": "alpha1_receptor",
    "name": "Noradrenaline on vessels",
-   "etymology": "Greek alpha",
+   "etymology": "Greek alpha 'first letter'",
    "function": "Noradrenaline binds alpha-1 receptors on vascular smooth muscle; via Gq, IP3 and calcium the muscle contracts, the vessel narrows and blood pressure rises.",
    "images": []
   },
@@ -5327,7 +5667,7 @@
    "from": "alpha1_receptor",
    "to": "vascular_smooth_muscle",
    "name": "Vasoconstriction",
-   "etymology": "Latin vas + constringere 'to tighten'",
+   "etymology": "Latin vas 'vessel' + constringere 'to tighten'",
    "function": "Contracts smooth muscle and raises resistance.",
    "images": []
   },
@@ -5336,7 +5676,7 @@
    "from": "beta2_receptor",
    "to": "vascular_smooth_muscle",
    "name": "Vasodilation in muscle",
-   "etymology": "Greek beta",
+   "etymology": "Greek beta 'second letter'",
    "function": "Relaxes smooth muscle in skeletal muscle and coronary vessels.",
    "images": []
   },
@@ -5345,7 +5685,7 @@
    "from": "adrenaline",
    "to": "beta2_receptor",
    "name": "Circulating adrenaline",
-   "etymology": "Greek epi + nephros",
+   "etymology": "Greek epi 'upon' + nephros 'kidney'",
    "function": "At normal blood levels adrenaline acts mainly on beta-2 receptors: arterioles in skeletal muscle and the airways widen, which helps in exercise and stress.",
    "images": []
   },
@@ -5354,7 +5694,7 @@
    "from": "adrenaline",
    "to": "beta1_receptor",
    "name": "Circulating adrenaline",
-   "etymology": "Greek epi + nephros",
+   "etymology": "Greek epi 'upon' + nephros 'kidney'",
    "function": "Like noradrenaline, adrenaline acts on cardiac beta-1 receptors and raises heart rate, conduction speed and force of contraction, so cardiac output rises.",
    "images": []
   },
@@ -5363,7 +5703,7 @@
    "from": "adrenaline",
    "to": "alpha1_receptor",
    "name": "Circulating adrenaline at high dose",
-   "etymology": "Greek epi + nephros",
+   "etymology": "Greek epi 'upon' + nephros 'kidney'",
    "function": "At high levels adrenaline also acts on alpha-1 receptors and constricts vessels of skin, gut and kidney; this raises blood pressure, as when it is given in anaphylaxis.",
    "images": []
   },
@@ -5372,7 +5712,7 @@
    "from": "chemoreceptors",
    "to": "cardioacceleratory_centre",
    "name": "Hypoxia raises sympathetic tone",
-   "etymology": "Greek chemeia",
+   "etymology": "Greek chemeia 'chemistry'",
    "function": "Low oxygen increases the sympathetic drive.",
    "images": []
   },
@@ -5381,7 +5721,7 @@
    "from": "atrial_receptors",
    "to": "natriuretic_peptides",
    "name": "Stretch releases ANP",
-   "etymology": "Latin atrium",
+   "etymology": "Latin atrium 'entrance hall'",
    "function": "Atrial stretch triggers release of atrial natriuretic peptide.",
    "images": []
   },
@@ -5390,7 +5730,7 @@
    "from": "atrial_receptors",
    "to": "nts",
    "name": "Low-pressure volume signal",
-   "etymology": "Latin atrium",
+   "etymology": "Latin atrium 'entrance hall'",
    "function": "Reports filling of the central veins and atria.",
    "images": []
   },
@@ -5399,7 +5739,7 @@
    "from": "blood_pressure",
    "to": "baroreceptors",
    "name": "Pressure sensing",
-   "etymology": "Greek baros",
+   "etymology": "Greek baros 'weight'",
    "function": "Stretch of the arterial wall activates baroreceptors.",
    "images": []
   },
@@ -5408,7 +5748,7 @@
    "from": "blood_pressure",
    "to": "juxtaglomerular_cells",
    "name": "Low pressure releases renin",
-   "etymology": "Latin juxta + glomus",
+   "etymology": "Latin juxta 'beside' + glomus 'ball'",
    "function": "Low renal perfusion, low sodium or sympathetic activity stimulates renin release.",
    "images": []
   },
@@ -5417,7 +5757,7 @@
    "from": "juxtaglomerular_cells",
    "to": "renin",
    "name": "Renin release",
-   "etymology": "Latin ren",
+   "etymology": "Latin ren 'kidney'",
    "function": "Releases the first enzyme of the cascade.",
    "images": []
   },
@@ -5426,7 +5766,7 @@
    "from": "renin",
    "to": "angiotensinogen",
    "name": "Cleaves angiotensinogen",
-   "etymology": "Latin ren",
+   "etymology": "Latin ren 'kidney'",
    "function": "Splits the plasma precursor into angiotensin I.",
    "images": []
   },
@@ -5435,7 +5775,7 @@
    "from": "angiotensinogen",
    "to": "angiotensin_i",
    "name": "Cleavage product",
-   "etymology": "Greek aggeion",
+   "etymology": "Greek aggeion 'vessel'",
    "function": "Renin from the kidney cuts angiotensinogen, a plasma protein from the liver, into angiotensin I, an almost inactive 10-amino-acid peptide; this step sets the pace of the system.",
    "images": []
   },
@@ -5444,7 +5784,7 @@
    "from": "angiotensin_i",
    "to": "angiotensin_ii",
    "name": "Conversion by ACE",
-   "etymology": "Latin convertere",
+   "etymology": "Latin convertere 'to turn around'",
    "function": "ACE removes two amino acids to form angiotensin II.",
    "images": []
   },
@@ -5453,7 +5793,7 @@
    "from": "angiotensin_ii",
    "to": "at1_receptor",
    "name": "Receptor binding",
-   "etymology": "Greek aggeion",
+   "etymology": "Greek aggeion 'vessel'",
    "function": "Angiotensin II acts through AT1 receptors to narrow vessels, release aldosterone and ADH, retain sodium and cause thirst; sartans such as losartan block this receptor.",
    "images": []
   },
@@ -5462,7 +5802,7 @@
    "from": "at1_receptor",
    "to": "vascular_smooth_muscle",
    "name": "Vasoconstriction",
-   "etymology": "Latin constringere",
+   "etymology": "Latin constringere 'to tighten'",
    "function": "Contracts arterioles and raises pressure.",
    "images": []
   },
@@ -5471,7 +5811,7 @@
    "from": "at1_receptor",
    "to": "aldosterone",
    "name": "Aldosterone release",
-   "etymology": "Greek stereos",
+   "etymology": "Greek stereos 'solid'",
    "function": "AT1 receptors in the zona glomerulosa of the adrenal cortex trigger aldosterone release, which makes the kidney keep sodium and water and excrete potassium.",
    "images": []
   },
@@ -5480,7 +5820,7 @@
    "from": "angiotensin_ii",
    "to": "adh",
    "name": "ADH release",
-   "etymology": "Greek anti + dia + ouron",
+   "etymology": "Greek anti 'against' + dia 'across' + ouron 'urine'",
    "function": "Stimulates release of vasopressin and thirst.",
    "images": []
   },
@@ -5489,7 +5829,7 @@
    "from": "aldosterone",
    "to": "blood_volume",
    "name": "Sodium and water retention",
-   "etymology": "Latin natrium",
+   "etymology": "Latin natrium 'sodium'",
    "function": "The kidney retains sodium and water, raising volume.",
    "images": []
   },
@@ -5498,7 +5838,7 @@
    "from": "adh",
    "to": "blood_volume",
    "name": "Water retention",
-   "etymology": "Greek anti + dia + ouron",
+   "etymology": "Greek anti 'against' + dia 'across' + ouron 'urine'",
    "function": "The kidney retains water, raising volume.",
    "images": []
   },
@@ -5507,7 +5847,7 @@
    "from": "natriuretic_peptides",
    "to": "blood_volume",
    "name": "Sodium and water loss",
-   "etymology": "Latin natrium",
+   "etymology": "Latin natrium 'sodium'",
    "function": "The kidney excretes sodium and water, lowering volume.",
    "images": []
   },
@@ -5516,7 +5856,7 @@
    "from": "metabolic_vasodilators",
    "to": "arterioles",
    "name": "Active tissue vasodilation",
-   "etymology": "Greek metabole",
+   "etymology": "Greek metabole 'change'",
    "function": "Working tissue releases adenosine, CO2, H+, K+ and lactate and uses up oxygen; these relax local arterioles so blood flow matches metabolism (active hyperaemia).",
    "images": []
   },
@@ -5525,7 +5865,7 @@
    "from": "myogenic_response",
    "to": "arterioles",
    "name": "Stretch response",
-   "etymology": "Greek mys + genes",
+   "etymology": "Greek mys 'muscle' + genes 'producing'",
    "function": "Stretch makes arterioles contract, keeping flow steady.",
    "images": []
   },
@@ -5534,7 +5874,7 @@
    "from": "nitric_oxide",
    "to": "vascular_smooth_muscle",
    "name": "Endothelial vasodilation",
-   "etymology": "Greek nitron",
+   "etymology": "Greek nitron 'natron'",
    "function": "Raises cGMP in muscle cells and relaxes them.",
    "images": []
   },
@@ -5543,7 +5883,7 @@
    "from": "endothelin_1",
    "to": "vascular_smooth_muscle",
    "name": "Endothelial vasoconstriction",
-   "etymology": "Greek endon",
+   "etymology": "Greek endon 'within'",
    "function": "Endothelin-1 from the endothelium binds ETA receptors on smooth muscle and causes strong, long-lasting contraction; blockers such as bosentan treat pulmonary hypertension.",
    "images": []
   },
@@ -5552,7 +5892,7 @@
    "from": "endothelium",
    "to": "nitric_oxide",
    "name": "Shear-stress release",
-   "etymology": "Greek endon + thele",
+   "etymology": "Greek endon 'within' + thele 'nipple, tissue'",
    "function": "Endothelium makes nitric oxide in response to flow.",
    "images": []
   },
@@ -5561,7 +5901,7 @@
    "from": "endothelium",
    "to": "endothelin_1",
    "name": "Constrictor release",
-   "etymology": "Greek endon + thele",
+   "etymology": "Greek endon 'within' + thele 'nipple, tissue'",
    "function": "Endothelium releases endothelin-1 on injury or stress.",
    "images": []
   },
@@ -5579,7 +5919,7 @@
    "from": "haematopoietic_stem_cell",
    "to": "megakaryocyte",
    "name": "Platelet lineage",
-   "etymology": "Greek megas + karyon",
+   "etymology": "Greek megas 'large' + karyon 'nucleus'",
    "function": "Via the myeloid progenitor, marrow stem cells form megakaryocytes, giant cells that copy their DNA many times without dividing (polyploid nucleus).",
    "images": []
   },
@@ -5588,7 +5928,7 @@
    "from": "megakaryocyte",
    "to": "platelets",
    "name": "Platelet shedding",
-   "etymology": "Greek thrombos",
+   "etymology": "Greek thrombos 'clot'",
    "function": "Megakaryocytes push long extensions (proplatelets) into marrow sinusoids, where blood flow breaks them into platelets; each cell yields thousands of platelets.",
    "images": []
   },
@@ -5597,7 +5937,7 @@
    "from": "haematopoietic_stem_cell",
    "to": "reticulocyte",
    "name": "Red cell lineage",
-   "etymology": "Latin reticulum",
+   "etymology": "Latin reticulum 'little net'",
    "function": "Driven by erythropoietin, stem cells pass through erythroblast stages, expel their nucleus and become reticulocytes, which enter the blood and mature in about a day.",
    "images": []
   },
@@ -5606,7 +5946,7 @@
    "from": "reticulocyte",
    "to": "erythrocytes",
    "name": "Maturation",
-   "etymology": "Greek erythros",
+   "etymology": "Greek erythros 'red'",
    "function": "Matures into mature red cells in the blood within a day or two.",
    "images": []
   },
@@ -5615,7 +5955,7 @@
    "from": "erythropoietin",
    "to": "bone_marrow",
    "name": "Stimulates red cell production",
-   "etymology": "Greek erythros + poiein",
+   "etymology": "Greek erythros 'red' + poiein 'to make'",
    "function": "Raises red cell output when oxygen is low.",
    "images": []
   },
@@ -5624,7 +5964,7 @@
    "from": "thrombopoietin",
    "to": "megakaryocyte",
    "name": "Stimulates platelet production",
-   "etymology": "Greek thrombos + poiein",
+   "etymology": "Greek thrombos 'clot' + poiein 'to make'",
    "function": "Thrombopoietin from the liver drives megakaryocyte growth and maturation via the Mpl receptor; platelets remove it, so a low count leaves more free hormone.",
    "images": []
   },
@@ -5633,7 +5973,7 @@
    "from": "haemoglobin_group",
    "to": "oxygen_dissociation_curve",
    "name": "Cooperative binding",
-   "etymology": "Greek haima + Latin globus",
+   "etymology": "Greek haima 'blood' + Latin globus 'sphere'",
    "function": "Each bound oxygen raises the affinity of the rest, giving the S-shaped curve.",
    "images": []
   },
@@ -5642,7 +5982,7 @@
    "from": "bpg_23",
    "to": "haemoglobin_a",
    "name": "Lowers oxygen affinity",
-   "etymology": "Latin bis",
+   "etymology": "Latin bis 'twice'",
    "function": "Binds deoxy-haemoglobin and shifts the curve right.",
    "images": []
   },
@@ -5660,7 +6000,7 @@
    "from": "carboxyhaemoglobin",
    "to": "oxygen_dissociation_curve",
    "name": "Left shift with carbon monoxide",
-   "etymology": "Latin carbo",
+   "etymology": "Latin carbo 'coal'",
    "function": "Carbon monoxide shifts the curve left and blocks oxygen release.",
    "images": []
   },
@@ -5678,7 +6018,7 @@
    "from": "carbonic_anhydrase",
    "to": "co2_transport",
    "name": "Bicarbonate formation",
-   "etymology": "Greek hydor",
+   "etymology": "Greek hydor 'water'",
    "function": "Speeds the conversion of carbon dioxide to bicarbonate.",
    "images": []
   },
@@ -5687,7 +6027,7 @@
    "from": "tissue_factor",
    "to": "extrinsic_pathway",
    "name": "Initiation of clotting",
-   "etymology": "Latin textus",
+   "etymology": "Latin textus 'woven'",
    "function": "Tissue factor exposed on injury binds factor VII.",
    "images": []
   },
@@ -5696,7 +6036,7 @@
    "from": "extrinsic_pathway",
    "to": "common_pathway",
    "name": "Activates factor X",
-   "etymology": "Latin extrinsecus",
+   "etymology": "Latin extrinsecus 'from outside'",
    "function": "Tissue factor with factor VIIa activates factor X and starts the common pathway; this is the main trigger of clotting in the body and is tested by the PT/INR.",
    "images": []
   },
@@ -5705,7 +6045,7 @@
    "from": "intrinsic_pathway",
    "to": "common_pathway",
    "name": "Activates factor X",
-   "etymology": "Latin intrinsecus",
+   "etymology": "Latin intrinsecus 'inwardly'",
    "function": "Factor IXa with VIIIa (tenase) activates factor X on platelets and greatly amplifies clotting; tested by the aPTT. Haemophilia A and B lack factors VIII and IX.",
    "images": []
   },
@@ -5714,7 +6054,7 @@
    "from": "common_pathway",
    "to": "thrombin",
    "name": "Thrombin generation",
-   "etymology": "Greek thrombos",
+   "etymology": "Greek thrombos 'clot'",
    "function": "Factor Xa with Va (prothrombinase) converts prothrombin into thrombin, which turns fibrinogen into fibrin, activates platelets and amplifies its own formation.",
    "images": []
   },
@@ -5723,7 +6063,7 @@
    "from": "thrombin",
    "to": "fibrinogen",
    "name": "Fibrin formation",
-   "etymology": "Latin fibra",
+   "etymology": "Latin fibra 'fibre'",
    "function": "Thrombin cleaves fibrinogen to fibrin monomers.",
    "images": []
   },
@@ -5732,7 +6072,7 @@
    "from": "fibrinogen",
    "to": "fibrin",
    "name": "Fibrin formation",
-   "etymology": "Latin fibra",
+   "etymology": "Latin fibra 'fibre'",
    "function": "Fibrinogen is the source of the clot mesh.",
    "images": []
   },
@@ -5741,7 +6081,7 @@
    "from": "thrombin",
    "to": "platelets",
    "name": "Platelet activation",
-   "etymology": "Greek thrombos",
+   "etymology": "Greek thrombos 'clot'",
    "function": "Thrombin is a strong platelet activator.",
    "images": []
   },
@@ -5759,7 +6099,7 @@
    "from": "platelets",
    "to": "platelet_plug",
    "name": "Plug formation",
-   "etymology": "Old French plate",
+   "etymology": "Old French plate 'flat piece'",
    "function": "Platelets stick, change shape and aggregate.",
    "images": []
   },
@@ -5768,7 +6108,7 @@
    "from": "tpa",
    "to": "plasmin",
    "name": "Plasmin activation",
-   "etymology": "Latin plasma",
+   "etymology": "Greek plasma 'something moulded'",
    "function": "tPA from the endothelium converts plasminogen into plasmin, best when both are bound to fibrin; as a drug (alteplase) it dissolves clots in stroke and heart attack.",
    "images": []
   },
@@ -5777,7 +6117,7 @@
    "from": "plasmin",
    "to": "fibrin",
    "name": "Clot dissolution",
-   "etymology": "Latin plasma",
+   "etymology": "Greek plasma 'something moulded'",
    "function": "Plasmin cuts fibrin into soluble fragments, including D-dimers; a raised D-dimer shows that clots are forming and being broken down in the body.",
    "images": []
   }
