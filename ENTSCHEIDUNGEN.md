@@ -88,3 +88,7 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 ## 2026-12-23 · Datensatz Muskeln
 - **Verbindungen = Nerv → Muskel und der Ablauf der Kontraktion.** Ansatz und Ursprung stehen im Funktionstext, weil die Knochen in einem anderen Datensatz liegen.
 - **Verbindungen heißen nach der Bewegung** („Motor supply for lifting the arm to the side“), nicht nach dem Muskel, damit das Quiz die Antwort nicht verrät. `test_muscular.py` prüft das.
+
+## 2026-12-23 · Datensatz Atmung
+- **Muskeln, Nerven und Hämoglobin stehen hier noch einmal**, obwohl es sie in anderen Datensätzen gibt: Jeder Datensatz soll allein lernbar sein, und Verbindungen über Dateigrenzen gibt es noch nicht (Phase 3).
+- **Häufige Krankheiten sind dabei**, aber nur kurz und als Beispiel dafür, was ein Teil normalerweise leistet.

@@ -1,0 +1,3682 @@
+{
+ "meta": {
+  "title": "Human Respiratory System",
+  "language": "English",
+  "description": "Airways, lungs, pleura and alveoli, mechanics of breathing, lung function, transport of oxygen and carbon dioxide, control of breathing, defence, development and common disorders, with etymology and function."
+ },
+ "nodes": [
+  {
+   "id": "respiratory_system",
+   "name": "Respiratory system",
+   "parent": null,
+   "etymology": "Latin respirare 'to breathe again'",
+   "function": "Brings oxygen into the blood and removes carbon dioxide; also warms and cleans the air, makes the voice, carries smells and helps to keep the blood pH steady.",
+   "images": []
+  },
+  {
+   "id": "upper_airways",
+   "name": "Upper airways",
+   "parent": "respiratory_system",
+   "etymology": "Old English uppe 'above' + Latin aer 'air'",
+   "function": "Nose, sinuses, throat and larynx; warm, moisten and filter the air before it reaches the lungs.",
+   "images": []
+  },
+  {
+   "id": "lower_airways",
+   "name": "Lower airways",
+   "parent": "respiratory_system",
+   "etymology": "Middle English lower 'less high' + Latin aer 'air'",
+   "function": "Trachea and bronchial tree down to the bronchioles; lead the air to the gas exchange area and keep it clean.",
+   "images": []
+  },
+  {
+   "id": "lungs_pleura",
+   "name": "Lungs and pleura",
+   "parent": "respiratory_system",
+   "etymology": "Old English lungen 'the light organ' + Greek pleura 'rib, side'",
+   "function": "The two lungs with their lobes, vessels and nerves, and the double skin in which they glide.",
+   "images": []
+  },
+  {
+   "id": "gas_exchange_area",
+   "name": "Gas exchange area",
+   "parent": "respiratory_system",
+   "etymology": "Greek khaos 'empty space' (source of the word gas)",
+   "function": "The last branches of the airways with some 300 to 500 million alveoli, where air and blood come within a thousandth of a millimetre of each other.",
+   "images": []
+  },
+  {
+   "id": "breathing_mechanics",
+   "name": "Mechanics of breathing",
+   "parent": "respiratory_system",
+   "etymology": "Greek mekhanike 'art of machines'",
+   "function": "How muscles, pressure differences, elasticity and resistance move air in and out.",
+   "images": []
+  },
+  {
+   "id": "lung_function",
+   "name": "Lung volumes and lung function tests",
+   "parent": "respiratory_system",
+   "etymology": "Latin volumen 'roll, bulk'",
+   "function": "The amounts of air the lungs hold and move, and how they are measured.",
+   "images": []
+  },
+  {
+   "id": "gas_transport",
+   "name": "Gas exchange and transport",
+   "parent": "respiratory_system",
+   "etymology": "Latin transportare 'to carry across'",
+   "function": "How oxygen and carbon dioxide cross into the blood, travel in it and leave it again.",
+   "images": []
+  },
+  {
+   "id": "breathing_control",
+   "name": "Control of breathing",
+   "parent": "respiratory_system",
+   "etymology": "Medieval Latin contrarotulus 'counter-roll, register'",
+   "function": "Nerve centres and sensors that set rate and depth of breathing to match the body's needs.",
+   "images": []
+  },
+  {
+   "id": "airway_defence",
+   "name": "Defence and airway lining",
+   "parent": "respiratory_system",
+   "etymology": "Latin defendere 'to ward off'",
+   "function": "Mucus, cilia, reflexes and immune cells that protect the large inner surface from dust and germs.",
+   "images": []
+  },
+  {
+   "id": "lung_development",
+   "name": "Development of the lungs",
+   "parent": "respiratory_system",
+   "etymology": "Old French desveloper 'to unwrap'",
+   "function": "From a bud of the foregut to the first breath and the growth of alveoli in childhood.",
+   "images": []
+  },
+  {
+   "id": "breathing_disorders",
+   "name": "Disorders of breathing",
+   "parent": "respiratory_system",
+   "etymology": "Latin dis- 'apart' + ordo 'order'",
+   "function": "Common patterns of illness that show what each part of the system normally does.",
+   "images": []
+  },
+  {
+   "id": "nose",
+   "name": "Nose",
+   "parent": "upper_airways",
+   "etymology": "Old English nosu 'nose'",
+   "function": "Entrance to the airways; warms, moistens and filters the air and holds the smell sensors.",
+   "images": []
+  },
+  {
+   "id": "external_nose",
+   "name": "External nose",
+   "parent": "nose",
+   "etymology": "Latin externus 'outer'",
+   "function": "Visible part made of the nasal bones and flexible cartilages, which keep the entrance open.",
+   "images": []
+  },
+  {
+   "id": "nostrils",
+   "name": "Nostrils (nares)",
+   "parent": "nose",
+   "etymology": "Old English nosu 'nose' + thyrel 'hole'",
+   "function": "The two outer openings; widen during hard breathing.",
+   "images": [],
+   "synonyms": [
+    "nares"
+   ]
+  },
+  {
+   "id": "nasal_vestibule",
+   "name": "Nasal vestibule",
+   "parent": "nose",
+   "etymology": "Latin vestibulum 'entrance court'",
+   "function": "Skin-lined entry with short stiff hairs that catch coarse particles.",
+   "images": []
+  },
+  {
+   "id": "nasal_cavity",
+   "name": "Nasal cavity",
+   "parent": "nose",
+   "etymology": "Latin nasus 'nose' + cavus 'hollow'",
+   "function": "Space between the entrance and the throat, divided in two; brings the air close to body temperature and nearly full humidity.",
+   "images": []
+  },
+  {
+   "id": "nasal_septum",
+   "name": "Nasal septum",
+   "parent": "nasal_cavity",
+   "etymology": "Latin saeptum 'fence'",
+   "function": "Wall of cartilage and bone between the two sides; often a little bent, which may block one side.",
+   "images": [],
+   "synonyms": [
+    "septum of the nose"
+   ]
+  },
+  {
+   "id": "superior_concha",
+   "name": "Superior nasal concha",
+   "parent": "nasal_cavity",
+   "etymology": "Latin superior 'higher' + concha 'shell'",
+   "function": "Small upper shelf of the ethmoid bone near the smell area.",
+   "images": [],
+   "synonyms": [
+    "superior turbinate"
+   ]
+  },
+  {
+   "id": "middle_concha",
+   "name": "Middle nasal concha",
+   "parent": "nasal_cavity",
+   "etymology": "Latin concha 'shell'",
+   "function": "Middle shelf of the ethmoid bone, which covers the drainage openings of most sinuses.",
+   "images": [],
+   "synonyms": [
+    "middle turbinate"
+   ]
+  },
+  {
+   "id": "inferior_concha",
+   "name": "Inferior nasal concha",
+   "parent": "nasal_cavity",
+   "etymology": "Latin inferior 'lower' + concha 'shell'",
+   "function": "Largest shelf and a bone of its own; its thick vascular lining swells and shrinks and so controls the airflow.",
+   "images": [],
+   "synonyms": [
+    "inferior turbinate"
+   ]
+  },
+  {
+   "id": "superior_meatus",
+   "name": "Superior nasal meatus",
+   "parent": "nasal_cavity",
+   "etymology": "Latin superior 'higher' + meatus 'passage'",
+   "function": "Narrow passage below the upper shelf; the posterior ethmoidal cells drain here.",
+   "images": []
+  },
+  {
+   "id": "middle_meatus",
+   "name": "Middle nasal meatus",
+   "parent": "nasal_cavity",
+   "etymology": "Latin meatus 'passage'",
+   "function": "Passage below the middle shelf; the frontal, maxillary and anterior ethmoidal sinuses drain here.",
+   "images": []
+  },
+  {
+   "id": "inferior_meatus",
+   "name": "Inferior nasal meatus",
+   "parent": "nasal_cavity",
+   "etymology": "Latin inferior 'lower' + meatus 'passage'",
+   "function": "Passage below the lowest shelf; the tear duct opens here, which is why the nose runs when we cry.",
+   "images": []
+  },
+  {
+   "id": "olfactory_region",
+   "name": "Olfactory region",
+   "parent": "nasal_cavity",
+   "etymology": "Latin olfacere 'to smell'",
+   "function": "Small patch on the roof of the cavity with the smell receptors; sniffing sends more air to it.",
+   "images": []
+  },
+  {
+   "id": "kiesselbach_plexus",
+   "name": "Kiesselbach plexus",
+   "parent": "nasal_cavity",
+   "etymology": "Wilhelm Kiesselbach, German ear, nose and throat doctor (1839-1902)",
+   "function": "Network of small arteries at the front of the septum; the source of about nine in ten nosebleeds.",
+   "images": [],
+   "synonyms": [
+    "Little's area"
+   ]
+  },
+  {
+   "id": "choanae",
+   "name": "Choanae",
+   "parent": "nose",
+   "etymology": "Greek choane 'funnel'",
+   "function": "The two rear openings through which the air passes into the throat.",
+   "images": [],
+   "synonyms": [
+    "posterior nasal apertures"
+   ]
+  },
+  {
+   "id": "paranasal_sinuses",
+   "name": "Paranasal sinuses",
+   "parent": "upper_airways",
+   "etymology": "Greek para 'beside' + Latin nasus 'nose' + sinus 'fold, hollow'",
+   "function": "Air-filled spaces in the skull bones, lined by ciliated mucosa; make the skull lighter and drain into the nose.",
+   "images": [],
+   "synonyms": [
+    "sinuses"
+   ]
+  },
+  {
+   "id": "maxillary_sinus",
+   "name": "Maxillary sinus",
+   "parent": "paranasal_sinuses",
+   "etymology": "Latin maxilla 'jaw'",
+   "function": "Largest sinus, in the upper jaw; its opening lies high up, so fluid drains poorly, and tooth roots reach its floor.",
+   "images": []
+  },
+  {
+   "id": "frontal_sinus",
+   "name": "Frontal sinus",
+   "parent": "paranasal_sinuses",
+   "etymology": "Latin frons 'forehead'",
+   "function": "Paired space above the eyebrows; its inflammation hurts in the forehead.",
+   "images": []
+  },
+  {
+   "id": "ethmoidal_cells",
+   "name": "Ethmoidal cells",
+   "parent": "paranasal_sinuses",
+   "etymology": "Greek ethmos 'sieve' + eidos 'form'",
+   "function": "Honeycomb of small air spaces between nose and eye socket; infection can spread through the paper-thin wall to the eye.",
+   "images": [],
+   "synonyms": [
+    "ethmoid sinus"
+   ]
+  },
+  {
+   "id": "sphenoidal_sinus",
+   "name": "Sphenoidal sinus",
+   "parent": "paranasal_sinuses",
+   "etymology": "Greek sphen 'wedge' + eidos 'form'",
+   "function": "Deep space below the pituitary gland, which surgeons can reach through it.",
+   "images": [],
+   "synonyms": [
+    "sphenoid sinus"
+   ]
+  },
+  {
+   "id": "pharynx",
+   "name": "Pharynx",
+   "parent": "upper_airways",
+   "etymology": "Greek pharynx 'throat'",
+   "function": "Muscular tube of about 12 to 14 cm behind nose, mouth and larynx, shared by air and food.",
+   "images": [],
+   "synonyms": [
+    "throat"
+   ]
+  },
+  {
+   "id": "nasopharynx",
+   "name": "Nasopharynx",
+   "parent": "pharynx",
+   "etymology": "Latin nasus 'nose' + Greek pharynx 'throat'",
+   "function": "Upper part behind the nose, for air only; the soft palate closes it during swallowing.",
+   "images": [],
+   "synonyms": [
+    "epipharynx"
+   ]
+  },
+  {
+   "id": "oropharynx",
+   "name": "Oropharynx",
+   "parent": "pharynx",
+   "etymology": "Latin os, oris 'mouth' + Greek pharynx 'throat'",
+   "function": "Middle part behind the mouth, for both air and food.",
+   "images": [],
+   "synonyms": [
+    "mesopharynx"
+   ]
+  },
+  {
+   "id": "laryngopharynx",
+   "name": "Laryngopharynx (hypopharynx)",
+   "parent": "pharynx",
+   "etymology": "Greek larynx 'upper windpipe' + pharynx 'throat'",
+   "function": "Lowest part, where the paths of air and food part.",
+   "images": []
+  },
+  {
+   "id": "auditory_tube_opening",
+   "name": "Opening of the auditory tube",
+   "parent": "pharynx",
+   "etymology": "Latin audire 'to hear' + tubus 'pipe'",
+   "function": "Links the space behind the nose with the middle ear and evens out the pressure there when we swallow.",
+   "images": [],
+   "synonyms": [
+    "opening of the Eustachian tube"
+   ]
+  },
+  {
+   "id": "pharyngeal_tonsil",
+   "name": "Pharyngeal tonsil (adenoid)",
+   "parent": "pharynx",
+   "etymology": "Greek aden 'gland' + eidos 'form'",
+   "function": "Lymphatic tissue on the roof behind the nose; when enlarged in children it forces mouth breathing and snoring.",
+   "images": [],
+   "synonyms": [
+    "adenoids"
+   ]
+  },
+  {
+   "id": "palatine_tonsils",
+   "name": "Palatine tonsils",
+   "parent": "pharynx",
+   "etymology": "Latin palatum 'palate' + tonsillae 'tonsils'",
+   "function": "Paired lymphatic organs beside the entrance of the throat that sample germs from air and food.",
+   "images": []
+  },
+  {
+   "id": "lingual_tonsil",
+   "name": "Lingual tonsil",
+   "parent": "pharynx",
+   "etymology": "Latin lingua 'tongue'",
+   "function": "Lymphatic tissue on the root of the tongue; closes the ring of immune tissue at the front.",
+   "images": []
+  },
+  {
+   "id": "larynx",
+   "name": "Larynx",
+   "parent": "upper_airways",
+   "etymology": "Greek larynx 'upper windpipe'",
+   "function": "Voice box between throat and trachea; guards the lower airways, makes the voice and closes to build up pressure for coughing.",
+   "images": [],
+   "synonyms": [
+    "voice box"
+   ]
+  },
+  {
+   "id": "laryngeal_skeleton",
+   "name": "Cartilages of the larynx",
+   "parent": "larynx",
+   "etymology": "Latin cartilago 'gristle'",
+   "function": "Frame of three single and three paired cartilages, joined by ligaments and small joints.",
+   "images": []
+  },
+  {
+   "id": "thyroid_cartilage",
+   "name": "Thyroid cartilage",
+   "parent": "laryngeal_skeleton",
+   "etymology": "Greek thyreos 'shield' + eidos 'form'",
+   "function": "Largest cartilage, two plates that meet in front as the Adam's apple; protects the vocal folds.",
+   "images": [],
+   "synonyms": [
+    "Adam's apple cartilage"
+   ]
+  },
+  {
+   "id": "cricoid_cartilage",
+   "name": "Cricoid cartilage",
+   "parent": "laryngeal_skeleton",
+   "etymology": "Greek krikos 'ring' + eidos 'form'",
+   "function": "Shaped like a signet ring; the only complete ring of the airway.",
+   "images": []
+  },
+  {
+   "id": "epiglottis",
+   "name": "Epiglottis",
+   "parent": "laryngeal_skeleton",
+   "etymology": "Greek epi 'upon' + glottis 'mouth of the windpipe'",
+   "function": "Leaf of elastic cartilage behind the tongue; tips back over the entrance during swallowing.",
+   "images": []
+  },
+  {
+   "id": "arytenoid_cartilages",
+   "name": "Arytenoid cartilages",
+   "parent": "laryngeal_skeleton",
+   "etymology": "Greek arytaina 'ladle' + eidos 'form'",
+   "function": "Two small pyramids whose turning and gliding opens and closes the vocal folds.",
+   "images": []
+  },
+  {
+   "id": "corniculate_cartilages",
+   "name": "Corniculate cartilages",
+   "parent": "laryngeal_skeleton",
+   "etymology": "Latin corniculum 'little horn'",
+   "function": "Tiny tips on the two pyramids that support the rim of the entrance.",
+   "images": []
+  },
+  {
+   "id": "cuneiform_cartilages",
+   "name": "Cuneiform cartilages",
+   "parent": "laryngeal_skeleton",
+   "etymology": "Latin cuneus 'wedge' + forma 'shape'",
+   "function": "Small rods in the folds at the entrance, which they stiffen.",
+   "images": []
+  },
+  {
+   "id": "vocal_folds",
+   "name": "Vocal folds",
+   "parent": "larynx",
+   "etymology": "Latin vox 'voice'",
+   "function": "Two folds of mucosa, ligament and muscle that vibrate in the airstream and make sound; also close the airway.",
+   "images": [],
+   "synonyms": [
+    "vocal cords"
+   ]
+  },
+  {
+   "id": "vestibular_folds",
+   "name": "Vestibular folds (false vocal cords)",
+   "parent": "larynx",
+   "etymology": "Latin vestibulum 'entrance court'",
+   "function": "Pair of folds above the true ones; keep them moist and help to close the airway, but make no normal voice.",
+   "images": []
+  },
+  {
+   "id": "laryngeal_ventricle",
+   "name": "Laryngeal ventricle",
+   "parent": "larynx",
+   "etymology": "Latin ventriculus 'little belly'",
+   "function": "Side pocket between the upper and lower folds with mucous glands that oil the voice.",
+   "images": []
+  },
+  {
+   "id": "glottis",
+   "name": "Glottis",
+   "parent": "larynx",
+   "etymology": "Greek glottis 'mouth of the windpipe'",
+   "function": "The gap between the vocal folds with its borders; narrowest place of the adult larynx.",
+   "images": [],
+   "synonyms": [
+    "rima glottidis"
+   ]
+  },
+  {
+   "id": "laryngeal_inlet",
+   "name": "Laryngeal inlet",
+   "parent": "larynx",
+   "etymology": "Middle English inlet 'way in'",
+   "function": "Upper entrance from the throat, bounded by the epiglottis and two folds of mucosa.",
+   "images": []
+  },
+  {
+   "id": "subglottis",
+   "name": "Infraglottic cavity",
+   "parent": "larynx",
+   "etymology": "Latin infra 'below' + Greek glottis 'mouth of the windpipe'",
+   "function": "Space from the vocal folds to the first tracheal ring; swells in croup, which causes barking cough.",
+   "images": [],
+   "synonyms": [
+    "subglottis"
+   ]
+  },
+  {
+   "id": "cricothyroid_ligament",
+   "name": "Median cricothyroid ligament",
+   "parent": "larynx",
+   "etymology": "Greek krikos 'ring' + thyreos 'shield'",
+   "function": "Elastic membrane at the front between two cartilages; cut through in an emergency to open the airway.",
+   "images": [],
+   "synonyms": [
+    "conic ligament"
+   ]
+  },
+  {
+   "id": "phonation",
+   "name": "Phonation",
+   "parent": "larynx",
+   "etymology": "Greek phone 'voice, sound'",
+   "function": "Making of voice: air from the lungs sets the closed folds vibrating; tension sets the pitch and air pressure the loudness.",
+   "images": [],
+   "synonyms": [
+    "voice production"
+   ]
+  },
+  {
+   "id": "trachea",
+   "name": "Trachea",
+   "parent": "lower_airways",
+   "etymology": "Greek tracheia arteria 'rough artery' (windpipe)",
+   "function": "Windpipe of about 10 to 12 cm in front of the oesophagus; leads the air to the two main bronchi.",
+   "images": [],
+   "synonyms": [
+    "windpipe"
+   ]
+  },
+  {
+   "id": "tracheal_cartilages",
+   "name": "Tracheal cartilages",
+   "parent": "trachea",
+   "etymology": "Latin cartilago 'gristle'",
+   "function": "Sixteen to twenty C-shaped rings that keep the tube open when pressure inside falls.",
+   "images": []
+  },
+  {
+   "id": "trachealis",
+   "name": "Trachealis muscle",
+   "parent": "trachea",
+   "etymology": "Greek tracheia 'rough'",
+   "function": "Smooth muscle closing the open back of the rings; tightens in coughing to speed up the air and gives way to a swallowed bite.",
+   "images": []
+  },
+  {
+   "id": "annular_ligaments",
+   "name": "Annular ligaments of the trachea",
+   "parent": "trachea",
+   "etymology": "Latin anulus 'ring' + ligare 'to bind'",
+   "function": "Elastic bands between the rings that let the tube stretch when we breathe in or lift the head.",
+   "images": []
+  },
+  {
+   "id": "carina",
+   "name": "Carina",
+   "parent": "trachea",
+   "etymology": "Latin carina 'keel of a ship'",
+   "function": "Ridge at the fork of the trachea at about T4/T5; very sensitive, touching it triggers strong coughing.",
+   "images": []
+  },
+  {
+   "id": "main_bronchi",
+   "name": "Main bronchi",
+   "parent": "lower_airways",
+   "etymology": "Greek bronchos 'windpipe'",
+   "function": "The two first branches, one for each lung, which enter it at the hilum.",
+   "images": [],
+   "synonyms": [
+    "primary bronchi"
+   ]
+  },
+  {
+   "id": "right_main_bronchus",
+   "name": "Right main bronchus",
+   "parent": "main_bronchi",
+   "etymology": "Greek bronchos 'windpipe'",
+   "function": "Shorter, wider and steeper than the left one, so swallowed objects usually end up here.",
+   "images": []
+  },
+  {
+   "id": "left_main_bronchus",
+   "name": "Left main bronchus",
+   "parent": "main_bronchi",
+   "etymology": "Greek bronchos 'windpipe'",
+   "function": "Longer and flatter branch, passing below the aortic arch and in front of the oesophagus.",
+   "images": []
+  },
+  {
+   "id": "lobar_bronchi",
+   "name": "Lobar bronchi",
+   "parent": "lower_airways",
+   "etymology": "Greek lobos 'lobe' + bronchos 'windpipe'",
+   "function": "Second-order branches, three on the right and two on the left, one for each lobe.",
+   "images": [],
+   "synonyms": [
+    "secondary bronchi"
+   ]
+  },
+  {
+   "id": "right_upper_lobar_bronchus",
+   "name": "Right upper lobar bronchus",
+   "parent": "lobar_bronchi",
+   "etymology": "Greek lobos 'lobe'",
+   "function": "Leaves first and at a steep angle, before the bronchus reaches the middle of the lung.",
+   "images": []
+  },
+  {
+   "id": "middle_lobar_bronchus",
+   "name": "Middle lobar bronchus",
+   "parent": "lobar_bronchi",
+   "etymology": "Greek lobos 'lobe'",
+   "function": "Narrow branch to the middle lobe, surrounded by lymph nodes that can squeeze it shut.",
+   "images": []
+  },
+  {
+   "id": "right_lower_lobar_bronchus",
+   "name": "Right lower lobar bronchus",
+   "parent": "lobar_bronchi",
+   "etymology": "Greek lobos 'lobe'",
+   "function": "Continues the line of the main branch; food breathed in by an upright person tends to land here.",
+   "images": []
+  },
+  {
+   "id": "left_upper_lobar_bronchus",
+   "name": "Left upper lobar bronchus",
+   "parent": "lobar_bronchi",
+   "etymology": "Greek lobos 'lobe'",
+   "function": "Supplies the upper lobe including the lingula.",
+   "images": []
+  },
+  {
+   "id": "left_lower_lobar_bronchus",
+   "name": "Left lower lobar bronchus",
+   "parent": "lobar_bronchi",
+   "etymology": "Greek lobos 'lobe'",
+   "function": "Runs down and back to the lower lobe behind the heart.",
+   "images": []
+  },
+  {
+   "id": "segmental_bronchi",
+   "name": "Segmental bronchi",
+   "parent": "lower_airways",
+   "etymology": "Latin segmentum 'piece cut off'",
+   "function": "Third-order branches, about ten on the right and eight to ten on the left, each airing its own lung segment.",
+   "images": [],
+   "synonyms": [
+    "tertiary bronchi"
+   ]
+  },
+  {
+   "id": "bronchioles",
+   "name": "Bronchioles",
+   "parent": "lower_airways",
+   "etymology": "Greek bronchos 'windpipe' + Latin diminutive -olus",
+   "function": "Airways under about 1 mm without cartilage or glands; held open by the pull of the surrounding lung.",
+   "images": []
+  },
+  {
+   "id": "terminal_bronchioles",
+   "name": "Terminal bronchioles",
+   "parent": "bronchioles",
+   "etymology": "Latin terminus 'end'",
+   "function": "Last branches that only conduct air, at about the 16th division.",
+   "images": []
+  },
+  {
+   "id": "airway_wall",
+   "name": "Wall of the airways",
+   "parent": "lower_airways",
+   "etymology": "Old English weall 'wall'",
+   "function": "Layers from the lining to the outside that change step by step from trachea to bronchioles: less cartilage, more muscle.",
+   "images": []
+  },
+  {
+   "id": "bronchial_cartilage",
+   "name": "Bronchial cartilage plates",
+   "parent": "airway_wall",
+   "etymology": "Latin cartilago 'gristle'",
+   "function": "Irregular plates that hold the bronchi open; they are missing from the bronchioles on.",
+   "images": []
+  },
+  {
+   "id": "bronchial_smooth_muscle",
+   "name": "Bronchial smooth muscle",
+   "parent": "airway_wall",
+   "etymology": "Greek bronchos 'windpipe'",
+   "function": "Spiral bands that set the width of the airways; their cramp narrows the airways in asthma.",
+   "images": []
+  },
+  {
+   "id": "bronchial_glands",
+   "name": "Bronchial glands",
+   "parent": "airway_wall",
+   "etymology": "Latin glandula 'small acorn'",
+   "function": "Glands under the lining that give off mucus and watery fluid; enlarged in chronic bronchitis.",
+   "images": []
+  },
+  {
+   "id": "conducting_zone",
+   "name": "Conducting zone",
+   "parent": "airway_wall",
+   "etymology": "Latin conducere 'to lead together'",
+   "function": "All airways without gas exchange, from nose to the last conducting bronchioles; holds about 150 ml, the anatomical dead space.",
+   "images": []
+  },
+  {
+   "id": "right_lung",
+   "name": "Right lung",
+   "parent": "lungs_pleura",
+   "etymology": "Old English lungen 'the light organ'",
+   "function": "Larger lung with three lobes; shorter than the left one because the liver pushes up the diaphragm.",
+   "images": []
+  },
+  {
+   "id": "right_upper_lobe",
+   "name": "Upper lobe of the right lung",
+   "parent": "right_lung",
+   "etymology": "Greek lobos 'lobe'",
+   "function": "Above the horizontal fissure; best heard on the front of the chest.",
+   "images": []
+  },
+  {
+   "id": "right_middle_lobe",
+   "name": "Middle lobe of the right lung",
+   "parent": "right_lung",
+   "etymology": "Greek lobos 'lobe'",
+   "function": "Wedge between the two fissures beside the heart; heard only at the front.",
+   "images": []
+  },
+  {
+   "id": "right_lower_lobe",
+   "name": "Lower lobe of the right lung",
+   "parent": "right_lung",
+   "etymology": "Greek lobos 'lobe'",
+   "function": "Makes up most of the back of the lung and rests on the diaphragm.",
+   "images": []
+  },
+  {
+   "id": "right_oblique_fissure",
+   "name": "Oblique fissure of the right lung",
+   "parent": "right_lung",
+   "etymology": "Latin fissura 'cleft'",
+   "function": "Slanting cleft from about T3 at the back to the sixth rib in front; borders the lower lobe.",
+   "images": [],
+   "synonyms": [
+    "right major fissure"
+   ]
+  },
+  {
+   "id": "horizontal_fissure",
+   "name": "Horizontal fissure",
+   "parent": "right_lung",
+   "etymology": "Greek horizon 'bounding' + Latin fissura 'cleft'",
+   "function": "Cleft along the fourth rib between upper and middle lobe; found on one side only.",
+   "images": [],
+   "synonyms": [
+    "minor fissure"
+   ]
+  },
+  {
+   "id": "left_lung",
+   "name": "Left lung",
+   "parent": "lungs_pleura",
+   "etymology": "Old English lungen 'the light organ'",
+   "function": "Smaller lung with two lobes, since the heart takes up space on this side.",
+   "images": []
+  },
+  {
+   "id": "left_upper_lobe",
+   "name": "Upper lobe of the left lung",
+   "parent": "left_lung",
+   "etymology": "Greek lobos 'lobe'",
+   "function": "Reaches the front down to the heart and includes the counterpart of the right middle lobe.",
+   "images": []
+  },
+  {
+   "id": "lingula",
+   "name": "Lingula of the lung",
+   "parent": "left_upper_lobe",
+   "etymology": "Latin lingula 'little tongue'",
+   "function": "Tongue-shaped lower tip that overlaps the heart.",
+   "images": []
+  },
+  {
+   "id": "cardiac_notch",
+   "name": "Cardiac notch",
+   "parent": "left_upper_lobe",
+   "etymology": "Greek kardia 'heart' + Old French oche 'notch'",
+   "function": "Bay in the front edge for the heart, which here lies directly behind the chest wall.",
+   "images": []
+  },
+  {
+   "id": "left_lower_lobe",
+   "name": "Lower lobe of the left lung",
+   "parent": "left_lung",
+   "etymology": "Greek lobos 'lobe'",
+   "function": "Lies behind the heart; pneumonia here is easily missed on a front X-ray.",
+   "images": []
+  },
+  {
+   "id": "left_oblique_fissure",
+   "name": "Oblique fissure of the left lung",
+   "parent": "left_lung",
+   "etymology": "Latin fissura 'cleft'",
+   "function": "The only cleft on this side; separates the two lobes.",
+   "images": [],
+   "synonyms": [
+    "left major fissure"
+   ]
+  },
+  {
+   "id": "lung_surfaces",
+   "name": "Surfaces and landmarks of the lung",
+   "parent": "lungs_pleura",
+   "etymology": "Latin superficies 'surface'",
+   "function": "Parts by which the position of the lung is described and examined.",
+   "images": []
+  },
+  {
+   "id": "lung_apex",
+   "name": "Apex of the lung",
+   "parent": "lung_surfaces",
+   "etymology": "Latin apex 'tip'",
+   "function": "Rounded top, 2 to 3 cm above the clavicle; can be injured in the neck.",
+   "images": []
+  },
+  {
+   "id": "lung_base",
+   "name": "Base of the lung",
+   "parent": "lung_surfaces",
+   "etymology": "Greek basis 'step, pedestal'",
+   "function": "Hollow lower surface resting on the diaphragm; blood flow and ventilation are greatest near it.",
+   "images": []
+  },
+  {
+   "id": "costal_surface",
+   "name": "Costal surface",
+   "parent": "lung_surfaces",
+   "etymology": "Latin costa 'rib'",
+   "function": "Large curved outer surface facing the ribs.",
+   "images": []
+  },
+  {
+   "id": "mediastinal_surface",
+   "name": "Mediastinal surface",
+   "parent": "lung_surfaces",
+   "etymology": "Latin mediastinus 'standing in the middle'",
+   "function": "Inner surface facing the heart and great vessels, whose imprints it bears.",
+   "images": []
+  },
+  {
+   "id": "lung_hilum",
+   "name": "Hilum of the lung",
+   "parent": "lung_surfaces",
+   "etymology": "Latin hilum 'trifle, eye of a bean'",
+   "function": "Gate on the inner surface for bronchus, vessels, nerves and lymphatics, together called the root of the lung.",
+   "images": []
+  },
+  {
+   "id": "bronchopulmonary_segments",
+   "name": "Bronchopulmonary segments",
+   "parent": "lung_surfaces",
+   "etymology": "Greek bronchos 'windpipe' + Latin pulmo 'lung'",
+   "function": "Wedge-shaped units with their own bronchus and artery; a surgeon can remove one alone.",
+   "images": []
+  },
+  {
+   "id": "pulmonary_lobule",
+   "name": "Pulmonary lobule",
+   "parent": "lung_surfaces",
+   "etymology": "Greek lobos 'lobe' + Latin diminutive -ulus",
+   "function": "Smallest unit visible to the naked eye, 1 to 2.5 cm across, outlined by thin walls that become visible when dust settles there.",
+   "images": []
+  },
+  {
+   "id": "lung_interstitium",
+   "name": "Interstitium of the lung",
+   "parent": "lung_surfaces",
+   "etymology": "Latin interstitium 'space between'",
+   "function": "Fine connective tissue with elastic fibres between alveoli and around vessels; scarring makes the lung stiff.",
+   "images": []
+  },
+  {
+   "id": "pleura",
+   "name": "Pleura",
+   "parent": "lungs_pleura",
+   "etymology": "Greek pleura 'rib, side'",
+   "function": "Thin double skin that lets the lung glide on the chest wall and ties the two together.",
+   "images": []
+  },
+  {
+   "id": "visceral_pleura",
+   "name": "Visceral pleura",
+   "parent": "pleura",
+   "etymology": "Latin viscera 'internal organs'",
+   "function": "Inner sheet fused with the lung surface and dipping into its clefts; feels no pain.",
+   "images": [],
+   "synonyms": [
+    "pulmonary pleura"
+   ]
+  },
+  {
+   "id": "parietal_pleura",
+   "name": "Parietal pleura",
+   "parent": "pleura",
+   "etymology": "Latin paries 'wall'",
+   "function": "Outer sheet lining ribs, diaphragm and mediastinum; very sensitive to pain and makes most of the fluid.",
+   "images": []
+  },
+  {
+   "id": "pleural_cavity",
+   "name": "Pleural cavity",
+   "parent": "pleura",
+   "etymology": "Latin cavus 'hollow'",
+   "function": "Narrow gap with only a few millilitres of fluid; its pressure is normally below that of the air.",
+   "images": []
+  },
+  {
+   "id": "pleural_fluid",
+   "name": "Pleural fluid",
+   "parent": "pleura",
+   "etymology": "Latin fluere 'to flow'",
+   "function": "Thin film that lets the sheets slide and holds them together like two wet panes of glass.",
+   "images": []
+  },
+  {
+   "id": "costodiaphragmatic_recess",
+   "name": "Costodiaphragmatic recess",
+   "parent": "pleura",
+   "etymology": "Latin costa 'rib' + Greek diaphragma 'partition'",
+   "function": "Deep fold at the lower edge into which the lung moves in deep breaths; fluid gathers here first.",
+   "images": []
+  },
+  {
+   "id": "mediastinum",
+   "name": "Mediastinum",
+   "parent": "lungs_pleura",
+   "etymology": "Latin mediastinus 'standing in the middle'",
+   "function": "Space between the lungs with heart, great vessels, trachea, oesophagus and thymus.",
+   "images": []
+  },
+  {
+   "id": "lung_vessels",
+   "name": "Vessels of the lung",
+   "parent": "lungs_pleura",
+   "etymology": "Latin vascellum 'small vessel'",
+   "function": "Two blood supplies, one for gas exchange and one for feeding the tissue, and a dense lymph network.",
+   "images": []
+  },
+  {
+   "id": "pulmonary_arteries",
+   "name": "Pulmonary arteries",
+   "parent": "lung_vessels",
+   "etymology": "Latin pulmo 'lung' + Greek arteria 'windpipe, artery'",
+   "function": "Carry blood low in oxygen from the right heart, alongside the bronchi.",
+   "images": []
+  },
+  {
+   "id": "pulmonary_capillaries",
+   "name": "Pulmonary capillaries",
+   "parent": "lung_vessels",
+   "etymology": "Latin capillus 'hair'",
+   "function": "Dense net around the alveoli; blood takes about 0.75 seconds to pass at rest and is saturated after a third of that time.",
+   "images": []
+  },
+  {
+   "id": "pulmonary_veins",
+   "name": "Pulmonary veins",
+   "parent": "lung_vessels",
+   "etymology": "Latin vena 'vein'",
+   "function": "Usually four veins that run between the segments and bring oxygen-rich blood to the left atrium.",
+   "images": []
+  },
+  {
+   "id": "bronchial_arteries",
+   "name": "Bronchial arteries",
+   "parent": "lung_vessels",
+   "etymology": "Greek bronchos 'windpipe'",
+   "function": "Small branches of the aorta that feed the airway walls; the usual source when a patient coughs up much blood.",
+   "images": []
+  },
+  {
+   "id": "lung_lymphatics",
+   "name": "Lymphatics of the lung",
+   "parent": "lung_vessels",
+   "etymology": "Latin lympha 'clear water'",
+   "function": "Carry off fluid and particles to nodes at the hilum and keep the lung dry.",
+   "images": []
+  },
+  {
+   "id": "hilar_lymph_nodes",
+   "name": "Hilar lymph nodes",
+   "parent": "lung_vessels",
+   "etymology": "Latin hilum 'trifle' + nodus 'knot'",
+   "function": "Filter the lymph of the lung; swollen in tuberculosis, sarcoidosis and lung cancer.",
+   "images": []
+  },
+  {
+   "id": "lung_nerves",
+   "name": "Nerves of lung and pleura",
+   "parent": "lungs_pleura",
+   "etymology": "Latin nervus 'sinew, nerve'",
+   "function": "Autonomic fibres for muscle, glands and vessels, and sensory fibres for reflexes and pain.",
+   "images": []
+  },
+  {
+   "id": "pulmonary_plexus",
+   "name": "Pulmonary plexus",
+   "parent": "lung_nerves",
+   "etymology": "Latin pulmo 'lung' + plexus 'braid'",
+   "function": "Network of vagal and sympathetic fibres around the hilum.",
+   "images": []
+  },
+  {
+   "id": "vagus_lung",
+   "name": "Vagal fibres of the airways",
+   "parent": "lung_nerves",
+   "etymology": "Latin vagus 'wandering'",
+   "function": "Narrow the airways, stimulate glands and carry signals of stretch and irritation to the brainstem.",
+   "images": []
+  },
+  {
+   "id": "sympathetic_lung",
+   "name": "Sympathetic supply of the lung",
+   "parent": "lung_nerves",
+   "etymology": "Greek syn 'together' + pathos 'feeling'",
+   "function": "Few direct fibres to the airway muscle in humans; widening depends mostly on adrenaline from the blood.",
+   "images": []
+  },
+  {
+   "id": "acinus",
+   "name": "Pulmonary acinus",
+   "parent": "gas_exchange_area",
+   "etymology": "Latin acinus 'berry'",
+   "function": "Everything supplied by one terminal bronchiole; the working unit of gas exchange.",
+   "images": [],
+   "synonyms": [
+    "respiratory unit"
+   ]
+  },
+  {
+   "id": "respiratory_bronchioles",
+   "name": "Respiratory bronchioles",
+   "parent": "acinus",
+   "etymology": "Latin respirare 'to breathe again'",
+   "function": "First airways with some alveoli in their walls; smoke damage often starts here.",
+   "images": []
+  },
+  {
+   "id": "alveolar_ducts",
+   "name": "Alveolar ducts",
+   "parent": "acinus",
+   "etymology": "Latin alveolus 'small hollow' + ductus 'leading'",
+   "function": "Passages whose walls consist almost only of openings to alveoli.",
+   "images": []
+  },
+  {
+   "id": "alveolar_sacs",
+   "name": "Alveolar sacs",
+   "parent": "acinus",
+   "etymology": "Latin alveolus 'small hollow' + saccus 'bag'",
+   "function": "Blind ends of the airways, clusters of alveoli around a common space.",
+   "images": []
+  },
+  {
+   "id": "alveoli",
+   "name": "Alveoli",
+   "parent": "gas_exchange_area",
+   "etymology": "Latin alveolus 'small hollow'",
+   "function": "Air sacs about 0.2 to 0.3 mm wide with a total surface of about 100 square metres, wrapped in capillaries.",
+   "images": [],
+   "synonyms": [
+    "air sacs"
+   ]
+  },
+  {
+   "id": "type_1_pneumocytes",
+   "name": "Type I pneumocytes",
+   "parent": "alveoli",
+   "etymology": "Greek pneumon 'lung' + kytos 'hollow vessel, cell'",
+   "function": "Extremely flat cells that cover about 95 percent of the surface and let gases through; cannot divide.",
+   "images": [],
+   "synonyms": [
+    "type I alveolar cells"
+   ]
+  },
+  {
+   "id": "type_2_pneumocytes",
+   "name": "Type II pneumocytes",
+   "parent": "alveoli",
+   "etymology": "Greek pneumon 'lung' + kytos 'hollow vessel, cell'",
+   "function": "Cuboidal cells that make surfactant, pump fluid out and replace damaged flat cells by dividing.",
+   "images": [],
+   "synonyms": [
+    "type II alveolar cells"
+   ]
+  },
+  {
+   "id": "alveolar_macrophages",
+   "name": "Alveolar macrophages",
+   "parent": "alveoli",
+   "etymology": "Greek makros 'large' + phagein 'to eat'",
+   "function": "Roaming scavengers that swallow dust, germs and old surfactant; leave by the mucus or the lymph.",
+   "images": [],
+   "synonyms": [
+    "dust cells"
+   ]
+  },
+  {
+   "id": "interalveolar_septum",
+   "name": "Interalveolar septum",
+   "parent": "alveoli",
+   "etymology": "Latin inter 'between' + saeptum 'fence'",
+   "function": "Thin wall between two air sacs with capillaries and elastic fibres; destroyed in emphysema.",
+   "images": []
+  },
+  {
+   "id": "pores_of_kohn",
+   "name": "Pores of Kohn",
+   "parent": "alveoli",
+   "etymology": "Hans Kohn, German physician (1866-1935)",
+   "function": "Tiny holes between neighbouring air sacs that even out pressure and give air a detour.",
+   "images": []
+  },
+  {
+   "id": "surfactant",
+   "name": "Surfactant",
+   "parent": "alveoli",
+   "etymology": "English surface-active agent",
+   "function": "Film of phospholipids and proteins that lowers surface tension, keeps small alveoli from collapsing and eases breathing in.",
+   "images": []
+  },
+  {
+   "id": "dppc",
+   "name": "Dipalmitoylphosphatidylcholine (DPPC)",
+   "parent": "surfactant",
+   "etymology": "Named after its chemical parts; Greek lekithos 'egg yolk' for lecithin",
+   "function": "Main lipid of the film; packs tightly when the air sac shrinks and lowers the tension almost to zero.",
+   "images": [],
+   "synonyms": [
+    "dipalmitoyl lecithin",
+    "DPPC"
+   ]
+  },
+  {
+   "id": "surfactant_proteins",
+   "name": "Surfactant proteins",
+   "parent": "surfactant",
+   "etymology": "Greek proteios 'of first rank'",
+   "function": "Proteins A and D mark germs for removal, B and C spread the lipid film.",
+   "images": []
+  },
+  {
+   "id": "alveolar_fluid",
+   "name": "Alveolar lining fluid",
+   "parent": "alveoli",
+   "etymology": "Latin fluere 'to flow'",
+   "function": "Very thin water layer in which gases dissolve before they cross into the blood.",
+   "images": []
+  },
+  {
+   "id": "blood_air_barrier",
+   "name": "Blood-air barrier",
+   "parent": "gas_exchange_area",
+   "etymology": "Old French barriere 'obstacle'",
+   "function": "Flat alveolar cell, shared basement membrane and capillary wall, in places only 0.2 to 0.6 micrometres thick.",
+   "images": [],
+   "synonyms": [
+    "respiratory membrane"
+   ]
+  },
+  {
+   "id": "fused_basement_membrane",
+   "name": "Fused basement membrane",
+   "parent": "blood_air_barrier",
+   "etymology": "Greek basis 'step, pedestal' + Latin membrana 'skin'",
+   "function": "Common layer of alveolar cell and capillary; holds the thin barrier together under pressure.",
+   "images": []
+  },
+  {
+   "id": "lung_capillary_endothelium",
+   "name": "Endothelium of the lung capillaries",
+   "parent": "blood_air_barrier",
+   "etymology": "Greek endon 'within' + thele 'nipple'",
+   "function": "Thin inner layer of the capillary; also carries the enzyme ACE, which activates angiotensin.",
+   "images": []
+  },
+  {
+   "id": "inspiration",
+   "name": "Inspiration",
+   "parent": "breathing_mechanics",
+   "etymology": "Latin inspirare 'to breathe into'",
+   "function": "Active phase: the chest widens, pressure in the lungs drops and air flows in.",
+   "images": [],
+   "synonyms": [
+    "inhalation",
+    "breathing in"
+   ]
+  },
+  {
+   "id": "expiration",
+   "name": "Expiration",
+   "parent": "breathing_mechanics",
+   "etymology": "Latin exspirare 'to breathe out'",
+   "function": "At rest passive: the stretched lungs shrink back and push the air out.",
+   "images": [],
+   "synonyms": [
+    "exhalation",
+    "breathing out"
+   ]
+  },
+  {
+   "id": "forced_expiration",
+   "name": "Forced expiration",
+   "parent": "breathing_mechanics",
+   "etymology": "Old French force 'strength'",
+   "function": "Active breathing out with abdominal and internal intercostal muscles, as in coughing, singing or sport.",
+   "images": []
+  },
+  {
+   "id": "inspiratory_muscles",
+   "name": "Inspiratory muscles",
+   "parent": "breathing_mechanics",
+   "etymology": "Latin inspirare 'to breathe into'",
+   "function": "Muscles that enlarge the chest; one of them does most of the work at rest, the others join in with effort.",
+   "images": []
+  },
+  {
+   "id": "diaphragm_breathing",
+   "name": "Diaphragm",
+   "parent": "inspiratory_muscles",
+   "etymology": "Greek diaphragma 'partition'",
+   "function": "Dome of muscle below the lungs that flattens and does most of the work of quiet breathing.",
+   "images": []
+  },
+  {
+   "id": "external_intercostals_breathing",
+   "name": "External intercostal muscles",
+   "parent": "inspiratory_muscles",
+   "etymology": "Latin inter 'between' + costa 'rib'",
+   "function": "Lift the ribs and widen the chest sideways and forwards.",
+   "images": []
+  },
+  {
+   "id": "accessory_inspiratory",
+   "name": "Accessory muscles of inspiration",
+   "parent": "inspiratory_muscles",
+   "etymology": "Latin accessorius 'additional'",
+   "function": "Scalenes, sternocleidomastoid and, with propped arms, the pectorals; visible work of these muscles signals shortness of breath.",
+   "images": []
+  },
+  {
+   "id": "expiratory_muscles",
+   "name": "Expiratory muscles",
+   "parent": "breathing_mechanics",
+   "etymology": "Latin exspirare 'to breathe out'",
+   "function": "Muscles that make the chest smaller in effort.",
+   "images": []
+  },
+  {
+   "id": "abdominal_muscles_breathing",
+   "name": "Abdominal muscles in breathing",
+   "parent": "expiratory_muscles",
+   "etymology": "Latin abdomen 'belly'",
+   "function": "Press the organs up against the diaphragm; needed for a strong cough.",
+   "images": []
+  },
+  {
+   "id": "internal_intercostals_breathing",
+   "name": "Internal intercostal muscles",
+   "parent": "expiratory_muscles",
+   "etymology": "Latin inter 'between' + costa 'rib'",
+   "function": "Pull the ribs down in forceful breathing out.",
+   "images": []
+  },
+  {
+   "id": "breathing_pressures",
+   "name": "Pressures in breathing",
+   "parent": "breathing_mechanics",
+   "etymology": "Latin pressura 'pressing'",
+   "function": "Differences of a few centimetres of water that drive the air.",
+   "images": []
+  },
+  {
+   "id": "alveolar_pressure",
+   "name": "Alveolar pressure",
+   "parent": "breathing_pressures",
+   "etymology": "Latin alveolus 'small hollow'",
+   "function": "Falls about 1 cmH2O below the outside air in quiet breathing in and rises above it in breathing out.",
+   "images": [],
+   "synonyms": [
+    "intrapulmonary pressure"
+   ]
+  },
+  {
+   "id": "pleural_pressure",
+   "name": "Pleural pressure",
+   "parent": "breathing_pressures",
+   "etymology": "Greek pleura 'rib, side'",
+   "function": "About 5 cmH2O below the outside air at rest and about 8 below after breathing in; keeps the lung open.",
+   "images": [],
+   "synonyms": [
+    "intrapleural pressure"
+   ]
+  },
+  {
+   "id": "transpulmonary_pressure",
+   "name": "Transpulmonary pressure",
+   "parent": "breathing_pressures",
+   "etymology": "Latin trans 'across' + pulmo 'lung'",
+   "function": "Difference between the pressure in the alveoli and around the lung; it stretches the lung.",
+   "images": []
+  },
+  {
+   "id": "boyles_law",
+   "name": "Boyle's law",
+   "parent": "breathing_pressures",
+   "etymology": "Robert Boyle, Irish natural philosopher (1627-1691)",
+   "function": "When a gas gets more space at the same temperature, its pressure falls; the reason why widening the chest draws in air.",
+   "images": []
+  },
+  {
+   "id": "lung_elasticity",
+   "name": "Elasticity of the lung",
+   "parent": "breathing_mechanics",
+   "etymology": "Greek elastos 'flexible'",
+   "function": "The tendency to shrink back after stretching.",
+   "images": []
+  },
+  {
+   "id": "lung_compliance",
+   "name": "Compliance",
+   "parent": "lung_elasticity",
+   "etymology": "Latin complere 'to fill up'",
+   "function": "Change in volume per change in pressure: low in stiff, scarred lungs, high in emphysema.",
+   "images": []
+  },
+  {
+   "id": "elastic_recoil",
+   "name": "Elastic recoil",
+   "parent": "lung_elasticity",
+   "etymology": "Old French reculer 'to go back'",
+   "function": "Pull of the lung to a smaller size, about one third from elastic fibres and two thirds from surface tension.",
+   "images": []
+  },
+  {
+   "id": "surface_tension",
+   "name": "Surface tension",
+   "parent": "lung_elasticity",
+   "etymology": "Latin superficies 'surface' + tensio 'stretching'",
+   "function": "Inward pull of the water film in the alveoli that tends to make them collapse.",
+   "images": []
+  },
+  {
+   "id": "laplace_law",
+   "name": "Law of Laplace",
+   "parent": "lung_elasticity",
+   "etymology": "Pierre-Simon Laplace, French scholar (1749-1827)",
+   "function": "Pressure in a bubble rises with surface tension and falls with its radius, so small alveoli would empty into large ones.",
+   "images": []
+  },
+  {
+   "id": "airway_resistance",
+   "name": "Airway resistance",
+   "parent": "breathing_mechanics",
+   "etymology": "Latin resistere 'to stand against'",
+   "function": "Friction of the flowing air; greatest in the medium-sized bronchi, tiny in the many small ones together.",
+   "images": []
+  },
+  {
+   "id": "poiseuille_law",
+   "name": "Law of Poiseuille",
+   "parent": "airway_resistance",
+   "etymology": "Jean Poiseuille, French physician (1797-1869)",
+   "function": "In smooth flow, half the radius means sixteen times the resistance.",
+   "images": []
+  },
+  {
+   "id": "airway_calibre",
+   "name": "Airway width (bronchomotor tone)",
+   "parent": "breathing_mechanics",
+   "etymology": "Greek bronchos 'windpipe' + Latin motor 'mover' + Greek tonos 'tension'",
+   "function": "Balance between narrowing and widening signals at the airway muscle; slightly narrow at rest and narrowest in the early morning.",
+   "images": []
+  },
+  {
+   "id": "bronchoconstriction",
+   "name": "Bronchoconstriction",
+   "parent": "airway_calibre",
+   "etymology": "Greek bronchos 'windpipe' + Latin constringere 'to tighten'",
+   "function": "Narrowing of the airways by muscle, triggered by the vagus nerve, histamine or cold air.",
+   "images": []
+  },
+  {
+   "id": "bronchodilation",
+   "name": "Bronchodilation",
+   "parent": "airway_calibre",
+   "etymology": "Greek bronchos 'windpipe' + Latin dilatare 'to widen'",
+   "function": "Widening of the airways when beta-2 receptors are stimulated; used in asthma sprays.",
+   "images": []
+  },
+  {
+   "id": "dynamic_compression",
+   "name": "Dynamic airway compression",
+   "parent": "breathing_mechanics",
+   "etymology": "Greek dynamis 'power' + Latin comprimere 'to press together'",
+   "function": "In forced breathing out the pressure around the airways squeezes them, so more effort gives no more flow.",
+   "images": []
+  },
+  {
+   "id": "work_of_breathing",
+   "name": "Work of breathing",
+   "parent": "breathing_mechanics",
+   "etymology": "Old English weorc 'work'",
+   "function": "Energy spent against elasticity and resistance: a few percent of the body's use at rest, much more in lung disease.",
+   "images": []
+  },
+  {
+   "id": "lung_volumes",
+   "name": "Lung volumes",
+   "parent": "lung_function",
+   "etymology": "Latin volumen 'roll, bulk'",
+   "function": "Four basic amounts that do not overlap; typical values are for a young adult man.",
+   "images": []
+  },
+  {
+   "id": "tidal_volume",
+   "name": "Tidal volume",
+   "parent": "lung_volumes",
+   "etymology": "Old English tid 'time' (as of the tides)",
+   "function": "Air moved in one quiet breath, about 0.5 litres.",
+   "images": [],
+   "synonyms": [
+    "TV"
+   ]
+  },
+  {
+   "id": "inspiratory_reserve",
+   "name": "Inspiratory reserve volume",
+   "parent": "lung_volumes",
+   "etymology": "Latin reservare 'to keep back'",
+   "function": "Extra air that can still be taken in after a normal breath, about 3 litres.",
+   "images": [],
+   "synonyms": [
+    "IRV"
+   ]
+  },
+  {
+   "id": "expiratory_reserve",
+   "name": "Expiratory reserve volume",
+   "parent": "lung_volumes",
+   "etymology": "Latin reservare 'to keep back'",
+   "function": "Extra air that can still be blown out after a normal breath, about 1.2 litres.",
+   "images": [],
+   "synonyms": [
+    "ERV"
+   ]
+  },
+  {
+   "id": "residual_volume",
+   "name": "Residual volume",
+   "parent": "lung_volumes",
+   "etymology": "Latin residuus 'left over'",
+   "function": "Air that stays after the deepest breath out, about 1.2 litres; cannot be measured by simple spirometry.",
+   "images": [],
+   "synonyms": [
+    "RV"
+   ]
+  },
+  {
+   "id": "lung_capacities",
+   "name": "Lung capacities",
+   "parent": "lung_function",
+   "etymology": "Latin capax 'able to hold much'",
+   "function": "Sums of two or more basic amounts, more useful in practice than the single ones.",
+   "images": []
+  },
+  {
+   "id": "vital_capacity",
+   "name": "Vital capacity",
+   "parent": "lung_capacities",
+   "etymology": "Latin vitalis 'of life'",
+   "function": "Most air that can be moved in one breath, about 4 to 5 litres; falls with age.",
+   "images": [],
+   "synonyms": [
+    "VC"
+   ]
+  },
+  {
+   "id": "inspiratory_capacity",
+   "name": "Inspiratory capacity",
+   "parent": "lung_capacities",
+   "etymology": "Latin inspirare 'to breathe into'",
+   "function": "Most air that can be taken in from the resting position, about 3.5 litres.",
+   "images": []
+  },
+  {
+   "id": "functional_residual_capacity",
+   "name": "Functional residual capacity",
+   "parent": "lung_capacities",
+   "etymology": "Latin functio 'performance' + residuus 'left over'",
+   "function": "Air in the lungs at the end of a quiet breath, about 2.4 litres; buffers the gas levels between breaths.",
+   "images": [],
+   "synonyms": [
+    "FRC"
+   ]
+  },
+  {
+   "id": "total_lung_capacity",
+   "name": "Total lung capacity",
+   "parent": "lung_capacities",
+   "etymology": "Latin totus 'whole'",
+   "function": "All the air in the lungs after the deepest breath in, about 6 litres.",
+   "images": [],
+   "synonyms": [
+    "TLC"
+   ]
+  },
+  {
+   "id": "ventilation",
+   "name": "Ventilation",
+   "parent": "lung_function",
+   "etymology": "Latin ventus 'wind'",
+   "function": "Movement of fresh air into and out of the lungs.",
+   "images": []
+  },
+  {
+   "id": "minute_ventilation",
+   "name": "Minute ventilation",
+   "parent": "ventilation",
+   "etymology": "Latin minuta 'small part' (of an hour)",
+   "function": "Air breathed per minute: about 6 to 8 litres at rest, over 100 in hard exercise.",
+   "images": []
+  },
+  {
+   "id": "alveolar_ventilation",
+   "name": "Alveolar ventilation",
+   "parent": "ventilation",
+   "etymology": "Latin alveolus 'small hollow'",
+   "function": "The part that reaches the alveoli; deep slow breaths raise it more than shallow fast ones.",
+   "images": []
+  },
+  {
+   "id": "anatomical_dead_space",
+   "name": "Anatomical dead space",
+   "parent": "ventilation",
+   "etymology": "Old English dead 'dead' + Latin spatium 'room'",
+   "function": "About 150 ml in the conducting airways that take no part in gas exchange.",
+   "images": []
+  },
+  {
+   "id": "physiological_dead_space",
+   "name": "Physiological dead space",
+   "parent": "ventilation",
+   "etymology": "Greek physis 'nature' + logos 'word'",
+   "function": "Conducting airways plus alveoli without blood flow; rises in lung embolism.",
+   "images": []
+  },
+  {
+   "id": "function_tests",
+   "name": "Lung function tests",
+   "parent": "lung_function",
+   "etymology": "Latin testum 'earthen pot' (for testing metals)",
+   "function": "Measurements that show whether the airways are narrowed or the lungs too small or stiff.",
+   "images": []
+  },
+  {
+   "id": "spirometry",
+   "name": "Spirometry",
+   "parent": "function_tests",
+   "etymology": "Latin spirare 'to breathe' + Greek metron 'measure'",
+   "function": "Records volume and flow while the patient blows out as hard and long as possible.",
+   "images": []
+  },
+  {
+   "id": "fvc",
+   "name": "Forced vital capacity (FVC)",
+   "parent": "function_tests",
+   "etymology": "Latin vitalis 'of life'",
+   "function": "All the air that can be blown out by force after a full breath; reduced in stiff or small lungs.",
+   "images": [],
+   "synonyms": [
+    "forced vital capacity"
+   ]
+  },
+  {
+   "id": "fev1",
+   "name": "FEV1",
+   "parent": "function_tests",
+   "etymology": "Short for forced expiratory volume in 1 second",
+   "function": "Air blown out in the first second; the main number for following asthma and COPD.",
+   "images": [],
+   "synonyms": [
+    "forced expiratory volume in one second"
+   ]
+  },
+  {
+   "id": "fev1_ratio",
+   "name": "FEV1/FVC ratio",
+   "parent": "function_tests",
+   "etymology": "Latin ratio 'reckoning'",
+   "function": "Normally over about 70 to 80 percent; low in obstructive, normal or high in restrictive disease.",
+   "images": [],
+   "synonyms": [
+    "Tiffeneau index"
+   ]
+  },
+  {
+   "id": "peak_flow",
+   "name": "Peak expiratory flow",
+   "parent": "function_tests",
+   "etymology": "Middle English pike 'pointed top'",
+   "function": "Highest speed of blowing out; easy to check at home with a small meter in asthma.",
+   "images": [],
+   "synonyms": [
+    "PEF",
+    "peak flow"
+   ]
+  },
+  {
+   "id": "diffusing_capacity",
+   "name": "Diffusing capacity (DLCO)",
+   "parent": "function_tests",
+   "etymology": "Latin diffundere 'to pour out'",
+   "function": "Measures with a trace of carbon monoxide how well gas crosses into the blood; low in emphysema and fibrosis.",
+   "images": [],
+   "synonyms": [
+    "transfer factor"
+   ]
+  },
+  {
+   "id": "pulse_oximetry",
+   "name": "Pulse oximetry",
+   "parent": "function_tests",
+   "etymology": "Latin pulsus 'beat' + Greek oxys 'sharp' (oxygen) + metron 'measure'",
+   "function": "Clip on the finger that reads oxygen saturation from red and infrared light; fooled by carbon monoxide.",
+   "images": []
+  },
+  {
+   "id": "blood_gas_analysis",
+   "name": "Arterial blood gas analysis",
+   "parent": "function_tests",
+   "etymology": "Greek analysis 'loosening up'",
+   "function": "Measures oxygen, carbon dioxide and pH in arterial blood and shows how well breathing works.",
+   "images": [],
+   "synonyms": [
+    "ABG"
+   ]
+  },
+  {
+   "id": "respiratory_gases",
+   "name": "Respiratory gases",
+   "parent": "gas_transport",
+   "etymology": "Greek khaos 'empty space' (source of the word gas)",
+   "function": "The gases exchanged between air, blood and cells, and those that disturb the exchange.",
+   "images": []
+  },
+  {
+   "id": "inspired_air",
+   "name": "Inspired air",
+   "parent": "respiratory_gases",
+   "etymology": "Latin inspirare 'to breathe into'",
+   "function": "About 21 percent oxygen, 78 percent nitrogen and 0.04 percent carbon dioxide.",
+   "images": []
+  },
+  {
+   "id": "alveolar_air",
+   "name": "Alveolar air",
+   "parent": "respiratory_gases",
+   "etymology": "Latin alveolus 'small hollow' + aer 'air'",
+   "function": "Moist air with an oxygen pressure of about 100 mmHg (13 kPa) and a carbon dioxide pressure of about 40 mmHg (5.3 kPa).",
+   "images": []
+  },
+  {
+   "id": "oxygen",
+   "name": "Oxygen",
+   "parent": "respiratory_gases",
+   "etymology": "Greek oxys 'sharp, acid' + gennan 'to produce'",
+   "function": "Accepts the electrons at the end of the respiratory chain; without it cells make too little ATP.",
+   "images": [],
+   "synonyms": [
+    "O2"
+   ]
+  },
+  {
+   "id": "carbon_dioxide",
+   "name": "Carbon dioxide",
+   "parent": "respiratory_gases",
+   "etymology": "Latin carbo 'coal' + Greek di 'two' + oxys 'sharp'",
+   "function": "Waste gas of metabolism; main driver of breathing and half of the most important buffer of the blood.",
+   "images": [],
+   "synonyms": [
+    "CO2"
+   ]
+  },
+  {
+   "id": "carbon_monoxide",
+   "name": "Carbon monoxide",
+   "parent": "respiratory_gases",
+   "etymology": "Latin carbo 'coal' + Greek monos 'single' + oxys 'sharp'",
+   "function": "Odourless gas from poor burning that binds haemoglobin over 200 times more firmly than oxygen.",
+   "images": [],
+   "synonyms": [
+    "CO"
+   ]
+  },
+  {
+   "id": "gas_laws",
+   "name": "Laws of gas exchange",
+   "parent": "gas_transport",
+   "etymology": "Old English lagu 'law'",
+   "function": "Rules that explain how fast and in which direction gases move.",
+   "images": []
+  },
+  {
+   "id": "partial_pressure",
+   "name": "Partial pressure",
+   "parent": "gas_laws",
+   "etymology": "Latin pars 'part' + pressura 'pressing'",
+   "function": "Share of one gas in the total pressure; gases always move from high to low values.",
+   "images": []
+  },
+  {
+   "id": "ficks_law",
+   "name": "Fick's law of diffusion",
+   "parent": "gas_laws",
+   "etymology": "Adolf Fick, German physiologist (1829-1901)",
+   "function": "Diffusion rises with area and pressure difference and falls with thickness, which explains large thin alveoli.",
+   "images": []
+  },
+  {
+   "id": "henrys_law",
+   "name": "Henry's law",
+   "parent": "gas_laws",
+   "etymology": "William Henry, English chemist (1774-1836)",
+   "function": "The amount of a gas dissolved in a liquid rises with its pressure; the cause of divers' bends when nitrogen bubbles out.",
+   "images": []
+  },
+  {
+   "id": "external_respiration",
+   "name": "Pulmonary gas exchange",
+   "parent": "gas_transport",
+   "etymology": "Latin pulmo 'lung'",
+   "function": "Diffusion of oxygen into and carbon dioxide out of the blood in the lungs.",
+   "images": [],
+   "synonyms": [
+    "external respiration"
+   ]
+  },
+  {
+   "id": "internal_respiration",
+   "name": "Tissue gas exchange",
+   "parent": "gas_transport",
+   "etymology": "Old French tissu 'woven'",
+   "function": "Diffusion of oxygen from the blood to the cells and of carbon dioxide the other way.",
+   "images": [],
+   "synonyms": [
+    "internal respiration"
+   ]
+  },
+  {
+   "id": "oxygen_carriage",
+   "name": "Oxygen transport in the blood",
+   "parent": "gas_transport",
+   "etymology": "Latin transportare 'to carry across'",
+   "function": "About 98 percent bound to haemoglobin and 2 percent dissolved, together about 200 ml per litre of blood.",
+   "images": []
+  },
+  {
+   "id": "dissolved_oxygen",
+   "name": "Dissolved oxygen",
+   "parent": "oxygen_carriage",
+   "etymology": "Latin dissolvere 'to loosen apart'",
+   "function": "Small share in the plasma, about 3 ml per litre; it makes the pressure that drives diffusion.",
+   "images": []
+  },
+  {
+   "id": "haemoglobin_resp",
+   "name": "Haemoglobin",
+   "parent": "oxygen_carriage",
+   "etymology": "Greek haima 'blood' + Latin globus 'sphere'",
+   "function": "Red protein with four haem groups; each binds one oxygen molecule and helps the next to bind.",
+   "images": [],
+   "synonyms": [
+    "Hb"
+   ]
+  },
+  {
+   "id": "oxyhaemoglobin",
+   "name": "Oxyhaemoglobin",
+   "parent": "oxygen_carriage",
+   "etymology": "Greek oxys 'sharp' (oxygen) + haima 'blood'",
+   "function": "Bright red loaded form that leaves the lungs about 97 percent saturated.",
+   "images": []
+  },
+  {
+   "id": "deoxyhaemoglobin",
+   "name": "Deoxyhaemoglobin",
+   "parent": "oxygen_carriage",
+   "etymology": "Latin de 'away' + Greek oxys 'sharp' (oxygen)",
+   "function": "Darker unloaded form that binds protons and carbon dioxide; a large amount makes the skin look blue.",
+   "images": []
+  },
+  {
+   "id": "dissociation_curve",
+   "name": "Oxygen dissociation curve",
+   "parent": "oxygen_carriage",
+   "etymology": "Latin dissociare 'to separate'",
+   "function": "S-shaped link between oxygen pressure and saturation: flat top for safety, steep middle for easy release.",
+   "images": [],
+   "synonyms": [
+    "oxygen binding curve"
+   ]
+  },
+  {
+   "id": "bohr_effect",
+   "name": "Bohr effect",
+   "parent": "oxygen_carriage",
+   "etymology": "Christian Bohr, Danish physiologist (1855-1911)",
+   "function": "Acid and carbon dioxide weaken the binding of oxygen, so working tissue gets more.",
+   "images": []
+  },
+  {
+   "id": "bpg",
+   "name": "2,3-Bisphosphoglycerate",
+   "parent": "oxygen_carriage",
+   "etymology": "Greek phos 'light' + glykys 'sweet'",
+   "function": "Made in red cells; loosens the binding of oxygen and rises at high altitude and in anaemia.",
+   "images": [],
+   "synonyms": [
+    "2,3-BPG",
+    "2,3-DPG"
+   ]
+  },
+  {
+   "id": "fetal_haemoglobin",
+   "name": "Fetal haemoglobin",
+   "parent": "oxygen_carriage",
+   "etymology": "Latin fetus 'offspring' + Greek haima 'blood'",
+   "function": "Binds oxygen more firmly than the adult form, so the child can draw it from the mother's blood.",
+   "images": [],
+   "synonyms": [
+    "HbF"
+   ]
+  },
+  {
+   "id": "co2_carriage",
+   "name": "Carbon dioxide transport in the blood",
+   "parent": "gas_transport",
+   "etymology": "Latin transportare 'to carry across'",
+   "function": "Mostly as bicarbonate, the rest bound to protein or dissolved.",
+   "images": []
+  },
+  {
+   "id": "dissolved_co2",
+   "name": "Dissolved carbon dioxide",
+   "parent": "co2_carriage",
+   "etymology": "Latin dissolvere 'to loosen apart'",
+   "function": "About 5 to 10 percent of the total; about twenty times more soluble than oxygen.",
+   "images": []
+  },
+  {
+   "id": "carbonic_anhydrase",
+   "name": "Carbonic anhydrase",
+   "parent": "co2_carriage",
+   "etymology": "Latin carbo 'coal' + Greek an 'without' + hydor 'water'",
+   "function": "Very fast enzyme in red cells that joins carbon dioxide and water to carbonic acid, and reverses this in the lung.",
+   "images": []
+  },
+  {
+   "id": "bicarbonate",
+   "name": "Bicarbonate",
+   "parent": "co2_carriage",
+   "etymology": "Latin bi 'two' + carbo 'coal'",
+   "function": "Carries about 70 to 90 percent of the carbon dioxide in the plasma and buffers acid.",
+   "images": [],
+   "synonyms": [
+    "hydrogen carbonate",
+    "HCO3"
+   ]
+  },
+  {
+   "id": "chloride_shift",
+   "name": "Chloride shift",
+   "parent": "co2_carriage",
+   "etymology": "Greek chloros 'pale green'",
+   "function": "Exchange of bicarbonate for chloride across the red cell membrane; keeps the charge balanced.",
+   "images": [],
+   "synonyms": [
+    "Hamburger shift"
+   ]
+  },
+  {
+   "id": "carbaminohaemoglobin",
+   "name": "Carbaminohaemoglobin",
+   "parent": "co2_carriage",
+   "etymology": "Latin carbo 'coal' + amine + Greek haima 'blood'",
+   "function": "Carbon dioxide bound to the protein part of haemoglobin, not to the iron.",
+   "images": []
+  },
+  {
+   "id": "haldane_effect",
+   "name": "Haldane effect",
+   "parent": "co2_carriage",
+   "etymology": "John Scott Haldane, Scottish physiologist (1860-1936)",
+   "function": "Blood without oxygen can take up more carbon dioxide; loading with oxygen in the lung drives it out.",
+   "images": []
+  },
+  {
+   "id": "ventilation_perfusion",
+   "name": "Matching of air and blood flow",
+   "parent": "gas_transport",
+   "etymology": "Latin ventus 'wind' + perfundere 'to pour over'",
+   "function": "Good exchange needs air and blood in the same place; the overall ratio is about 0.8.",
+   "images": [],
+   "synonyms": [
+    "V/Q ratio",
+    "ventilation-perfusion matching"
+   ]
+  },
+  {
+   "id": "hypoxic_vasoconstriction",
+   "name": "Hypoxic pulmonary vasoconstriction",
+   "parent": "ventilation_perfusion",
+   "etymology": "Greek hypo 'under' + oxys 'sharp' (oxygen)",
+   "function": "Small lung arteries narrow where oxygen is low and send blood to better aired parts; the opposite of the body circulation.",
+   "images": [],
+   "synonyms": [
+    "Euler-Liljestrand reflex"
+   ]
+  },
+  {
+   "id": "shunt",
+   "name": "Right-to-left shunt",
+   "parent": "ventilation_perfusion",
+   "etymology": "Middle English shunten 'to turn aside'",
+   "function": "Blood that passes without contact with air; extra oxygen by mask helps little.",
+   "images": []
+  },
+  {
+   "id": "lung_zones",
+   "name": "Zones of the upright lung",
+   "parent": "ventilation_perfusion",
+   "etymology": "Greek zone 'belt'",
+   "function": "Blood flow falls more than ventilation from base to top, so the top has a high ratio and the base a low one.",
+   "images": []
+  },
+  {
+   "id": "acid_base",
+   "name": "Breathing and acid-base balance",
+   "parent": "gas_transport",
+   "etymology": "Latin acidus 'sour' + Greek basis 'step, pedestal'",
+   "function": "Breathing changes the acid level of the blood within minutes, the kidneys within days.",
+   "images": []
+  },
+  {
+   "id": "bicarbonate_buffer",
+   "name": "Bicarbonate buffer system",
+   "parent": "acid_base",
+   "etymology": "Middle English buffer 'thing that softens a blow'",
+   "function": "Pair of carbon dioxide and bicarbonate that holds blood pH at 7.35 to 7.45, because lungs and kidneys can adjust both.",
+   "images": []
+  },
+  {
+   "id": "respiratory_acidosis",
+   "name": "Respiratory acidosis",
+   "parent": "acid_base",
+   "etymology": "Latin acidus 'sour'",
+   "function": "Too little breathing holds back carbon dioxide and the pH falls.",
+   "images": []
+  },
+  {
+   "id": "respiratory_alkalosis",
+   "name": "Respiratory alkalosis",
+   "parent": "acid_base",
+   "etymology": "Arabic al-qali 'ashes of saltwort'",
+   "function": "Too much breathing washes out carbon dioxide and the pH rises; causes tingling and cramps.",
+   "images": []
+  },
+  {
+   "id": "kussmaul_breathing",
+   "name": "Kussmaul breathing",
+   "parent": "acid_base",
+   "etymology": "Adolf Kussmaul, German physician (1822-1902)",
+   "function": "Deep, regular breathing that blows off acid as carbon dioxide, as in diabetic ketoacidosis.",
+   "images": []
+  },
+  {
+   "id": "respiratory_centres",
+   "name": "Respiratory centres of the brainstem",
+   "parent": "breathing_control",
+   "etymology": "Greek kentron 'centre'",
+   "function": "Groups of nerve cells in medulla and pons that make the rhythm and adapt it.",
+   "images": []
+  },
+  {
+   "id": "pre_boetzinger",
+   "name": "Pre-Boetzinger complex",
+   "parent": "respiratory_centres",
+   "etymology": "Named after a wine from Boetzingen, Germany, served at a scientific meeting",
+   "function": "Small cell group in the medulla that generates the basic rhythm of breathing.",
+   "images": []
+  },
+  {
+   "id": "dorsal_respiratory_group",
+   "name": "Dorsal respiratory group",
+   "parent": "respiratory_centres",
+   "etymology": "Latin dorsum 'back'",
+   "function": "Cells around the solitary nucleus that receive sensor signals and drive breathing in.",
+   "images": []
+  },
+  {
+   "id": "ventral_respiratory_group",
+   "name": "Ventral respiratory group",
+   "parent": "respiratory_centres",
+   "etymology": "Latin venter 'belly'",
+   "function": "Column of cells that drives the muscles in both directions, above all in forceful breathing.",
+   "images": []
+  },
+  {
+   "id": "pontine_respiratory_group",
+   "name": "Pontine respiratory group",
+   "parent": "respiratory_centres",
+   "etymology": "Latin pons 'bridge'",
+   "function": "Smooths the change from breathing in to breathing out, for instance while speaking.",
+   "images": [],
+   "synonyms": [
+    "pneumotaxic centre"
+   ]
+  },
+  {
+   "id": "chemoreceptors",
+   "name": "Chemoreceptors of breathing",
+   "parent": "breathing_control",
+   "etymology": "Greek chemeia 'alchemy' + Latin recipere 'to receive'",
+   "function": "Sensors for carbon dioxide, acid and oxygen.",
+   "images": []
+  },
+  {
+   "id": "central_chemoreceptors",
+   "name": "Central chemoreceptors",
+   "parent": "chemoreceptors",
+   "etymology": "Greek kentron 'centre'",
+   "function": "At the surface of the medulla; respond to carbon dioxide through the acid it forms in the brain fluid. Give most of the normal drive.",
+   "images": []
+  },
+  {
+   "id": "peripheral_chemoreceptors",
+   "name": "Peripheral chemoreceptors",
+   "parent": "chemoreceptors",
+   "etymology": "Greek periphereia 'circumference'",
+   "function": "Sensors in neck and chest that respond to low oxygen, high carbon dioxide and acid.",
+   "images": []
+  },
+  {
+   "id": "carotid_bodies",
+   "name": "Carotid bodies",
+   "parent": "peripheral_chemoreceptors",
+   "etymology": "Greek karotides, from karoun 'to stupefy'",
+   "function": "Rice-grain-sized organs at the fork of the carotid artery; main oxygen sensors, firing strongly below about 60 mmHg.",
+   "images": [],
+   "synonyms": [
+    "glomus caroticum"
+   ]
+  },
+  {
+   "id": "aortic_bodies",
+   "name": "Aortic bodies",
+   "parent": "peripheral_chemoreceptors",
+   "etymology": "Greek aorte 'that which is hung'",
+   "function": "Small sensors at the aortic arch, of minor importance for breathing in humans.",
+   "images": []
+  },
+  {
+   "id": "lung_receptors",
+   "name": "Receptors in lungs and airways",
+   "parent": "breathing_control",
+   "etymology": "Latin recipere 'to receive'",
+   "function": "Sensors that report stretch, irritation and fluid.",
+   "images": []
+  },
+  {
+   "id": "stretch_receptors",
+   "name": "Pulmonary stretch receptors",
+   "parent": "lung_receptors",
+   "etymology": "Old English streccan 'to extend'",
+   "function": "In the airway muscle; stop breathing in when the lung is strongly inflated (Hering-Breuer reflex).",
+   "images": [],
+   "synonyms": [
+    "slowly adapting receptors"
+   ]
+  },
+  {
+   "id": "irritant_receptors",
+   "name": "Irritant receptors",
+   "parent": "lung_receptors",
+   "etymology": "Latin irritare 'to provoke'",
+   "function": "In the lining of the large airways; react to smoke, dust and cold air with coughing and narrowing.",
+   "images": []
+  },
+  {
+   "id": "j_receptors",
+   "name": "J receptors",
+   "parent": "lung_receptors",
+   "etymology": "J for juxtacapillary, Latin juxta 'beside'",
+   "function": "Next to the capillaries; excited by fluid in the lung wall and cause fast shallow breathing.",
+   "images": [],
+   "synonyms": [
+    "juxtacapillary receptors"
+   ]
+  },
+  {
+   "id": "higher_control",
+   "name": "Higher control of breathing",
+   "parent": "breathing_control",
+   "etymology": "Old English heah 'high'",
+   "function": "Influences from above the brainstem that override or adjust the automatic rhythm.",
+   "images": []
+  },
+  {
+   "id": "cortical_control",
+   "name": "Voluntary control by the cortex",
+   "parent": "higher_control",
+   "etymology": "Latin cortex 'bark'",
+   "function": "Lets us hold the breath, speak, sing and dive, until rising carbon dioxide wins.",
+   "images": []
+  },
+  {
+   "id": "limbic_control",
+   "name": "Emotions and hypothalamus",
+   "parent": "higher_control",
+   "etymology": "Latin limbus 'edge' + Greek hypo 'under' + thalamos 'chamber'",
+   "function": "Fear, pain and fever make breathing faster.",
+   "images": []
+  },
+  {
+   "id": "exercise_drive",
+   "name": "Exercise drive",
+   "parent": "higher_control",
+   "etymology": "Latin exercere 'to keep busy'",
+   "function": "Signals from motor cortex and moving joints speed up breathing at the very start of exercise, before blood gases change.",
+   "images": []
+  },
+  {
+   "id": "motor_output",
+   "name": "Nerves to the breathing muscles",
+   "parent": "breathing_control",
+   "etymology": "Latin motor 'mover'",
+   "function": "Paths from the brainstem to the muscles.",
+   "images": []
+  },
+  {
+   "id": "phrenic_nerve_breathing",
+   "name": "Phrenic nerve",
+   "parent": "motor_output",
+   "etymology": "Greek phren 'diaphragm'",
+   "function": "From C3 to C5; a spinal cord injury above it stops natural breathing.",
+   "images": []
+  },
+  {
+   "id": "intercostal_nerves_breathing",
+   "name": "Intercostal nerves",
+   "parent": "motor_output",
+   "etymology": "Latin inter 'between' + costa 'rib'",
+   "function": "From T1 to T11 along the ribs, for the muscles of the chest wall.",
+   "images": []
+  },
+  {
+   "id": "sensory_input",
+   "name": "Sensory nerves for breathing",
+   "parent": "breathing_control",
+   "etymology": "Latin sentire 'to feel'",
+   "function": "Paths from the sensors to the brainstem.",
+   "images": []
+  },
+  {
+   "id": "glossopharyngeal_breathing",
+   "name": "Glossopharyngeal nerve",
+   "parent": "sensory_input",
+   "etymology": "Greek glossa 'tongue' + pharynx 'throat'",
+   "function": "Ninth cranial nerve; reports from the sensors at the fork of the carotid artery.",
+   "images": []
+  },
+  {
+   "id": "vagus_breathing",
+   "name": "Vagus nerve",
+   "parent": "sensory_input",
+   "etymology": "Latin vagus 'wandering'",
+   "function": "Tenth cranial nerve; reports from the lungs, the airways and the aortic arch.",
+   "images": []
+  },
+  {
+   "id": "breathing_patterns",
+   "name": "Patterns of breathing",
+   "parent": "breathing_control",
+   "etymology": "Old French patron 'model'",
+   "function": "Names for normal and disturbed rhythms, which often point to the cause.",
+   "images": []
+  },
+  {
+   "id": "eupnoea",
+   "name": "Eupnoea",
+   "parent": "breathing_patterns",
+   "etymology": "Greek eu 'good' + pnoia 'breathing'",
+   "function": "Normal quiet breathing, about 12 to 18 breaths per minute in adults.",
+   "images": []
+  },
+  {
+   "id": "tachypnoea",
+   "name": "Tachypnoea",
+   "parent": "breathing_patterns",
+   "etymology": "Greek tachys 'fast' + pnoia 'breathing'",
+   "function": "Breathing faster than normal; an early warning sign of severe illness.",
+   "images": []
+  },
+  {
+   "id": "bradypnoea",
+   "name": "Bradypnoea",
+   "parent": "breathing_patterns",
+   "etymology": "Greek bradys 'slow' + pnoia 'breathing'",
+   "function": "Breathing slower than normal, typical of opioid overdose.",
+   "images": []
+  },
+  {
+   "id": "apnoea",
+   "name": "Apnoea",
+   "parent": "breathing_patterns",
+   "etymology": "Greek a 'without' + pnoia 'breathing'",
+   "function": "Pause in breathing; in a sleep test it counts from ten seconds on.",
+   "images": [],
+   "synonyms": [
+    "breathing pause"
+   ]
+  },
+  {
+   "id": "dyspnoea",
+   "name": "Dyspnoea",
+   "parent": "breathing_patterns",
+   "etymology": "Greek dys 'bad' + pnoia 'breathing'",
+   "function": "The feeling of not getting enough air, whatever the measured blood gases show.",
+   "images": [],
+   "synonyms": [
+    "shortness of breath",
+    "breathlessness"
+   ]
+  },
+  {
+   "id": "hyperventilation",
+   "name": "Hyperventilation",
+   "parent": "breathing_patterns",
+   "etymology": "Greek hyper 'over' + Latin ventus 'wind'",
+   "function": "Breathing more than the body needs, so carbon dioxide falls and brain vessels narrow, causing dizziness.",
+   "images": []
+  },
+  {
+   "id": "hypoventilation",
+   "name": "Hypoventilation",
+   "parent": "breathing_patterns",
+   "etymology": "Greek hypo 'under' + Latin ventus 'wind'",
+   "function": "Breathing less than the body needs, so carbon dioxide rises.",
+   "images": []
+  },
+  {
+   "id": "cheyne_stokes",
+   "name": "Cheyne-Stokes breathing",
+   "parent": "breathing_patterns",
+   "etymology": "John Cheyne (1777-1836) and William Stokes (1804-1878), physicians in Dublin",
+   "function": "Breaths that swell and fade, with pauses between; seen in heart failure and brain damage.",
+   "images": []
+  },
+  {
+   "id": "altitude_adaptation",
+   "name": "Adaptation to high altitude",
+   "parent": "breathing_control",
+   "etymology": "Latin altitudo 'height'",
+   "function": "Within minutes more breathing, within days more bicarbonate loss by the kidneys, within weeks more red cells.",
+   "images": []
+  },
+  {
+   "id": "respiratory_epithelium",
+   "name": "Respiratory epithelium",
+   "parent": "airway_defence",
+   "etymology": "Greek epi 'upon' + thele 'nipple'",
+   "function": "Ciliated lining with several rows of nuclei from the nose to the larger bronchioles; cleans and moistens the air.",
+   "images": []
+  },
+  {
+   "id": "ciliated_cells",
+   "name": "Ciliated cells of the airways",
+   "parent": "respiratory_epithelium",
+   "etymology": "Latin cilium 'eyelash'",
+   "function": "Each bears about 200 beating hairs that move the mucus towards the throat.",
+   "images": []
+  },
+  {
+   "id": "goblet_cells",
+   "name": "Goblet cells of the airways",
+   "parent": "respiratory_epithelium",
+   "etymology": "Old French gobelet 'small cup'",
+   "function": "Release mucus; increase in number in smokers.",
+   "images": []
+  },
+  {
+   "id": "airway_basal_cells",
+   "name": "Basal cells of the airways",
+   "parent": "respiratory_epithelium",
+   "etymology": "Greek basis 'step, pedestal'",
+   "function": "Stem cells at the bottom of the lining that replace the others.",
+   "images": []
+  },
+  {
+   "id": "club_cells",
+   "name": "Club cells",
+   "parent": "respiratory_epithelium",
+   "etymology": "Old Norse klubba 'heavy stick', from their shape",
+   "function": "Dome-shaped cells of the bronchioles that secrete protective proteins, break down toxins and act as stem cells.",
+   "images": [],
+   "synonyms": [
+    "Clara cells"
+   ]
+  },
+  {
+   "id": "neuroendocrine_cells",
+   "name": "Pulmonary neuroendocrine cells",
+   "parent": "respiratory_epithelium",
+   "etymology": "Greek neuron 'nerve' + endon 'within' + krinein 'to separate'",
+   "function": "Rare hormone-releasing cells that sense oxygen and stretch; small cell lung cancer resembles them.",
+   "images": []
+  },
+  {
+   "id": "airway_mucus",
+   "name": "Airway mucus",
+   "parent": "airway_defence",
+   "etymology": "Latin mucus 'slime'",
+   "function": "Sticky gel on a thin watery layer; traps dust and germs and contains lysozyme and antibodies.",
+   "images": []
+  },
+  {
+   "id": "periciliary_layer",
+   "name": "Periciliary fluid layer",
+   "parent": "airway_defence",
+   "etymology": "Greek peri 'around' + Latin cilium 'eyelash'",
+   "function": "Thin watery film in which the hairs can beat freely; too shallow in cystic fibrosis.",
+   "images": []
+  },
+  {
+   "id": "cftr",
+   "name": "CFTR chloride channel",
+   "parent": "airway_defence",
+   "etymology": "Short for cystic fibrosis transmembrane conductance regulator",
+   "function": "Lets chloride out of the cell and water follows; its failure causes cystic fibrosis.",
+   "images": [],
+   "synonyms": [
+    "CFTR"
+   ]
+  },
+  {
+   "id": "mucociliary_clearance",
+   "name": "Mucociliary clearance",
+   "parent": "airway_defence",
+   "etymology": "Latin mucus 'slime' + cilium 'eyelash'",
+   "function": "Conveyor belt that carries trapped dust to the throat, where it is swallowed; slowed by smoke.",
+   "images": [],
+   "synonyms": [
+    "mucociliary escalator"
+   ]
+  },
+  {
+   "id": "airway_reflexes",
+   "name": "Protective reflexes of the airways",
+   "parent": "airway_defence",
+   "etymology": "Latin reflectere 'to bend back'",
+   "function": "Fast responses that keep the airway free.",
+   "images": []
+  },
+  {
+   "id": "cough_reflex",
+   "name": "Cough reflex",
+   "parent": "airway_reflexes",
+   "etymology": "Middle English coughen 'to cough'",
+   "function": "Deep breath, closed glottis, pressure build-up, then a blast of air clears the lower airways.",
+   "images": []
+  },
+  {
+   "id": "sneeze_reflex",
+   "name": "Sneeze reflex",
+   "parent": "airway_reflexes",
+   "etymology": "Old English fneosan 'to sneeze'",
+   "function": "Blast through the nose set off by the trigeminal nerve; clears the upper airways.",
+   "images": []
+  },
+  {
+   "id": "laryngospasm",
+   "name": "Laryngospasm",
+   "parent": "airway_reflexes",
+   "etymology": "Greek larynx 'upper windpipe' + spasmos 'cramp'",
+   "function": "Cramp-like closing of the vocal folds when water or food touches the larynx.",
+   "images": []
+  },
+  {
+   "id": "airway_immunity",
+   "name": "Immune defence of the airways",
+   "parent": "airway_defence",
+   "etymology": "Latin immunis 'exempt'",
+   "function": "Cells and antibodies on guard in the wall and lining.",
+   "images": []
+  },
+  {
+   "id": "secretory_iga",
+   "name": "Secretory IgA of the airways",
+   "parent": "airway_immunity",
+   "etymology": "Short for immunoglobulin A",
+   "function": "Antibody in the mucus that stops germs from sticking to the lining.",
+   "images": []
+  },
+  {
+   "id": "balt",
+   "name": "Bronchus-associated lymphoid tissue (BALT)",
+   "parent": "airway_immunity",
+   "etymology": "Greek bronchos 'windpipe' + Latin lympha 'clear water'",
+   "function": "Collections of lymphocytes in the airway wall that start local immune responses.",
+   "images": [],
+   "synonyms": [
+    "BALT"
+   ]
+  },
+  {
+   "id": "lung_mast_cells",
+   "name": "Mast cells of the airways",
+   "parent": "airway_immunity",
+   "etymology": "German Mast 'fattening'",
+   "function": "Release histamine and leukotrienes in allergy, which narrow the airways and make them swell.",
+   "images": []
+  },
+  {
+   "id": "lung_metabolism",
+   "name": "Metabolic tasks of the lung",
+   "parent": "airway_defence",
+   "etymology": "Greek metabole 'change'",
+   "function": "The whole blood passes the lungs, so they can change substances in it.",
+   "images": []
+  },
+  {
+   "id": "ace_lung",
+   "name": "Angiotensin-converting enzyme (ACE)",
+   "parent": "lung_metabolism",
+   "etymology": "Latin angere 'to squeeze' + tensio 'stretching'",
+   "function": "On the capillary lining; turns angiotensin I into angiotensin II and breaks down bradykinin.",
+   "images": [],
+   "synonyms": [
+    "ACE"
+   ]
+  },
+  {
+   "id": "lung_bud",
+   "name": "Lung bud",
+   "parent": "lung_development",
+   "etymology": "Middle English budde 'bud'",
+   "function": "Outgrowth from the front of the foregut in week 4; faulty separation leaves a link between trachea and oesophagus.",
+   "images": []
+  },
+  {
+   "id": "embryonic_stage",
+   "name": "Embryonic stage",
+   "parent": "lung_development",
+   "etymology": "Greek embryon 'that which grows inside'",
+   "function": "Weeks 4 to 7: the bud divides into main, lobar and segmental branches.",
+   "images": []
+  },
+  {
+   "id": "pseudoglandular_stage",
+   "name": "Pseudoglandular stage",
+   "parent": "lung_development",
+   "etymology": "Greek pseudes 'false' + Latin glandula 'small acorn'",
+   "function": "About weeks 5 to 17: the tree branches down to the terminal bronchioles and looks like a gland.",
+   "images": []
+  },
+  {
+   "id": "canalicular_stage",
+   "name": "Canalicular stage",
+   "parent": "lung_development",
+   "etymology": "Latin canaliculus 'small channel'",
+   "function": "About weeks 16 to 26: capillaries grow close to the airways and surfactant cells appear; survival after birth becomes possible near its end.",
+   "images": []
+  },
+  {
+   "id": "saccular_stage",
+   "name": "Saccular stage",
+   "parent": "lung_development",
+   "etymology": "Latin sacculus 'small bag'",
+   "function": "About week 24 to birth: thin-walled sacs form and surfactant increases.",
+   "images": []
+  },
+  {
+   "id": "alveolar_stage",
+   "name": "Alveolar stage",
+   "parent": "lung_development",
+   "etymology": "Latin alveolus 'small hollow'",
+   "function": "From about week 36 through early childhood: new walls divide the sacs into true alveoli; most are formed after birth.",
+   "images": []
+  },
+  {
+   "id": "fetal_lung_fluid",
+   "name": "Fetal lung fluid",
+   "parent": "lung_development",
+   "etymology": "Latin fetus 'offspring' + fluere 'to flow'",
+   "function": "Fluid made by the lung before birth that keeps it stretched and makes it grow; absorbed around birth.",
+   "images": []
+  },
+  {
+   "id": "first_breath",
+   "name": "First breath",
+   "parent": "lung_development",
+   "etymology": "Old English braeth 'breath'",
+   "function": "Opens the lungs with great force; oxygen rises, lung vessels widen and the fetal bypasses close.",
+   "images": []
+  },
+  {
+   "id": "cortisol_maturation",
+   "name": "Cortisol before birth",
+   "parent": "lung_development",
+   "etymology": "Latin cortex 'bark'",
+   "function": "Hormone that rises late in pregnancy and speeds up lung maturity; given as betamethasone when a birth threatens too early.",
+   "images": []
+  },
+  {
+   "id": "neonatal_rds",
+   "name": "Neonatal respiratory distress syndrome",
+   "parent": "lung_development",
+   "etymology": "Greek neos 'new' + Latin natus 'born'",
+   "function": "Collapsing lungs of preterm babies who lack surfactant; treated with surfactant and gentle pressure.",
+   "images": [],
+   "synonyms": [
+    "infant respiratory distress syndrome",
+    "hyaline membrane disease"
+   ]
+  },
+  {
+   "id": "obstructive_diseases",
+   "name": "Obstructive lung diseases",
+   "parent": "breathing_disorders",
+   "etymology": "Latin obstruere 'to block'",
+   "function": "Narrowed airways: the air gets out slowly and the first-second value falls.",
+   "images": []
+  },
+  {
+   "id": "asthma",
+   "name": "Asthma",
+   "parent": "obstructive_diseases",
+   "etymology": "Greek asthma 'panting'",
+   "function": "Chronic inflammation with twitchy airways that narrow in attacks and open again, on their own or with treatment.",
+   "images": []
+  },
+  {
+   "id": "copd",
+   "name": "Chronic obstructive pulmonary disease (COPD)",
+   "parent": "obstructive_diseases",
+   "etymology": "Greek chronos 'time' + Latin obstruere 'to block'",
+   "function": "Lasting narrowing, mostly from smoking, with chronic bronchitis and emphysema.",
+   "images": [],
+   "synonyms": [
+    "COPD"
+   ]
+  },
+  {
+   "id": "emphysema",
+   "name": "Emphysema",
+   "parent": "obstructive_diseases",
+   "etymology": "Greek emphysema 'inflation'",
+   "function": "Destroyed alveolar walls: less surface for gas exchange and less recoil, so air is trapped.",
+   "images": []
+  },
+  {
+   "id": "chronic_bronchitis",
+   "name": "Chronic bronchitis",
+   "parent": "obstructive_diseases",
+   "etymology": "Greek chronos 'time' + bronchos 'windpipe' + -itis 'inflammation'",
+   "function": "Cough with sputum for at least three months in two years in a row.",
+   "images": []
+  },
+  {
+   "id": "bronchiectasis",
+   "name": "Bronchiectasis",
+   "parent": "obstructive_diseases",
+   "etymology": "Greek bronchos 'windpipe' + ektasis 'stretching out'",
+   "function": "Permanently widened bronchi in which mucus collects and germs settle.",
+   "images": []
+  },
+  {
+   "id": "cystic_fibrosis",
+   "name": "Cystic fibrosis",
+   "parent": "obstructive_diseases",
+   "etymology": "Greek kystis 'bladder' + Latin fibra 'fibre'",
+   "function": "Inherited fault of a chloride channel that makes mucus thick in lungs and pancreas.",
+   "images": [],
+   "synonyms": [
+    "mucoviscidosis"
+   ]
+  },
+  {
+   "id": "restrictive_diseases",
+   "name": "Restrictive lung diseases",
+   "parent": "breathing_disorders",
+   "etymology": "Latin restringere 'to draw back'",
+   "function": "Lungs or chest cannot expand fully, so all volumes are small.",
+   "images": []
+  },
+  {
+   "id": "pulmonary_fibrosis",
+   "name": "Pulmonary fibrosis",
+   "parent": "restrictive_diseases",
+   "etymology": "Latin pulmo 'lung' + fibra 'fibre'",
+   "function": "Scarring between the alveoli makes the lung stiff and lengthens the way for oxygen.",
+   "images": []
+  },
+  {
+   "id": "infections_lung",
+   "name": "Infections of the lung",
+   "parent": "breathing_disorders",
+   "etymology": "Latin inficere 'to stain'",
+   "function": "Germs that overcome the defences of the airways.",
+   "images": []
+  },
+  {
+   "id": "pneumonia",
+   "name": "Pneumonia",
+   "parent": "infections_lung",
+   "etymology": "Greek pneumon 'lung'",
+   "function": "Inflammation that fills alveoli with fluid and cells, most often through pneumococci or viruses.",
+   "images": []
+  },
+  {
+   "id": "tuberculosis",
+   "name": "Tuberculosis",
+   "parent": "infections_lung",
+   "etymology": "Latin tuberculum 'small lump'",
+   "function": "Slow infection by rod-shaped mycobacteria, walled off in granulomas, typically in the upper lobes when it returns.",
+   "images": [],
+   "synonyms": [
+    "TB"
+   ]
+  },
+  {
+   "id": "pleural_disorders",
+   "name": "Disorders of the pleura",
+   "parent": "breathing_disorders",
+   "etymology": "Greek pleura 'rib, side'",
+   "function": "Air, fluid or inflammation in the gap around the lung.",
+   "images": []
+  },
+  {
+   "id": "pneumothorax",
+   "name": "Pneumothorax",
+   "parent": "pleural_disorders",
+   "etymology": "Greek pneuma 'air' + thorax 'chest'",
+   "function": "Air enters the gap around the lung, the holding pressure is lost and the lung collapses.",
+   "images": [],
+   "synonyms": [
+    "collapsed lung"
+   ]
+  },
+  {
+   "id": "pleural_effusion",
+   "name": "Pleural effusion",
+   "parent": "pleural_disorders",
+   "etymology": "Latin effundere 'to pour out'",
+   "function": "Too much fluid around the lung, for instance in heart failure, infection or cancer.",
+   "images": [],
+   "synonyms": [
+    "water on the lung"
+   ]
+  },
+  {
+   "id": "vascular_lung_disorders",
+   "name": "Disorders of the lung vessels",
+   "parent": "breathing_disorders",
+   "etymology": "Latin vascellum 'small vessel'",
+   "function": "Blockage, high pressure or leaks in the lung circulation.",
+   "images": []
+  },
+  {
+   "id": "pulmonary_embolism",
+   "name": "Pulmonary embolism",
+   "parent": "vascular_lung_disorders",
+   "etymology": "Greek embolos 'plug'",
+   "function": "Clot, mostly from a leg vein, blocks a lung artery: alveoli with air but no blood.",
+   "images": []
+  },
+  {
+   "id": "pulmonary_oedema",
+   "name": "Pulmonary oedema",
+   "parent": "vascular_lung_disorders",
+   "etymology": "Greek oidema 'swelling'",
+   "function": "Fluid in lung wall and alveoli, mostly from a weak left heart; causes crackles and breathlessness when lying.",
+   "images": [],
+   "synonyms": [
+    "fluid on the lungs"
+   ]
+  },
+  {
+   "id": "pulmonary_hypertension",
+   "name": "Pulmonary hypertension",
+   "parent": "vascular_lung_disorders",
+   "etymology": "Latin pulmo 'lung' + Greek hyper 'over' + Latin tensio 'stretching'",
+   "function": "High pressure in the lung arteries that overloads the right heart.",
+   "images": []
+  },
+  {
+   "id": "other_breathing_problems",
+   "name": "Failure of breathing and collapse",
+   "parent": "breathing_disorders",
+   "etymology": "Latin fallere 'to deceive'",
+   "function": "States in which gas exchange as a whole is in danger.",
+   "images": []
+  },
+  {
+   "id": "hypoxaemia",
+   "name": "Hypoxaemia",
+   "parent": "other_breathing_problems",
+   "etymology": "Greek hypo 'under' + oxys 'sharp' (oxygen) + haima 'blood'",
+   "function": "Too little oxygen in arterial blood, below about 80 mmHg; severe under 60.",
+   "images": []
+  },
+  {
+   "id": "hypercapnia",
+   "name": "Hypercapnia",
+   "parent": "other_breathing_problems",
+   "etymology": "Greek hyper 'over' + kapnos 'smoke'",
+   "function": "Too much carbon dioxide in arterial blood, over about 45 mmHg; causes headache and sleepiness.",
+   "images": []
+  },
+  {
+   "id": "respiratory_failure",
+   "name": "Respiratory failure",
+   "parent": "other_breathing_problems",
+   "etymology": "Latin fallere 'to deceive'",
+   "function": "Lungs fail to supply enough oxygen (type 1) or also to remove carbon dioxide (type 2).",
+   "images": []
+  },
+  {
+   "id": "atelectasis",
+   "name": "Atelectasis",
+   "parent": "other_breathing_problems",
+   "etymology": "Greek ateles 'incomplete' + ektasis 'stretching out'",
+   "function": "Part of the lung without air, for example behind a mucus plug or after surgery.",
+   "images": []
+  },
+  {
+   "id": "ards",
+   "name": "Acute respiratory distress syndrome (ARDS)",
+   "parent": "other_breathing_problems",
+   "etymology": "Latin acutus 'sharp' + distringere 'to stretch apart'",
+   "function": "Severe inflammation makes the barrier leaky and floods the alveoli, for example in sepsis.",
+   "images": [],
+   "synonyms": [
+    "ARDS"
+   ]
+  },
+  {
+   "id": "sleep_apnoea",
+   "name": "Obstructive sleep apnoea",
+   "parent": "other_breathing_problems",
+   "etymology": "Latin obstruere 'to block' + Greek a 'without' + pnoia 'breathing'",
+   "function": "The throat collapses again and again in sleep; causes snoring, tiredness and high blood pressure.",
+   "images": []
+  },
+  {
+   "id": "lung_cancer",
+   "name": "Lung cancer",
+   "parent": "other_breathing_problems",
+   "etymology": "Latin cancer 'crab'",
+   "function": "Malignant tumour, mostly of the bronchial lining and mostly due to smoking.",
+   "images": []
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "nostrils",
+   "to": "nasal_vestibule",
+   "name": "Entry of air",
+   "etymology": "Latin intrare 'to go in'",
+   "function": "Air is drawn in at the openings and coarse particles stick to the hairs behind them.",
+   "images": []
+  },
+  {
+   "id": "e2",
+   "from": "nasal_vestibule",
+   "to": "nasal_cavity",
+   "name": "Flow over the warm mucosa",
+   "etymology": "Old English flowan 'to flow'",
+   "function": "The narrow inner valve swirls the air, so that it touches the wall and is warmed and moistened.",
+   "images": []
+  },
+  {
+   "id": "e3",
+   "from": "nasal_cavity",
+   "to": "choanae",
+   "name": "Flow to the back of the nose",
+   "etymology": "Old English flowan 'to flow'",
+   "function": "Most of the quiet airflow passes along the lower and middle passages.",
+   "images": []
+  },
+  {
+   "id": "e4",
+   "from": "choanae",
+   "to": "nasopharynx",
+   "name": "Turn downwards into the throat",
+   "etymology": "Greek tornos 'lathe'",
+   "function": "The stream bends by about 90 degrees; particles that cannot follow hit the tonsil on the roof.",
+   "images": []
+  },
+  {
+   "id": "e5",
+   "from": "nasopharynx",
+   "to": "oropharynx",
+   "name": "Air past the soft palate",
+   "etymology": "Latin palatum 'palate'",
+   "function": "Open in breathing, closed by the raised soft palate in swallowing.",
+   "images": []
+  },
+  {
+   "id": "e6",
+   "from": "oropharynx",
+   "to": "laryngopharynx",
+   "name": "Shared path of air and food",
+   "etymology": "Old English paeth 'path'",
+   "function": "Short stretch where breathing must pause while we swallow.",
+   "images": []
+  },
+  {
+   "id": "e7",
+   "from": "laryngopharynx",
+   "to": "laryngeal_inlet",
+   "name": "Branching off to the front",
+   "etymology": "Latin branca 'paw'",
+   "function": "Air turns forwards into the larynx, while food goes behind it into the oesophagus.",
+   "images": []
+  },
+  {
+   "id": "e8",
+   "from": "laryngeal_inlet",
+   "to": "glottis",
+   "name": "Passage to the vocal folds",
+   "etymology": "Latin passus 'step'",
+   "function": "The air crosses the space between the upper folds; touch here sets off coughing.",
+   "images": []
+  },
+  {
+   "id": "e9",
+   "from": "glottis",
+   "to": "subglottis",
+   "name": "Passage through the narrowest gap",
+   "etymology": "Latin passus 'step'",
+   "function": "The gap widens as we breathe in and narrows a little as we breathe out.",
+   "images": []
+  },
+  {
+   "id": "e10",
+   "from": "subglottis",
+   "to": "trachea",
+   "name": "Air into the windpipe",
+   "etymology": "Old Norse vindauga 'wind' + pipa 'pipe'",
+   "function": "Below the only complete cartilage ring the tube becomes flexible.",
+   "images": []
+  },
+  {
+   "id": "e11",
+   "from": "trachea",
+   "to": "right_main_bronchus",
+   "name": "Steep branch at the fork",
+   "etymology": "Latin furca 'fork'",
+   "function": "Takes slightly more than half of the air and most inhaled objects.",
+   "images": []
+  },
+  {
+   "id": "e12",
+   "from": "trachea",
+   "to": "left_main_bronchus",
+   "name": "Flat branch at the fork",
+   "etymology": "Latin furca 'fork'",
+   "function": "Bends off more strongly to pass below the aortic arch.",
+   "images": []
+  },
+  {
+   "id": "e13",
+   "from": "right_main_bronchus",
+   "to": "right_upper_lobar_bronchus",
+   "name": "First branch after the fork",
+   "etymology": "Latin branca 'paw'",
+   "function": "Leaves only about 2 cm after the fork of the windpipe.",
+   "images": []
+  },
+  {
+   "id": "e14",
+   "from": "right_main_bronchus",
+   "to": "middle_lobar_bronchus",
+   "name": "Air to the lobe beside the heart",
+   "etymology": "Latin aer 'air'",
+   "function": "Reached through the short intermediate bronchus, which goes on to the lower lobe.",
+   "images": []
+  },
+  {
+   "id": "e15",
+   "from": "right_main_bronchus",
+   "to": "right_lower_lobar_bronchus",
+   "name": "Straight way down",
+   "etymology": "Latin continuare 'to join together'",
+   "function": "Runs on through the intermediate bronchus almost in a straight line.",
+   "images": []
+  },
+  {
+   "id": "e16",
+   "from": "left_main_bronchus",
+   "to": "left_upper_lobar_bronchus",
+   "name": "Upper branch on the left",
+   "etymology": "Latin branca 'paw'",
+   "function": "Also carries the air for the lingula.",
+   "images": []
+  },
+  {
+   "id": "e17",
+   "from": "left_main_bronchus",
+   "to": "left_lower_lobar_bronchus",
+   "name": "Lower branch on the left",
+   "etymology": "Latin branca 'paw'",
+   "function": "Carries the air behind the heart.",
+   "images": []
+  },
+  {
+   "id": "e18",
+   "from": "lobar_bronchi",
+   "to": "segmental_bronchi",
+   "name": "Division for the segments",
+   "etymology": "Latin dividere 'to separate'",
+   "function": "Each lobe is split into independent units with their own airway.",
+   "images": []
+  },
+  {
+   "id": "e19",
+   "from": "segmental_bronchi",
+   "to": "bronchioles",
+   "name": "Repeated forking",
+   "etymology": "Latin furca 'fork'",
+   "function": "With every division the single tubes get narrower but the total cross-section grows and the air slows down.",
+   "images": []
+  },
+  {
+   "id": "e20",
+   "from": "terminal_bronchioles",
+   "to": "respiratory_bronchioles",
+   "name": "End of pure air conduction",
+   "etymology": "Latin conducere 'to lead together'",
+   "function": "From here on, air sacs appear in the wall and gas exchange begins.",
+   "images": []
+  },
+  {
+   "id": "e21",
+   "from": "respiratory_bronchioles",
+   "to": "alveolar_ducts",
+   "name": "Air into the exchange area",
+   "etymology": "Latin aer 'air'",
+   "function": "Flow becomes so slow that gases move mainly by diffusion.",
+   "images": []
+  },
+  {
+   "id": "e22",
+   "from": "alveolar_ducts",
+   "to": "alveolar_sacs",
+   "name": "Last stretch of the airway",
+   "etymology": "Old English streccan 'to extend'",
+   "function": "Rings of smooth muscle at the openings end here.",
+   "images": []
+  },
+  {
+   "id": "e23",
+   "from": "maxillary_sinus",
+   "to": "middle_meatus",
+   "name": "Drainage against gravity",
+   "etymology": "Old English dreahnian 'to drain'",
+   "function": "Cilia must lift the mucus up to the opening near the roof of the sinus.",
+   "images": []
+  },
+  {
+   "id": "e24",
+   "from": "frontal_sinus",
+   "to": "middle_meatus",
+   "name": "Drainage from the forehead",
+   "etymology": "Old English dreahnian 'to drain'",
+   "function": "Mucus flows down through a narrow channel that easily swells shut in a cold.",
+   "images": []
+  },
+  {
+   "id": "e25",
+   "from": "sphenoidal_sinus",
+   "to": "nasal_cavity",
+   "name": "Drainage above the upper shelf",
+   "etymology": "Old English dreahnian 'to drain'",
+   "function": "Opens into the recess above and behind the superior concha.",
+   "images": []
+  },
+  {
+   "id": "e26",
+   "from": "nasopharynx",
+   "to": "auditory_tube_opening",
+   "name": "Pressure balance with the middle ear",
+   "etymology": "Latin bilanx 'having two scales'",
+   "function": "Swallowing or yawning opens the tube and lets air pass.",
+   "images": []
+  },
+  {
+   "id": "e27",
+   "from": "pulmonary_arteries",
+   "to": "pulmonary_capillaries",
+   "name": "Inflow of oxygen-poor blood",
+   "etymology": "Old English flowan 'to flow'",
+   "function": "The whole output of the right heart spreads over the air sacs at low pressure, about 15 mmHg on average.",
+   "images": []
+  },
+  {
+   "id": "e28",
+   "from": "pulmonary_capillaries",
+   "to": "pulmonary_veins",
+   "name": "Outflow of oxygen-rich blood",
+   "etymology": "Old English flowan 'to flow'",
+   "function": "Leaves the exchange area with about 100 mmHg of oxygen pressure and returns to the left heart.",
+   "images": []
+  },
+  {
+   "id": "e29",
+   "from": "bronchial_arteries",
+   "to": "airway_wall",
+   "name": "Feeding of the airway tissue",
+   "etymology": "Old English fedan 'to feed'",
+   "function": "About one percent of the output of the left heart; part of it drains into the pulmonary veins and lowers their oxygen a little.",
+   "images": []
+  },
+  {
+   "id": "e30",
+   "from": "lung_lymphatics",
+   "to": "hilar_lymph_nodes",
+   "name": "Lymph from the lung",
+   "etymology": "Latin lympha 'clear water'",
+   "function": "Carries fluid, dust-laden scavenger cells and, in cancer, tumour cells.",
+   "images": []
+  },
+  {
+   "id": "e31",
+   "from": "parietal_pleura",
+   "to": "pleural_fluid",
+   "name": "Filtering of the gliding film",
+   "etymology": "Medieval Latin filtrum 'felt'",
+   "function": "Capillaries of the outer sheet press out the fluid, and lymph openings in the same sheet take it up again.",
+   "images": []
+  },
+  {
+   "id": "e32",
+   "from": "diaphragm_breathing",
+   "to": "inspiration",
+   "name": "Flattening of the dome",
+   "etymology": "Old Norse flatr 'flat'",
+   "function": "Moves down 1 to 2 cm in quiet and up to 10 cm in deep breathing.",
+   "images": []
+  },
+  {
+   "id": "e33",
+   "from": "external_intercostals_breathing",
+   "to": "inspiration",
+   "name": "Raising of the ribs",
+   "etymology": "Old Norse reisa 'to raise'",
+   "function": "Turns the ribs outwards like the handle of a bucket.",
+   "images": []
+  },
+  {
+   "id": "e34",
+   "from": "accessory_inspiratory",
+   "to": "inspiration",
+   "name": "Extra pull in need of air",
+   "etymology": "Latin extra 'outside'",
+   "function": "Lifts the sternum and upper ribs when the main muscles are not enough.",
+   "images": []
+  },
+  {
+   "id": "e35",
+   "from": "abdominal_muscles_breathing",
+   "to": "forced_expiration",
+   "name": "Pressing the dome upwards",
+   "etymology": "Latin pressare 'to press'",
+   "function": "Raises the pressure in the belly and pushes the diaphragm into the chest.",
+   "images": []
+  },
+  {
+   "id": "e36",
+   "from": "internal_intercostals_breathing",
+   "to": "forced_expiration",
+   "name": "Lowering of the ribs",
+   "etymology": "Middle English lower 'less high'",
+   "function": "Narrows the chest and stiffens the spaces between the ribs.",
+   "images": []
+  },
+  {
+   "id": "e37",
+   "from": "elastic_recoil",
+   "to": "expiration",
+   "name": "Shrinking of the stretched lung",
+   "etymology": "Old English scrincan 'to shrivel'",
+   "function": "Drives the air out at rest without any muscle work.",
+   "images": []
+  },
+  {
+   "id": "e38",
+   "from": "type_2_pneumocytes",
+   "to": "surfactant",
+   "name": "Release of lamellar bodies",
+   "etymology": "Latin lamella 'thin plate'",
+   "function": "The cell empties its layered lipid stores into the lining fluid; deep breaths and sighs stimulate this.",
+   "images": []
+  },
+  {
+   "id": "e39",
+   "from": "surfactant",
+   "to": "surface_tension",
+   "name": "Lowering of the inward pull",
+   "etymology": "Middle English lower 'less high'",
+   "function": "The film pushes itself between the water molecules, most strongly in small air sacs.",
+   "images": []
+  },
+  {
+   "id": "e40",
+   "from": "surface_tension",
+   "to": "elastic_recoil",
+   "name": "Main share of the shrinking force",
+   "etymology": "Old English scearu 'cutting'",
+   "function": "The curved water film causes about two thirds of the pull.",
+   "images": []
+  },
+  {
+   "id": "e41",
+   "from": "bronchial_smooth_muscle",
+   "to": "bronchoconstriction",
+   "name": "Contraction in the airway wall",
+   "etymology": "Latin contrahere 'to draw together'",
+   "function": "Even a small shortening narrows the tube much, since resistance depends on the fourth power of the radius.",
+   "images": []
+  },
+  {
+   "id": "e42",
+   "from": "bronchoconstriction",
+   "to": "airway_resistance",
+   "name": "Narrowing of the tubes",
+   "etymology": "Old English nearu 'narrow'",
+   "function": "Raises friction, slows breathing out and causes wheezing.",
+   "images": []
+  },
+  {
+   "id": "e43",
+   "from": "vagus_lung",
+   "to": "bronchial_smooth_muscle",
+   "name": "Tightening by acetylcholine",
+   "etymology": "Latin acetum 'vinegar' + Greek chole 'bile'",
+   "function": "Acts through M3 receptors; drugs such as tiotropium block this step.",
+   "images": []
+  },
+  {
+   "id": "e44",
+   "from": "lung_mast_cells",
+   "to": "bronchial_smooth_muscle",
+   "name": "Tightening by allergy signals",
+   "etymology": "Greek allos 'other' + ergon 'work'",
+   "function": "Histamine and leukotrienes act within minutes in allergic asthma.",
+   "images": []
+  },
+  {
+   "id": "e45",
+   "from": "inspired_air",
+   "to": "alveolar_air",
+   "name": "Mixing with the air that stayed behind",
+   "etymology": "Latin miscere 'to mix'",
+   "function": "A quiet breath renews only about one seventh of the resting content, so gas levels stay nearly steady.",
+   "images": []
+  },
+  {
+   "id": "e46",
+   "from": "alveolar_air",
+   "to": "blood_air_barrier",
+   "name": "Oxygen on its way to the blood",
+   "etymology": "Greek oxys 'sharp' + gennan 'to produce'",
+   "function": "A pressure difference of about 60 mmHg drives oxygen through the thin wall.",
+   "images": []
+  },
+  {
+   "id": "e47",
+   "from": "blood_air_barrier",
+   "to": "dissolved_oxygen",
+   "name": "Oxygen enters the plasma",
+   "etymology": "Greek plasma 'something moulded'",
+   "function": "Oxygen first dissolves in the plasma of the capillary before red cells take it up.",
+   "images": []
+  },
+  {
+   "id": "e48",
+   "from": "dissolved_oxygen",
+   "to": "oxyhaemoglobin",
+   "name": "Loading of the red cells",
+   "etymology": "Old English lad 'way, load'",
+   "function": "Binding removes oxygen from solution, so more can follow from the air.",
+   "images": []
+  },
+  {
+   "id": "e49",
+   "from": "oxyhaemoglobin",
+   "to": "internal_respiration",
+   "name": "Unloading in the tissue",
+   "etymology": "Old English lad 'way, load'",
+   "function": "At rest about a quarter of the oxygen is given off, in hard work up to three quarters or more.",
+   "images": []
+  },
+  {
+   "id": "e50",
+   "from": "oxyhaemoglobin",
+   "to": "deoxyhaemoglobin",
+   "name": "Loss of oxygen",
+   "etymology": "Old English losian 'to be lost'",
+   "function": "The protein changes from the relaxed to the tense shape and takes up protons.",
+   "images": []
+  },
+  {
+   "id": "e51",
+   "from": "bohr_effect",
+   "to": "dissociation_curve",
+   "name": "Shift to the right by acid",
+   "etymology": "Old English sciftan 'to divide'",
+   "function": "At the same oxygen pressure less stays bound, so working muscle gets more.",
+   "images": []
+  },
+  {
+   "id": "e52",
+   "from": "bpg",
+   "to": "dissociation_curve",
+   "name": "Shift to the right at altitude",
+   "etymology": "Old English sciftan 'to divide'",
+   "function": "Fits into the centre of the unloaded protein and keeps it in this shape.",
+   "images": []
+  },
+  {
+   "id": "e53",
+   "from": "carbon_monoxide",
+   "to": "haemoglobin_resp",
+   "name": "Blocking of the oxygen sites",
+   "etymology": "Dutch blok 'block'",
+   "function": "Occupies the iron and makes the remaining oxygen hard to release; treated with pure oxygen.",
+   "images": []
+  },
+  {
+   "id": "e54",
+   "from": "internal_respiration",
+   "to": "dissolved_co2",
+   "name": "Waste gas leaves the cells",
+   "etymology": "Latin vastus 'empty'",
+   "function": "Diffuses easily into the blood because it dissolves well, even at a pressure difference of only about 5 mmHg.",
+   "images": []
+  },
+  {
+   "id": "e55",
+   "from": "dissolved_co2",
+   "to": "carbonic_anhydrase",
+   "name": "Waste gas enters the red cell",
+   "etymology": "Latin vastus 'empty'",
+   "function": "In the red cell the enzyme speeds up its joining with water many thousand times.",
+   "images": []
+  },
+  {
+   "id": "e56",
+   "from": "carbonic_anhydrase",
+   "to": "bicarbonate",
+   "name": "Making of the main transport form",
+   "etymology": "Latin transportare 'to carry across'",
+   "function": "Carbonic acid falls apart at once into a proton, held by haemoglobin, and this ion.",
+   "images": []
+  },
+  {
+   "id": "e57",
+   "from": "bicarbonate",
+   "to": "chloride_shift",
+   "name": "Exit from the red cell",
+   "etymology": "Latin exire 'to go out'",
+   "function": "The band 3 protein swaps the ion for chloride one to one; in the lung the exchange runs backwards.",
+   "images": []
+  },
+  {
+   "id": "e58",
+   "from": "dissolved_co2",
+   "to": "carbaminohaemoglobin",
+   "name": "Binding to the protein chains",
+   "etymology": "Old English bindan 'to tie'",
+   "function": "Works best when the protein has given off its oxygen.",
+   "images": []
+  },
+  {
+   "id": "e59",
+   "from": "haldane_effect",
+   "to": "external_respiration",
+   "name": "Driving out carbon dioxide",
+   "etymology": "Old English drifan 'to drive'",
+   "function": "Oxygen uptake frees protons and carbon dioxide, which then leave with the breath.",
+   "images": []
+  },
+  {
+   "id": "e60",
+   "from": "hypoxic_vasoconstriction",
+   "to": "pulmonary_hypertension",
+   "name": "Lasting narrowing of the small arteries",
+   "etymology": "Old English nearu 'narrow'",
+   "function": "Useful when one region lacks oxygen, but when the whole lung does, as at high altitude or in COPD, the pressure rises for the right heart.",
+   "images": []
+  },
+  {
+   "id": "e61",
+   "from": "hypoventilation",
+   "to": "respiratory_acidosis",
+   "name": "Retention of carbon dioxide",
+   "etymology": "Latin retinere 'to hold back'",
+   "function": "Each rise forms more carbonic acid; the kidneys answer within days by keeping bicarbonate.",
+   "images": []
+  },
+  {
+   "id": "e62",
+   "from": "hyperventilation",
+   "to": "respiratory_alkalosis",
+   "name": "Washing out of carbon dioxide",
+   "etymology": "Old English wascan 'to wash'",
+   "function": "Free calcium falls because more is bound to protein, which causes tingling and cramps.",
+   "images": []
+  },
+  {
+   "id": "e63",
+   "from": "pre_boetzinger",
+   "to": "ventral_respiratory_group",
+   "name": "Rhythm for the muscles",
+   "etymology": "Greek rhythmos 'measured flow'",
+   "function": "Bursts of the pacemaker network are passed to the cells that send the command to the spinal cord.",
+   "images": []
+  },
+  {
+   "id": "e64",
+   "from": "ventral_respiratory_group",
+   "to": "phrenic_nerve_breathing",
+   "name": "Command to breathe in",
+   "etymology": "Latin commendare 'to entrust'",
+   "function": "Fibres run down to the motor neurons in C3 to C5.",
+   "images": []
+  },
+  {
+   "id": "e65",
+   "from": "ventral_respiratory_group",
+   "to": "intercostal_nerves_breathing",
+   "name": "Command to the chest wall",
+   "etymology": "Latin commendare 'to entrust'",
+   "function": "Fibres run down to the thoracic cord, for breathing in and for forceful breathing out.",
+   "images": []
+  },
+  {
+   "id": "e66",
+   "from": "phrenic_nerve_breathing",
+   "to": "diaphragm_breathing",
+   "name": "Motor signal for the main breathing muscle",
+   "etymology": "Latin signum 'sign'",
+   "function": "Irritation of this path causes hiccups, its loss a raised dome on X-ray.",
+   "images": []
+  },
+  {
+   "id": "e67",
+   "from": "intercostal_nerves_breathing",
+   "to": "external_intercostals_breathing",
+   "name": "Motor signal for lifting the ribs",
+   "etymology": "Latin signum 'sign'",
+   "function": "Each nerve serves the space below its own rib.",
+   "images": []
+  },
+  {
+   "id": "e68",
+   "from": "intercostal_nerves_breathing",
+   "to": "internal_intercostals_breathing",
+   "name": "Motor signal for lowering the ribs",
+   "etymology": "Latin signum 'sign'",
+   "function": "Mainly active in coughing, singing and hard exercise.",
+   "images": []
+  },
+  {
+   "id": "e69",
+   "from": "carotid_bodies",
+   "to": "glossopharyngeal_breathing",
+   "name": "Alarm of low oxygen",
+   "etymology": "Old Italian all'arme 'to arms'",
+   "function": "Glomus cells release transmitters when oxygen falls and excite the nerve endings.",
+   "images": []
+  },
+  {
+   "id": "e70",
+   "from": "aortic_bodies",
+   "to": "vagus_breathing",
+   "name": "Report from the great artery",
+   "etymology": "Latin reportare 'to carry back'",
+   "function": "Responds to low oxygen content, with small effect on breathing.",
+   "images": []
+  },
+  {
+   "id": "e71",
+   "from": "glossopharyngeal_breathing",
+   "to": "dorsal_respiratory_group",
+   "name": "Report on blood gases to the brainstem",
+   "etymology": "Latin reportare 'to carry back'",
+   "function": "Ends in the solitary nucleus and makes breathing deeper and faster.",
+   "images": []
+  },
+  {
+   "id": "e72",
+   "from": "stretch_receptors",
+   "to": "vagus_breathing",
+   "name": "Report of a full lung",
+   "etymology": "Latin reportare 'to carry back'",
+   "function": "Important in newborns; in adults only with breaths of over about one litre.",
+   "images": []
+  },
+  {
+   "id": "e73",
+   "from": "irritant_receptors",
+   "to": "vagus_breathing",
+   "name": "Report of smoke and dust",
+   "etymology": "Latin reportare 'to carry back'",
+   "function": "Fast fibres carry the signal from the large airways.",
+   "images": []
+  },
+  {
+   "id": "e74",
+   "from": "j_receptors",
+   "to": "vagus_breathing",
+   "name": "Report of fluid in the lung wall",
+   "etymology": "Latin reportare 'to carry back'",
+   "function": "Slow fibres add to breathlessness in heart failure.",
+   "images": []
+  },
+  {
+   "id": "e75",
+   "from": "vagus_breathing",
+   "to": "dorsal_respiratory_group",
+   "name": "Report from lungs and airways",
+   "etymology": "Latin reportare 'to carry back'",
+   "function": "Ends in the solitary nucleus and helps to end a breath in time.",
+   "images": []
+  },
+  {
+   "id": "e76",
+   "from": "vagus_breathing",
+   "to": "cough_reflex",
+   "name": "Trigger for clearing the airway",
+   "etymology": "Dutch trekken 'to pull'",
+   "function": "Signals from larynx, carina and bronchi start the reflex in the medulla.",
+   "images": []
+  },
+  {
+   "id": "e77",
+   "from": "central_chemoreceptors",
+   "to": "pre_boetzinger",
+   "name": "Drive by carbon dioxide",
+   "etymology": "Old English drifan 'to drive'",
+   "function": "A rise of a few mmHg roughly doubles the breathing at rest.",
+   "images": []
+  },
+  {
+   "id": "e78",
+   "from": "pontine_respiratory_group",
+   "to": "ventral_respiratory_group",
+   "name": "Fine-tuning of the switch between phases",
+   "etymology": "Greek phasis 'appearance'",
+   "function": "Helps to end breathing in at the right moment.",
+   "images": []
+  },
+  {
+   "id": "e79",
+   "from": "cortical_control",
+   "to": "phrenic_nerve_breathing",
+   "name": "Bypass for speech and breath holding",
+   "etymology": "Old English bi 'by' + Latin passus 'step'",
+   "function": "Fibres of the corticospinal tract reach the motor neurons directly and pass the rhythm centres by.",
+   "images": []
+  },
+  {
+   "id": "e80",
+   "from": "goblet_cells",
+   "to": "airway_mucus",
+   "name": "Release of slime",
+   "etymology": "Old English slim 'slime'",
+   "function": "Irritation by smoke or infection makes the cells empty their stores.",
+   "images": []
+  },
+  {
+   "id": "e81",
+   "from": "bronchial_glands",
+   "to": "airway_mucus",
+   "name": "Main supply of the gel in large airways",
+   "etymology": "Latin supplere 'to fill up'",
+   "function": "Vagus nerve activity increases the flow.",
+   "images": []
+  },
+  {
+   "id": "e82",
+   "from": "cftr",
+   "to": "periciliary_layer",
+   "name": "Outflow of salt and water",
+   "etymology": "Old English sealt 'salt'",
+   "function": "Chloride leaves the cell and water follows, so that the film stays deep enough.",
+   "images": []
+  },
+  {
+   "id": "e83",
+   "from": "ciliated_cells",
+   "to": "mucociliary_clearance",
+   "name": "Beat of the hairs",
+   "etymology": "Old English beatan 'to beat'",
+   "function": "About 10 to 20 beats per second move the blanket up at some millimetres per minute.",
+   "images": []
+  },
+  {
+   "id": "e84",
+   "from": "airway_mucus",
+   "to": "mucociliary_clearance",
+   "name": "Load on the conveyor belt",
+   "etymology": "Old English lad 'way, load'",
+   "function": "The gel with its trapped particles glides on the watery film.",
+   "images": []
+  },
+  {
+   "id": "e85",
+   "from": "lung_capillary_endothelium",
+   "to": "ace_lung",
+   "name": "Site of hormone activation",
+   "etymology": "Greek horman 'to set in motion'",
+   "function": "The enzyme sits on the surface facing the blood, so angiotensin is activated in one passage.",
+   "images": []
+  },
+  {
+   "id": "e86",
+   "from": "lung_bud",
+   "to": "embryonic_stage",
+   "name": "First forking of the bud",
+   "etymology": "Latin furca 'fork'",
+   "function": "Splits into a right and a left bud, then into three and two branches.",
+   "images": []
+  },
+  {
+   "id": "e87",
+   "from": "embryonic_stage",
+   "to": "pseudoglandular_stage",
+   "name": "Growth of the conducting tree",
+   "etymology": "Old English growan 'to grow'",
+   "function": "All conducting branches are laid down before mid-pregnancy.",
+   "images": []
+  },
+  {
+   "id": "e88",
+   "from": "pseudoglandular_stage",
+   "to": "canalicular_stage",
+   "name": "Arrival of capillaries",
+   "etymology": "Latin capillus 'hair'",
+   "function": "Vessels grow towards the thinning walls and the first barrier forms.",
+   "images": []
+  },
+  {
+   "id": "e89",
+   "from": "canalicular_stage",
+   "to": "saccular_stage",
+   "name": "Widening of the end spaces",
+   "etymology": "Old English wid 'wide'",
+   "function": "The tubes swell to sacs and the tissue between them becomes thin.",
+   "images": []
+  },
+  {
+   "id": "e90",
+   "from": "saccular_stage",
+   "to": "alveolar_stage",
+   "name": "Division by new walls",
+   "etymology": "Latin dividere 'to separate'",
+   "function": "Ridges grow into the sacs and multiply the surface.",
+   "images": []
+  },
+  {
+   "id": "e91",
+   "from": "cortisol_maturation",
+   "to": "type_2_pneumocytes",
+   "name": "Hormone boost for lung maturity",
+   "etymology": "Greek horman 'to set in motion'",
+   "function": "Increases production of the surface film and helps to absorb the fluid.",
+   "images": []
+  },
+  {
+   "id": "e92",
+   "from": "fetal_lung_fluid",
+   "to": "first_breath",
+   "name": "Clearing of the lungs",
+   "etymology": "Latin clarus 'clear'",
+   "function": "Fluid is pumped back into the tissue during labour and the rest is pushed out by the air.",
+   "images": []
+  },
+  {
+   "id": "e93",
+   "from": "cystic_fibrosis",
+   "to": "bronchiectasis",
+   "name": "Thick mucus and lasting infection",
+   "etymology": "Latin inficere 'to stain'",
+   "function": "Repeated inflammation destroys the bronchial wall.",
+   "images": []
+  },
+  {
+   "id": "e94",
+   "from": "emphysema",
+   "to": "elastic_recoil",
+   "name": "Breakdown of elastin",
+   "etymology": "Old English losian 'to be lost'",
+   "function": "Enzymes of white blood cells break down elastin; small airways lose their hold and close too early.",
+   "images": []
+  },
+  {
+   "id": "e95",
+   "from": "pulmonary_embolism",
+   "to": "physiological_dead_space",
+   "name": "Air without blood flow",
+   "etymology": "Latin aer 'air'",
+   "function": "The air sacs behind the clot are still ventilated but take up nothing.",
+   "images": []
+  },
+  {
+   "id": "e96",
+   "from": "atelectasis",
+   "to": "shunt",
+   "name": "Blood without contact with air",
+   "etymology": "Latin tangere 'to touch'",
+   "function": "Blood flows past closed air sacs and stays low in oxygen.",
+   "images": []
+  },
+  {
+   "id": "e97",
+   "from": "pneumothorax",
+   "to": "atelectasis",
+   "name": "Collapse of the lung by outside air",
+   "etymology": "Latin collabi 'to fall together'",
+   "function": "Without the low pressure around it the lung follows its own pull and shrinks.",
+   "images": []
+  },
+  {
+   "id": "e98",
+   "from": "neonatal_rds",
+   "to": "atelectasis",
+   "name": "Collapse of unripe air sacs",
+   "etymology": "Latin collabi 'to fall together'",
+   "function": "Without the surface film each breath must open the lungs anew.",
+   "images": []
+  },
+  {
+   "id": "e99",
+   "from": "copd",
+   "to": "hypercapnia",
+   "name": "Exhausted breathing out",
+   "etymology": "Latin exhaurire 'to draw out'",
+   "function": "Trapped air and tired muscles lower the alveolar ventilation.",
+   "images": []
+  },
+  {
+   "id": "e100",
+   "from": "pulmonary_hypertension",
+   "to": "pulmonary_arteries",
+   "name": "Thickening of the vessel wall",
+   "etymology": "Old English thicce 'dense'",
+   "function": "Constant load makes the muscle layer grow, which raises the pressure further.",
+   "images": []
+  }
+ ]
+}
