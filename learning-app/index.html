@@ -90,6 +90,8 @@ button.tag{border:0;cursor:pointer;font:inherit;font-size:12px;padding:2px 10px;
 .box{border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:12px 14px;margin:0 0 12px}.deck.slim{display:flex;gap:8px;align-items:center;padding:8px 12px;margin-bottom:8px}.deck.slim>div{flex:1;min-width:0}.deck.slim h3{margin:0;font-size:15px}
 .ml{fill:none;stroke:var(--mut);stroke-width:1.3;opacity:.55}.ml.own{stroke:var(--ac);stroke-width:2;opacity:.9}.ml.on{stroke:var(--badb);stroke-width:3.5;opacity:1}.ml.back{stroke-dasharray:5 4}
 .mh1{fill:none;stroke:transparent;stroke-width:22;cursor:pointer;pointer-events:stroke}.mk0{fill:var(--mut)}.mk1{fill:var(--ac)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px;margin-top:14px;overflow-wrap:anywhere;font-size:.95em}.cmp h3{margin:0;font-size:1.05em}.cmp .cl2{grid-column:1/-1;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);border-top:1px solid var(--bd);padding-top:8px;margin-top:4px}.cmp .fg img{height:120px}.cmp .fg .ib{padding:12px 6px}
+mark{background:var(--acl);color:var(--ac);border-radius:3px}
 .tpr{margin:8px 0}.tpr>div:first-child{display:flex;justify-content:space-between;gap:10px}.tpr .bar{margin:2px 0}.tpr .bar .st{background:#9db4ff}
 #sv{padding:2px 8px;min-height:36px;font-size:13px}
 #sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
@@ -194,6 +196,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
   <div class="mh">Learn</div><div class="mg">
     <button data-m="study">★ My study list</button><button data-m="prog">📈 Progress</button>
     <button data-m="cards">🃏 Flashcards</button><button data-m="quiz">🎲 Quiz</button><button data-m="cases" class="full">🩺 Cases: what happened to this patient?</button><button data-m="practice" class="full">🎮 Practice: test, pairs, path, speed round</button>
+    <button data-m="hear">🎧 Listen</button><button data-m="roots">🏛 Word roots</button><button data-m="conf" class="full">🔀 Mix-ups: what you confuse</button>
     <button data-m="srs" class="full">⚙ Study settings (daily limits, steps)</button></div>
   <div class="mh">Datasets</div><div class="mg">
     <button data-m="lib">📚 Library</button><button data-m="cat">🌐 Catalog</button>
@@ -399,6 +402,7 @@ async function initStore(){
   for(const k of Object.keys(all))if(k.startsWith('g:')&&all[k]&&all[k].data&&Array.isArray(all[k].data.nodes))lib[k.slice(2)]=all[k];
   if(all.cases&&Array.isArray(all.cases.list)){caseList=all.cases.list;caseSha=all.cases.sha||''}
   for(const [k,v] of Object.entries(all.caseProg||{})){const x=caseClean(v);if(x)caseProg[k]=x}
+  for(const [k,v] of Object.entries(all.roots||{})){const x=rootClean(v);if(x)rootProg[k]=x}
   prog=all.prog||{};last=all.last||'';lastExport=all.lastExport||0;
   srs=sanitizeSrs(all.srs);hist=(all.hist&&typeof all.hist==='object')?all.hist:{};
   firstUse=all.firstUse||Date.now();if(!all.firstUse)await kvSet('firstUse',firstUse);
@@ -552,10 +556,10 @@ function showNode(id){
   const sub=ks.length?`<details class="dsec" open><summary>Consists of (${ks.length})</summary><div class="chips">${ks.map(k=>link(k,N[k].name)).join('')}</div></details>`:'';
   $('#detail').innerHTML=`${hrow(n.name)}${n.parent&&N[n.parent]?`<span class="hint">Part of</span> ${plink(n.parent)}`:'<span class="tag">Top-level structure</span>'}
 ${synOf(n).length?`<div class="hint" style="margin-top:4px">Also called: ${esc(synOf(n).join(', '))}</div>`:''}
-<div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Learn this</button><button data-act="study-toggle">${studySet().has(id)?'★ In study list · remove':'☆ Add to study list'}</button>${(kids[id]||[]).length?`<button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'− Remove with substructures':'＋ Add with substructures ('+(branchIds(id).length-1)+')'}</button>`:''}${cons.length||branchIds(id).some(i=>i!==id&&data.edges.some(e=>e.from===i||e.to===i))?`<button data-map="${esc(id)}">🗺 Map</button>`:''}${(kids[id]||[]).length?'<button data-act="sum">📄 Summary</button>':''}</div>
+<div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Learn this</button><button data-act="study-toggle">${studySet().has(id)?'★ In study list · remove':'☆ Add to study list'}</button>${(kids[id]||[]).length?`<button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'− Remove with substructures':'＋ Add with substructures ('+(branchIds(id).length-1)+')'}</button>`:''}${cons.length||branchIds(id).some(i=>i!==id&&data.edges.some(e=>e.from===i||e.to===i))?`<button data-map="${esc(id)}">🗺 Map</button>`:''}${(kids[id]||[]).length?'<button data-act="sum">📄 Summary</button>':''}<button data-cmp="${esc(id)}">⚖ Compare</button></div>
 <div class="sec"><b>Function &amp; description</b>${n.function?esc(n.function):'<span class="hint">Nothing written yet.</span>'}</div>
 ${n.note?`<div class="sec note"><b>My note</b>${esc(n.note)}</div>`:''}
-${n.etymology?`<div class="sec"><b>Etymology</b>${esc(n.etymology)}</div>`:''}
+${n.etymology?`<div class="sec"><b>Etymology</b>${esc(n.etymology)}${rootChips(n)}</div>`:''}
 ${gallery(n)}
 ${sub}
 <details class="dsec" open><summary>Connections &amp; pathways (${cons.length})</summary>${cons.length?connRows(cons.filter(e=>e.from===id),'out','Leads to')+connRows(cons.filter(e=>e.to===id&&e.from!==id),'in','Comes from'):'<span class="hint">—</span>'}<div class="hint" style="margin-top:6px">${cons.length?'Tap a name to go there. ⓘ shows the connection itself.':''}</div></details>
@@ -921,7 +925,11 @@ function questions(id,forceExtra){
 }
 /* after a wrong answer: what the picked option really is, so that two things are told apart */
 const optClip=t=>t.length>130?t.slice(0,130).replace(/\s+\S*$/,'')+'…':t;
-function whyNot(q,picked){
+function whyNot(q,picked,id){
+  const h=whyText(q,picked),p=h&&id?confPair(q,picked,id):null;
+  return p?h.replace(/<\/div>$/,()=>'<div style="margin-top:6px">'+cmpBtn(p[0],p[1])+'</div></div>'):h;
+}
+function whyText(q,picked){
   if(!q||picked==null||picked===q.correct||q.kind==='tf'||q.kind==='gap')return '';
   if(q.kind==='rev'){const n=data.nodes.find(x=>x.function&&optClip(x.function)===picked);return n?`<div class="why">That description belongs to ${link(n.id,n.name)}.</div>`:''}
   const n=data.nodes.find(x=>x.name===picked),e=n?null:data.edges.find(x=>x.name===picked);
@@ -980,13 +988,13 @@ document.addEventListener('change',e=>{
 function answer(btn){
   if(!curQ||curQ.done)return;curQ.done=true;
   const i=+btn.dataset.opt;score.total++;if(i===curQ.ok)score.right++;
-  {const pq=P().quiz;pq.total++;if(i===curQ.ok)pq.right++;saveProg();histBump(1)}
+  {const pq=P().quiz;pq.total++;if(i===curQ.ok)pq.right++;else confNote(curQ.q,curQ.opts[i],curQ.id);saveProg();histBump(1)}
   document.querySelectorAll('.qo').forEach(b=>{b.disabled=true;if(+b.dataset.opt===curQ.ok)b.classList.add('ok')});
   if(i!==curQ.ok)btn.classList.add('no');
   $('#qs').textContent=scoreText();
   const n=N[curQ.id],here=curView&&curView.k==='n'&&curView.id===curQ.id,fb=document.createElement('div');
   fb.className='fdb '+(i===curQ.ok?'ok':'no');
-  fb.innerHTML=(i===curQ.ok?'<b>✓ Correct</b>':'<b>✗ Not quite.</b> The answer is <b>'+esc(curQ.correct)+'</b>.'+whyNot(curQ.q,curQ.opts[i]))+(n&&!here?'<br>'+link(n.id,'📖 '+n.name):'');
+  fb.innerHTML=(i===curQ.ok?'<b>✓ Correct</b>':'<b>✗ Not quite.</b> The answer is <b>'+esc(curQ.correct)+'</b>.'+whyNot(curQ.q,curQ.opts[i],curQ.id))+(n&&!here?'<br>'+link(n.id,'📖 '+n.name):'');
   const qf=$('#qc .qf');if(qf)qf.before(fb);
 }
 
@@ -1451,12 +1459,13 @@ function gradeCard(c,r){
 const inLearning=c=>c.st==='learn'||c.st==='relearn';
 /* undo: a snapshot of one card's data and of the session taken before it is answered; "Undo" puts both back */
 const cp=o=>o==null?o:JSON.parse(JSON.stringify(o));
-function snapState(c,sess){const p=P();return{h:hist[dayKey()]|0,hk:dayKey(),key:c.key,card:cp(p.cards[c.key]),day:cp(p.day),quiz:cp(p.quiz),sess}}
+function snapState(c,sess){const p=P();return{h:hist[dayKey()]|0,hk:dayKey(),key:c.key,card:cp(p.cards[c.key]),day:cp(p.day),quiz:cp(p.quiz),conf:cp(p.conf),sess}}
 function restoreData(s){
   const p=P();
   if(s.card)p.cards[s.key]=s.card;else delete p.cards[s.key];
   if(s.day)p.day=s.day;else delete p.day;
   if(s.quiz)p.quiz=s.quiz;
+  if(s.conf)p.conf=s.conf;else delete p.conf;
   if(s.hk){if(s.h)hist[s.hk]=s.h;else delete hist[s.hk];kvSet('hist',hist)}
   saveProg();
 }
@@ -1555,14 +1564,14 @@ function showToday(){
   $('#detail').innerHTML='<h2>Today</h2><div class="goal"><div class="bar" title="Daily goal"><i style="width:'+goalPct+'%"></i></div><span class="hint">'+(dn>=srs.goal?'✓ Goal reached: ':'')+dn+' of '+srs.goal+' answers today'+(sk?' · 🔥 '+sk+' day'+(sk>1?'s':'')+' in a row':'')+'</span></div><p class="hint">'+(totalDue?totalDue+' card'+(totalDue>1?'s':'')+' to study'+(infos.length>1?' in '+infos.length+' datasets: '+repeat+' to repeat, '+newLeft+' new (your choice from which dataset)':''):'Nothing due. Come back later, or browse and explore.')+'</p>'+
     (infos.length?`<div class="row" style="margin:0 0 12px;align-items:center"><button data-act="corescope" aria-pressed="${cardScope==='core'}">${cardScope==='core'?'⭐ Essentials only · switch to everything':'⭐ Start with the essentials'}</button></div>${cardScope==='core'?'<p class="hint" style="margin-top:-4px">'+coreNote(infos)+'</p>':''}`:'')+
     (()=>{if(infos.length<2)return '';const m=mixPlan();return m.due&&m.decks>1?'<div class="row" style="margin:0 0 12px"><button class="p" data-act="learnall" style="flex:1;min-height:50px;font-weight:600">🎓 Learn all together ('+Math.min(m.due,20)+')</button></div>':''})()+
-    '<div id="updn">'+updHtml()+'</div>'+caseBox()+
+    '<div id="updn">'+updHtml()+'</div>'+caseBox()+confBox()+
     infos.map((i,k)=>(slim(i)&&!slim(infos[k-1]||{learned:1})?`<div class="sec" style="margin-bottom:8px"><b>Not started yet (${infos.filter(slim).length})</b></div>`:'')+(slim(i)?slimDeck(i):`<div class="deck${i.title===curTitle?' cur':''}"><h3>${esc(i.title)}${i.title===curTitle?' <span class="hint">· open</span>':''}${i.core?' <span class="tag">⭐ essentials</span>':''}${i.listed?` <button class="tag" data-slist="${esc(i.title)}">★ study list</button>`:''}</h3>`+
       `<div class="stats">${i.due?`${[['new',i.fresh,'new'],['learning',i.learning,'learning'],['review',i.review,'to review']].map(([k,n,l])=>n?`<button class="tag" data-lonly="${esc(i.title)}|${k}">${n} ${l}</button>`:`<span class="tag off">${n} ${l}</span>`).join('')}`:`<span class="tag">${i.capped?'Daily limit reached ✓':'All caught up ✓'}</span>`}</div>`+
       `<div class="bar" title="${i.mastered} of ${i.total} cards mature"><i style="width:${i.total?Math.round(i.mastered/i.total*100):0}%"></i></div>`+
       `<span class="hint">${i.learned} of ${i.total} cards started · ${i.mastered} mature${!i.due&&i.next<Infinity?' · next card in '+inWords(i.next-Date.now()):''}</span>`+
       `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Learn${i.due?' ('+Math.min(i.due,20)+')':''}</button>${!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Study ahead (${Math.min(i.ahead,20)})</button>`:''}${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 more new</button>`:''}<button data-open="${esc(i.title)}">☰ Browse</button></div><div class="row r3">${[['cards','🃏 Flashcards'],['quiz','🎲 Quiz'],['practice','🎮 Practice']].map(([k,l])=>`<button data-deckact="${esc(i.title)}|${k}">${l}</button>`).join('')}</div></div>`)).join('')+
     (infos.length?'':'<p class="hint">No datasets yet.</p>')+
-    `<div class="row"><button data-act="cprog">📈 Progress</button><button data-m="practice">🎮 Practice</button><button data-act="cases">🩺 Cases</button><button data-m="lib">📚 Library</button><button data-m="cat">🌐 Dataset catalog</button></div>`;
+    `<div class="row"><button data-act="cprog">📈 Progress</button><button data-m="practice">🎮 Practice</button><button data-act="cases">🩺 Cases</button><button data-act="hear">🎧 Listen</button><button data-act="roots">🏛 Word roots</button><button data-m="lib">📚 Library</button><button data-m="cat">🌐 Dataset catalog</button></div>`;
   goTab('t');$('#pDetail').scrollTop=0;
   lastDetail={k:'t'};pushView(lastDetail);
 }
@@ -1755,7 +1764,7 @@ function drawLearn(){
     let after='';
     if(ans){
       const pv=previewLabels(P().cards[c.key]);
-      after=`<div class="fdb ${right?'ok':'no'}"><b>${right?'✓ Correct':'✗ Not quite'}</b>${right?'':whyNot(st.q,st.opts[st.picked])}${cardBack({...c,imgFront:false})}</div>`+
+      after=`<div class="fdb ${right?'ok':'no'}"><b>${right?'✓ Correct':'✗ Not quite'}</b>${right?'':whyNot(st.q,st.opts[st.picked],c.kind==='n'?c.id:'')}${cardBack({...c,imgFront:false})}</div>`+
         (right?`<div class="rt4"><button data-lrate="2"><span>Hard</span><small>${pv[1]}</small></button><button class="yes" data-lrate="3"><span>Good</span><small>${pv[2]}</small></button><button data-lrate="4"><span>Easy</span><small>${pv[3]}</small></button></div><div class="rt"><button data-act="lshow">📍 In outline</button></div>`
                :`<div class="rt"><button data-act="lshow">📍 In outline</button><button class="p" data-act="lnext">Next ➔</button></div>`);
     }
@@ -1781,7 +1790,7 @@ function learnAnswer(btn){
   if(!ls||!ls.queue.length||!ls.step||ls.step.mode!=='q'||ls.step.picked>=0)return;
   const st=ls.step,i=+btn.dataset.lopt,ok=i===st.ok,c=ls.queue[0];
   st.picked=i;
-  {const pq=P().quiz;pq.total++;if(ok)pq.right++}
+  {const pq=P().quiz;pq.total++;if(ok)pq.right++;else if(c.kind==='n')confNote(st.q,st.opts[i],c.id)}
   if(!ok){c.nu=gradeCard(c,1)}else saveProg();
   drawLearn();
 }
@@ -1913,6 +1922,7 @@ const ACT={
   'edit-e':()=>editEdge(E[selE]),
   'save-n':saveNode,'save-e':saveEdge,'del-n':delNode,'del-e':delEdge,
   cancel:()=>{ed=null;draft=null;selE?showEdge(selE):selId?showNode(selId):clearDetail()},
+  hear:showHear,roots:()=>showRoots(),conf:showConf,
   cases:showCases,casenext:caseNext,casestudy:caseStudy,caseagain:()=>showCase(cr.id,true),caseget:()=>caseGet($('[data-act=caseget]')),
   mapx:()=>{mapX=!mapX;try{localStorage.setItem('wg_mapx',mapX?'1':'0')}catch(e){}mapAll=new Set();showMap(mapId)},
   corescope:()=>{cardScope=cardScope==='core'?'all':'core';try{localStorage.setItem('wg_cscope',cardScope)}catch(e){}showToday()},
@@ -2110,10 +2120,10 @@ async function copyText(t,okMsg){
   catch(e){$('#err').textContent='';$('#paste').value=t;dlg.data.showModal();toast('Copy was blocked. Select the text and copy it by hand.');return false}
 }
 async function copyJSON(){await copyText(JSON.stringify(data,null,2),'JSON copied to the clipboard')}
-const progressText=()=>JSON.stringify({type:'wg-progress',version:1,exported:new Date().toISOString(),progress:prog,history:hist,cases:caseProg,settings:{srs,learnMode,extraQ}},null,2);
+const progressText=()=>JSON.stringify({type:'wg-progress',version:1,exported:new Date().toISOString(),progress:prog,history:hist,cases:caseProg,roots:rootProg,settings:{srs,learnMode,extraQ}},null,2);
 async function exportProgress(){if(await saveText('flashcard-progress-'+todayStr()+'.json',progressText()))markExport()}
 /* everything in one file; restore it with ☰ → Import dataset (same file picker) */
-const backupText=()=>JSON.stringify({type:'wg-backup',version:1,exported:new Date().toISOString(),datasets:Object.keys(lib).map(t=>({title:t,saved:lib[t].saved||0,data:lib[t].data,...(lib[t].src?{src:lib[t].src}:{})})),progress:prog,history:hist,cases:caseProg,settings:{srs,learnMode,extraQ}});
+const backupText=()=>JSON.stringify({type:'wg-backup',version:1,exported:new Date().toISOString(),datasets:Object.keys(lib).map(t=>({title:t,saved:lib[t].saved||0,data:lib[t].data,...(lib[t].src?{src:lib[t].src}:{})})),progress:prog,history:hist,cases:caseProg,roots:rootProg,settings:{srs,learnMode,extraQ}});
 const backupName=()=>'study-backup-'+todayStr()+'.json';
 async function backupAll(){
   if(!Object.keys(lib).length){toast('There is nothing to back up yet.');return}
@@ -2180,6 +2190,8 @@ function mergeProgress(inc){
         cur.cards[k]={st:n.st,step:n.step|0,ivl:Math.max(0,+n.ivl||0),ease:Math.min(5,Math.max(1.3,+n.ease||srs.ease)),lapses:n.lapses|0,due:c.due,seen:c.seen|0,b:boxOf(n)};cards++}
     }
     if(o.study&&Array.isArray(o.study.ids)&&!hasList(title))cur.study={ids:o.study.ids.filter(i=>typeof i==='string')};
+    /* mix-ups: the newer state of a pair wins */
+    if(o.conf&&typeof o.conf==='object')for(const v of Object.values(o.conf)){const x=confClean(v);if(!x)continue;const c=(cur.conf??={}),k=confKey(x.a,x.b);if(!c[k]||x.d>c[k].d)c[k]=x}
     if(Number.isFinite(o.speed)&&o.speed>(cur.speed|0)&&o.speed<10000)cur.speed=o.speed|0;
     if(Array.isArray(o.tests)){const m=new Map([...(cur.tests||[]),...o.tests].filter(x=>x&&Number.isFinite(x.d)&&Number.isFinite(x.r)&&x.n>0).map(x=>[x.d,{d:x.d,r:x.r,n:x.n}]));cur.tests=[...m.values()].sort((a,b)=>a.d-b.d).slice(-20)}
     const q=o.quiz;
@@ -2193,6 +2205,7 @@ function mergeProgress(inc){
   if(days)kvSet('hist',hist);
   /* solved cases: the copy with more attempts wins */
   if(inc.cases&&typeof inc.cases==='object'){let ch=false;for(const [k,v] of Object.entries(inc.cases)){const x=caseClean(v);if(x&&/^[\w-]+$/.test(k)&&x.n>((caseProg[k]||{}).n|0)){caseProg[k]=x;ch=true}}if(ch)kvSet('caseProg',caseProg)}
+  if(inc.roots&&typeof inc.roots==='object'){let ch=false;for(const [k,v] of Object.entries(inc.roots)){const x=rootClean(v),o=rootProg[k];if(x&&/^[a-z0-9]+$/.test(k)&&(!o||x.b>o.b)){rootProg[k]=x;ch=true}}if(ch)kvSet('roots',rootProg)}
   /* study settings come along only on a device that still has the defaults, so a merge never overwrites your own choices */
   let sett=false;const st=inc.settings;
   if(st&&typeof st==='object'&&JSON.stringify(srs)===JSON.stringify(SRS_DEF)&&learnMode==='mix'&&extraQ){
@@ -2635,7 +2648,7 @@ function newTest(n){
 }
 function endTest(){
   const T=pg_,right=T.qs.filter(x=>x.picked===x.ok).length,done=T.qs.filter(x=>x.picked>=0).length,p=P();
-  T.over=true;T.right=right;
+  T.over=true;T.right=right;T.qs.forEach(x=>{if(x.picked>=0&&x.picked!==x.ok&&N[x.id])confNote(x.q,x.opts[x.picked],x.id)});
   p.quiz.right+=right;p.quiz.total+=done;p.tests=[...(p.tests||[]),{d:Date.now(),r:right,n:T.qs.length}].slice(-20);
   saveProg();if(done)histBump(done);drawPractice();$('#pDetail').scrollTop=0;
 }
@@ -2648,7 +2661,7 @@ function testHtml(T){
   T.qs.forEach(x=>{const k=topicOf(x.id);if(!k)return;const v=by.get(k)||[0,0];v[1]++;if(x.picked===x.ok)v[0]++;by.set(k,v)});
   return `<div class="fdb ${pct>=60?'ok':'no'}"><h2>${T.right} of ${T.qs.length} right (${pct}%)</h2><span class="hint">${pct>=90?'Excellent.':pct>=75?'Good. A few gaps are left.':pct>=60?'Passed. Look at the weaker topics below.':'Not there yet. Learn the topics below and try again.'}</span></div>`+
     `<div class="sec"><b>By topic</b>${[...by].sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([k,v])=>`<div class="tpr"><div>${link(k,nm(k))}<span class="hint">${v[0]} of ${v[1]}</span></div><div class="bar"><i style="width:${Math.round(v[0]/v[1]*100)}%"></i></div></div>`).join('')}</div>`+
-    (bad.length?`<div class="sec"><b>To look at again (${bad.length})</b>${bad.map(x=>`<div class="fc" style="min-height:0;padding:12px"><div>${x.q.q}</div><div style="margin-top:6px">✓ <b>${esc(x.q.correct)}</b></div><div class="hint">${x.picked<0?'Not answered':'Your answer: '+esc(x.opts[x.picked])}</div>${x.picked<0?'':whyNot(x.q,x.opts[x.picked])}<div>${N[x.id]?link(x.id,'📖 '+nm(x.id)):''}</div></div>`).join('')}<div class="row"><button data-pg="tl">★ Add these to my study list</button></div></div>`:'')+
+    (bad.length?`<div class="sec"><b>To look at again (${bad.length})</b>${bad.map(x=>`<div class="fc" style="min-height:0;padding:12px"><div>${x.q.q}</div><div style="margin-top:6px">✓ <b>${esc(x.q.correct)}</b></div><div class="hint">${x.picked<0?'Not answered':'Your answer: '+esc(x.opts[x.picked])}</div>${x.picked<0?'':whyNot(x.q,x.opts[x.picked],x.id)}<div>${N[x.id]?link(x.id,'📖 '+nm(x.id)):''}</div></div>`).join('')}<div class="row"><button data-pg="tl">★ Add these to my study list</button></div></div>`:'')+
     `<div class="row"><button class="p" data-pg="start-test" data-n="${T.n}">New test</button><button data-pg="menu">Back</button></div>`;
 }
 function showPractice(g,n){
@@ -2656,6 +2669,8 @@ function showPractice(g,n){
   if(g==='match')pg_=newMatch()||{g:'menu',msg:'Not enough structures with a description in this scope.'};
   else if(g==='path')pg_=newPath()||{g:'menu',msg:'No connected chain of at least 3 structures found in this scope. Choose a larger scope.'};
   else if(g==='test')pg_=n?newTest(n)||{g:'menu',msg:'Not enough data for a test in this scope.'}:pg_&&pg_.g==='test'&&pg_.t===curTitle?pg_:{g:'menu'};
+  else if(g==='pair')pg_=(n?newPair(n.a,n.b):pg_&&pg_.g==='pair'&&restoring?pg_:newPair())||{g:'menu',msg:'No mix-ups to practise.'};
+  else if(g==='root')pg_=(pg_&&pg_.g==='root'&&restoring?pg_:newRoot())||{g:'menu',msg:'Not enough word roots in your datasets.'};
   else if(g==='speed')pg_=newSpeed()||{g:'menu',msg:'Not enough data for questions in this scope.'};
   else pg_={g:'menu'};
   clearInterval(spdTimer);
@@ -2760,16 +2775,18 @@ async function caseGet(b){
 function drawPractice(){
   const sc=cardScopeNow(),o=scopeOptions(!!(selId&&N[selId])),P_=pg_;
   $('#crumbs').textContent='Practice';
-  const inTest=P_.g==='test';
-  const head=inTest?'<h2>📝 Test</h2>':'<h2>🎮 Practice</h2>'+scopeBarHtml()+'<div class="qh"><span class="hint">Scope</span>'+scopeSel('pscope','Practice scope',sc,o)+'</div>';
+  const inTest=P_.g==='test',rnd={pair:'🔀 Tell them apart',root:'🏛 Word roots'}[P_.g];
+  const head=inTest?'<h2>📝 Test</h2>':rnd?`<h2>${rnd}</h2>`:'<h2>🎮 Practice</h2>'+scopeBarHtml()+'<div class="qh"><span class="hint">Scope</span>'+scopeSel('pscope','Practice scope',sc,o)+'</div>';
   let h=head;
   if(P_.g==='menu'){
     h+=(P_.msg?`<p class="hint">${esc(P_.msg)}</p>`:'')+'<p class="hint">Short games for revision. They count for your daily goal but do not change your card schedule.</p>'+
       '<div class="row"><button class="p" data-pg="start-match">🔗 Match pairs</button><button class="p" data-pg="start-path">🧭 Order the path</button><button class="p" data-pg="start-speed">⏱ Speed round</button></div>'+
       '<p class="hint"><b>Match pairs:</b> tap a name, then the description that belongs to it.<br><b>Order the path:</b> tap the structures in the order a signal or blood flows through them, from start to end.<br><b>Speed round:</b> answer as many questions as you can in '+Math.round(SPEED_MS/1000)+' seconds'+((P().speed|0)?' (your best: '+(P().speed|0)+')':'')+'.</p>';
     const ts=(P().tests||[]).slice(-5);
-    h+='<div class="sec"><b>Test yourself</b><p class="hint" style="margin:0">Like an exam: all questions first, then the result with your weak topics. Uses the scope chosen above.</p><div class="row">'+[10,20,40].map(n=>`<button data-pg="start-test" data-n="${n}">📝 ${n} questions</button>`).join('')+'</div>'+(ts.length?'<p class="hint">Your last results: '+ts.map(x=>Math.round(x.r/x.n*100)+'%').join(' · ')+'</p>':'')+'</div>';
+    h+='<div class="sec"><b>Test yourself</b><p class="hint" style="margin:0">Like an exam: all questions first, then the result with your weak topics. Uses the scope chosen above.</p><div class="row">'+[10,20,40].map(n=>`<button data-pg="start-test" data-n="${n}">📝 ${n} questions</button>`).join('')+'</div>'+(ts.length?'<p class="hint">Your last results: '+ts.map(x=>Math.round(x.r/x.n*100)+'%').join(' · ')+'</p>':'')+'</div>'+
+      '<div class="sec"><b>More ways to learn</b><div class="row"><button data-act="hear">🎧 Listen</button><button data-act="roots">🏛 Word roots</button><button data-act="conf">🔀 Mix-ups</button><button data-act="cases">🩺 Cases</button></div></div>';
   }else if(inTest){h+=testHtml(P_);
+  }else if(rnd){h+=roundHtml(P_);
   }else if(P_.g==='speed'){
     if(P_.over)h+=`<div class="fdb ok"><b>⏱ Time is up!</b><br>${P_.right} right, ${P_.wrong} wrong.${P_.newBest?'<br>🏆 New best score!':P_.best?'<br>Your best: '+P_.best:''}</div><div class="row"><button class="p" data-pg="start-speed">Play again</button><button data-pg="menu">Back</button></div>`;
     else{const c=P_.cur,left=Math.max(0,P_.end-Date.now()),an=c.picked>=0;
@@ -2813,6 +2830,7 @@ document.addEventListener('click',e=>{
     if(a==='te'){const o=T.qs.filter(x=>x.picked<0).length;if(!o)return endTest();ask(o+' question'+(o>1?'s are':' is')+' still open. Finish anyway?','Finish').then(y=>{if(y&&pg_===T&&!T.over)endTest()});return}
     return;
   }
+  if(pg_.g==='pair'||pg_.g==='root'){if(a==='r')roundPick(+b.dataset.i);if(a==='rn'&&pg_.picked>=0){pg_.i++;pg_.picked=-1;drawPractice();$('#pDetail').scrollTop=0}return}
   if(a==='s'&&pg_.g==='speed'){
     const P_=pg_,c=P_.cur;if(P_.over||c.picked>=0)return;
     c.picked=+b.dataset.i;const ok=c.picked===c.ok;ok?P_.right++:P_.wrong++;histBump(1);drawPractice();
@@ -2831,6 +2849,269 @@ document.addEventListener('click',e=>{
     if(id===pg_.ch[pg_.next]){pg_.next++;histBump(1);drawPractice()}else{pg_.miss++;pg_.bad=id;flash()}
   }
 });
+/* ---------- Mix-ups: which two structures were taken for each other ----------
+   Kept per dataset in prog[title].conf: {"a|b": {a,b,n times mixed up, ok times told apart in a row, due, d last change}} (a<b).
+   Told apart on three different days = done; done pairs stay stored, so an older backup cannot bring them back. */
+const CONF_DONE=3,confKey=(a,b)=>[a,b].sort().join('|');
+const confClean=v=>v&&typeof v.a==='string'&&typeof v.b==='string'&&v.a!==v.b&&v.n>0&&Number.isFinite(v.d)?{a:v.a,b:v.b,n:v.n|0,ok:Math.max(0,v.ok|0),due:+v.due||0,d:v.d}:null;
+/* the two structures behind a wrong answer: [right one, picked one], or null when the options were no structures */
+function confPair(q,picked,id){
+  if(!q||picked==null||picked===q.correct||q.kind==='tf'||q.kind==='gap'||q.q.startsWith('What is the connection'))return null;
+  const by=t=>data.nodes.find(x=>x.name===t);
+  const a=q.kind==='rev'||q.t==='name'||q.t==='img'?N[id]:by(q.correct),b=q.kind==='rev'?data.nodes.find(x=>x.function&&optClip(x.function)===picked):by(picked);
+  return a&&b&&a.id!==b.id&&a.name!==b.name?[a.id,b.id]:null;
+}
+function confAdd(a,b){
+  const c=(P().conf??={}),k=confKey(a,b),x=c[k];
+  c[k]={a:x?x.a:a,b:x?x.b:b,n:(x?x.n:0)+1,ok:0,due:0,d:Date.now()};
+  const ks=Object.keys(c);if(ks.length>200)ks.sort((p,q)=>c[p].d-c[q].d).slice(0,ks.length-200).forEach(i=>delete c[i]);
+  saveProg();
+}
+const confNote=(q,picked,id)=>{const p=confPair(q,picked,id);if(p)confAdd(p[0],p[1])};
+const cmpBtn=(a,b)=>`<button data-cmp="${esc(a)}" data-cmpb="${esc(b)}">⚖ Compare</button>`;
+/* open pairs of all datasets, most often mixed up first */
+function confAll(){
+  const out=[];
+  for(const t of Object.keys(lib)){
+    const c=prog[t]&&prog[t].conf;if(!c||isBackup(t))continue;
+    const by=new Map((t===curTitle?data:lib[t].data).nodes.map(n=>[n.id,n]));
+    for(const v of Object.values(c)){const a=by.get(v.a),b=by.get(v.b);if(a&&b&&v.ok<CONF_DONE)out.push({...v,t,na:a.name,nb:b.name})}
+  }
+  return out.sort((x,y)=>y.n-x.n||y.d-x.d);
+}
+const confDue=()=>confAll().filter(x=>x.due<=Date.now());
+function showConf(){
+  selE=null;ed=null;$('#crumbs').textContent='Mix-ups';
+  const l=confAll(),due=l.filter(x=>x.due<=Date.now()).length,done=Object.keys(lib).reduce((s,t)=>s+Object.values((prog[t]||{}).conf||{}).filter(v=>v.ok>=CONF_DONE).length,0),by={};
+  l.forEach(x=>(by[x.t]??=[]).push(x));
+  $('#detail').innerHTML='<h2>🔀 Mix-ups</h2><p class="hint">Pairs you took for each other in Learn, Quiz or a test. Look at them side by side, then tell them apart. A pair disappears after three rounds without a mistake on different days.</p>'+
+    (l.length?`<div class="row"><button class="p" data-pg0="pair" style="flex:1;min-height:48px">🔀 Tell them apart (${Math.min(10,due||l.length)})</button></div>${due?'':'<p class="hint">Nothing to repeat today. You can practise anyway; it does not count as a new day.</p>'}`+
+      Object.entries(by).map(([t,a])=>`<div class="sec"><b>${esc(t)} (${a.length})</b>${a.slice(0,30).map(x=>`<div class="cr"><button class="cgo" data-cmp="${esc(x.a)}" data-cmpb="${esc(x.b)}" data-xt="${esc(t)}"><b>${esc(x.na)} ⇄ ${esc(x.nb)}</b><small>mixed up ${x.n}×${x.ok?' · told apart '+x.ok+' of '+CONF_DONE:''}</small></button></div>`).join('')}${a.length>30?`<p class="hint">and ${a.length-30} more</p>`:''}</div>`).join('')
+    :'<p>Nothing here yet. When you pick a wrong answer, the two structures are remembered here.</p>')+(done?`<p class="hint">✓ ${done} pair${done>1?'s':''} told apart for good.</p>`:'');
+  goTab('l');$('#pDetail').scrollTop=0;lastDetail={k:'x'};pushView(lastDetail);
+}
+const confBox=()=>{const n=confDue().length;return n<3?'':`<div class="box" id="confBox">🔀 <b>You mix up ${n} pairs</b><div class="row" style="margin-top:6px"><button data-pg0="pair">Tell them apart</button><button data-act="conf">Show them</button></div></div>`};
+/* ---------- Compare: two structures side by side ---------- */
+function isIn(id,anc){for(let p=N[id]&&N[id].parent,i=0;p&&N[p]&&i<80;p=N[p].parent,i++)if(p===anc)return true;return false}
+function cmpHtml(a,b){
+  const A=N[a],B=N[b],E_=data.edges,out=i=>E_.filter(e=>e.from===i&&N[e.to]),inn=i=>E_.filter(e=>e.to===i&&N[e.from]);
+  const row=(l,f)=>{const x=f(A),y=f(B);return x||y?`<b class="cl2">${l}</b><div>${x||'<span class="hint">—</span>'}</div><div>${y||'<span class="hint">—</span>'}</div>`:''};
+  const few=(l,f)=>l.length?l.slice(0,5).map(f).join('<br>')+(l.length>5?`<br><span class="hint">and ${l.length-5} more</span>`:''):'';
+  const com=[];
+  if(isIn(a,b))com.push(`${esc(A.name)} is inside ${esc(B.name)}.`);else if(isIn(b,a))com.push(`${esc(B.name)} is inside ${esc(A.name)}.`);
+  else if(A.parent&&A.parent===B.parent&&N[A.parent])com.push('Both are part of '+link(A.parent,nm(A.parent))+'.');
+  E_.filter(e=>(e.from===a&&e.to===b)||(e.from===b&&e.to===a)).slice(0,3).forEach(e=>com.push(`Directly connected: ${esc(nm(e.from))} → ${esc(nm(e.to))} (${elink(e.id,e.name)}).`));
+  const sh=(f,k)=>{const s=new Set(f(b).map(e=>e[k]));return [...new Set(f(a).map(e=>e[k]).filter(i=>s.has(i)))]};
+  const so=sh(out,'to'),si=sh(inn,'from');
+  if(so.length)com.push('Both lead to '+so.slice(0,4).map(i=>link(i,nm(i))).join(', ')+'.');
+  if(si.length)com.push('Both come from '+si.slice(0,4).map(i=>link(i,nm(i))).join(', ')+'.');
+  const rb=new Set(rootsOf(B.etymology).map(r=>r.k));rootsOf(A.etymology).filter(r=>rb.has(r.k)).forEach(r=>com.push('Same word root: '+rootLink(r)+'.'));
+  const pic=n=>n.images&&n.images[0]?figHtml(n.images[0]):'';
+  return (com.length?`<div class="sec note"><b>In common</b>${com.join('<br>')}</div>`:'')+
+    `<div class="cmp"><h3>${link(a,A.name)}</h3><h3>${link(b,B.name)}</h3>`+row('Picture',pic)+row('What it does',n=>n.function?esc(n.function):'')+row('Part of',n=>n.parent&&N[n.parent]?link(n.parent,nm(n.parent)):'')+
+    row('Origin of the name',n=>esc(n.etymology||''))+row('Also called',n=>esc(synOf(n).join(', ')))+row('My note',n=>esc(n.note||''))+row('Consists of',n=>few(kids[n.id]||[],i=>link(i,nm(i))))+
+    row('Leads to',n=>few(out(n.id),e=>link(e.to,nm(e.to))+`<br><small class="hint">${esc(e.name)}</small>`))+row('Comes from',n=>few(inn(n.id),e=>link(e.from,nm(e.from))+`<br><small class="hint">${esc(e.name)}</small>`))+'</div>';
+}
+function showCmp(a,b){
+  if(!N[a])return;if(b===a||!N[b])b='';
+  selE=null;ed=null;$('#crumbs').innerHTML='Compare: '+link(a,nm(a));
+  const near=[...new Set([...Object.values(P().conf||{}).filter(v=>v.a===a||v.b===a).map(v=>v.a===a?v.b:v.a),...(kids[N[a].parent]||[])])].filter(i=>i!==a&&i!==b&&N[i]).slice(0,8),items=pickItems(data.nodes.filter(n=>n.id!==a),[]);
+  $('#detail').innerHTML=`<h2>⚖ Compare</h2>${b?'':`<p><b>${esc(nm(a))}</b> with …</p>`}`+(b?cmpHtml(a,b)+(pairQs(a,b).length?`<div class="row"><button class="p" data-pg0="pair" data-a="${esc(a)}" data-b="${esc(b)}">🔀 Test me on these two</button></div>`:''):'')+
+    `<div class="noprint">${pickFld(b?'Compare '+nm(a)+' with another one':'Second structure','cmp2','',items,'Type a name to search…')}${near.length?`<div class="sec"><b>Easily confused neighbours</b><div class="chips">${near.map(i=>`<span class="lk" data-cmp="${esc(a)}" data-cmpb="${esc(i)}" tabindex="0" role="button">${esc(nm(i))}</span>`).join('')}</div></div>`:''}</div>`;
+  wirePick('cmp2',items,null,v=>{if(v)showCmp(a,v)});
+  goTab('d');$('#pDetail').scrollTop=0;hydrateImgs();lastDetail={k:'v',id:a,to:b};pushView(lastDetail);
+}
+/* questions with only these two as answers; a clue is used only when it fits one of them and not the other */
+function pairQs(a,b){
+  const o=[],one=(x,y)=>{
+    const X=N[x],Y=N[y];
+    if(X.function&&normTxt(X.function)!==normTxt(Y.function||''))o.push({q:`Which of the two is this?<blockquote>${esc(maskName(X))}</blockquote>`,ok:x,main:true});
+    if(X.parent&&N[X.parent]&&X.parent!==y&&X.parent!==Y.parent&&!isIn(y,X.parent)&&!isIn(X.parent,y))o.push({q:`Which of the two is part of <b>${esc(nm(X.parent))}</b>?`,ok:x});
+    const e=shuffle(data.edges.filter(e=>e.from===x&&N[e.to]&&e.to!==y&&!data.edges.some(f=>f.from===y&&(f.to===e.to||isIn(f.to,e.to)||isIn(e.to,f.to)))))[0];
+    if(e)o.push({q:`Which of the two leads directly to <b>${esc(nm(e.to))}</b>?`,ok:x});
+  };
+  one(a,b);one(b,a);const s=shuffle(o);return [...s.filter(x=>x.main),...s.filter(x=>!x.main)];
+}
+function newPair(a,b){
+  const due=confDue(),l=a?[{t:curTitle,a,b}]:(due.length?due:confAll()).slice(0,10),per=Math.max(1,Math.min(4,Math.ceil(6/Math.max(1,l.length)))),qs=[];
+  for(let r=0;r<per;r++)shuffle(l).forEach(x=>{x.qs??=withDeck(x.t,()=>{const n={[x.a]:nm(x.a),[x.b]:nm(x.b)};return pairQs(x.a,x.b).map(q=>({...q,opts:shuffle([x.a,x.b]).map(i=>[i,n[i]])}))});if(x.qs[r])qs.push({...x.qs[r],t:x.t,a:x.a,b:x.b})});
+  return qs.length?{g:'pair',a,b,qs,i:0,picked:-1,right:0}:null;
+}
+function pairDone(c,ok){   /* one round counts once per pair and day */
+  const P_=pg_,k=confKey(c.a,c.b);
+  withDeck(c.t,()=>{
+    if(!ok){c.bad=true;P_.qs.forEach(x=>{if(confKey(x.a,x.b)===k&&x.t===c.t)x.bad=true});confAdd(c.a,c.b);return}
+    const v=(P().conf||{})[k],more=P_.qs.slice(P_.i+1).some(x=>x.t===c.t&&confKey(x.a,x.b)===k);
+    if(v&&!c.bad&&!more&&v.due<=Date.now()&&v.ok<CONF_DONE){v.ok++;v.due=dayStart()+DAY*[1,3,7][v.ok-1];v.d=Date.now();saveProg()}
+  });
+}
+/* ---------- Word roots: the origins of all datasets, turned round (from the root to every term that contains it) ----------
+   Read from texts like: Greek haima 'blood' + philos 'loving'. rootProg {root:{b right answers in a row, due}} is kept in kv "roots". */
+const ROOT_LANG='Old English|Middle English|Old French|Old Norse|Old High German|Middle High German|Middle Dutch|Medieval Latin|Late Latin|New Latin|Modern Latin|Latin|Greek|English|French|German|Italian|Spanish|Portuguese|Dutch|Danish|Arabic|Persian|Japanese|Sanskrit';
+const ROOT_RX=new RegExp("(?:\\b("+ROOT_LANG+")\\s+)?((?:[^\\s'+,;:()]+\\s+)*?)([^\\s'+,;:()]+)(?:\\s+\\([^)]*\\))?\\s+'([^']+)'",'g');
+const rootMem=new Map();
+function rootsOf(t){
+  if(!t)return [];if(rootMem.has(t))return rootMem.get(t);
+  const out=[];let lang='';
+  for(const m of t.matchAll(ROOT_RX)){
+    if(m[1])lang=m[1];
+    if(m[2].trim()||new RegExp('^('+ROOT_LANG+')$').test(m[3])||/^[A-Z]/.test(m[3]))continue;   /* fixed phrases and names are no roots */
+    const k=normTxt(m[3]).replace(/ /g,'');if(k.length>1&&!out.some(r=>r.k===k))out.push({k,w:m[3],lang,mean:m[4]});
+  }
+  if(rootMem.size>9000)rootMem.clear();rootMem.set(t,out);return out;
+}
+let rootC=null,rootProg={};
+const rootClean=v=>v&&Number.isFinite(v.due)&&Number.isFinite(v.b)?{b:Math.max(0,Math.min(5,v.b|0)),due:v.due}:null;
+/* key -> {k,w,lang,means[],terms[{t,id,name,fn}]}; a term that exists in several datasets is listed once, the open dataset first */
+function rootMap(){
+  const ts=[curTitle,...Object.keys(lib).filter(t=>t!==curTitle&&!isBackup(t)).sort()],ds=ts.map((t,i)=>i?lib[t].data:data);
+  if(rootC&&rootC.ver===netVer&&rootC.ds.length===ds.length&&rootC.ds.every((d,i)=>d===ds[i]))return rootC.m;
+  const m=new Map();
+  ds.forEach((d,i)=>d.nodes.forEach(n=>rootsOf(n.etymology).forEach(r=>{
+    let x=m.get(r.k);if(!x)m.set(r.k,x={k:r.k,w:r.w,lang:r.lang,mc:new Map(),terms:[],seen:new Set()});
+    if(!x.lang)x.lang=r.lang;x.mc.set(r.mean,(x.mc.get(r.mean)||0)+1);
+    const s=usTxt(normTxt(n.name));if(!x.seen.has(s)){x.seen.add(s);x.terms.push({t:ts[i],id:n.id,name:n.name,fn:n.function||''})}
+  })));
+  m.forEach(x=>{x.means=[...x.mc].sort((a,b)=>b[1]-a[1]).map(y=>y[0]).filter((s,i,a)=>!a.some((o,j)=>j!==i&&(o.length>s.length||j<i)&&o.split(/, /).some(z=>z.replace(/^to /,'')===s.replace(/^to /,'')))).slice(0,3)});
+  rootC={ver:netVer,ds,m};return m;
+}
+const rootLink=r=>`<span class="lk" data-root="${esc(r.k)}" tabindex="0" role="link"><i>${esc(r.w)}</i> ‘${esc(r.mean||r.means[0])}’</span>`;
+function rootChips(n){
+  const m=rootMap(),l=rootsOf(n.etymology).map(r=>({r,c:(m.get(r.k)||{terms:[]}).terms.length})).filter(x=>x.c>1);
+  return l.length?`<div class="chips" id="nroots" style="margin-top:6px">${l.map(x=>`<button class="tag" data-root="${esc(x.r.k)}">${esc(x.r.w)} · in ${x.c} terms</button>`).join('')}</div>`:'';
+}
+/* the part of a term that comes from the root, as [start,length], found by its beginning (k and c, ai and ae … count as the same) */
+function rootHit(w,name){
+  const lat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/^-|-$/g,''),b=lat(w),gr=b.replace(/k/g,'c').replace(/ai/g,'ae').replace(/oi/g,'oe').replace(/ei/g,'i').replace(/ou/g,'u'),vs=[...new Set([b,gr,gr.replace(/ae|oe/g,'e')])],s=name.toLowerCase();
+  let best=null;
+  for(const v of vs)for(let i=0;i<s.length;i++){let k=0;while(k<v.length&&s[i+k]===v[k])k++;if(k>=Math.min(3,v.length)&&k>=2&&(!best||k>best[1]))best=[i,k]}
+  return best;
+}
+const rootMark=(w,name)=>{const h=rootHit(w,name);return h?esc(name.slice(0,h[0]))+'<mark>'+esc(name.slice(h[0],h[0]+h[1]))+'</mark>'+esc(name.slice(h[0]+h[1])):esc(name)};
+const rootList=()=>[...rootMap().values()].filter(r=>r.terms.length>1).sort((a,b)=>b.terms.length-a.terms.length||a.k.localeCompare(b.k));
+const rootKnown=k=>!!(rootProg[k]&&rootProg[k].b>=2);
+let rootQ='';
+function rootRows(){
+  const s=normTxt(rootQ),l=rootList().filter(r=>!s||r.k.includes(s)||r.means.some(m=>normTxt(m).includes(s))||r.terms.some(t=>normTxt(t.name).split(' ').some(w=>w.startsWith(s))));
+  return l.length?l.slice(0,s?60:80).map(r=>`<div class="cr"><button class="cgo" data-root="${esc(r.k)}"><b>${esc(r.w)} <span style="font-weight:400">‘${esc(r.means.join(', '))}’</span>${rootKnown(r.k)?' ✓':''}</b><small>${esc(r.lang)} · ${r.terms.length} terms: ${esc(clip(r.terms.slice(0,4).map(t=>t.name).join(', '),70))}</small></button></div>`).join('')+(l.length>(s?60:80)?`<p class="hint">${l.length-(s?60:80)} more. Search to find them.</p>`:''):'<p class="hint">No root found.</p>';
+}
+function showRoots(k){
+  selE=null;ed=null;const r=k&&rootMap().get(k);
+  if(r){
+    const more=r.terms.length-200;
+    $('#crumbs').innerHTML='<span class="lk" data-act="roots" tabindex="0" role="link">Word roots</span> › '+esc(r.w);
+    $('#detail').innerHTML=`${`<div class="hrow"><h2>${esc(r.w)}</h2></div>`}<p><span class="tag">${esc(r.lang||'Root')}</span> ‘${esc(r.means.join(', '))}’</p><div class="sec"><b>In ${r.terms.length} term${r.terms.length>1?'s':''}</b>${r.terms.slice(0,200).map(x=>`<div class="cr"><button class="cgo" data-xgo="${esc(x.id)}" data-xt="${esc(x.t)}"><b>${rootMark(r.w,x.name)}</b><small>${esc(clip(x.fn,90))}${manyDs()?' · '+esc(dsShort(x.t)):''}</small></button></div>`).join('')}${more>0?`<p class="hint">and ${more} more</p>`:''}</div>`;
+  }else{
+    k='';const l=rootList(),kn=l.filter(x=>rootKnown(x.k)).length;$('#crumbs').textContent='Word roots';
+    $('#detail').innerHTML='<h2>🏛 Word roots</h2><p class="hint">Medical words are built from Greek and Latin pieces. Learn the frequent ones and you can read words you have never seen.</p>'+
+      (l.length?`<div class="bar"><i style="width:${Math.round(kn/l.length*100)}%"></i></div><p class="hint">${kn} of ${l.length} roots known</p>${l.length>=8?'<div class="row"><button class="p" data-pg0="root" style="flex:1;min-height:48px">🏛 Practise 10 roots</button></div>':''}<input id="rootq" type="search" autocomplete="off" placeholder="Root, meaning or term…" aria-label="Search word roots" value="${esc(rootQ)}" style="margin:12px 0 6px"><div id="rootl">${rootRows()}</div>`:'<p>The structures in your datasets have no origins written like: Greek haima \'blood\'.</p>');
+  }
+  goTab('l');$('#pDetail').scrollTop=0;lastDetail={k:'w',id:k||''};pushView(lastDetail);
+}
+document.addEventListener('input',e=>{if(e.target.id==='rootq'){rootQ=e.target.value;const l=$('#rootl');if(l)l.innerHTML=rootRows()}});
+/* meanings that are too close to stand next to each other as options */
+const ROOT_SAME=['belly stomach','gut intestine bowel entrails','upon on over above beyond','under below beneath','before front forward','behind after back','kernel nut nucleus core','skin membrane hide covering','throat gullet neck','inner within inside in into','outer outside without out external','small little tiny','seed germ offspring sprout birth origin produce generate','form shape kind appearance','bend curve bent curved bay fold','around about','forecourt entrance hall door gate court','side beside flank','stretch stretching extend','flesh meat muscle','loosening dissolve loosen splitting release','carry bear bring bearing carrying','vessel tube pipe duct channel conduit','swelling lump bulge tumour','hollow cavity pit ditch','middle between','together with','turn roll twist spiral','cut cutting','cord string thread sinew nerve bowstring','round circle ring ball sphere','sharp sour acid','bark rind shell husk','grain granule','great large big','stone pebble'].map(s=>new Set(s.split(' ')));
+function rootClash(a,b){
+  const w=r=>[...r.mc.keys()].flatMap(m=>normTxt(m).split(' ')).filter(x=>!['to','a','the','of','that','which','at','an','or','for'].includes(x)),x=new Set(w(a)),y=w(b);
+  return y.some(i=>x.has(i)||(i.length>3&&[...x].some(j=>j.length>3&&(j.startsWith(i)||i.startsWith(j))))||ROOT_SAME.some(s=>s.has(i)&&[...x].some(j=>s.has(j))));
+}
+function newRoot(){
+  const l=rootList().filter(r=>r.k.length>2),now=Date.now(),st=r=>rootProg[r.k];
+  /* first the ones to repeat, then new ones (most frequent first, a little mixed), then the rest */
+  const due=shuffle(l.filter(r=>st(r)&&st(r).due<=now)),fresh=l.filter(r=>!st(r)),rest=shuffle(l.filter(r=>st(r)&&st(r).due>now)),qs=[];
+  for(const r of [...due.slice(0,10),...shuffle(fresh.slice(0,20)),...fresh.slice(20),...rest]){
+    if(qs.length>=10)break;const w=[];
+    for(const x of shuffle(l)){if(w.length>=3)break;if(x.k!==r.k&&!rootClash(r,x)&&!w.some(y=>rootClash(x,y)))w.push(x)}
+    if(w.length<3)continue;
+    const ex=shuffle(r.terms.filter(t=>rootHit(r.w,t.name))).slice(0,3);
+    qs.push({k:r.k,q:`What does <b>${esc(r.w)}</b> mean?`+(ex.length?`<br><span class="hint">as in ${ex.map(t=>rootMark(r.w,t.name)).join(', ')}</span>`:''),opts:shuffle([r,...w]).map(x=>[x.k,x.means[0]]),ok:r.k});
+  }
+  return qs.length>=3?{g:'root',qs:shuffle(qs),i:0,picked:-1,right:0}:null;
+}
+function rootGrade(k,ok){const v=rootProg[k];if(ok&&v&&v.due>Date.now())return;const b=ok?Math.min(5,(v?v.b:0)+1):0;rootProg[k]={b,due:ok?dayStart()+DAY*[1,3,10,30,90][b-1]:Date.now()};kvSet('roots',rootProg)}
+/* ---------- a round of questions with an answer after each one (mix-ups and word roots) ---------- */
+function roundHtml(P_){
+  const pair=P_.g==='pair',c=P_.qs[P_.i],again=`<button class="p" data-pg0="${P_.g}"${P_.a?` data-a="${esc(P_.a)}" data-b="${esc(P_.b)}"`:''}>${pair&&P_.a?'Again':'Next round'}</button>`,home=pair?'<button data-act="conf">All mix-ups</button>':'<button data-act="roots">All word roots</button>';
+  if(!c){
+    const miss=[...new Map(P_.qs.filter(x=>x.wrong).map(x=>[pair?x.t+confKey(x.a,x.b):x.k,x])).values()];
+    return `<div class="fdb ${P_.right===P_.qs.length?'ok':'no'}"><b>${P_.right} of ${P_.qs.length} right</b></div>`+(miss.length?`<div class="sec"><b>Look at these again</b>${miss.map(x=>pair?`<div class="cr"><button class="cgo" data-cmp="${esc(x.a)}" data-cmpb="${esc(x.b)}" data-xt="${esc(x.t)}"><b>${esc(x.opts[0][1])} ⇄ ${esc(x.opts[1][1])}</b><small>Compare</small></button></div>`:`<div class="cr"><button class="cgo" data-root="${esc(x.k)}"><b>${esc(rootMap().get(x.k)?.w||x.k)}</b><small>${esc(x.opts.find(o=>o[0]===x.ok)[1])}</small></button></div>`).join('')}</div>`:'')+`<div class="row">${again}${home}</div>`;
+  }
+  const an=P_.picked>=0,ok=an&&c.opts[P_.picked][0]===c.ok,nmO=i=>c.opts.find(o=>o[0]===i)[1],r=!pair&&an?rootMap().get(c.k):null;
+  return `<div class="lp"><i style="width:${Math.round((P_.i+(an?1:0))/P_.qs.length*100)}%"></i></div><p class="hint" style="margin:0">${P_.i+1} of ${P_.qs.length}${pair&&manyDs()?' · '+esc(dsShort(c.t)):''}</p><div class="fc" id="rnd"><p style="margin-top:0">${c.q}</p>${c.opts.map((o,i)=>`<button class="qo${an?(o[0]===c.ok?' ok':i===P_.picked?' no':''):''}" data-pg="r" data-i="${i}"${an?' disabled':''}>${esc(o[1])}</button>`).join('')}`+
+    (an?`<div class="fdb ${ok?'ok':'no'}"><b>${ok?'✓ Correct':'✗ It is '+esc(nmO(c.ok))}</b>${r?`<br><span class="hint">${esc(r.w)}: ${esc(r.lang)} ‘${esc(r.means.join(', '))}’, in ${r.terms.length} terms</span>`:''}</div><div class="rt">${pair?`<button data-cmp="${esc(c.a)}" data-cmpb="${esc(c.b)}" data-xt="${esc(c.t)}">⚖ Compare</button>`:`<button data-root="${esc(c.k)}">🏛 All terms</button>`}<button class="p" data-pg="rn">Next ➔</button></div>`:'')+`</div><div class="row">${home}</div>`;
+}
+function roundPick(i){
+  const P_=pg_,c=P_.qs[P_.i];if(!c||P_.picked>=0||!c.opts[i])return;
+  P_.picked=i;const ok=c.opts[i][0]===c.ok;ok?P_.right++:c.wrong=true;histBump(1);
+  P_.g==='pair'?pairDone(c,ok):rootGrade(c.k,ok);drawPractice();
+}
+/* ---------- Listen: the app reads names and descriptions aloud, for walks and housework ---------- */
+const HP_DEF={dir:'nf',gap:3,rate:.9,mix:true};
+let hp={...HP_DEF},he=null,heLock=null;
+try{const x=JSON.parse(localStorage.getItem('wg_hear')||'{}');if(x.dir==='fn')hp.dir='fn';if([1,3,6].includes(x.gap))hp.gap=x.gap;if([.7,.9,1.1].includes(x.rate))hp.rate=x.rate;if(x.mix===false)hp.mix=false}catch(e){}
+const hearSig=()=>JSON.stringify([curTitle,cardScopeNow(),selId&&['branch','node'].includes(cardScopeNow())?selId:'',hp.mix,cardScopeNow()==='list'?[...studySet()]:0]);
+function hearIds(){const l=practiceIds().filter(i=>N[i]&&N[i].function);if(hp.mix)return shuffle(l);const pos=new Map(data.nodes.map((n,i)=>[n.id,i]));return l.sort((a,b)=>pos.get(a)-pos.get(b))}
+const hearText=(n,part)=>part==='n'?n.name.replace(/\(.*?\)/g,' ').replace(/\s+/g,' ').trim():(hp.dir==='fn'?maskPhrase(n).replace(/_____/g,'this structure'):n.function);
+/* short pieces: some phones break off long texts */
+const hearCut=t=>{const o=[];(t.match(/[^.;:!?]+[.;:!?]*/g)||[t]).forEach(s=>{s=s.trim();if(!s)return;if(o.length&&(o[o.length-1]+' '+s).length<150)o[o.length-1]+=' '+s;else o.push(s)});return o};
+function hearSpeak(t,tok,done){
+  const l=hearCut(t);let k=0;
+  const nx=()=>{
+    if(!he||he.tok!==tok)return;if(k>=l.length)return done();
+    const u=new SpeechSynthesisUtterance(l[k++]);u.lang='en-GB';u.rate=hp.rate;let over=false;
+    const end=()=>{if(!over){over=true;clearTimeout(w);nx()}},w=setTimeout(end,6000+u.text.length*160/hp.rate);   /* goes on even if the phone never reports the end */
+    u.onend=u.onerror=end;he.u=u;try{speechSynthesis.speak(u)}catch(e){end()}
+  };nx();
+}
+function hearPlay(){
+  if(!he||!canSay)return;
+  if(he.i>=he.ids.length){he.i=0}
+  const tok=he.tok=(he.tok||0)+1,n=N[he.ids[he.i]];try{speechSynthesis.cancel()}catch(e){}
+  if(!n)return hearStop();
+  he.on=true;he.open=false;hearDraw();hearWake(true);
+  const [a,b]=hp.dir==='nf'?['n','f']:['f','n'];
+  hearSpeak(hearText(n,a),tok,()=>{he.tm=setTimeout(()=>{if(!he||he.tok!==tok)return;he.open=true;hearDraw();
+    hearSpeak(hearText(n,b),tok,()=>{he.tm=setTimeout(()=>{if(!he||he.tok!==tok)return;he.i++;if(he.i<he.ids.length)hearPlay();else{hearStop();hearDraw()}},900)})},hp.gap*1000)});
+}
+function hearStop(){if(!he)return;he.tok=(he.tok||0)+1;he.on=false;clearTimeout(he.tm);try{speechSynthesis.cancel()}catch(e){}hearWake(false)}
+async function hearWake(on){
+  try{
+    if(on){if(heLock||!navigator.wakeLock)return;const l=await navigator.wakeLock.request('screen');if(!he||!he.on||heLock){l.release();return}heLock=l;l.addEventListener('release',()=>{if(heLock===l)heLock=null})}
+    else if(heLock){const l=heLock;heLock=null;await l.release()}
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&he&&he.on)hearWake(true)});
+function hearDraw(){
+  const b=$('#hear');if(!b||!he)return;
+  const n=N[he.ids[he.i]],fin=he.i>=he.ids.length,nf=hp.dir==='nf',show=he.open||!he.on;
+  b.innerHTML=!he.ids.length?'<p class="hint">No structures with a description in this scope.</p>':fin?`<div class="fc"><h2>All ${he.ids.length} heard ✓</h2><div class="rt"><button class="p" data-hear="again">▶ From the start</button></div></div>`:
+    `<div class="lp"><i style="width:${Math.round(he.i/he.ids.length*100)}%"></i></div><p class="hint" style="margin:0">${he.i+1} of ${he.ids.length}</p><div class="fc" style="min-height:190px">${nf||show?`<h2>${esc(n.name)}</h2>`:'<h2 class="hint">?</h2>'}${!nf||show?`<p>${esc(nf||show?n.function:maskPhrase(n))}</p>`:'<p class="hint">What is it? Think first …</p>'}<div>${link(n.id,'📖 Open')}</div></div>`+
+    `<div class="rt"><button data-hear="prev" aria-label="Previous"${he.i?'':' disabled'}>⏮</button><button class="p" data-hear="play">${he.on?'⏸ Pause':'▶ Play'}</button><button data-hear="next" aria-label="Next">⏭</button></div><div class="row"><button data-hear="star">${studySet().has(n.id)?'★ In study list':'☆ Add to study list'}</button></div>`;
+}
+function showHear(){
+  selE=null;ed=null;$('#crumbs').textContent='Listen';
+  const sig=hearSig();if(!he||he.sig!==sig||he.ids.some(i=>!N[i])){hearStop();he={sig,ids:hearIds(),i:0,on:false,tok:0}}
+  const s=(id,lab,v,o)=>`<div class="qh"><span class="hint">${lab}</span>${scopeSel(id,lab,v,o)}</div>`;
+  $('#detail').innerHTML='<h2>🎧 Listen</h2>'+(canSay?scopeBarHtml()+s('hscope','Scope',cardScopeNow(),scopeOptions(!!(selId&&N[selId])))+'<div id="hear"></div>'+
+    `<details class="dsec"><summary>Settings</summary>${s('hdir','What comes first',hp.dir,[['nf','Name, then description'],['fn','Description, then name']])}${s('hgap','Time to think',String(hp.gap),[['1','1 second'],['3','3 seconds'],['6','6 seconds']])}${s('hrate','Speed',String(hp.rate),[['0.7','Slow'],['0.9','Normal'],['1.1','Fast']])}${s('hmix','Order',hp.mix?'1':'0',[['1','Mixed'],['0','As in the outline']])}</details><p class="hint">Uses the voice of your device and keeps the screen on, because many phones fall silent when it goes off. Listening does not change your card schedule.</p>`
+    :'<p>This browser cannot read aloud. Try Chrome on Android or Safari on iPhone.</p>');
+  hearDraw();goTab('l');$('#pDetail').scrollTop=0;lastDetail={k:'h'};pushView(lastDetail);
+}
+document.addEventListener('change',e=>{
+  const id=e.target.id,v=e.target.value;if(!['hscope','hdir','hgap','hrate','hmix'].includes(id))return;
+  const was=he&&he.on;if(was)hearStop();
+  if(id==='hscope'){cardScope=v;try{localStorage.setItem('wg_cscope',v)}catch(err){}return showHear()}
+  if(id==='hdir')hp.dir=v;if(id==='hgap')hp.gap=+v;if(id==='hrate')hp.rate=+v;if(id==='hmix')hp.mix=v==='1';
+  try{localStorage.setItem('wg_hear',JSON.stringify(hp))}catch(err){}
+  if(id==='hmix')showHear();else if(was)hearPlay();else hearDraw();
+});
+function hearAct(a){
+  if(!he)return;const on=he.on;
+  if(a==='play'){if(on){hearStop();hearDraw()}else hearPlay()}
+  if(a==='again'){he.i=0;hearPlay()}
+  if(a==='prev'||a==='next'){hearStop();he.i=Math.max(0,he.i+(a==='next'?1:-1));he.open=false;on&&he.i<he.ids.length?hearPlay():hearDraw()}
+  if(a==='star'){const i=he.ids[he.i],s=studySet();s.has(i)?s.delete(i):s.add(i);saveStudy(s);renderTree();if(cardScopeNow()==='list')he.sig=hearSig();hearDraw()}
+}
 /* ---------- Common choice of dataset, structure and scope (Learn, Flashcards, Quiz, Practice) ---------- */
 /* the structure field shows a name only while that structure is really the scope (not when "Whole dataset" is chosen) */
 let sbKind='';
@@ -2845,7 +3126,7 @@ function scopeBarHtml(kind){
 function rerenderView(){
   const k=curView&&curView.k;
   if(k==='q')showQuiz();else if(k==='f')showCards();else if(k==='l')showLearn(learnAhead,learnOnly,true);
-  else if(k==='g')showPractice(pg_&&pg_.g!=='menu'?pg_.g:undefined);
+  else if(k==='g')showPractice(pg_&&pg_.g!=='menu'?pg_.g:undefined);else if(k==='h')showHear();
 }
 function sbList(){
   const t=$('#sb_t'),l=$('#sb_l');if(!t||!l)return;
@@ -2876,7 +3157,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{if(e.target.id==='sb_ds'){if(switchTo(e.target.value))rerenderView()}});
 const MENU={
   lib:openLib,
-  cat:openCatalog,inst:showInstall,srs:openSrs,study:need(showStudy),practice:need(()=>showPractice()),cases:need(showCases),theme:cycleTheme,upd:checkUpdate,fresh:reloadFresh,quiz:need(()=>{quizScope='all';showQuiz()}),
+  cat:openCatalog,inst:showInstall,srs:openSrs,study:need(showStudy),practice:need(()=>showPractice()),cases:need(showCases),hear:need(showHear),roots:need(()=>showRoots()),conf:need(showConf),theme:cycleTheme,upd:checkUpdate,fresh:reloadFresh,quiz:need(()=>{quizScope='all';showQuiz()}),
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();dlg.prompt.showModal()},
   cards:need(showCards),chk:need(showCheck),prog:need(showProgress),img:need(()=>prefetchImages(true)),
@@ -2906,9 +3187,10 @@ document.addEventListener('keydown',e=>{
   if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey)return;
   const tg=e.target,typing=/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable,k=e.key;
   if(!typing&&tg.matches&&tg.matches('.tr[data-go]')&&(k==='ArrowRight'||k==='ArrowLeft')){const tog=tg.querySelector('[data-tog]');if(tog&&(k==='ArrowRight')===collapsed.has(tog.dataset.tog)){e.preventDefault();tog.click()}return}
-  if(!typing&&(k==='Enter'||k===' ')&&tg.matches&&tg.matches('[data-go]:not(button),[data-edge]:not(button),[data-tog]')){e.preventDefault();tg.click();return}
+  if(!typing&&(k==='Enter'||k===' ')&&tg.matches&&tg.matches('[data-go]:not(button),[data-xgo]:not(button),[data-xedge]:not(button),[data-cmp]:not(button),[data-root]:not(button),span[data-act],[data-edge]:not(button),[data-tog]')){e.preventDefault();tg.click();return}
   if(typing||document.querySelector('dialog[open]')||/^(BUTTON|A)$/.test(tg.tagName)&&(k==='Enter'||k===' '))return;
   if(/^[1-4]$/.test(k)&&$('#spdT')){const b=document.querySelector(`[data-pg="s"][data-i="${k-1}"]:not(:disabled)`);if(b){e.preventDefault();b.click()}return}
+  if($('#rnd')){const b=k===' '||k==='Enter'?document.querySelector('#rnd [data-pg="rn"]'):/^[1-4]$/.test(k)?document.querySelector(`#rnd [data-pg="r"][data-i="${k-1}"]:not(:disabled)`):null;if(b){e.preventDefault();b.click()}return}
   const box=$('#lbox')||$('#fbox')||(curView&&curView.k==='q'?$('#qc'):null);if(!box)return;   /* not on structure pages: there Space scrolls */
   const hit=s=>{const b=box.querySelector(s);if(b&&!b.disabled){e.preventDefault();b.click();return true}return false};
   if(k===' '||k==='Enter')hit('[data-act=lflip],[data-act=cflip],[data-act=lnext],[data-act=next]')||hit('[data-lrate="3"],[data-crate="3"]');
@@ -2957,6 +3239,10 @@ document.addEventListener('click',e=>{
   if(selMode&&(x=t.closest('#tree .tr[data-go]'))){toggleOne(x.dataset.go);renderTree();selUpdate();return}
   if(x=t.closest('[data-xedge]')){const id=x.dataset.xedge;if(switchTo(x.dataset.xt)){renderTree();showEdge(id)}return}
   if(!t.closest('[data-go]')&&(x=t.closest('.cov [data-uncov]'))){x.classList.toggle('open');return}
+  if(x=t.closest('[data-cmp]')){const d=x.dataset;if(d.xt&&!switchTo(d.xt))return;return showCmp(d.cmp,d.cmpb||'')}
+  if(x=t.closest('[data-root]'))return showRoots(x.dataset.root);
+  if(x=t.closest('[data-hear]'))return hearAct(x.dataset.hear);
+  if(x=t.closest('[data-pg0]')){const d=x.dataset;return showPractice(d.pg0,d.a?{a:d.a,b:d.b}:undefined)}
   if(x=t.closest('[data-case]')){const c=x.dataset.case;showCase(c,!!(cr&&cr.id===c&&cr.over));return}
   if(x=t.closest('[data-cpick]')){casePick(+x.dataset.cpick);return}
   if(x=t.closest('[data-cord]')){caseOrder(+x.dataset.cord);return}
@@ -2994,7 +3280,7 @@ const vkey=v=>JSON.stringify(v||null);
 /* long messages stay longer on screen */
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',Math.min(6000,1800+String(m).length*40))}
 function pushView(v){
-  v={...v,t:curTitle};
+  v={...v,t:curTitle};if(v.k!=='h'&&he&&he.on)hearStop();
   curView=v;
   if(!histReady||restoring)return;
   const st=history.state||{},same=vkey(st.v)===vkey(v);
@@ -3007,7 +3293,7 @@ function pushView(v){
   }catch(e){}
 }
 function restoreView(v){
-  restoring=true;
+  restoring=true;if(!(v&&v.k==='h'))hearStop();
   try{
     if(v&&v.t&&v.t!==curTitle&&lib[v.t]&&!load(clone(lib[v.t].data),true,true))return;
     if(v&&v.k==='n'&&N[v.id])selectNode(v.id);
@@ -3016,6 +3302,10 @@ function restoreView(v){
     else if(v&&v.k==='f')showCards();
     else if(v&&v.k==='p')showProgress();
     else if(v&&v.k==='c')v.id?showCase(v.id):showCases();
+    else if(v&&v.k==='x')showConf();
+    else if(v&&v.k==='v'&&N[v.id])showCmp(v.id,v.to);
+    else if(v&&v.k==='w')showRoots(v.id);
+    else if(v&&v.k==='h')showHear();
     else if(v&&v.k==='s')showStudy();
     else if(v&&v.k==='t')showToday();
     else if(v&&v.k==='g')showPractice(v.g);

@@ -144,3 +144,9 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 
 ## 2026-12-23 · Gleiche Angaben in allen Datensätzen
 - **Steht eine Zahl in mehreren Datensätzen, muss sie überall gleich sein.** Nennen Quellen verschiedene Werte, steht überall dieselbe Spanne (z. B. 100 bis 500 Millionen Nervenzellen im Darm). Vor einer Änderung mit `grep` in allen Quellordnern und den Fallbeispielen suchen.
+
+## 2026-12-23 · Verwechslungen, Wortstämme, Vorlesen
+- **Eine falsche Antwort ist eine Information:** gemerkt wird das Paar (richtig, gewählt), nicht nur der Fehler. Nicht gemerkt werden Schnellrunde (Tippfehler aus Eile), Wahr/Falsch, Lückenwörter und Verbindungsnamen.
+- **Ein Paar gilt nach drei fehlerfreien Runden an verschiedenen Tagen als unterschieden.** Es bleibt gespeichert, damit eine ältere Sicherung es nicht zurückbringt.
+- **Wortstämme werden aus den vorhandenen Herkunftsangaben gelesen**, keine eigene Datei. Deshalb die Schreibweise `Greek haima 'blood' + philos 'loving'` in den Quelltexten beibehalten. Feste Wendungen aus mehreren Wörtern zählen nicht als Stamm. Antworten mit ähnlicher Bedeutung (`ROOT_SAME`) stehen nie nebeneinander.
+- **Vorlesen ändert den Lernplan nicht** und endet beim Verlassen der Seite. Der Bildschirm bleibt an, weil viele Handys sonst verstummen.
