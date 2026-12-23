@@ -41,7 +41,7 @@ with sync_playwright() as pw:
     # in the learning session
     seen=set()
     for i in range(14):
-        pg.evaluate("FUZZ=false;learnMode='quiz';showLearn()"); pg.wait_for_timeout(150)
+        pg.evaluate("FUZZ=false;learnMode='quiz';showLearn(false,'',true)"); pg.wait_for_timeout(150)
         st=pg.evaluate("ls&&ls.step?{m:ls.step.mode,k:ls.step.q&&ls.step.q.kind||'mc',o:ls.step.opts}:null")
         if st and st['m']=='q':
             seen.add(st['k'])

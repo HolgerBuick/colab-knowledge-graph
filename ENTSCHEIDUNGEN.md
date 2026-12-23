@@ -97,3 +97,12 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - **„New cards per day“ gilt für alle Datensätze zusammen.** Vorher galt es je Datensatz: sieben Datensätze ergaben 140 neue Karten am Tag und wenige Tage später eine nicht mehr schaffbare Menge an Wiederholungen. Wiederholungen bleiben je Datensatz begrenzt, damit nichts Gelerntes liegen bleibt. Wer mehr will, bekommt mit „＋ 20 more new“ Nachschub.
 - **Reihenfolge auf Today:** offener Datensatz, dann solche mit Wiederholungen, dann begonnene, dann neue. Alle behalten dieselben Knöpfe (Entscheidung vom 2026-12-09).
 - **Datensatz Verdauung:** Weg der Nahrung, Säfte und Aufnahme als Verbindungen; Bauchgefäße nur, soweit sie für den Darm nötig sind.
+
+## 2026-12-23 · Zweite Durchsicht und Datensatz Harnwege
+- **Neue Karten vom Überblick zum Detail** (`overviewOrder`): erst die oberen Ebenen der Gliederung, Verbindungen erst nach ihren beiden Enden. Vorher rein zufällig, sodass man oft mit einem Detail ohne Zusammenhang anfing. Umstellbar auf „Mixed“ (Study settings, `srs.mixNew`).
+- **Getippte Antworten:** Ein Tippfehler wird nur verziehen, wenn keine andere Struktur gleich nah oder näher ist (`typedRight`). Sonst galt „adductor hallucis“ als richtig für „Abductor hallucis“.
+- **Eine Lernrunde überlebt das Nachschlagen** (`canResume`), höchstens zwei Stunden und nur, wenn sich Bereich, Einstellungen und Karten nicht geändert haben. „Learn this“ und ein geänderter Bereich beginnen immer neu.
+- **Export eines einzelnen Datensatzes zählt nicht als Sicherung**, weil der Lernfortschritt darin fehlt; die Erinnerung bleibt also bestehen.
+- **„Reset progress“ behält die Studienliste**, denn die Rückfrage nennt nur Karten und Quiz.
+- **Quizfragen verdecken den Namen im Funktionstext** (`maskPhrase`), auch Zweitnamen.
+- **Datensatz Harnwege:** Die Regelkreise (ADH, Renin-Angiotensin-Aldosteron, Macula densa) sind als Verbindungen angelegt, damit „Order the path“ sie abfragt.
