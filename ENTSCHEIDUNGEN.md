@@ -84,3 +84,7 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - **Zweitnamen nur, wenn sie wirklich dasselbe bezeichnen**, weil sie auch als getippte Antwort gelten. Krankheiten („heart attack“) sind keine; dafür zeigt die Suche ähnliche Namen.
 - **Automatische Sicherung nur mit gewähltem Ordner**, einmal am Tag. Es bleiben die neuesten drei und immer die größte Datei, damit eine fast leere App nie eine volle Sicherung verdrängt.
 - **Quiz und Spiele zählen für Tagesziel und Serie**, ändern aber weiterhin keinen Kartenplan.
+
+## 2026-12-23 · Datensatz Muskeln
+- **Verbindungen = Nerv → Muskel und der Ablauf der Kontraktion.** Ansatz und Ursprung stehen im Funktionstext, weil die Knochen in einem anderen Datensatz liegen.
+- **Verbindungen heißen nach der Bewegung** („Motor supply for lifting the arm to the side“), nicht nach dem Muskel, damit das Quiz die Antwort nicht verrät. `test_muscular.py` prüft das.

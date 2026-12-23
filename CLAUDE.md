@@ -36,7 +36,7 @@ Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Rep
 
 ## 5. Datensätze
 
-**Human Nervous System** (488 Strukturen, 159 Verbindungen), **Human Cardiovascular System** (445/246), **Cell Biology** (337/101), **Human Skeletal System** (337/54; Verbindungen = Gelenke und Knochenbildungswege). Inhalte aus Fachwissen, **nicht gegen ein Lehrbuch geprüft**; von Holger gemeldete Fehler in den Textquellen korrigieren.
+**Human Nervous System** (488 Strukturen, 159 Verbindungen), **Human Cardiovascular System** (445/246), **Cell Biology** (337/101), **Human Skeletal System** (337/54; Verbindungen = Gelenke und Knochenbildungswege), **Human Muscular System** (414/131; Verbindungen = Nervenversorgung und Ablauf der Kontraktion). Inhalte aus Fachwissen, **nicht gegen ein Lehrbuch geprüft**; von Holger gemeldete Fehler in den Textquellen korrigieren.
 
 - Quelle: `learning-app/datasets/<name>/*.txt` (eine Struktur pro Zeile `id | Name | Etymologie | Funktion`, Einrückung = Unterstruktur, `@ parent_id`, `edges.txt` mit `von > nach | Name | Etymologie | Funktion`, `synonyms.txt` mit `id | Name; Name`).
 - `python3 learning-app/datasets/build_dataset.py [name]` prüft und schreibt die JSON (bricht bei Fehlern ab); danach `build_catalog.py` für `index.json`. Neuer Datensatz: Eintrag in `DATASETS`, Quellordner, Test nach dem Muster `test_cardiovascular.py`.
@@ -44,7 +44,7 @@ Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Rep
 ## 6. Befehle
 
 ```
-for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 25 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
+for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 26 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
 python3 learning-app/datasets/build_dataset.py
 python3 learning-app/datasets/build_catalog.py
 python3 learning-app/stamp_sw.py        # nach JEDER Änderung an index.html/Manifest/Symbolen

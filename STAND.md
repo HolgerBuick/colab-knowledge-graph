@@ -12,12 +12,13 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-19: App teilen (☰ → „Share this app with someone“: Link, Teilen-Menü, Kopieren). Auf dem Handy ungeprüft.
 
 - 2026-12-23: Alle 1.607 Strukturen und 560 Verbindungen einmal durchgelesen: rund 45 Texte berichtigt, etwa 500 Herkunftsangaben mit Bedeutung ergänzt, Zweitnamen (`synonyms.txt`). App: Datensatz-Updates mit Erhalt eigener Einträge und Rückweg, Suche über alle Datensätze, Zweitnamen und US-Schreibweise, tägliche Sicherung in den gewählten Bilder-Ordner, Quiz und Spiele zählen für das Tagesziel. Test `test_update_search.py`. Auf dem Handy ungeprüft.
+- 2026-12-23: Neuer Datensatz **Human Muscular System** (414/131), Test `test_muscular.py`. Aus Fachwissen, nicht gegen ein Lehrbuch geprüft.
 
 ## Offen / nächste Schritte
 
 1. Holger lernt mit den Datensätzen und meldet Fehler; Bilder (Wellcome, Commons) und die neuen Spiele auf dem Handy bestätigen.
 2. Auf dem Handy prüfen: „Back up everything“ und „Share backup“ (wohin speichert Android?), Wiederherstellen auf einem zweiten Gerät, Aussprache 🔊, Schnellrunde, Textgröße.
-3. Fachliche Prüfung der vier Datensätze gegen ein Lehrbuch (auch das Durchlesen vom 2026-12-23 war nur aus Fachwissen). Auf dem Handy: Today → „Show“ → „Update all“, damit die neuen Texte ankommen; prüfen, ob das klappt.
+3. Fachliche Prüfung der fünf Datensätze gegen ein Lehrbuch (auch das Durchlesen vom 2026-12-23 war nur aus Fachwissen). Auf dem Handy: Today → „Show“ → „Update all“, damit die neuen Texte ankommen; prüfen, ob das klappt.
 4. Automatische Sicherung auf einer echten SD-Karte prüfen (☰ → Storage and images). Zweitnamen bei Bedarf in `datasets/<name>/synonyms.txt` ergänzen.
-5. Phase 3: Mehrdatei-Themen mit globalen IDs, `type` an Kanten. Weitere Themen: Muskeln, Atmung, Verdauung als eigene Quellordner (Muster: `datasets/skeletal/`, Test `test_skeletal.py`).
+5. Phase 3: Mehrdatei-Themen mit globalen IDs, `type` an Kanten. Weitere Themen: Atmung, Verdauung als eigene Quellordner (Muster: `datasets/skeletal/`, Test `test_skeletal.py`).
 6. Android-APK nur falls der Browser-Speicher nicht reicht.

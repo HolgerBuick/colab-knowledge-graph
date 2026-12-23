@@ -1,0 +1,4781 @@
+{
+ "meta": {
+  "title": "Human Muscular System",
+  "language": "English",
+  "description": "Skeletal muscles from head to foot with action, attachments and nerve supply, plus muscle tissue, contraction, energy supply, fibre types and reflexes, with etymology and function."
+ },
+ "nodes": [
+  {
+   "id": "muscular_system",
+   "name": "Muscular system",
+   "parent": null,
+   "etymology": "Latin musculus 'little mouse' (a flexing muscle looks like one under the skin)",
+   "function": "More than 600 skeletal muscles that move the skeleton, hold posture, drive breathing and produce most of the body's heat, together with their tendons and fasciae.",
+   "images": [],
+   "synonyms": [
+    "musculature",
+    "muscles"
+   ]
+  },
+  {
+   "id": "muscle_tissue",
+   "name": "Muscle tissue and physiology",
+   "parent": "muscular_system",
+   "etymology": "Latin musculus 'little mouse' + Old French tissu 'woven'",
+   "function": "How muscle is built and how it works, from the three tissue types down to actin and myosin, contraction, energy supply and force control.",
+   "images": []
+  },
+  {
+   "id": "muscle_organisation",
+   "name": "Organisation of skeletal muscles",
+   "parent": "muscular_system",
+   "etymology": "Greek organon 'tool'",
+   "function": "How muscles are attached, shaped and teamed up so that a pull becomes a controlled movement.",
+   "images": []
+  },
+  {
+   "id": "head_neck_muscles",
+   "name": "Muscles of the head and neck",
+   "parent": "muscular_system",
+   "etymology": "Old English heafod 'head' + hnecca 'neck'",
+   "function": "Muscles of expression, chewing, eye and tongue movement, swallowing, voice and head posture.",
+   "images": []
+  },
+  {
+   "id": "trunk_muscles",
+   "name": "Muscles of the trunk",
+   "parent": "muscular_system",
+   "etymology": "Latin truncus 'stem'",
+   "function": "Muscles of the back, chest wall, abdominal wall and pelvic floor; they hold the body upright, move the ribs and control pressure in chest and abdomen.",
+   "images": []
+  },
+  {
+   "id": "upper_limb_muscles",
+   "name": "Muscles of the upper limb",
+   "parent": "muscular_system",
+   "etymology": "Latin limbus 'edge'",
+   "function": "Muscles of the shoulder, arm, forearm and hand; built for reach, grip and fine control.",
+   "images": []
+  },
+  {
+   "id": "lower_limb_muscles",
+   "name": "Muscles of the lower limb",
+   "parent": "muscular_system",
+   "etymology": "Latin limbus 'edge'",
+   "function": "Muscles of the hip, thigh, leg and foot; built for standing, walking, running and jumping.",
+   "images": []
+  },
+  {
+   "id": "motor_nerves",
+   "name": "Nerves that drive the muscles",
+   "parent": "muscular_system",
+   "etymology": "Latin nervus 'sinew, nerve' + motor 'mover'",
+   "function": "The cranial and spinal nerves whose motor fibres make muscles contract; knowing them explains the pattern of weakness after an injury.",
+   "images": []
+  },
+  {
+   "id": "muscle_types",
+   "name": "Types of muscle tissue",
+   "parent": "muscle_tissue",
+   "etymology": "Greek typos 'impression, kind'",
+   "function": "Skeletal, cardiac and smooth muscle; they differ in structure, in control and in how fast and how long they contract.",
+   "images": []
+  },
+  {
+   "id": "skeletal_muscle",
+   "name": "Skeletal muscle",
+   "parent": "muscle_types",
+   "etymology": "Greek skeletos 'dried up' + Latin musculus 'little mouse'",
+   "function": "Striated, voluntary muscle made of long fibres with many nuclei; it contracts only when a motor neuron excites it.",
+   "images": [],
+   "synonyms": [
+    "striated muscle",
+    "voluntary muscle"
+   ]
+  },
+  {
+   "id": "cardiac_muscle",
+   "name": "Cardiac muscle",
+   "parent": "muscle_types",
+   "etymology": "Greek kardia 'heart'",
+   "function": "Striated, involuntary muscle of the heart; its branched cells are joined by intercalated discs and beat together under pacemaker control.",
+   "images": [],
+   "synonyms": [
+    "heart muscle",
+    "myocardium"
+   ]
+  },
+  {
+   "id": "smooth_muscle",
+   "name": "Smooth muscle",
+   "parent": "muscle_types",
+   "etymology": "Old English smoth 'smooth'",
+   "function": "Involuntary muscle without striations in the walls of hollow organs and vessels; contracts slowly, for a long time and with little energy.",
+   "images": [],
+   "synonyms": [
+    "visceral muscle",
+    "involuntary muscle"
+   ]
+  },
+  {
+   "id": "single_unit_smooth",
+   "name": "Single-unit smooth muscle",
+   "parent": "smooth_muscle",
+   "etymology": "Latin unitas 'oneness'",
+   "function": "Sheets of cells coupled by gap junctions that contract as one, as in the gut, uterus and bladder; often shows its own rhythm and responds to stretch.",
+   "images": []
+  },
+  {
+   "id": "multi_unit_smooth",
+   "name": "Multi-unit smooth muscle",
+   "parent": "smooth_muscle",
+   "etymology": "Latin multus 'many'",
+   "function": "Cells that act separately, each controlled by autonomic nerve endings, which allows fine grading, as in the iris and the large airways.",
+   "images": []
+  },
+  {
+   "id": "muscle_structure",
+   "name": "Structure of a skeletal muscle",
+   "parent": "muscle_tissue",
+   "etymology": "Latin structura 'a building'",
+   "function": "The levels from the whole muscle through bundles and fibres down to the filaments, wrapped in connective tissue that passes on the pull.",
+   "images": []
+  },
+  {
+   "id": "epimysium",
+   "name": "Epimysium",
+   "parent": "muscle_structure",
+   "etymology": "Greek epi 'upon' + mys 'muscle'",
+   "function": "Dense connective tissue sleeve around the whole muscle; blends with the tendon and lets the muscle slide against its neighbours.",
+   "images": []
+  },
+  {
+   "id": "perimysium",
+   "name": "Perimysium",
+   "parent": "muscle_structure",
+   "etymology": "Greek peri 'around' + mys 'muscle'",
+   "function": "Connective tissue around each bundle of fibres; carries the larger vessels and nerves into the muscle.",
+   "images": []
+  },
+  {
+   "id": "endomysium",
+   "name": "Endomysium",
+   "parent": "muscle_structure",
+   "etymology": "Greek endon 'within' + mys 'muscle'",
+   "function": "Delicate connective tissue around every single fibre; holds the capillaries and the finest nerve branches.",
+   "images": []
+  },
+  {
+   "id": "muscle_fascicle",
+   "name": "Muscle fascicle",
+   "parent": "muscle_structure",
+   "etymology": "Latin fasciculus 'small bundle'",
+   "function": "Bundle of some ten to a few hundred fibres, just visible to the naked eye as the grain of meat.",
+   "images": []
+  },
+  {
+   "id": "muscle_fibre",
+   "name": "Muscle fibre (muscle cell)",
+   "parent": "muscle_structure",
+   "etymology": "Latin fibra 'fibre'",
+   "function": "Long cylindrical cell with many nuclei at its edge, formed by the fusion of myoblasts; packed with contractile rods.",
+   "images": [],
+   "synonyms": [
+    "myofibre",
+    "myocyte"
+   ]
+  },
+  {
+   "id": "sarcolemma",
+   "name": "Sarcolemma",
+   "parent": "muscle_fibre",
+   "etymology": "Greek sarx 'flesh' + lemma 'husk'",
+   "function": "Plasma membrane of the fibre; conducts the action potential along its surface and into the T-tubules.",
+   "images": []
+  },
+  {
+   "id": "sarcoplasm",
+   "name": "Sarcoplasm",
+   "parent": "muscle_fibre",
+   "etymology": "Greek sarx 'flesh' + plasma 'something moulded'",
+   "function": "Cytoplasm of the fibre, rich in glycogen, myoglobin and mitochondria that supply the contraction.",
+   "images": []
+  },
+  {
+   "id": "muscle_t_tubule",
+   "name": "T-tubule of skeletal muscle",
+   "parent": "muscle_fibre",
+   "etymology": "T for transverse; Latin tubulus 'small tube'",
+   "function": "Tunnel of the surface membrane at the border of A and I bands; brings the action potential to the interior within milliseconds.",
+   "images": [],
+   "synonyms": [
+    "transverse tubule"
+   ]
+  },
+  {
+   "id": "muscle_sr",
+   "name": "Sarcoplasmic reticulum of skeletal muscle",
+   "parent": "muscle_fibre",
+   "etymology": "Greek sarx 'flesh' + Latin reticulum 'little net'",
+   "function": "Calcium store wrapped around the myofibrils; its end sacs release calcium for contraction and pumps take it back for relaxation.",
+   "images": [],
+   "synonyms": [
+    "SR"
+   ]
+  },
+  {
+   "id": "triad",
+   "name": "Triad",
+   "parent": "muscle_fibre",
+   "etymology": "Greek trias 'group of three'",
+   "function": "One T-tubule flanked by two terminal cisternae; the place where the electrical signal is turned into calcium release.",
+   "images": []
+  },
+  {
+   "id": "satellite_cell",
+   "name": "Satellite cell",
+   "parent": "muscle_fibre",
+   "etymology": "Latin satelles 'attendant'",
+   "function": "Resting stem cell between the fibre and its basement membrane; divides after injury or training and donates new nuclei for repair and growth.",
+   "images": []
+  },
+  {
+   "id": "myoglobin",
+   "name": "Myoglobin",
+   "parent": "muscle_fibre",
+   "etymology": "Greek mys 'muscle' + Latin globus 'sphere'",
+   "function": "Red oxygen-binding protein in the fibre; holds a small oxygen reserve and speeds its diffusion to the mitochondria.",
+   "images": []
+  },
+  {
+   "id": "myofibril",
+   "name": "Myofibril",
+   "parent": "muscle_structure",
+   "etymology": "Greek mys 'muscle' + Latin fibrilla 'small fibre'",
+   "function": "Contractile rod about 1 to 2 micrometres thick, made of sarcomeres in series; hundreds to thousands fill each fibre.",
+   "images": []
+  },
+  {
+   "id": "sarcomere",
+   "name": "Sarcomere",
+   "parent": "myofibril",
+   "etymology": "Greek sarx 'flesh' + meros 'part'",
+   "function": "Smallest contractile unit, about 2 to 2.5 micrometres long at rest, reaching from one Z-disc to the next.",
+   "images": []
+  },
+  {
+   "id": "z_disc",
+   "name": "Z-disc",
+   "parent": "sarcomere",
+   "etymology": "German zwischen 'between'",
+   "function": "Protein plate that anchors the thin filaments and marks the border between neighbouring contractile units.",
+   "images": [],
+   "synonyms": [
+    "Z line",
+    "Z disk"
+   ]
+  },
+  {
+   "id": "a_band",
+   "name": "A band",
+   "parent": "sarcomere",
+   "etymology": "A for anisotropic (it turns polarised light)",
+   "function": "Dark stripe as long as the thick filaments; its length stays constant during contraction.",
+   "images": []
+  },
+  {
+   "id": "i_band",
+   "name": "I band",
+   "parent": "sarcomere",
+   "etymology": "I for isotropic",
+   "function": "Light stripe with thin filaments only; becomes narrower during contraction.",
+   "images": []
+  },
+  {
+   "id": "h_zone",
+   "name": "H zone",
+   "parent": "sarcomere",
+   "etymology": "German hell 'bright'",
+   "function": "Paler middle of the dark stripe with thick filaments only; shrinks as the thin filaments slide in.",
+   "images": []
+  },
+  {
+   "id": "m_line",
+   "name": "M line",
+   "parent": "sarcomere",
+   "etymology": "German Mitte 'middle'",
+   "function": "Protein line in the centre that ties the thick filaments together.",
+   "images": []
+  },
+  {
+   "id": "thick_filament",
+   "name": "Thick filament",
+   "parent": "sarcomere",
+   "etymology": "Old English thicce 'dense' + Latin filum 'thread'",
+   "function": "Bundle of about 300 myosin molecules whose heads stick out and pull on the thin filaments.",
+   "images": []
+  },
+  {
+   "id": "myosin_ii",
+   "name": "Myosin II",
+   "parent": "thick_filament",
+   "etymology": "Greek mys 'muscle'",
+   "function": "Motor protein with two heads that split ATP and pull, and a long tail that builds the shaft of the filament.",
+   "images": []
+  },
+  {
+   "id": "thin_filament",
+   "name": "Thin filament",
+   "parent": "sarcomere",
+   "etymology": "Old English thynne 'thin' + Latin filum 'thread'",
+   "function": "Twisted double strand of actin carrying the regulatory proteins tropomyosin and troponin.",
+   "images": []
+  },
+  {
+   "id": "muscle_actin",
+   "name": "Actin of the thin filament",
+   "parent": "thin_filament",
+   "etymology": "Latin agere 'to do'",
+   "function": "Globular protein joined into a double strand; each unit offers a binding site for a myosin head.",
+   "images": []
+  },
+  {
+   "id": "tropomyosin",
+   "name": "Tropomyosin",
+   "parent": "thin_filament",
+   "etymology": "Greek tropos 'turn' + mys 'muscle'",
+   "function": "Long rod protein that covers the myosin binding sites at rest and moves aside when calcium is present.",
+   "images": []
+  },
+  {
+   "id": "troponin",
+   "name": "Troponin",
+   "parent": "thin_filament",
+   "etymology": "Greek tropos 'turn'",
+   "function": "Complex of three proteins (C, I, T) on the thin filament; binds calcium and shifts tropomyosin away from the binding sites.",
+   "images": []
+  },
+  {
+   "id": "titin",
+   "name": "Titin",
+   "parent": "sarcomere",
+   "etymology": "Greek Titan 'giant of myth'",
+   "function": "Largest known protein; a molecular spring from Z-disc to M line that centres the thick filaments and gives passive elasticity.",
+   "images": []
+  },
+  {
+   "id": "nebulin",
+   "name": "Nebulin",
+   "parent": "sarcomere",
+   "etymology": "Latin nebula 'mist'",
+   "function": "Giant protein along the thin filament that helps to set its length.",
+   "images": []
+  },
+  {
+   "id": "dystrophin",
+   "name": "Dystrophin",
+   "parent": "myofibril",
+   "etymology": "Greek dys 'bad' + trophe 'nourishment'",
+   "function": "Links the actin cytoskeleton to the membrane and matrix and protects the fibre from tearing; its absence causes Duchenne muscular dystrophy.",
+   "images": []
+  },
+  {
+   "id": "contraction",
+   "name": "Contraction and its control",
+   "parent": "muscle_tissue",
+   "etymology": "Latin contrahere 'to draw together'",
+   "function": "The chain of events from the nerve impulse to shortening and back to rest.",
+   "images": []
+  },
+  {
+   "id": "motor_end_plate",
+   "name": "Motor end plate",
+   "parent": "contraction",
+   "etymology": "Latin motor 'mover'",
+   "function": "Folded patch of muscle membrane under the nerve ending, packed with nicotinic acetylcholine receptors; the target of antibodies in myasthenia gravis.",
+   "images": []
+  },
+  {
+   "id": "muscle_acetylcholine",
+   "name": "Acetylcholine at the muscle",
+   "parent": "contraction",
+   "etymology": "Latin acetum 'vinegar' + Greek chole 'bile'",
+   "function": "Transmitter released by the motor neuron; opens cation channels on the muscle side for about a millisecond.",
+   "images": [],
+   "synonyms": [
+    "ACh"
+   ]
+  },
+  {
+   "id": "acetylcholinesterase",
+   "name": "Acetylcholinesterase",
+   "parent": "contraction",
+   "etymology": "acetylcholine + ester + -ase 'enzyme'",
+   "function": "Enzyme in the synaptic cleft that splits the transmitter at once, so that one nerve impulse gives one contraction; blocked by nerve gases and by neostigmine.",
+   "images": [],
+   "synonyms": [
+    "AChE"
+   ]
+  },
+  {
+   "id": "end_plate_potential",
+   "name": "End-plate potential",
+   "parent": "contraction",
+   "etymology": "Latin potentia 'power'",
+   "function": "Local depolarisation of the muscle membrane by sodium inflow; in health always large enough to set off an action potential.",
+   "images": [],
+   "synonyms": [
+    "EPP"
+   ]
+  },
+  {
+   "id": "muscle_action_potential",
+   "name": "Muscle action potential",
+   "parent": "contraction",
+   "etymology": "Latin agere 'to do' + potentia 'power'",
+   "function": "Electrical wave that runs along the fibre in both directions from its middle and dives into the T-tubules.",
+   "images": []
+  },
+  {
+   "id": "dhp_receptor",
+   "name": "DHP receptor (voltage sensor)",
+   "parent": "contraction",
+   "etymology": "Named after the drug class dihydropyridines",
+   "function": "Membrane protein in the T-tubule that changes shape with voltage and mechanically opens the calcium release channel.",
+   "images": [],
+   "synonyms": [
+    "dihydropyridine receptor"
+   ]
+  },
+  {
+   "id": "ryr1",
+   "name": "Ryanodine receptor RyR1",
+   "parent": "contraction",
+   "etymology": "Named after the plant alkaloid ryanodine",
+   "function": "Calcium release channel of the store in skeletal muscle; faulty versions cause malignant hyperthermia during anaesthesia.",
+   "images": [],
+   "synonyms": [
+    "calcium release channel"
+   ]
+  },
+  {
+   "id": "muscle_calcium",
+   "name": "Calcium release in the fibre",
+   "parent": "contraction",
+   "etymology": "Latin calx 'lime'",
+   "function": "Rise of calcium around the filaments, about a hundredfold within milliseconds; it is the switch that starts contraction.",
+   "images": []
+  },
+  {
+   "id": "cross_bridge_cycle",
+   "name": "Cross-bridge cycle",
+   "parent": "contraction",
+   "etymology": "Greek kyklos 'circle'",
+   "function": "Repeated attachment, pull and release of myosin heads on actin; one ATP is used per head and round.",
+   "images": []
+  },
+  {
+   "id": "cross_bridge_binding",
+   "name": "Cross-bridge binding",
+   "parent": "cross_bridge_cycle",
+   "etymology": "Old English bindan 'to tie'",
+   "function": "An energised myosin head, still holding ADP and phosphate, attaches to a free site on actin.",
+   "images": []
+  },
+  {
+   "id": "power_stroke",
+   "name": "Power stroke",
+   "parent": "cross_bridge_cycle",
+   "etymology": "Old French poeir 'to be able'",
+   "function": "The head releases phosphate and tilts, pulling the thin filament about 10 nanometres towards the centre of the sarcomere.",
+   "images": []
+  },
+  {
+   "id": "cross_bridge_detachment",
+   "name": "Cross-bridge detachment",
+   "parent": "cross_bridge_cycle",
+   "etymology": "Old French destachier 'to unfasten'",
+   "function": "A new ATP molecule binds to the head and loosens it from actin; without ATP the heads stay locked, as in rigor mortis.",
+   "images": []
+  },
+  {
+   "id": "head_cocking",
+   "name": "Re-cocking of the myosin head",
+   "parent": "cross_bridge_cycle",
+   "etymology": "English cock 'to set ready', as of a gun",
+   "function": "Splitting of ATP to ADP and phosphate returns the head to its high-energy position, ready for the next pull.",
+   "images": []
+  },
+  {
+   "id": "sliding_filaments",
+   "name": "Sliding filament mechanism",
+   "parent": "contraction",
+   "etymology": "Old English slidan 'to glide'",
+   "function": "Thin filaments glide between thick ones, so the sarcomere shortens while both filaments keep their length.",
+   "images": []
+  },
+  {
+   "id": "muscle_relaxation",
+   "name": "Relaxation of the muscle",
+   "parent": "contraction",
+   "etymology": "Latin relaxare 'to loosen'",
+   "function": "The SERCA pump returns calcium to the store, tropomyosin covers the binding sites again and tension falls.",
+   "images": []
+  },
+  {
+   "id": "rigor_mortis",
+   "name": "Rigor mortis",
+   "parent": "contraction",
+   "etymology": "Latin rigor 'stiffness' + mors 'death'",
+   "function": "Stiffness that starts a few hours after death because ATP runs out and myosin heads cannot let go; it fades when the proteins break down.",
+   "images": []
+  },
+  {
+   "id": "force_control",
+   "name": "Force and types of contraction",
+   "parent": "muscle_tissue",
+   "etymology": "Latin fortis 'strong'",
+   "function": "How the nervous system and the muscle's length and speed set how hard it pulls.",
+   "images": []
+  },
+  {
+   "id": "muscle_motor_unit",
+   "name": "Motor unit of a muscle",
+   "parent": "force_control",
+   "etymology": "Latin motor 'mover' + unitas 'oneness'",
+   "function": "One motor neuron with all the fibres it supplies, from about ten in eye muscles to over a thousand in the thigh; the smallest amount of force the body can switch on.",
+   "images": []
+  },
+  {
+   "id": "recruitment",
+   "name": "Recruitment (size principle)",
+   "parent": "force_control",
+   "etymology": "French recruter 'to enlist'",
+   "function": "Force grows by adding motor units, small and fatigue-resistant ones first, large and strong ones last.",
+   "images": []
+  },
+  {
+   "id": "twitch",
+   "name": "Muscle twitch",
+   "parent": "force_control",
+   "etymology": "Old English twiccian 'to pluck'",
+   "function": "Single short contraction after one action potential, with a delay, a rising and a falling phase.",
+   "images": []
+  },
+  {
+   "id": "summation",
+   "name": "Summation",
+   "parent": "force_control",
+   "etymology": "Latin summa 'total'",
+   "function": "A second impulse that arrives before relaxation is complete adds its force to the first.",
+   "images": []
+  },
+  {
+   "id": "tetanus_contraction",
+   "name": "Tetanus (tetanic contraction)",
+   "parent": "force_control",
+   "etymology": "Greek tetanos 'stretched, rigid'",
+   "function": "Smooth, maximal pull when impulses follow so fast that single twitches merge; normal voluntary movements are partly fused.",
+   "images": []
+  },
+  {
+   "id": "muscle_tone",
+   "name": "Muscle tone",
+   "parent": "force_control",
+   "etymology": "Greek tonos 'tension'",
+   "function": "Slight resistance of a resting muscle to stretch, kept up by elasticity and the stretch reflex; raised in spasticity, low in lower motor neuron damage.",
+   "images": []
+  },
+  {
+   "id": "isometric_contraction",
+   "name": "Isometric contraction",
+   "parent": "force_control",
+   "etymology": "Greek isos 'equal' + metron 'measure'",
+   "function": "Tension without a change in length, as when pushing against a wall or holding a posture.",
+   "images": []
+  },
+  {
+   "id": "isotonic_contraction",
+   "name": "Isotonic contraction",
+   "parent": "force_control",
+   "etymology": "Greek isos 'equal' + tonos 'tension'",
+   "function": "Change in length against a constant load, as when lifting or lowering a weight.",
+   "images": []
+  },
+  {
+   "id": "concentric_contraction",
+   "name": "Concentric contraction",
+   "parent": "isotonic_contraction",
+   "etymology": "Latin con 'together' + centrum 'middle'",
+   "function": "The muscle shortens while it pulls, for example biceps when a cup is raised.",
+   "images": []
+  },
+  {
+   "id": "eccentric_contraction",
+   "name": "Eccentric contraction",
+   "parent": "isotonic_contraction",
+   "etymology": "Greek ek 'out of' + kentron 'centre'",
+   "function": "The muscle is lengthened while it pulls, for example quadriceps when walking downstairs; gives high force and most of the muscle soreness.",
+   "images": []
+  },
+  {
+   "id": "length_tension",
+   "name": "Length-tension relationship",
+   "parent": "force_control",
+   "etymology": "Latin tensio 'tension'",
+   "function": "Force is greatest at a middle length with the best filament overlap and falls when the muscle is too short or overstretched.",
+   "images": []
+  },
+  {
+   "id": "force_velocity",
+   "name": "Force-velocity relationship",
+   "parent": "force_control",
+   "etymology": "Latin velocitas 'speed'",
+   "function": "The faster a muscle shortens, the less force it can produce; power peaks at about a third of the maximal speed.",
+   "images": []
+  },
+  {
+   "id": "fibre_types",
+   "name": "Muscle fibre types",
+   "parent": "muscle_tissue",
+   "etymology": "Latin fibra 'fibre' + Greek typos 'impression, kind'",
+   "function": "Fibres differ in speed, energy supply and endurance; most muscles are a mixture set by genes, nerve supply and training.",
+   "images": []
+  },
+  {
+   "id": "type_1_fibres",
+   "name": "Type I fibres (slow oxidative)",
+   "parent": "fibre_types",
+   "etymology": "Greek oxys 'sharp' (oxygen)",
+   "function": "Red, slow and hard to tire, with many mitochondria and capillaries; dominate in posture muscles such as soleus.",
+   "images": [],
+   "synonyms": [
+    "slow-twitch fibres",
+    "red fibres"
+   ]
+  },
+  {
+   "id": "type_2a_fibres",
+   "name": "Type IIa fibres (fast oxidative)",
+   "parent": "fibre_types",
+   "etymology": "Greek oxys 'sharp' (oxygen)",
+   "function": "Fast fibres with good endurance that use both oxygen and glycolysis; increase with training.",
+   "images": [],
+   "synonyms": [
+    "intermediate fibres"
+   ]
+  },
+  {
+   "id": "type_2x_fibres",
+   "name": "Type IIx fibres (fast glycolytic)",
+   "parent": "fibre_types",
+   "etymology": "Greek glykys 'sweet' + lysis 'loosening'",
+   "function": "Pale, strongest and fastest fibres for sprints and jumps; rely on glycogen and tire within a minute.",
+   "images": [],
+   "synonyms": [
+    "fast-twitch fibres",
+    "white fibres"
+   ]
+  },
+  {
+   "id": "muscle_energy",
+   "name": "Energy supply of muscle",
+   "parent": "muscle_tissue",
+   "etymology": "Greek energeia 'activity'",
+   "function": "ATP stored in the fibre lasts only a few seconds; three systems rebuild it at different speeds.",
+   "images": []
+  },
+  {
+   "id": "creatine_phosphate",
+   "name": "Creatine phosphate",
+   "parent": "muscle_energy",
+   "etymology": "Greek kreas 'flesh'",
+   "function": "Fast energy buffer that hands its phosphate to ADP; covers about the first ten seconds of maximal effort.",
+   "images": [],
+   "synonyms": [
+    "phosphocreatine"
+   ]
+  },
+  {
+   "id": "creatine_kinase",
+   "name": "Creatine kinase",
+   "parent": "muscle_energy",
+   "etymology": "Greek kreas 'flesh' + kinein 'to move'",
+   "function": "Enzyme that transfers phosphate between creatine phosphate and ADP; leaks into the blood when muscle is damaged and serves as a lab marker.",
+   "images": [],
+   "synonyms": [
+    "CK",
+    "creatine phosphokinase"
+   ]
+  },
+  {
+   "id": "muscle_glycogen",
+   "name": "Muscle glycogen",
+   "parent": "muscle_energy",
+   "etymology": "Greek glykys 'sweet' + gennan 'to produce'",
+   "function": "Sugar store inside the fibre for its own use; muscle cannot release it as glucose into the blood.",
+   "images": []
+  },
+  {
+   "id": "anaerobic_glycolysis",
+   "name": "Anaerobic glycolysis",
+   "parent": "muscle_energy",
+   "etymology": "Greek an 'without' + aer 'air' + bios 'life'",
+   "function": "Rapid breakdown of glucose to lactate without oxygen; the main supply in all-out efforts of roughly ten seconds to two minutes.",
+   "images": []
+  },
+  {
+   "id": "oxidative_metabolism",
+   "name": "Oxidative metabolism of muscle",
+   "parent": "muscle_energy",
+   "etymology": "Greek oxys 'sharp' + metabole 'change'",
+   "function": "Mitochondria burn carbohydrate and fat with oxygen; slower but lasting, the main supply in endurance work.",
+   "images": []
+  },
+  {
+   "id": "muscle_fatigue",
+   "name": "Muscle fatigue",
+   "parent": "muscle_energy",
+   "etymology": "Latin fatigare 'to tire'",
+   "function": "Drop in force during sustained work, caused by phosphate build-up, weaker calcium release, empty glycogen stores and less drive from the brain.",
+   "images": []
+  },
+  {
+   "id": "muscle_adaptation",
+   "name": "Growth, loss and repair of muscle",
+   "parent": "muscle_tissue",
+   "etymology": "Latin adaptare 'to fit to'",
+   "function": "Muscle changes its size and make-up according to use, hormones, nerve supply and age.",
+   "images": []
+  },
+  {
+   "id": "hypertrophy",
+   "name": "Muscle hypertrophy",
+   "parent": "muscle_adaptation",
+   "etymology": "Greek hyper 'over' + trophe 'nourishment'",
+   "function": "Fibres become thicker by adding myofibrils after resistance training; their number stays nearly the same.",
+   "images": []
+  },
+  {
+   "id": "muscle_atrophy",
+   "name": "Muscle atrophy",
+   "parent": "muscle_adaptation",
+   "etymology": "Greek a 'without' + trophe 'nourishment'",
+   "function": "Loss of muscle mass through disuse, damage to the nerve, hunger or illness; fastest when the nerve is cut.",
+   "images": []
+  },
+  {
+   "id": "sarcopenia",
+   "name": "Sarcopenia",
+   "parent": "muscle_adaptation",
+   "etymology": "Greek sarx 'flesh' + penia 'lack'",
+   "function": "Loss of muscle mass and strength with age, mainly of fast fibres; strength training slows it.",
+   "images": []
+  },
+  {
+   "id": "muscle_regeneration",
+   "name": "Muscle regeneration",
+   "parent": "muscle_adaptation",
+   "etymology": "Latin regenerare 'to bring forth again'",
+   "function": "Satellite cells multiply and fuse to repair damaged fibres; large injuries heal with a scar instead.",
+   "images": []
+  },
+  {
+   "id": "muscle_reflexes",
+   "name": "Sensors and reflexes of muscle",
+   "parent": "muscle_tissue",
+   "etymology": "Latin reflectere 'to bend back'",
+   "function": "Built-in feedback on length and tension that keeps posture and protects the muscle.",
+   "images": []
+  },
+  {
+   "id": "muscle_spindle",
+   "name": "Muscle spindle",
+   "parent": "muscle_reflexes",
+   "etymology": "Old English spinel 'spindle', from its shape",
+   "function": "Stretch sensor of small intrafusal fibres lying parallel to the working fibres; reports length and speed of stretch.",
+   "images": []
+  },
+  {
+   "id": "golgi_tendon_organ",
+   "name": "Golgi tendon organ",
+   "parent": "muscle_reflexes",
+   "etymology": "Camillo Golgi, Italian physician (1843-1926)",
+   "function": "Tension sensor at the junction of muscle and tendon; reports force and can dampen the contraction.",
+   "images": [],
+   "synonyms": [
+    "GTO",
+    "tendon organ"
+   ]
+  },
+  {
+   "id": "stretch_reflex",
+   "name": "Stretch reflex",
+   "parent": "muscle_reflexes",
+   "etymology": "Old English streccan 'to extend'",
+   "function": "A quick stretch makes the same muscle contract after one synapse in the spinal cord; tested with the reflex hammer.",
+   "images": [],
+   "synonyms": [
+    "myotatic reflex",
+    "tendon reflex"
+   ]
+  },
+  {
+   "id": "reciprocal_inhibition",
+   "name": "Reciprocal inhibition",
+   "parent": "muscle_reflexes",
+   "etymology": "Latin reciprocus 'going back and forth' + inhibere 'to restrain'",
+   "function": "When a muscle is excited, an interneuron quiets its opponent, so the joint can move freely.",
+   "images": []
+  },
+  {
+   "id": "facial_expression_muscles",
+   "name": "Muscles of facial expression",
+   "parent": "head_neck_muscles",
+   "etymology": "Latin facies 'face' + exprimere 'to press out'",
+   "function": "Thin muscles that end in the skin of the face and scalp; they show emotions and close eyes and mouth. All are supplied by the facial nerve.",
+   "images": [],
+   "synonyms": [
+    "mimic muscles",
+    "facial muscles"
+   ]
+  },
+  {
+   "id": "occipitofrontalis",
+   "name": "Occipitofrontalis",
+   "parent": "facial_expression_muscles",
+   "etymology": "Latin occiput 'back of the head' + frons 'forehead'",
+   "function": "Two bellies joined over the skull by a flat tendon; raises the eyebrows, wrinkles the forehead and moves the scalp.",
+   "images": [],
+   "synonyms": [
+    "epicranius"
+   ]
+  },
+  {
+   "id": "orbicularis_oculi",
+   "name": "Orbicularis oculi",
+   "parent": "facial_expression_muscles",
+   "etymology": "Latin orbiculus 'small ring' + oculus 'eye'",
+   "function": "Ring around the eye: the lid part blinks gently, the orbital part screws the lids shut; also helps to drain tears.",
+   "images": []
+  },
+  {
+   "id": "corrugator_supercilii",
+   "name": "Corrugator supercilii",
+   "parent": "facial_expression_muscles",
+   "etymology": "Latin corrugare 'to wrinkle' + supercilium 'eyebrow'",
+   "function": "Draws the eyebrows together and down, giving the vertical folds of a frown.",
+   "images": []
+  },
+  {
+   "id": "procerus",
+   "name": "Procerus",
+   "parent": "facial_expression_muscles",
+   "etymology": "Latin procerus 'slender, tall'",
+   "function": "Small muscle over the bridge of the nose that pulls the skin between the brows down and makes horizontal wrinkles.",
+   "images": []
+  },
+  {
+   "id": "nasalis",
+   "name": "Nasalis",
+   "parent": "facial_expression_muscles",
+   "etymology": "Latin nasus 'nose'",
+   "function": "Its two parts narrow and widen the nostrils, as in flaring during hard breathing.",
+   "images": []
+  },
+  {
+   "id": "orbicularis_oris",
+   "name": "Orbicularis oris",
+   "parent": "facial_expression_muscles",
+   "etymology": "Latin orbiculus 'small ring' + os, oris 'mouth'",
+   "function": "Ring around the mouth that closes and purses the lips; needed for speaking, eating, whistling and kissing.",
+   "images": [],
+   "synonyms": [
+    "kissing muscle"
+   ]
+  },
+  {
+   "id": "buccinator",
+   "name": "Buccinator",
+   "parent": "facial_expression_muscles",
+   "etymology": "Latin buccinator 'trumpeter'",
+   "function": "Forms the cheek and presses it against the teeth; keeps food between them, and blows air out. It is no chewing muscle by nerve supply.",
+   "images": [],
+   "synonyms": [
+    "cheek muscle",
+    "trumpeter's muscle"
+   ]
+  },
+  {
+   "id": "zygomaticus_major",
+   "name": "Zygomaticus major",
+   "parent": "facial_expression_muscles",
+   "etymology": "Greek zygon 'yoke'",
+   "function": "Runs from the cheekbone to the corner of the mouth and pulls it up and outwards: the smiling muscle.",
+   "images": [],
+   "synonyms": [
+    "smiling muscle"
+   ]
+  },
+  {
+   "id": "zygomaticus_minor",
+   "name": "Zygomaticus minor",
+   "parent": "facial_expression_muscles",
+   "etymology": "Greek zygon 'yoke' + Latin minor 'smaller'",
+   "function": "Runs from the cheekbone to the upper lip, which it raises, deepening the fold beside the nose.",
+   "images": []
+  },
+  {
+   "id": "levator_labii",
+   "name": "Levator labii superioris",
+   "parent": "facial_expression_muscles",
+   "etymology": "Latin levare 'to raise' + labium 'lip'",
+   "function": "Runs from below the orbit to the upper lip; lifts it and shows the upper teeth.",
+   "images": []
+  },
+  {
+   "id": "risorius",
+   "name": "Risorius",
+   "parent": "facial_expression_muscles",
+   "etymology": "Latin risor 'one who laughs'",
+   "function": "Pulls the corner of the mouth straight sideways, as in a tense grin.",
+   "images": []
+  },
+  {
+   "id": "depressor_anguli_oris",
+   "name": "Depressor anguli oris",
+   "parent": "facial_expression_muscles",
+   "etymology": "Latin deprimere 'to press down' + angulus 'corner' + os, oris 'mouth'",
+   "function": "Pulls the corners of the mouth down, giving a sad look.",
+   "images": []
+  },
+  {
+   "id": "depressor_labii",
+   "name": "Depressor labii inferioris",
+   "parent": "facial_expression_muscles",
+   "etymology": "Latin deprimere 'to press down' + labium 'lip'",
+   "function": "Runs from the lower jaw to the lower lip and pulls it down and slightly outwards.",
+   "images": []
+  },
+  {
+   "id": "mentalis",
+   "name": "Mentalis",
+   "parent": "facial_expression_muscles",
+   "etymology": "Latin mentum 'chin'",
+   "function": "Lifts and wrinkles the skin of the chin and pushes the lower lip up, as in pouting or doubt.",
+   "images": []
+  },
+  {
+   "id": "platysma",
+   "name": "Platysma",
+   "parent": "facial_expression_muscles",
+   "etymology": "Greek platysma 'flat plate'",
+   "function": "Thin sheet under the skin from the upper chest to the jaw; tightens the skin of the neck and helps to pull the lower face down.",
+   "images": []
+  },
+  {
+   "id": "chewing_muscles",
+   "name": "Muscles of mastication",
+   "parent": "head_neck_muscles",
+   "etymology": "Greek mastikhan 'to grind the teeth'",
+   "function": "Four pairs that move the lower jaw; all are supplied by the mandibular nerve (V3).",
+   "images": [],
+   "synonyms": [
+    "chewing muscles",
+    "masticatory muscles"
+   ]
+  },
+  {
+   "id": "masseter",
+   "name": "Masseter",
+   "parent": "chewing_muscles",
+   "etymology": "Greek maseter 'chewer'",
+   "function": "Thick muscle from the zygomatic arch to the angle of the jaw; closes the mouth with great force and can be felt when the teeth are clenched.",
+   "images": []
+  },
+  {
+   "id": "temporalis",
+   "name": "Temporalis",
+   "parent": "chewing_muscles",
+   "etymology": "Latin tempus 'temple of the head'",
+   "function": "Fan from the side of the skull to the coronoid process; closes the jaw, and its back fibres pull the jaw backwards.",
+   "images": []
+  },
+  {
+   "id": "medial_pterygoid",
+   "name": "Medial pterygoid",
+   "parent": "chewing_muscles",
+   "etymology": "Greek pteryx 'wing' + eidos 'form'",
+   "function": "Runs inside the jaw angle like a mirror of the masseter; closes the mouth and helps side-to-side grinding.",
+   "images": []
+  },
+  {
+   "id": "lateral_pterygoid",
+   "name": "Lateral pterygoid",
+   "parent": "chewing_muscles",
+   "etymology": "Greek pteryx 'wing' + eidos 'form'",
+   "function": "Pulls the jaw head and its disc forwards; the only one of the four that opens the mouth, and one side alone shifts the jaw to the other side.",
+   "images": []
+  },
+  {
+   "id": "extraocular_muscles",
+   "name": "Extraocular muscles",
+   "parent": "head_neck_muscles",
+   "etymology": "Latin extra 'outside' + oculus 'eye'",
+   "function": "Six small, very fast muscles that turn each eyeball, plus the lifter of the upper lid; they keep both eyes on the same target.",
+   "images": [],
+   "synonyms": [
+    "eye muscles"
+   ]
+  },
+  {
+   "id": "superior_rectus",
+   "name": "Superior rectus",
+   "parent": "extraocular_muscles",
+   "etymology": "Latin superior 'higher' + rectus 'straight'",
+   "function": "Turns the eye upwards, and also slightly inwards.",
+   "images": []
+  },
+  {
+   "id": "inferior_rectus",
+   "name": "Inferior rectus",
+   "parent": "extraocular_muscles",
+   "etymology": "Latin inferior 'lower' + rectus 'straight'",
+   "function": "Turns the eye downwards, and also slightly inwards; may get trapped in a fracture of the orbital floor.",
+   "images": []
+  },
+  {
+   "id": "medial_rectus",
+   "name": "Medial rectus",
+   "parent": "extraocular_muscles",
+   "etymology": "Latin medialis 'of the middle' + rectus 'straight'",
+   "function": "Turns the eye towards the nose; both sides work together when looking at something near.",
+   "images": []
+  },
+  {
+   "id": "lateral_rectus",
+   "name": "Lateral rectus",
+   "parent": "extraocular_muscles",
+   "etymology": "Latin lateralis 'at the side' + rectus 'straight'",
+   "function": "Turns the eye outwards; the only muscle of the abducens nerve (VI), so its loss makes the eye drift inwards.",
+   "images": []
+  },
+  {
+   "id": "superior_oblique",
+   "name": "Superior oblique",
+   "parent": "extraocular_muscles",
+   "etymology": "Latin obliquus 'slanting'",
+   "function": "Passes through a small pulley and turns the eye down when it looks inwards, as in reading; also rolls it inwards. Supplied by the trochlear nerve (IV).",
+   "images": []
+  },
+  {
+   "id": "inferior_oblique",
+   "name": "Inferior oblique",
+   "parent": "extraocular_muscles",
+   "etymology": "Latin obliquus 'slanting'",
+   "function": "Starts at the front of the orbital floor; turns the eye up when it looks inwards, and rolls it outwards.",
+   "images": []
+  },
+  {
+   "id": "levator_palpebrae",
+   "name": "Levator palpebrae superioris",
+   "parent": "extraocular_muscles",
+   "etymology": "Latin levare 'to raise' + palpebra 'eyelid'",
+   "function": "Lifts the upper eyelid; its weakness gives a drooping lid (ptosis).",
+   "images": []
+  },
+  {
+   "id": "tongue_muscles",
+   "name": "Muscles of the tongue",
+   "parent": "head_neck_muscles",
+   "etymology": "Old English tunge 'tongue'",
+   "function": "Outer muscles move the tongue as a whole, inner ones change its shape; nearly all are supplied by the hypoglossal nerve.",
+   "images": []
+  },
+  {
+   "id": "genioglossus",
+   "name": "Genioglossus",
+   "parent": "tongue_muscles",
+   "etymology": "Greek geneion 'chin' + glossa 'tongue'",
+   "function": "Fan from the chin into the tongue; pushes it out and keeps the airway open in sleep.",
+   "images": []
+  },
+  {
+   "id": "hyoglossus",
+   "name": "Hyoglossus",
+   "parent": "tongue_muscles",
+   "etymology": "hyoid bone + Greek glossa 'tongue'",
+   "function": "Flat muscle from the hyoid bone to the side of the tongue; pulls it down and back.",
+   "images": []
+  },
+  {
+   "id": "styloglossus",
+   "name": "Styloglossus",
+   "parent": "tongue_muscles",
+   "etymology": "Greek stylos 'pillar' + glossa 'tongue'",
+   "function": "Runs from the styloid process to the side of the tongue; pulls it up and back in swallowing.",
+   "images": []
+  },
+  {
+   "id": "palatoglossus",
+   "name": "Palatoglossus",
+   "parent": "tongue_muscles",
+   "etymology": "Latin palatum 'palate' + Greek glossa 'tongue'",
+   "function": "Forms the front fold beside the tonsil; lifts the back of the tongue and narrows the throat entrance. The only tongue muscle supplied by the vagus nerve.",
+   "images": []
+  },
+  {
+   "id": "intrinsic_tongue",
+   "name": "Intrinsic tongue muscles",
+   "parent": "tongue_muscles",
+   "etymology": "Latin intrinsecus 'inwardly'",
+   "function": "Fibres running lengthwise, across and vertically inside the tongue; curl, narrow and flatten it for speech and chewing.",
+   "images": []
+  },
+  {
+   "id": "palate_pharynx_muscles",
+   "name": "Muscles of the soft palate and pharynx",
+   "parent": "head_neck_muscles",
+   "etymology": "Latin palatum 'palate' + Greek pharynx 'throat'",
+   "function": "Close off the nose and squeeze the food downwards in swallowing; mostly supplied by the vagus nerve.",
+   "images": []
+  },
+  {
+   "id": "levator_veli_palatini",
+   "name": "Levator veli palatini",
+   "parent": "palate_pharynx_muscles",
+   "etymology": "Latin levare 'to raise' + velum 'sail' + palatum 'palate'",
+   "function": "Lifts the soft palate against the back wall of the throat, closing the nose while swallowing and speaking.",
+   "images": []
+  },
+  {
+   "id": "tensor_veli_palatini",
+   "name": "Tensor veli palatini",
+   "parent": "palate_pharynx_muscles",
+   "etymology": "Latin tendere 'to stretch' + velum 'sail' + palatum 'palate'",
+   "function": "Tightens the soft palate and opens the auditory tube, which equalises pressure in the middle ear; supplied by V3.",
+   "images": []
+  },
+  {
+   "id": "pharyngeal_constrictors",
+   "name": "Pharyngeal constrictors",
+   "parent": "palate_pharynx_muscles",
+   "etymology": "Greek pharynx 'throat' + Latin constringere 'to tighten'",
+   "function": "Superior, middle and inferior rings that overlap like stacked cups; contract one after the other to push food into the oesophagus.",
+   "images": []
+  },
+  {
+   "id": "stylopharyngeus",
+   "name": "Stylopharyngeus",
+   "parent": "palate_pharynx_muscles",
+   "etymology": "Greek stylos 'pillar' + pharynx 'throat'",
+   "function": "Lifts pharynx and larynx in swallowing; the only muscle supplied by the glossopharyngeal nerve (IX).",
+   "images": []
+  },
+  {
+   "id": "laryngeal_muscles",
+   "name": "Muscles of the larynx",
+   "parent": "head_neck_muscles",
+   "etymology": "Greek larynx 'upper windpipe'",
+   "function": "Small muscles that move the cartilages of the larynx to open, close and tune the vocal folds.",
+   "images": []
+  },
+  {
+   "id": "posterior_cricoarytenoid",
+   "name": "Posterior cricoarytenoid",
+   "parent": "laryngeal_muscles",
+   "etymology": "Greek krikos 'ring' + arytaina 'ladle'",
+   "function": "Spreads the vocal folds; the only muscle that opens the glottis, so breathing depends on it.",
+   "images": []
+  },
+  {
+   "id": "lateral_cricoarytenoid",
+   "name": "Lateral cricoarytenoid",
+   "parent": "laryngeal_muscles",
+   "etymology": "Greek krikos 'ring' + arytaina 'ladle'",
+   "function": "Turns the arytenoid cartilages inwards and brings the vocal folds together for speech and airway protection.",
+   "images": []
+  },
+  {
+   "id": "cricothyroid",
+   "name": "Cricothyroid",
+   "parent": "laryngeal_muscles",
+   "etymology": "Greek krikos 'ring' + thyreos 'shield'",
+   "function": "Tilts the cartilages so that the vocal folds are stretched and the pitch rises; supplied by the superior laryngeal nerve.",
+   "images": []
+  },
+  {
+   "id": "vocalis",
+   "name": "Thyroarytenoid (with vocalis)",
+   "parent": "laryngeal_muscles",
+   "etymology": "Greek thyreos 'shield' + arytaina 'ladle'",
+   "function": "Lies within the vocal fold; shortens and thickens it, which lowers the pitch.",
+   "images": [],
+   "synonyms": [
+    "thyroarytenoid",
+    "vocalis"
+   ]
+  },
+  {
+   "id": "suprahyoid_muscles",
+   "name": "Suprahyoid muscles",
+   "parent": "head_neck_muscles",
+   "etymology": "Latin supra 'above' + hyoid bone",
+   "function": "Group above the hyoid bone that forms the floor of the mouth, lifts the hyoid in swallowing and helps to open the jaw.",
+   "images": [],
+   "synonyms": [
+    "floor of mouth muscles"
+   ]
+  },
+  {
+   "id": "digastric",
+   "name": "Digastric",
+   "parent": "suprahyoid_muscles",
+   "etymology": "Greek di 'two' + gaster 'belly'",
+   "function": "Two bellies joined by a tendon at the hyoid bone; opens the mouth and lifts the hyoid. Front belly: V3, back belly: facial nerve.",
+   "images": []
+  },
+  {
+   "id": "mylohyoid",
+   "name": "Mylohyoid",
+   "parent": "suprahyoid_muscles",
+   "etymology": "Greek myle 'mill, molar' + hyoid bone",
+   "function": "Sheet between both halves of the lower jaw that forms the floor of the mouth; lifts it in swallowing. Supplied by V3.",
+   "images": []
+  },
+  {
+   "id": "geniohyoid",
+   "name": "Geniohyoid",
+   "parent": "suprahyoid_muscles",
+   "etymology": "Greek geneion 'chin' + hyoid bone",
+   "function": "Narrow muscle from the chin to the hyoid bone; pulls the hyoid forwards and up. Supplied by C1 fibres.",
+   "images": []
+  },
+  {
+   "id": "stylohyoid",
+   "name": "Stylohyoid",
+   "parent": "suprahyoid_muscles",
+   "etymology": "Greek stylos 'pillar' + hyoid bone",
+   "function": "Slender muscle from the styloid process to the hyoid bone; pulls the hyoid up and back. Supplied by the facial nerve.",
+   "images": []
+  },
+  {
+   "id": "infrahyoid_muscles",
+   "name": "Infrahyoid (strap) muscles",
+   "parent": "head_neck_muscles",
+   "etymology": "Latin infra 'below' + hyoid bone",
+   "function": "Four flat muscles in front of the larynx that lower and steady the hyoid bone and larynx after swallowing.",
+   "images": []
+  },
+  {
+   "id": "sternohyoid",
+   "name": "Sternohyoid",
+   "parent": "infrahyoid_muscles",
+   "etymology": "Greek sternon 'chest' + hyoid bone",
+   "function": "Runs from the manubrium straight up to the hyoid bone, which it pulls down.",
+   "images": []
+  },
+  {
+   "id": "sternothyroid",
+   "name": "Sternothyroid",
+   "parent": "infrahyoid_muscles",
+   "etymology": "Greek sternon 'chest' + thyreos 'shield'",
+   "function": "Lies beneath the sternohyoid, reaches the thyroid cartilage and lowers the larynx.",
+   "images": []
+  },
+  {
+   "id": "thyrohyoid",
+   "name": "Thyrohyoid",
+   "parent": "infrahyoid_muscles",
+   "etymology": "Greek thyreos 'shield' + hyoid bone",
+   "function": "Short muscle between thyroid cartilage and hyoid bone; brings the two together. Supplied by C1 fibres.",
+   "images": []
+  },
+  {
+   "id": "omohyoid",
+   "name": "Omohyoid",
+   "parent": "infrahyoid_muscles",
+   "etymology": "Greek omos 'shoulder' + hyoid bone",
+   "function": "Two bellies from the shoulder blade to the hyoid bone; lowers the hyoid and tenses the fascia over the jugular vein.",
+   "images": []
+  },
+  {
+   "id": "neck_movers",
+   "name": "Muscles that move the neck",
+   "parent": "head_neck_muscles",
+   "etymology": "Old English hnecca 'neck'",
+   "function": "Muscles at the side and front of the neck that turn, tilt and bend the head and lift the upper ribs.",
+   "images": []
+  },
+  {
+   "id": "sternocleidomastoid",
+   "name": "Sternocleidomastoid",
+   "parent": "neck_movers",
+   "etymology": "Greek sternon 'chest' + kleis 'key' (clavicle) + mastos 'breast'",
+   "function": "From sternum and clavicle to the mastoid process; one side turns the face to the opposite side and tilts the head to its own, both sides bend the neck.",
+   "images": [],
+   "synonyms": [
+    "SCM",
+    "head turner"
+   ]
+  },
+  {
+   "id": "scalene_muscles",
+   "name": "Scalene muscles",
+   "parent": "neck_movers",
+   "etymology": "Greek skalenos 'uneven'",
+   "function": "Anterior, middle and posterior muscle from the neck vertebrae to ribs 1 and 2; lift the ribs in breathing in. The brachial plexus passes between the first two.",
+   "images": [],
+   "synonyms": [
+    "scalenes",
+    "scalenus muscles"
+   ]
+  },
+  {
+   "id": "longus_colli",
+   "name": "Longus colli",
+   "parent": "neck_movers",
+   "etymology": "Latin longus 'long' + collum 'neck'",
+   "function": "Lies on the front of the vertebral column from the atlas to T3; bends the neck forwards and steadies it.",
+   "images": []
+  },
+  {
+   "id": "longus_capitis",
+   "name": "Longus capitis",
+   "parent": "neck_movers",
+   "etymology": "Latin longus 'long' + caput 'head'",
+   "function": "Runs from the neck vertebrae to the base of the skull; nods the head forwards.",
+   "images": []
+  },
+  {
+   "id": "middle_ear_muscles",
+   "name": "Muscles of the middle ear",
+   "parent": "head_neck_muscles",
+   "etymology": "Latin auris media 'middle ear'",
+   "function": "Two tiny muscles that stiffen the chain of ear bones and dampen loud or self-made sounds.",
+   "images": []
+  },
+  {
+   "id": "stapedius",
+   "name": "Stapedius",
+   "parent": "middle_ear_muscles",
+   "etymology": "Latin stapes 'stirrup'",
+   "function": "Smallest skeletal muscle; holds the stapes still in loud noise. Supplied by the facial nerve, so facial palsy can make sounds too loud.",
+   "images": []
+  },
+  {
+   "id": "tensor_tympani",
+   "name": "Tensor tympani",
+   "parent": "middle_ear_muscles",
+   "etymology": "Latin tendere 'to stretch' + tympanum 'drum'",
+   "function": "Pulls the malleus inwards and tightens the eardrum, dampening the sound of one's own chewing; supplied by V3.",
+   "images": []
+  },
+  {
+   "id": "back_muscles",
+   "name": "Deep muscles of the back",
+   "parent": "trunk_muscles",
+   "etymology": "Old English baec 'back'",
+   "function": "The body's own back muscles from pelvis to skull; they straighten, turn and steady the spine and are supplied by dorsal rami.",
+   "images": [],
+   "synonyms": [
+    "intrinsic back muscles",
+    "autochthonous back muscles"
+   ]
+  },
+  {
+   "id": "splenius",
+   "name": "Splenius muscles",
+   "parent": "back_muscles",
+   "etymology": "Greek splenion 'bandage'",
+   "function": "Wrap the back of the neck; both sides straighten the head, one side turns the face to its own side.",
+   "images": []
+  },
+  {
+   "id": "erector_spinae",
+   "name": "Erector spinae",
+   "parent": "back_muscles",
+   "etymology": "Latin erigere 'to set up' + spina 'thorn, spine'",
+   "function": "Three long columns beside the spine that straighten it and pay out slowly when we bend forwards.",
+   "images": []
+  },
+  {
+   "id": "iliocostalis",
+   "name": "Iliocostalis",
+   "parent": "erector_spinae",
+   "etymology": "Latin ilium 'flank' + costa 'rib'",
+   "function": "Outer column from the pelvis to the ribs and neck; straightens the trunk and bends it sideways.",
+   "images": []
+  },
+  {
+   "id": "longissimus",
+   "name": "Longissimus",
+   "parent": "erector_spinae",
+   "etymology": "Latin longissimus 'longest'",
+   "function": "Middle and longest column, reaching from the sacrum to the mastoid process; straightens spine and head.",
+   "images": []
+  },
+  {
+   "id": "spinalis",
+   "name": "Spinalis",
+   "parent": "erector_spinae",
+   "etymology": "Latin spina 'thorn, spine'",
+   "function": "Inner, thinnest column between the spinous processes; straightens the spine.",
+   "images": []
+  },
+  {
+   "id": "transversospinales",
+   "name": "Transversospinales",
+   "parent": "back_muscles",
+   "etymology": "Latin transversus 'across' + spina 'thorn, spine'",
+   "function": "Deep group running from transverse up to spinous processes; turns the spine to the opposite side and steadies single segments.",
+   "images": []
+  },
+  {
+   "id": "semispinalis",
+   "name": "Semispinalis",
+   "parent": "transversospinales",
+   "etymology": "Latin semi 'half' + spina 'thorn, spine'",
+   "function": "Runs over about five vertebrae in chest and neck; its strong head part holds the head up.",
+   "images": []
+  },
+  {
+   "id": "multifidus",
+   "name": "Multifidus",
+   "parent": "transversospinales",
+   "etymology": "Latin multifidus 'split into many parts'",
+   "function": "Short bundles over two to four vertebrae, thickest in the lower back; key stabiliser that shrinks in chronic back pain.",
+   "images": []
+  },
+  {
+   "id": "rotatores",
+   "name": "Rotatores",
+   "parent": "transversospinales",
+   "etymology": "Latin rotare 'to turn'",
+   "function": "Very short muscles between neighbouring vertebrae, best developed in the chest; act mainly as position sensors.",
+   "images": []
+  },
+  {
+   "id": "suboccipital_muscles",
+   "name": "Suboccipital muscles",
+   "parent": "back_muscles",
+   "etymology": "Latin sub 'under' + occiput 'back of the head'",
+   "function": "Four small pairs between atlas, axis and skull; fine-tune head position and are often tense in headache.",
+   "images": []
+  },
+  {
+   "id": "quadratus_lumborum",
+   "name": "Quadratus lumborum",
+   "parent": "back_muscles",
+   "etymology": "Latin quadratus 'four-sided' + lumbus 'loin'",
+   "function": "Between the iliac crest, the lumbar spine and the twelfth rib; bends the trunk sideways, hitches the hip and holds the last rib down in breathing in.",
+   "images": []
+  },
+  {
+   "id": "breathing_muscles",
+   "name": "Muscles of breathing and the chest wall",
+   "parent": "trunk_muscles",
+   "etymology": "Old English braeth 'breath'",
+   "function": "Change the volume of the chest; the diaphragm does most of the work at rest, the others help in effort.",
+   "images": []
+  },
+  {
+   "id": "diaphragm",
+   "name": "Diaphragm",
+   "parent": "breathing_muscles",
+   "etymology": "Greek diaphragma 'partition'",
+   "function": "Dome between chest and abdomen; flattens when it contracts, draws air in and helps venous return. Main muscle of breathing, supplied by the phrenic nerve (C3-C5).",
+   "images": [],
+   "synonyms": [
+    "midriff"
+   ]
+  },
+  {
+   "id": "central_tendon",
+   "name": "Central tendon of the diaphragm",
+   "parent": "diaphragm",
+   "etymology": "Greek kentron 'centre' + Latin tendere 'to stretch'",
+   "function": "Strong flat tendon in the middle of the dome, fused with the pericardium; muscle fibres pull it down from all sides.",
+   "images": []
+  },
+  {
+   "id": "diaphragm_crura",
+   "name": "Crura of the diaphragm",
+   "parent": "diaphragm",
+   "etymology": "Latin crus 'leg'",
+   "function": "Two tendinous legs from the lumbar vertebrae; the right one loops around the oesophagus and helps to prevent reflux.",
+   "images": []
+  },
+  {
+   "id": "caval_opening",
+   "name": "Caval opening",
+   "parent": "diaphragm",
+   "etymology": "Latin cavus 'hollow'",
+   "function": "Gap at the level of T8 in the tendon for the inferior vena cava; widens in breathing in.",
+   "images": []
+  },
+  {
+   "id": "oesophageal_hiatus",
+   "name": "Oesophageal hiatus",
+   "parent": "diaphragm",
+   "etymology": "Greek oisophagos 'gullet' + Latin hiatus 'gap'",
+   "function": "Opening at T10 for the oesophagus and vagus nerves; the usual place of a hiatus hernia.",
+   "images": []
+  },
+  {
+   "id": "aortic_hiatus",
+   "name": "Aortic hiatus",
+   "parent": "diaphragm",
+   "etymology": "Greek aorte 'that which is hung' + Latin hiatus 'gap'",
+   "function": "Passage behind the crura at T12 for the aorta and the thoracic duct.",
+   "images": []
+  },
+  {
+   "id": "external_intercostals",
+   "name": "External intercostals",
+   "parent": "breathing_muscles",
+   "etymology": "Latin inter 'between' + costa 'rib'",
+   "function": "Outer layer between the ribs, running down and forwards; lift the ribs in breathing in.",
+   "images": []
+  },
+  {
+   "id": "internal_intercostals",
+   "name": "Internal intercostals",
+   "parent": "breathing_muscles",
+   "etymology": "Latin inter 'between' + costa 'rib'",
+   "function": "Middle layer between the ribs, running down and backwards; lower the ribs in forced breathing out.",
+   "images": []
+  },
+  {
+   "id": "innermost_intercostals",
+   "name": "Innermost intercostals",
+   "parent": "breathing_muscles",
+   "etymology": "Latin inter 'between' + costa 'rib'",
+   "function": "Deepest layer between the ribs; the intercostal vessels and nerve run between it and the middle layer.",
+   "images": []
+  },
+  {
+   "id": "transversus_thoracis",
+   "name": "Transversus thoracis",
+   "parent": "breathing_muscles",
+   "etymology": "Latin transversus 'across' + Greek thorax 'chest'",
+   "function": "Fans out behind the sternum to the costal cartilages and pulls them down in breathing out.",
+   "images": []
+  },
+  {
+   "id": "levatores_costarum",
+   "name": "Levatores costarum",
+   "parent": "breathing_muscles",
+   "etymology": "Latin levare 'to raise' + costa 'rib'",
+   "function": "Twelve small pairs from the transverse processes to the rib below; help to lift the ribs.",
+   "images": []
+  },
+  {
+   "id": "serratus_posterior",
+   "name": "Serratus posterior muscles",
+   "parent": "breathing_muscles",
+   "etymology": "Latin serra 'saw' + posterior 'behind'",
+   "function": "Two thin saw-edged sheets on the back of the chest; move the upper ribs up and the lower ribs down, giving slight help in breathing.",
+   "images": []
+  },
+  {
+   "id": "abdominal_muscles",
+   "name": "Muscles of the abdominal wall",
+   "parent": "trunk_muscles",
+   "etymology": "Latin abdomen 'belly'",
+   "function": "Flat and straight muscles that hold the organs in place, bend and turn the trunk and press for coughing, birth and emptying the bowel.",
+   "images": [],
+   "synonyms": [
+    "belly muscles"
+   ]
+  },
+  {
+   "id": "rectus_abdominis",
+   "name": "Rectus abdominis",
+   "parent": "abdominal_muscles",
+   "etymology": "Latin rectus 'straight' + abdomen 'belly'",
+   "function": "Paired band from the pubis to the lower ribs, divided by tendinous strips (the 'six-pack'); bends the trunk forwards and tilts the pelvis back.",
+   "images": [],
+   "synonyms": [
+    "six-pack",
+    "abs"
+   ]
+  },
+  {
+   "id": "external_oblique",
+   "name": "External oblique",
+   "parent": "abdominal_muscles",
+   "etymology": "Latin externus 'outer' + obliquus 'slanting'",
+   "function": "Outermost flat muscle, running like hands in pockets; turns the trunk to the opposite side. Its lower edge is the inguinal ligament.",
+   "images": []
+  },
+  {
+   "id": "internal_oblique",
+   "name": "Internal oblique",
+   "parent": "abdominal_muscles",
+   "etymology": "Latin internus 'inner' + obliquus 'slanting'",
+   "function": "Middle flat layer, running at right angles to the outer one; turns the trunk to its own side.",
+   "images": []
+  },
+  {
+   "id": "transversus_abdominis",
+   "name": "Transversus abdominis",
+   "parent": "abdominal_muscles",
+   "etymology": "Latin transversus 'across' + abdomen 'belly'",
+   "function": "Deepest flat layer with horizontal fibres; pulls the belly in like a corset and steadies the lower back.",
+   "images": []
+  },
+  {
+   "id": "pyramidalis",
+   "name": "Pyramidalis",
+   "parent": "abdominal_muscles",
+   "etymology": "Greek pyramis 'pyramid'",
+   "function": "Small triangle above the pubis that tenses the linea alba; missing in about one person in five.",
+   "images": []
+  },
+  {
+   "id": "cremaster",
+   "name": "Cremaster",
+   "parent": "abdominal_muscles",
+   "etymology": "Greek kremaster 'suspender'",
+   "function": "Loops of the middle abdominal layer around the spermatic cord; lift the testis for temperature control. Supplied by the genitofemoral nerve.",
+   "images": []
+  },
+  {
+   "id": "linea_alba",
+   "name": "Linea alba",
+   "parent": "abdominal_muscles",
+   "etymology": "Latin linea 'line' + albus 'white'",
+   "function": "White seam in the midline from the xiphoid process to the pubis where the flat tendons of both sides meet; a bloodless line for surgical cuts.",
+   "images": []
+  },
+  {
+   "id": "rectus_sheath",
+   "name": "Rectus sheath",
+   "parent": "abdominal_muscles",
+   "etymology": "Latin rectus 'straight' + Old English sceath 'cover'",
+   "function": "Sleeve around the straight abdominal muscle formed by the flat tendons of the three lateral muscles; the back wall is missing in the lower quarter.",
+   "images": []
+  },
+  {
+   "id": "inguinal_ligament",
+   "name": "Inguinal ligament",
+   "parent": "abdominal_muscles",
+   "etymology": "Latin inguen 'groin' + ligare 'to bind'",
+   "function": "Band from the anterior superior iliac spine to the pubic tubercle; the femoral nerve and vessels pass beneath it.",
+   "images": [],
+   "synonyms": [
+    "Poupart's ligament"
+   ]
+  },
+  {
+   "id": "inguinal_canal",
+   "name": "Inguinal canal",
+   "parent": "abdominal_muscles",
+   "etymology": "Latin inguen 'groin' + canalis 'channel'",
+   "function": "Slanting passage through the lower abdominal wall for the spermatic cord or the round ligament; weak spot for hernias.",
+   "images": []
+  },
+  {
+   "id": "pelvic_floor_muscles",
+   "name": "Muscles of the pelvic floor and perineum",
+   "parent": "trunk_muscles",
+   "etymology": "Latin pelvis 'basin'",
+   "function": "Muscular hammock that closes the pelvis below, carries the organs and controls urine and stool.",
+   "images": []
+  },
+  {
+   "id": "levator_ani",
+   "name": "Levator ani",
+   "parent": "pelvic_floor_muscles",
+   "etymology": "Latin levare 'to raise' + anus 'ring'",
+   "function": "Main part of the pelvic floor; lifts and supports the pelvic organs, and weakens after births.",
+   "images": []
+  },
+  {
+   "id": "puborectalis",
+   "name": "Puborectalis",
+   "parent": "levator_ani",
+   "etymology": "Latin pubes 'adult, groin' + rectus 'straight'",
+   "function": "Sling around the rectum that keeps its bend and so holds back stool; relaxes for emptying.",
+   "images": []
+  },
+  {
+   "id": "pubococcygeus",
+   "name": "Pubococcygeus",
+   "parent": "levator_ani",
+   "etymology": "Latin pubes 'adult, groin' + Greek kokkyx 'cuckoo'",
+   "function": "Front part running from the pubis to the coccyx beside urethra and vagina; trained by pelvic floor exercises.",
+   "images": []
+  },
+  {
+   "id": "iliococcygeus",
+   "name": "Iliococcygeus",
+   "parent": "levator_ani",
+   "etymology": "Latin ilium 'flank' + Greek kokkyx 'cuckoo'",
+   "function": "Thin back part from the side wall of the pelvis to the coccyx; lifts the floor.",
+   "images": []
+  },
+  {
+   "id": "coccygeus",
+   "name": "Coccygeus",
+   "parent": "pelvic_floor_muscles",
+   "etymology": "Greek kokkyx 'cuckoo'",
+   "function": "From the ischial spine to sacrum and coccyx; closes the back of the pelvic floor.",
+   "images": []
+  },
+  {
+   "id": "external_anal_sphincter",
+   "name": "External anal sphincter",
+   "parent": "pelvic_floor_muscles",
+   "etymology": "Latin externus 'outer' + Greek sphinkter 'that which binds tight'",
+   "function": "Ring of voluntary muscle around the anus that holds back stool on purpose; supplied by the pudendal nerve.",
+   "images": []
+  },
+  {
+   "id": "external_urethral_sphincter",
+   "name": "External urethral sphincter",
+   "parent": "pelvic_floor_muscles",
+   "etymology": "Latin externus 'outer' + Greek ourethra 'urethra'",
+   "function": "Voluntary ring around the urethra that holds back urine; supplied by the pudendal nerve.",
+   "images": []
+  },
+  {
+   "id": "bulbospongiosus",
+   "name": "Bulbospongiosus",
+   "parent": "pelvic_floor_muscles",
+   "etymology": "Latin bulbus 'onion' + spongia 'sponge'",
+   "function": "Empties the last urine and ejects semen in men, narrows the vaginal opening in women; supports erection.",
+   "images": []
+  },
+  {
+   "id": "ischiocavernosus",
+   "name": "Ischiocavernosus",
+   "parent": "pelvic_floor_muscles",
+   "etymology": "Greek ischion 'hip joint' + Latin caverna 'cavity'",
+   "function": "Covers the root of the penis or clitoris and helps to keep the erection by compressing the outflow of blood.",
+   "images": []
+  },
+  {
+   "id": "shoulder_girdle_muscles",
+   "name": "Muscles that move the shoulder girdle",
+   "parent": "upper_limb_muscles",
+   "etymology": "Old English sculdor 'shoulder' + gyrdel 'belt'",
+   "function": "Tie the scapula and clavicle to the trunk and turn the socket in the right direction, so the arm can reach overhead.",
+   "images": []
+  },
+  {
+   "id": "trapezius",
+   "name": "Trapezius",
+   "parent": "shoulder_girdle_muscles",
+   "etymology": "Greek trapeza 'table', from its shape",
+   "function": "Large kite-shaped sheet from skull and spine to the scapular spine and clavicle; shrugs, pulls back and turns the scapula. Supplied by the accessory nerve (XI).",
+   "images": [],
+   "synonyms": [
+    "traps"
+   ]
+  },
+  {
+   "id": "levator_scapulae",
+   "name": "Levator scapulae",
+   "parent": "shoulder_girdle_muscles",
+   "etymology": "Latin levare 'to raise' + scapula 'shoulder blade'",
+   "function": "From the upper neck vertebrae to the upper scapular angle; lifts the shoulder blade and is often tense in neck pain.",
+   "images": []
+  },
+  {
+   "id": "rhomboids",
+   "name": "Rhomboid major and minor",
+   "parent": "shoulder_girdle_muscles",
+   "etymology": "Greek rhombos 'lozenge' + eidos 'form'",
+   "function": "From the upper thoracic spine to the medial border of the scapula; pull the shoulder blades back together.",
+   "images": []
+  },
+  {
+   "id": "serratus_anterior",
+   "name": "Serratus anterior",
+   "parent": "shoulder_girdle_muscles",
+   "etymology": "Latin serra 'saw' + anterior 'before'",
+   "function": "From the upper eight or nine ribs to the medial border of the scapula; pulls it forwards in punching and turns it for raising the arm overhead. Its loss gives a winged scapula.",
+   "images": [],
+   "synonyms": [
+    "boxer's muscle"
+   ]
+  },
+  {
+   "id": "pectoralis_minor",
+   "name": "Pectoralis minor",
+   "parent": "shoulder_girdle_muscles",
+   "etymology": "Latin pectus 'chest' + minor 'smaller'",
+   "function": "From ribs 3 to 5 to the coracoid process; pulls the shoulder forwards and down and can help to lift the ribs.",
+   "images": [],
+   "synonyms": [
+    "lesser pectoral"
+   ]
+  },
+  {
+   "id": "subclavius",
+   "name": "Subclavius",
+   "parent": "shoulder_girdle_muscles",
+   "etymology": "Latin sub 'under' + clavis 'key'",
+   "function": "Small muscle between the first rib and the clavicle; steadies the clavicle and cushions the vessels beneath it when it breaks.",
+   "images": []
+  },
+  {
+   "id": "shoulder_joint_muscles",
+   "name": "Muscles that move the shoulder joint",
+   "parent": "upper_limb_muscles",
+   "etymology": "Old English sculdor 'shoulder'",
+   "function": "Move the humerus in the shallow socket and at the same time hold its head in place.",
+   "images": []
+  },
+  {
+   "id": "deltoid",
+   "name": "Deltoid",
+   "parent": "shoulder_joint_muscles",
+   "etymology": "Greek delta 'triangle' + eidos 'form'",
+   "function": "Cap of the shoulder from clavicle, acromion and scapular spine to the humerus; main muscle for lifting the arm sideways beyond about 15 degrees. Site for injections.",
+   "images": [],
+   "synonyms": [
+    "delta muscle"
+   ]
+  },
+  {
+   "id": "pectoralis_major",
+   "name": "Pectoralis major",
+   "parent": "shoulder_joint_muscles",
+   "etymology": "Latin pectus 'chest' + major 'greater'",
+   "function": "Large fan from clavicle, sternum and ribs to the crest of the greater tubercle; pulls the arm in, forwards and turns it inwards, as in a push-up or hug.",
+   "images": [],
+   "synonyms": [
+    "greater pectoral"
+   ]
+  },
+  {
+   "id": "latissimus_dorsi",
+   "name": "Latissimus dorsi",
+   "parent": "shoulder_joint_muscles",
+   "etymology": "Latin latissimus 'broadest' + dorsum 'back'",
+   "function": "Broadest muscle, from lower back and pelvis to the front of the humerus; pulls the raised arm down and back, as in climbing and rowing.",
+   "images": [],
+   "synonyms": [
+    "lats",
+    "broad back muscle"
+   ]
+  },
+  {
+   "id": "teres_major",
+   "name": "Teres major",
+   "parent": "shoulder_joint_muscles",
+   "etymology": "Latin teres 'rounded' + major 'greater'",
+   "function": "From the lower scapular angle to the humerus; pulls the arm down and back and turns it inwards, as a helper of the broad back muscle.",
+   "images": []
+  },
+  {
+   "id": "coracobrachialis",
+   "name": "Coracobrachialis",
+   "parent": "shoulder_joint_muscles",
+   "etymology": "Greek korax 'crow' + brachion 'arm'",
+   "function": "Slender muscle from the coracoid process to the middle of the humerus; lifts the arm forwards and pulls it in. The musculocutaneous nerve pierces it.",
+   "images": []
+  },
+  {
+   "id": "rotator_cuff",
+   "name": "Rotator cuff",
+   "parent": "shoulder_joint_muscles",
+   "etymology": "Latin rotare 'to turn' + Middle English cuffe 'glove'",
+   "function": "Four muscles whose flat tendons fuse with the shoulder capsule and press the humeral head into its socket during every arm movement.",
+   "images": [],
+   "synonyms": [
+    "SITS muscles"
+   ]
+  },
+  {
+   "id": "supraspinatus",
+   "name": "Supraspinatus",
+   "parent": "rotator_cuff",
+   "etymology": "Latin supra 'above' + spina 'thorn, spine'",
+   "function": "Passes under the acromion to the greater tubercle; starts lifting the arm sideways. Its tendon is the one of the group that tears most often.",
+   "images": []
+  },
+  {
+   "id": "infraspinatus",
+   "name": "Infraspinatus",
+   "parent": "rotator_cuff",
+   "etymology": "Latin infra 'below' + spina 'thorn, spine'",
+   "function": "From the hollow below the scapular spine to the greater tubercle; the strongest outward rotator of the arm.",
+   "images": []
+  },
+  {
+   "id": "teres_minor",
+   "name": "Teres minor",
+   "parent": "rotator_cuff",
+   "etymology": "Latin teres 'rounded' + minor 'smaller'",
+   "function": "From the lateral border of the scapula to the greater tubercle; turns the arm outwards. Supplied by the axillary nerve.",
+   "images": []
+  },
+  {
+   "id": "subscapularis",
+   "name": "Subscapularis",
+   "parent": "rotator_cuff",
+   "etymology": "Latin sub 'under' + scapula 'shoulder blade'",
+   "function": "From the front of the scapula to the lesser tubercle; the only one of the group that turns the arm inwards.",
+   "images": []
+  },
+  {
+   "id": "arm_flexors",
+   "name": "Anterior compartment of the arm",
+   "parent": "upper_limb_muscles",
+   "etymology": "Latin anterior 'before' + flectere 'to bend'",
+   "function": "Muscles on the front of the humerus that bend the elbow; all supplied by the musculocutaneous nerve.",
+   "images": []
+  },
+  {
+   "id": "biceps_brachii",
+   "name": "Biceps brachii",
+   "parent": "arm_flexors",
+   "etymology": "Latin bi 'two' + caput 'head' + Greek brachion 'arm'",
+   "function": "Two heads from the scapula to the radial tuberosity; bends the elbow and is the strongest supinator when it is bent, as in turning a screwdriver.",
+   "images": [],
+   "synonyms": [
+    "biceps"
+   ]
+  },
+  {
+   "id": "brachialis",
+   "name": "Brachialis",
+   "parent": "arm_flexors",
+   "etymology": "Greek brachion 'arm'",
+   "function": "Lies under the two-headed muscle, from the humerus to the ulna; the strongest elbow flexor in every hand position.",
+   "images": []
+  },
+  {
+   "id": "arm_extensors",
+   "name": "Posterior compartment of the arm",
+   "parent": "upper_limb_muscles",
+   "etymology": "Latin posterior 'behind' + extendere 'to stretch out'",
+   "function": "Muscles on the back of the humerus that straighten the elbow; supplied by the radial nerve.",
+   "images": []
+  },
+  {
+   "id": "triceps_brachii",
+   "name": "Triceps brachii",
+   "parent": "arm_extensors",
+   "etymology": "Latin tri 'three' + caput 'head' + Greek brachion 'arm'",
+   "function": "Three heads from scapula and humerus to the olecranon; straightens the elbow in pushing. Its reflex tests C7.",
+   "images": [],
+   "synonyms": [
+    "triceps"
+   ]
+  },
+  {
+   "id": "anconeus",
+   "name": "Anconeus",
+   "parent": "arm_extensors",
+   "etymology": "Greek ankon 'elbow'",
+   "function": "Small triangle from the lateral epicondyle to the olecranon; helps to straighten and steady the elbow.",
+   "images": []
+  },
+  {
+   "id": "forearm_flexors",
+   "name": "Anterior compartment of the forearm",
+   "parent": "upper_limb_muscles",
+   "etymology": "Latin anterior 'before' + flectere 'to bend'",
+   "function": "Muscles that bend wrist and fingers and turn the palm down, mostly from the medial epicondyle; median nerve with two exceptions from the ulnar nerve.",
+   "images": []
+  },
+  {
+   "id": "superficial_flexors",
+   "name": "Superficial and intermediate forearm flexors",
+   "parent": "forearm_flexors",
+   "etymology": "Latin superficies 'surface'",
+   "function": "Five muscles that share a tendon at the medial epicondyle, the place that hurts in golfer's elbow.",
+   "images": []
+  },
+  {
+   "id": "pronator_teres",
+   "name": "Pronator teres",
+   "parent": "superficial_flexors",
+   "etymology": "Latin pronare 'to bend forward' + teres 'rounded'",
+   "function": "Crosses from the medial epicondyle to the middle of the radius; turns the palm down and helps to bend the elbow.",
+   "images": []
+  },
+  {
+   "id": "flexor_carpi_radialis",
+   "name": "Flexor carpi radialis",
+   "parent": "superficial_flexors",
+   "etymology": "Latin flectere 'to bend' + Greek karpos 'wrist' + Latin radius 'spoke'",
+   "function": "Runs to the base of the second metacarpal; bends the wrist and tilts it to the thumb side. Its tendon guides the finger to the radial pulse.",
+   "images": [],
+   "synonyms": [
+    "FCR"
+   ]
+  },
+  {
+   "id": "palmaris_longus",
+   "name": "Palmaris longus",
+   "parent": "superficial_flexors",
+   "etymology": "Latin palma 'palm' + longus 'long'",
+   "function": "Thin muscle whose tendon ends in the palmar aponeurosis; weak wrist flexor, missing in about one arm in seven and often used as a tendon graft.",
+   "images": []
+  },
+  {
+   "id": "flexor_carpi_ulnaris",
+   "name": "Flexor carpi ulnaris",
+   "parent": "superficial_flexors",
+   "etymology": "Latin flectere 'to bend' + Greek karpos 'wrist' + Latin ulna 'elbow'",
+   "function": "Runs along the ulna to the pisiform; bends the wrist and tilts it to the little-finger side. Supplied by the ulnar nerve.",
+   "images": [],
+   "synonyms": [
+    "FCU"
+   ]
+  },
+  {
+   "id": "flexor_digitorum_superficialis",
+   "name": "Flexor digitorum superficialis",
+   "parent": "superficial_flexors",
+   "etymology": "Latin flectere 'to bend' + digitus 'finger' + superficies 'surface'",
+   "function": "Four split tendons to the middle phalanges; bends the middle finger joints.",
+   "images": [],
+   "synonyms": [
+    "FDS"
+   ]
+  },
+  {
+   "id": "deep_flexors",
+   "name": "Deep forearm flexors",
+   "parent": "forearm_flexors",
+   "etymology": "Old English deop 'deep'",
+   "function": "Three muscles lying directly on the bones and interosseous membrane; bend the finger tips and thumb and turn the palm down.",
+   "images": []
+  },
+  {
+   "id": "flexor_digitorum_profundus",
+   "name": "Flexor digitorum profundus",
+   "parent": "deep_flexors",
+   "etymology": "Latin flectere 'to bend' + digitus 'finger' + profundus 'deep'",
+   "function": "Four tendons to the distal phalanges; the only muscle that bends the finger tips. Median nerve for index and middle, ulnar nerve for ring and little finger.",
+   "images": [],
+   "synonyms": [
+    "FDP"
+   ]
+  },
+  {
+   "id": "flexor_pollicis_longus",
+   "name": "Flexor pollicis longus",
+   "parent": "deep_flexors",
+   "etymology": "Latin flectere 'to bend' + pollex 'thumb' + longus 'long'",
+   "function": "From the radius to the last thumb bone; bends the tip of the thumb, needed for the 'OK' sign.",
+   "images": [],
+   "synonyms": [
+    "FPL"
+   ]
+  },
+  {
+   "id": "pronator_quadratus",
+   "name": "Pronator quadratus",
+   "parent": "deep_flexors",
+   "etymology": "Latin pronare 'to bend forward' + quadratus 'four-sided'",
+   "function": "Square muscle between ulna and radius just above the wrist; starts turning the palm down and holds the two bones together.",
+   "images": []
+  },
+  {
+   "id": "forearm_extensors",
+   "name": "Posterior compartment of the forearm",
+   "parent": "upper_limb_muscles",
+   "etymology": "Latin posterior 'behind' + extendere 'to stretch out'",
+   "function": "Muscles that straighten wrist and fingers and turn the palm up; all supplied by the radial nerve and its deep branch.",
+   "images": []
+  },
+  {
+   "id": "superficial_extensors",
+   "name": "Superficial forearm extensors",
+   "parent": "forearm_extensors",
+   "etymology": "Latin superficies 'surface' + extendere 'to stretch out'",
+   "function": "Start mostly at the lateral epicondyle, the place that hurts in tennis elbow; steady the wrist in every firm grip.",
+   "images": []
+  },
+  {
+   "id": "brachioradialis",
+   "name": "Brachioradialis",
+   "parent": "superficial_extensors",
+   "etymology": "Greek brachion 'arm' + Latin radius 'spoke'",
+   "function": "From the humerus to the styloid process of the radius; bends the elbow best with the thumb up, although the radial nerve supplies it.",
+   "images": []
+  },
+  {
+   "id": "extensor_carpi_radialis_longus",
+   "name": "Extensor carpi radialis longus",
+   "parent": "superficial_extensors",
+   "etymology": "Latin extendere 'to stretch out' + Greek karpos 'wrist' + Latin radius 'spoke'",
+   "function": "Runs to the base of the second metacarpal; lifts the wrist and tilts it to the thumb side, as in making a fist.",
+   "images": [],
+   "synonyms": [
+    "ECRL"
+   ]
+  },
+  {
+   "id": "extensor_carpi_radialis_brevis",
+   "name": "Extensor carpi radialis brevis",
+   "parent": "superficial_extensors",
+   "etymology": "Latin extendere 'to stretch out' + brevis 'short'",
+   "function": "Runs to the base of the third metacarpal; lifts the wrist. Its origin is the usual source of pain in tennis elbow.",
+   "images": [],
+   "synonyms": [
+    "ECRB"
+   ]
+  },
+  {
+   "id": "extensor_digitorum",
+   "name": "Extensor digitorum",
+   "parent": "superficial_extensors",
+   "etymology": "Latin extendere 'to stretch out' + digitus 'finger'",
+   "function": "Four tendons on the back of the hand to the fingers; straightens the knuckle joints and the wrist.",
+   "images": []
+  },
+  {
+   "id": "extensor_digiti_minimi",
+   "name": "Extensor digiti minimi",
+   "parent": "superficial_extensors",
+   "etymology": "Latin extendere 'to stretch out' + digitus minimus 'smallest finger'",
+   "function": "Slender muscle with its own tendon to the little finger, which it can straighten alone.",
+   "images": []
+  },
+  {
+   "id": "extensor_carpi_ulnaris",
+   "name": "Extensor carpi ulnaris",
+   "parent": "superficial_extensors",
+   "etymology": "Latin extendere 'to stretch out' + Greek karpos 'wrist' + Latin ulna 'elbow'",
+   "function": "Runs to the base of the fifth metacarpal; lifts the wrist and tilts it to the little-finger side.",
+   "images": [],
+   "synonyms": [
+    "ECU"
+   ]
+  },
+  {
+   "id": "deep_extensors",
+   "name": "Deep forearm extensors",
+   "parent": "forearm_extensors",
+   "etymology": "Old English deop 'deep' + Latin extendere 'to stretch out'",
+   "function": "Five muscles on the back of the bones, for the thumb, the index finger and turning the palm up; supplied by the deep branch of the radial nerve.",
+   "images": []
+  },
+  {
+   "id": "supinator",
+   "name": "Supinator",
+   "parent": "deep_extensors",
+   "etymology": "Latin supinare 'to lay on the back'",
+   "function": "Wraps around the upper radius and turns the palm up; the deep radial nerve runs through it and can be trapped there.",
+   "images": []
+  },
+  {
+   "id": "abductor_pollicis_longus",
+   "name": "Abductor pollicis longus",
+   "parent": "deep_extensors",
+   "etymology": "Latin abducere 'to lead away' + pollex 'thumb'",
+   "function": "Runs to the first metacarpal; spreads the thumb and forms the front edge of the snuffbox. Its sheath is inflamed in De Quervain disease.",
+   "images": [],
+   "synonyms": [
+    "APL"
+   ]
+  },
+  {
+   "id": "extensor_pollicis_brevis",
+   "name": "Extensor pollicis brevis",
+   "parent": "deep_extensors",
+   "etymology": "Latin extendere 'to stretch out' + pollex 'thumb' + brevis 'short'",
+   "function": "Ends at the first thumb phalanx and straightens the knuckle joint of the thumb.",
+   "images": [],
+   "synonyms": [
+    "EPB"
+   ]
+  },
+  {
+   "id": "extensor_pollicis_longus",
+   "name": "Extensor pollicis longus",
+   "parent": "deep_extensors",
+   "etymology": "Latin extendere 'to stretch out' + pollex 'thumb' + longus 'long'",
+   "function": "Hooks around a bump on the radius to the last thumb bone; straightens the tip of the thumb and forms the back edge of the snuffbox.",
+   "images": [],
+   "synonyms": [
+    "EPL"
+   ]
+  },
+  {
+   "id": "extensor_indicis",
+   "name": "Extensor indicis",
+   "parent": "deep_extensors",
+   "etymology": "Latin extendere 'to stretch out' + index 'pointer'",
+   "function": "Extra muscle for the index finger that allows pointing while the other fingers are bent.",
+   "images": []
+  },
+  {
+   "id": "hand_muscles",
+   "name": "Intrinsic muscles of the hand",
+   "parent": "upper_limb_muscles",
+   "etymology": "Latin intrinsecus 'inwardly' + Old English hand 'hand'",
+   "function": "Small muscles that start and end in the hand and give fine control; mostly supplied by the ulnar nerve, the thumb ball mainly by the median nerve.",
+   "images": []
+  },
+  {
+   "id": "thenar_muscles",
+   "name": "Thenar muscles",
+   "parent": "hand_muscles",
+   "etymology": "Greek thenar 'palm of the hand'",
+   "function": "The ball of the thumb; positions the thumb against the fingers and wastes away in long-standing carpal tunnel syndrome.",
+   "images": [],
+   "synonyms": [
+    "ball of the thumb"
+   ]
+  },
+  {
+   "id": "abductor_pollicis_brevis",
+   "name": "Abductor pollicis brevis",
+   "parent": "thenar_muscles",
+   "etymology": "Latin abducere 'to lead away' + pollex 'thumb' + brevis 'short'",
+   "function": "Lifts the thumb away from the palm at a right angle; the best test muscle for the median nerve in the hand.",
+   "images": [],
+   "synonyms": [
+    "APB"
+   ]
+  },
+  {
+   "id": "flexor_pollicis_brevis",
+   "name": "Flexor pollicis brevis",
+   "parent": "thenar_muscles",
+   "etymology": "Latin flectere 'to bend' + pollex 'thumb' + brevis 'short'",
+   "function": "Bends the knuckle joint of the thumb; its deep head is mostly supplied by the ulnar nerve.",
+   "images": []
+  },
+  {
+   "id": "opponens_pollicis",
+   "name": "Opponens pollicis",
+   "parent": "thenar_muscles",
+   "etymology": "Latin opponere 'to set against' + pollex 'thumb'",
+   "function": "Turns the first metacarpal so that the thumb can meet the finger tips.",
+   "images": []
+  },
+  {
+   "id": "adductor_pollicis",
+   "name": "Adductor pollicis",
+   "parent": "hand_muscles",
+   "etymology": "Latin adducere 'to bring to' + pollex 'thumb'",
+   "function": "Pulls the thumb against the palm for a key grip; when its ulnar nerve fails, the thumb tip bends instead (Froment sign).",
+   "images": []
+  },
+  {
+   "id": "hypothenar_muscles",
+   "name": "Hypothenar muscles",
+   "parent": "hand_muscles",
+   "etymology": "Greek hypo 'under' + thenar 'palm of the hand'",
+   "function": "The ball of the little finger; supplied by the ulnar nerve.",
+   "images": [],
+   "synonyms": [
+    "ball of the little finger"
+   ]
+  },
+  {
+   "id": "abductor_digiti_minimi_hand",
+   "name": "Abductor digiti minimi of the hand",
+   "parent": "hypothenar_muscles",
+   "etymology": "Latin abducere 'to lead away' + digitus minimus 'smallest finger'",
+   "function": "Runs from the pisiform to the little finger and spreads it away from the ring finger.",
+   "images": []
+  },
+  {
+   "id": "flexor_digiti_minimi_hand",
+   "name": "Flexor digiti minimi brevis of the hand",
+   "parent": "hypothenar_muscles",
+   "etymology": "Latin flectere 'to bend' + digitus minimus 'smallest finger'",
+   "function": "Bends the knuckle joint of the little finger.",
+   "images": []
+  },
+  {
+   "id": "opponens_digiti_minimi",
+   "name": "Opponens digiti minimi",
+   "parent": "hypothenar_muscles",
+   "etymology": "Latin opponere 'to set against' + digitus minimus 'smallest finger'",
+   "function": "Turns the fifth metacarpal towards the thumb and cups the palm.",
+   "images": []
+  },
+  {
+   "id": "palmaris_brevis",
+   "name": "Palmaris brevis",
+   "parent": "hypothenar_muscles",
+   "etymology": "Latin palma 'palm' + brevis 'short'",
+   "function": "Tiny skin muscle at the heel of the hand that wrinkles the skin and improves the grip.",
+   "images": []
+  },
+  {
+   "id": "lumbricals_hand",
+   "name": "Lumbricals of the hand",
+   "parent": "hand_muscles",
+   "etymology": "Latin lumbricus 'earthworm'",
+   "function": "Four worm-like muscles that start on the deep flexor tendons; bend the knuckles while straightening the finger joints. Median nerve for the first two, ulnar for the others.",
+   "images": []
+  },
+  {
+   "id": "dorsal_interossei_hand",
+   "name": "Dorsal interossei of the hand",
+   "parent": "hand_muscles",
+   "etymology": "Latin dorsum 'back' + inter 'between' + os 'bone'",
+   "function": "Four muscles between the metacarpals that spread the fingers away from the middle finger.",
+   "images": []
+  },
+  {
+   "id": "palmar_interossei",
+   "name": "Palmar interossei",
+   "parent": "hand_muscles",
+   "etymology": "Latin palma 'palm' + inter 'between' + os 'bone'",
+   "function": "Muscles on the palm side of the metacarpals that close the fingers towards the middle finger.",
+   "images": []
+  },
+  {
+   "id": "upper_limb_spaces",
+   "name": "Tendon and nerve passages of the upper limb",
+   "parent": "upper_limb_muscles",
+   "etymology": "Latin passus 'step'",
+   "function": "Narrow places where tendons, nerves and vessels run close together and can be squeezed.",
+   "images": []
+  },
+  {
+   "id": "carpal_tunnel",
+   "name": "Carpal tunnel",
+   "parent": "upper_limb_spaces",
+   "etymology": "Greek karpos 'wrist' + Old French tonel 'tube'",
+   "function": "Channel under the flexor retinaculum with nine flexor tendons and the median nerve; swelling presses on the nerve.",
+   "images": []
+  },
+  {
+   "id": "flexor_retinaculum_hand",
+   "name": "Flexor retinaculum of the hand",
+   "parent": "upper_limb_spaces",
+   "etymology": "Latin flectere 'to bend' + retinaculum 'halter, tether'",
+   "function": "Strong band across the carpal bones that turns their arch into a tunnel and keeps the tendons in place.",
+   "images": [],
+   "synonyms": [
+    "transverse carpal ligament"
+   ]
+  },
+  {
+   "id": "extensor_retinaculum_hand",
+   "name": "Extensor retinaculum of the hand",
+   "parent": "upper_limb_spaces",
+   "etymology": "Latin extendere 'to stretch out' + retinaculum 'halter, tether'",
+   "function": "Band on the back of the wrist that holds the tendons in six compartments.",
+   "images": []
+  },
+  {
+   "id": "cubital_fossa",
+   "name": "Cubital fossa",
+   "parent": "upper_limb_spaces",
+   "etymology": "Latin cubitum 'elbow' + fossa 'ditch'",
+   "function": "Hollow in front of the elbow between brachioradialis and pronator teres; holds the biceps tendon, brachial artery and median nerve.",
+   "images": [],
+   "synonyms": [
+    "elbow pit"
+   ]
+  },
+  {
+   "id": "anatomical_snuffbox",
+   "name": "Anatomical snuffbox",
+   "parent": "upper_limb_spaces",
+   "etymology": "Named for pinches of snuff once placed there",
+   "function": "Dip at the base of the thumb between its long tendons; the radial artery crosses it and pressure pain here suggests a scaphoid fracture.",
+   "images": [],
+   "synonyms": [
+    "radial fossa",
+    "snuffbox"
+   ]
+  },
+  {
+   "id": "palmar_aponeurosis",
+   "name": "Palmar aponeurosis",
+   "parent": "upper_limb_spaces",
+   "etymology": "Latin palma 'palm' + Greek apo 'away from' + neuron 'sinew'",
+   "function": "Tough fan of tissue under the skin of the palm that protects vessels and nerves; shrinks in Dupuytren disease.",
+   "images": [],
+   "synonyms": [
+    "palmar fascia"
+   ]
+  },
+  {
+   "id": "hip_muscles",
+   "name": "Muscles of the hip and buttock",
+   "parent": "lower_limb_muscles",
+   "etymology": "Old English hype 'hip'",
+   "function": "Move the thigh and keep the pelvis level when we stand on one leg.",
+   "images": []
+  },
+  {
+   "id": "iliopsoas",
+   "name": "Iliopsoas",
+   "parent": "hip_muscles",
+   "etymology": "Latin ilium 'flank' + Greek psoa 'loin muscle'",
+   "function": "Strongest hip flexor; two muscles that share the insertion at the lesser trochanter, lift the thigh and raise the trunk from lying.",
+   "images": []
+  },
+  {
+   "id": "psoas_major",
+   "name": "Psoas major",
+   "parent": "iliopsoas",
+   "etymology": "Greek psoa 'loin muscle' + Latin major 'greater'",
+   "function": "From the lumbar vertebrae through the pelvis to the lesser trochanter; the lumbar plexus lies inside it. Supplied by L1-L3.",
+   "images": []
+  },
+  {
+   "id": "iliacus",
+   "name": "Iliacus",
+   "parent": "iliopsoas",
+   "etymology": "Latin ilium 'flank'",
+   "function": "Fan in the iliac fossa that joins the loin muscle; bends the hip. Supplied by the femoral nerve.",
+   "images": []
+  },
+  {
+   "id": "gluteus_maximus",
+   "name": "Gluteus maximus",
+   "parent": "hip_muscles",
+   "etymology": "Greek gloutos 'buttock' + Latin maximus 'greatest'",
+   "function": "Largest muscle of the body; straightens the hip in standing up, climbing stairs and running.",
+   "images": []
+  },
+  {
+   "id": "gluteus_medius",
+   "name": "Gluteus medius",
+   "parent": "hip_muscles",
+   "etymology": "Greek gloutos 'buttock' + Latin medius 'middle'",
+   "function": "From the ilium to the greater trochanter; spreads the leg and stops the pelvis from dropping in walking.",
+   "images": []
+  },
+  {
+   "id": "gluteus_minimus",
+   "name": "Gluteus minimus",
+   "parent": "hip_muscles",
+   "etymology": "Greek gloutos 'buttock' + Latin minimus 'smallest'",
+   "function": "Deepest of the three buttock muscles; helps to spread the leg, to turn it inwards and to steady the pelvis.",
+   "images": []
+  },
+  {
+   "id": "tensor_fasciae_latae",
+   "name": "Tensor fasciae latae",
+   "parent": "hip_muscles",
+   "etymology": "Latin tendere 'to stretch' + fascia 'band' + latus 'broad'",
+   "function": "From the front of the iliac crest into the iliotibial tract; tightens it and steadies hip and knee.",
+   "images": []
+  },
+  {
+   "id": "deep_hip_rotators",
+   "name": "Deep external rotators of the hip",
+   "parent": "hip_muscles",
+   "etymology": "Latin rotare 'to turn'",
+   "function": "Short muscles behind the hip joint that turn the thigh outwards and press the femoral head into its socket.",
+   "images": []
+  },
+  {
+   "id": "piriformis",
+   "name": "Piriformis",
+   "parent": "deep_hip_rotators",
+   "etymology": "Latin pirum 'pear' + forma 'shape'",
+   "function": "Leaves the pelvis through the greater sciatic foramen; key landmark, since the sciatic nerve usually comes out just below it.",
+   "images": []
+  },
+  {
+   "id": "obturator_internus",
+   "name": "Obturator internus",
+   "parent": "deep_hip_rotators",
+   "etymology": "Latin obturare 'to block' + internus 'inner'",
+   "function": "From the inside of the pelvic wall, bending sharply around the ischium to the greater trochanter; turns the thigh outwards.",
+   "images": []
+  },
+  {
+   "id": "gemelli",
+   "name": "Superior and inferior gemelli",
+   "parent": "deep_hip_rotators",
+   "etymology": "Latin gemellus 'twin'",
+   "function": "Two small companions above and below the tendon that bends around the ischium; turn the thigh outwards.",
+   "images": []
+  },
+  {
+   "id": "quadratus_femoris",
+   "name": "Quadratus femoris",
+   "parent": "deep_hip_rotators",
+   "etymology": "Latin quadratus 'four-sided' + femur 'thigh'",
+   "function": "Flat rectangle from the ischial tuberosity to the femur; strong outward rotator.",
+   "images": []
+  },
+  {
+   "id": "obturator_externus",
+   "name": "Obturator externus",
+   "parent": "deep_hip_rotators",
+   "etymology": "Latin obturare 'to block' + externus 'outer'",
+   "function": "Covers the outside of the obturator membrane; turns the thigh outwards. Supplied by the obturator nerve.",
+   "images": []
+  },
+  {
+   "id": "anterior_thigh",
+   "name": "Anterior compartment of the thigh",
+   "parent": "lower_limb_muscles",
+   "etymology": "Latin anterior 'before' + Old English theoh 'thigh'",
+   "function": "Muscles on the front of the thigh, mainly knee extensors; supplied by the femoral nerve.",
+   "images": []
+  },
+  {
+   "id": "sartorius",
+   "name": "Sartorius",
+   "parent": "anterior_thigh",
+   "etymology": "Latin sartor 'tailor' (cross-legged sitting)",
+   "function": "Longest muscle of the body, a strap from the front of the pelvis to the inner tibia; bends hip and knee and turns the thigh outwards.",
+   "images": [],
+   "synonyms": [
+    "tailor's muscle"
+   ]
+  },
+  {
+   "id": "quadriceps_femoris",
+   "name": "Quadriceps femoris",
+   "parent": "anterior_thigh",
+   "etymology": "Latin quattuor 'four' + caput 'head' + femur 'thigh'",
+   "function": "Four-part muscle that straightens the knee through the patella; vital for standing up and stairs. Its reflex tests L4.",
+   "images": [],
+   "synonyms": [
+    "quadriceps",
+    "quads"
+   ]
+  },
+  {
+   "id": "rectus_femoris",
+   "name": "Rectus femoris",
+   "parent": "quadriceps_femoris",
+   "etymology": "Latin rectus 'straight' + femur 'thigh'",
+   "function": "The only part that crosses two joints: from the pelvis over hip and knee, so it also lifts the thigh, as in kicking.",
+   "images": []
+  },
+  {
+   "id": "vastus_lateralis",
+   "name": "Vastus lateralis",
+   "parent": "quadriceps_femoris",
+   "etymology": "Latin vastus 'huge' + lateralis 'at the side'",
+   "function": "Largest part, on the outer side of the femur; straightens the knee. Common injection site in infants.",
+   "images": []
+  },
+  {
+   "id": "vastus_medialis",
+   "name": "Vastus medialis",
+   "parent": "quadriceps_femoris",
+   "etymology": "Latin vastus 'huge' + medialis 'of the middle'",
+   "function": "Teardrop on the inner side above the knee; its lowest fibres pull the patella inwards and keep it on track.",
+   "images": []
+  },
+  {
+   "id": "vastus_intermedius",
+   "name": "Vastus intermedius",
+   "parent": "quadriceps_femoris",
+   "etymology": "Latin vastus 'huge' + intermedius 'between'",
+   "function": "Deep part on the front of the femoral shaft, hidden beneath the straight one; straightens the knee.",
+   "images": []
+  },
+  {
+   "id": "articularis_genus",
+   "name": "Articularis genus",
+   "parent": "anterior_thigh",
+   "etymology": "Latin articulus 'small joint' + genu 'knee'",
+   "function": "Few fibres above the knee that pull the joint capsule up so that it is not pinched when the leg is straightened.",
+   "images": []
+  },
+  {
+   "id": "medial_thigh",
+   "name": "Medial compartment of the thigh",
+   "parent": "lower_limb_muscles",
+   "etymology": "Latin medialis 'of the middle' + Old English theoh 'thigh'",
+   "function": "The adductors, which pull the thigh inwards and steady the pelvis in walking; supplied mainly by the obturator nerve.",
+   "images": [],
+   "synonyms": [
+    "adductors"
+   ]
+  },
+  {
+   "id": "pectineus",
+   "name": "Pectineus",
+   "parent": "medial_thigh",
+   "etymology": "Latin pecten 'comb'",
+   "function": "Flat, uppermost muscle of the group, from the pubis to the femur; bends the hip and pulls the thigh in. Mostly supplied by the femoral nerve.",
+   "images": []
+  },
+  {
+   "id": "adductor_longus",
+   "name": "Adductor longus",
+   "parent": "medial_thigh",
+   "etymology": "Latin adducere 'to bring to' + longus 'long'",
+   "function": "Triangle from the pubis to the linea aspera; pulls the thigh in and is the muscle most often strained in groin injuries.",
+   "images": []
+  },
+  {
+   "id": "adductor_brevis",
+   "name": "Adductor brevis",
+   "parent": "medial_thigh",
+   "etymology": "Latin adducere 'to bring to' + brevis 'short'",
+   "function": "Short muscle lying between the two branches of the obturator nerve; pulls the thigh in.",
+   "images": []
+  },
+  {
+   "id": "adductor_magnus",
+   "name": "Adductor magnus",
+   "parent": "medial_thigh",
+   "etymology": "Latin adducere 'to bring to' + magnus 'great'",
+   "function": "Largest of the group; its back part works like a hamstring. The femoral vessels pass through a gap in its tendon to the back of the knee.",
+   "images": []
+  },
+  {
+   "id": "gracilis",
+   "name": "Gracilis",
+   "parent": "medial_thigh",
+   "etymology": "Latin gracilis 'slender'",
+   "function": "Thin strap from the pubis to the inner tibia, the only one of the group that crosses the knee; often taken as a graft.",
+   "images": []
+  },
+  {
+   "id": "posterior_thigh",
+   "name": "Posterior compartment of the thigh (hamstrings)",
+   "parent": "lower_limb_muscles",
+   "etymology": "Old English hamm 'back of the knee' + string",
+   "function": "Long muscles from the ischial tuberosity to the leg; bend the knee, straighten the hip and brake the leg in running, when they are often strained.",
+   "images": [],
+   "synonyms": [
+    "hamstrings"
+   ]
+  },
+  {
+   "id": "biceps_femoris",
+   "name": "Biceps femoris",
+   "parent": "posterior_thigh",
+   "etymology": "Latin bi 'two' + caput 'head' + femur 'thigh'",
+   "function": "Outer muscle of the group, to the head of the fibula; bends the knee and turns the leg outwards. Its short head is supplied by the common fibular nerve.",
+   "images": []
+  },
+  {
+   "id": "semitendinosus",
+   "name": "Semitendinosus",
+   "parent": "posterior_thigh",
+   "etymology": "Latin semi 'half' + tendere 'to stretch'",
+   "function": "Inner muscle with a long cord-like tendon to the upper tibia; bends the knee and turns the leg inwards. Used as a graft for the cruciate ligament.",
+   "images": []
+  },
+  {
+   "id": "semimembranosus",
+   "name": "Semimembranosus",
+   "parent": "posterior_thigh",
+   "etymology": "Latin semi 'half' + membrana 'skin'",
+   "function": "Deepest inner muscle with a flat upper tendon, ending at the back of the medial tibial condyle; bends the knee and pulls the medial meniscus back.",
+   "images": []
+  },
+  {
+   "id": "anterior_leg",
+   "name": "Anterior compartment of the leg",
+   "parent": "lower_limb_muscles",
+   "etymology": "Latin anterior 'before' + Old Norse leggr 'leg'",
+   "function": "Muscles beside the shin that lift the foot and toes; supplied by the deep fibular nerve. The usual site of compartment syndrome.",
+   "images": []
+  },
+  {
+   "id": "tibialis_anterior",
+   "name": "Tibialis anterior",
+   "parent": "anterior_leg",
+   "etymology": "Latin tibia 'pipe' + anterior 'before'",
+   "function": "From the tibia to the medial cuneiform and first metatarsal; strongest lifter of the foot, which also turns the sole inwards. Its loss causes foot drop.",
+   "images": []
+  },
+  {
+   "id": "extensor_hallucis_longus",
+   "name": "Extensor hallucis longus",
+   "parent": "anterior_leg",
+   "etymology": "Latin extendere 'to stretch out' + hallux 'big toe'",
+   "function": "Lifts the big toe and helps to lift the foot; the best test muscle for the L5 root.",
+   "images": []
+  },
+  {
+   "id": "extensor_digitorum_longus",
+   "name": "Extensor digitorum longus",
+   "parent": "anterior_leg",
+   "etymology": "Latin extendere 'to stretch out' + digitus 'finger, toe' + longus 'long'",
+   "function": "Four tendons to the lateral toes; lifts the toes and the foot.",
+   "images": []
+  },
+  {
+   "id": "fibularis_tertius",
+   "name": "Fibularis tertius",
+   "parent": "anterior_leg",
+   "etymology": "Latin fibula 'clasp' + tertius 'third'",
+   "function": "Small split-off of the long toe extensor to the fifth metatarsal; helps to lift the outer edge of the foot and is sometimes missing.",
+   "images": [],
+   "synonyms": [
+    "peroneus tertius"
+   ]
+  },
+  {
+   "id": "lateral_leg",
+   "name": "Lateral compartment of the leg",
+   "parent": "lower_limb_muscles",
+   "etymology": "Latin lateralis 'at the side' + Old Norse leggr 'leg'",
+   "function": "Two muscles behind the lateral malleolus that raise the outer edge of the foot and guard against ankle sprains; superficial fibular nerve.",
+   "images": []
+  },
+  {
+   "id": "fibularis_longus",
+   "name": "Fibularis (peroneus) longus",
+   "parent": "lateral_leg",
+   "etymology": "Latin fibula 'clasp' + longus 'long'",
+   "function": "Its tendon crosses under the sole to the first metatarsal; turns the sole outwards and supports the transverse arch.",
+   "images": [],
+   "synonyms": [
+    "peroneus longus"
+   ]
+  },
+  {
+   "id": "fibularis_brevis",
+   "name": "Fibularis (peroneus) brevis",
+   "parent": "lateral_leg",
+   "etymology": "Latin fibula 'clasp' + brevis 'short'",
+   "function": "Ends at the base of the fifth metatarsal, where it can tear off a piece of bone in a sprain; turns the sole outwards.",
+   "images": [],
+   "synonyms": [
+    "peroneus brevis"
+   ]
+  },
+  {
+   "id": "posterior_leg",
+   "name": "Posterior compartment of the leg",
+   "parent": "lower_limb_muscles",
+   "etymology": "Latin posterior 'behind' + Old Norse leggr 'leg'",
+   "function": "The calf muscles; push the foot down for walking and jumping and pump venous blood upwards. Supplied by the tibial nerve.",
+   "images": []
+  },
+  {
+   "id": "triceps_surae",
+   "name": "Triceps surae",
+   "parent": "posterior_leg",
+   "etymology": "Latin tri 'three' + caput 'head' + sura 'calf'",
+   "function": "The bulk of the calf, three heads that share the Achilles tendon; lifts the heel. Its reflex tests S1.",
+   "images": [],
+   "synonyms": [
+    "calf muscle",
+    "calf"
+   ]
+  },
+  {
+   "id": "gastrocnemius",
+   "name": "Gastrocnemius",
+   "parent": "triceps_surae",
+   "etymology": "Greek gaster 'belly' + kneme 'leg'",
+   "function": "Two heads from the femoral condyles that give the calf its shape; fast push-off, and also bends the knee.",
+   "images": []
+  },
+  {
+   "id": "soleus",
+   "name": "Soleus",
+   "parent": "triceps_surae",
+   "etymology": "Latin solea 'sandal, sole (fish)'",
+   "function": "Flat muscle beneath the two-headed one, from tibia and fibula; slow and tireless, it keeps us from falling forwards in standing.",
+   "images": []
+  },
+  {
+   "id": "plantaris",
+   "name": "Plantaris",
+   "parent": "posterior_leg",
+   "etymology": "Latin planta 'sole'",
+   "function": "Tiny belly with a very long thin tendon beside the Achilles tendon; nearly without function and useful as a graft.",
+   "images": []
+  },
+  {
+   "id": "popliteus",
+   "name": "Popliteus",
+   "parent": "posterior_leg",
+   "etymology": "Latin poples 'knee'",
+   "function": "Triangle behind the knee that unlocks the straight knee by turning the femur outwards on the fixed tibia.",
+   "images": []
+  },
+  {
+   "id": "tibialis_posterior",
+   "name": "Tibialis posterior",
+   "parent": "posterior_leg",
+   "etymology": "Latin tibia 'pipe' + posterior 'behind'",
+   "function": "Deepest calf muscle, passing behind the medial malleolus to the navicular; turns the sole inwards and is the main muscular support of the arch.",
+   "images": []
+  },
+  {
+   "id": "flexor_digitorum_longus",
+   "name": "Flexor digitorum longus",
+   "parent": "posterior_leg",
+   "etymology": "Latin flectere 'to bend' + digitus 'finger, toe' + longus 'long'",
+   "function": "From the tibia under the sole to the tips of the four lateral toes, which it bends to grip the ground.",
+   "images": []
+  },
+  {
+   "id": "flexor_hallucis_longus",
+   "name": "Flexor hallucis longus",
+   "parent": "posterior_leg",
+   "etymology": "Latin flectere 'to bend' + hallux 'big toe' + longus 'long'",
+   "function": "From the fibula to the tip of the big toe; gives the last push in walking and supports the medial arch.",
+   "images": []
+  },
+  {
+   "id": "foot_muscles",
+   "name": "Muscles of the foot",
+   "parent": "lower_limb_muscles",
+   "etymology": "Old English fot 'foot'",
+   "function": "Short muscles on the back and sole of the foot; support the arches and steady the toes more than they move them.",
+   "images": []
+  },
+  {
+   "id": "extensor_digitorum_brevis",
+   "name": "Extensor digitorum brevis",
+   "parent": "foot_muscles",
+   "etymology": "Latin extendere 'to stretch out' + digitus 'finger, toe' + brevis 'short'",
+   "function": "Small muscle on the back of the foot that helps to lift the toes; forms the soft bump in front of the lateral malleolus.",
+   "images": []
+  },
+  {
+   "id": "sole_layer_1",
+   "name": "First layer of the sole",
+   "parent": "foot_muscles",
+   "etymology": "Latin solea 'sandal, sole'",
+   "function": "Three muscles directly above the plantar aponeurosis that run from the heel to the toes.",
+   "images": []
+  },
+  {
+   "id": "abductor_hallucis",
+   "name": "Abductor hallucis",
+   "parent": "sole_layer_1",
+   "etymology": "Latin abducere 'to lead away' + hallux 'big toe'",
+   "function": "Along the inner edge of the foot; moves the big toe inwards, away from the others, and supports the medial arch.",
+   "images": []
+  },
+  {
+   "id": "flexor_digitorum_brevis",
+   "name": "Flexor digitorum brevis",
+   "parent": "sole_layer_1",
+   "etymology": "Latin flectere 'to bend' + digitus 'finger, toe' + brevis 'short'",
+   "function": "In the middle of the sole to the middle phalanges of the four lateral toes, which it bends.",
+   "images": []
+  },
+  {
+   "id": "abductor_digiti_minimi_foot",
+   "name": "Abductor digiti minimi of the foot",
+   "parent": "sole_layer_1",
+   "etymology": "Latin abducere 'to lead away' + digitus minimus 'smallest toe'",
+   "function": "Along the outer edge of the foot; spreads the little toe and supports the lateral arch.",
+   "images": []
+  },
+  {
+   "id": "sole_layer_2",
+   "name": "Second layer of the sole",
+   "parent": "foot_muscles",
+   "etymology": "Latin solea 'sandal, sole'",
+   "function": "Helpers of the long toe flexor tendons that cross here.",
+   "images": []
+  },
+  {
+   "id": "quadratus_plantae",
+   "name": "Quadratus plantae",
+   "parent": "sole_layer_2",
+   "etymology": "Latin quadratus 'four-sided' + planta 'sole'",
+   "function": "From the heel bone to the tendon of the long toe flexor; straightens its slanting pull.",
+   "images": [],
+   "synonyms": [
+    "flexor accessorius"
+   ]
+  },
+  {
+   "id": "lumbricals_foot",
+   "name": "Lumbricals of the foot",
+   "parent": "sole_layer_2",
+   "etymology": "Latin lumbricus 'earthworm'",
+   "function": "Four thin muscles on the long flexor tendons; bend the toe base joints and straighten the others.",
+   "images": []
+  },
+  {
+   "id": "sole_layer_3",
+   "name": "Third layer of the sole",
+   "parent": "foot_muscles",
+   "etymology": "Latin solea 'sandal, sole'",
+   "function": "Short muscles for the big and little toe over the metatarsals.",
+   "images": []
+  },
+  {
+   "id": "flexor_hallucis_brevis",
+   "name": "Flexor hallucis brevis",
+   "parent": "sole_layer_3",
+   "etymology": "Latin flectere 'to bend' + hallux 'big toe' + brevis 'short'",
+   "function": "Bends the base joint of the big toe in push-off; its two tendons contain the sesamoid bones.",
+   "images": []
+  },
+  {
+   "id": "adductor_hallucis",
+   "name": "Adductor hallucis",
+   "parent": "sole_layer_3",
+   "etymology": "Latin adducere 'to bring to' + hallux 'big toe'",
+   "function": "A slanting and a transverse head that pull the big toe towards the others and hold the transverse arch; adds to bunions.",
+   "images": []
+  },
+  {
+   "id": "flexor_digiti_minimi_foot",
+   "name": "Flexor digiti minimi brevis of the foot",
+   "parent": "sole_layer_3",
+   "etymology": "Latin flectere 'to bend' + digitus minimus 'smallest toe'",
+   "function": "Bends the base joint of the little toe and helps to support the outer edge of the foot.",
+   "images": []
+  },
+  {
+   "id": "sole_layer_4",
+   "name": "Fourth layer of the sole",
+   "parent": "foot_muscles",
+   "etymology": "Latin solea 'sandal, sole'",
+   "function": "Deepest muscles, lying between the metatarsal bones.",
+   "images": []
+  },
+  {
+   "id": "dorsal_interossei_foot",
+   "name": "Dorsal interossei of the foot",
+   "parent": "sole_layer_4",
+   "etymology": "Latin dorsum 'back' + inter 'between' + os 'bone'",
+   "function": "Four muscles that spread the toes away from the second toe, the axis of the foot.",
+   "images": []
+  },
+  {
+   "id": "plantar_interossei",
+   "name": "Plantar interossei",
+   "parent": "sole_layer_4",
+   "etymology": "Latin planta 'sole' + inter 'between' + os 'bone'",
+   "function": "Three muscles that pull the third to fifth toe towards the second.",
+   "images": []
+  },
+  {
+   "id": "lower_limb_tendons",
+   "name": "Tendons, fasciae and passages of the lower limb",
+   "parent": "lower_limb_muscles",
+   "etymology": "Latin tendere 'to stretch'",
+   "function": "Strong bands and narrow gaps that pass on force or guide vessels and nerves.",
+   "images": []
+  },
+  {
+   "id": "achilles_tendon",
+   "name": "Achilles tendon (calcaneal tendon)",
+   "parent": "lower_limb_tendons",
+   "etymology": "Achilles, Greek hero who was vulnerable only at the heel",
+   "function": "Thickest and strongest tendon, from the calf to the heel bone; stores elastic energy in running and may tear in a sudden push-off.",
+   "images": [],
+   "synonyms": [
+    "calcaneal tendon",
+    "heel cord",
+    "tendo calcaneus"
+   ]
+  },
+  {
+   "id": "patellar_ligament",
+   "name": "Patellar ligament (tendon)",
+   "parent": "lower_limb_tendons",
+   "etymology": "Latin patella 'small dish'",
+   "function": "Continuation of the quadriceps tendon from the kneecap to the tibial tuberosity; tapped in the knee-jerk test.",
+   "images": [],
+   "synonyms": [
+    "patellar tendon"
+   ]
+  },
+  {
+   "id": "iliotibial_tract",
+   "name": "Iliotibial tract",
+   "parent": "lower_limb_tendons",
+   "etymology": "Latin ilium 'flank' + tibia 'pipe' + tractus 'drawing out'",
+   "function": "Thick band of the thigh fascia from the iliac crest to the lateral tibia; braces the leg and can cause runner's knee pain on the outside.",
+   "images": [],
+   "synonyms": [
+    "IT band",
+    "iliotibial band"
+   ]
+  },
+  {
+   "id": "fascia_lata",
+   "name": "Fascia lata",
+   "parent": "lower_limb_tendons",
+   "etymology": "Latin fascia 'band' + latus 'broad'",
+   "function": "Stocking-like deep fascia of the thigh that divides it into compartments and helps the venous pump.",
+   "images": []
+  },
+  {
+   "id": "pes_anserinus",
+   "name": "Pes anserinus",
+   "parent": "lower_limb_tendons",
+   "etymology": "Latin pes 'foot' + anser 'goose'",
+   "function": "Common insertion of sartorius, gracilis and semitendinosus on the inner upper tibia, shaped like a goose foot.",
+   "images": [],
+   "synonyms": [
+    "goose foot"
+   ]
+  },
+  {
+   "id": "plantar_aponeurosis",
+   "name": "Plantar aponeurosis",
+   "parent": "lower_limb_tendons",
+   "etymology": "Latin planta 'sole' + Greek apo 'away from' + neuron 'sinew'",
+   "function": "Strong band under the sole from heel to toes that ties the longitudinal arch; overloading causes heel pain (plantar fasciitis).",
+   "images": [],
+   "synonyms": [
+    "plantar fascia"
+   ]
+  },
+  {
+   "id": "femoral_triangle",
+   "name": "Femoral triangle",
+   "parent": "lower_limb_tendons",
+   "etymology": "Latin femur 'thigh' + triangulus 'three-cornered'",
+   "function": "Area below the inguinal ligament between sartorius and adductor longus; contains, from lateral to medial, the femoral nerve, artery and vein.",
+   "images": []
+  },
+  {
+   "id": "adductor_canal",
+   "name": "Adductor canal",
+   "parent": "lower_limb_tendons",
+   "etymology": "Latin adducere 'to bring to' + canalis 'channel'",
+   "function": "Muscular tunnel in the middle of the thigh that leads the femoral vessels to the back of the knee.",
+   "images": [],
+   "synonyms": [
+    "Hunter's canal"
+   ]
+  },
+  {
+   "id": "popliteal_fossa",
+   "name": "Popliteal fossa",
+   "parent": "lower_limb_tendons",
+   "etymology": "Latin poples 'knee' + fossa 'ditch'",
+   "function": "Diamond-shaped hollow behind the knee with the tibial and common fibular nerves and the popliteal vessels.",
+   "images": [],
+   "synonyms": [
+    "hollow of the knee",
+    "knee pit"
+   ]
+  },
+  {
+   "id": "tarsal_tunnel",
+   "name": "Tarsal tunnel",
+   "parent": "lower_limb_tendons",
+   "etymology": "Greek tarsos 'flat of the foot' + Old French tonel 'tube'",
+   "function": "Passage behind the medial malleolus for the deep calf tendons, the posterior tibial artery and the tibial nerve.",
+   "images": []
+  },
+  {
+   "id": "muscle_attachments",
+   "name": "Attachments of a muscle",
+   "parent": "muscle_organisation",
+   "etymology": "Old French atachier 'to fasten'",
+   "function": "The places and tissues through which the pull of a muscle reaches bone, skin or another muscle.",
+   "images": []
+  },
+  {
+   "id": "origin_attachment",
+   "name": "Origin of a muscle",
+   "parent": "muscle_attachments",
+   "etymology": "Latin origo 'source'",
+   "function": "The attachment that usually stays still, in the limbs mostly the one nearer the trunk.",
+   "images": []
+  },
+  {
+   "id": "insertion_attachment",
+   "name": "Insertion of a muscle",
+   "parent": "muscle_attachments",
+   "etymology": "Latin inserere 'to put in'",
+   "function": "The attachment that usually moves towards the other end, in the limbs mostly the one farther from the trunk.",
+   "images": []
+  },
+  {
+   "id": "tendon",
+   "name": "Tendon",
+   "parent": "muscle_attachments",
+   "etymology": "Latin tendere 'to stretch'",
+   "function": "Tough cord of parallel type I collagen that ties muscle to bone; strong in pull, poorly supplied with blood and slow to heal.",
+   "images": [],
+   "synonyms": [
+    "sinew"
+   ]
+  },
+  {
+   "id": "aponeurosis",
+   "name": "Aponeurosis",
+   "parent": "muscle_attachments",
+   "etymology": "Greek apo 'away from' + neuron 'sinew'",
+   "function": "Flat, sheet-like tendon that spreads the pull over a wide area, as in the abdominal wall and the palm.",
+   "images": []
+  },
+  {
+   "id": "enthesis",
+   "name": "Enthesis",
+   "parent": "muscle_attachments",
+   "etymology": "Greek enthesis 'insertion'",
+   "function": "Zone where a tendon or ligament grows into bone, often through fibrocartilage; painful in overuse such as tennis elbow.",
+   "images": []
+  },
+  {
+   "id": "tendon_sheath",
+   "name": "Tendon sheath",
+   "parent": "muscle_attachments",
+   "etymology": "Old English sceath 'cover'",
+   "function": "Double-layered synovial tube around a tendon that lowers friction where it runs under a retinaculum or in a bony groove.",
+   "images": []
+  },
+  {
+   "id": "deep_fascia",
+   "name": "Deep fascia",
+   "parent": "muscle_attachments",
+   "etymology": "Latin fascia 'band'",
+   "function": "Firm connective tissue layer that wraps muscle groups, divides the limbs into compartments and helps the venous muscle pump.",
+   "images": []
+  },
+  {
+   "id": "muscle_compartment",
+   "name": "Muscle compartment",
+   "parent": "muscle_attachments",
+   "etymology": "Latin compartiri 'to share out'",
+   "function": "Group of muscles in one fascial space, mostly with a common action and nerve; swelling inside can cut off its own blood supply.",
+   "images": []
+  },
+  {
+   "id": "retinaculum",
+   "name": "Retinaculum",
+   "parent": "muscle_attachments",
+   "etymology": "Latin retinaculum 'halter, tether'",
+   "function": "Thickened band of fascia that holds tendons close to a joint so they do not bowstring.",
+   "images": []
+  },
+  {
+   "id": "muscle_roles",
+   "name": "Roles of muscles in a movement",
+   "parent": "muscle_organisation",
+   "etymology": "Old French rolle 'scroll with an actor's part'",
+   "function": "The same muscle can lead, help, steady or oppose, depending on the movement.",
+   "images": []
+  },
+  {
+   "id": "agonist",
+   "name": "Agonist (prime mover)",
+   "parent": "muscle_roles",
+   "etymology": "Greek agonistes 'contestant'",
+   "function": "The muscle that does most of the work for a given movement, such as brachialis in bending the elbow.",
+   "images": []
+  },
+  {
+   "id": "antagonist",
+   "name": "Antagonist",
+   "parent": "muscle_roles",
+   "etymology": "Greek anti 'against' + agonistes 'contestant'",
+   "function": "The muscle with the opposite action; it yields or brakes to keep the movement controlled.",
+   "images": []
+  },
+  {
+   "id": "synergist",
+   "name": "Synergist",
+   "parent": "muscle_roles",
+   "etymology": "Greek syn 'together' + ergon 'work'",
+   "function": "A muscle that assists the prime mover or cancels an unwanted side movement.",
+   "images": []
+  },
+  {
+   "id": "fixator",
+   "name": "Fixator (stabiliser)",
+   "parent": "muscle_roles",
+   "etymology": "Latin fixus 'fastened'",
+   "function": "A muscle that holds the origin of another one still, as the scapular muscles do when the arm is lifted.",
+   "images": []
+  },
+  {
+   "id": "muscle_shapes",
+   "name": "Shapes and fibre arrangement",
+   "parent": "muscle_organisation",
+   "etymology": "Old English gesceap 'form'",
+   "function": "The direction of the fibres decides whether a muscle is built for range or for force.",
+   "images": []
+  },
+  {
+   "id": "parallel_muscle",
+   "name": "Parallel muscle",
+   "parent": "muscle_shapes",
+   "etymology": "Greek parallelos 'beside one another'",
+   "function": "Fibres run along the line of pull and give a large range of movement with moderate force, as in sartorius.",
+   "images": []
+  },
+  {
+   "id": "pennate_muscle",
+   "name": "Pennate muscle",
+   "parent": "muscle_shapes",
+   "etymology": "Latin penna 'feather'",
+   "function": "Short fibres join the tendon at an angle, so more of them fit in: great force, small range, as in rectus femoris and deltoid.",
+   "images": []
+  },
+  {
+   "id": "circular_muscle",
+   "name": "Circular muscle (sphincter)",
+   "parent": "muscle_shapes",
+   "etymology": "Latin circulus 'ring'",
+   "function": "Fibres surround an opening and close it when they contract, as around the eye and mouth.",
+   "images": []
+  },
+  {
+   "id": "convergent_muscle",
+   "name": "Convergent (fan-shaped) muscle",
+   "parent": "muscle_shapes",
+   "etymology": "Latin convergere 'to lean together'",
+   "function": "A broad origin narrows to one tendon, so parts can pull in different directions, as in pectoralis major.",
+   "images": []
+  },
+  {
+   "id": "lever_systems",
+   "name": "Lever systems of the body",
+   "parent": "muscle_organisation",
+   "etymology": "Latin levare 'to raise'",
+   "function": "Bones act as levers, joints as pivots and muscles as the pull; most muscles work close to the joint and trade force for speed.",
+   "images": []
+  },
+  {
+   "id": "first_class_lever",
+   "name": "First-class lever",
+   "parent": "lever_systems",
+   "etymology": "Latin levare 'to raise'",
+   "function": "The pivot lies between pull and load, as when the neck muscles balance the head on the atlas.",
+   "images": []
+  },
+  {
+   "id": "second_class_lever",
+   "name": "Second-class lever",
+   "parent": "lever_systems",
+   "etymology": "Latin levare 'to raise'",
+   "function": "The load lies between pivot and pull, usually shown by rising on tiptoe; favours force.",
+   "images": []
+  },
+  {
+   "id": "third_class_lever",
+   "name": "Third-class lever",
+   "parent": "lever_systems",
+   "etymology": "Latin levare 'to raise'",
+   "function": "The pull acts between pivot and load, as in bending the elbow; the most common type, favouring speed and range.",
+   "images": []
+  },
+  {
+   "id": "cranial_motor_nerves",
+   "name": "Motor cranial nerves",
+   "parent": "motor_nerves",
+   "etymology": "Latin cranium 'skull'",
+   "function": "Cranial nerves with fibres to the muscles of the eyes, face, jaw, throat, tongue and shoulder.",
+   "images": []
+  },
+  {
+   "id": "cn3",
+   "name": "Oculomotor nerve (CN III)",
+   "parent": "cranial_motor_nerves",
+   "etymology": "Latin oculus 'eye' + motor 'mover'",
+   "function": "Drives four eye muscles and the lifter of the upper lid; its loss turns the eye down and out with a drooping lid.",
+   "images": []
+  },
+  {
+   "id": "cn4",
+   "name": "Trochlear nerve (CN IV)",
+   "parent": "cranial_motor_nerves",
+   "etymology": "Greek trochileia 'pulley'",
+   "function": "Thinnest cranial nerve, for a single eye muscle; damage causes double vision when going downstairs.",
+   "images": []
+  },
+  {
+   "id": "cn5_v3",
+   "name": "Mandibular nerve (V3)",
+   "parent": "cranial_motor_nerves",
+   "etymology": "Latin mandere 'to chew'",
+   "function": "Third branch of the trigeminal nerve and its only motor one; drives chewing and also feels the lower face.",
+   "images": []
+  },
+  {
+   "id": "cn6",
+   "name": "Abducens nerve (CN VI)",
+   "parent": "cranial_motor_nerves",
+   "etymology": "Latin abducere 'to lead away'",
+   "function": "Drives only the muscle that turns the eye outwards; its long course makes it sensitive to raised skull pressure.",
+   "images": []
+  },
+  {
+   "id": "cn7",
+   "name": "Facial nerve (CN VII)",
+   "parent": "cranial_motor_nerves",
+   "etymology": "Latin facies 'face'",
+   "function": "Drives all muscles of expression; damage to the nerve itself paralyses the whole half of the face, including the forehead.",
+   "images": []
+  },
+  {
+   "id": "cn9",
+   "name": "Glossopharyngeal nerve (CN IX)",
+   "parent": "cranial_motor_nerves",
+   "etymology": "Greek glossa 'tongue' + pharynx 'throat'",
+   "function": "Mostly sensory; drives a single small lifter of the throat.",
+   "images": []
+  },
+  {
+   "id": "cn10",
+   "name": "Vagus nerve (CN X)",
+   "parent": "cranial_motor_nerves",
+   "etymology": "Latin vagus 'wandering'",
+   "function": "Its branches drive the soft palate, pharynx and larynx; injury causes hoarseness and trouble swallowing.",
+   "images": [],
+   "synonyms": [
+    "vagus"
+   ]
+  },
+  {
+   "id": "recurrent_laryngeal_nerve",
+   "name": "Recurrent laryngeal nerve",
+   "parent": "cn10",
+   "etymology": "Latin recurrere 'to run back' + Greek larynx 'upper windpipe'",
+   "function": "Loops back up to the larynx and drives all its inner muscles except the one that raises the pitch; at risk in thyroid surgery.",
+   "images": []
+  },
+  {
+   "id": "superior_laryngeal_nerve",
+   "name": "Superior laryngeal nerve",
+   "parent": "cn10",
+   "etymology": "Latin superior 'higher' + Greek larynx 'upper windpipe'",
+   "function": "Its external branch drives the pitch-raising muscle; its internal branch feels the larynx above the vocal folds.",
+   "images": []
+  },
+  {
+   "id": "cn11",
+   "name": "Accessory nerve (CN XI)",
+   "parent": "cranial_motor_nerves",
+   "etymology": "Latin accessorius 'additional'",
+   "function": "Crosses the side of the neck just under the skin; injury there makes the shoulder droop.",
+   "images": []
+  },
+  {
+   "id": "cn12",
+   "name": "Hypoglossal nerve (CN XII)",
+   "parent": "cranial_motor_nerves",
+   "etymology": "Greek hypo 'under' + glossa 'tongue'",
+   "function": "Drives nearly all tongue muscles; after an injury the outstretched tongue points to the weak side.",
+   "images": []
+  },
+  {
+   "id": "trunk_nerves",
+   "name": "Motor nerves of neck and trunk",
+   "parent": "motor_nerves",
+   "etymology": "Latin truncus 'stem'",
+   "function": "Spinal nerve branches for the neck, back, breathing muscles, abdominal wall and pelvic floor.",
+   "images": []
+  },
+  {
+   "id": "ansa_cervicalis",
+   "name": "Ansa cervicalis",
+   "parent": "trunk_nerves",
+   "etymology": "Latin ansa 'handle' + cervix 'neck'",
+   "function": "Nerve loop from C1-C3 in front of the great neck vessels.",
+   "images": []
+  },
+  {
+   "id": "phrenic_nerve",
+   "name": "Phrenic nerve",
+   "parent": "trunk_nerves",
+   "etymology": "Greek phren 'diaphragm'",
+   "function": "From C3-C5 through the chest beside the heart; both sides lost means breathing fails.",
+   "images": []
+  },
+  {
+   "id": "dorsal_rami",
+   "name": "Dorsal rami of the spinal nerves",
+   "parent": "trunk_nerves",
+   "etymology": "Latin dorsum 'back' + ramus 'branch'",
+   "function": "Short back branches of every spinal nerve for the deep back muscles and the skin over them.",
+   "images": []
+  },
+  {
+   "id": "intercostal_nerves",
+   "name": "Intercostal nerves",
+   "parent": "trunk_nerves",
+   "etymology": "Latin inter 'between' + costa 'rib'",
+   "function": "Ventral rami of T1-T11 running below the ribs; the lower ones continue into the abdominal wall.",
+   "images": []
+  },
+  {
+   "id": "pudendal_nerve",
+   "name": "Pudendal nerve",
+   "parent": "trunk_nerves",
+   "etymology": "Latin pudendus 'to be ashamed of'",
+   "function": "From S2-S4 around the ischial spine to the perineum; carries the voluntary control of continence.",
+   "images": []
+  },
+  {
+   "id": "brachial_plexus_nerves",
+   "name": "Motor nerves of the upper limb",
+   "parent": "motor_nerves",
+   "etymology": "Greek brachion 'arm' + Latin plexus 'braid'",
+   "function": "Branches of the brachial plexus (C5-T1) for shoulder, arm and hand.",
+   "images": []
+  },
+  {
+   "id": "dorsal_scapular_nerve",
+   "name": "Dorsal scapular nerve",
+   "parent": "brachial_plexus_nerves",
+   "etymology": "Latin dorsum 'back' + scapula 'shoulder blade'",
+   "function": "From C5 (often with C4) along the medial border of the scapula.",
+   "images": []
+  },
+  {
+   "id": "long_thoracic_nerve",
+   "name": "Long thoracic nerve",
+   "parent": "brachial_plexus_nerves",
+   "etymology": "Latin longus 'long' + Greek thorax 'chest'",
+   "function": "From C5-C7 down the side of the chest, where it lies unprotected; injury makes the shoulder blade stick out.",
+   "images": []
+  },
+  {
+   "id": "suprascapular_nerve",
+   "name": "Suprascapular nerve",
+   "parent": "brachial_plexus_nerves",
+   "etymology": "Latin supra 'above' + scapula 'shoulder blade'",
+   "function": "From C5-C6 through the scapular notch to the back of the shoulder blade; can be trapped in overhead sports.",
+   "images": []
+  },
+  {
+   "id": "subscapular_nerves",
+   "name": "Upper and lower subscapular nerves",
+   "parent": "brachial_plexus_nerves",
+   "etymology": "Latin sub 'under' + scapula 'shoulder blade'",
+   "function": "From C5-C6, two short branches of the posterior cord to the front of the scapula.",
+   "images": []
+  },
+  {
+   "id": "thoracodorsal_nerve",
+   "name": "Thoracodorsal nerve",
+   "parent": "brachial_plexus_nerves",
+   "etymology": "Greek thorax 'chest' + Latin dorsum 'back'",
+   "function": "From C6-C8 along the back wall of the armpit; must be spared in breast surgery.",
+   "images": []
+  },
+  {
+   "id": "pectoral_nerves",
+   "name": "Medial and lateral pectoral nerves",
+   "parent": "brachial_plexus_nerves",
+   "etymology": "Latin pectus 'chest'",
+   "function": "From C5-T1, named after the cords they come from; reach the front of the chest wall.",
+   "images": []
+  },
+  {
+   "id": "axillary_nerve",
+   "name": "Axillary nerve",
+   "parent": "brachial_plexus_nerves",
+   "etymology": "Latin axilla 'armpit'",
+   "function": "From C5-C6 around the surgical neck of the humerus; injured by shoulder dislocation or fracture there.",
+   "images": []
+  },
+  {
+   "id": "musculocutaneous_nerve",
+   "name": "Musculocutaneous nerve",
+   "parent": "brachial_plexus_nerves",
+   "etymology": "Latin musculus 'little mouse' + cutis 'skin'",
+   "function": "From C5-C7 through the front of the arm; ends as the skin nerve of the lateral forearm.",
+   "images": []
+  },
+  {
+   "id": "radial_nerve",
+   "name": "Radial nerve",
+   "parent": "brachial_plexus_nerves",
+   "etymology": "Latin radius 'spoke'",
+   "function": "From C5-T1 spiralling around the back of the humerus; injury in a shaft fracture causes wrist drop.",
+   "images": []
+  },
+  {
+   "id": "median_nerve",
+   "name": "Median nerve",
+   "parent": "brachial_plexus_nerves",
+   "etymology": "Latin medianus 'in the middle'",
+   "function": "From C5-T1 down the middle of the forearm and through the carpal tunnel; vital for precise grip.",
+   "images": []
+  },
+  {
+   "id": "ulnar_nerve",
+   "name": "Ulnar nerve",
+   "parent": "brachial_plexus_nerves",
+   "etymology": "Latin ulna 'elbow'",
+   "function": "From C8-T1 behind the medial epicondyle (the 'funny bone') into the hand; injury causes a claw hand.",
+   "images": []
+  },
+  {
+   "id": "lumbosacral_plexus_nerves",
+   "name": "Motor nerves of the lower limb",
+   "parent": "motor_nerves",
+   "etymology": "Latin lumbus 'loin' + sacer 'sacred' + plexus 'braid'",
+   "function": "Branches of the lumbar and sacral plexus (L1-S4) for hip, leg and foot.",
+   "images": []
+  },
+  {
+   "id": "femoral_nerve",
+   "name": "Femoral nerve",
+   "parent": "lumbosacral_plexus_nerves",
+   "etymology": "Latin femur 'thigh'",
+   "function": "From L2-L4 under the inguinal ligament to the front of the thigh; injury makes stairs impossible.",
+   "images": []
+  },
+  {
+   "id": "obturator_nerve",
+   "name": "Obturator nerve",
+   "parent": "lumbosacral_plexus_nerves",
+   "etymology": "Latin obturare 'to block'",
+   "function": "From L2-L4 through the obturator foramen to the inner thigh.",
+   "images": []
+  },
+  {
+   "id": "superior_gluteal_nerve",
+   "name": "Superior gluteal nerve",
+   "parent": "lumbosacral_plexus_nerves",
+   "etymology": "Latin superior 'higher' + Greek gloutos 'buttock'",
+   "function": "From L4-S1 above the piriformis; can be hit by injections placed wrongly in the buttock, and then the pelvis drops in walking.",
+   "images": []
+  },
+  {
+   "id": "inferior_gluteal_nerve",
+   "name": "Inferior gluteal nerve",
+   "parent": "lumbosacral_plexus_nerves",
+   "etymology": "Latin inferior 'lower' + Greek gloutos 'buttock'",
+   "function": "From L5-S2 below the piriformis; its loss makes rising from a chair hard.",
+   "images": []
+  },
+  {
+   "id": "sciatic_nerve",
+   "name": "Sciatic nerve",
+   "parent": "lumbosacral_plexus_nerves",
+   "etymology": "Greek ischion 'hip joint'",
+   "function": "From L4-S3, thickest nerve of the body; runs down the back of the thigh and divides above the knee.",
+   "images": [],
+   "synonyms": [
+    "ischiadic nerve"
+   ]
+  },
+  {
+   "id": "tibial_nerve",
+   "name": "Tibial nerve",
+   "parent": "lumbosacral_plexus_nerves",
+   "etymology": "Latin tibia 'pipe'",
+   "function": "Larger branch of the sciatic nerve through the back of the knee and the tarsal tunnel; its loss makes standing on tiptoe impossible.",
+   "images": []
+  },
+  {
+   "id": "medial_plantar_nerve",
+   "name": "Medial plantar nerve",
+   "parent": "lumbosacral_plexus_nerves",
+   "etymology": "Latin medialis 'of the middle' + planta 'sole'",
+   "function": "Counterpart of the median nerve in the foot; supplies the inner sole.",
+   "images": []
+  },
+  {
+   "id": "lateral_plantar_nerve",
+   "name": "Lateral plantar nerve",
+   "parent": "lumbosacral_plexus_nerves",
+   "etymology": "Latin lateralis 'at the side' + planta 'sole'",
+   "function": "Counterpart of the ulnar nerve in the foot; supplies most of the small deep muscles.",
+   "images": []
+  },
+  {
+   "id": "deep_fibular_nerve",
+   "name": "Deep fibular nerve",
+   "parent": "lumbosacral_plexus_nerves",
+   "etymology": "Old English deop 'deep' + Latin fibula 'clasp'",
+   "function": "Runs down in front of the interosseous membrane; its loss causes foot drop.",
+   "images": [],
+   "synonyms": [
+    "deep peroneal nerve"
+   ]
+  },
+  {
+   "id": "superficial_fibular_nerve",
+   "name": "Superficial fibular nerve",
+   "parent": "lumbosacral_plexus_nerves",
+   "etymology": "Latin superficies 'surface' + fibula 'clasp'",
+   "function": "Runs down the outer leg and ends in the skin on top of the foot.",
+   "images": [],
+   "synonyms": [
+    "superficial peroneal nerve"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "muscle_acetylcholine",
+   "to": "motor_end_plate",
+   "name": "Transmitter binding",
+   "etymology": "Latin transmittere 'to send across'",
+   "function": "Two molecules bind each nicotinic receptor on the folded muscle membrane and open its channel for sodium and potassium; curare blocks this step.",
+   "images": []
+  },
+  {
+   "id": "e2",
+   "from": "motor_end_plate",
+   "to": "end_plate_potential",
+   "name": "Opening of receptor channels",
+   "etymology": "Latin canalis 'channel'",
+   "function": "Sodium flows in through the open receptor channels and depolarises the membrane beneath the nerve ending.",
+   "images": []
+  },
+  {
+   "id": "e3",
+   "from": "acetylcholinesterase",
+   "to": "muscle_acetylcholine",
+   "name": "Breakdown of the transmitter",
+   "etymology": "Latin transmittere 'to send across'",
+   "function": "The enzyme splits acetylcholine into choline and acetate within about a millisecond, so the muscle is ready for the next impulse.",
+   "images": []
+  },
+  {
+   "id": "e4",
+   "from": "end_plate_potential",
+   "to": "muscle_action_potential",
+   "name": "Firing of the muscle membrane",
+   "etymology": "Greek polos 'pole'",
+   "function": "The local depolarisation reaches threshold and opens voltage-gated sodium channels beside the end plate.",
+   "images": []
+  },
+  {
+   "id": "e5",
+   "from": "muscle_action_potential",
+   "to": "dhp_receptor",
+   "name": "Signal into the depth of the fibre",
+   "etymology": "Latin signum 'sign'",
+   "function": "The action potential runs down the T-tubules, where voltage sensors in the membrane change their shape.",
+   "images": []
+  },
+  {
+   "id": "e6",
+   "from": "dhp_receptor",
+   "to": "ryr1",
+   "name": "Mechanical coupling",
+   "etymology": "Latin copula 'bond'",
+   "function": "The voltage sensor touches the release channel directly and pulls it open; in skeletal muscle no calcium inflow from outside is needed.",
+   "images": []
+  },
+  {
+   "id": "e7",
+   "from": "ryr1",
+   "to": "muscle_calcium",
+   "name": "Opening of the calcium store",
+   "etymology": "Latin calx 'lime'",
+   "function": "Calcium streams out of the sarcoplasmic reticulum along its gradient and floods the filaments.",
+   "images": []
+  },
+  {
+   "id": "e8",
+   "from": "muscle_calcium",
+   "to": "troponin",
+   "name": "Switching on the thin filament",
+   "etymology": "Greek tropos 'turn'",
+   "function": "Calcium binds to troponin C, which changes the shape of the whole troponin complex.",
+   "images": []
+  },
+  {
+   "id": "e9",
+   "from": "troponin",
+   "to": "tropomyosin",
+   "name": "Uncovering the binding sites",
+   "etymology": "Greek tropos 'turn'",
+   "function": "Troponin pulls the rod protein deeper into the groove of the filament and frees the sites for myosin.",
+   "images": []
+  },
+  {
+   "id": "e10",
+   "from": "tropomyosin",
+   "to": "cross_bridge_binding",
+   "name": "Start of the cycle",
+   "etymology": "Greek kyklos 'circle'",
+   "function": "As soon as the sites on actin are free, energised myosin heads attach to them.",
+   "images": []
+  },
+  {
+   "id": "e11",
+   "from": "cross_bridge_binding",
+   "to": "power_stroke",
+   "name": "Release of phosphate",
+   "etymology": "Greek phos 'light' + pherein 'to carry'",
+   "function": "Binding to actin lets phosphate leave the head, which tilts and pulls.",
+   "images": []
+  },
+  {
+   "id": "e12",
+   "from": "power_stroke",
+   "to": "cross_bridge_detachment",
+   "name": "Arrival of new ATP",
+   "etymology": "Latin adventus 'arrival'",
+   "function": "After ADP has left, a new ATP binds to the head and breaks its hold on actin.",
+   "images": []
+  },
+  {
+   "id": "e13",
+   "from": "cross_bridge_detachment",
+   "to": "head_cocking",
+   "name": "Splitting of ATP",
+   "etymology": "Greek hydor 'water' + lysis 'loosening'",
+   "function": "The detached head splits ATP and stores the energy in its cocked position.",
+   "images": []
+  },
+  {
+   "id": "e14",
+   "from": "head_cocking",
+   "to": "cross_bridge_binding",
+   "name": "Next round",
+   "etymology": "Latin rotundus 'round'",
+   "function": "As long as calcium and ATP are present, the head attaches again farther along the thin filament.",
+   "images": []
+  },
+  {
+   "id": "e15",
+   "from": "power_stroke",
+   "to": "sliding_filaments",
+   "name": "Pull on the thin filaments",
+   "etymology": "Old English pullian 'to pluck'",
+   "function": "Many small pulls that are not in step move the thin filaments steadily towards the centre of the sarcomere.",
+   "images": []
+  },
+  {
+   "id": "e16",
+   "from": "muscle_sr",
+   "to": "muscle_relaxation",
+   "name": "Return of calcium",
+   "etymology": "Latin calx 'lime'",
+   "function": "SERCA pumps in the store's membrane take calcium back using ATP; when it is low enough, the contraction ends.",
+   "images": []
+  },
+  {
+   "id": "e17",
+   "from": "creatine_kinase",
+   "to": "creatine_phosphate",
+   "name": "Refilling the fast buffer",
+   "etymology": "Greek kreas 'flesh'",
+   "function": "At rest the enzyme loads creatine with phosphate from ATP; in effort it works the other way round and restores ATP.",
+   "images": []
+  },
+  {
+   "id": "e18",
+   "from": "muscle_glycogen",
+   "to": "anaerobic_glycolysis",
+   "name": "Fuel for fast work",
+   "etymology": "Greek glykys 'sweet'",
+   "function": "Phosphorylase, switched on by calcium and adrenaline, splits sugar units from the store and feeds them into rapid breakdown.",
+   "images": []
+  },
+  {
+   "id": "e19",
+   "from": "muscle_glycogen",
+   "to": "oxidative_metabolism",
+   "name": "Fuel for lasting work",
+   "etymology": "Greek glykys 'sweet'",
+   "function": "With enough oxygen the pyruvate made from stored sugar is burned completely; empty stores are the 'wall' of marathon runners.",
+   "images": []
+  },
+  {
+   "id": "e20",
+   "from": "twitch",
+   "to": "summation",
+   "name": "Second impulse in time",
+   "etymology": "Latin impulsus 'push'",
+   "function": "If the next impulse comes before the fibre has relaxed, calcium stays higher and the forces add up.",
+   "images": []
+  },
+  {
+   "id": "e21",
+   "from": "summation",
+   "to": "tetanus_contraction",
+   "name": "Rising impulse rate",
+   "etymology": "Latin frequentia 'crowd'",
+   "function": "With faster impulses there is no time left to relax and the force becomes smooth and maximal.",
+   "images": []
+  },
+  {
+   "id": "e22",
+   "from": "muscle_spindle",
+   "to": "stretch_reflex",
+   "name": "Report of a sudden stretch",
+   "etymology": "Latin reportare 'to carry back'",
+   "function": "Ia fibres from the sensor excite the motor neurons of the same muscle in the spinal cord.",
+   "images": []
+  },
+  {
+   "id": "e23",
+   "from": "stretch_reflex",
+   "to": "reciprocal_inhibition",
+   "name": "Quieting the opponent",
+   "etymology": "Latin quietus 'at rest'",
+   "function": "Branches of the same Ia fibres excite interneurons that inhibit the motor neurons of the opposing muscle.",
+   "images": []
+  },
+  {
+   "id": "e24",
+   "from": "satellite_cell",
+   "to": "muscle_regeneration",
+   "name": "Supply of new nuclei",
+   "etymology": "Latin nucleus 'kernel'",
+   "function": "Woken by injury, the stem cells divide, fuse with damaged fibres or with each other and build new contractile tissue.",
+   "images": []
+  },
+  {
+   "id": "e25",
+   "from": "satellite_cell",
+   "to": "hypertrophy",
+   "name": "Support for growing fibres",
+   "etymology": "Greek hyper 'over' + trophe 'nourishment'",
+   "function": "After heavy training the stem cells add nuclei to the thickening fibres, which can then make more protein.",
+   "images": []
+  },
+  {
+   "id": "e26",
+   "from": "cn3",
+   "to": "medial_rectus",
+   "name": "Motor supply for looking towards the nose",
+   "etymology": "Latin motor 'mover'",
+   "function": "Lets both eyes converge on near objects and works together with the abducens nerve in side gaze.",
+   "images": []
+  },
+  {
+   "id": "e27",
+   "from": "cn3",
+   "to": "superior_rectus",
+   "name": "Motor supply for looking up",
+   "etymology": "Latin motor 'mover'",
+   "function": "Upper branch of the nerve; its failure limits upward gaze and causes double vision.",
+   "images": []
+  },
+  {
+   "id": "e28",
+   "from": "cn3",
+   "to": "inferior_rectus",
+   "name": "Motor supply for looking down",
+   "etymology": "Latin motor 'mover'",
+   "function": "Lower branch of the nerve; works together with the superior oblique in downward gaze.",
+   "images": []
+  },
+  {
+   "id": "e29",
+   "from": "cn3",
+   "to": "inferior_oblique",
+   "name": "Motor supply for looking up and in",
+   "etymology": "Latin motor 'mover'",
+   "function": "Lower branch of the nerve, which also carries the parasympathetic fibres for the pupil.",
+   "images": []
+  },
+  {
+   "id": "e30",
+   "from": "cn3",
+   "to": "levator_palpebrae",
+   "name": "Motor supply for lifting the upper lid",
+   "etymology": "Latin motor 'mover'",
+   "function": "Upper branch of the nerve; failure gives a complete ptosis, more marked than in Horner syndrome.",
+   "images": []
+  },
+  {
+   "id": "e31",
+   "from": "cn4",
+   "to": "superior_oblique",
+   "name": "Motor supply for looking down and in",
+   "etymology": "Latin motor 'mover'",
+   "function": "The nerve crosses to the other side and leaves the brainstem at the back; failure is noticed when reading or going downstairs.",
+   "images": []
+  },
+  {
+   "id": "e32",
+   "from": "cn6",
+   "to": "lateral_rectus",
+   "name": "Motor supply for looking outwards",
+   "etymology": "Latin motor 'mover'",
+   "function": "Failure turns the eye inwards and causes double vision when looking to that side.",
+   "images": []
+  },
+  {
+   "id": "e33",
+   "from": "cn7",
+   "to": "facial_expression_muscles",
+   "name": "Motor supply for smiling, blinking and frowning",
+   "etymology": "Latin motor 'mover'",
+   "function": "Five end branches fan out from the parotid gland: temporal, zygomatic, buccal, mandibular and cervical.",
+   "images": []
+  },
+  {
+   "id": "e34",
+   "from": "cn7",
+   "to": "stapedius",
+   "name": "Motor supply for damping loud sounds",
+   "etymology": "Latin motor 'mover'",
+   "function": "A fine branch inside the temporal bone; its failure makes noises unpleasantly loud (hyperacusis).",
+   "images": []
+  },
+  {
+   "id": "e35",
+   "from": "cn7",
+   "to": "stylohyoid",
+   "name": "Motor supply for pulling the hyoid up and back",
+   "etymology": "Latin motor 'mover'",
+   "function": "Small branch given off just after the nerve leaves the skull, shared with the posterior belly of the digastric.",
+   "images": []
+  },
+  {
+   "id": "e36",
+   "from": "cn5_v3",
+   "to": "chewing_muscles",
+   "name": "Motor supply for biting and grinding",
+   "etymology": "Latin motor 'mover'",
+   "function": "Each of the four muscles gets its own branch; in one-sided failure the opened jaw drifts to the weak side.",
+   "images": []
+  },
+  {
+   "id": "e37",
+   "from": "cn5_v3",
+   "to": "mylohyoid",
+   "name": "Motor supply for the floor of the mouth",
+   "etymology": "Latin motor 'mover'",
+   "function": "Branch of the inferior alveolar nerve, which also reaches the anterior belly of the digastric.",
+   "images": []
+  },
+  {
+   "id": "e38",
+   "from": "cn5_v3",
+   "to": "tensor_tympani",
+   "name": "Motor supply for tightening the eardrum",
+   "etymology": "Latin motor 'mover'",
+   "function": "Small branch to the middle ear, active during chewing.",
+   "images": []
+  },
+  {
+   "id": "e39",
+   "from": "cn5_v3",
+   "to": "tensor_veli_palatini",
+   "name": "Motor supply for opening the auditory tube",
+   "etymology": "Latin motor 'mover'",
+   "function": "The only soft-palate muscle that is not supplied by the vagus nerve.",
+   "images": []
+  },
+  {
+   "id": "e40",
+   "from": "cn9",
+   "to": "stylopharyngeus",
+   "name": "Motor supply for lifting the throat in swallowing",
+   "etymology": "Latin motor 'mover'",
+   "function": "The only motor task of this nerve to voluntary muscle.",
+   "images": []
+  },
+  {
+   "id": "e41",
+   "from": "cn10",
+   "to": "pharyngeal_constrictors",
+   "name": "Motor supply for pushing food down",
+   "etymology": "Latin motor 'mover'",
+   "function": "Fibres of the pharyngeal plexus make the three rings contract in order from top to bottom.",
+   "images": []
+  },
+  {
+   "id": "e42",
+   "from": "cn10",
+   "to": "levator_veli_palatini",
+   "name": "Motor supply for closing off the nose",
+   "etymology": "Latin motor 'mover'",
+   "function": "In one-sided failure the soft palate hangs and the uvula points to the healthy side when saying 'ah'.",
+   "images": []
+  },
+  {
+   "id": "e43",
+   "from": "cn10",
+   "to": "palatoglossus",
+   "name": "Motor supply for raising the back of the tongue",
+   "etymology": "Latin motor 'mover'",
+   "function": "The exception among the tongue muscles, supplied through the pharyngeal plexus.",
+   "images": []
+  },
+  {
+   "id": "e44",
+   "from": "recurrent_laryngeal_nerve",
+   "to": "posterior_cricoarytenoid",
+   "name": "Motor supply for opening the glottis",
+   "etymology": "Latin motor 'mover'",
+   "function": "One-sided failure causes hoarseness, failure on both sides severe shortness of breath.",
+   "images": []
+  },
+  {
+   "id": "e45",
+   "from": "recurrent_laryngeal_nerve",
+   "to": "lateral_cricoarytenoid",
+   "name": "Motor supply for closing the glottis",
+   "etymology": "Latin motor 'mover'",
+   "function": "Needed for voice and for protecting the airway in swallowing and coughing.",
+   "images": []
+  },
+  {
+   "id": "e46",
+   "from": "recurrent_laryngeal_nerve",
+   "to": "vocalis",
+   "name": "Motor supply for fine-tuning the voice",
+   "etymology": "Latin motor 'mover'",
+   "function": "Sets the tension and thickness of the vocal fold from within.",
+   "images": []
+  },
+  {
+   "id": "e47",
+   "from": "superior_laryngeal_nerve",
+   "to": "cricothyroid",
+   "name": "Motor supply for raising the pitch",
+   "etymology": "Latin motor 'mover'",
+   "function": "Failure gives a weak, monotonous voice; noticed most by singers.",
+   "images": []
+  },
+  {
+   "id": "e48",
+   "from": "cn11",
+   "to": "sternocleidomastoid",
+   "name": "Motor supply for turning the head",
+   "etymology": "Latin motor 'mover'",
+   "function": "Tested by turning the chin against resistance to the opposite side.",
+   "images": []
+  },
+  {
+   "id": "e49",
+   "from": "cn11",
+   "to": "trapezius",
+   "name": "Motor supply for shrugging the shoulders",
+   "etymology": "Latin motor 'mover'",
+   "function": "Failure lets the shoulder droop and makes raising the arm above the horizontal hard.",
+   "images": []
+  },
+  {
+   "id": "e50",
+   "from": "cn12",
+   "to": "genioglossus",
+   "name": "Motor supply for sticking out the tongue",
+   "etymology": "Latin motor 'mover'",
+   "function": "If one side fails, the healthy side pushes the tongue over to the weak side.",
+   "images": []
+  },
+  {
+   "id": "e51",
+   "from": "cn12",
+   "to": "intrinsic_tongue",
+   "name": "Motor supply for forming clear consonants",
+   "etymology": "Latin motor 'mover'",
+   "function": "Changes the shape of the tongue for speech and for moving food; failure leads to wasting and a furrowed surface.",
+   "images": []
+  },
+  {
+   "id": "e52",
+   "from": "cn12",
+   "to": "hyoglossus",
+   "name": "Motor supply for pulling the tongue down",
+   "etymology": "Latin motor 'mover'",
+   "function": "The nerve runs over the outer surface of this muscle on its way into the tongue.",
+   "images": []
+  },
+  {
+   "id": "e53",
+   "from": "cn12",
+   "to": "styloglossus",
+   "name": "Motor supply for pulling the tongue back",
+   "etymology": "Latin motor 'mover'",
+   "function": "Moves the bite towards the throat at the start of swallowing.",
+   "images": []
+  },
+  {
+   "id": "e54",
+   "from": "ansa_cervicalis",
+   "to": "sternohyoid",
+   "name": "Motor supply for lowering the hyoid",
+   "etymology": "Latin motor 'mover'",
+   "function": "Fibres of C1-C3 bring the hyoid bone back down after swallowing.",
+   "images": []
+  },
+  {
+   "id": "e55",
+   "from": "ansa_cervicalis",
+   "to": "sternothyroid",
+   "name": "Motor supply for lowering the larynx",
+   "etymology": "Latin motor 'mover'",
+   "function": "Fibres of C1-C3; pulls the thyroid cartilage down after swallowing and for low notes.",
+   "images": []
+  },
+  {
+   "id": "e56",
+   "from": "ansa_cervicalis",
+   "to": "omohyoid",
+   "name": "Motor supply for tensing the neck fascia",
+   "etymology": "Latin motor 'mover'",
+   "function": "Fibres of C1-C3 to both bellies; the pull keeps the jugular vein open.",
+   "images": []
+  },
+  {
+   "id": "e57",
+   "from": "phrenic_nerve",
+   "to": "diaphragm",
+   "name": "Motor supply for breathing in",
+   "etymology": "Latin motor 'mover'",
+   "function": "C3, C4 and C5 'keep the diaphragm alive'; a spinal cord injury above C3 stops natural breathing.",
+   "images": []
+  },
+  {
+   "id": "e58",
+   "from": "dorsal_rami",
+   "to": "back_muscles",
+   "name": "Motor supply for holding the spine upright",
+   "etymology": "Latin motor 'mover'",
+   "function": "Every segment supplies the deep back muscles next to it, so a single damaged root causes little weakness.",
+   "images": []
+  },
+  {
+   "id": "e59",
+   "from": "intercostal_nerves",
+   "to": "external_intercostals",
+   "name": "Motor supply for lifting the ribs",
+   "etymology": "Latin motor 'mover'",
+   "function": "Each nerve supplies the muscles of its own space between the ribs.",
+   "images": []
+  },
+  {
+   "id": "e60",
+   "from": "intercostal_nerves",
+   "to": "internal_intercostals",
+   "name": "Motor supply for lowering the ribs",
+   "etymology": "Latin motor 'mover'",
+   "function": "Used in forced breathing out, coughing and singing.",
+   "images": []
+  },
+  {
+   "id": "e61",
+   "from": "intercostal_nerves",
+   "to": "rectus_abdominis",
+   "name": "Motor supply for curling the trunk",
+   "etymology": "Latin motor 'mover'",
+   "function": "The lower intercostal nerves (T7-T11) and the subcostal nerve supply the segments one after another.",
+   "images": []
+  },
+  {
+   "id": "e62",
+   "from": "intercostal_nerves",
+   "to": "external_oblique",
+   "name": "Motor supply for turning the trunk",
+   "etymology": "Latin motor 'mover'",
+   "function": "Nerves T7-T11 and the subcostal nerve run between the two inner layers of the abdominal wall before reaching it.",
+   "images": []
+  },
+  {
+   "id": "e63",
+   "from": "pudendal_nerve",
+   "to": "external_anal_sphincter",
+   "name": "Motor supply for holding back stool",
+   "etymology": "Latin motor 'mover'",
+   "function": "Damage in childbirth can lead to incontinence.",
+   "images": []
+  },
+  {
+   "id": "e64",
+   "from": "pudendal_nerve",
+   "to": "external_urethral_sphincter",
+   "name": "Motor supply for holding back urine",
+   "etymology": "Latin motor 'mover'",
+   "function": "Voluntary control from Onuf's nucleus in S2-S4.",
+   "images": []
+  },
+  {
+   "id": "e65",
+   "from": "pudendal_nerve",
+   "to": "bulbospongiosus",
+   "name": "Motor supply for emptying the urethra",
+   "etymology": "Latin motor 'mover'",
+   "function": "Rhythmic contractions through this branch also eject the semen.",
+   "images": []
+  },
+  {
+   "id": "e66",
+   "from": "dorsal_scapular_nerve",
+   "to": "rhomboids",
+   "name": "Motor supply for pulling the shoulder blades together",
+   "etymology": "Latin motor 'mover'",
+   "function": "Failure lets the medial border of the scapula move outwards.",
+   "images": []
+  },
+  {
+   "id": "e67",
+   "from": "dorsal_scapular_nerve",
+   "to": "levator_scapulae",
+   "name": "Motor supply for lifting the shoulder blade",
+   "etymology": "Latin motor 'mover'",
+   "function": "Shared with direct branches of C3 and C4.",
+   "images": []
+  },
+  {
+   "id": "e68",
+   "from": "long_thoracic_nerve",
+   "to": "serratus_anterior",
+   "name": "Motor supply for punching and reaching overhead",
+   "etymology": "Latin motor 'mover'",
+   "function": "Tested by pushing against a wall: in failure the scapula stands out like a wing.",
+   "images": []
+  },
+  {
+   "id": "e69",
+   "from": "suprascapular_nerve",
+   "to": "supraspinatus",
+   "name": "Motor supply for starting to lift the arm sideways",
+   "etymology": "Latin motor 'mover'",
+   "function": "The nerve passes through the scapular notch, where it can be squeezed.",
+   "images": []
+  },
+  {
+   "id": "e70",
+   "from": "suprascapular_nerve",
+   "to": "infraspinatus",
+   "name": "Motor supply for turning the arm outwards",
+   "etymology": "Latin motor 'mover'",
+   "function": "Reached around the root of the scapular spine; a ganglion there weakens this muscle alone.",
+   "images": []
+  },
+  {
+   "id": "e71",
+   "from": "subscapular_nerves",
+   "to": "subscapularis",
+   "name": "Motor supply for turning the arm inwards",
+   "etymology": "Latin motor 'mover'",
+   "function": "Tested by lifting the hand off the back (lift-off test).",
+   "images": []
+  },
+  {
+   "id": "e72",
+   "from": "subscapular_nerves",
+   "to": "teres_major",
+   "name": "Motor supply for drawing the arm down and in",
+   "etymology": "Latin motor 'mover'",
+   "function": "Comes from the lower of the two nerves, which also gives a branch to the subscapularis.",
+   "images": []
+  },
+  {
+   "id": "e73",
+   "from": "thoracodorsal_nerve",
+   "to": "latissimus_dorsi",
+   "name": "Motor supply for pull-ups",
+   "etymology": "Latin motor 'mover'",
+   "function": "Surgeons keep this nerve with its artery when they move the muscle as a flap.",
+   "images": []
+  },
+  {
+   "id": "e74",
+   "from": "pectoral_nerves",
+   "to": "pectoralis_major",
+   "name": "Motor supply for hugging and push-ups",
+   "etymology": "Latin motor 'mover'",
+   "function": "The lateral nerve reaches the upper part, the medial one mainly the lower part.",
+   "images": []
+  },
+  {
+   "id": "e75",
+   "from": "pectoral_nerves",
+   "to": "pectoralis_minor",
+   "name": "Motor supply for drawing the shoulder forwards",
+   "etymology": "Latin motor 'mover'",
+   "function": "The medial nerve passes through this muscle.",
+   "images": []
+  },
+  {
+   "id": "e76",
+   "from": "axillary_nerve",
+   "to": "deltoid",
+   "name": "Motor supply for lifting the arm to the side",
+   "etymology": "Latin motor 'mover'",
+   "function": "Failure also numbs a patch of skin over the outer shoulder.",
+   "images": []
+  },
+  {
+   "id": "e77",
+   "from": "axillary_nerve",
+   "to": "teres_minor",
+   "name": "Motor supply for a helper of outward rotation",
+   "etymology": "Latin motor 'mover'",
+   "function": "Given off by the posterior branch of the nerve.",
+   "images": []
+  },
+  {
+   "id": "e78",
+   "from": "musculocutaneous_nerve",
+   "to": "biceps_brachii",
+   "name": "Motor supply for turning a screwdriver",
+   "etymology": "Latin motor 'mover'",
+   "function": "Failure weakens supination most when the elbow is bent; the tendon reflex tests C5 and C6.",
+   "images": []
+  },
+  {
+   "id": "e79",
+   "from": "musculocutaneous_nerve",
+   "to": "brachialis",
+   "name": "Motor supply for bending the elbow",
+   "etymology": "Latin motor 'mover'",
+   "function": "Its lateral part often receives a small extra branch from the radial nerve.",
+   "images": []
+  },
+  {
+   "id": "e80",
+   "from": "musculocutaneous_nerve",
+   "to": "coracobrachialis",
+   "name": "Motor supply for swinging the arm forwards",
+   "etymology": "Latin motor 'mover'",
+   "function": "The nerve pierces this muscle before it reaches the others.",
+   "images": []
+  },
+  {
+   "id": "e81",
+   "from": "radial_nerve",
+   "to": "triceps_brachii",
+   "name": "Motor supply for straightening the elbow",
+   "etymology": "Latin motor 'mover'",
+   "function": "Its branches leave high up, so they are often spared in a fracture of the shaft.",
+   "images": []
+  },
+  {
+   "id": "e82",
+   "from": "radial_nerve",
+   "to": "brachioradialis",
+   "name": "Motor supply for bending the elbow with the thumb up",
+   "etymology": "Latin motor 'mover'",
+   "function": "The one elbow flexor supplied by the nerve of the extensors.",
+   "images": []
+  },
+  {
+   "id": "e83",
+   "from": "radial_nerve",
+   "to": "superficial_extensors",
+   "name": "Motor supply for lifting the wrist",
+   "etymology": "Latin motor 'mover'",
+   "function": "Failure causes wrist drop and a weak grip, because the fingers need a raised wrist.",
+   "images": []
+  },
+  {
+   "id": "e84",
+   "from": "radial_nerve",
+   "to": "deep_extensors",
+   "name": "Motor supply for hitch-hiking",
+   "etymology": "Latin motor 'mover'",
+   "function": "The deep branch lifts thumb and index finger; if it alone fails, the wrist can still be raised.",
+   "images": []
+  },
+  {
+   "id": "e85",
+   "from": "median_nerve",
+   "to": "pronator_teres",
+   "name": "Motor supply for turning the palm down",
+   "etymology": "Latin motor 'mover'",
+   "function": "The nerve runs between the two heads of this muscle and may be trapped there.",
+   "images": []
+  },
+  {
+   "id": "e86",
+   "from": "median_nerve",
+   "to": "flexor_carpi_radialis",
+   "name": "Motor supply for bending the wrist to the thumb side",
+   "etymology": "Latin motor 'mover'",
+   "function": "Branch in the upper forearm; failure makes the hand drift to the ulnar side when the wrist bends.",
+   "images": []
+  },
+  {
+   "id": "e87",
+   "from": "median_nerve",
+   "to": "flexor_digitorum_superficialis",
+   "name": "Motor supply for bending the middle finger joints",
+   "etymology": "Latin motor 'mover'",
+   "function": "The nerve travels down the forearm on the deep side of this muscle.",
+   "images": []
+  },
+  {
+   "id": "e88",
+   "from": "median_nerve",
+   "to": "flexor_pollicis_longus",
+   "name": "Motor supply for bending the thumb tip",
+   "etymology": "Latin motor 'mover'",
+   "function": "Comes from the anterior interosseous branch; without it the 'OK' sign becomes a flat pinch.",
+   "images": []
+  },
+  {
+   "id": "e89",
+   "from": "median_nerve",
+   "to": "thenar_muscles",
+   "name": "Motor supply for bringing the thumb to the fingers",
+   "etymology": "Latin motor 'mover'",
+   "function": "The recurrent branch leaves the nerve just beyond the carpal tunnel.",
+   "images": []
+  },
+  {
+   "id": "e90",
+   "from": "ulnar_nerve",
+   "to": "flexor_carpi_ulnaris",
+   "name": "Motor supply for bending the wrist to the little-finger side",
+   "etymology": "Latin motor 'mover'",
+   "function": "The nerve enters the forearm between the two heads of this muscle.",
+   "images": []
+  },
+  {
+   "id": "e91",
+   "from": "ulnar_nerve",
+   "to": "hypothenar_muscles",
+   "name": "Motor supply for moving the little finger",
+   "etymology": "Latin motor 'mover'",
+   "function": "The deep branch supplies this group beside the hook of the hamate.",
+   "images": []
+  },
+  {
+   "id": "e92",
+   "from": "ulnar_nerve",
+   "to": "dorsal_interossei_hand",
+   "name": "Motor supply for spreading the fingers",
+   "etymology": "Latin motor 'mover'",
+   "function": "Tested by spreading the fingers against resistance; root T1.",
+   "images": []
+  },
+  {
+   "id": "e93",
+   "from": "ulnar_nerve",
+   "to": "palmar_interossei",
+   "name": "Motor supply for closing the fingers",
+   "etymology": "Latin motor 'mover'",
+   "function": "Tested by holding a sheet of paper between the fingers.",
+   "images": []
+  },
+  {
+   "id": "e94",
+   "from": "ulnar_nerve",
+   "to": "adductor_pollicis",
+   "name": "Motor supply for the key grip",
+   "etymology": "Latin motor 'mover'",
+   "function": "Failure shows as Froment sign: the thumb tip bends to hold a sheet of paper.",
+   "images": []
+  },
+  {
+   "id": "e95",
+   "from": "median_nerve",
+   "to": "flexor_digitorum_profundus",
+   "name": "Motor supply for bending the tips of index and middle finger",
+   "etymology": "Latin motor 'mover'",
+   "function": "The lateral half is supplied by the anterior interosseous branch.",
+   "images": []
+  },
+  {
+   "id": "e96",
+   "from": "ulnar_nerve",
+   "to": "flexor_digitorum_profundus",
+   "name": "Motor supply for bending the tips of ring and little finger",
+   "etymology": "Latin motor 'mover'",
+   "function": "The medial half; it still pulls in an injury at the wrist, which makes the claw hand look worse.",
+   "images": []
+  },
+  {
+   "id": "e97",
+   "from": "femoral_nerve",
+   "to": "quadriceps_femoris",
+   "name": "Motor supply for straightening the knee",
+   "etymology": "Latin motor 'mover'",
+   "function": "Carries the knee-jerk reflex (L2-L4); in failure the knee gives way.",
+   "images": []
+  },
+  {
+   "id": "e98",
+   "from": "femoral_nerve",
+   "to": "sartorius",
+   "name": "Motor supply for sitting cross-legged",
+   "etymology": "Latin motor 'mover'",
+   "function": "One of the first muscular branches below the inguinal ligament.",
+   "images": []
+  },
+  {
+   "id": "e99",
+   "from": "femoral_nerve",
+   "to": "iliacus",
+   "name": "Motor supply for lifting the thigh",
+   "etymology": "Latin motor 'mover'",
+   "function": "Branch inside the pelvis, given off before the nerve reaches the thigh.",
+   "images": []
+  },
+  {
+   "id": "e100",
+   "from": "femoral_nerve",
+   "to": "pectineus",
+   "name": "Motor supply for bending the hip and drawing the thigh in",
+   "etymology": "Latin motor 'mover'",
+   "function": "An additional branch may come from the obturator nerve.",
+   "images": []
+  },
+  {
+   "id": "e101",
+   "from": "obturator_nerve",
+   "to": "adductor_longus",
+   "name": "Motor supply for pressing the knees together",
+   "etymology": "Latin motor 'mover'",
+   "function": "Comes from the anterior branch of the nerve.",
+   "images": []
+  },
+  {
+   "id": "e102",
+   "from": "obturator_nerve",
+   "to": "adductor_magnus",
+   "name": "Motor supply for a strong inward pull of the thigh",
+   "etymology": "Latin motor 'mover'",
+   "function": "The posterior branch supplies the front part; the hamstring part gets the tibial part of the sciatic nerve.",
+   "images": []
+  },
+  {
+   "id": "e103",
+   "from": "obturator_nerve",
+   "to": "gracilis",
+   "name": "Motor supply for drawing the thigh in and bending the knee",
+   "etymology": "Latin motor 'mover'",
+   "function": "Anterior branch, which also feels a patch of skin on the inner thigh; hip disease can therefore hurt there.",
+   "images": []
+  },
+  {
+   "id": "e104",
+   "from": "superior_gluteal_nerve",
+   "to": "gluteus_medius",
+   "name": "Motor supply for keeping the pelvis level",
+   "etymology": "Latin motor 'mover'",
+   "function": "Failure gives the Trendelenburg sign: standing on the weak leg, the pelvis sinks to the other side.",
+   "images": []
+  },
+  {
+   "id": "e105",
+   "from": "superior_gluteal_nerve",
+   "to": "gluteus_minimus",
+   "name": "Motor supply for spreading the leg from the depth",
+   "etymology": "Latin motor 'mover'",
+   "function": "The nerve runs between the two smaller buttock muscles.",
+   "images": []
+  },
+  {
+   "id": "e106",
+   "from": "superior_gluteal_nerve",
+   "to": "tensor_fasciae_latae",
+   "name": "Motor supply for tightening the outer thigh band",
+   "etymology": "Latin motor 'mover'",
+   "function": "End branch of the nerve at the front of the hip.",
+   "images": []
+  },
+  {
+   "id": "e107",
+   "from": "inferior_gluteal_nerve",
+   "to": "gluteus_maximus",
+   "name": "Motor supply for climbing stairs",
+   "etymology": "Latin motor 'mover'",
+   "function": "The only muscle of this nerve; failure makes the trunk lurch backwards at each step.",
+   "images": []
+  },
+  {
+   "id": "e108",
+   "from": "sciatic_nerve",
+   "to": "posterior_thigh",
+   "name": "Motor supply for bending the knee",
+   "etymology": "Latin motor 'mover'",
+   "function": "Its tibial part supplies the hamstrings, only the short head of biceps gets the fibular part.",
+   "images": []
+  },
+  {
+   "id": "e109",
+   "from": "tibial_nerve",
+   "to": "triceps_surae",
+   "name": "Motor supply for standing on tiptoe",
+   "etymology": "Latin motor 'mover'",
+   "function": "Carries the ankle-jerk reflex (S1, S2).",
+   "images": []
+  },
+  {
+   "id": "e110",
+   "from": "tibial_nerve",
+   "to": "tibialis_posterior",
+   "name": "Motor supply for turning the sole inwards",
+   "etymology": "Latin motor 'mover'",
+   "function": "Failure flattens the arch and turns the foot outwards.",
+   "images": []
+  },
+  {
+   "id": "e111",
+   "from": "tibial_nerve",
+   "to": "flexor_hallucis_longus",
+   "name": "Motor supply for pushing off with the big toe",
+   "etymology": "Latin motor 'mover'",
+   "function": "Branch in the deep calf, before the nerve enters the tarsal tunnel.",
+   "images": []
+  },
+  {
+   "id": "e112",
+   "from": "tibial_nerve",
+   "to": "flexor_digitorum_longus",
+   "name": "Motor supply for gripping with the toes",
+   "etymology": "Latin motor 'mover'",
+   "function": "Branch in the deep calf beside the posterior tibial artery.",
+   "images": []
+  },
+  {
+   "id": "e113",
+   "from": "tibial_nerve",
+   "to": "popliteus",
+   "name": "Motor supply for unlocking the knee",
+   "etymology": "Latin motor 'mover'",
+   "function": "The branch bends around the lower edge of the muscle and enters it from the front.",
+   "images": []
+  },
+  {
+   "id": "e114",
+   "from": "deep_fibular_nerve",
+   "to": "tibialis_anterior",
+   "name": "Motor supply for lifting the foot",
+   "etymology": "Latin motor 'mover'",
+   "function": "Failure causes foot drop with a high-stepping walk.",
+   "images": []
+  },
+  {
+   "id": "e115",
+   "from": "deep_fibular_nerve",
+   "to": "extensor_hallucis_longus",
+   "name": "Motor supply for lifting the big toe",
+   "etymology": "Latin motor 'mover'",
+   "function": "Mainly root L5, therefore weak in a disc herniation at L4/L5.",
+   "images": []
+  },
+  {
+   "id": "e116",
+   "from": "deep_fibular_nerve",
+   "to": "extensor_digitorum_longus",
+   "name": "Motor supply for lifting the lateral toes",
+   "etymology": "Latin motor 'mover'",
+   "function": "Keeps the toes from catching on the ground while the leg swings forwards.",
+   "images": []
+  },
+  {
+   "id": "e117",
+   "from": "superficial_fibular_nerve",
+   "to": "fibularis_longus",
+   "name": "Motor supply for raising the outer edge of the foot",
+   "etymology": "Latin motor 'mover'",
+   "function": "Failure turns the sole inwards and invites ankle sprains.",
+   "images": []
+  },
+  {
+   "id": "e118",
+   "from": "superficial_fibular_nerve",
+   "to": "fibularis_brevis",
+   "name": "Motor supply for guarding against ankle sprains",
+   "etymology": "Latin motor 'mover'",
+   "function": "Quick reflex contraction catches the ankle when it starts to tilt.",
+   "images": []
+  },
+  {
+   "id": "e119",
+   "from": "medial_plantar_nerve",
+   "to": "flexor_digitorum_brevis",
+   "name": "Motor supply for bending the middle toe joints",
+   "etymology": "Latin motor 'mover'",
+   "function": "One of the few muscles of this nerve, like the abductor of the big toe.",
+   "images": []
+  },
+  {
+   "id": "e120",
+   "from": "medial_plantar_nerve",
+   "to": "abductor_hallucis",
+   "name": "Motor supply for steadying the inner arch",
+   "etymology": "Latin motor 'mover'",
+   "function": "The nerve starts its course in the sole beneath this muscle.",
+   "images": []
+  },
+  {
+   "id": "e121",
+   "from": "lateral_plantar_nerve",
+   "to": "dorsal_interossei_foot",
+   "name": "Motor supply for spreading the toes",
+   "etymology": "Latin motor 'mover'",
+   "function": "Deep branch of the nerve between the metatarsals.",
+   "images": []
+  },
+  {
+   "id": "e122",
+   "from": "lateral_plantar_nerve",
+   "to": "plantar_interossei",
+   "name": "Motor supply for closing the toes",
+   "etymology": "Latin motor 'mover'",
+   "function": "Deep branch of the nerve; balances the pull of the long tendons.",
+   "images": []
+  },
+  {
+   "id": "e123",
+   "from": "lateral_plantar_nerve",
+   "to": "adductor_hallucis",
+   "name": "Motor supply for holding the transverse arch",
+   "etymology": "Latin motor 'mover'",
+   "function": "Deep branch of the nerve to both heads of the muscle.",
+   "images": []
+  },
+  {
+   "id": "e124",
+   "from": "lateral_plantar_nerve",
+   "to": "quadratus_plantae",
+   "name": "Motor supply for straightening the pull of the long toe flexor",
+   "etymology": "Latin motor 'mover'",
+   "function": "Branch given off near the heel as the nerve crosses the sole.",
+   "images": []
+  },
+  {
+   "id": "e125",
+   "from": "triceps_surae",
+   "to": "achilles_tendon",
+   "name": "Pull on the heel",
+   "etymology": "Greek Achilleus 'hero of the Iliad'",
+   "function": "The three heads unite in one tendon that lifts the heel with several times the body weight in running.",
+   "images": []
+  },
+  {
+   "id": "e126",
+   "from": "quadriceps_femoris",
+   "to": "patellar_ligament",
+   "name": "Pull over the kneecap",
+   "etymology": "Latin patella 'small dish'",
+   "function": "The patella is built into the tendon and increases its lever arm at the knee.",
+   "images": []
+  },
+  {
+   "id": "e127",
+   "from": "tensor_fasciae_latae",
+   "to": "iliotibial_tract",
+   "name": "Tension of the outer thigh band",
+   "etymology": "Latin tendere 'to stretch'",
+   "function": "The pull braces the straight knee from the outside and saves strength in standing.",
+   "images": []
+  },
+  {
+   "id": "e128",
+   "from": "gluteus_maximus",
+   "to": "iliotibial_tract",
+   "name": "Pull from the buttock into the band",
+   "etymology": "Greek gloutos 'buttock'",
+   "function": "About three quarters of the muscle end in this band and only the lower deep part on the femur.",
+   "images": []
+  },
+  {
+   "id": "e129",
+   "from": "semitendinosus",
+   "to": "pes_anserinus",
+   "name": "Rear strand of the goose foot",
+   "etymology": "Latin anser 'goose'",
+   "function": "The hindmost of the three tendons, easy to feel behind the bent knee on the inside.",
+   "images": []
+  },
+  {
+   "id": "e130",
+   "from": "gracilis",
+   "to": "pes_anserinus",
+   "name": "Middle strand of the goose foot",
+   "etymology": "Latin anser 'goose'",
+   "function": "The middle of the three tendons, guarding the knee against buckling inwards.",
+   "images": []
+  },
+  {
+   "id": "e131",
+   "from": "sartorius",
+   "to": "pes_anserinus",
+   "name": "Front strand of the goose foot",
+   "etymology": "Latin anser 'goose'",
+   "function": "The foremost and flattest of the three tendons, covering the other two.",
+   "images": []
+  }
+ ]
+}
