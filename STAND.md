@@ -17,12 +17,13 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-23: Neuer Datensatz **Human Digestive System** (286/105), Test `test_digestive.py`. App für viele Datensätze: gemeinsames Tageslimit für neue Karten, Reihenfolge auf Today, „Next: …“ nach einer Lernrunde, Katalog über die volle Breite (`test_today_many.py`).
 - 2026-12-23: Zweite Code-Durchsicht mit Korrekturen (`test_session.py`): „Next“ nach falsch getippter Antwort, Namen ähnlicher Strukturen gelten nicht mehr als Tippfehler, Lernrunde geht nach dem Nachschlagen weiter, neue Karten vom Überblick zum Detail, ungespeicherter Text im Bearbeiten-Formular bleibt, Zurücksetzen behält die Studienliste. Neuer Datensatz **Human Urinary System** (335/125), Test `test_urinary.py`. Aus Fachwissen, auf dem Handy ungeprüft.
 - 2026-12-23: Neuer Datensatz **Human Endocrine System** (309/148), Test `test_endocrine.py`. Aus Fachwissen, nicht gegen ein Lehrbuch geprüft.
+- 2026-12-23: Neuer Datensatz **Human Immune System** (299/145), Test `test_immune.py`. Aus Fachwissen, nicht gegen ein Lehrbuch geprüft.
 
 ## Offen / nächste Schritte
 
 1. Holger lernt mit den Datensätzen und meldet Fehler; Bilder (Wellcome, Commons) und die neuen Spiele auf dem Handy bestätigen.
 2. Auf dem Handy prüfen: „Back up everything“ und „Share backup“ (wohin speichert Android?), Wiederherstellen auf einem zweiten Gerät, Aussprache 🔊, Schnellrunde, Textgröße.
-3. Fachliche Prüfung der neun Datensätze gegen ein Lehrbuch (auch das Durchlesen vom 2026-12-23 war nur aus Fachwissen). Auf dem Handy: Today → „Show“ → „Update all“, damit die neuen Texte ankommen; prüfen, ob das klappt.
+3. Fachliche Prüfung der zehn Datensätze gegen ein Lehrbuch (auch das Durchlesen vom 2026-12-23 war nur aus Fachwissen). Auf dem Handy: Today → „Show“ → „Update all“, damit die neuen Texte ankommen; prüfen, ob das klappt.
 4. Automatische Sicherung auf einer echten SD-Karte prüfen (☰ → Storage and images). Zweitnamen bei Bedarf in `datasets/<name>/synonyms.txt` ergänzen.
-5. Phase 3: Mehrdatei-Themen mit globalen IDs, `type` an Kanten. Weitere Themen: Immunsystem, Fortpflanzung, Haut und Sinne als eigene Quellordner (Muster: `datasets/skeletal/`, Test `test_skeletal.py`).
+5. Phase 3: Mehrdatei-Themen mit globalen IDs, `type` an Kanten. Weitere Themen: Fortpflanzung, Haut und Sinne als eigene Quellordner (Muster: `datasets/skeletal/`, Test `test_skeletal.py`).
 6. Android-APK nur falls der Browser-Speicher nicht reicht.

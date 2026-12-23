@@ -110,3 +110,7 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 ## 2026-12-23 · Datensatz Hormone
 - **Rückkopplungen sind eigene Verbindungen** (z. B. Cortisol → CRH), damit jede Achse als Kreis sichtbar ist. Ihre Namen nennen die Wirkung („Report: enough stress steroid“), nicht das Ziel.
 - **Hormone stehen bei ihrer Drüse**, auch wenn Niere, Herz und Verdauung sie im eigenen Datensatz schon haben; jeder Datensatz soll allein lernbar sein.
+
+## 2026-12-23 · Datensatz Immunsystem
+- **Lymphgefäße gehören hierher**, nicht zum Kreislauf, weil Lymphknoten und wandernde Abwehrzellen ohne sie nicht verständlich sind.
+- **Hemmende Wirkungen sind auch Verbindungen** (z. B. PD-1 → Killerzelle); der Name sagt, dass gebremst wird („Brake in the tissue“).
