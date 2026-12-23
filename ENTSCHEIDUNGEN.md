@@ -141,3 +141,6 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - **Die richtige Antwort darf nicht an der Länge erkennbar sein** (Test: höchstens 40 % sind die längste).
 - **Fälle kommen seltener wieder als Karten** (14, 45, 120 Tage, nach Fehlern 3). Zu frühes Wiederholen verlängert den Abstand nicht.
 - **Hinweis „keine medizinische Beratung“** steht auf der Übersichtsseite.
+
+## 2026-12-23 · Gleiche Angaben in allen Datensätzen
+- **Steht eine Zahl in mehreren Datensätzen, muss sie überall gleich sein.** Nennen Quellen verschiedene Werte, steht überall dieselbe Spanne (z. B. 100 bis 500 Millionen Nervenzellen im Darm). Vor einer Änderung mit `grep` in allen Quellordnern und den Fallbeispielen suchen.
