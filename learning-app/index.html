@@ -124,7 +124,7 @@ dialog{border:1px solid var(--bd);border-radius:16px;padding:18px;width:min(720p
 dialog::backdrop{background:#0007}
 dialog h3{margin:0 0 10px}
 .r3{flex-wrap:nowrap}.r3 button{flex:1 1 auto;padding-left:6px;padding-right:6px;white-space:nowrap}
-#updn .box,#welLang .box{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:12px}#updn button{margin-left:6px}
+.olang{min-height:36px;padding:4px 12px;font-size:13px}#updn .box,#welLang .box{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:12px}#updn button{margin-left:6px}
 dialog .sgrp,dialog .box{border:1px solid var(--bd);border-radius:12px;padding:6px 12px 12px;margin-top:10px}.sgrp>b,.box>b{font-size:13px}.adv{margin-top:10px}.adv summary{cursor:pointer;color:var(--ac)}
 dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 .menu .mh{margin:14px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.menu .mh:first-child{margin-top:0}
@@ -558,7 +558,7 @@ function showNode(id){
   const ks=kids[id]||[],cons=data.edges.filter(e=>e.from===id||e.to===id);
   const sub=ks.length?`<details class="dsec" open><summary>Consists of (${ks.length})</summary><div class="chips">${ks.map(k=>link(k,N[k].name)).join('')}</div></details>`:'';
   $('#detail').innerHTML=`${hrow(n.name)}${n.parent&&N[n.parent]?`<span class="hint">Part of</span> ${plink(n.parent)}`:'<span class="tag">Top-level structure</span>'}
-${synOf(n).length?`<div class="hint" style="margin-top:4px">Also called: ${esc(synOf(n).join(', '))}</div>`:''}${n.en?`<div class="hint" id="nen">Englisch: ${esc(n.en)}</div>`:''}
+${synOf(n).length?`<div class="hint" style="margin-top:4px">Also called: ${esc(synOf(n).join(', '))}</div>`:''}${n.en?`<div class="hint" id="nen">Englisch: ${esc(n.en)}</div>`:''}${hasOther(n)?`<div style="margin-top:6px"><button class="olang" data-act="othl" aria-expanded="false" aria-label="${LANG==='de'?'Show this text in English':'Show this text in German'}">🌐 ${LANG==='de'?'EN':'DE'}</button></div><div id="oth"></div>`:''}
 <div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Learn this</button><button data-act="study-toggle">${studySet().has(id)?'★ In study list · remove':'☆ Add to study list'}</button>${(kids[id]||[]).length?`<button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'− Remove with substructures':'＋ Add with substructures ('+(branchIds(id).length-1)+')'}</button>`:''}${cons.length||branchIds(id).some(i=>i!==id&&data.edges.some(e=>e.from===i||e.to===i))?`<button data-map="${esc(id)}">🗺 Map</button>`:''}${(kids[id]||[]).length?'<button data-act="sum">📄 Summary</button>':''}<button data-cmp="${esc(id)}">⚖ Compare</button></div>
 <div class="sec"><b>Function &amp; description</b>${n.function?esc(n.function):'<span class="hint">Nothing written yet.</span>'}</div>
 ${n.note?`<div class="sec note"><b>My note</b>${esc(n.note)}</div>`:''}
@@ -1677,7 +1677,7 @@ function maskName(n){
 /* leaving the page (to look something up, to another tab) does not end a session: it goes on as long as nothing about it changed */
 const lsSig=()=>JSON.stringify([curTitle,cardScopeNow(),['branch','node'].includes(cardScopeNow())?selId:'',cardScopeNow()==='list'?[...studySet()]:0,learnMode,learnAhead,learnOnly,srs,extraQ,data.nodes.length,data.edges.length,new Date(dayStart()).toDateString()]);
 function canResume(){
-  if(!ls||ls.mix||!ls.queue.length||!(ls.done||ls.undo||(ls.step&&ls.step.picked>=0))||Date.now()-ls.at>2*36e5)return false;
+  if(!ls||ls.mix||!ls.queue.length||!(ls.done||ls.undo||ls.back||(ls.step&&ls.step.picked>=0))||Date.now()-ls.at>2*36e5)return false;
   const was=selId;
   if(['branch','node'].includes(ls.scope)&&N[ls.sel])selId=ls.sel;   /* looking at another structure does not change what is being learned */
   const pc=P().cards;
@@ -1941,7 +1941,7 @@ const ACT={
   corescope:()=>{cardScope=cardScope==='core'?'all':'core';try{localStorage.setItem('wg_cscope',cardScope)}catch(e){}showToday()},
   rswap:()=>{const v=curView;if(v&&v.k==='r'&&v.to)showRoute(v.to,v.id)},route:()=>showRoute(mapId),
   sum:()=>{if(selId)showSummary(selId)},sumhide:()=>{sumHide=!sumHide;const y=$('#pDetail').scrollTop;showSummary(sumId);$('#pDetail').scrollTop=y},sumprint:()=>{try{window.print()}catch(e){toast('Printing is not available here.')}},
-  next:nextQ,sug:openSug,edgemap:()=>{const e=E[selE];if(e)showMap(e.from,e.id)},
+  othl:showOther,next:nextQ,sug:openSug,edgemap:()=>{const e=E[selE];if(e)showMap(e.from,e.id)},
   cflip:()=>{if(cs){cs.shown=true;drawCard()}},
   'learn-here':()=>{if(!selId)return;cardScope='branch';try{localStorage.setItem('wg_cscope','branch')}catch(e){}showLearn(false,'',true)},
   'study-toggle':()=>{if(!selId)return;const on=toggleOne(selId);toast(on?'Added to your study list.':'Removed from your study list.');renderTree();showNode(selId)},
@@ -2388,6 +2388,7 @@ async function loadIndex(saved){
   caseSrc=c.cases&&typeof c.cases.file==='string'&&/^[\w.-]+\/[\w.-]+\.json$/.test(c.cases.file)?c.cases:null;
   const f=x=>x&&typeof x.file==='string'&&/^(?:de\/)?[\w.-]+\.json$/.test(x.file);
   if(LANG==='de'&&c.cases&&f(c.cases.de))caseSrc=c.cases.de;
+  catOther={};c.datasets.forEach(e=>{if(e&&f(e)&&f(e.de))catOther[e.title]=LANG==='de'?e:{...e,...e.de}});
   catItems=c.datasets.filter(e=>e&&typeof e.title==='string'&&f(e)).map(e=>LANG==='de'&&f(e.de)?{...e,...e.de}:e);
 }
 /* one dataset file; the fingerprint must match the catalog, so that an older saved copy never counts as the new version */
@@ -2399,6 +2400,26 @@ async function fetchDataset(e){
   const b=await r.arrayBuffer();
   if(can){if(!await same(b))throw new Error('the new version has not arrived yet, try again in a few minutes');keepFile(e.file,b.slice(0))}
   return new TextDecoder().decode(b);
+}
+/* one structure in the other language, below its name; the app itself stays in its language */
+let catOther={},othC={t:'',m:null};
+const hasOther=n=>{const x=lib[curTitle];return !!(webVersion()&&x&&x.src&&x.src.base&&x.src.base[nkey(n)]!==undefined)};
+async function otherOf(t,id){
+  if(!catItems.length)try{await loadIndex(true)}catch(e){await loadIndex()}
+  const e=catOther[t];if(!e)return null;
+  if(othC.t!==t)othC={t,m:new Map(parseDataset(await fetchDataset(e)).nodes.map(n=>[n.id,n]))};
+  return othC.m.get(id)||null;
+}
+async function showOther(){
+  const b=$('.olang'),box=$('#oth'),id=selId;if(!b||!box||b.disabled)return;
+  if(box.innerHTML){box.innerHTML='';b.setAttribute('aria-expanded','false');return}
+  b.disabled=true;let h;
+  try{
+    const n=await otherOf(curTitle,id);
+    h=n?`<div class="box" lang="${LANG==='de'?'en':'de'}" style="margin:8px 0 0"><b>${esc(n.name)}</b>${synOf(n).length?`<div class="hint">${esc(synOf(n).join(', '))}</div>`:''}${n.function?`<div style="margin-top:6px">${esc(n.function)}</div>`:''}${n.etymology?`<div class="hint" style="margin-top:6px">${esc(n.etymology)}</div>`:''}</div>`:'<p class="hint">This text does not exist in the other language.</p>';
+  }catch(e){h='<p class="hint">Could not load the other language. The app needs the internet once for this.</p>'}
+  b.disabled=false;if(!box.isConnected)return;
+  box.innerHTML=h;b.setAttribute('aria-expanded','true');
 }
 /* catalog datasets that are not on this device */
 const missing=()=>catItems.filter(e=>!lib[e.title]);
@@ -2494,7 +2515,7 @@ async function turnLang(l){
         const j=parseDataset(await fetchDataset(e));
         if(!langOff(e))continue;
         if(!free(e)){wait++;continue}
-        await updateDataset(e.title,j,e.sha1);langSt.n++;updNote();
+        await updateDataset(e.title,j,e.sha1);langSt.n++;updNote();goBack();
       }catch(err){fail++}
     }
   }));
@@ -3228,7 +3249,43 @@ function langHint(){
   try{if(LANG!=='en'||!webVersion()||!/^de\b/i.test(navigator.language||'')||localStorage.getItem('wg_lang'))return ''}catch(e){return ''}
   return '<div class="box" data-langhint lang="de">🇩🇪 <b>Die App gibt es auch auf Deutsch.</b> <span class="hint">Lernstand und Notizen bleiben erhalten.</span><div class="row" style="margin:8px 0 0"><button class="p" data-m="lang">Auf Deutsch umschalten</button><button data-keepen>Bei Englisch bleiben</button></div></div>';
 }
-function setLang(l){try{localStorage.setItem('wg_lang',l)}catch(e){}toast(l==='de'?'Deutsch …':'English …');setTimeout(()=>location.replace(pageFor(l)),30)}
+/* after a change of language: back to the same structure, page or learning session */
+let backTo=null;
+async function setLang(l){
+  try{localStorage.setItem('wg_lang',l)}catch(e){}
+  toast(l==='de'?'Deutsch …':'English …');
+  try{
+    if(ls&&ls.queue.length&&ls.queue[0].nu)learnNext();   /* a wrong answer is already graded: go on with the next card */
+    const v=curView&&curView.k!=='t'?{...curView,t:curTitle}:null;
+    if(v)sessionStorage.setItem('wg_back',JSON.stringify({at:Date.now(),v,sel:selId,ahead:learnAhead,only:learnOnly,cs:cardScope,
+      ls:ls&&ls.queue.length?{...ls,step:null,cur:null,undo:null,missed:[...ls.missed.entries()]}:null}));
+  }catch(e){}
+  await Promise.race([kvGet('last'),new Promise(r=>setTimeout(r,800))]);   /* what was just saved must be written first */
+  location.replace(pageFor(l));
+}
+function readBack(){
+  try{const b=JSON.parse(sessionStorage.getItem('wg_back')||'null');sessionStorage.removeItem('wg_back');if(b&&b.v&&Date.now()-b.at<12e4&&lib[b.v.t])backTo=b}catch(e){}
+}
+/* waits until the texts it needs have changed; whoever goes somewhere else in the meantime is left alone */
+function goBack(){
+  const b=backTo;if(!b)return;
+  if(!atHome()){backTo=null;return}
+  const L=LANG==='de'?'Deutsch':'English',old=t=>{const x=lib[t];return !!(x&&x.src&&((x.data.meta||{}).language||'English')!==L&&!catItems.some(e=>e.title===t&&!turnable(e)))};
+  if(old(b.v.t)||(b.v.k==='l'&&b.ls&&b.ls.mix&&b.ls.queue.some(c=>old(c.t))))return;
+  backTo=null;
+  try{
+    if(!switchTo(b.v.t))return;
+    if(b.sel&&N[b.sel])selId=b.sel;
+    if(['all','core','list','branch','node'].includes(b.cs))cardScope=b.cs;
+    learnAhead=!!b.ahead;learnOnly=b.only||'';
+    if(b.ls){
+      ls={...b.ls,back:true,missed:new Map(b.ls.missed.map(([k,c])=>{const x=lib[c.t||b.v.t],o=x&&x.data[c.kind==='n'?'nodes':'edges'].find(o=>o.id===c.id);return [k,{...c,nm:o?o.name:c.nm}]}))};
+      const was=selId;if(!ls.mix&&N[ls.sel])selId=ls.sel;
+      ls.sig=ls.mix?mixSig():lsSig();selId=was;
+    }
+    if(b.v.k!=='l')restoreView(b.v);else if(b.v.mix)showMix();else showLearn(b.ahead,b.only);
+  }catch(e){showToday()}
+}
 const MENU={lang:()=>setLang(LANG==='de'?'en':'de'),
   lib:openLib,
   cat:openCatalog,inst:showInstall,srs:openSrs,study:need(showStudy),practice:need(()=>showPractice()),cases:need(showCases),hear:need(showHear),roots:need(()=>showRoots()),conf:need(showConf),theme:cycleTheme,upd:checkUpdate,fresh:reloadFresh,quiz:need(()=>{quizScope='all';showQuiz()}),
@@ -3441,7 +3498,7 @@ function showEmpty(){
   await initStore();
   const t=lib[last]?last:Object.keys(lib)[0];
   if(t){load(clone(lib[t].data),true);showToday()}else showEmpty();
-  autoBackup().then(backupReminder);lookForDataUpdates();setupSW();setupInstall();
+  autoBackup().then(backupReminder);readBack();goBack();lookForDataUpdates().then(goBack);setupSW();setupInstall();
   if(canShareFiles())$('#mShare').style.display='';
   $('#saShare').onclick=shareApp;$('#saCopy').onclick=()=>copyText(appUrl(),'Link copied: '+appUrl());$('#saUrl').onfocus=e=>e.target.select();
   document.documentElement.dataset.ready='1';

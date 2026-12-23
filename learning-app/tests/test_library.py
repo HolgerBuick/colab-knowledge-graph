@@ -112,7 +112,7 @@ with sync_playwright() as pw:
     check('deleting everything returns to the empty start',pg.inner_text('#title')=='Study app' and titles(pg)==[] and pg.is_visible('#dLib'))
     pg.click('#dLib [data-close]')
     check('and the welcome text is back','Welcome' in pg.inner_text('#tree'))
-    pg.reload(); ready(pg)
+    pg.wait_for_timeout(500); pg.reload(); ready(pg)   # closing a dialog goes back in history; let that settle first
     check('empty after restart too',pg.inner_text('#title')=='Study app' and titles(pg)==[])
 
     check('no JS errors (library)',not logs,logs)

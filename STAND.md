@@ -26,6 +26,7 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-23: Vier Erweiterungen: **🔀 Mix-ups** (falsche Antworten werden als Paar gemerkt und gezielt geübt), **⚖ Compare** (zwei Strukturen nebeneinander), **🏛 Word roots** (882 Wortstämme aus den Herkunftsangaben, mit Übung), **🎧 Listen** (Vorlesen mit Denkpause). Test `test_roots_mixups_listen.py`. Das Vorlesen ist nur mit einer nachgebauten Stimme getestet, auf dem Handy ungeprüft. „Fehler melden“-Knopf: von Holger vorerst abgelehnt.
 - 2026-12-23: **Deutsche Fassung** der ganzen App: Oberfläche, alle zwölf Datensätze (4.377 Strukturen, 1.590 Verbindungen, Herkunftsangaben), 26 Fallbeispiele. Umschalten über ☰ → „App auf Deutsch“ / „App in English“; Handys mit deutscher Einstellung bekommen es angeboten. Lernstand, Notizen und eigene Texte bleiben. Test `test_german.py`. Übersetzung aus Fachwissen, nicht gegen ein Lehrbuch geprüft; auf dem Handy ungeprüft (vor allem die deutsche Vorlesestimme).
 - 2026-12-23: **Sprachwechsel beschleunigt** (Holger meldete: sehr lange nichts zu sehen). Dateien laden gleichzeitig, beide Sprachen bleiben auf dem Gerät (zurück ohne Internet), Fortschrittsbalken auf Today, läuft auch außerhalb von Today weiter, Fehler mit „Noch einmal versuchen“. Test `test_language_switch.py`. Auf dem Handy ungeprüft.
+- 2026-12-23: **Sprachwechsel an Ort und Stelle:** Struktur, Karte, Lernrunde usw. bleiben offen; Knopf **🌐 EN / DE** auf der Strukturseite zeigt einen Text in der anderen Sprache. Auf dem Handy ungeprüft.
 
 ## Offen / nächste Schritte
 

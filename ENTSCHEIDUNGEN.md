@@ -158,3 +158,5 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - **Herkunftsangaben werden mit einer Wortliste übersetzt** (rund 1.900 Bedeutungen), damit dasselbe Wort überall gleich übersetzt ist.
 - **Zahlen müssen in beiden Sprachen gleich sein;** der Bau prüft das bei jedem Text.
 - **Deutsch wird angeboten, nicht erzwungen** (nur bei deutscher Handysprache, bis man sich entschieden hat).
+- **Kein Umschalten ohne Neuladen der Seite:** großer Umbau für etwa eine Sekunde Gewinn. Stattdessen merkt sich die App die Stelle und kehrt dorthin zurück. Ein laufendes Quiz oder ein Fall beginnt dabei neu, eine Lernrunde nicht.
+- **Den Knopf „EN / DE“ gibt es nur auf der Strukturseite,** nicht auf Lernkarten, damit diese übersichtlich bleiben und nichts verraten.

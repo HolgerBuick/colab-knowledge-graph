@@ -151,7 +151,7 @@ with sync_playwright() as pw:
     pg.click('#bMenu'); pg.click('[data-m=upd]')
     pg.wait_for_function("!document.querySelector('#upd').hidden",timeout=15000)
     check('update: "new version" notice appears',True)
-    pg.click('#updGo')
+    with pg.expect_navigation(timeout=15000): pg.click('#updGo')   # the page reloads itself
     pg.wait_for_function("navigator.serviceWorker.controller&&true"); pg.wait_for_selector('html[data-ready]',timeout=15000)
     keys=pg.evaluate("caches.keys()")
     check('update: new cache active, old shell cache removed',any(k=='wg-shell-stamp:testtesttest' for k in keys) and not any(k.startswith('wg-shell-')and k!='wg-shell-stamp:testtesttest' for k in keys),keys)
