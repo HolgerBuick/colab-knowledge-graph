@@ -12,7 +12,7 @@ D=lambda f:json.loads((ROOT/'datasets'/(f+'.json')).read_text(encoding='utf-8'))
 with sync_playwright() as pw:
     b=pw.chromium.launch(); pg=b.new_context(viewport={'width':390,'height':800}).new_page(); je=[]; pg.on('pageerror',lambda e:je.append(str(e)))
     ev=pg.evaluate
-    pg.goto((ROOT/'index.html').as_uri()); pg.wait_for_selector('html[data-ready]'); ev("extraQ=false;FUZZ=false")
+    pg.goto((ROOT/'index.html').as_uri()); pg.wait_for_selector('html[data-ready]'); ev("extraQ=false;FUZZ=false;mapX=false")
     ev("async l=>{for(const d of l)await addDataset(d)}",[D('urinary-system'),D('endocrine-system'),D('cardiovascular-system')])
     ev("load(clone(lib['Human Urinary System'].data),true)")
     # ---- map

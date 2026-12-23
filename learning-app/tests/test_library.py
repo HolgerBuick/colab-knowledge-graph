@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     pg.goto(URL); ready(pg)
 
     # ---- empty start
-    check('starts empty with welcome text and import button',pg.inner_text('#title')=='Study app' and pg.is_visible('[data-wel]') and 'No dataset yet' in pg.inner_text('#tree'))
+    check('starts empty with welcome text and import button',pg.inner_text('#title')=='Study app' and pg.is_visible('[data-wel]') and 'Welcome' in pg.inner_text('#tree'))
     check('nothing saved yet',titles(pg)==[])
     pg.click('#bMenu'); pg.click('[data-m=cards]')
     check('flashcards without a dataset only explain what to do','Import a dataset first' in pg.inner_text('#toast'),pg.inner_text('#toast'))
@@ -111,7 +111,7 @@ with sync_playwright() as pw:
         pg.click('[data-ldel=%s]'%json.dumps(t)); pg.click('#askYes')
     check('deleting everything returns to the empty start',pg.inner_text('#title')=='Study app' and titles(pg)==[] and pg.is_visible('#dLib'))
     pg.click('#dLib [data-close]')
-    check('and the welcome text is back','No dataset yet' in pg.inner_text('#tree'))
+    check('and the welcome text is back','Welcome' in pg.inner_text('#tree'))
     pg.reload(); ready(pg)
     check('empty after restart too',pg.inner_text('#title')=='Study app' and titles(pg)==[])
 

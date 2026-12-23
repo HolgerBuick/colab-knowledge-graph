@@ -66,7 +66,7 @@ with sync_playwright() as pw:
     # ---- 2. storage failure is visible
     ctx,pg,logs=fresh(b); pg.goto(URL); ready(pg)
     check('no warning at start',not pg.is_visible('#warn'))
-    check('fresh start shows the empty state',pg.inner_text('#title')=='Study app' and 'No dataset yet' in pg.inner_text('#tree'))
+    check('fresh start shows the empty state',pg.inner_text('#title')=='Study app' and 'Welcome' in pg.inner_text('#tree'))
     fixture(pg)
     check('test graph starts without a notice toast',"Loaded with" not in pg.evaluate("document.body.innerText"))
     check('test graph has no data-check findings',pg.evaluate('dataIssues(false).length')==0,pg.evaluate('dataIssues(false)'))

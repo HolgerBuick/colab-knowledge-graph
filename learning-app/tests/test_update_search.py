@@ -1,6 +1,6 @@
 """Dataset updates that keep own work, undo, search (other names, US spelling, other datasets), automatic folder backup,
 practice counting for the daily goal. Run: python3 tests/test_update_search.py"""
-import json, threading, http.server, functools, copy
+import hashlib, json, threading, http.server, functools, copy
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 APP=Path(__file__).resolve().parent.parent
@@ -15,13 +15,14 @@ V2=copy.deepcopy(V1); V2['nodes']=[n for n in V2['nodes'] if n['id']!='g']
 for n in V2['nodes']: n['function']=n['function'].replace('Old','New')
 V2['nodes'].append(N_('n','Newcomer','a','Only in the new version.'))
 V2['edges']=[{'id':'e1','from':'n','to':'b','name':'Newcomer to beta','etymology':'','function':'Inserted first.'},{'id':'e2','from':'b','to':'c','name':'Beta to gamma','etymology':'','function':'New way.'},{'id':'e3','from':'c','to':'d','name':'Gamma to delta','etymology':'','function':'Second.'}]
+SHA={i:hashlib.sha1(json.dumps(v).encode()).hexdigest()[:12] for i,v in ((1,V1),(2,V2))}
 state={'v':1}
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(s,*a,**k): super().__init__(*a,directory=str(APP),**k)
     def log_message(s,*a): pass
     def do_GET(s):
         path=s.path.split('?')[0]; body=None
-        if path=='/datasets/index.json': body={'version':1,'datasets':[{'title':'Mini','file':'mini.json','structures':5,'connections':2,'sha1':'v%d'%state['v']}]}
+        if path=='/datasets/index.json': body={'version':1,'datasets':[{'title':'Mini','file':'mini.json','structures':5,'connections':2,'sha1':SHA[state['v']]}]}
         if path=='/datasets/mini.json': body=V1 if state['v']==1 else V2
         if body is None: return super().do_GET()
         b=json.dumps(body).encode(); s.send_response(200); s.send_header('Content-Type','application/json'); s.send_header('Content-Length',str(len(b))); s.end_headers(); s.wfile.write(b)
@@ -32,15 +33,15 @@ with sync_playwright() as pw:
     pg.on('pageerror',lambda e:je.append(str(e)))
     ev=pg.evaluate
     def boot(): pg.wait_for_selector('html[data-ready]'); ev("extraQ=false;FUZZ=false")
-    pg.goto(URL); boot()
+    pg.goto(URL); boot(); ev("localStorage.setItem('wg_autoupd','0');autoUpd=false")   # here the updates by button; by themselves: test_get_all.py
     ev("openCatalog()"); pg.click('[data-cadd="0"]'); pg.wait_for_function("curTitle==='Mini'"); pg.wait_for_timeout(400)
-    check('catalog dataset remembers its version',ev("lib.Mini.src.sha==='v1'&&Object.keys(lib.Mini.src.base).length===7"))
+    check('catalog dataset remembers its version',ev("lib.Mini.src.sha==='"+SHA[1]+"'&&Object.keys(lib.Mini.src.base).length===7"))
     # own work: edited text, note + picture, own structure, deleted structure, progress on both connections
     ev("""N.b.function='My own beta text.';N.c.note='remember me';N.c.images=[{url:'https://x.test/c.png',caption:'mine'}];
       data.nodes.push({id:'mine',name:'My node',parent:'a',etymology:'',function:'own',note:'',images:[]});data.nodes=data.nodes.filter(n=>n.id!=='d');data.edges=data.edges.filter(e=>e.id!=='e2');
       index();persist();P().cards['e:e1']={st:'review',ivl:9,ease:2.5,step:0,due:1,lapses:0,seen:3};saveProg()""")
     ev("kvGet('last')")
-    check('version survives own edits',ev("lib.Mini.src.sha")=='v1')
+    check('version survives own edits',ev("lib.Mini.src.sha")==SHA[1])
     pg.reload(); boot(); pg.wait_for_timeout(300)
     check('same version: no update notice',pg.inner_text('#updn').strip()=='')
     state['v']=2; pg.reload(); boot(); pg.wait_for_function("document.querySelector('#updn').textContent.includes('1 dataset update')")
@@ -53,7 +54,7 @@ with sync_playwright() as pw:
     check('update: connection keeps its id, so its card progress still belongs to it',ev("E.e1.name")=='Beta to gamma' and ev("E.e1.function")=='New way.' and ev("new Set(data.edges.map(e=>e.id)).size===data.edges.length"))
     check('update: no backup copy clutters the library, notice is gone',ev("Object.keys(lib)")==['Mini'] and pg.inner_text('#updn').strip()=='' and pg.locator('[data-cupd]').count()==0)
     ev("dlg.cat.close()"); pg.wait_for_timeout(500); pg.reload(); boot()
-    check('update is saved',ev("N.a.function")=='New text of alpha.' and ev("lib.Mini.src.sha")=='v2')
+    check('update is saved',ev("N.a.function")=='New text of alpha.' and ev("lib.Mini.src.sha")==SHA[2])
     ev("openLib()"); pg.click('[data-lundo]'); pg.wait_for_timeout(200); pg.click('dialog[open] >> text="Go back"'); pg.wait_for_function("N.a.function==='Old text of alpha.'")
     check('undo brings the earlier version back',ev("!!N.g&&N.b.function==='My own beta text.'") and ev("!lib.Mini.old"))
     pg.wait_for_timeout(300); ev("document.querySelectorAll('dialog[open]').forEach(d=>d.close())"); pg.wait_for_timeout(500)

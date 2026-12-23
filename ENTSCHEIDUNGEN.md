@@ -127,3 +127,10 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - **„Way to…“ folgt zuerst den Pfeilen.** Gibt es nur den umgekehrten Weg, wird er angeboten; sonst zeigt die App die kürzeste Verknüpfung und kennzeichnet Schritte gegen die Richtung.
 - **Die Zusammenfassung bewertet nichts** und ändert den Kartenplan nicht; sie ist zum Lesen, Abdecken und Drucken da.
 - **Haut und Sinne sind ein Datensatz**, weil die Haut selbst ein Sinnesorgan ist. Seh- und Hörbahn stehen auch im Nervensystem; jeder Datensatz soll allein lernbar sein.
+
+## 2026-12-23 · Verbundene Datensätze, Essentials, alles laden und selbst aktualisieren
+- **Datensätze werden beim Anzeigen verbunden, nicht in den Dateien.** Jeder bleibt allein lernbar. Zusammengefügt wird über Namen und Zweitnamen; Kürzel bis drei Buchstaben zählen nicht, und eine kleine Liste trennt gleiche Namen mit anderer Bedeutung (Foramen ovale in Herz und Schädel, Hauptzellen in Magen und Nebenschilddrüse).
+- **Ein Weg im geöffneten Datensatz geht vor,** auch wenn über andere ein kürzerer führt.
+- **Essentials werden berechnet statt von Hand gepflegt.** 4.377 Strukturen sind bei 20 neuen Karten am Tag fast ein Jahr; der Einstieg über das Wichtigste ist in Wochen zu schaffen. Eine fachliche Auswahl kann später dazukommen.
+- **Datensatz-Updates kommen von selbst** (Wunsch von Holger, ersetzt „nur auf Knopfdruck“). Eigenes bleibt, der Rückweg auch; wer zurückgeht, bekommt dieselbe Fassung nicht erneut. Nie mitten im Lernen. Datensätze ohne Katalog-Herkunft werden nur angeboten, weil eigene Texte dort nicht erkennbar sind.
+- **Beim ersten Öffnen fragt die App auf der Startseite**, statt ungefragt zu laden. Neue Datensätze werden einmal angeboten, gelöschte nicht wieder.

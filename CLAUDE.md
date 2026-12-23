@@ -21,9 +21,9 @@ Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Rep
 
 ## 3. Lern-App: Aufbau (Kurzfassung)
 
-- **Eine einzige Datei `learning-app/index.html`** (Vanilla JS, kein Build, offline). Kein eingebauter Datensatz: JSON in `learning-app/datasets/`, Import über ☰. Was auf dem Handy liegt, gehört dem Nutzer (Updates aus dem Katalog nur auf Knopfdruck; eigene Einträge bleiben, siehe `mergeUpdate`).
+- **Eine einzige Datei `learning-app/index.html`** (Vanilla JS, kein Build, offline). Kein eingebauter Datensatz: JSON in `learning-app/datasets/`, Import über ☰. Was auf dem Handy liegt, gehört dem Nutzer (neue Fassungen aus dem Katalog kommen seit 2026-12-23 auf Holgers Wunsch von selbst, abschaltbar im Katalog; eigene Einträge, Notizen, Bilder und Lernstand bleiben, siehe `mergeUpdate`, `autoUpdate`). Beim ersten Öffnen: „Get all datasets“.
 - Speicher: IndexedDB (`wg_main`, `wg_images`), Fallback localStorage. PWA mit `sw.js`; **`stamp_sw.py` nach jeder Änderung an index.html/Manifest/Symbolen.**
-- Lernen: Today, einheitliche Lernsitzung, Spaced Repetition (Anki V2), Studienliste, Quiz/Karten/Practice, Karte der Verbindungen, Weg zwischen zwei Strukturen, Themen-Zusammenfassung, Test mit Auswertung, Bilder-Vorschläge.
+- Lernen: Today, einheitliche Lernsitzung, Spaced Repetition (Anki V2), Studienliste, Quiz/Karten/Practice, Karte der Verbindungen und Weg zwischen zwei Strukturen (auch über Datensätze hinweg), „⭐ Essentials“ (das Wichtigste jedes Datensatzes), Themen-Zusammenfassung, Test mit Auswertung, Bilder-Vorschläge.
 - **Stolperfallen (nicht vergessen):** Tests warten auf `html[data-ready]`; Tests klicken `#bCards`, `#bRand`, `#bSel`, `#bStar` und `[data-m=…]`, also Menüpunkte nie hinter einem Einklapp-Element verstecken; `FUZZ` ist in Tests abschaltbar; keine erfundenen Bild-URLs.
 - **Details (Funktionsnamen, Speicherschlüssel, Navigation, Bilderquellen, Tests): `learning-app/ARCHITEKTUR.md` — bei Bedarf gezielt mit `grep` lesen.**
 
@@ -44,7 +44,7 @@ Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Rep
 ## 6. Befehle
 
 ```
-for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 37 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
+for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 39 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
 python3 learning-app/datasets/build_dataset.py
 python3 learning-app/datasets/build_catalog.py
 python3 learning-app/stamp_sw.py        # nach JEDER Änderung an index.html/Manifest/Symbolen
