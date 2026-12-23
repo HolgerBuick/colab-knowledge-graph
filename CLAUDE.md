@@ -46,7 +46,7 @@ Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Rep
 - **Oberfläche:** `de.html` wird erzeugt, nie von Hand ändern: Texte in `i18n/de.txt`, dann `build_de.py` (bricht ab, wenn ein Text fehlt), dann `stamp_sw.py`. Nach jeder Änderung an `index.html` nötig.
 - **Datensätze:** `datasets/<name>/de.txt` (gleiche ids, `id | Name | Funktion | Zweitnamen`, Verbindungen in der Reihenfolge von `edges.txt`). Herkunftsangaben übersetzt `etym_de.py` mit `datasets/de_words.txt`; ein neues Wort dort ergänzen. Ergebnis: `datasets/de/*.json`. Der Schlüssel bleibt der englische Titel (`meta.title`), angezeigt wird `meta.label`.
 - **Fallbeispiele:** `datasets/cases/de.txt`, gleiche Reihenfolge wie die englischen.
-- Beide Seiten teilen einen Speicher; beim Umschalten (☰ → Sprache) bleiben Lernstand, Notizen und eigene Texte. Gleicher deutscher Name, andere Sache: `HOMONYM` in `index.html`. Test: `test_german.py`.
+- Beide Seiten teilen einen Speicher; beim Umschalten (☰ → „App auf Deutsch“ / „App in English“) bleiben Lernstand, Notizen und eigene Texte. Gleicher deutscher Name, andere Sache: `HOMONYM` in `index.html`. Test: `test_german.py`.
 
 ## 6. Befehle
 
