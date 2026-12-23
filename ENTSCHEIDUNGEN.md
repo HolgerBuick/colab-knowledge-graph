@@ -92,3 +92,8 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 ## 2026-12-23 · Datensatz Atmung
 - **Muskeln, Nerven und Hämoglobin stehen hier noch einmal**, obwohl es sie in anderen Datensätzen gibt: Jeder Datensatz soll allein lernbar sein, und Verbindungen über Dateigrenzen gibt es noch nicht (Phase 3).
 - **Häufige Krankheiten sind dabei**, aber nur kurz und als Beispiel dafür, was ein Teil normalerweise leistet.
+
+## 2026-12-23 · Viele Datensätze gleichzeitig
+- **„New cards per day“ gilt für alle Datensätze zusammen.** Vorher galt es je Datensatz: sieben Datensätze ergaben 140 neue Karten am Tag und wenige Tage später eine nicht mehr schaffbare Menge an Wiederholungen. Wiederholungen bleiben je Datensatz begrenzt, damit nichts Gelerntes liegen bleibt. Wer mehr will, bekommt mit „＋ 20 more new“ Nachschub.
+- **Reihenfolge auf Today:** offener Datensatz, dann solche mit Wiederholungen, dann begonnene, dann neue. Alle behalten dieselben Knöpfe (Entscheidung vom 2026-12-09).
+- **Datensatz Verdauung:** Weg der Nahrung, Säfte und Aufnahme als Verbindungen; Bauchgefäße nur, soweit sie für den Darm nötig sind.

@@ -19,6 +19,7 @@ DATASETS={
   'skeletal':('skeletal-system.json','Human Skeletal System','Bones, joints and bone tissue: skull, spine, thorax, limbs and pelvis, joint types and ligaments, bone structure, development, repair and calcium balance, with etymology and function.'),
  'muscular':('muscular-system.json','Human Muscular System','Skeletal muscles from head to foot with action, attachments and nerve supply, plus muscle tissue, contraction, energy supply, fibre types and reflexes, with etymology and function.'),
  'respiratory':('respiratory-system.json','Human Respiratory System','Airways, lungs, pleura and alveoli, mechanics of breathing, lung function, transport of oxygen and carbon dioxide, control of breathing, defence, development and common disorders, with etymology and function.'),
+ 'digestive':('digestive-system.json','Human Digestive System','Mouth, oesophagus, stomach, intestines, liver, bile and pancreas, gut wall, enzymes, absorption, hormones and movement, blood supply and common disorders, with etymology and function.'),
  'cell_biology':('cell-biology.json','Cell Biology','Structure and function of the cell: membrane and transport, organelles, cytoskeleton, junctions, biomolecules, gene expression, signalling, cell cycle, cell death and cell types, with etymology and function.'),
 }
 SRC=OUT=TITLE=DESC=None

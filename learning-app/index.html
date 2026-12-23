@@ -113,6 +113,7 @@ dialog .sgrp,dialog .box{border:1px solid var(--bd);border-radius:12px;padding:6
 dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 .menu .mh{margin:14px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.menu .mh:first-child{margin-top:0}
 .mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mg button{width:100%;min-height:46px;text-align:left;font-size:14px;padding:6px 10px}.mg .full{grid-column:1/-1}
+#catList .li{display:block}#catList .li>.row{margin-top:8px!important}
 .li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
 .li>div:first-child{min-width:0;overflow-wrap:anywhere}.li .row{flex-wrap:nowrap;flex:none}
 #err{color:var(--dng);margin-top:8px;white-space:pre-wrap}
@@ -245,7 +246,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
   </div>
   <div class="sgrp"><b>2 · Each day</b>
     <label>Daily goal (answers per day)</label><input id="s_goal" type="number" min="1" max="9999" inputmode="numeric">
-    <label>New cards per day</label><input id="s_new" type="number" min="0" max="9999" inputmode="numeric">
+    <label>New cards per day (all datasets together)</label><input id="s_new" type="number" min="0" max="9999" inputmode="numeric">
     <label>Maximum reviews per day</label><input id="s_rev" type="number" min="0" max="9999" inputmode="numeric">
   </div>
   <div class="sgrp"><b>3 · Spacing of repetitions</b>
@@ -1056,9 +1057,12 @@ function streakDays(){
 }
 function histBump(d){const k=dayKey();hist[k]=Math.max(0,(hist[k]|0)+d);if(!hist[k])delete hist[k];kvSet('hist',hist)}
 function dayRec(p){const k=new Date(dayStart()).toDateString();if(!p.day||p.day.k!==k)p.day={k,n:0,r:0,xn:0};return p.day}
+/* new cards: one daily amount for all datasets together, otherwise every added dataset would add its own load of later reviews;
+   reviews: per dataset */
 function quota(title){
-  const p=prog[title],k=new Date(dayStart()).toDateString(),d=p&&p.day&&p.day.k===k?p.day:{n:0,r:0,xn:0};
-  return{new:Math.max(0,srs.newPerDay+(d.xn|0)-(d.n|0)),rev:Math.max(0,srs.revPerDay-(d.r|0))};
+  const k=new Date(dayStart()).toDateString(),day=p=>p&&p.day&&p.day.k===k?p.day:{n:0,r:0,xn:0},d=day(prog[title]);
+  const all=Object.values(prog).map(day).reduce((s,x)=>s+(x.xn|0)-(x.n|0),0);
+  return{new:Math.max(0,srs.newPerDay+all),rev:Math.max(0,srs.revPerDay-(d.r|0))};
 }
 /* "study ahead": reviews that are not due yet but fall due within three days, soonest first */
 function buildAhead(all,cap=20){
@@ -1301,16 +1305,19 @@ const inWords=ms=>{const h=Math.round(ms/36e5);return h<1?'less than an hour':h<
 function showToday(){
   selE=null;ed=null;
   const titles=Object.keys(lib).sort((a,b)=>(b===curTitle)-(a===curTitle));
-  const infos=titles.map(deckInfo).filter(Boolean),totalDue=infos.reduce((s,i)=>s+i.due,0);
+  /* order: the open one, then datasets with cards to repeat, then other started ones, then new ones */
+  const place=i=>i.title===curTitle?0:i.learning+i.review?1:i.learned?2:3;
+  const infos=titles.map(deckInfo).filter(Boolean).sort((a,b)=>place(a)-place(b)||a.title.localeCompare(b.title));
+  const newLeft=Math.min(quota('').new,infos.reduce((s,i)=>s+i.fresh,0)),repeat=infos.reduce((s,i)=>s+i.learning+i.review,0),totalDue=newLeft+repeat;
   $('#crumbs').textContent='Today';
   const dn=todayCount(),sk=streakDays(),goalPct=Math.min(100,Math.round(dn/srs.goal*100));
-  $('#detail').innerHTML='<h2>Today</h2><div class="goal"><div class="bar" title="Daily goal"><i style="width:'+goalPct+'%"></i></div><span class="hint">'+(dn>=srs.goal?'✓ Goal reached: ':'')+dn+' of '+srs.goal+' answers today'+(sk?' · 🔥 '+sk+' day'+(sk>1?'s':'')+' in a row':'')+'</span></div><p class="hint">'+(totalDue?totalDue+' card'+(totalDue>1?'s':'')+' to study'+(infos.length>1?' in '+infos.length+' datasets':''):'Nothing due. Come back later, or browse and explore.')+'</p>'+
+  $('#detail').innerHTML='<h2>Today</h2><div class="goal"><div class="bar" title="Daily goal"><i style="width:'+goalPct+'%"></i></div><span class="hint">'+(dn>=srs.goal?'✓ Goal reached: ':'')+dn+' of '+srs.goal+' answers today'+(sk?' · 🔥 '+sk+' day'+(sk>1?'s':'')+' in a row':'')+'</span></div><p class="hint">'+(totalDue?totalDue+' card'+(totalDue>1?'s':'')+' to study'+(infos.length>1?' in '+infos.length+' datasets: '+repeat+' to repeat, '+newLeft+' new (your choice from which dataset)':''):'Nothing due. Come back later, or browse and explore.')+'</p>'+
     '<div id="updn">'+updHtml()+'</div>'+
     infos.map(i=>`<div class="deck${i.title===curTitle?' cur':''}"><h3>${esc(i.title)}${i.title===curTitle?' <span class="hint">· open</span>':''}${i.listed?` <button class="tag" data-slist="${esc(i.title)}">★ study list</button>`:''}</h3>`+
       `<div class="stats">${i.due?`${[['new',i.fresh,'new'],['learning',i.learning,'learning'],['review',i.review,'to review']].map(([k,n,l])=>n?`<button class="tag" data-lonly="${esc(i.title)}|${k}">${n} ${l}</button>`:`<span class="tag off">${n} ${l}</span>`).join('')}`:`<span class="tag">${i.capped?'Daily limit reached ✓':'All caught up ✓'}</span>`}</div>`+
       `<div class="bar" title="${i.mastered} of ${i.total} cards mature"><i style="width:${i.total?Math.round(i.mastered/i.total*100):0}%"></i></div>`+
       `<span class="hint">${i.learned} of ${i.total} cards started · ${i.mastered} mature${!i.due&&i.next<Infinity?' · next card in '+inWords(i.next-Date.now()):''}</span>`+
-      `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Learn${i.due?' ('+Math.min(i.due,20)+')':''}</button>${!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Study ahead (${Math.min(i.ahead,20)})</button>`:''}<button data-open="${esc(i.title)}">☰ Browse</button></div><div class="row r3">${[['cards','🃏 Flashcards'],['quiz','🎲 Quiz'],['practice','🎮 Practice']].map(([k,l])=>`<button data-deckact="${esc(i.title)}|${k}">${l}</button>`).join('')}</div></div>`).join('')+
+      `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Learn${i.due?' ('+Math.min(i.due,20)+')':''}</button>${!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Study ahead (${Math.min(i.ahead,20)})</button>`:''}${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 more new</button>`:''}<button data-open="${esc(i.title)}">☰ Browse</button></div><div class="row r3">${[['cards','🃏 Flashcards'],['quiz','🎲 Quiz'],['practice','🎮 Practice']].map(([k,l])=>`<button data-deckact="${esc(i.title)}|${k}">${l}</button>`).join('')}</div></div>`).join('')+
     (infos.length?'':'<p class="hint">No datasets yet.</p>')+
     `<div class="row"><button data-act="cprog">📈 Progress</button><button data-m="practice">🎮 Practice</button><button data-m="lib">📚 Library</button><button data-m="cat">🌐 Dataset catalog</button></div>`;
   goTab('t');$('#pDetail').scrollTop=0;
@@ -1321,6 +1328,11 @@ function switchTo(title){
   if(title===curTitle||!lib[title])return true;
   return !!load(clone(lib[title].data),true,true);
 }
+/* after a session: the started dataset that has most cards to repeat now */
+function nextDeck(){
+  return Object.keys(lib).filter(x=>x!==curTitle).map(deckInfo).filter(i=>i&&i.learning+i.review>0).sort((a,b)=>(b.learning+b.review)-(a.learning+a.review))[0]||null;
+}
+const nextBtn=()=>{const n=nextDeck();return n?`<button class="p" data-learn="${esc(n.title)}">Next: ${esc(n.title)} (${n.learning+n.review} to repeat)</button>`:''};
 function openDeck(title,thenLearn,only){
   if(!switchTo(title))return;
   if(thenLearn)showLearn(false,only);else{goTab('o');pushView({k:'o'})}
@@ -1406,7 +1418,7 @@ function drawLearn(){
   const head=`<div class="qh"><span class="hint">${esc(curTitle)} · ${learnAhead?'studying ahead · ':''}${ls.due} ${learnAhead?'coming up':'due'}</span>${scopeSel('lscope','Learn scope',sc,o)}</div><div class="qh" style="margin-top:6px"><span class="hint">How to learn</span><select id="lmode" aria-label="Learn mode">${LMODES.map(([k,t])=>`<option value="${k}"${k===learnMode?' selected':''}>${t}</option>`).join('')}</select></div>`;
   if(!ls.all){box.innerHTML=head+'<p class="hint">'+(LFILTER[learnMode]?'No cards for this way of learning in this scope yet ('+(LMODES.find(m=>m[0]===learnMode)||[])[1]+'). Try another scope or another method.':'No cards in this scope yet.')+'</p>';return}
   if(!ls.queue.length){
-    box.innerHTML=head+`<div class="fc"><h2>${ls.total?'Session complete ✓':'Nothing due ✓'}</h2><p>${ls.total?`${ls.done} card${ls.done>1?'s':''} studied, ${ls.firstTry} right the first time.`:'No more cards are due today in this scope.'}</p><p class="hint">Cards you know return after longer breaks; missed cards come back sooner.</p>${ls.missed.size?'<div class="sec"><b>Look these up</b>'+[...ls.missed.values()].map(c=>c.kind==='n'?link(c.id,nm(c.id)):elink(c.id,E[c.id]?E[c.id].name:c.id)).join(' · ')+'</div>':''}<div class="row">${ls.due>ls.total?'<button class="p" data-act="lagain">Study more</button>':''}${(!ls.total&&!learnAhead&&(deckInfo(curTitle)||{}).ahead)?'<button data-ahead="'+esc(curTitle)+'">⏩ Study ahead</button>':''}${ls.cappedNew?'<button data-act="morenew">＋ 20 more new cards today</button>':''}<button data-act="today">🏠 Today</button><button data-act="cprog">📈 Progress</button></div></div>`;
+    box.innerHTML=head+`<div class="fc"><h2>${ls.total?'Session complete ✓':'Nothing due ✓'}</h2><p>${ls.total?`${ls.done} card${ls.done>1?'s':''} studied, ${ls.firstTry} right the first time.`:'No more cards are due today in this scope.'}</p><p class="hint">Cards you know return after longer breaks; missed cards come back sooner.</p>${ls.missed.size?'<div class="sec"><b>Look these up</b>'+[...ls.missed.values()].map(c=>c.kind==='n'?link(c.id,nm(c.id)):elink(c.id,E[c.id]?E[c.id].name:c.id)).join(' · ')+'</div>':''}<div class="row">${ls.due>ls.total?'<button class="p" data-act="lagain">Study more</button>':''}${(!ls.total&&!learnAhead&&(deckInfo(curTitle)||{}).ahead)?'<button data-ahead="'+esc(curTitle)+'">⏩ Study ahead</button>':''}${ls.cappedNew?'<button data-act="morenew">＋ 20 more new cards today</button>':''}${ls.due>ls.total?'':nextBtn()}<button data-act="today">🏠 Today</button><button data-act="cprog">📈 Progress</button></div></div>`;
     return;
   }
   if(!ls.step)learnStep();
@@ -2006,7 +2018,7 @@ async function openCatalog(){
 }
 function renderCatalog(){
   const ups=catItems.filter(needsUpdate).length;
-  $('#catList').innerHTML=(ups?`<div class="box"><b>${ups} update${ups>1?'s':''} available</b><p class="hint">Corrected and improved texts. Your learning progress, notes, pictures and own entries stay. You can go back in ☰ → Library.</p>${ups>1?'<button class="p" data-cupall>🔄 Update all</button>':''}</div>`:'')+(catItems.length?catItems.map((e,i)=>{
+  $('#catList').innerHTML=(ups?`<div class="box"><b>${ups} update${ups>1?'s':''} available</b><p class="hint">Corrected and improved texts. Your learning progress, notes, pictures and own entries stay. You can go back in ☰ → Library.</p>${ups>1?'<button class="p" data-cupall>🔄 Update all</button>':''}</div>`:'')+(catItems.length?catItems.map((e,i)=>({e,i,o:needsUpdate(e)?0:lib[e.title]?2:1})).sort((a,b)=>a.o-b.o||a.i-b.i).map(({e,i})=>{
     const inLib=!!lib[e.title],up=needsUpdate(e);
     return `<div class="li"><div><b>${esc(e.title)}</b>${inLib?` <span class="tag">${up?'update available':'in library'}</span>`:''}<br><span class="hint">${+e.structures||0} structures · ${+e.connections||0} connections${e.language?' · '+esc(e.language):''}${e.bytes?' · '+Math.round(e.bytes/1024)+' KB':''}</span>${e.description?'<div class="hint" style="margin-top:4px">'+esc(e.description)+'</div>':''}</div><div class="row" style="margin:0">${up?`<button class="p" data-cupd="${i}">🔄 Update</button>`:`<button class="p" data-cadd="${i}">${inLib?'Get again':'Add'}</button>`}</div></div>`}).join(''):'<p class="hint">The catalog is empty.</p>');
 }
@@ -2387,6 +2399,7 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-crate]'))return rateCard(+x.dataset.crate);
   if(x=t.closest('[data-lonly]')){const[ti,k]=x.dataset.lonly.split('|');return openDeck(ti,true,k)}
   if(x=t.closest('[data-slist]')){openDeck(x.dataset.slist,false);return showStudy()}
+  if(x=t.closest('[data-more]')){if(!switchTo(x.dataset.more))return;dayRec(P()).xn+=20;saveProg();return showLearn(false)}
   if(x=t.closest('[data-learn]'))return openDeck(x.dataset.learn,true);
   if(x=t.closest('[data-open]'))return openDeck(x.dataset.open,false);
   if(x=t.closest('[data-act]'))return ACT[x.dataset.act]?.();
