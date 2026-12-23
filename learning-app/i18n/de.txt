@@ -1,0 +1,1040 @@
+# Deutsche Texte der Lern-App. Format: siehe build_de.py. Nach jeder Änderung: build_de.py, dann stamp_sw.py.
+== const LANG='en'; ==> const LANG='de';
+== <button data-m="lang" lang="de" class="full">🇩🇪 App auf Deutsch</button> ==> <button data-m="lang" lang="en" class="full">🇬🇧 App in English</button>
+== href="manifest.webmanifest" ==> href="manifest-de.webmanifest"
+# ---- Mehrzahl und Satzbau
+== 'Loaded with '+n+' note'+(n>1?'s':'')+'. See ☰ → Data check.' ==> 'Geladen mit '+n+' Hinweis'+(n>1?'en':'')+'. Siehe ☰ → Datenprüfung.'
+== 'Node #'+(i+1)+' needs "id" and "name".' ==> 'Struktur Nr. '+(i+1)+' braucht "id" und "name".'
+== 'chosen':sOn?'some inside chosen':'not chosen' ==> 'gewählt':sOn?'teilweise gewählt':'nicht gewählt'
+== hit.length+' of '+data.nodes.length+' structures shown' ==> hit.length+' von '+data.nodes.length+' Strukturen angezeigt'
+== ${k} step${k>1?'s':''} each way ==> ${k} Schritt${k>1?'e':''} je Richtung
+== ':' in this dataset')+'.</p>' ==> ':' (in diesem Datensatz)')+'.</p>'
+== st.length+' step'+(st.length>1?'s':'')+(nd>1?' through '+nd+' datasets':'') ==> st.length+' Schritt'+(st.length>1?'e':'')+(nd>1?' durch '+nd+' Datensätze':'')
+== path:far?'dataset '+ ==> path:far?'Datensatz '+
+== 'All '+urls.length+' images are saved offline.' ==> 'Alle '+urls.length+' Bilder sind offline gespeichert.'
+== r.moved+' pictures moved' ==> r.moved+' Bilder verschoben'
+== ', '+r.left+' unknown files left in the folder' ==> ', '+r.left+' unbekannte Dateien bleiben im Ordner'
+== 'Remove '+unused.length+' pictures (' ==> unused.length+' Bilder entfernen ('
+== ${s.size} structure${s.size>1?'s':''} ==> ${s.size} Struktur${s.size>1?'en':''}
+== Remove ${esc(nm(id))} from the list ==> ${esc(nm(id))} von der Liste nehmen
+== c+' only' ==> 'nur '+c
+== You reviewed ${cs.total} card${cs.total>1?'s':''}. ==> Du hast ${cs.total} Karte${cs.total>1?'n':''} wiederholt.
+== ${lapses} lapse${lapses===1?'':'s'} ==> ${lapses}× vergessen
+== At ${srs.newPerDay} new cards a day you will have seen everything in ${daysFor(cnt[0])} ==> Bei ${srs.newPerDay} neuen Karten am Tag hast du alles einmal gesehen in ${daysFor(cnt[0])}
+== d<14?d+' day'+(d===1?'':'s'):d<70?'about '+Math.round(d/7)+' weeks':'about '+Math.round(d/30)+' months' ==> d<14?d+' Tag'+(d===1?'':'en'):d<70?'etwa '+Math.round(d/7)+' Wochen':'etwa '+Math.round(d/30)+' Monaten'
+== left+' cards left in your started datasets: '+daysFor(left)+' at '+srs.newPerDay+' new a day.' ==> 'In deinen begonnenen Datensätzen sind noch '+left+' Karten übrig, bei '+srs.newPerDay+' neuen am Tag zu schaffen in '+daysFor(left)+'.'
+== h<1?'less than an hour':h<24?'about '+h+' hour'+(h>1?'s':''):'about '+Math.round(h/24)+' day'+(h>=36?'s':'') ==> h<1?'weniger als einer Stunde':h<24?'etwa '+h+' Stunde'+(h>1?'n':''):'etwa '+Math.round(h/24)+' Tag'+(h>=36?'en':'')
+== ' · '+i.fresh+' new today' ==> ' · '+i.fresh+' neue heute'
+== aria-label="Browse ${esc(dsN(i.title))}" ==> aria-label="${esc(dsN(i.title))} ansehen"
+== aria-label="Learn ${esc(dsN(i.title))}" ==> aria-label="${esc(dsN(i.title))} lernen"
+== dn+' of '+srs.goal+' answers today'+(sk?' · 🔥 '+sk+' day'+(sk>1?'s':'')+' in a row':'') ==> dn+' von '+srs.goal+' Antworten heute'+(sk?' · 🔥 '+sk+' Tag'+(sk>1?'e':'')+' in Folge':'')
+== totalDue+' card'+(totalDue>1?'s':'')+' to study'+(infos.length>1?' in '+infos.length+' datasets: '+repeat+' to repeat, '+newLeft+' new (your choice from which dataset)':'') ==> totalDue+' Karte'+(totalDue>1?'n':'')+' zu lernen'+(infos.length>1?' in '+infos.length+' Datensätzen: '+repeat+' zu wiederholen, '+newLeft+' neue (aus welchem Datensatz, bestimmst du)':'')
+== [['new',i.fresh,'new'],['learning',i.learning,'learning'],['review',i.review,'to review']] ==> [['new',i.fresh,'neu'],['learning',i.learning,'im Lernen'],['review',i.review,'zu wiederholen']]
+== learnAhead?'coming up':'due' ==> learnAhead?'demnächst dran':'fällig'
+== ${ls.done} card${ls.done>1?'s':''} studied, ${ls.firstTry} right the first time. ==> ${ls.done} Karte${ls.done>1?'n':''} gelernt, ${ls.firstTry} gleich beim ersten Mal richtig.
+== 'No cards are due in any dataset'+(LFILTER[learnMode]?' for this way of learning':'')+'.' ==> 'In keinem Datensatz sind Karten fällig'+(LFILTER[learnMode]?' (für diese Art zu lernen)':'')+'.'
+== '. Learn, flashcards and quiz use it.' ==> '. Lernen, Karteikarten und Quiz verwenden sie.'
+== 'Study list saved: '+n+' structure'+(n>1?'s':'') ==> 'Studienliste gespeichert: '+n+' Struktur'+(n>1?'en':'')
+== toast(n?n+' structure'+(n>1?'s':'')+' added to your study list.': ==> toast(n?n+' Struktur'+(n>1?'en':'')+' zur Studienliste hinzugefügt.':
+== toast(k?k+' structure'+(k>1?'s':'')+' added to your study list.': ==> toast(k?k+' Struktur'+(k>1?'en':'')+' zur Studienliste hinzugefügt.':
+== 'Delete "'+n.name+'"? Its substructures move up one level and its connections are removed.' ==> '"'+n.name+'" löschen? Die Unterstrukturen rücken eine Ebene hoch, die Verbindungen werden entfernt.'
+== 'the folder “'+IMG.dir.name+'”':'this device')+'? They are downloaded again when needed.' ==> 'dem Ordner „'+IMG.dir.name+'“':'diesem Gerät')+' löschen? Bei Bedarf werden sie neu geladen.'
+== 'Delete ALL offline images from ' ==> 'ALLE Offline-Bilder aus '
+== 'Go back to the version of "'+dsN(title)+'" from before the last update? Changes you made to this dataset since then are lost. Your learning progress stays.' ==> 'Bei „'+dsN(title)+'“ zurück zur Fassung vor der letzten Aktualisierung? Deine Änderungen an diesem Datensatz seitdem gehen verloren. Dein Lernstand bleibt.'
+== 'Delete "'+dsN(k)+'" from the library? Your learning progress for it is kept.' ==> '„'+dsN(k)+'“ aus der Bibliothek löschen? Dein Lernstand dazu bleibt erhalten.'
+== 'Imported "'+dsN(first)+'".' ==> 'Importiert: „'+dsN(first)+'“.'
+== 'Imported '+n+' datasets. Opened "'+dsN(first)+'".' ==> n+' Datensätze importiert. Geöffnet: „'+dsN(first)+'“.'
+== 'Backup restored: '+r.added+' dataset(s) added'+(r.same?', '+r.same+' already here':'')+(r.skipped?', '+r.skipped+' skipped':'')+', '+r.cards+' card(s) of progress updated.' ==> 'Sicherung wiederhergestellt: '+r.added+' Datensätze hinzugefügt'+(r.same?', '+r.same+' schon vorhanden':'')+(r.skipped?', '+r.skipped+' übersprungen':'')+', Lernstand von '+r.cards+' Karten aktualisiert.'
+== n+' dataset'+(n>1?'s':'')+' added. They now work without internet.' ==> n+' Datens'+(n>1?'ätze':'atz')+' hinzugefügt. Das geht jetzt auch ohne Internet.'
+== <b>${ups} update${ups>1?'s':''} available</b> ==> <b>${ups} Aktualisierung${ups>1?'en':''} verfügbar</b>
+== ${up?'update available':'in library'} ==> ${up?'Aktualisierung verfügbar':'in der Bibliothek'}
+== s.changed+' text'+(s.changed===1?'':'s')+' improved',s.added?s.added+' new':'',s.removed?s.removed+' removed':'',s.kept?s.kept+' own kept':'' ==> s.changed+' Text'+(s.changed===1?'':'e')+' verbessert',s.added?s.added+' neu':'',s.removed?s.removed+' entfernt':'',s.kept?s.kept+' eigene behalten':''
+== <b>${updCount} dataset update${updCount>1?'s':''}</b> ==> <b>${updCount} Datens${updCount>1?'ätze':'atz'}</b>
+== <b>${f.length} more dataset${f.length>1?'s':''}</b> ==> <b>${f.length} weitere${f.length>1?' Datensätze':'r Datensatz'}</b>
+== ⬇ Get ${f.length>1?'all':'it'} ==> ⬇ ${f.length>1?'Alle holen':'Holen'}
+== ' '+open+' question'+(open>1?'s are':' is')+' still open.' ==> ' '+open+' Frage'+(open>1?'n sind':' ist')+' noch offen.'
+== o+' question'+(o>1?'s are':' is')+' still open. Finish anyway?' ==> o+' Frage'+(o>1?'n sind':' ist')+' noch offen. Trotzdem beenden?'
+== ★ Add ${n} structure${n>1?'s':''} to my study list ==> ★ ${n} Struktur${n>1?'en':''} auf meine Studienliste
+== cr.r+' of '+cr.of+' right' ==> cr.r+' von '+cr.of+' richtig'
+== cr.miss+' wrong taps in the order. ' ==> cr.miss+'-mal falsch getippt bei der Reihenfolge. '
+== 'Added to the study list of '+ ==> 'Hinzugefügt zur Studienliste von: '+
+== with ${P_.miss} mistake${P_.miss===1?'':'s'}. ==> mit ${P_.miss} Fehler${P_.miss===1?'':'n'}.
+== ✓ ${done} pair${done>1?'s':''} told apart for good. ==> ✓ ${done} Paar${done>1?'e':''} sicher unterschieden.
+== <b>You mix up ${n} pairs</b> ==> <b>Du verwechselst ${n} Paare</b>
+== ' · told apart '+x.ok+' of '+CONF_DONE ==> ' · unterschieden '+x.ok+' von '+CONF_DONE
+== mixed up ${x.n}× ==> ${x.n}× verwechselt
+== and ${a.length-30} more ==> und ${a.length-30} weitere
+== and ${l.length-5} more ==> und ${l.length-5} weitere
+== and ${more} more ==> und ${more} weitere
+== ${m.length-8} more — keep typing… ==> ${m.length-8} weitere, tippe weiter…
+== ${esc(A.name)} is inside ${esc(B.name)}. ==> ${esc(A.name)} liegt in: ${esc(B.name)}.
+== ${esc(B.name)} is inside ${esc(A.name)}. ==> ${esc(B.name)} liegt in: ${esc(A.name)}.
+== 'Both are part of ' ==> 'Beide gehören zu: '
+== 'Both lead to ' ==> 'Beide führen zu: '
+== 'Both come from ' ==> 'Beide kommen von: '
+== 'Compare '+nm(a)+' with another one' ==> nm(a)+' mit etwas anderem vergleichen'
+== In ${r.terms.length} term${r.terms.length>1?'s':''} ==> In ${r.terms.length} Begriff${r.terms.length>1?'en':''}
+== · in ${x.c} terms ==> · in ${x.c} Begriffen
+== , in ${r.terms.length} terms ==> , in ${r.terms.length} Begriffen
+== What does <b>${esc(r.w)}</b> mean? ==> Was bedeutet <b>${esc(r.w)}</b>?
+== <h2>All ${he.ids.length} heard ✓</h2> ==> <h2>Alle ${he.ids.length} gehört ✓</h2>
+== ✗ Not quite.</b> The answer is <b> ==> ✗ Nicht ganz.</b> Richtig ist <b>
+== <b>✗ Not quite.</b> ${esc ==> <b>✗ Nicht ganz.</b> ${esc
+== The connection <b>${esc(e.name)}</b> leads from <b>${esc(n.name)}</b> to which structure? ==> Die Verbindung <b>${esc(e.name)}</b> führt von <b>${esc(n.name)}</b> zu welcher Struktur?
+== <b>${esc(n.name)}</b> receives <b>${esc(e.name)}</b> from which structure? ==> <b>${esc(n.name)}</b> empfängt <b>${esc(e.name)}</b> von welcher Struktur?
+== Which larger structure does <b>${esc(n.name)}</b> belong to? ==> Zu welcher größeren Struktur gehört <b>${esc(n.name)}</b>?
+== What is the connection ${ends} called? ==> Wie heißt die Verbindung ${ends}?
+== 'What is the connection' ==> 'Wie heißt die Verbindung'
+== </b> is part of <b> ==> </b> gehört zu <b>
+== True or false? ==> Richtig oder falsch?
+== 'True' ==> 'Richtig'
+== 'False' ==> 'Falsch'
+== >You picked ==> >Du hast gewählt:
+== "language": "English" ==> "language": "German"
+== knowledge graph in JSON format on the topic of ==> knowledge graph in JSON format, with ALL text values (names, etymology, function, captions) written in German, on the topic of
+== Install Knowledge &amp; Study App ==> Lern-App installieren
+== <title>Knowledge &amp; Study App</title> ==> <title>Lern-App</title>
+== 'Loading '+(i+1)+' of '+l.length+'…' ==> 'Lade '+(i+1)+' von '+l.length+'…'
+== Question ${T.i+1} of ${T.qs.length} ==> Frage ${T.i+1} von ${T.qs.length}
+# ---- Bausteine
+Search structures &amp; connections… => Strukturen &amp; Verbindungen suchen…
+Menu => Menü
+A new version of the app is ready. => Eine neue Version der App ist bereit.
+Update => Aktualisieren
+Later => Später
+📲 Install this app on your device to use it offline. => 📲 Installiere die App auf deinem Gerät, dann läuft sie auch ohne Internet.
+How? => Wie?
+Hide => Ausblenden
+Knowledge graph => Wissensgraph
+Auto-save status => Stand der automatischen Speicherung
+Outline tools => Werkzeuge der Gliederung
+Choose what to learn => Auswählen, was du lernen willst
+☑ Choose => ☑ Wählen
+Show only my study list => Nur meine Studienliste zeigen
+★ List => ★ Liste
+Quiz (whole graph) => Quiz (alles)
+Expand all => Alles aufklappen
+Collapse all => Alles zuklappen
+Filter the outline… => Gliederung filtern…
+Filter the outline => Gliederung filtern
+Show only => Nur zeigen
+All structures => Alle Strukturen
+Without function text => Ohne Beschreibung
+Without etymology => Ohne Wortherkunft
+Without image => Ohne Bild
+With image => Mit Bild
+With my note => Mit meiner Notiz
+List => Liste
+None => Keine
+☰ Outline => ☰ Gliederung
+🩺 Cases: what happened to this patient? => 🩺 Fälle: Was ist hier passiert?
+🎮 Practice: test, pairs, path, speed round => 🎮 Üben: Test, Paare, Weg, Schnellrunde
+🔀 Mix-ups: what you confuse => 🔀 Verwechslungen: was du durcheinanderbringst
+⚙ Study settings (daily limits, steps) => ⚙ Lerneinstellungen (Tagesmenge, Schritte)
+Datasets => Datensätze
+🌐 Catalog => 🌐 Katalog
+📂 Import dataset (file or paste) => 📂 Datensatz importieren (Datei oder Text)
+＋ Structure => ＋ Struktur
+✨ AI prompt generator => ✨ KI-Auftrag für neue Themen
+🔗 Share this app with someone => 🔗 App mit jemandem teilen
+💾 Back up everything (datasets, progress, settings) => 💾 Alles sichern (Datensätze, Lernstand, Einstellungen)
+📤 Share a backup (Drive, mail, …) => 📤 Sicherung teilen (Drive, Mail, …)
+⬇ Export this dataset => ⬇ Datensatz speichern
+📋 Copy JSON => 📋 JSON kopieren
+✖ Unlink file => ✖ Datei lösen
+Images and tools => Bilder und Werkzeuge
+📁 Storage &amp; SD card => 📁 Speicher &amp; SD-Karte
+🗑 Clear all images => 🗑 Alle Bilder löschen
+🔠 Text size: Normal => 🔠 Schrift: Normal
+🩺 Data check => 🩺 Datenprüfung
+🌓 Theme: Auto => 🌓 Farben: Auto
+📲 Install app => 📲 App installieren
+🔄 Check for updates => 🔄 Nach neuer Version sehen
+♻ Reload app files => ♻ App neu laden
+Close => Schließen
+Storage and images => Speicher und Bilder
+🔓 Allow access => 🔓 Zugriff erlauben
+Use browser storage => Browser-Speicher verwenden
+Unused images => Unbenutzte Bilder
+A picture is kept under its web address, once. If you delete a dataset, its pictures stay, so they are there again when you import it again. This removes the pictures that no dataset in your library uses. => Jedes Bild wird einmal unter seiner Internetadresse gespeichert. Löschst du einen Datensatz, bleiben seine Bilder da und sind bei einem neuen Import wieder verfügbar. Hier entfernst du die Bilder, die kein Datensatz deiner Bibliothek verwendet.
+🧹 Remove unused images => 🧹 Unbenutzte Bilder entfernen
+Open original ↗ => Original öffnen ↗
+Image suggestions => Bildvorschläge
+Search term (edit to search again) => Suchwort (ändern, um neu zu suchen)
+Tap an image to attach it – the link, author and licence are saved with the entry. Please check the licence before you share a dataset. => Tippe auf ein Bild, um es anzufügen. Link, Urheber und Lizenz werden mitgespeichert. Prüfe die Lizenz, bevor du einen Datensatz weitergibst.
+Source => Quelle
+All sources (Wikidata, Commons, Wellcome) => Alle Quellen (Wikidata, Commons, Wellcome)
+Wikidata (best match, few results) => Wikidata (passt am besten, wenige Treffer)
+Wellcome Collection (historic anatomy drawings) => Wellcome Collection (historische Anatomiezeichnungen)
+Data check => Datenprüfung
+Import progress => Lernstand importieren
+Merges a progress file into this device. For each card the entry with more reviews wins, so nothing newer is overwritten. => Führt eine Lernstand-Datei mit diesem Gerät zusammen. Bei jeder Karte zählt der Eintrag mit mehr Wiederholungen, so wird nichts Neueres überschrieben.
+Upload a progress file => Lernstand-Datei auswählen
+…or paste it here => …oder hier einfügen
+Import => Importieren
+Install the app => App installieren
+Installed, the app opens like a normal app, starts without internet, and keeps your datasets, progress and images on this device. => Installiert öffnet sich die App wie jede andere, startet ohne Internet und behält Datensätze, Lernstand und Bilder auf diesem Gerät.
+Install now => Jetzt installieren
+Study settings => Lerneinstellungen
+1 · How you learn => 1 · Wie du lernst
+Learning method (used by 🎓 Learn) => Lernmethode (für 🎓 Lernen)
+Also ask true/false, fill-the-gap and name-to-description questions => Auch Richtig/Falsch, Lückentext und „Welche Beschreibung passt?“ fragen
+2 · Each day => 2 · Jeden Tag
+Daily goal (answers per day) => Tagesziel (Antworten am Tag)
+New cards per day (all datasets together) => Neue Karten am Tag (alle Datensätze zusammen)
+Order of new cards => Reihenfolge neuer Karten
+From the overview to the details => Vom Überblick zu den Einzelheiten
+Maximum reviews per day (for each dataset) => Höchstzahl Wiederholungen am Tag (je Datensatz)
+3 · Spacing of repetitions => 3 · Abstand der Wiederholungen
+Applies to => Gilt für
+both => beides
+flashcards and questions: every card has one schedule, whichever way you answer it. With a flashcard you rate yourself (Again, Hard, Good, Easy). With a question a wrong answer counts as Again, a right one you rate Hard, Good or Easy. => , Karteikarten und Fragen: Jede Karte hat einen Zeitplan, egal wie du sie beantwortest. Bei einer Karteikarte bewertest du dich selbst (Nochmal, Schwer, Gut, Leicht). Bei einer Frage zählt eine falsche Antwort als Nochmal, eine richtige bewertest du mit Schwer, Gut oder Leicht.
+🌿 Relaxed => 🌿 Entspannt
+! ⚖️ Standard
+🔥 Exam soon => 🔥 Bald Prüfung
+Advanced timing => Genaue Zeiten
+Learning steps in minutes (new cards, separated by spaces) => Lernschritte in Minuten (neue Karten, mit Leerzeichen getrennt)
+Relearning steps in minutes (after you forgot a card) => Schritte in Minuten nach dem Vergessen
+Graduating interval (days, after the last step) => Erster Abstand (Tage, nach dem letzten Schritt)
+Easy interval (days, when you rate a new card Easy) => Abstand bei „Leicht“ (Tage, bei neuen Karten)
+Starting ease (percent; higher = longer gaps) => Anfangsleichtigkeit (Prozent; höher = längere Abstände)
+Defaults => Standardwerte
+Share this app => App teilen
+Link to the app => Link zur App
+📤 Share… => 📤 Teilen…
+📋 Copy link => 📋 Link kopieren
+Dataset catalog => Datensatz-Katalog
+Library => Bibliothek
+Import dataset => Datensatz importieren
+…or paste JSON here => …oder JSON hier einfügen
+🌐 From GitHub catalog => 🌐 Aus dem Katalog
+Import pasted JSON => Eingefügtes JSON importieren
+Paste current dataset => Aktuellen Datensatz einfügen
+Replace: the new file takes the place of your copy; your old copy (with your edits) stays in the library as a backup. => Ersetzen: Die neue Datei tritt an die Stelle deiner Fassung. Deine alte Fassung (mit deinen Änderungen) bleibt als Sicherung in der Bibliothek.
+Keep both: the new file is added under a new name. => Beide behalten: Die neue Datei kommt unter einem neuen Namen dazu.
+Replace, keep a backup => Ersetzen, Sicherung behalten
+Keep both => Beide behalten
+AI prompt for a new dataset => KI-Auftrag für einen neuen Datensatz
+Topic / medical field => Thema / Fachgebiet
+Generated prompt (copy it into an AI such as ChatGPT or Claude) => Fertiger Auftrag (kopiere ihn in eine KI wie ChatGPT oder Claude)
+Pronounce => Aussprechen:
+IndexedDB unavailable => IndexedDB nicht verfügbar
+⚠ Your changes could not be saved on this device ( => ⚠ Deine Änderungen konnten auf diesem Gerät nicht gespeichert werden (
+). Open ☰ and use "Copy JSON" or "Export JSON" now so nothing is lost. => ). Öffne ☰ und nutze jetzt „JSON kopieren“ oder „Datensatz speichern“, damit nichts verloren geht.
+This browser blocks its main storage (IndexedDB). The app uses an older, smaller storage. Export your data regularly. => Dieser Browser sperrt seinen Hauptspeicher (IndexedDB). Die App nutzt einen älteren, kleineren Speicher. Sichere deine Daten regelmäßig.
+Backup tip: you have not saved a backup for more than 14 days. One file keeps all datasets, your progress and settings. => Tipp: Deine letzte Sicherung ist über 14 Tage her. Eine einzige Datei enthält alle Datensätze, deinen Lernstand und die Einstellungen.
+💾 Back up now => 💾 Jetzt sichern
+JSON needs "nodes" and "edges" arrays. => Das JSON braucht die Listen "nodes" und "edges".
+Untitled => Ohne Titel
+Duplicate node id: => Doppelte Kennung:
+" was its own parent and was moved to the top level. => " war sich selbst übergeordnet und steht jetzt auf der obersten Ebene.
+Circular nesting at " => Kreisförmige Verschachtelung bei "
+" was broken; it was moved to the top level. => " aufgelöst; steht jetzt auf der obersten Ebene.
+connection(s) without a start or an end were skipped. => Verbindung(en) ohne Anfang oder Ende wurden übersprungen.
+Connection => Verbindung
+Connection " => Verbindung "
+" joins " => " verbindet "
+" and " => " und "
+", which are already nested. Containment belongs in "Part of", not in connections. => ", die schon ineinander liegen. Das gehört in „Teil von“, nicht in Verbindungen.
+" reads like containment ("part of"). Use "Part of" on the structure instead. => " klingt nach „Teil von“. Trage das bei der Struktur unter „Teil von“ ein.
+" is part of " => " gehört zu "
+", which is not loaded. => ", das nicht geladen ist.
+connection(s) point to structures that are not loaded (for example " => Verbindung(en) führen zu Strukturen, die nicht geladen sind (zum Beispiel "
+"). They are kept and become complete once the other dataset is available. => "). Sie bleiben erhalten und werden vollständig, sobald der andere Datensatz da ist.
+structure(s) have no details and get no flashcard (for example " => Struktur(en) ohne Angaben bekommen keine Karteikarte (zum Beispiel "
+name(s) are used for more than one structure (for example " => Name(n) gibt es bei mehreren Strukturen (zum Beispiel "
+"). Search results and quiz answers can then look the same. => "). Suchtreffer und Quizantworten können dann gleich aussehen.
+No problems found in " => Keine Auffälligkeiten in "
+· not loaded => · nicht geladen
+not loaded · => nicht geladen ·
+(not loaded) => (nicht geladen)
+Images => Bilder
+No image yet. => Noch kein Bild.
+🖼 Suggest images => 🖼 Bilder vorschlagen
+Remove image => Bild entfernen
+Image could not be loaded => Bild konnte nicht geladen werden
+Open link ↗ => Link öffnen ↗
+Remove everything inside => Alles darin entfernen
+Add everything inside => Alles darin hinzufügen
+In your study list => Auf deiner Studienliste
+Fold => Zuklappen
+Unfold => Aufklappen
+Structures inside => Strukturen darin
+Welcome 👋 => Willkommen 👋
+Learn anatomy and physiology with flashcards, quizzes and maps. => Lerne Anatomie und Physiologie mit Karteikarten, Quiz und Übersichtskarten.
+⬇ Get all datasets => ⬇ Alle Datensätze holen
+🌐 Choose from the catalog => 🌐 Aus dem Katalog wählen
+📂 Import file(s) => 📂 Datei(en) importieren
+No structures yet. Use ☰ → Add structure. => Noch keine Strukturen. Nutze ☰ → Struktur.
+Select a structure from the outline to see its details and quiz questions. => Wähle in der Gliederung eine Struktur, um Einzelheiten und Fragen dazu zu sehen.
+Import a dataset to see its structures here. => Importiere einen Datensatz, dann stehen hier seine Strukturen.
+Overview => Übersicht
+Connection details: => Einzelheiten zur Verbindung:
+Consists of ( => Besteht aus (
+Consists of => Besteht aus
+Part of => Teil von
+Top-level structure => Oberste Ebene
+Also called: => Auch genannt:
+Also called => Auch genannt
+🎓 Learn this => 🎓 Das lernen
+★ In study list · remove => ★ Auf der Studienliste · entfernen
+☆ Add to study list => ☆ Auf die Studienliste
+− Remove with substructures => − Samt Unterstrukturen entfernen
+＋ Add with substructures ( => ＋ Mit Unterstrukturen (
+🗺 Map => 🗺 Karte
+📄 Summary => 📄 Zusammenfassung
+⚖ Compare => ⚖ Vergleichen
+Function &amp; description => Funktion &amp; Beschreibung
+Nothing written yet. => Noch nichts eingetragen.
+My note => Meine Notiz
+Etymology => Wortherkunft
+Connections &amp; pathways ( => Verbindungen &amp; Wege (
+Leads to => Führt zu
+Comes from => Kommt von
+Tap a name to go there. ⓘ shows the connection itself. => Tippe auf einen Namen, um dorthin zu gehen. ⓘ zeigt die Verbindung selbst.
+Edit => Bearbeiten
+✎ Edit => ✎ Bearbeiten
+＋ Substructure => ＋ Unterstruktur
+＋ Connection => ＋ Verbindung
+Map: => Karte:
+📖 Details => 📖 Details
+🧭 Way to… => 🧭 Weg zu…
+🌐 All datasets => 🌐 Alle Datensätze
+🌐 This dataset only => 🌐 Nur dieser Datensatz
+Steps shown => Gezeigte Schritte
+has no connections of its own. => hat selbst keine Verbindungen.
+These parts of it do; tap one to see its map: => Diese Teile davon haben welche; tippe auf einen, um seine Karte zu sehen:
+more => mehr
+Open connection => Verbindung öffnen
+Arrows show the direction. Tap a box to put it in the middle, tap a line to read about the connection. Dashed lines lead back (feedback). => Die Pfeile zeigen die Richtung. Tippe auf ein Feld, um es in die Mitte zu holen, und auf eine Linie, um über die Verbindung zu lesen. Gestrichelte Linien führen zurück (Rückkopplung).
+Coloured boxes come from your other datasets. => Farbige Felder stammen aus deinen anderen Datensätzen.
+🧭 Way from here to there => 🧭 Weg von hier nach dort
+Shows how one structure leads to another: blood, air, signals, hormones. => Zeigt, wie eine Struktur zur anderen führt: Blut, Luft, Signale, Hormone.
+It may lead through all your datasets. => Der Weg darf durch alle deine Datensätze führen.
+From => Von
+Type to search… => Tippen zum Suchen…
+To => Nach
+No way leads in this direction, but the other way round: => In dieser Richtung führt kein Weg, aber umgekehrt:
+⇅ Show the way back => ⇅ Rückweg zeigen
+These two are not connected => Diese beiden sind nicht verbunden
+No way follows the arrows all the time. This is the shortest link between them; ↑ marks steps against the direction. => Kein Weg folgt immer den Pfeilen. Das ist die kürzeste Verbindung; ↑ markiert Schritte gegen die Richtung.
+⇅ Other direction => ⇅ Andere Richtung
+Way => Weg
+Summary: => Zusammenfassung:
+structures on one page. Cover the descriptions, say them yourself, then tap to check. => Strukturen auf einer Seite. Decke die Beschreibungen ab, sage sie selbst auf und tippe zum Prüfen.
+👁 Show all => 👁 Alles zeigen
+🙈 Cover the descriptions => 🙈 Beschreibungen abdecken
+🖨 Print or save as PDF => 🖨 Drucken oder als PDF speichern
+Also in other datasets ( => Auch in anderen Datensätzen (
+Follow the path => Dem Weg folgen
+Next, after => Weiter, nach
+Before, ending at => Davor, endet bei
+Connection: => Verbindung:
+Connection / pathway => Verbindung / Weg
+Connects => Verbindet
+🗺 Show on the map => 🗺 Auf der Karte zeigen
+Function => Funktion
+Image suggestions: => Bildvorschläge:
+Wikimedia Commons via Wikidata => Wikimedia Commons über Wikidata
+Searching… => Suche läuft…
+Search failed ( => Suche fehlgeschlagen (
+). Check your internet connection. => ). Prüfe deine Internetverbindung.
+No images found. Try another search term (e.g. the English or Latin name). => Keine Bilder gefunden. Versuche ein anderes Suchwort (zum Beispiel den englischen oder lateinischen Namen).
+Not reachable: => Nicht erreichbar:
+Image => Bild
+(it needs the internet once, or save it with ☰ → Offline images) => (dafür braucht es einmal Internet, oder speichere es mit ☰ → Offline-Bilder)
+Which structure is shown in this image? => Welche Struktur zeigt dieses Bild?
+Which structure matches this function? => Zu welcher Struktur passt diese Beschreibung?
+Which term has this origin? => Welcher Begriff hat diese Herkunft?
+from => von
+to => nach
+Which description fits => Welche Beschreibung passt zu
+Which word fills the gap? => Welches Wort fehlt?
+About: => Es geht um:
+That description belongs to => Diese Beschreibung gehört zu
+Score: => Punkte:
+🧠 Knowledge check => 🧠 Kurz abgefragt
+Quiz scope => Umfang des Quiz
+Not enough data for quiz questions in this scope yet. => In diesem Umfang gibt es noch nicht genug Daten für Quizfragen.
+Next question ➔ => Nächste Frage ➔
+✓ Correct => ✓ Richtig
+✗ Not quite => ✗ Nicht ganz
+🖼 Offline images => 🖼 Offline-Bilder
+🖼 Saving images… => 🖼 Speichere Bilder…
+🖼 Offline images: => 🖼 Offline-Bilder:
+saved => gespeichert
+failed (tap to retry) => fehlgeschlagen (tippen für neuen Versuch)
+You are offline. Images will be saved the next time you open the app online. => Du bist offline. Die Bilder werden gespeichert, wenn du die App das nächste Mal mit Internet öffnest.
+The image folder needs your permission first (☰ → Image storage → Allow access). => Der Bilderordner braucht erst deine Erlaubnis (☰ → Speicher & SD-Karte → Zugriff erlauben).
+image(s) could not be saved (blocked or offline). ☰ → Offline images tries again. => Bild(er) konnten nicht gespeichert werden (gesperrt oder offline). ☰ → Offline-Bilder versucht es noch einmal.
+Images saved for offline use. => Bilder für offline gespeichert.
+This app uses => Diese App belegt
+on this device => auf diesem Gerät
+(the browser allows up to => (der Browser erlaubt bis zu
+Protected from automatic clean-up ✓ => Vor automatischem Aufräumen geschützt ✓
+The browser may clear this data when the phone runs out of space. Installing the app (☰ → Install app) and keeping a backup protect it. => Der Browser kann diese Daten löschen, wenn das Handy keinen Platz mehr hat. Davor schützen: App installieren (☰ → App installieren) und eine Sicherung aufheben.
+🌐 Browser storage (inside this app) => 🌐 Browser-Speicher (in dieser App)
+📁 Choose another folder => 📁 Anderen Ordner wählen
+📁 Choose folder / SD card => 📁 Ordner / SD-Karte wählen
+This browser cannot choose a folder. On Android it works in Chrome or Edge with the installed app (☰ → Install app). => Dieser Browser kann keinen Ordner auswählen. Unter Android geht es in Chrome oder Edge mit der installierten App (☰ → App installieren).
+With a folder the app also saves a backup of everything there once a day. => Mit einem Ordner legt die App dort auch einmal am Tag eine Sicherung von allem ab.
+💾 Automatic backup: once a day into this folder. Latest: => 💾 Automatische Sicherung: einmal am Tag in diesen Ordner. Zuletzt:
+. To restore it: ☰ → Import dataset. => . Zurückholen: ☰ → Datensatz importieren.
+💾 Automatic backup: once a day into this folder. => 💾 Automatische Sicherung: einmal am Tag in diesen Ordner.
+The folder needs your permission. Tap “Allow access”. Until then pictures are loaded from the web. => Der Ordner braucht deine Erlaubnis. Tippe auf „Zugriff erlauben“. Bis dahin kommen die Bilder aus dem Internet.
+Counting… => Zähle…
+pictures ( => Bilder (
+of them not used by any dataset in your library. => davon verwendet kein Datensatz deiner Bibliothek.
+Could not read the storage. => Der Speicher konnte nicht gelesen werden.
+could not be moved (they stay and are downloaded again when needed) => konnten nicht verschoben werden (sie bleiben und werden bei Bedarf neu geladen)
+The folder could not be chosen. Create a new folder on the SD card and choose exactly that one. => Der Ordner konnte nicht gewählt werden. Lege auf der SD-Karte einen neuen Ordner an und wähle genau den.
+That folder is already in use. => Dieser Ordner wird schon verwendet.
+Could not use that folder: => Dieser Ordner geht nicht:
+Access allowed. => Zugriff erlaubt.
+The folder cannot be read. => Der Ordner kann nicht gelesen werden.
+Access was not allowed. => Der Zugriff wurde nicht erlaubt.
+Allow access to the folder first, so the pictures can be moved back. => Erlaube zuerst den Zugriff auf den Ordner, damit die Bilder zurückgeholt werden können.
+Pictures are now stored in the browser. => Die Bilder liegen jetzt im Browser-Speicher.
+No unused pictures. => Keine unbenutzten Bilder.
+Remove => Entfernen
+) that no dataset in your library uses? If you import such a dataset again, its pictures are downloaded again. => ), die kein Datensatz deiner Bibliothek verwendet? Importierst du so einen Datensatz wieder, werden seine Bilder neu geladen.
+unused pictures removed. => unbenutzte Bilder entfernt.
+Study list => Studienliste
+★ My study list => ★ Meine Studienliste
+🎓 Learn this list => 🎓 Diese Liste lernen
+☑ Choose in outline => ☑ In der Gliederung wählen
+☰ Show whole outline => ☰ Ganze Gliederung zeigen
+★ Outline: only my list => ★ Gliederung: nur meine Liste
+Clear list => Liste leeren
+Chosen structures => Gewählte Strukturen
+cards · ＋ adds everything inside => Karten · ＋ nimmt alles darin dazu
+Tap a structure to choose it. Tap ＋ to add everything inside a structure. => Tippe auf eine Struktur, um sie zu wählen. ＋ nimmt alles darin dazu.
+Whole dataset => Ganzer Datensatz
+⭐ Essentials ( => ⭐ Das Wichtigste (
+My study list ( => Meine Studienliste (
++ substructures => + Unterstrukturen
+Which structure is this? => Welche Struktur ist das?
+Name it, then show the answer => Nenne sie, dann zeige die Antwort
+Where does it start, where does it lead, and what does it do? => Wo beginnt sie, wohin führt sie, und was bewirkt sie?
+Connections => Verbindungen
+Flashcards => Karteikarten
+cards · => Karten ·
+due => fällig
+Flashcard scope => Umfang der Karteikarten
+No cards in this scope yet. Cards need a function, etymology, substructures or connections. => In diesem Umfang gibt es noch keine Karten. Eine Karte braucht Beschreibung, Wortherkunft, Unterstrukturen oder Verbindungen.
+Session complete ✓ => Runde geschafft ✓
+Nothing due ✓ => Nichts fällig ✓
+No more cards are due today in this scope. => In diesem Umfang ist heute nichts mehr fällig.
+Cards you know return after longer breaks. => Karten, die du kannst, kommen nach längeren Pausen wieder.
+Study again => Noch einmal
+📈 Progress => 📈 Fortschritt
+Show answer => Antwort zeigen
+left in this session => übrig in dieser Runde
+Again => Nochmal
+Hard => Schwer
+Good => Gut
+Easy => Leicht
+↶ Undo last answer => ↶ Letzte Antwort zurücknehmen
+By topic => Nach Themen
+of => von
+started => begonnen
+× forgotten => × vergessen
+mature => sicher
+Tap a topic, then “Learn this”, to work on just that part. => Tippe auf ein Thema und dann auf „Das lernen“, um nur diesen Teil zu üben.
+New => Neu
+Learning => Im Lernen
+Young (under 21 days) => Jung (unter 21 Tagen)
+Mature (21 days or more) => Sicher (ab 21 Tagen)
+Today => Heute
+Tomorrow => Morgen
+Progress => Fortschritt
+flashcards, => Karteikarten,
+due today ( => heute fällig (
+new, => neu,
+learning, => im Lernen,
+to review). => zu wiederholen).
+· average ease => · mittlere Leichtigkeit
+, the ⭐ essentials in => , ⭐ das Wichtigste in
+Coming up (next 7 days) => Demnächst (nächste 7 Tage)
+Cards you have already started; new cards come on top, up to => Karten, die du schon begonnen hast; neue kommen dazu, höchstens
+a day. => am Tag.
+Forgotten most often => Am häufigsten vergessen
+★ Add these to my study list => ★ Auf meine Studienliste
+Last 28 days => Letzte 28 Tage
+answers => Antworten
+day streak · darker = more answers (goal => Tage in Folge · dunkler = mehr Antworten (Ziel
+per day) => am Tag)
+answers correct ( => Antworten richtig (
+No quiz answers yet. => Noch keine Quizantworten.
+🃏 Study flashcards => 🃏 Karteikarten lernen
+⚙ Study settings => ⚙ Lerneinstellungen
+Reset progress => Lernstand zurücksetzen
+Backup => Sicherung
+Progress lives on this device only. A backup keeps it safe and moves it to another device. => Der Lernstand liegt nur auf diesem Gerät. Eine Sicherung schützt ihn und bringt ihn auf ein anderes Gerät.
+💾 Back up everything => 💾 Alles sichern
+⬇ Export progress => ⬇ Lernstand speichern
+📋 Copy => 📋 Kopieren
+⬆ Import => ⬆ Importieren
+The main topics and the structures most pathways run through. => Die Hauptthemen und die Strukturen, durch die die meisten Wege führen.
+You have started all of them ✓. Switch to everything for the details. => Du hast alle begonnen ✓. Schalte auf alles um, dann kommen die Einzelheiten.
+⭐ essentials => ⭐ das Wichtigste
+cards => Karten
+· Daily limit reached ✓ => · Tagesmenge erreicht ✓
+Daily limit reached ✓ => Tagesmenge erreicht ✓
+All caught up ✓ => Alles erledigt ✓
+＋ 20 new => ＋ 20 neue
+🎓 Learn => 🎓 Lernen
+Daily goal => Tagesziel
+✓ Goal reached: => ✓ Ziel erreicht:
+Nothing due. Come back later, or browse and explore. => Nichts fällig. Komm später wieder oder stöbere ein wenig.
+⭐ Essentials only · switch to everything => ⭐ Nur das Wichtigste · auf alles umschalten
+⭐ Start with the essentials => ⭐ Mit dem Wichtigsten anfangen
+🎓 Learn all together ( => 🎓 Alles zusammen lernen (
+Not started yet ( => Noch nicht begonnen (
+· open => · geöffnet
+★ study list => ★ Studienliste
+cards mature => Karten sicher
+cards started · => Karten begonnen ·
+· next card in => · nächste Karte in
+⏩ Study ahead ( => ⏩ Vorauslernen (
+⏩ Study ahead => ⏩ Vorauslernen
+＋ 20 more new => ＋ 20 weitere neue
+☰ Browse => ☰ Ansehen
+🃏 Flashcards => 🃏 Karten
+! 🎲 Quiz
+! Quiz
+🎮 Practice => 🎮 Üben
+No datasets yet. => Noch keine Datensätze.
+🩺 Cases => 🩺 Fälle
+🎧 Listen => 🎧 Vorlesen
+🏛 Word roots => 🏛 Wortstämme
+📚 Library => 📚 Bibliothek
+🌐 Dataset catalog => 🌐 Datensatz-Katalog
+Next: => Weiter:
+to repeat) => zu wiederholen)
+Learn => Lernen
+Cards + questions => Karten + Fragen
+Flashcards only => Nur Karteikarten
+Questions only => Nur Fragen
+Type the answer => Antwort eintippen
+Name the structure => Struktur benennen
+Describe it => Beschreiben
+Relations: belongs to / leads to => Beziehungen: gehört zu / führt zu
+Pictures only => Nur Bilder
+New cards come as flashcards; once you have seen them they come back as questions (multiple choice, true or false, fill the gap). => Neue Karten kommen als Karteikarten; hast du sie einmal gesehen, kommen sie als Fragen wieder (Auswahl, richtig oder falsch, Lückentext).
+Every card is a flashcard: you think of the answer, flip, and rate yourself. => Jede Karte ist eine Karteikarte: Du überlegst dir die Antwort, drehst um und bewertest dich selbst.
+Every card is a question (multiple choice, true or false, fill the gap), new ones too. => Jede Karte ist eine Frage (Auswahl, richtig oder falsch, Lückentext), auch die neuen.
+Multiple choice: which structure is this? You get the picture, the function or the origin of the name and pick the right name. => Auswahl: Welche Struktur ist das? Du siehst Bild, Beschreibung oder Wortherkunft und wählst den richtigen Namen.
+Multiple choice the other way round: you see a name and pick the right description of its function. => Auswahl andersherum: Du siehst einen Namen und wählst die richtige Beschreibung.
+Multiple choice about how things fit together: which larger structure something belongs to, where a connection leads, what a connection is called. => Auswahl zum Zusammenhang: wozu etwas gehört, wohin eine Verbindung führt, wie sie heißt.
+Only structures that have a picture: which structure is shown in this image? Add pictures with Suggest images. => Nur Strukturen mit Bild: Welche Struktur ist zu sehen? Bilder fügst du mit „Bilder vorschlagen“ hinzu.
+You see the function (and picture) and type the name of the structure. Small typing slips are accepted. Connections come as questions. => Du siehst die Beschreibung (und das Bild) und tippst den Namen ein. Kleine Tippfehler sind erlaubt. Verbindungen kommen als Fragen.
+Learn: all datasets => Lernen: alle Datensätze
+How to learn => Wie lernen
+Learn mode => Lernart
+studying ahead · => vorausgelernt ·
+Learn scope => Umfang beim Lernen
+No cards for this way of learning in this scope yet ( => Für diese Lernart gibt es in diesem Umfang noch keine Karten (
+). Try another scope or another method. => ). Versuche einen anderen Umfang oder eine andere Lernart.
+No cards in this scope yet. => In diesem Umfang gibt es noch keine Karten.
+Look these up => Das nachschlagen
+Study more ( => Weiterlernen (
+🏠 Today => 🏠 Heute
+Cards you know return after longer breaks; missed cards come back sooner. => Was du kannst, kommt nach längeren Pausen wieder; was falsch war, früher.
+Study more => Weiterlernen
+＋ 20 more new cards today => ＋ 20 weitere neue Karten heute
+done => geschafft
+You typed: => Du hast getippt:
+No answer => Keine Antwort
+📍 In outline => 📍 In der Gliederung
+Next ➔ => Weiter ➔
+Type the name of this structure => Tippe den Namen dieser Struktur
+Your answer => Deine Antwort
+Check => Prüfen
+I don't know => Weiß ich nicht
+📍 Show in outline => 📍 In der Gliederung
+Images (one per line: URL | caption | credit) => Bilder (eins pro Zeile: Adresse | Beschriftung | Quelle)
+Type a name to search… => Namen tippen zum Suchen…
+No match. => Kein Treffer.
+New structure => Neue Struktur
+Edit structure => Struktur bearbeiten
+! Name
+Other names (separated by ;) => Andere Namen (mit ; getrennt)
+Top level — or type to search… => Oberste Ebene, oder tippen zum Suchen…
+My note (mnemonic, own words) => Meine Notiz (Eselsbrücke, eigene Worte)
+Save => Speichern
+Cancel => Abbrechen
+Delete => Löschen
+— Top level (no parent) => — Oberste Ebene
+New connection => Neue Verbindung
+Edit connection => Verbindung bearbeiten
+Your unsaved text is back. Save it, or tap Cancel to discard it. => Dein ungespeicherter Text ist wieder da. Speichere ihn oder tippe auf Abbrechen, um ihn zu verwerfen.
+Name, From and To are required. => Name, Von und Nach müssen ausgefüllt sein.
+Delete this connection? => Diese Verbindung löschen?
+Printing is not available here. => Drucken geht hier nicht.
+Added to your study list. => Zur Studienliste hinzugefügt.
+Removed from your study list. => Von der Studienliste entfernt.
+Added with everything inside. => Mit allem darin hinzugefügt.
+Removed with everything inside. => Mit allem darin entfernt.
+Remove all structures from your study list? => Alle Strukturen von der Studienliste nehmen?
+Clear => Leeren
+Study list cleared. => Studienliste geleert.
+Study list is empty. Everything is used. => Die Studienliste ist leer. Es wird alles verwendet.
+They are all in your study list already. => Sie stehen schon alle auf deiner Studienliste.
+Reset all flashcard and quiz progress for " => Lernstand von Karten und Quiz zurücksetzen für "
+"? Your study list stays. => "? Deine Studienliste bleibt.
+Reset => Zurücksetzen
+in dataset => im Datensatz
+No match => Kein Treffer
+Human physiology => Physiologie des Menschen
+! You are an expert in medical anatomy…
+! ".…
+Copied ✓ => Kopiert ✓
+Copy => Kopieren
+Auto-saved to => Automatisch gespeichert in
+(tap to save now) => (tippen, um jetzt zu speichern)
+Tap to allow writing to => Tippen, um das Speichern zu erlauben in
+Saving failed: => Speichern fehlgeschlagen:
+(tap to retry) => (tippen für neuen Versuch)
+Checking file access… => Prüfe den Zugriff auf die Datei…
+🔗 Linked: => 🔗 Verknüpft:
+(change file) => (Datei wechseln)
+🔗 Link file (auto-save) => 🔗 Datei verknüpfen (speichert selbst)
+This browser cannot write to a file directly (Chrome or Edge on a computer can). Use Export or Copy JSON instead. => Dieser Browser kann nicht direkt in eine Datei schreiben (Chrome oder Edge am Computer können es). Nutze stattdessen „Datensatz speichern“ oder „JSON kopieren“.
+Could not link file: => Datei konnte nicht verknüpft werden:
+structures · => Strukturen ·
+connections => Verbindungen
+Go back to the version before the last update => Zurück zur Fassung vor der letzten Aktualisierung
+↩ Undo update => ↩ Aktualisierung zurücknehmen
+Open => Öffnen
+No datasets yet. Import a dataset file to start. => Noch keine Datensätze. Importiere eine Datensatz-Datei.
+Saving was not possible here. Use Copy instead. => Speichern ging hier nicht. Nutze stattdessen Kopieren.
+Dataset exported. For everything including your progress use ☰ → Back up everything. => Datensatz gespeichert. Für alles samt Lernstand nutze ☰ → Alles sichern.
+Copy was blocked. Select the text and copy it by hand. => Kopieren wurde verhindert. Markiere den Text und kopiere ihn von Hand.
+JSON copied to the clipboard => JSON in die Zwischenablage kopiert
+There is nothing to back up yet. => Es gibt noch nichts zu sichern.
+Backup saved: => Sicherung gespeichert:
+(in your Downloads). Keep it somewhere safe, e.g. on Google Drive. => (in deinen Downloads). Hebe sie sicher auf, zum Beispiel in Google Drive.
+A free study app for anatomy and physiology: flashcards, quizzes and spaced repetition, works offline. => Eine kostenlose Lern-App für Anatomie und Physiologie: Karteikarten, Quiz und Wiederholung im richtigen Abstand, auch ohne Internet.
+Anatomy study app => Lern-App Anatomie
+Study app backup => Sicherung der Lern-App
+Progress copied to the clipboard => Lernstand in die Zwischenablage kopiert
+This is not a progress file. => Das ist keine Lernstand-Datei.
+Imported: => Importiert:
+card(s) updated => Karte(n) aktualisiert
+day(s) of history => Tag(e) Verlauf
+, study settings => , Lerneinstellungen
+Could not import: => Import nicht möglich:
+the text is not a valid progress file. => Der Text ist keine gültige Lernstand-Datei.
+A dataset titled " => Ein Datensatz namens "
+" is already in your library. => " ist schon in deiner Bibliothek.
+Could not save on this device, nothing was changed. => Speichern auf diesem Gerät ging nicht, nichts wurde geändert.
+Go back => Zurück
+The earlier version is back. => Die frühere Fassung ist wieder da.
+! (backup
+Could not save the backup copy on this device, nothing was replaced. => Die Sicherungskopie ließ sich nicht speichern, nichts wurde ersetzt.
+Could not save on this device. => Speichern auf diesem Gerät ging nicht.
+Progress imported: => Lernstand importiert:
+card(s) updated. => Karte(n) aktualisiert.
+this is not valid JSON. => das ist kein gültiges JSON.
+Could not import:\n => Import nicht möglich:\n
+: could not read the file. => : Datei konnte nicht gelesen werden.
+There is no open dataset yet. => Es ist noch kein Datensatz geöffnet.
+Paste JSON first, or choose a file above. => Füge zuerst JSON ein oder wähle oben eine Datei.
+Pasted text => Eingefügter Text
+the new version has not arrived yet, try again in a few minutes => die neue Fassung ist noch nicht angekommen, versuche es in ein paar Minuten noch einmal
+unexpected format => unerwartetes Format
+datasets with => Datensätze mit
+structures, together only => Strukturen, zusammen nur
+. Afterwards everything works without internet. => . Danach geht alles ohne Internet.
+All datasets of the catalog come with one tap. Afterwards everything works without internet. => Alle Datensätze des Katalogs kommen mit einem Tipp. Danach geht alles ohne Internet.
+Loading… => Lade…
+Could not load the catalog => Der Katalog konnte nicht geladen werden
+(you are offline) => (du bist offline)
+Not loaded: => Nicht geladen:
+. Datasets you already saved stay available in ☰ → Library. => . Schon gespeicherte Datensätze findest du weiter unter ☰ → Bibliothek.
+datasets are not on this device yet => Datensätze sind noch nicht auf diesem Gerät
+⬇ Get all => ⬇ Alle holen
+Update datasets automatically => Datensätze automatisch aktualisieren
+Corrected and improved texts. Your learning progress, notes, pictures and own entries stay. You can go back in ☰ → Library. => Berichtigte und verbesserte Texte. Dein Lernstand, Notizen, Bilder und eigene Einträge bleiben. Zurück geht es unter ☰ → Bibliothek.
+🔄 Update all => 🔄 Alle aktualisieren
+🔄 Update => 🔄 Aktualisieren
+Get again => Neu holen
+Add => Hinzufügen
+The catalog is empty. => Der Katalog ist leer.
+Updating… => Aktualisiere…
+✓ Updated => ✓ Aktualisiert
+Not updated: => Nicht aktualisiert:
+The datasets change to this language… => Die Datensätze wechseln in diese Sprache…
+Improved texts loaded => Neue Texte geladen
+Dismiss => Ausblenden
+with improved texts. => mit neuen Texten.
+Show => Zeigen
+Not now => Jetzt nicht
+Could not get " => Nicht erhalten: "
+Updates only work when the app is opened from its web address (or installed from there). => Neue Versionen gibt es nur, wenn die App über ihre Internetadresse geöffnet oder von dort installiert wurde.
+You are offline. Try again with internet. => Du bist offline. Versuche es mit Internet noch einmal.
+Checking for a new version… => Suche nach einer neuen Version…
+Could not check ( => Prüfen ging nicht (
+A new version is ready. Tap Update. => Eine neue Version ist bereit. Tippe auf Aktualisieren.
+A new version is downloading. A notice appears in a moment. => Eine neue Version wird geladen. Gleich erscheint ein Hinweis.
+You have the latest version. => Du hast die neueste Version.
+Reload the app from the web? Your datasets, progress and images stay on this device. => Die App neu aus dem Internet laden? Datensätze, Lernstand und Bilder bleiben auf diesem Gerät.
+Reload => Neu laden
+🌓 Theme: => 🌓 Farben:
+! Auto
+Light => Hell
+Dark => Dunkel
+! Normal
+Large => Groß
+Larger => Größer
+🔠 Text size: => 🔠 Schrift:
+Text size: => Schriftgröße:
+! iPhone / iPad (Safari)
+Tap the => Tippe auf
+Share => Teilen
+button (square with an arrow). => (Quadrat mit Pfeil).
+Choose => Wähle
+Add to Home Screen => Zum Home-Bildschirm
+Tap => Tippe auf
+. Then open the app from your home screen. => . Öffne die App dann vom Home-Bildschirm.
+Use Safari; other browsers on iPhone may not offer this. => Nimm Safari; andere Browser auf dem iPhone bieten das eventuell nicht an.
+! Android (Chrome)
+⋮ menu => ⋮ (Menü)
+at the top right of the browser. => oben rechts im Browser.
+Install app => App installieren
+(or => (oder
+Add to Home screen => Zum Startbildschirm hinzufügen
+Confirm with => Bestätige mit
+Install => Installieren
+. Then open the app from your home screen or app list. => . Öffne die App dann vom Startbildschirm oder aus der App-Liste.
+Other browsers (Firefox, Samsung Internet) have a similar entry in their menu. => Andere Browser (Firefox, Samsung Internet) haben einen ähnlichen Eintrag im Menü.
+! Computer (Chrome, Edge)
+Click the => Klicke auf das
+install icon => Installieren-Symbol
+at the right end of the address bar, or open the => rechts in der Adressleiste, oder öffne das Menü
+Values filled in. Tap Save to keep them. => Werte eingetragen. Tippe auf Speichern, um sie zu behalten.
+Steps must be one or more numbers of minutes between 1 and 1440, for example "1 10". => Schritte sind eine oder mehrere Zahlen (Minuten) zwischen 1 und 1440, zum Beispiel "1 10".
+Study settings saved. => Lerneinstellungen gespeichert.
+Import a dataset first (☰ → Import dataset). => Importiere zuerst einen Datensatz (☰ → Datensatz importieren).
+← Back => ← Zurück
+Finish => Fertig
+Skip => Überspringen
+Next => Weiter
+The answers are shown at the end. => Die Antworten kommen am Ende.
+Stop the test => Test abbrechen
+right ( => richtig (
+Excellent. => Ausgezeichnet.
+Good. A few gaps are left. => Gut. Ein paar Lücken sind noch da.
+Passed. Look at the weaker topics below. => Bestanden. Sieh dir unten die schwächeren Themen an.
+Not there yet. Learn the topics below and try again. => Noch nicht geschafft. Lerne die Themen unten und versuche es noch einmal.
+To look at again ( => Noch einmal ansehen (
+Not answered => Nicht beantwortet
+Your answer: => Deine Antwort:
+New test => Neuer Test
+Back => Zurück
+Not enough structures with a description in this scope. => In diesem Umfang gibt es nicht genug Strukturen mit Beschreibung.
+No connected chain of at least 3 structures found in this scope. Choose a larger scope. => In diesem Umfang gibt es keine Kette aus mindestens 3 Strukturen. Wähle einen größeren Umfang.
+Not enough data for a test in this scope. => In diesem Umfang reicht es nicht für einen Test.
+No mix-ups to practise. => Keine Verwechslungen zum Üben.
+Not enough word roots in your datasets. => In deinen Datensätzen sind nicht genug Wortstämme.
+Not enough data for questions in this scope. => In diesem Umfang reicht es nicht für Fragen.
+Case: => Fall:
+Time to repeat · => Zeit zum Wiederholen ·
+connects => verbindet
+Solve it => Lösen
+All cases => Alle Fälle
+In cases ( => In Fällen (
+Cases => Fälle
+To repeat => Zu wiederholen
+Done => Erledigt
+Short stories in which several systems work together. Find out what happened and put the events in order. => Kurze Geschichten, in denen mehrere Systeme zusammenspielen. Finde heraus, was passiert ist, und bringe die Ereignisse in die richtige Reihenfolge.
+solved without a mistake => ohne Fehler gelöst
+· last => · zuletzt
+Made-up stories for learning, not medical advice. => Erfundene Geschichten zum Lernen, keine medizinische Beratung.
+⬇ Get the cases => ⬇ Fälle holen
+Case => Fall
+✓ Correct. => ✓ Richtig.
+Question => Frage
+Next question => Nächste Frage
+Put the events in order => Ereignisse ordnen
+How it hangs together => So hängt es zusammen
+What came first? Tap the events in order. => Was kam zuerst? Tippe die Ereignisse der Reihe nach an.
+Not yet, something else happens before that. => Noch nicht, davor passiert etwas anderes.
+✓ Case solved without a mistake => ✓ Fall ohne Fehler gelöst
+Comes back in => Kommt wieder in
+days. => Tagen.
+↻ Again => ↻ Noch einmal
+Next case: => Nächster Fall:
+Could not load the cases => Die Fälle konnten nicht geladen werden
+no cases found => keine Fälle gefunden
+Practice => Üben
+🔀 Tell them apart => 🔀 Unterscheiden
+📝 Test => 📝 Test
+Scope => Umfang
+Practice scope => Umfang beim Üben
+Short games for revision. They count for your daily goal but do not change your card schedule. => Kurze Spiele zum Wiederholen. Sie zählen für dein Tagesziel, ändern aber nicht den Zeitplan deiner Karten.
+🔗 Match pairs => 🔗 Paare finden
+🧭 Order the path => 🧭 Weg ordnen
+⏱ Speed round => ⏱ Schnellrunde
+Match pairs: => Paare finden:
+tap a name, then the description that belongs to it. => Tippe auf einen Namen, dann auf die passende Beschreibung.
+Order the path: => Weg ordnen:
+tap the structures in the order a signal or blood flows through them, from start to end. => Tippe die Strukturen in der Reihenfolge an, in der ein Signal oder das Blut hindurchläuft.
+Speed round: => Schnellrunde:
+answer as many questions as you can in => Beantworte so viele Fragen wie möglich in
+seconds => Sekunden
+(your best: => (dein Bestwert:
+Test yourself => Teste dich
+Like an exam: all questions first, then the result with your weak topics. Uses the scope chosen above. => Wie eine Prüfung: erst alle Fragen, dann das Ergebnis mit deinen schwachen Themen. Es gilt der oben gewählte Umfang.
+questions => Fragen
+Your last results: => Deine letzten Ergebnisse:
+More ways to learn => Mehr Wege zu lernen
+🔀 Mix-ups => 🔀 Verwechslungen
+⏱ Time is up! => ⏱ Zeit ist um!
+right, => richtig,
+wrong. => falsch.
+🏆 New best score! => 🏆 Neuer Bestwert!
+Your best: => Dein Bestwert:
+Play again => Noch einmal
+Stop => Beenden
+Match each name with its description. Mistakes: => Ordne jedem Namen seine Beschreibung zu. Fehler:
+Names => Namen
+Descriptions => Beschreibungen
+✓ All matched => ✓ Alle gefunden
+New round => Neue Runde
+Tap the structures in order, from the => Tippe die Strukturen der Reihe nach an, vom
+start => Anfang
+to the => bis zum
+end => Ende
+of the pathway. Mistakes: => des Weges. Fehler:
+✓ Correct order => ✓ Richtige Reihenfolge
+New path => Neuer Weg
+Stop this test? Your answers are not counted. => Diesen Test abbrechen? Deine Antworten zählen dann nicht.
+Mix-ups => Verwechslungen
+Pairs you took for each other in Learn, Quiz or a test. Look at them side by side, then tell them apart. A pair disappears after three rounds without a mistake on different days. => Paare, die du beim Lernen, im Quiz oder im Test verwechselt hast. Sieh sie dir nebeneinander an und übe dann, sie zu unterscheiden. Nach drei fehlerfreien Runden an verschiedenen Tagen verschwindet ein Paar.
+🔀 Tell them apart ( => 🔀 Unterscheiden (
+Nothing to repeat today. You can practise anyway; it does not count as a new day. => Heute ist nichts zu wiederholen. Du kannst trotzdem üben, das zählt nur nicht als neuer Tag.
+Nothing here yet. When you pick a wrong answer, the two structures are remembered here. => Noch nichts da. Wählst du eine falsche Antwort, merkt sich die App hier die beiden Strukturen.
+Tell them apart => Unterscheiden
+Show them => Zeigen
+Directly connected: => Direkt verbunden:
+Same word root: => Gleicher Wortstamm:
+In common => Gemeinsam
+Picture => Bild
+What it does => Was es tut
+Origin of the name => Herkunft des Namens
+Compare: => Vergleich:
+with … => und …
+🔀 Test me on these two => 🔀 Frag mich zu diesen beiden
+Compare => Vergleichen
+Second structure => Zweite Struktur
+Easily confused neighbours => Leicht zu verwechselnde Nachbarn
+Which of the two is this? => Welches von beiden ist das?
+Which of the two is part of => Welches von beiden gehört zu
+Which of the two leads directly to => Welches von beiden führt direkt zu
+terms: => Begriffe:
+more. Search to find them. => weitere. Suche danach.
+No root found. => Kein Wortstamm gefunden.
+Word roots => Wortstämme
+Root => Wortstamm
+Medical words are built from Greek and Latin pieces. Learn the frequent ones and you can read words you have never seen. => Fachwörter sind aus griechischen und lateinischen Bausteinen zusammengesetzt. Lerne die häufigen, dann verstehst du auch Wörter, die du nie gesehen hast.
+roots known => Wortstämmen bekannt
+🏛 Practise 10 roots => 🏛 10 Wortstämme üben
+Root, meaning or term… => Wortstamm, Bedeutung oder Begriff…
+Search word roots => Wortstämme suchen
+The structures in your datasets have no origins written like: Greek haima \'blood\'. => In deinen Datensätzen steht keine Herkunft in der Form: griechisch haima \'Blut\'.
+as in => wie in
+Next round => Nächste Runde
+All mix-ups => Alle Verwechslungen
+All word roots => Alle Wortstämme
+right => richtig
+Look at these again => Noch einmal ansehen
+✗ It is => ✗ Richtig ist:
+🏛 All terms => 🏛 Alle Begriffe
+No structures with a description in this scope. => In diesem Umfang gibt es keine Strukturen mit Beschreibung.
+▶ From the start => ▶ Von vorn
+What is it? Think first … => Was ist es? Überleg zuerst …
+📖 Open => 📖 Öffnen
+Previous => Zurück
+⏸ Pause => ⏸ Pause
+▶ Play => ▶ Abspielen
+★ In study list => ★ Auf der Studienliste
+Listen => Vorlesen
+Settings => Einstellungen
+What comes first => Was kommt zuerst
+Name, then description => Name, dann Beschreibung
+Description, then name => Beschreibung, dann Name
+Time to think => Zeit zum Überlegen
+1 second => 1 Sekunde
+3 seconds => 3 Sekunden
+6 seconds => 6 Sekunden
+Speed => Tempo
+Slow => Langsam
+Fast => Schnell
+Order => Reihenfolge
+Mixed => Gemischt
+As in the outline => Wie in der Gliederung
+Uses the voice of your device and keeps the screen on, because many phones fall silent when it goes off. Listening does not change your card schedule. => Nutzt die Stimme deines Geräts und lässt den Bildschirm an, weil viele Handys sonst verstummen. Vorlesen ändert den Zeitplan deiner Karten nicht.
+This browser cannot read aloud. Try Chrome on Android or Safari on iPhone. => Dieser Browser kann nicht vorlesen. Versuche Chrome auf Android oder Safari auf dem iPhone.
+Dataset => Datensatz
+Structure (optional): type to search… => Struktur (freiwillig): tippen zum Suchen…
+Structure => Struktur
+Clear structure => Struktur entfernen
+Back to the whole dataset => Zurück zum ganzen Datensatz
+Type a name to search. Everything inside the structure is included. => Tippe einen Namen. Alles, was zur Struktur gehört, ist dabei.
+Offline images deleted. => Offline-Bilder gelöscht.
+Your study list is empty. Tap ☑ to choose structures. => Deine Studienliste ist leer. Tippe auf ☑, um Strukturen zu wählen.
+Remove this image from the entry? => Dieses Bild vom Eintrag entfernen?
+You find them any time in ☰ → Dataset catalog. => Du findest sie jederzeit unter ☰ → Katalog.
+Press back again to leave the app => Noch einmal zurück, um die App zu verlassen
+Study app => Lern-App
+Link copied: => Link kopiert:
+! Englisch:
+folder not allowed => Ordner nicht erlaubt
+not an image => kein Bild
+storage unavailable => Speicher nicht verfügbar
+found in the description => in der Beschreibung gefunden
+== ${n} structure${n>1?'s':''} chosen · ==> ${n} Struktur${n>1?'en':''} gewählt ·
+. Similar: => . Ähnlich:
+. Found elsewhere: => . Woanders gefunden:
+# ---- Codewörter und Namen, die bleiben
+! OK
+! .tabs button
+! aria-expanded="
+! data-tog="
+! " role="button" aria-label="
+! selected
+! style="font-size:
+! em"
+! left:
+! px;top:
+! px;width:
+! px;height:
+! mid
+! own
+! back
+! foramen ovale|Human Skeletal System
+! central canal|Human Skeletal System
+! chief cells|Human Digestive System
+! corona radiata|Human Reproductive System
+! granular layer|Human Skin and Senses
+! infundibulum|Human Cardiovascular System
+! " data-xt="
+! HTTP
+! ?width=
+! Wikimedia Commons
+! &gsrsearch=
+! &prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=320&iiextmetadatafilter=Artist|LicenseShortNa…
+! Wikidata
+! &uselang=
+! &limit=6&search=
+! Wellcome Collection
+! /full/!320,320/0/default.jpg
+! /full/!800,800/0/default.jpg
+! Enter
+! fdb
+! #qc .qf
+! image/svg+xml
+! NotFoundError
+! img[data-img][data-u]
+! &titles=
+! File:
+! GB
+! MB
+! KB
+! AbortError
+! class="p"
+! disabled
+! cur
+! NFD
+! $1er
+! $1ers
+! (?:er|es|en|e|n|s)?
+! _w .pkl
+! button[data-v]
+! new:
+! Escape
+! UTF-8
+! SHA-1
+! checked
+! dialog[open]:not(#dCat)
+! dialog[open]
+! meta[name=theme-color]
+! --fz
+! (display-mode: standalone)
+! Old English|Middle English|Old French|Old Norse|Old High German|Middle High German|Middle Dutch|Medi…
+! bauch magen
+! unter unterhalb darunter
+! kern nuss innerstes
+! kehle schlund rachen hals
+! innen innerhalb in hinein darin innere
+! klein winzig
+! samen keim nachkommen spross geburt ursprung erzeugen hervorbringen entstehung
+! form gestalt aussehen art
+! um herum ringsum
+! seite neben flanke
+! strecken dehnen ausdehnung spannung
+! fleisch muskel
+! mitte zwischen mittlere
+! zusammen mit
+! drehen rollen winden wenden
+! schneiden schnitt
+! schnur strang faden sehne nerv saite
+! rund kreis ring ball kugel
+! scharf sauer spitz
+! stein kiesel
+! netz geflecht
+! belly stomach
+! gut intestine bowel entrails
+! upon on over above beyond
+! under below beneath
+! before front forward
+! behind after back
+! kernel nut nucleus core
+! skin membrane hide covering
+! throat gullet neck
+! inner within inside in into
+! outer outside without out external
+! small little tiny
+! seed germ offspring sprout birth origin produce generate
+! form shape kind appearance
+! bend curve bent curved bay fold
+! around about
+! forecourt entrance hall door gate court
+! side beside flank
+! stretch stretching extend
+! flesh meat muscle
+! loosening dissolve loosen splitting release
+! carry bear bring bearing carrying
+! vessel tube pipe duct channel conduit
+! swelling lump bulge tumour
+! hollow cavity pit ditch
+! middle between
+! together with
+! turn roll twist spiral
+! cut cutting
+! cord string thread sinew nerve bowstring
+! round circle ring ball sphere
+! sharp sour acid
+! bark rind shell husk
+! grain granule
+! great large big
+! stone pebble
+! data-a="
+! " data-b="
+! ’, in
+! diese Struktur
+! this structure
+! #sb_l [data-sbpick]
+! ArrowRight
+! ArrowLeft
+! "]:not(:disabled)
+! "]:not(:disabled),[data-opt="
+! "],[data-crate="
+! DIALOG
+! :scope>.tc
+! img[data-img]
+! #tree [data-branch]
+! #tree .tr[data-go]
+! .cov [data-uncov]

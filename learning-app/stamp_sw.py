@@ -4,7 +4,7 @@ muss das einmal laufen, damit Geraete die "Neue Version" melden. Aufruf: python3
 import hashlib, re, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
-FILES = ['index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png']
+FILES = ['index.html', 'de.html', 'manifest.webmanifest', 'manifest-de.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png']
 def stamp():
     h = hashlib.sha1()
     for f in FILES: h.update((HERE / f).read_bytes())

@@ -9,6 +9,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Knowledge &amp; Study App</title>
+<script>/* the language chosen last */try{var l=localStorage.getItem('wg_lang'),h=document.documentElement.lang;if(l&&l!==h&&/^(de|en)$/.test(l)&&/^http/.test(location.protocol))location.replace(l==='de'?'de.html':'index.html');else if(!l&&h==='de')localStorage.setItem('wg_lang','de')}catch(e){}</script>
 <meta name="claude:search" content="A study app for anatomy and physiology. Browse an outline tree of structures, read details such as function and etymology, practise with multiple-choice quizzes and spaced-repetition flashcards, and track your progress. Works on phones. Loads and exports JSON datasets. Similar to a flashcard and mind-map study tool.">
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--ac:#4f6bed;--acx:#fff;--acl:#eef2ff;--bd:#e5e7eb;--ok:#dcfce7;--okb:#22c55e;--bad:#fee2e2;--badb:#ef4444;--dng:#b91c1c}
@@ -213,6 +214,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
   <div class="mh">Images and tools</div><div class="mg">
     <button data-m="img" id="mImg">🖼 Offline images</button><button data-m="imgst">📁 Storage &amp; SD card</button>
     <button data-m="imgclear">🗑 Clear all images</button><button data-m="fz" id="mFz">🔠 Text size: Normal</button>
+    <button data-m="lang" lang="de" class="full">🇩🇪 App auf Deutsch</button>
     <button data-m="chk">🩺 Data check</button><button data-m="theme" id="mTheme">🌓 Theme: Auto</button><button data-m="inst" id="mInst" style="display:none">📲 Install app</button>
     <button data-m="upd">🔄 Check for updates</button><button data-m="fresh">♻ Reload app files</button></div>
 </div><div class="row"><button data-close>Close</button></div></dialog>
@@ -310,6 +312,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 </dialog>
 
 <script>
+const LANG='en';   /* build_de.py makes de.html from this file (texts: i18n/de.txt); LANG is 'de' there */
 const $=s=>document.querySelector(s),clone=o=>JSON.parse(JSON.stringify(o));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normImgs=a=>(Array.isArray(a)?a:(a?[a]:[])).map(i=>typeof i==='string'?{url:i}:i).filter(i=>i&&/^(https?:\/\/|data:image\/)/i.test(String(i.url||'').trim())).map(i=>({url:String(i.url).trim(),caption:String(i.caption||'').trim(),credit:String(i.credit||'').trim()}));
@@ -326,7 +329,7 @@ function ask(msg,yes){
 }
 const uid=()=>'x'+Math.random().toString(36).slice(2,8);
 const canSay=typeof window.speechSynthesis!=='undefined'&&typeof window.SpeechSynthesisUtterance==='function';
-function say(t){if(!canSay)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function say(t){if(!canSay)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=LANG==='de'?'de-DE':'en-GB';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
 const sayBtn=t=>canSay?`<button class="say" data-say="${esc(t)}" aria-label="Pronounce ${esc(t)}" title="Pronounce">🔊</button>`:'';
 const hrow=(t,attr='')=>`<div class="hrow"><h2${attr}>${esc(t)}</h2>${sayBtn(t)}</div>`;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -462,7 +465,7 @@ function dataIssues(hints=true){
 }
 function showCheck(){
   const is=dataIssues();
-  $('#chkBody').innerHTML=is.length?'<ul>'+is.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<p>No problems found in "'+esc(curTitle)+'".</p>';
+  $('#chkBody').innerHTML=is.length?'<ul>'+is.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<p>No problems found in "'+esc(dsN(curTitle))+'".</p>';
   $('#dChk').showModal();
 }
 let netVer=0;
@@ -482,7 +485,7 @@ function load(d,noSave,keep){
     collapsed=new Set(d.nodes.filter(n=>(kids[n.id]||[]).length&&dep(n.id)>=2).map(n=>n.id))}
   {const t=curTitle;idbGet(t).then(h=>{if(h&&curTitle===t){fh=h;setSv('wait');checkPerm(!noSave)}})}
   if(selMode){selMode=false;$('#pOutline').classList.remove('selmode');$('#bSel').classList.remove('on')}
-  $('#title').textContent=curTitle;renderTree();if(keep){selId=selE=null;ed=null}else clearDetail();
+  $('#title').textContent=dsN(curTitle);renderTree();if(keep){selId=selE=null;ed=null}else clearDetail();
   clearTimeout(pfT);pfT=setTimeout(prefetchImages,800);
   {const n=dataIssues(false).length;if(n)toast('Loaded with '+n+' note'+(n>1?'s':'')+'. See ☰ → Data check.')}
   return true;
@@ -555,7 +558,7 @@ function showNode(id){
   const ks=kids[id]||[],cons=data.edges.filter(e=>e.from===id||e.to===id);
   const sub=ks.length?`<details class="dsec" open><summary>Consists of (${ks.length})</summary><div class="chips">${ks.map(k=>link(k,N[k].name)).join('')}</div></details>`:'';
   $('#detail').innerHTML=`${hrow(n.name)}${n.parent&&N[n.parent]?`<span class="hint">Part of</span> ${plink(n.parent)}`:'<span class="tag">Top-level structure</span>'}
-${synOf(n).length?`<div class="hint" style="margin-top:4px">Also called: ${esc(synOf(n).join(', '))}</div>`:''}
+${synOf(n).length?`<div class="hint" style="margin-top:4px">Also called: ${esc(synOf(n).join(', '))}</div>`:''}${n.en?`<div class="hint" id="nen">Englisch: ${esc(n.en)}</div>`:''}
 <div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Learn this</button><button data-act="study-toggle">${studySet().has(id)?'★ In study list · remove':'☆ Add to study list'}</button>${(kids[id]||[]).length?`<button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'− Remove with substructures':'＋ Add with substructures ('+(branchIds(id).length-1)+')'}</button>`:''}${cons.length||branchIds(id).some(i=>i!==id&&data.edges.some(e=>e.from===i||e.to===i))?`<button data-map="${esc(id)}">🗺 Map</button>`:''}${(kids[id]||[]).length?'<button data-act="sum">📄 Summary</button>':''}<button data-cmp="${esc(id)}">⚖ Compare</button></div>
 <div class="sec"><b>Function &amp; description</b>${n.function?esc(n.function):'<span class="hint">Nothing written yet.</span>'}</div>
 ${n.note?`<div class="sec note"><b>My note</b>${esc(n.note)}</div>`:''}
@@ -673,7 +676,7 @@ function showRoute(a,b){
   selE=null;ed=null;
   const linked=new Set();X.edges.forEach(e=>{linked.add(e.from);linked.add(e.to)});
   const items=Object.values(X.N).filter(n=>linked.has(n.id)||n.id===a||n.id===b).map(n=>{const s=n.src&&n.src[0],far=s&&s.t!==curTitle;return{id:n.id,name:n.name,synonyms:synOf(n),path:far?'dataset '+s.t:pathOf(N[n.id])}});
-  const it=i=>X.N[i],btn=i=>{const s=it(i).src,far=s&&s[0].t!==curTitle;return `<button class="cgo rt0${far?' far':''}" ${netGo(X,i,'go')}><b>${esc(it(i).name)}</b>${far?`<small>${esc(s[0].t)}</small>`:''}</button>`};
+  const it=i=>X.N[i],btn=i=>{const s=it(i).src,far=s&&s[0].t!==curTitle;return `<button class="cgo rt0${far?' far':''}" ${netGo(X,i,'go')}><b>${esc(it(i).name)}</b>${far?`<small>${esc(dsN(s[0].t))}</small>`:''}</button>`};
   let h='<h2>🧭 Way from here to there</h2><p class="hint">Shows how one structure leads to another: blood, air, signals, hormones.'+(X.all?' It may lead through all your datasets.':'')+'</p>'+pickFld('From','r_a',a,items,'Type to search…')+pickFld('To','r_b',b&&X.N[b]?b:'',items,'Type to search…');
   if(b&&X.N[b]&&a!==b){
     const own=N[a]&&N[b],on=(own&&routeOf(a,b))||(X.all?routeOf(a,b,false,X):null),rev=on?null:routeOf(b,a,false,X),st=on||(rev?null:routeOf(a,b,true,X)),nd=st?new Set(st.map(s=>s.e.t).filter(Boolean)).size:0;
@@ -734,7 +737,9 @@ function netAll(){
 }
 const netOne=()=>({N,edges:data.edges});
 const manyDs=()=>Object.keys(lib).some(t=>t!==curTitle&&!isBackup(t));
-const dsShort=t=>t.replace(/^Human /,'').replace(/ System$/,'');
+/* shown name of a dataset: the title is its key in the library and stays the same in every language */
+const dsN=t=>{const k=t.match(/^(.*)( \(backup \d{4}-.*)$/);if(k)return dsN(k[1])+k[2];const m=lib[t]&&lib[t].data.meta;if(m&&m.label)return m.label;const e=catItems.find(e=>e.title===t);return e&&e.label||t};
+const dsShort=t=>LANG==='de'&&dsN(t)!==t?dsN(t).replace(/ des Menschen$/,''):t.replace(/^Human /,'').replace(/ System$/,'');
 /* attributes of a button that opens a point of the network, in its own dataset when it is not in the open one */
 const netGo=(G,i,kind)=>{const s=G.N[i].src;return !s||s[0].t===curTitle?`data-${kind}="${esc(i)}"`:`data-x${kind}="${esc(s[0].id)}" data-xt="${esc(s[0].t)}"`};
 const netEdge=(e,tx)=>!e.t||e.t===curTitle?elink(e.eid||e.id,tx):`<span class="lk" data-xedge="${esc(e.eid)}" data-xt="${esc(e.t)}" tabindex="0" role="link">${esc(tx)}</span>`;
@@ -742,7 +747,7 @@ function alsoIn(n){
   if(!manyDs())return [];
   const c=netAll().N[n.id];return c?c.src.filter(s=>s.t!==curTitle).map(s=>({t:s.t,n:lib[s.t].data.nodes.find(x=>x.id===s.id)})):[];
 }
-const alsoHtml=n=>{const a=alsoIn(n);return a.length?`<details class="dsec" id="also" open><summary>Also in other datasets (${a.length})</summary>${a.map(x=>`<div class="cr"><button class="cgo" data-xgo="${esc(x.n.id)}" data-xt="${esc(x.t)}"><b>${esc(x.t)}</b><small>${esc(clip(x.n.function||x.n.name,110))}</small></button></div>`).join('')}</details>`:''};
+const alsoHtml=n=>{const a=alsoIn(n);return a.length?`<details class="dsec" id="also" open><summary>Also in other datasets (${a.length})</summary>${a.map(x=>`<div class="cr"><button class="cgo" data-xgo="${esc(x.n.id)}" data-xt="${esc(x.t)}"><b>${esc(dsN(x.t))}</b><small>${esc(clip(x.n.function||x.n.name,110))}</small></button></div>`).join('')}</details>`:''};
 const pbtn=(id,lab)=>N[id]?`<button class="cgo" data-go="${esc(id)}"><small>${lab}</small><b>${esc(N[id].name)}</b></button>`:`<div class="cgo hint"><small>${lab}</small><b>${esc(id)}</b> · not loaded</div>`;
 /* follow a pathway step by step: what comes next after the end of this connection, and what came before its start */
 function pathRows(e){
@@ -774,7 +779,7 @@ const clip=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
 function openSug(){
   sugObj=selE?E[selE]:N[selId];if(!sugObj)return;
   $('#sugT').textContent='Image suggestions: '+sugObj.name;
-  $('#sSrc').value=imgSrc;$('#sq').value=sugObj.name;
+  $('#sSrc').value=imgSrc;$('#sq').value=sugObj.en||sugObj.name;
   $('#sgrid').innerHTML='';$('#sstat').textContent='';
   $('#dSug').showModal();sugSearch();
 }
@@ -796,7 +801,7 @@ const IMG_SRC={
     }).filter(Boolean)}},
   /* Wikidata: the image (P18) that editors chose for exactly this structure; few hits but usually the right picture */
   wikidata:{label:'Wikidata',async run(term){
-    const s=await jget('https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&language=en&uselang=en&limit=6&search='+encodeURIComponent(term));
+    const s=await jget('https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&language='+LANG+'&uselang='+LANG+'&limit=6&search='+encodeURIComponent(term));
     const ids=(s.search||[]).map(x=>x.id);if(!ids.length)return[];
     const g=await jget('https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=claims|labels&languages=en&ids='+ids.join('|'));
     const out=[];
@@ -892,7 +897,7 @@ function questions(id,forceExtra){
   if(!extraQ&&!forceExtra)return qs;
   const pick1=(arr,focus)=>{const a=shuffle([...arr]);a.sort((x,y)=>rank(x,focus)-rank(y,focus));return a[0]||null};
   const base=nm=>nm.replace(/\(.*?\)/g,' ').replace(/\s+/g,' ').trim();
-  const swap=(txt,from,to)=>{const b=base(from.name);return b?txt.replace(new RegExp('\\b'+b.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi'),()=>base(to)):txt};
+  const swap=(txt,from,to)=>{const b=base(from.name);return b?txt.replace(nameRx(b),()=>base(to)):txt};
   if(n.function){
     const t=Math.random()<.5,o=t?null:pick1(others.filter(x=>x.function&&!same(x.function,n.function)),n);
     if(t||o)qs.push({kind:'tf',img:false,q:'True or false?<blockquote><b>'+esc(n.name)+'</b>: '+esc(t?n.function:swap(o.function,o,n.name))+'</blockquote>',correct:t?'True':'False',w:[t?'False':'True'],fixed:true,t:'tf'});
@@ -906,8 +911,8 @@ function questions(id,forceExtra){
     if(t||o)qs.push({kind:'tf',img:false,q:'True or false?<blockquote><b>'+esc(n.name)+'</b> is part of <b>'+esc((t?p:o).name)+'</b>.</blockquote>',correct:t?'True':'False',w:[t?'False':'True'],fixed:true,t:'rel'});
   }
   if(n.function){
-    const STOP=new Set('between,through,during,because,therefore,however,whereas,without,within,towards,against,another,several,various,certain,usually,mainly,mostly,called,located,involved,responsible,important,different,together,something,provides,produces,controls,carries'.split(','));
-    const wd=t=>(t.match(/[A-Za-z][A-Za-z-]{6,}/g)||[]);
+    const STOP=new Set(LANG==='de'?'zwischen,während,dadurch,deshalb,innerhalb,außerhalb,gegenüber,mehrere,verschiedene,verschiedenen,bestimmte,bestimmten,gewöhnlich,meistens,hauptsächlich,wichtigste,wichtigsten,anderen,anderer,zusammen,oberhalb,unterhalb,entlang,besteht,verbindet,enthält,enthalten,ungefähr,besonders,außerdem,manchmal,möglich,dieselbe,dasselbe,verlaufen,verläuft'.split(','):'between,through,during,because,therefore,however,whereas,without,within,towards,against,another,several,various,certain,usually,mainly,mostly,called,located,involved,responsible,important,different,together,something,provides,produces,controls,carries'.split(','));
+    const wd=t=>(t.match(/\p{L}[\p{L}-]{6,}/gu)||[]);
     const mine=wd(n.function).filter(w=>!STOP.has(w.toLowerCase()));
     const mset=new Set(wd(n.function).map(w=>w.toLowerCase()));
     if(mine.length){
@@ -916,7 +921,7 @@ function questions(id,forceExtra){
       const seen=new Set([w0.toLowerCase()]),d=[];
       pool.forEach(w=>{const k=w.toLowerCase();if(d.length>=3||seen.has(k)||mset.has(k)||STOP.has(k)||(w[0]===w[0].toLowerCase())!==low||Math.abs(w.length-w0.length)>4)return;seen.add(k);d.push(w)});
       if(d.length===3){
-        const re=new RegExp('\\b'+w0.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','g');
+        const re=new RegExp('(?<![\\p{L}\\d])'+rxEsc(w0)+'(?![\\p{L}\\d])','gu');
         qs.push({kind:'gap',t:'gap',img:false,q:'Which word fills the gap?<blockquote>'+esc(n.function).replace(re,'_____')+'</blockquote><span class="hint">About: '+esc(n.name)+'</span>',correct:w0,w:d});
       }
     }
@@ -1497,11 +1502,11 @@ function showProgress(){
   /* forecast: cards that fall due on each of the next 7 study days (overdue ones count for today; new cards are not included) */
   const t0=dayStart(),fc=Array(7).fill(0);
   all.forEach(c=>{const s=pc[c.key];if(!s)return;const n=normCard(s);if(n.st==='new')return;const d=Math.max(0,Math.floor((n.due-t0)/DAY));if(d<7)fc[d]++});
-  const fmax=Math.max(1,...fc),flab=i=>i===0?'Today':i===1?'Tomorrow':new Date(t0+i*DAY+8*36e5).toLocaleDateString('en-GB',{weekday:'long'});
+  const fmax=Math.max(1,...fc),flab=i=>i===0?'Today':i===1?'Tomorrow':new Date(t0+i*DAY+8*36e5).toLocaleDateString(LANG==='de'?'de-DE':'en-GB',{weekday:'long'});
   /* the cards forgotten most often after they had been learned */
   const hard=all.map(c=>({c,n:normCard(pc[c.key])})).filter(x=>(x.n.lapses|0)>0&&(x.c.kind==='n'?N[x.c.id]:E[x.c.id])).sort((a,b)=>b.n.lapses-a.n.lapses).slice(0,10);
   $('#crumbs').textContent='Progress';
-  $('#detail').innerHTML=`<h2>Progress</h2><p class="hint">${esc(curTitle)}: ${all.length} flashcards, ${di.due} due today (${di.fresh} new, ${di.learning} learning, ${di.review} to review).</p>`+
+  $('#detail').innerHTML=`<h2>Progress</h2><p class="hint">${esc(dsN(curTitle))}: ${all.length} flashcards, ${di.due} due today (${di.fresh} new, ${di.learning} learning, ${di.review} to review).</p>`+
     `<div class="sec"><b>Flashcards</b>${cnt.map((n,i)=>`<div class="pb"><span>${lbl[i]}</span><i style="width:${Math.round(n/max*60)}%"></i><em>${n}</em></div>`).join('')}`+
     `<span class="hint">${lapses} lapse${lapses===1?'':'s'}${en?' · average ease '+Math.round(es/en*100)+'%':''}</span>${cnt[0]&&srs.newPerDay?`<br><span class="hint">At ${srs.newPerDay} new cards a day you will have seen everything in ${daysFor(cnt[0])}${(k=>k?`, the ⭐ essentials in ${daysFor(k)}`:'')(cardList('core').filter(c=>normCard(pc[c.key]).st==='new').length)}.</span>`:''}</div>`+
     topicProgress(all,pc)+
@@ -1551,7 +1556,7 @@ const coreNote=infos=>{const a=infos.filter(i=>i.learned||i.title===curTitle),le
 const inWords=ms=>{const h=Math.round(ms/36e5);return h<1?'less than an hour':h<24?'about '+h+' hour'+(h>1?'s':''):'about '+Math.round(h/24)+' day'+(h>=36?'s':'')};
 /* datasets without any answer yet take one line each, so that Today stays short */
 const slim=i=>Object.keys(lib).length>3&&!i.learned&&i.title!==curTitle&&!i.listed;
-const slimDeck=i=>`<div class="deck slim"><div><h3>${esc(i.title)}${i.core?' <span class="tag">⭐ essentials</span>':''}</h3><span class="hint">${i.total} cards${i.fresh?' · '+i.fresh+' new today':i.capped?' · Daily limit reached ✓':''}</span></div><button data-open="${esc(i.title)}" aria-label="Browse ${esc(i.title)}">☰</button>${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 new</button>`:`<button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'} aria-label="Learn ${esc(i.title)}">🎓 Learn</button>`}</div>`;
+const slimDeck=i=>`<div class="deck slim"><div><h3>${esc(dsN(i.title))}${i.core?' <span class="tag">⭐ essentials</span>':''}</h3><span class="hint">${i.total} cards${i.fresh?' · '+i.fresh+' new today':i.capped?' · Daily limit reached ✓':''}</span></div><button data-open="${esc(i.title)}" aria-label="Browse ${esc(dsN(i.title))}">☰</button>${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 new</button>`:`<button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'} aria-label="Learn ${esc(dsN(i.title))}">🎓 Learn</button>`}</div>`;
 function showToday(){
   selE=null;ed=null;
   const titles=Object.keys(lib).sort((a,b)=>(b===curTitle)-(a===curTitle));
@@ -1565,7 +1570,7 @@ function showToday(){
     (infos.length?`<div class="row" style="margin:0 0 12px;align-items:center"><button data-act="corescope" aria-pressed="${cardScope==='core'}">${cardScope==='core'?'⭐ Essentials only · switch to everything':'⭐ Start with the essentials'}</button></div>${cardScope==='core'?'<p class="hint" style="margin-top:-4px">'+coreNote(infos)+'</p>':''}`:'')+
     (()=>{if(infos.length<2)return '';const m=mixPlan();return m.due&&m.decks>1?'<div class="row" style="margin:0 0 12px"><button class="p" data-act="learnall" style="flex:1;min-height:50px;font-weight:600">🎓 Learn all together ('+Math.min(m.due,20)+')</button></div>':''})()+
     '<div id="updn">'+updHtml()+'</div>'+caseBox()+confBox()+
-    infos.map((i,k)=>(slim(i)&&!slim(infos[k-1]||{learned:1})?`<div class="sec" style="margin-bottom:8px"><b>Not started yet (${infos.filter(slim).length})</b></div>`:'')+(slim(i)?slimDeck(i):`<div class="deck${i.title===curTitle?' cur':''}"><h3>${esc(i.title)}${i.title===curTitle?' <span class="hint">· open</span>':''}${i.core?' <span class="tag">⭐ essentials</span>':''}${i.listed?` <button class="tag" data-slist="${esc(i.title)}">★ study list</button>`:''}</h3>`+
+    infos.map((i,k)=>(slim(i)&&!slim(infos[k-1]||{learned:1})?`<div class="sec" style="margin-bottom:8px"><b>Not started yet (${infos.filter(slim).length})</b></div>`:'')+(slim(i)?slimDeck(i):`<div class="deck${i.title===curTitle?' cur':''}"><h3>${esc(dsN(i.title))}${i.title===curTitle?' <span class="hint">· open</span>':''}${i.core?' <span class="tag">⭐ essentials</span>':''}${i.listed?` <button class="tag" data-slist="${esc(i.title)}">★ study list</button>`:''}</h3>`+
       `<div class="stats">${i.due?`${[['new',i.fresh,'new'],['learning',i.learning,'learning'],['review',i.review,'to review']].map(([k,n,l])=>n?`<button class="tag" data-lonly="${esc(i.title)}|${k}">${n} ${l}</button>`:`<span class="tag off">${n} ${l}</span>`).join('')}`:`<span class="tag">${i.capped?'Daily limit reached ✓':'All caught up ✓'}</span>`}</div>`+
       `<div class="bar" title="${i.mastered} of ${i.total} cards mature"><i style="width:${i.total?Math.round(i.mastered/i.total*100):0}%"></i></div>`+
       `<span class="hint">${i.learned} of ${i.total} cards started · ${i.mastered} mature${!i.due&&i.next<Infinity?' · next card in '+inWords(i.next-Date.now()):''}</span>`+
@@ -1584,7 +1589,7 @@ function switchTo(title){
 function nextDeck(){
   return Object.keys(lib).filter(x=>x!==curTitle).map(deckInfo).filter(i=>i&&i.learning+i.review>0).sort((a,b)=>(b.learning+b.review)-(a.learning+a.review))[0]||null;
 }
-const nextBtn=()=>{const n=nextDeck();return n?`<button class="p" data-learn="${esc(n.title)}">Next: ${esc(n.title)} (${n.learning+n.review} to repeat)</button>`:''};
+const nextBtn=()=>{const n=nextDeck();return n?`<button class="p" data-learn="${esc(n.title)}">Next: ${esc(dsN(n.title))} (${n.learning+n.review} to repeat)</button>`:''};
 function openDeck(title,thenLearn,only){
   if(!switchTo(title))return;
   if(thenLearn)showLearn(false,only);else{goTab('o');pushView({k:'o'})}
@@ -1629,7 +1634,7 @@ const modeCardOk=c=>{
   return !!(n.function||n.etymology||(n.images||[]).length);
 };
 const LMODE_INFO={mix:'New cards come as flashcards; once you have seen them they come back as questions (multiple choice, true or false, fill the gap).',cards:'Every card is a flashcard: you think of the answer, flip, and rate yourself.',quiz:'Every card is a question (multiple choice, true or false, fill the gap), new ones too.',name:'Multiple choice: which structure is this? You get the picture, the function or the origin of the name and pick the right name.',desc:'Multiple choice the other way round: you see a name and pick the right description of its function.',rel:'Multiple choice about how things fit together: which larger structure something belongs to, where a connection leads, what a connection is called.',pic:'Only structures that have a picture: which structure is shown in this image? Add pictures with Suggest images.',type:'You see the function (and picture) and type the name of the structure. Small typing slips are accepted. Connections come as questions.'};
-const normTxt=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+const normTxt=s=>s.toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
 /* one spelling for British and American names, so "hemoglobin" finds "Haemoglobin" */
 const usTxt=s=>s.replace(/ae|oe/g,'e').replace(/our\b/g,'or').replace(/([bt])re\b/g,'$1er').replace(/([bt])res\b/g,'$1ers').replace(/grey/g,'gray').replace(/sulph/g,'sulf').replace(/([iy])s(e|ed|es|ing|ation)\b/g,'$1z$2').replace(/ll(ing|ed)\b/g,'l$1');
 const synOf=n=>Array.isArray(n.synonyms)?n.synonyms:[];
@@ -1650,15 +1655,21 @@ function typedRight(typed,id){
 }
 /* the function text of a structure with its own name blanked out */
 const rxEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const stemDe=w=>w.length>5?w.replace(/(?:er|es|en|e|n|s)$/i,''):w;
+/* finds a name in a text; in German with other endings too (linker Vorhof, linken Vorhofs) */
+function nameRx(s){
+  if(LANG!=='de')return new RegExp('\\b'+rxEsc(s)+'(?![\\w-])','gi');
+  return new RegExp('(?<![\\p{L}\\d])'+s.split(/\s+/).map(w=>rxEsc(stemDe(w))+'(?:er|es|en|e|n|s)?').join('\\s+')+'(?![\\p{L}\\d-])','giu');
+}
 function maskPhrase(n){   /* only the full name and the other names, for quiz questions */
   let f=n.function;
-  [n.name.replace(/\(.*?\)/g,' ').replace(/\s+/g,' ').trim(),...(n.name.match(/\((.*?)\)/g)||[]).map(s=>s.slice(1,-1)),...synOf(n)].filter(s=>s.length>3).forEach(s=>{f=f.replace(new RegExp('\\b'+rxEsc(s)+'(?![\\w-])','gi'),'_____')});
+  [n.name.replace(/\(.*?\)/g,' ').replace(/\s+/g,' ').trim(),...(n.name.match(/\((.*?)\)/g)||[]).map(s=>s.slice(1,-1)),...synOf(n)].filter(s=>s.length>3).forEach(s=>{f=f.replace(nameRx(s),'_____')});
   return f;
 }
 function maskName(n){
   let f=maskPhrase(n);
-  const words=normTxt(n.name.replace(/\(.*?\)/g,' ')).split(' ').filter(w=>w.length>3);
-  words.forEach(w=>{f=f.replace(new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\w*','gi'),'_____')});
+  if(LANG==='de')n.name.replace(/\(.*?\)/g,' ').split(/[^\p{L}\d]+/u).filter(w=>w.length>3).forEach(w=>{f=f.replace(new RegExp('(?<![\\p{L}\\d])'+rxEsc(stemDe(w))+'\\p{L}*','giu'),'_____')});
+  else normTxt(n.name.replace(/\(.*?\)/g,' ')).split(' ').filter(w=>w.length>3).forEach(w=>{f=f.replace(new RegExp('\\b'+rxEsc(w)+'\\w*','gi'),'_____')});
   return f;
 }
 /* leaving the page (to look something up, to another tab) does not end a session: it goes on as long as nothing about it changed */
@@ -1738,11 +1749,11 @@ function drawLearn(){
   const has=!!(selId&&N[selId]),sc=cardScopeNow();
   const o=scopeOptions(has);
   const howTo=`<div class="qh" style="margin-top:6px"><span class="hint">How to learn</span><select id="lmode" aria-label="Learn mode">${LMODES.map(([k,t])=>`<option value="${k}"${k===learnMode?' selected':''}>${t}</option>`).join('')}</select></div>`;
-  const head=ls.mix?(ls.queue.length?`<div style="margin-top:4px"><span class="tag" id="lds">${esc(curTitle)}</span></div>`:'')+howTo:`<div class="qh"><span class="hint">${esc(curTitle)} · ${learnAhead?'studying ahead · ':''}${ls.due} ${learnAhead?'coming up':'due'}</span>${scopeSel('lscope','Learn scope',sc,o)}</div>`+howTo;
+  const head=ls.mix?(ls.queue.length?`<div style="margin-top:4px"><span class="tag" id="lds">${esc(dsN(curTitle))}</span></div>`:'')+howTo:`<div class="qh"><span class="hint">${esc(dsN(curTitle))} · ${learnAhead?'studying ahead · ':''}${ls.due} ${learnAhead?'coming up':'due'}</span>${scopeSel('lscope','Learn scope',sc,o)}</div>`+howTo;
   if(!ls.all){box.innerHTML=head+'<p class="hint">'+(LFILTER[learnMode]?'No cards for this way of learning in this scope yet ('+(LMODES.find(m=>m[0]===learnMode)||[])[1]+'). Try another scope or another method.':'No cards in this scope yet.')+'</p>';return}
   if(!ls.queue.length&&ls.mix){
     const left=mixPlan().due;
-    box.innerHTML=head+`<div class="fc"><h2>${ls.total?'Session complete ✓':'Nothing due ✓'}</h2><p>${ls.total?`${ls.done} card${ls.done>1?'s':''} studied, ${ls.firstTry} right the first time.`:'No cards are due in any dataset'+(LFILTER[learnMode]?' for this way of learning':'')+'.'}</p>${ls.missed.size?'<div class="sec"><b>Look these up</b>'+[...ls.missed.values()].map(c=>`<div class="trow"><span class="lk" ${c.kind==='n'?'data-xgo':'data-xedge'}="${esc(c.id)}" data-xt="${esc(c.t)}" tabindex="0" role="link">${esc(c.nm)}</span><span class="hint">${esc(c.t)}</span></div>`).join('')+'</div>':''}<div class="row">${left&&ls.total?`<button class="p" data-act="lagain">Study more (${Math.min(left,20)})</button>`:''}<button data-act="today">🏠 Today</button><button data-act="cprog">📈 Progress</button></div></div>`;
+    box.innerHTML=head+`<div class="fc"><h2>${ls.total?'Session complete ✓':'Nothing due ✓'}</h2><p>${ls.total?`${ls.done} card${ls.done>1?'s':''} studied, ${ls.firstTry} right the first time.`:'No cards are due in any dataset'+(LFILTER[learnMode]?' for this way of learning':'')+'.'}</p>${ls.missed.size?'<div class="sec"><b>Look these up</b>'+[...ls.missed.values()].map(c=>`<div class="trow"><span class="lk" ${c.kind==='n'?'data-xgo':'data-xedge'}="${esc(c.id)}" data-xt="${esc(c.t)}" tabindex="0" role="link">${esc(c.nm)}</span><span class="hint">${esc(dsN(c.t))}</span></div>`).join('')+'</div>':''}<div class="row">${left&&ls.total?`<button class="p" data-act="lagain">Study more (${Math.min(left,20)})</button>`:''}<button data-act="today">🏠 Today</button><button data-act="cprog">📈 Progress</button></div></div>`;
     return;
   }
   if(!ls.queue.length){
@@ -1966,7 +1977,7 @@ const ACT={
     saveStudy(s);renderTree();toast(n?n+' structure'+(n>1?'s':'')+' added to your study list.':'They are all in your study list already.');showProgress();
   },
   pexp:exportProgress,pcopy:copyProgress,pimp:()=>{$('#perr').textContent='';$('#dProg').showModal()},
-  preset:async()=>{if(await ask('Reset all flashcard and quiz progress for "'+curTitle+'"? Your study list stays.','Reset')){const st=(prog[curTitle]||{}).study;delete prog[curTitle];if(st)prog[curTitle]={study:st};saveProg();showProgress()}}
+  preset:async()=>{if(await ask('Reset all flashcard and quiz progress for "'+dsN(curTitle)+'"? Your study list stays.','Reset')){const st=(prog[curTitle]||{}).study;delete prog[curTitle];if(st)prog[curTitle]={study:st};saveProg();showProgress()}}
 };
 
 /* ---------- Search ---------- */
@@ -2010,7 +2021,7 @@ q.addEventListener('input',()=>{
     return `<div data-go="${esc(h.n.id)}">${esc(h.n.name)}${inf?`<small>${inf}</small>`:''}</div>`;
   }).join('');
   const orow=oth.map(h=>`<div data-xgo="${esc(h.n.id)}" data-xt="${esc(h.t)}">${esc(h.n.name)}<small>in dataset ${esc(h.t)}</small></div>`).join('');
-  const none=q.value.trim()&&(!hits.length||part)?`<div class="none">No match${curTitle?' in '+esc(curTitle):''}${part?'. Similar:':orow?'. Found elsewhere:':''}</div>`:'';
+  const none=q.value.trim()&&(!hits.length||part)?`<div class="none">No match${curTitle?' in '+esc(dsN(curTitle)):''}${part?'. Similar:':orow?'. Found elsewhere:':''}</div>`:'';
   list.innerHTML=none+(part?orow+rows:rows+orow);
   list.style.display=list.innerHTML?'block':'none';
 });
@@ -2095,7 +2106,7 @@ const dlg={share:$('#dShareApp'),inst:$('#dInst'),menu:$('#dMenu'),lib:$('#dLib'
 function openLib(){
   const k=Object.keys(lib);
   $('#libList').innerHTML=(k.length?k.map(t=>{const g=lib[t].data;
-    return `<div class="li"><div><b>${esc(t)}</b>${t===curTitle?' <span class="tag">open</span>':''}<br><span class="hint">${g.nodes.length} structures · ${g.edges.length} connections</span>${lib[t].old?`<br><button style="margin-top:6px" data-lundo="${esc(t)}" title="Go back to the version before the last update">↩ Undo update</button>`:''}</div><div class="row" style="margin:0"><button data-lload="${esc(t)}">Open</button><button class="d" data-ldel="${esc(t)}" aria-label="Delete">🗑</button></div></div>`}).join(''):'<p class="hint">No datasets yet. Import a dataset file to start.</p>')
+    return `<div class="li"><div><b>${esc(dsN(t))}</b>${t===curTitle?' <span class="tag">open</span>':''}<br><span class="hint">${g.nodes.length} structures · ${g.edges.length} connections</span>${lib[t].old?`<br><button style="margin-top:6px" data-lundo="${esc(t)}" title="Go back to the version before the last update">↩ Undo update</button>`:''}</div><div class="row" style="margin:0"><button data-lload="${esc(t)}">Open</button><button class="d" data-ldel="${esc(t)}" aria-label="Delete">🗑</button></div></div>`}).join(''):'<p class="hint">No datasets yet. Import a dataset file to start.</p>')
     +'<div class="row"><button class="p" data-lcat>🌐 Dataset catalog</button><button data-limp>📂 Import file(s)</button></div>';
   dlg.lib.showModal();
 }
@@ -2152,7 +2163,7 @@ async function autoBackup(){
 const canShareFiles=()=>{try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File(['{}'],'x.json',{type:'application/json'})]}))}catch(e){return false}};
 /* the app's own web address; opened from a file (or a preview) it falls back to the GitHub Pages address */
 const APP_URL='https://holgerbuick.github.io/colab-knowledge-graph/learning-app/';
-const appUrl=()=>webVersion()&&!/^(localhost|127\.|\[::1\])/.test(location.hostname)&&location.hostname?location.origin+location.pathname.replace(/index\.html$/,''):APP_URL;
+const appUrl=()=>webVersion()&&!/^(localhost|127\.|\[::1\])/.test(location.hostname)&&location.hostname?location.origin+location.pathname.replace(/index\.html$/,''):APP_URL+(LANG==='de'?'de.html':'');
 const SHARE_TXT='A free study app for anatomy and physiology: flashcards, quizzes and spaced repetition, works offline.';
 function openShareApp(){$('#saUrl').value=appUrl();$('#saShare').hidden=!navigator.share;dlg.share.showModal()}
 async function shareApp(){
@@ -2240,7 +2251,7 @@ function uniqueTitle(base){if(!lib[base])return base;let i=2;while(lib[base+' ('
 function dupChoice(title){
   return new Promise(res=>{
     const d=$('#dDup');let done=false;const fin=v=>{if(done)return;done=true;res(v)};
-    $('#dupMsg').textContent='A dataset titled "'+title+'" is already in your library.';
+    $('#dupMsg').textContent='A dataset titled "'+dsN(title)+'" is already in your library.';
     d.querySelectorAll('[data-dup]').forEach(b=>b.onclick=()=>{fin(b.dataset.dup);d.close()});
     d.addEventListener('close',()=>fin('skip'),{once:true});
     d.showModal();
@@ -2250,7 +2261,8 @@ function dupChoice(title){
 /* A dataset from the catalog remembers its version (sha) and a fingerprint of every original text (base). So an update can tell
    own changes from old catalog texts: own changes win, everything else is taken from the new version. */
 const fpOf=s=>{let a=5381,b=52711;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*33^c)>>>0;b=(b*31^c)>>>0}return a.toString(36)+b.toString(36)};
-const ekey=e=>'e:'+e.from+'>'+e.to+'|'+e.name,nkey=n=>'n:'+n.id;
+/* en = the English name inside a German dataset: so a connection is recognised again after a change of language */
+const ekey=e=>'e:'+e.from+'>'+e.to+'|'+(e.en||e.name),nkey=n=>'n:'+n.id;
 const nfp=n=>fpOf([n.name,n.parent||'',n.etymology||'',n.function||'',synOf(n).join(';')].join('\u0001')),efp=e=>fpOf([e.etymology||'',e.function||''].join('\u0001'));
 function baseOf(d){const b={};d.nodes.forEach(n=>{b[nkey(n)]=nfp(n)});d.edges.forEach(e=>{b[ekey(e)]=efp(e)});return b}
 function mergeUpdate(old,base,neu){
@@ -2288,12 +2300,14 @@ async function updateDataset(title,neu,sha){
 }
 async function undoUpdate(title){
   const o=lib[title]&&lib[title].old;if(!o)return;
-  if(!(await ask('Go back to the version of "'+title+'" from before the last update? Changes you made to this dataset since then are lost. Your learning progress stays.','Go back')))return;
+  if(!(await ask('Go back to the version of "'+dsN(title)+'" from before the last update? Changes you made to this dataset since then are lost. Your learning progress stays.','Go back')))return;
   const cur=lib[title];
   try{await saveEntry(title,{...o,hold:cur.src&&cur.src.sha});toast('The earlier version is back.')}catch(e){toast(e.message)}
   openLib();
 }
 /* after going back to an earlier version that newer version is not fetched again by itself */
+/* the texts of a dataset are in the other language */
+const langOff=e=>!!(lib[e.title]&&e.language&&(lib[e.title].data.meta||{}).language!==e.language);
 const needsUpdate=e=>!!(e.sha1&&lib[e.title]&&(!lib[e.title].src||lib[e.title].src.sha!==e.sha1));
 async function addDataset(d,sha){
   validate(d);
@@ -2333,7 +2347,7 @@ async function importTexts(items){
   }
   if(first){
     load(clone(lib[first].data),true);
-    toast((n>1?'Imported '+n+' datasets. Opened "'+first+'".':'Imported "'+first+'".')+(notes.length?' '+notes.join(' '):''));
+    toast((n>1?'Imported '+n+' datasets. Opened "'+dsN(first)+'".':'Imported "'+dsN(first)+'".')+(notes.length?' '+notes.join(' '):''));
     if(!errs.length){$('#paste').value='';dlg.data.close();dlg.lib.close()}
   }
 }
@@ -2362,7 +2376,9 @@ async function loadIndex(){
   const c=await r.json();
   if(!c||!Array.isArray(c.datasets))throw new Error('unexpected format');
   caseSrc=c.cases&&typeof c.cases.file==='string'&&/^[\w.-]+\/[\w.-]+\.json$/.test(c.cases.file)?c.cases:null;
-  catItems=c.datasets.filter(e=>e&&typeof e.title==='string'&&typeof e.file==='string'&&/^[\w.-]+\.json$/.test(e.file));
+  const f=x=>x&&typeof x.file==='string'&&/^(?:de\/)?[\w.-]+\.json$/.test(x.file);
+  if(LANG==='de'&&c.cases&&f(c.cases.de))caseSrc=c.cases.de;
+  catItems=c.datasets.filter(e=>e&&typeof e.title==='string'&&f(e)).map(e=>LANG==='de'&&f(e.de)?{...e,...e.de}:e);
 }
 /* one dataset file; the fingerprint must match the catalog, so that an older saved copy never counts as the new version */
 async function fetchDataset(e){
@@ -2377,7 +2393,7 @@ async function fetchDataset(e){
 /* catalog datasets that are not on this device */
 const missing=()=>catItems.filter(e=>!lib[e.title]);
 const sizeOf=l=>{const b=l.reduce((s,e)=>s+(+e.bytes||0),0);return b>=1e6?(b/1e6).toFixed(1)+' MB':Math.round(b/1024)+' KB'};
-const welInfo=()=>catItems.length?`${catItems.length} datasets with ${catItems.reduce((s,e)=>s+(+e.structures||0),0).toLocaleString('en')} structures, together only ${sizeOf(catItems)}. Afterwards everything works without internet.`:'All datasets of the catalog come with one tap. Afterwards everything works without internet.';
+const welInfo=()=>catItems.length?`${catItems.length} datasets with ${catItems.reduce((s,e)=>s+(+e.structures||0),0).toLocaleString(LANG)} structures, together only ${sizeOf(catItems)}. Afterwards everything works without internet.`:'All datasets of the catalog come with one tap. Afterwards everything works without internet.';
 /* titles the user already knows about: only datasets that are really new are offered on Today */
 let catSeen=[];
 async function markSeen(ts){const s=new Set([...catSeen,...ts]);if(s.size!==catSeen.length){catSeen=[...s];await kvSet('catSeen',catSeen)}}
@@ -2391,7 +2407,7 @@ async function getAll(btn){
     const l=missing();
     for(let i=0;i<l.length;i++){
       say('Loading '+(i+1)+' of '+l.length+'…');
-      try{const j=parseDataset(await fetchDataset(l[i]));j.meta.title=l[i].title;if(!lib[l[i].title]&&await addDataset(j,l[i].sha1))n++}catch(e){bad.push(l[i].title+': '+e.message)}
+      try{const j=parseDataset(await fetchDataset(l[i]));j.meta.title=l[i].title;if(!lib[l[i].title]&&await addDataset(j,l[i].sha1))n++}catch(e){bad.push(dsN(l[i].title)+': '+e.message)}
     }
     await markSeen(catItems.map(e=>e.title));
     try{await loadCases()}catch(e){}
@@ -2418,7 +2434,7 @@ function renderCatalog(){
   const ups=catItems.filter(needsUpdate).length,mis=missing();
   $('#catList').innerHTML=(mis.length>1?`<div class="box"><b>${mis.length} datasets are not on this device yet</b> <span class="hint">(${sizeOf(mis)})</span><br><button class="p" data-getall style="margin-top:8px">⬇ Get all</button></div>`:'')+`<label class="chk" style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" id="autoUpd" style="width:20px;height:20px;flex:none;margin:0"${autoUpd?' checked':''}> Update datasets automatically</label>`+(ups?`<div class="box"><b>${ups} update${ups>1?'s':''} available</b><p class="hint">Corrected and improved texts. Your learning progress, notes, pictures and own entries stay. You can go back in ☰ → Library.</p>${ups>1?'<button class="p" data-cupall>🔄 Update all</button>':''}</div>`:'')+(catItems.length?catItems.map((e,i)=>({e,i,o:needsUpdate(e)?0:lib[e.title]?2:1})).sort((a,b)=>a.o-b.o||a.i-b.i).map(({e,i})=>{
     const inLib=!!lib[e.title],up=needsUpdate(e);
-    return `<div class="li"><div><b>${esc(e.title)}</b>${inLib?` <span class="tag">${up?'update available':'in library'}</span>`:''}<br><span class="hint">${+e.structures||0} structures · ${+e.connections||0} connections${e.language?' · '+esc(e.language):''}${e.bytes?' · '+Math.round(e.bytes/1024)+' KB':''}</span>${e.description?'<div class="hint" style="margin-top:4px">'+esc(e.description)+'</div>':''}</div><div class="row" style="margin:0">${up?`<button class="p" data-cupd="${i}">🔄 Update</button>`:`<button class="p" data-cadd="${i}">${inLib?'Get again':'Add'}</button>`}</div></div>`}).join(''):'<p class="hint">The catalog is empty.</p>');
+    return `<div class="li"><div><b>${esc(dsN(e.title))}</b>${inLib?` <span class="tag">${up?'update available':'in library'}</span>`:''}<br><span class="hint">${+e.structures||0} structures · ${+e.connections||0} connections${e.language?' · '+esc(e.language):''}${e.bytes?' · '+Math.round(e.bytes/1024)+' KB':''}</span>${e.description?'<div class="hint" style="margin-top:4px">'+esc(e.description)+'</div>':''}</div><div class="row" style="margin:0">${up?`<button class="p" data-cupd="${i}">🔄 Update</button>`:`<button class="p" data-cadd="${i}">${inLib?'Get again':'Add'}</button>`}</div></div>`}).join(''):'<p class="hint">The catalog is empty.</p>');
 }
 async function updateFromCatalog(items,btn){
   btn.disabled=true;btn.textContent='Updating…';
@@ -2426,7 +2442,7 @@ async function updateFromCatalog(items,btn){
   for(const e of items){
     try{
       const j=parseDataset(await fetchDataset(e)),s=await updateDataset(e.title,j,e.sha1);
-      done.push(e.title+': '+[s.changed+' text'+(s.changed===1?'':'s')+' improved',s.added?s.added+' new':'',s.removed?s.removed+' removed':'',s.kept?s.kept+' own kept':''].filter(Boolean).join(', '));
+      done.push(dsN(e.title)+': '+[s.changed+' text'+(s.changed===1?'':'s')+' improved',s.added?s.added+' new':'',s.removed?s.removed+' removed':'',s.kept?s.kept+' own kept':''].filter(Boolean).join(', '));
     }catch(err){bad.push(e.title+': '+err.message+(navigator.onLine===false?' (you are offline)':''))}
   }
   renderCatalog();updNote();
@@ -2441,15 +2457,16 @@ function updNote(){updCount=catItems.filter(needsUpdate).length;const el=$('#upd
 const freshSets=()=>Object.keys(lib).length?missing().filter(e=>!catSeen.includes(e.title)):[];
 function updHtml(){
   const f=freshSets();
-  return (updDone.length?`<div class="box">✓ <b>Improved texts loaded</b> <span class="hint">${updDone.map(esc).join(', ')}</span> <button data-updok aria-label="Dismiss">OK</button></div>`:'')+
+  return (updDone.length?`<div class="box">✓ <b>Improved texts loaded</b> <span class="hint">${updDone.map(t=>esc(dsN(t))).join(', ')}</span> <button data-updok aria-label="Dismiss">OK</button></div>`:'')+
     (updCount?`<div class="box">🔄 <b>${updCount} dataset update${updCount>1?'s':''}</b> with improved texts. <button data-m="cat">Show</button></div>`:'')+
     (f.length?`<div class="box">✨ <b>${f.length} more dataset${f.length>1?'s':''}</b> <span class="hint">${f.map(e=>esc(dsShort(e.title))).join(', ')} (${sizeOf(f)})</span><div class="row" style="margin:8px 0 0"><button class="p" data-getall>⬇ Get ${f.length>1?'all':'it'}</button><button data-seen>Not now</button></div></div>`:'');
 }
 let autoBusy=false;
 async function autoUpdate(){
-  if(autoBusy||!autoUpd)return;autoBusy=true;
+  const l=catItems.filter(e=>needsUpdate(e)&&(autoUpd||langOff(e)));
+  if(autoBusy||!l.length)return;autoBusy=true;if(l.some(langOff))toast('The datasets change to this language…');
   try{
-    for(const e of catItems.filter(needsUpdate)){
+    for(const e of l){
       const x=lib[e.title];if(!x.src||x.hold===e.sha1||(fh&&e.title===curTitle))continue;
       let j;try{j=parseDataset(await fetchDataset(e))}catch(err){continue}
       if(!curView||curView.k!=='t'||document.querySelector('dialog[open]:not(#dCat)'))break;   /* never change texts in the middle of learning or editing; the next start tries again */
@@ -2476,7 +2493,7 @@ async function addFromCatalog(i,btn){
     if(!$('#err').textContent)dlg.cat.close();
   }catch(err){
     btn.disabled=false;btn.textContent='Add';
-    $('#catList').insertAdjacentHTML('afterbegin','<p style="color:var(--dng)">Could not get "'+esc(e.title)+'": '+esc(err.message)+(navigator.onLine===false?' (you are offline)':'')+'</p>');
+    $('#catList').insertAdjacentHTML('afterbegin','<p style="color:var(--dng)">Could not get "'+esc(dsN(e.title))+'": '+esc(err.message)+(navigator.onLine===false?' (you are offline)':'')+'</p>');
   }
 }
 /* ---------- Installable app: service worker with an update notice ---------- */
@@ -2886,7 +2903,7 @@ function showConf(){
   l.forEach(x=>(by[x.t]??=[]).push(x));
   $('#detail').innerHTML='<h2>🔀 Mix-ups</h2><p class="hint">Pairs you took for each other in Learn, Quiz or a test. Look at them side by side, then tell them apart. A pair disappears after three rounds without a mistake on different days.</p>'+
     (l.length?`<div class="row"><button class="p" data-pg0="pair" style="flex:1;min-height:48px">🔀 Tell them apart (${Math.min(10,due||l.length)})</button></div>${due?'':'<p class="hint">Nothing to repeat today. You can practise anyway; it does not count as a new day.</p>'}`+
-      Object.entries(by).map(([t,a])=>`<div class="sec"><b>${esc(t)} (${a.length})</b>${a.slice(0,30).map(x=>`<div class="cr"><button class="cgo" data-cmp="${esc(x.a)}" data-cmpb="${esc(x.b)}" data-xt="${esc(t)}"><b>${esc(x.na)} ⇄ ${esc(x.nb)}</b><small>mixed up ${x.n}×${x.ok?' · told apart '+x.ok+' of '+CONF_DONE:''}</small></button></div>`).join('')}${a.length>30?`<p class="hint">and ${a.length-30} more</p>`:''}</div>`).join('')
+      Object.entries(by).map(([t,a])=>`<div class="sec"><b>${esc(dsN(t))} (${a.length})</b>${a.slice(0,30).map(x=>`<div class="cr"><button class="cgo" data-cmp="${esc(x.a)}" data-cmpb="${esc(x.b)}" data-xt="${esc(t)}"><b>${esc(x.na)} ⇄ ${esc(x.nb)}</b><small>mixed up ${x.n}×${x.ok?' · told apart '+x.ok+' of '+CONF_DONE:''}</small></button></div>`).join('')}${a.length>30?`<p class="hint">and ${a.length-30} more</p>`:''}</div>`).join('')
     :'<p>Nothing here yet. When you pick a wrong answer, the two structures are remembered here.</p>')+(done?`<p class="hint">✓ ${done} pair${done>1?'s':''} told apart for good.</p>`:'');
   goTab('l');$('#pDetail').scrollTop=0;lastDetail={k:'x'};pushView(lastDetail);
 }
@@ -2947,8 +2964,8 @@ function pairDone(c,ok){   /* one round counts once per pair and day */
 }
 /* ---------- Word roots: the origins of all datasets, turned round (from the root to every term that contains it) ----------
    Read from texts like: Greek haima 'blood' + philos 'loving'. rootProg {root:{b right answers in a row, due}} is kept in kv "roots". */
-const ROOT_LANG='Old English|Middle English|Old French|Old Norse|Old High German|Middle High German|Middle Dutch|Medieval Latin|Late Latin|New Latin|Modern Latin|Latin|Greek|English|French|German|Italian|Spanish|Portuguese|Dutch|Danish|Arabic|Persian|Japanese|Sanskrit';
-const ROOT_RX=new RegExp("(?:\\b("+ROOT_LANG+")\\s+)?((?:[^\\s'+,;:()]+\\s+)*?)([^\\s'+,;:()]+)(?:\\s+\\([^)]*\\))?\\s+'([^']+)'",'g');
+const ROOT_LANG=LANG==='de'?'altenglisch|mittelenglisch|altfranzösisch|altnordisch|althochdeutsch|mittelhochdeutsch|mittelniederländisch|mittellateinisch|spätlateinisch|neulateinisch|lateinisch|griechisch|englisch|französisch|deutsch|italienisch|spanisch|portugiesisch|niederländisch|dänisch|arabisch|persisch|japanisch|Sanskrit':'Old English|Middle English|Old French|Old Norse|Old High German|Middle High German|Middle Dutch|Medieval Latin|Late Latin|New Latin|Modern Latin|Latin|Greek|English|French|German|Italian|Spanish|Portuguese|Dutch|Danish|Arabic|Persian|Japanese|Sanskrit';
+const ROOT_RX=new RegExp("(?:(?<![\\p{L}])("+ROOT_LANG+")\\s+)?((?:[^\\s'+,;:()]+\\s+)*?)([^\\s'+,;:()]+)(?:\\s+\\([^)]*\\))?\\s+'([^']+)'",'gu');
 const rootMem=new Map();
 function rootsOf(t){
   if(!t)return [];if(rootMem.has(t))return rootMem.get(t);
@@ -3010,9 +3027,9 @@ function showRoots(k){
 }
 document.addEventListener('input',e=>{if(e.target.id==='rootq'){rootQ=e.target.value;const l=$('#rootl');if(l)l.innerHTML=rootRows()}});
 /* meanings that are too close to stand next to each other as options */
-const ROOT_SAME=['belly stomach','gut intestine bowel entrails','upon on over above beyond','under below beneath','before front forward','behind after back','kernel nut nucleus core','skin membrane hide covering','throat gullet neck','inner within inside in into','outer outside without out external','small little tiny','seed germ offspring sprout birth origin produce generate','form shape kind appearance','bend curve bent curved bay fold','around about','forecourt entrance hall door gate court','side beside flank','stretch stretching extend','flesh meat muscle','loosening dissolve loosen splitting release','carry bear bring bearing carrying','vessel tube pipe duct channel conduit','swelling lump bulge tumour','hollow cavity pit ditch','middle between','together with','turn roll twist spiral','cut cutting','cord string thread sinew nerve bowstring','round circle ring ball sphere','sharp sour acid','bark rind shell husk','grain granule','great large big','stone pebble'].map(s=>new Set(s.split(' ')));
+const ROOT_SAME=(LANG==='de'?['bauch magen','darm eingeweide gedärm','auf über darüber oben jenseits','unter unterhalb darunter','vor vorn vorne vorwärts vordere','hinter hinten nach zurück','kern nuss innerstes','haut häutchen hülle decke bedeckung','kehle schlund rachen hals','innen innerhalb in hinein darin innere','außen außerhalb heraus aus äußere','klein winzig','samen keim nachkommen spross geburt ursprung erzeugen hervorbringen entstehung','form gestalt aussehen art','biegen biegung krümmung krumm gekrümmt bucht falte','um herum ringsum','vorhof eingang halle tür tor hof','seite neben flanke','strecken dehnen ausdehnung spannung','fleisch muskel','lösung lösen auflösung spalten freisetzung','tragen bringen führen','gefäß rohr röhre kanal leitung schlauch','schwellung beule wölbung geschwulst','hohl höhle hohlraum grube graben','mitte zwischen mittlere','zusammen mit','drehen rollen winden wenden','schneiden schnitt','schnur strang faden sehne nerv saite','rund kreis ring ball kugel','scharf sauer spitz','rinde schale hülse borke','korn körnchen','groß','stein kiesel','linse','netz geflecht']:['belly stomach','gut intestine bowel entrails','upon on over above beyond','under below beneath','before front forward','behind after back','kernel nut nucleus core','skin membrane hide covering','throat gullet neck','inner within inside in into','outer outside without out external','small little tiny','seed germ offspring sprout birth origin produce generate','form shape kind appearance','bend curve bent curved bay fold','around about','forecourt entrance hall door gate court','side beside flank','stretch stretching extend','flesh meat muscle','loosening dissolve loosen splitting release','carry bear bring bearing carrying','vessel tube pipe duct channel conduit','swelling lump bulge tumour','hollow cavity pit ditch','middle between','together with','turn roll twist spiral','cut cutting','cord string thread sinew nerve bowstring','round circle ring ball sphere','sharp sour acid','bark rind shell husk','grain granule','great large big','stone pebble']).map(s=>new Set(s.split(' ')));
 function rootClash(a,b){
-  const w=r=>[...r.mc.keys()].flatMap(m=>normTxt(m).split(' ')).filter(x=>!['to','a','the','of','that','which','at','an','or','for'].includes(x)),x=new Set(w(a)),y=w(b);
+  const w=r=>[...r.mc.keys()].flatMap(m=>normTxt(m).split(' ')).filter(x=>!['to','a','the','of','that','which','at','an','or','for','der','die','das','ein','eine','zu','oder','und','von','des','im','am','sich'].includes(x)),x=new Set(w(a)),y=w(b);
   return y.some(i=>x.has(i)||(i.length>3&&[...x].some(j=>j.length>3&&(j.startsWith(i)||i.startsWith(j))))||ROOT_SAME.some(s=>s.has(i)&&[...x].some(j=>s.has(j))));
 }
 function newRoot(){
@@ -3051,14 +3068,14 @@ let hp={...HP_DEF},he=null,heLock=null;
 try{const x=JSON.parse(localStorage.getItem('wg_hear')||'{}');if(x.dir==='fn')hp.dir='fn';if([1,3,6].includes(x.gap))hp.gap=x.gap;if([.7,.9,1.1].includes(x.rate))hp.rate=x.rate;if(x.mix===false)hp.mix=false}catch(e){}
 const hearSig=()=>JSON.stringify([curTitle,cardScopeNow(),selId&&['branch','node'].includes(cardScopeNow())?selId:'',hp.mix,cardScopeNow()==='list'?[...studySet()]:0]);
 function hearIds(){const l=practiceIds().filter(i=>N[i]&&N[i].function);if(hp.mix)return shuffle(l);const pos=new Map(data.nodes.map((n,i)=>[n.id,i]));return l.sort((a,b)=>pos.get(a)-pos.get(b))}
-const hearText=(n,part)=>part==='n'?n.name.replace(/\(.*?\)/g,' ').replace(/\s+/g,' ').trim():(hp.dir==='fn'?maskPhrase(n).replace(/_____/g,'this structure'):n.function);
+const hearText=(n,part)=>part==='n'?n.name.replace(/\(.*?\)/g,' ').replace(/\s+/g,' ').trim():(hp.dir==='fn'?maskPhrase(n).replace(/_____/g,LANG==='de'?'diese Struktur':'this structure'):n.function);
 /* short pieces: some phones break off long texts */
 const hearCut=t=>{const o=[];(t.match(/[^.;:!?]+[.;:!?]*/g)||[t]).forEach(s=>{s=s.trim();if(!s)return;if(o.length&&(o[o.length-1]+' '+s).length<150)o[o.length-1]+=' '+s;else o.push(s)});return o};
 function hearSpeak(t,tok,done){
   const l=hearCut(t);let k=0;
   const nx=()=>{
     if(!he||he.tok!==tok)return;if(k>=l.length)return done();
-    const u=new SpeechSynthesisUtterance(l[k++]);u.lang='en-GB';u.rate=hp.rate;let over=false;
+    const u=new SpeechSynthesisUtterance(l[k++]);u.lang=LANG==='de'?'de-DE':'en-GB';u.rate=hp.rate;let over=false;
     const end=()=>{if(!over){over=true;clearTimeout(w);nx()}},w=setTimeout(end,6000+u.text.length*160/hp.rate);   /* goes on even if the phone never reports the end */
     u.onend=u.onerror=end;he.u=u;try{speechSynthesis.speak(u)}catch(e){end()}
   };nx();
@@ -3120,7 +3137,7 @@ function sbSync(){const el=document.querySelector('.sbar');if(el)el.outerHTML=sc
 function scopeBarHtml(kind){
   sbKind=kind||'';
   const titles=Object.keys(lib),cur=sbCur();
-  return '<div class="sbar">'+(titles.length>1?`<select id="sb_ds" aria-label="Dataset">${titles.map(t=>`<option value="${esc(t)}"${t===curTitle?' selected':''}>${esc(t)}</option>`).join('')}</select>`:`<div class="hint">${esc(curTitle)}</div>`)+
+  return '<div class="sbar">'+(titles.length>1?`<select id="sb_ds" aria-label="Dataset">${titles.map(t=>`<option value="${esc(t)}"${t===curTitle?' selected':''}>${esc(dsN(t))}</option>`).join('')}</select>`:`<div class="hint">${esc(dsN(curTitle))}</div>`)+
     `<div class="sbrow"><input id="sb_t" autocomplete="off" placeholder="Structure (optional): type to search…" value="${esc(cur)}" aria-label="Structure">${cur?'<button id="sb_x" aria-label="Clear structure" title="Back to the whole dataset">✕</button>':''}</div><div id="sb_l" class="pkl" hidden></div></div>`;
 }
 function rerenderView(){
@@ -3155,7 +3172,10 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#sb_x')){selId=selE=null;rerenderView()}
 });
 document.addEventListener('change',e=>{if(e.target.id==='sb_ds'){if(switchTo(e.target.value))rerenderView()}});
-const MENU={
+/* German and English are two pages (index.html, de.html) with one storage; the datasets change their texts by themselves afterwards */
+const pageFor=l=>new URL(l==='de'?'de.html':'index.html',location.href).href;
+function setLang(l){try{localStorage.setItem('wg_lang',l)}catch(e){}location.replace(pageFor(l))}
+const MENU={lang:()=>setLang(LANG==='de'?'en':'de'),
   lib:openLib,
   cat:openCatalog,inst:showInstall,srs:openSrs,study:need(showStudy),practice:need(()=>showPractice()),cases:need(showCases),hear:need(showHear),roots:need(()=>showRoots()),conf:need(showConf),theme:cycleTheme,upd:checkUpdate,fresh:reloadFresh,quiz:need(()=>{quizScope='all';showQuiz()}),
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
@@ -3268,7 +3288,7 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-cadd]')){addFromCatalog(+x.dataset.cadd,x);return}
   if(x=t.closest('[data-lload]')){if(load(clone(lib[x.dataset.lload].data),true))dlg.lib.close();return}
   if(x=t.closest('[data-ldel]')){
-    const k=x.dataset.ldel;ask('Delete "'+k+'" from the library? Your learning progress for it is kept.','Delete').then(ok=>{if(ok){delete lib[k];kvDel('g:'+k);if(k===curTitle){const nx=Object.keys(lib)[0];if(nx)load(clone(lib[nx].data),true);else{showEmpty();kvDel('last')}}openLib()}});return;
+    const k=x.dataset.ldel;ask('Delete "'+dsN(k)+'" from the library? Your learning progress for it is kept.','Delete').then(ok=>{if(ok){delete lib[k];kvDel('g:'+k);if(k===curTitle){const nx=Object.keys(lib)[0];if(nx)load(clone(lib[nx].data),true);else{showEmpty();kvDel('last')}}openLib()}});return;
   }
   if(t.closest('[data-close]')){t.closest('dialog').close();return}
   if(!t.closest('#sugg'))list.style.display='none';
