@@ -121,3 +121,9 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - **Der Test ändert den Kartenplan nicht**, sondern zeigt nur Lücken; Fehler lassen sich in die Studienliste übernehmen. Antworten erscheinen erst am Ende.
 - **„Also in other datasets“ vergleicht nur Namen und Zweitnamen**, bis es globale IDs gibt (Phase 3).
 - **Datensatz Fortpflanzung enthält Schwangerschaft, Entwicklung und Geburt**, weil Hormone, Plazenta und Kreislauf vor der Geburt nur zusammen verständlich sind.
+
+## 2026-12-23 · Erklärte Fehler, Wege, Zusammenfassung und Datensatz Haut und Sinne
+- **Nach einem Fehler wird auch die gewählte Antwort erklärt** (`whyNot`), weil Verwechslungen meist zwei ähnliche Strukturen betreffen. Nicht bei Richtig/Falsch und Lücken, dort gäbe es nichts zu erklären.
+- **„Way to…“ folgt zuerst den Pfeilen.** Gibt es nur den umgekehrten Weg, wird er angeboten; sonst zeigt die App die kürzeste Verknüpfung und kennzeichnet Schritte gegen die Richtung.
+- **Die Zusammenfassung bewertet nichts** und ändert den Kartenplan nicht; sie ist zum Lesen, Abdecken und Drucken da.
+- **Haut und Sinne sind ein Datensatz**, weil die Haut selbst ein Sinnesorgan ist. Seh- und Hörbahn stehen auch im Nervensystem; jeder Datensatz soll allein lernbar sein.

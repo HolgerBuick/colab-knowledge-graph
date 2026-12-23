@@ -68,9 +68,9 @@ with sync_playwright() as pw:
     ok=ev(pg,"curQ.ok"); pg.click('#qc [data-opt="%d"]'%((ok+1)%2 if ev(pg,"document.querySelectorAll('#qc .qo').length")==2 else (ok+1)%4))
     fb=pg.inner_text('#qc .fdb.no')
     check('wrong quiz answer: says the right answer',('The answer is' in fb) and ev(pg,"curQ.correct") in fb,fb)
-    check('quiz feedback links to the structure',pg.locator('#qc .fdb [data-go]').count()==1)
+    check('quiz feedback links to the structure',pg.locator('#qc .fdb > [data-go]').count()==1 and pg.locator('#qc .fdb > [data-go]').get_attribute('data-go')==ev(pg,"curQ.id"))
     ev(pg,"quizScope='node';selectNode('ra')"); pg.wait_for_selector('#qc .qo'); pg.click('#qc .qo >> nth=0')
-    check('on the structure\'s own page there is no link to itself',pg.locator('#qc .fdb').count()==1 and pg.locator('#qc .fdb [data-go]').count()==0)
+    check('on the structure\'s own page there is no link to itself',pg.locator('#qc .fdb').count()==1 and pg.locator('#qc .fdb > [data-go]').count()==0)
     # ---- search
     pg.click('[data-tab=o]'); pg.fill('#q','right'); pg.wait_for_selector('#list [data-go]')
     hits=pg.eval_on_selector_all('#list > div','e=>e.map(x=>x.firstChild.textContent)')

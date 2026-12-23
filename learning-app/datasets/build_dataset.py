@@ -24,6 +24,7 @@ DATASETS={
  'endocrine':('endocrine-system.json','Human Endocrine System','Hormones and glands: how messengers work, feedback, hypothalamus and pituitary, thyroid, calcium balance, adrenal gland, pancreas, sex hormones, pregnancy, appetite, stress and common disorders, with etymology and function.'),
  'immune':('immune-system.json','Human Immune System','Barriers, defence cells, lymphoid organs and lymph vessels, inflammation, complement, messengers, T and B cells, antibodies, memory and vaccination, pathogens, allergy, autoimmunity and treatment, with etymology and function.'),
  'reproductive':('reproductive-system.json','Human Reproductive System','Male and female organs, egg and sperm cells, hormones and cycle, fertilisation, early development, placenta, fetal circulation, pregnancy, birth, breastfeeding, life stages, contraception and disorders, with etymology and function.'),
+ 'skin_senses':('skin-and-senses.json','Human Skin and Senses','Skin with hair, nails and glands, touch and pain, eye and vision, ear, hearing and balance, smell, taste and their common disorders, with etymology and function.'),
  'cell_biology':('cell-biology.json','Cell Biology','Structure and function of the cell: membrane and transport, organelles, cytoskeleton, junctions, biomolecules, gene expression, signalling, cell cycle, cell death and cell types, with etymology and function.'),
 }
 SRC=OUT=TITLE=DESC=None

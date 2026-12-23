@@ -38,3 +38,4 @@ Auszug aus der früheren CLAUDE.md (Abschnitt 3). Kurzfassung steht in `CLAUDE.m
 - **Lernrunde über alle Datensätze:** `showMix`, `startMix`, `mixPlan`, `withDeck(title,fn)` (kurz in einen anderen Datensatz schauen, danach alles zurück). Karten tragen `c.t` (Datensatz), Schlüssel `ckey(c)`; `ls.mix` ist gesetzt; `drawLearn` öffnet mit `switchTo` den Datensatz der aktuellen Karte. `learnTab()` führt eine laufende Runde fort.
 - **Test (Practice):** `newTest(n)`, `testHtml`, `endTest`, `topicOf(id)` (Hauptthema); Ergebnisse in `P().tests` (höchstens 20). Fortschritt nach Themen: `topicProgress`.
 - **Gleiche Struktur anderswo:** `alsoIn(n)`, `alsoHtml(n)`.
+- **Falsche Antworten erklären:** `whyNot(q,gewählt)`, genutzt in Quiz, Lernsitzung und Test. **Weg:** `routeOf(a,b,any)`, `showRoute(a,b)`, Ansicht `k:'r'`. **Zusammenfassung:** `showSummary(id)`, `sumHide`, Ansicht `k:'u'`, Druck über `@media print`. Test: `test_route_summary.py`.
