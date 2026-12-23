@@ -78,6 +78,11 @@ button.tag{border:0;cursor:pointer;font:inherit;font-size:12px;padding:2px 10px;
 .fg.bad img{display:none}.fg.bad .ib{display:block}
 .xd{position:absolute;top:6px;right:6px;z-index:1;width:32px;height:32px;min-height:0;padding:0;border-radius:50%;line-height:1;background:var(--card);color:var(--dng);box-shadow:0 1px 4px #0005}
 #toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1f2937ee;color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;z-index:1000;display:none;max-width:90vw;text-align:center}
+.why{margin:8px 0;padding:8px 10px;border-radius:8px;background:var(--bad)}
+.rt0{display:block;width:100%}.rst{display:flex;gap:10px;padding:6px 14px}.rst i{font-style:normal;color:var(--ac);font-weight:700}.rst small{display:block}
+.su{padding:6px 0;border-bottom:1px solid var(--bd)}.su0>.lk,.su1>.lk{font-size:1.1em;font-weight:700}.su1{margin-top:14px}
+.cov .st:not(.open){color:transparent!important;background:var(--acl);border-radius:6px;cursor:pointer;user-select:none}.cov .st:not(.open) *{color:transparent!important}.cov .st.open{cursor:pointer}
+@media print{body>*:not(#app),.top,#warn,#upd,.tabs,#pOutline,#crumbs,.noprint{display:none!important}html,body,#app,#panes,#pDetail{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;position:static!important;background:#fff!important;color:#000!important}.su{break-inside:avoid;border-color:#ccc}.lk{color:#000!important}.cov .st:not(.open){background:none;border-bottom:1px dotted #999}}
 .mapc{position:relative;margin-top:8px}.mapc svg{position:absolute;inset:0;overflow:visible}
 .mb{position:absolute;padding:3px 6px;min-height:0;font-size:12.5px;font-size:calc(12.5px * var(--fz,1));line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 1px 3px #0002}.mb span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .mb.mid{background:var(--ac);border-color:var(--ac);color:var(--acx);font-weight:600}.mb.more{border-style:dashed;color:var(--mut)}
@@ -541,7 +546,7 @@ function showNode(id){
   const sub=ks.length?`<details class="dsec" open><summary>Consists of (${ks.length})</summary><div class="chips">${ks.map(k=>link(k,N[k].name)).join('')}</div></details>`:'';
   $('#detail').innerHTML=`${hrow(n.name)}${n.parent&&N[n.parent]?`<span class="hint">Part of</span> ${plink(n.parent)}`:'<span class="tag">Top-level structure</span>'}
 ${synOf(n).length?`<div class="hint" style="margin-top:4px">Also called: ${esc(synOf(n).join(', '))}</div>`:''}
-<div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Learn this</button><button data-act="study-toggle">${studySet().has(id)?'★ In study list · remove':'☆ Add to study list'}</button>${(kids[id]||[]).length?`<button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'− Remove with substructures':'＋ Add with substructures ('+(branchIds(id).length-1)+')'}</button>`:''}${cons.length||branchIds(id).some(i=>i!==id&&data.edges.some(e=>e.from===i||e.to===i))?`<button data-map="${esc(id)}">🗺 Map</button>`:''}</div>
+<div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Learn this</button><button data-act="study-toggle">${studySet().has(id)?'★ In study list · remove':'☆ Add to study list'}</button>${(kids[id]||[]).length?`<button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'− Remove with substructures':'＋ Add with substructures ('+(branchIds(id).length-1)+')'}</button>`:''}${cons.length||branchIds(id).some(i=>i!==id&&data.edges.some(e=>e.from===i||e.to===i))?`<button data-map="${esc(id)}">🗺 Map</button>`:''}${(kids[id]||[]).length?'<button data-act="sum">📄 Summary</button>':''}</div>
 <div class="sec"><b>Function &amp; description</b>${n.function?esc(n.function):'<span class="hint">Nothing written yet.</span>'}</div>
 ${n.note?`<div class="sec note"><b>My note</b>${esc(n.note)}</div>`:''}
 ${n.etymology?`<div class="sec"><b>Etymology</b>${esc(n.etymology)}</div>`:''}
@@ -572,7 +577,7 @@ function showMap(id,edge){
   if(id!==mapId)mapAll=new Set();
   mapId=id;mapE=edge||'';selId=id;selE=null;ed=null;
   $('#crumbs').innerHTML='Map: '+esc(N[id].name);
-  $('#detail').innerHTML=`<h2>🗺 Map</h2><div class="qh"><button data-go="${esc(id)}">📖 Details</button><select id="mapst" aria-label="Steps shown">${[1,2,3].map(k=>`<option value="${k}"${k===mapSteps?' selected':''}>${k} step${k>1?'s':''} each way</option>`).join('')}</select></div><div id="mapbox"></div>`;
+  $('#detail').innerHTML=`<h2>🗺 Map</h2><div class="qh"><button data-go="${esc(id)}">📖 Details</button><button data-act="route">🧭 Way to…</button><select id="mapst" aria-label="Steps shown">${[1,2,3].map(k=>`<option value="${k}"${k===mapSteps?' selected':''}>${k} step${k>1?'s':''} each way</option>`).join('')}</select></div><div id="mapbox"></div>`;
   goTab('d');drawMap();
   lastDetail={k:'m',id};pushView(lastDetail);
 }
@@ -629,6 +634,50 @@ function drawMap(keep){
 }
 document.addEventListener('change',e=>{if(e.target.id!=='mapst')return;mapSteps=+e.target.value;mapAll=new Set();try{localStorage.setItem('wg_map',mapSteps)}catch(err){}drawMap()});
 let mapRs=0;window.addEventListener('resize',()=>{clearTimeout(mapRs);mapRs=setTimeout(()=>{if(curView&&curView.k==='m')drawMap(true)},150)});
+/* ---------- Route: how one structure leads to another, step by step ---------- */
+/* shortest way along the arrows; when there is none, the shortest way in any direction */
+function routeOf(a,b,any){
+  const prev={[a]:null};let q=[a];
+  while(q.length&&!(b in prev)){
+    const nx=[];
+    q.forEach(i=>data.edges.forEach(e=>{
+      if(e.from===i&&N[e.to]&&!(e.to in prev)){prev[e.to]={i,e,back:false};nx.push(e.to)}
+      else if(any&&e.to===i&&N[e.from]&&!(e.from in prev)){prev[e.from]={i,e,back:true};nx.push(e.from)}
+    }));
+    q=nx;
+  }
+  if(!(b in prev))return null;
+  const st=[];for(let c=b;prev[c];c=prev[c].i)st.unshift({...prev[c],to:c});return st;
+}
+function showRoute(a,b){
+  if(!N[a])return;
+  selE=null;ed=null;
+  const same=a===b,items=pickItems(data.nodes.filter(n=>data.edges.some(e=>e.from===n.id||e.to===n.id)),[]);
+  let h='<h2>🧭 Way from here to there</h2><p class="hint">Shows how one structure leads to another: blood, air, signals, hormones.</p>'+pickFld('From','r_a',a,items,'Type to search…')+pickFld('To','r_b',b&&N[b]?b:'',items,'Type to search…');
+  if(b&&N[b]&&!same){
+    const on=routeOf(a,b),rev=on?null:routeOf(b,a),st=on||(rev?null:routeOf(a,b,true));
+    h+='<div id="route">'+(rev?`<p>No way leads in this direction, but the other way round: <button data-act="rswap">⇅ Show the way back</button></p>`
+      :!st?'<p class="hint">These two are not connected in this dataset.</p>'
+      :`<p class="hint">${on?st.length+' step'+(st.length>1?'s':''):'No way follows the arrows all the time. This is the shortest link between them; ↑ marks steps against the direction.'}</p><button class="cgo rt0" data-go="${esc(a)}"><b>${esc(nm(a))}</b></button>`+
+        st.map(s=>`<div class="rst"><i>${s.back?'↑':'↓'}</i><div>${elink(s.e.id,s.e.name)}<small class="hint">${esc(s.e.function||'')}</small></div></div><button class="cgo rt0" data-go="${esc(s.to)}"><b>${esc(nm(s.to))}</b></button>`).join('')+'<div class="row"><button data-act="rswap">⇅ Other direction</button></div>')+'</div>';
+  }
+  $('#crumbs').textContent='Way';$('#detail').innerHTML=h;
+  const go=()=>{const x=$('#r_a').value,y=$('#r_b').value;if(x)showRoute(x,y)};
+  wirePick('r_a',items,null,go);wirePick('r_b',items,null,go);
+  goTab('d');$('#pDetail').scrollTop=0;lastDetail={k:'r',id:a,to:b||''};pushView(lastDetail);
+}
+/* ---------- Summary: a whole topic on one page, to read, to test yourself with covered descriptions, or to print ---------- */
+let sumHide=false,sumId=null;
+function showSummary(id){
+  if(!N[id])return;
+  sumId=selId=id;selE=null;ed=null;
+  const lvl={[id]:0},all=[];(function walk(i){all.push(i);(kids[i]||[]).forEach(k=>{if(!(k in lvl)){lvl[k]=lvl[i]+1;walk(k)}})})(id);
+  $('#crumbs').textContent='Summary: '+N[id].name;
+  $('#detail').innerHTML=`<h2>📄 ${esc(N[id].name)}</h2><p class="hint noprint">${all.length} structures on one page. Cover the descriptions, say them yourself, then tap to check.</p><div class="row noprint"><button data-act="sumhide" aria-pressed="${sumHide}">${sumHide?'👁 Show all':'🙈 Cover the descriptions'}</button><button data-act="sumprint">🖨 Print or save as PDF</button><button data-go="${esc(id)}">📖 Details</button></div>`+
+    `<div id="sum" class="${sumHide?'cov':''}">`+all.map(i=>{const n=N[i],l=Math.min(lvl[i],5),out=data.edges.filter(e=>e.from===i&&N[e.to]);
+      return `<div class="su su${l}" style="margin-left:${Math.min(l,4)*10}px"><b class="lk" data-go="${esc(i)}" tabindex="0" role="link">${esc(n.name)}</b>${n.function||n.etymology?`<div class="st" data-uncov tabindex="0">${esc(n.function||'')}${n.etymology?` <span class="hint">(${esc(n.etymology)})</span>`:''}${n.note?`<div class="hint">✎ ${esc(n.note)}</div>`:''}${out.length?`<div class="hint">→ ${out.map(e=>esc(nm(e.to))).join(', ')}</div>`:''}</div>`:''}</div>`}).join('')+'</div>';
+  goTab('d');$('#pDetail').scrollTop=0;lastDetail={k:'u',id};pushView(lastDetail);
+}
 /* ---------- The same structure in other datasets of the library ---------- */
 const nameKeys=n=>[...new Set([n.name,n.name.replace(/\(.*?\)/g,' ')].map(s=>usTxt(normTxt(s))).filter(s=>s.length>2))];
 const sameIdx=new WeakMap();
@@ -794,8 +843,7 @@ function questions(id,forceExtra){
     if(t||o)qs.push({kind:'tf',img:false,q:'True or false?<blockquote><b>'+esc(n.name)+'</b>: '+esc(t?n.function:swap(o.function,o,n.name))+'</blockquote>',correct:t?'True':'False',w:[t?'False':'True'],fixed:true,t:'tf'});
   }
   if(n.function){
-    const clip=t=>t.length>130?t.slice(0,130).replace(/\s+\S*$/,'')+'…':t;
-    const w=wrong(others.filter(x=>x.function),clip(n.function),x=>clip(x.function),n);
+    const clip=optClip,w=wrong(others.filter(x=>x.function),clip(n.function),x=>clip(x.function),n);
     if(w)qs.push({kind:'rev',t:'desc',img:false,q:'Which description fits <b>'+esc(n.name)+'</b>?',correct:clip(n.function),w});
   }
   if(n.parent&&N[n.parent]){
@@ -819,6 +867,15 @@ function questions(id,forceExtra){
     }
   }
   return qs;
+}
+/* after a wrong answer: what the picked option really is, so that two things are told apart */
+const optClip=t=>t.length>130?t.slice(0,130).replace(/\s+\S*$/,'')+'…':t;
+function whyNot(q,picked){
+  if(!q||picked==null||picked===q.correct||q.kind==='tf'||q.kind==='gap')return '';
+  if(q.kind==='rev'){const n=data.nodes.find(x=>x.function&&optClip(x.function)===picked);return n?`<div class="why">That description belongs to ${link(n.id,n.name)}.</div>`:''}
+  const n=data.nodes.find(x=>x.name===picked),e=n?null:data.edges.find(x=>x.name===picked);
+  if(n&&n.function)return `<div class="why">You picked ${link(n.id,n.name)}: ${esc(n.function)}</div>`;
+  return e&&N[e.from]&&N[e.to]?`<div class="why">You picked ${elink(e.id,e.name)}: ${esc(nm(e.from))} → ${esc(nm(e.to))}</div>`:'';
 }
 const optsOf=q=>q.fixed?['True','False']:shuffle([q.correct,...q.w]);
 const scoreText=()=>`Score: ${score.right} / ${score.total}`;
@@ -851,7 +908,7 @@ function nextQ(){
   if(!q){box.innerHTML='<p class="hint">Not enough data for quiz questions in this scope yet.</p>';curQ=null;return}
   lastQ=q.q;
   const opts=optsOf(q);
-  curQ={ok:opts.indexOf(q.correct),done:false,id:q.id,correct:q.correct};
+  curQ={ok:opts.indexOf(q.correct),done:false,id:q.id,correct:q.correct,q,opts};
   box.innerHTML=`<p>${q.q}</p>`+opts.map((o,i)=>`<button class="qo" data-opt="${i}">${esc(o)}</button>`).join('')+
     `<div class="qf"><span class="hint" id="qs">${scoreText()}</span><button class="p" data-act="next">Next question ➔</button></div>`;
   hydrateImgs();
@@ -877,7 +934,7 @@ function answer(btn){
   $('#qs').textContent=scoreText();
   const n=N[curQ.id],here=curView&&curView.k==='n'&&curView.id===curQ.id,fb=document.createElement('div');
   fb.className='fdb '+(i===curQ.ok?'ok':'no');
-  fb.innerHTML=(i===curQ.ok?'<b>✓ Correct</b>':'<b>✗ Not quite.</b> The answer is <b>'+esc(curQ.correct)+'</b>.')+(n&&!here?'<br>'+link(n.id,'📖 '+n.name):'');
+  fb.innerHTML=(i===curQ.ok?'<b>✓ Correct</b>':'<b>✗ Not quite.</b> The answer is <b>'+esc(curQ.correct)+'</b>.'+whyNot(curQ.q,curQ.opts[i]))+(n&&!here?'<br>'+link(n.id,'📖 '+n.name):'');
   const qf=$('#qc .qf');if(qf)qf.before(fb);
 }
 
@@ -1624,7 +1681,7 @@ function drawLearn(){
     let after='';
     if(ans){
       const pv=previewLabels(P().cards[c.key]);
-      after=`<div class="fdb ${right?'ok':'no'}"><b>${right?'✓ Correct':'✗ Not quite'}</b>${cardBack({...c,imgFront:false})}</div>`+
+      after=`<div class="fdb ${right?'ok':'no'}"><b>${right?'✓ Correct':'✗ Not quite'}</b>${right?'':whyNot(st.q,st.opts[st.picked])}${cardBack({...c,imgFront:false})}</div>`+
         (right?`<div class="rt4"><button data-lrate="2"><span>Hard</span><small>${pv[1]}</small></button><button class="yes" data-lrate="3"><span>Good</span><small>${pv[2]}</small></button><button data-lrate="4"><span>Easy</span><small>${pv[3]}</small></button></div><div class="rt"><button data-act="lshow">📍 In outline</button></div>`
                :`<div class="rt"><button data-act="lshow">📍 In outline</button><button class="p" data-act="lnext">Next ➔</button></div>`);
     }
@@ -1782,6 +1839,8 @@ const ACT={
   'edit-e':()=>editEdge(E[selE]),
   'save-n':saveNode,'save-e':saveEdge,'del-n':delNode,'del-e':delEdge,
   cancel:()=>{ed=null;draft=null;selE?showEdge(selE):selId?showNode(selId):clearDetail()},
+  rswap:()=>{const v=curView;if(v&&v.k==='r'&&v.to)showRoute(v.to,v.id)},route:()=>showRoute(mapId),
+  sum:()=>{if(selId)showSummary(selId)},sumhide:()=>{sumHide=!sumHide;const y=$('#pDetail').scrollTop;showSummary(sumId);$('#pDetail').scrollTop=y},sumprint:()=>{try{window.print()}catch(e){toast('Printing is not available here.')}},
   next:nextQ,sug:openSug,edgemap:()=>{const e=E[selE];if(e)showMap(e.from,e.id)},
   cflip:()=>{if(cs){cs.shown=true;drawCard()}},
   'learn-here':()=>{if(!selId)return;cardScope='branch';try{localStorage.setItem('wg_cscope','branch')}catch(e){}showLearn(false,'',true)},
@@ -2440,7 +2499,7 @@ function testHtml(T){
   T.qs.forEach(x=>{const k=topicOf(x.id);if(!k)return;const v=by.get(k)||[0,0];v[1]++;if(x.picked===x.ok)v[0]++;by.set(k,v)});
   return `<div class="fdb ${pct>=60?'ok':'no'}"><h2>${T.right} of ${T.qs.length} right (${pct}%)</h2><span class="hint">${pct>=90?'Excellent.':pct>=75?'Good. A few gaps are left.':pct>=60?'Passed. Look at the weaker topics below.':'Not there yet. Learn the topics below and try again.'}</span></div>`+
     `<div class="sec"><b>By topic</b>${[...by].sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([k,v])=>`<div class="tpr"><div>${link(k,nm(k))}<span class="hint">${v[0]} of ${v[1]}</span></div><div class="bar"><i style="width:${Math.round(v[0]/v[1]*100)}%"></i></div></div>`).join('')}</div>`+
-    (bad.length?`<div class="sec"><b>To look at again (${bad.length})</b>${bad.map(x=>`<div class="fc" style="min-height:0;padding:12px"><div>${x.q.q}</div><div style="margin-top:6px">✓ <b>${esc(x.q.correct)}</b></div><div class="hint">${x.picked<0?'Not answered':'Your answer: '+esc(x.opts[x.picked])}</div><div>${N[x.id]?link(x.id,'📖 '+nm(x.id)):''}</div></div>`).join('')}<div class="row"><button data-pg="tl">★ Add these to my study list</button></div></div>`:'')+
+    (bad.length?`<div class="sec"><b>To look at again (${bad.length})</b>${bad.map(x=>`<div class="fc" style="min-height:0;padding:12px"><div>${x.q.q}</div><div style="margin-top:6px">✓ <b>${esc(x.q.correct)}</b></div><div class="hint">${x.picked<0?'Not answered':'Your answer: '+esc(x.opts[x.picked])}</div>${x.picked<0?'':whyNot(x.q,x.opts[x.picked])}<div>${N[x.id]?link(x.id,'📖 '+nm(x.id)):''}</div></div>`).join('')}<div class="row"><button data-pg="tl">★ Add these to my study list</button></div></div>`:'')+
     `<div class="row"><button class="p" data-pg="start-test" data-n="${T.n}">New test</button><button data-pg="menu">Back</button></div>`;
 }
 function showPractice(g,n){
@@ -2654,6 +2713,7 @@ document.addEventListener('click',e=>{
   if(selMode&&(x=t.closest('#tree [data-branch]'))){toggleBranch(x.dataset.branch);renderTree();selUpdate();return}
   if(selMode&&(x=t.closest('#tree .tr[data-go]'))){toggleOne(x.dataset.go);renderTree();selUpdate();return}
   if(x=t.closest('[data-xedge]')){const id=x.dataset.xedge;if(switchTo(x.dataset.xt)){renderTree();showEdge(id)}return}
+  if(!t.closest('[data-go]')&&(x=t.closest('.cov [data-uncov]'))){x.classList.toggle('open');return}
   if(x=t.closest('[data-map]'))return showMap(x.dataset.map);
   if(x=t.closest('[data-mapmore]')){mapAll.add(x.dataset.mapmore);return drawMap()}
   if(x=t.closest('[data-mapedge]')){mapE=x.dataset.mapedge;return drawMap(true)}
@@ -2710,6 +2770,8 @@ function restoreView(v){
     else if(v&&v.k==='g')showPractice(v.g);
     else if(v&&v.k==='l')v.mix?learnTab():showLearn();
     else if(v&&v.k==='m'&&N[v.id])showMap(v.id);
+    else if(v&&v.k==='r'&&N[v.id])showRoute(v.id,v.to);
+    else if(v&&v.k==='u'&&N[v.id])showSummary(v.id);
     else{goTab('o');curView={k:'o'};return}
     curView=v;
   }finally{restoring=false}
