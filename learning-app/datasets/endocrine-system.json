@@ -1,0 +1,4030 @@
+{
+ "meta": {
+  "title": "Human Endocrine System",
+  "language": "English",
+  "description": "Hormones and glands: how messengers work, feedback, hypothalamus and pituitary, thyroid, calcium balance, adrenal gland, pancreas, sex hormones, pregnancy, appetite, stress and common disorders, with etymology and function."
+ },
+ "nodes": [
+  {
+   "id": "endocrine_system",
+   "name": "Endocrine system",
+   "parent": null,
+   "etymology": "Greek endon 'within' + krinein 'to separate'",
+   "function": "Glands and cells that give messenger substances to the blood and so control growth, metabolism, water balance and reproduction.",
+   "images": [],
+   "synonyms": [
+    "hormone system"
+   ]
+  },
+  {
+   "id": "hormone_basics",
+   "name": "Basics of hormone action",
+   "parent": "endocrine_system",
+   "etymology": "Greek horman 'to set in motion'",
+   "function": "What the messengers are made of, how they travel and how cells understand them.",
+   "images": []
+  },
+  {
+   "id": "feedback_control",
+   "name": "Control circuits",
+   "parent": "endocrine_system",
+   "etymology": "Latin circuitus 'going round'",
+   "function": "Rules by which output is raised, slowed down and timed.",
+   "images": []
+  },
+  {
+   "id": "hypothalamus_group",
+   "name": "Hypothalamus",
+   "parent": "endocrine_system",
+   "etymology": "Greek hypo 'under' + thalamos 'chamber'",
+   "function": "Small area at the base of the brain that links the nervous system with the glands.",
+   "images": []
+  },
+  {
+   "id": "pituitary",
+   "name": "Pituitary gland (hypophysis)",
+   "parent": "endocrine_system",
+   "etymology": "Latin pituita 'phlegm'",
+   "function": "Pea-sized gland in a bony hollow of the skull base; directs several other glands.",
+   "images": []
+  },
+  {
+   "id": "pineal_gland",
+   "name": "Pineal gland",
+   "parent": "endocrine_system",
+   "etymology": "Latin pinea 'pine cone'",
+   "function": "Tiny gland behind the third ventricle that signals darkness to the body.",
+   "images": [],
+   "synonyms": [
+    "epiphysis cerebri"
+   ]
+  },
+  {
+   "id": "thyroid_group",
+   "name": "Thyroid gland",
+   "parent": "endocrine_system",
+   "etymology": "Greek thyreos 'shield' + eidos 'form'",
+   "function": "Butterfly-shaped gland in front of the windpipe that sets the pace of metabolism.",
+   "images": []
+  },
+  {
+   "id": "calcium_group",
+   "name": "Parathyroid glands and calcium balance",
+   "parent": "endocrine_system",
+   "etymology": "Greek para 'beside' + thyreos 'shield'",
+   "function": "Hormones and organs that keep the calcium and phosphate of the blood steady.",
+   "images": []
+  },
+  {
+   "id": "adrenal_gland",
+   "name": "Adrenal gland",
+   "parent": "endocrine_system",
+   "etymology": "Latin ad 'at' + ren 'kidney'",
+   "function": "Cap on the upper pole of each kidney; an outer steroid factory around a nervous core.",
+   "images": [],
+   "synonyms": [
+    "suprarenal gland"
+   ]
+  },
+  {
+   "id": "endocrine_pancreas",
+   "name": "Endocrine pancreas",
+   "parent": "endocrine_system",
+   "etymology": "Greek pan 'all' + kreas 'flesh'",
+   "function": "Scattered cell groups that make up 1 to 2 percent of the organ and control blood glucose.",
+   "images": []
+  },
+  {
+   "id": "gonadal_hormones",
+   "name": "Sex glands and their hormones",
+   "parent": "endocrine_system",
+   "etymology": "Greek gone 'seed, offspring'",
+   "function": "Ovary and testis as sources of messengers for puberty, fertility and body build.",
+   "images": []
+  },
+  {
+   "id": "pregnancy_hormones",
+   "name": "Hormones of pregnancy and birth",
+   "parent": "endocrine_system",
+   "etymology": "Latin praegnans 'before birth'",
+   "function": "Messengers from placenta, ovary and pituitary that protect the child, start labour and feed it.",
+   "images": []
+  },
+  {
+   "id": "tissue_hormones",
+   "name": "Hormones from other organs",
+   "parent": "endocrine_system",
+   "etymology": "Greek horman 'to set in motion'",
+   "function": "Heart, kidney, gut, fat, bone and liver also send messengers into the blood.",
+   "images": []
+  },
+  {
+   "id": "metabolic_states",
+   "name": "Hormones in daily life",
+   "parent": "endocrine_system",
+   "etymology": "Old English daeg 'day'",
+   "function": "How several messengers work together in eating, fasting, stress, growth and puberty.",
+   "images": []
+  },
+  {
+   "id": "endocrine_disorders",
+   "name": "Disorders of the endocrine system",
+   "parent": "endocrine_system",
+   "etymology": "Old French desordre 'lack of order'",
+   "function": "Too much, too little or no answer: common diseases and how they are found.",
+   "images": []
+  },
+  {
+   "id": "signal_ranges",
+   "name": "Ways of signalling",
+   "parent": "hormone_basics",
+   "etymology": "Latin signum 'sign'",
+   "function": "Messengers differ in how far they travel to their target.",
+   "images": []
+  },
+  {
+   "id": "endocrine_signal",
+   "name": "Endocrine signalling",
+   "parent": "signal_ranges",
+   "etymology": "Greek endon 'within' + krinein 'to separate'",
+   "function": "The messenger goes into the blood and reaches distant organs.",
+   "images": []
+  },
+  {
+   "id": "paracrine_signal",
+   "name": "Paracrine signalling",
+   "parent": "signal_ranges",
+   "etymology": "Greek para 'beside' + krinein 'to separate'",
+   "function": "The messenger acts on neighbouring cells of the same tissue.",
+   "images": []
+  },
+  {
+   "id": "autocrine_signal",
+   "name": "Autocrine signalling",
+   "parent": "signal_ranges",
+   "etymology": "Greek autos 'self' + krinein 'to separate'",
+   "function": "A cell answers to the messenger it has released itself.",
+   "images": []
+  },
+  {
+   "id": "neuroendocrine_signal",
+   "name": "Neuroendocrine signalling",
+   "parent": "signal_ranges",
+   "etymology": "Greek neuron 'sinew, nerve' + endon 'within'",
+   "function": "Nerve cells release their messenger into the blood instead of at a synapse.",
+   "images": []
+  },
+  {
+   "id": "hormone_classes",
+   "name": "Chemical classes of hormones",
+   "parent": "hormone_basics",
+   "etymology": "Latin classis 'division'",
+   "function": "The building material decides about storage, transport and place of the receptor.",
+   "images": []
+  },
+  {
+   "id": "peptide_hormones",
+   "name": "Peptide and protein hormones",
+   "parent": "hormone_classes",
+   "etymology": "Greek peptos 'digested'",
+   "function": "Chains of amino acids; water-soluble, stored in vesicles, short-lived and bound at the cell surface.",
+   "images": []
+  },
+  {
+   "id": "preprohormone",
+   "name": "Preprohormone",
+   "parent": "peptide_hormones",
+   "etymology": "Latin prae 'before' + Greek pro 'before' + horman 'to set in motion'",
+   "function": "First long chain made at the ribosome; it is cut in steps to the active form.",
+   "images": []
+  },
+  {
+   "id": "secretory_granules",
+   "name": "Secretory granules",
+   "parent": "peptide_hormones",
+   "etymology": "Latin granulum 'small grain'",
+   "function": "Vesicles in which the finished messenger waits until calcium triggers its release.",
+   "images": []
+  },
+  {
+   "id": "steroid_hormones",
+   "name": "Steroid hormones",
+   "parent": "hormone_classes",
+   "etymology": "Greek stereos 'solid'",
+   "function": "Made from cholesterol, not stored; fat-soluble, so they pass through membranes.",
+   "images": []
+  },
+  {
+   "id": "cholesterol_precursor",
+   "name": "Cholesterol",
+   "parent": "steroid_hormones",
+   "etymology": "Greek chole 'bile' + stereos 'solid'",
+   "function": "Common raw material that gland cells take from LDL or make themselves.",
+   "images": []
+  },
+  {
+   "id": "star_protein",
+   "name": "StAR protein",
+   "parent": "steroid_hormones",
+   "etymology": "abbreviation: steroidogenic acute regulatory protein",
+   "function": "Brings the raw material into the mitochondria; the step that limits the speed.",
+   "images": []
+  },
+  {
+   "id": "amine_hormones",
+   "name": "Amine hormones",
+   "parent": "hormone_classes",
+   "etymology": "from ammonia, Greek ammoniakon 'salt of Ammon'",
+   "function": "Small messengers made from tyrosine or tryptophan, such as adrenaline, thyroxine and melatonin.",
+   "images": []
+  },
+  {
+   "id": "eicosanoids",
+   "name": "Eicosanoids",
+   "parent": "hormone_classes",
+   "etymology": "Greek eikosi 'twenty' (carbon atoms)",
+   "function": "Short-lived local messengers from arachidonic acid, such as prostaglandins.",
+   "images": []
+  },
+  {
+   "id": "hormone_transport",
+   "name": "Transport in the blood",
+   "parent": "hormone_basics",
+   "etymology": "Latin transportare 'to carry across'",
+   "function": "Water-soluble messengers travel free, fat-soluble ones need carriers.",
+   "images": []
+  },
+  {
+   "id": "binding_proteins",
+   "name": "Binding proteins",
+   "parent": "hormone_transport",
+   "etymology": "Old English bindan 'to tie'",
+   "function": "Carriers from the liver, such as CBG, TBG and SHBG; they form a reserve in the blood.",
+   "images": []
+  },
+  {
+   "id": "free_hormone",
+   "name": "Free hormone fraction",
+   "parent": "hormone_transport",
+   "etymology": "Old English freo 'free'",
+   "function": "The small unbound part; only this can enter cells and is regulated.",
+   "images": []
+  },
+  {
+   "id": "hormone_half_life",
+   "name": "Half-life of hormones",
+   "parent": "hormone_transport",
+   "etymology": "Old English healf 'half'",
+   "function": "Time until half is gone: minutes for insulin, about a week for thyroxine.",
+   "images": []
+  },
+  {
+   "id": "hormone_clearance",
+   "name": "Breakdown and removal",
+   "parent": "hormone_transport",
+   "etymology": "Old English brecan 'to break'",
+   "function": "Liver and kidney split or bind the messengers and get rid of them.",
+   "images": []
+  },
+  {
+   "id": "hormone_receptors",
+   "name": "Hormone receptors",
+   "parent": "hormone_basics",
+   "etymology": "Latin recipere 'to receive'",
+   "function": "Proteins that recognise one messenger exactly and pass the message on.",
+   "images": []
+  },
+  {
+   "id": "gpcr",
+   "name": "G-protein-coupled receptors",
+   "parent": "hormone_receptors",
+   "etymology": "Latin copula 'bond'",
+   "function": "Chains that cross the membrane seven times and switch on a G protein inside.",
+   "images": []
+  },
+  {
+   "id": "receptor_tyrosine_kinase",
+   "name": "Receptor tyrosine kinases",
+   "parent": "hormone_receptors",
+   "etymology": "Greek tyros 'cheese' + kinein 'to move'",
+   "function": "Attach phosphate to themselves when bound; insulin and IGF-1 use this type.",
+   "images": []
+  },
+  {
+   "id": "jak_stat_receptor",
+   "name": "JAK-STAT receptors",
+   "parent": "hormone_receptors",
+   "etymology": "abbreviation: Janus kinase, signal transducer and activator of transcription",
+   "function": "Used by growth hormone, prolactin and leptin; the signal goes directly to the genes.",
+   "images": []
+  },
+  {
+   "id": "nuclear_receptors",
+   "name": "Nuclear receptors",
+   "parent": "hormone_receptors",
+   "etymology": "Latin nucleus 'kernel'",
+   "function": "Inside the cell; bind steroids and thyroid hormones and switch genes on or off.",
+   "images": []
+  },
+  {
+   "id": "receptor_regulation",
+   "name": "Up- and down-regulation",
+   "parent": "hormone_receptors",
+   "etymology": "Latin regula 'rule'",
+   "function": "Cells reduce their docking sites when there is too much messenger and add some when it is scarce.",
+   "images": []
+  },
+  {
+   "id": "second_messengers",
+   "name": "Second messengers",
+   "parent": "hormone_basics",
+   "etymology": "Latin secundus 'following'",
+   "function": "Small molecules that spread and amplify the message inside the cell.",
+   "images": []
+  },
+  {
+   "id": "camp",
+   "name": "cAMP",
+   "parent": "second_messengers",
+   "etymology": "abbreviation: cyclic adenosine monophosphate",
+   "function": "Made by adenylyl cyclase; switches on protein kinase A.",
+   "images": []
+  },
+  {
+   "id": "ip3_dag",
+   "name": "IP3 and DAG",
+   "parent": "second_messengers",
+   "etymology": "abbreviations: inositol trisphosphate and diacylglycerol",
+   "function": "Split products of a membrane fat; one frees calcium, the other activates protein kinase C.",
+   "images": []
+  },
+  {
+   "id": "calcium_signal",
+   "name": "Calcium as a signal",
+   "parent": "second_messengers",
+   "etymology": "Latin calx 'lime'",
+   "function": "A short rise in the cell fluid triggers release from vesicles or contraction.",
+   "images": []
+  },
+  {
+   "id": "gene_transcription",
+   "name": "Altered gene reading",
+   "parent": "second_messengers",
+   "etymology": "Latin transcribere 'to write over'",
+   "function": "Slow way of action over hours, because new proteins must be made first.",
+   "images": []
+  },
+  {
+   "id": "negative_feedback",
+   "name": "Negative feedback",
+   "parent": "feedback_control",
+   "etymology": "Old English fedan 'to feed'",
+   "function": "The result slows down its own cause; keeps most levels steady.",
+   "images": []
+  },
+  {
+   "id": "long_loop",
+   "name": "Long feedback loop",
+   "parent": "negative_feedback",
+   "etymology": "Middle English loupe 'noose'",
+   "function": "The hormone of the last gland acts back on pituitary and hypothalamus.",
+   "images": []
+  },
+  {
+   "id": "short_loop",
+   "name": "Short feedback loop",
+   "parent": "negative_feedback",
+   "etymology": "Middle English loupe 'noose'",
+   "function": "A pituitary hormone slows down the hypothalamus directly.",
+   "images": []
+  },
+  {
+   "id": "positive_feedback",
+   "name": "Positive feedback",
+   "parent": "feedback_control",
+   "etymology": "Latin positivus 'set, laid down'",
+   "function": "The result strengthens its own cause until an event ends it, as in ovulation and birth.",
+   "images": []
+  },
+  {
+   "id": "hormonal_axis",
+   "name": "Three-level axis",
+   "parent": "feedback_control",
+   "etymology": "Latin axis 'axle'",
+   "function": "Chain of hypothalamus, pituitary and target gland, in which each level drives the next.",
+   "images": []
+  },
+  {
+   "id": "release_rhythms",
+   "name": "Release rhythms",
+   "parent": "feedback_control",
+   "etymology": "Greek rhythmos 'measured flow'",
+   "function": "Many levels go up and down by the minute, the day or the month.",
+   "images": []
+  },
+  {
+   "id": "pulsatile_release",
+   "name": "Pulsatile release",
+   "parent": "release_rhythms",
+   "etymology": "Latin pulsus 'beat'",
+   "function": "Release in bursts; constant levels would make the receptors blunt.",
+   "images": []
+  },
+  {
+   "id": "circadian_rhythm",
+   "name": "Circadian rhythm",
+   "parent": "release_rhythms",
+   "etymology": "Latin circa 'about' + dies 'day'",
+   "function": "About 24 hours long; cortisol peaks in the early morning, growth hormone in deep sleep.",
+   "images": []
+  },
+  {
+   "id": "monthly_rhythm",
+   "name": "Monthly rhythm",
+   "parent": "release_rhythms",
+   "etymology": "Old English monath 'month'",
+   "function": "Cycle of about 28 days in the hormones of the ovary.",
+   "images": []
+  },
+  {
+   "id": "hormone_interplay",
+   "name": "Interplay of hormones",
+   "parent": "feedback_control",
+   "etymology": "Old English plega 'play'",
+   "function": "Messengers can help, need or oppose each other at the same target.",
+   "images": []
+  },
+  {
+   "id": "synergism",
+   "name": "Synergism",
+   "parent": "hormone_interplay",
+   "etymology": "Greek syn 'together' + ergon 'work'",
+   "function": "Two messengers together achieve more than the sum of both.",
+   "images": []
+  },
+  {
+   "id": "permissive_effect",
+   "name": "Permissive effect",
+   "parent": "hormone_interplay",
+   "etymology": "Latin permittere 'to let through'",
+   "function": "One messenger must be there so that another can work, as cortisol for adrenaline.",
+   "images": []
+  },
+  {
+   "id": "antagonism",
+   "name": "Antagonism",
+   "parent": "hormone_interplay",
+   "etymology": "Greek anti 'against' + agon 'contest'",
+   "function": "Two messengers pull in opposite directions, as insulin and glucagon.",
+   "images": []
+  },
+  {
+   "id": "releasing_hormones",
+   "name": "Releasing and inhibiting hormones",
+   "parent": "hypothalamus_group",
+   "etymology": "Latin relaxare 'to loosen'",
+   "function": "Tiny amounts that reach the front lobe directly through a private vessel path.",
+   "images": []
+  },
+  {
+   "id": "trh",
+   "name": "Thyrotropin-releasing hormone",
+   "parent": "releasing_hormones",
+   "etymology": "Greek thyreos 'shield' + trope 'turning'",
+   "function": "Three amino acids that make the pituitary release TSH and also prolactin.",
+   "images": [],
+   "synonyms": [
+    "TRH",
+    "thyroliberin"
+   ]
+  },
+  {
+   "id": "crh",
+   "name": "Corticotropin-releasing hormone",
+   "parent": "releasing_hormones",
+   "etymology": "Latin cortex 'bark' + Greek trope 'turning'",
+   "function": "Released in stress and in the early morning; starts the cortisol chain.",
+   "images": [],
+   "synonyms": [
+    "CRH",
+    "corticoliberin"
+   ]
+  },
+  {
+   "id": "gnrh",
+   "name": "Gonadotropin-releasing hormone",
+   "parent": "releasing_hormones",
+   "etymology": "Greek gone 'seed' + trope 'turning'",
+   "function": "Comes in pulses every 60 to 120 minutes and releases LH and FSH.",
+   "images": [],
+   "synonyms": [
+    "GnRH",
+    "gonadoliberin"
+   ]
+  },
+  {
+   "id": "ghrh",
+   "name": "Growth hormone-releasing hormone",
+   "parent": "releasing_hormones",
+   "etymology": "Old English growan 'to grow'",
+   "function": "Stimulates growth in the young, mainly in bursts at night.",
+   "images": [],
+   "synonyms": [
+    "GHRH",
+    "somatoliberin"
+   ]
+  },
+  {
+   "id": "somatostatin_hyp",
+   "name": "Somatostatin",
+   "parent": "releasing_hormones",
+   "etymology": "Greek soma 'body' + statos 'standing'",
+   "function": "Brake on growth hormone and TSH; also made in pancreas and gut.",
+   "images": []
+  },
+  {
+   "id": "dopamine_pif",
+   "name": "Dopamine",
+   "parent": "releasing_hormones",
+   "etymology": "from its chemical name dihydroxyphenethylamine",
+   "function": "Constant brake on prolactin; if it is missing, milk may flow.",
+   "images": [],
+   "synonyms": [
+    "prolactin-inhibiting factor"
+   ]
+  },
+  {
+   "id": "hypothalamic_nuclei",
+   "name": "Hypothalamic nuclei",
+   "parent": "hypothalamus_group",
+   "etymology": "Latin nucleus 'kernel'",
+   "function": "Groups of nerve cells with their own tasks and messengers.",
+   "images": []
+  },
+  {
+   "id": "supraoptic_nucleus",
+   "name": "Supraoptic nucleus",
+   "parent": "hypothalamic_nuclei",
+   "etymology": "Latin supra 'above' + Greek optikos 'of sight'",
+   "function": "Large cells above the optic tract that mainly make ADH.",
+   "images": []
+  },
+  {
+   "id": "paraventricular_nucleus",
+   "name": "Paraventricular nucleus",
+   "parent": "hypothalamic_nuclei",
+   "etymology": "Greek para 'beside' + Latin ventriculus 'small belly'",
+   "function": "Beside the third ventricle; makes oxytocin, CRH and TRH.",
+   "images": []
+  },
+  {
+   "id": "arcuate_nucleus",
+   "name": "Arcuate nucleus",
+   "parent": "hypothalamic_nuclei",
+   "etymology": "Latin arcuatus 'bent like a bow'",
+   "function": "Measures leptin, ghrelin and insulin and balances hunger and fullness.",
+   "images": []
+  },
+  {
+   "id": "suprachiasmatic_nucleus",
+   "name": "Suprachiasmatic nucleus",
+   "parent": "hypothalamic_nuclei",
+   "etymology": "Latin supra 'above' + Greek chiasma 'crossing'",
+   "function": "Inner clock that gets the time of day from the light in the eye.",
+   "images": []
+  },
+  {
+   "id": "kisspeptin_neurons",
+   "name": "Kisspeptin neurons",
+   "parent": "hypothalamic_nuclei",
+   "etymology": "named after Hershey's Kisses, sweets from the town of its discovery",
+   "function": "Drive the fertility pulses, report sex steroid levels and open puberty.",
+   "images": []
+  },
+  {
+   "id": "hypophyseal_portal_system",
+   "name": "Hypophyseal portal system",
+   "parent": "hypothalamus_group",
+   "etymology": "Latin porta 'gate' + Greek hypophysis 'undergrowth'",
+   "function": "Two capillary beds in a row that carry control messengers undiluted to the front lobe.",
+   "images": []
+  },
+  {
+   "id": "median_eminence",
+   "name": "Median eminence",
+   "parent": "hypothalamus_group",
+   "etymology": "Latin medius 'middle' + eminere 'to stand out'",
+   "function": "Swelling at the base of the brain without a tight blood-brain barrier; here nerve endings empty into vessels.",
+   "images": [],
+   "synonyms": [
+    "eminentia mediana"
+   ]
+  },
+  {
+   "id": "sella_turcica",
+   "name": "Sella turcica",
+   "parent": "pituitary",
+   "etymology": "Latin sella 'saddle' + turcica 'Turkish'",
+   "function": "Saddle-shaped hollow in the sphenoid bone that protects the gland.",
+   "images": []
+  },
+  {
+   "id": "pituitary_stalk",
+   "name": "Pituitary stalk (infundibulum)",
+   "parent": "pituitary",
+   "etymology": "Latin infundibulum 'funnel'",
+   "function": "Bridge of vessels and nerve fibres between brain and gland; can tear in accidents.",
+   "images": []
+  },
+  {
+   "id": "anterior_pituitary",
+   "name": "Anterior pituitary (adenohypophysis)",
+   "parent": "pituitary",
+   "etymology": "Greek aden 'gland' + hypophysis 'undergrowth'",
+   "function": "Front lobe of true gland tissue, grown from the roof of the mouth; makes six main hormones.",
+   "images": [],
+   "synonyms": [
+    "anterior lobe"
+   ]
+  },
+  {
+   "id": "somatotrophs",
+   "name": "Somatotrophs",
+   "parent": "anterior_pituitary",
+   "etymology": "Greek soma 'body' + trophe 'nourishment'",
+   "function": "Most common cells of the front lobe, about half; make growth hormone.",
+   "images": []
+  },
+  {
+   "id": "lactotrophs",
+   "name": "Lactotrophs",
+   "parent": "anterior_pituitary",
+   "etymology": "Latin lac 'milk' + Greek trophe 'nourishment'",
+   "function": "Make prolactin; they multiply during pregnancy.",
+   "images": []
+  },
+  {
+   "id": "corticotrophs",
+   "name": "Corticotrophs",
+   "parent": "anterior_pituitary",
+   "etymology": "Latin cortex 'bark' + Greek trophe 'nourishment'",
+   "function": "Cut a large precursor (POMC) into ACTH and other pieces.",
+   "images": []
+  },
+  {
+   "id": "thyrotrophs",
+   "name": "Thyrotrophs",
+   "parent": "anterior_pituitary",
+   "etymology": "Greek thyreos 'shield' + trophe 'nourishment'",
+   "function": "Rarest cells of the front lobe; make TSH.",
+   "images": []
+  },
+  {
+   "id": "gonadotrophs",
+   "name": "Gonadotrophs",
+   "parent": "anterior_pituitary",
+   "etymology": "Greek gone 'seed' + trophe 'nourishment'",
+   "function": "Make both LH and FSH; the pulse rate decides which one more.",
+   "images": []
+  },
+  {
+   "id": "pituitary_hormones",
+   "name": "Hormones of the front lobe",
+   "parent": "pituitary",
+   "etymology": "Greek horman 'to set in motion'",
+   "function": "Four of them control other glands, two act mainly on tissues.",
+   "images": []
+  },
+  {
+   "id": "growth_hormone",
+   "name": "Growth hormone (somatotropin)",
+   "parent": "pituitary_hormones",
+   "etymology": "Greek soma 'body' + trope 'turning'",
+   "function": "Promotes bone growth and protein building, splits fat and raises blood glucose.",
+   "images": [],
+   "synonyms": [
+    "GH",
+    "STH"
+   ]
+  },
+  {
+   "id": "prolactin",
+   "name": "Prolactin",
+   "parent": "pituitary_hormones",
+   "etymology": "Latin pro 'for' + lac 'milk'",
+   "function": "Prepares the breast and keeps milk production going; slows down ovulation.",
+   "images": [],
+   "synonyms": [
+    "PRL"
+   ]
+  },
+  {
+   "id": "acth",
+   "name": "Adrenocorticotropic hormone",
+   "parent": "pituitary_hormones",
+   "etymology": "Latin ad 'at' + ren 'kidney' + cortex 'bark'",
+   "function": "Makes the adrenal cortex form cortisol and androgens and keeps it from shrinking.",
+   "images": [],
+   "synonyms": [
+    "ACTH",
+    "corticotropin"
+   ]
+  },
+  {
+   "id": "tsh",
+   "name": "Thyroid-stimulating hormone (thyrotropin)",
+   "parent": "pituitary_hormones",
+   "etymology": "Greek thyreos 'shield' + trope 'turning'",
+   "function": "Drives iodine uptake, hormone production and growth of its target gland; the most sensitive blood test for it.",
+   "images": [],
+   "synonyms": [
+    "TSH"
+   ]
+  },
+  {
+   "id": "lh",
+   "name": "Luteinising hormone",
+   "parent": "pituitary_hormones",
+   "etymology": "Latin luteus 'yellow'",
+   "function": "Triggers ovulation and the yellow body in women and testosterone in men.",
+   "images": [],
+   "synonyms": [
+    "LH",
+    "lutropin"
+   ]
+  },
+  {
+   "id": "fsh",
+   "name": "Follicle-stimulating hormone",
+   "parent": "pituitary_hormones",
+   "etymology": "Latin folliculus 'small bag'",
+   "function": "Lets egg follicles ripen and supports sperm formation.",
+   "images": [],
+   "synonyms": [
+    "FSH",
+    "follitropin"
+   ]
+  },
+  {
+   "id": "posterior_pituitary",
+   "name": "Posterior pituitary (neurohypophysis)",
+   "parent": "pituitary",
+   "etymology": "Greek neuron 'nerve' + hypophysis 'undergrowth'",
+   "function": "Rear lobe of nerve endings; stores and releases two hormones made in the brain.",
+   "images": [],
+   "synonyms": [
+    "posterior lobe"
+   ]
+  },
+  {
+   "id": "adh",
+   "name": "Antidiuretic hormone (vasopressin)",
+   "parent": "posterior_pituitary",
+   "etymology": "Greek anti 'against' + diourein 'to pass urine'",
+   "function": "Saves water in the kidney and narrows vessels at high levels.",
+   "images": [],
+   "synonyms": [
+    "ADH",
+    "arginine vasopressin"
+   ]
+  },
+  {
+   "id": "oxytocin",
+   "name": "Oxytocin",
+   "parent": "posterior_pituitary",
+   "etymology": "Greek oxys 'sharp, quick' + tokos 'birth'",
+   "function": "Contracts the uterus in labour, ejects milk and strengthens bonding.",
+   "images": []
+  },
+  {
+   "id": "melatonin",
+   "name": "Melatonin",
+   "parent": "pineal_gland",
+   "etymology": "Greek melas 'black' + tonos 'tension' (it lightens frog skin)",
+   "function": "Released in the dark from serotonin; tells the body that it is night and helps to fall asleep.",
+   "images": []
+  },
+  {
+   "id": "pinealocytes",
+   "name": "Pinealocytes",
+   "parent": "pineal_gland",
+   "etymology": "Latin pinea 'pine cone' + Greek kytos 'hollow vessel'",
+   "function": "Main cells of the gland, driven by sympathetic fibres at night.",
+   "images": []
+  },
+  {
+   "id": "retinal_light_input",
+   "name": "Light input from the retina",
+   "parent": "pineal_gland",
+   "etymology": "Latin rete 'net'",
+   "function": "Special ganglion cells with melanopsin report brightness, above all blue light, to the inner clock.",
+   "images": []
+  },
+  {
+   "id": "thyroid_anatomy",
+   "name": "Structure of the thyroid",
+   "parent": "thyroid_group",
+   "etymology": "Latin structura 'building'",
+   "function": "Two lobes, a bridge and thousands of small storage balls.",
+   "images": []
+  },
+  {
+   "id": "thyroid_lobes",
+   "name": "Thyroid lobes",
+   "parent": "thyroid_anatomy",
+   "etymology": "Greek lobos 'lobe'",
+   "function": "Right and left halves, each about 4 to 5 cm long, beside larynx and windpipe.",
+   "images": []
+  },
+  {
+   "id": "thyroid_isthmus",
+   "name": "Thyroid isthmus",
+   "parent": "thyroid_anatomy",
+   "etymology": "Greek isthmos 'narrow passage'",
+   "function": "Bridge between the halves in front of the second to fourth tracheal ring.",
+   "images": []
+  },
+  {
+   "id": "thyroid_follicles",
+   "name": "Thyroid follicles",
+   "parent": "thyroid_anatomy",
+   "etymology": "Latin folliculus 'small bag'",
+   "function": "Balls of one cell layer around a store; the working units of the gland.",
+   "images": []
+  },
+  {
+   "id": "follicular_cells",
+   "name": "Follicular cells",
+   "parent": "thyroid_anatomy",
+   "etymology": "Latin folliculus 'small bag'",
+   "function": "Take up iodide, make thyroglobulin and release the finished hormones.",
+   "images": [],
+   "synonyms": [
+    "thyrocytes"
+   ]
+  },
+  {
+   "id": "colloid",
+   "name": "Colloid",
+   "parent": "thyroid_anatomy",
+   "etymology": "Greek kolla 'glue'",
+   "function": "Sticky store inside the balls with hormone for two to three months.",
+   "images": []
+  },
+  {
+   "id": "c_cells",
+   "name": "C cells (parafollicular cells)",
+   "parent": "thyroid_anatomy",
+   "etymology": "C for calcitonin",
+   "function": "Lie between the balls and make calcitonin.",
+   "images": []
+  },
+  {
+   "id": "recurrent_laryngeal_near",
+   "name": "Recurrent laryngeal nerve",
+   "parent": "thyroid_anatomy",
+   "etymology": "Latin recurrere 'to run back'",
+   "function": "Runs close behind the gland to the vocal folds; surgeons must spare it.",
+   "images": []
+  },
+  {
+   "id": "thyroid_synthesis",
+   "name": "Making of thyroid hormones",
+   "parent": "thyroid_group",
+   "etymology": "Greek synthesis 'putting together'",
+   "function": "Steps from iodide in the blood to the finished hormone.",
+   "images": []
+  },
+  {
+   "id": "iodide",
+   "name": "Iodide",
+   "parent": "thyroid_synthesis",
+   "etymology": "Greek iodes 'violet-coloured'",
+   "function": "Needed element from sea fish, milk and iodised salt, about 150 micrograms a day.",
+   "images": []
+  },
+  {
+   "id": "nis",
+   "name": "Sodium-iodide symporter",
+   "parent": "thyroid_synthesis",
+   "etymology": "Greek syn 'together' + Latin portare 'to carry'",
+   "function": "Pumps the trace element from the blood into the cells against a steep gradient.",
+   "images": [],
+   "synonyms": [
+    "NIS"
+   ]
+  },
+  {
+   "id": "thyroglobulin",
+   "name": "Thyroglobulin",
+   "parent": "thyroid_synthesis",
+   "etymology": "Greek thyreos 'shield' + Latin globulus 'small ball'",
+   "function": "Large protein whose tyrosines serve as the workbench for the hormone.",
+   "images": []
+  },
+  {
+   "id": "thyroid_peroxidase",
+   "name": "Thyroid peroxidase",
+   "parent": "thyroid_synthesis",
+   "etymology": "Latin per 'through' + Greek oxys 'sharp'",
+   "function": "Enzyme that attaches iodine and joins two rings; blocked by antithyroid drugs.",
+   "images": [],
+   "synonyms": [
+    "TPO"
+   ]
+  },
+  {
+   "id": "thyroid_hormones",
+   "name": "Thyroid hormones",
+   "parent": "thyroid_group",
+   "etymology": "Greek horman 'to set in motion'",
+   "function": "The two iodine-containing messengers that nearly every cell needs.",
+   "images": []
+  },
+  {
+   "id": "t4",
+   "name": "Thyroxine",
+   "parent": "thyroid_hormones",
+   "etymology": "Greek thyreos 'shield' + oxys 'sharp'",
+   "function": "Main product with four iodine atoms; long-lived store form in the blood.",
+   "images": [],
+   "synonyms": [
+    "T4",
+    "tetraiodothyronine"
+   ]
+  },
+  {
+   "id": "t3",
+   "name": "Triiodothyronine",
+   "parent": "thyroid_hormones",
+   "etymology": "Greek tri 'three' + iodes 'violet-coloured'",
+   "function": "Active form with three iodine atoms, about four times as strong.",
+   "images": [],
+   "synonyms": [
+    "T3",
+    "liothyronine"
+   ]
+  },
+  {
+   "id": "reverse_t3",
+   "name": "Reverse T3",
+   "parent": "thyroid_hormones",
+   "etymology": "Latin revertere 'to turn back'",
+   "function": "Inactive form that arises more often in hunger and severe illness and saves energy.",
+   "images": []
+  },
+  {
+   "id": "deiodinases",
+   "name": "Deiodinases",
+   "parent": "thyroid_hormones",
+   "etymology": "Latin de 'away' + Greek iodes 'violet-coloured'",
+   "function": "Enzymes in liver, kidney and other tissues that remove one iodine atom.",
+   "images": []
+  },
+  {
+   "id": "thyroid_effects",
+   "name": "Effects of thyroid hormones",
+   "parent": "thyroid_group",
+   "etymology": "Latin effectus 'accomplishment'",
+   "function": "Changes in energy use, heartbeat and development in nearly every organ.",
+   "images": []
+  },
+  {
+   "id": "basal_metabolic_rate",
+   "name": "Basal metabolic rate",
+   "parent": "thyroid_effects",
+   "etymology": "Greek basis 'foundation' + metabole 'change'",
+   "function": "Energy used at rest; it rises with more sodium pumps and mitochondria.",
+   "images": []
+  },
+  {
+   "id": "thyroid_heart_effect",
+   "name": "Effect on the heart",
+   "parent": "thyroid_effects",
+   "etymology": "Old English heorte 'heart'",
+   "function": "More beta receptors make the beat faster and stronger.",
+   "images": []
+  },
+  {
+   "id": "thyroid_brain_development",
+   "name": "Brain development",
+   "parent": "thyroid_effects",
+   "etymology": "Old English braegen 'brain'",
+   "function": "Without the hormone before and after birth, intelligence and growth stay behind for good.",
+   "images": []
+  },
+  {
+   "id": "parathyroid_glands",
+   "name": "Parathyroid glands",
+   "parent": "calcium_group",
+   "etymology": "Greek para 'beside' + thyreos 'shield'",
+   "function": "Usually four, each like a grain of rice, on the back of the thyroid.",
+   "images": []
+  },
+  {
+   "id": "chief_cells",
+   "name": "Chief cells",
+   "parent": "parathyroid_glands",
+   "etymology": "Old French chief 'head'",
+   "function": "Measure calcium all the time and release PTH when it falls.",
+   "images": []
+  },
+  {
+   "id": "calcium_sensing_receptor",
+   "name": "Calcium-sensing receptor",
+   "parent": "parathyroid_glands",
+   "etymology": "Latin sensus 'feeling'",
+   "function": "Surface sensor that stops the release of PTH when it is occupied.",
+   "images": []
+  },
+  {
+   "id": "pth",
+   "name": "Parathyroid hormone",
+   "parent": "calcium_group",
+   "etymology": "Greek para 'beside' + thyreos 'shield'",
+   "function": "Raises blood calcium by way of bone, kidney and vitamin D and lowers phosphate.",
+   "images": [],
+   "synonyms": [
+    "PTH",
+    "parathormone"
+   ]
+  },
+  {
+   "id": "calcitonin",
+   "name": "Calcitonin",
+   "parent": "calcium_group",
+   "etymology": "Latin calx 'lime' + Greek tonos 'tension'",
+   "function": "Slows down osteoclasts; of little weight in adults, useful as a tumour marker.",
+   "images": []
+  },
+  {
+   "id": "vitamin_d_system",
+   "name": "Vitamin D system",
+   "parent": "calcium_group",
+   "etymology": "Latin vita 'life' + amine",
+   "function": "Not a real vitamin but a hormone that the body builds in three organs.",
+   "images": []
+  },
+  {
+   "id": "cholecalciferol",
+   "name": "Cholecalciferol",
+   "parent": "vitamin_d_system",
+   "etymology": "Greek chole 'bile' + Latin calx 'lime' + ferre 'to carry'",
+   "function": "Formed in the skin by UVB light or taken in with fatty fish.",
+   "images": [],
+   "synonyms": [
+    "vitamin D3"
+   ]
+  },
+  {
+   "id": "calcidiol",
+   "name": "Calcidiol",
+   "parent": "vitamin_d_system",
+   "etymology": "Latin calx 'lime' + -diol 'two OH groups'",
+   "function": "Storage form from the liver; its blood level shows how well one is supplied.",
+   "images": [],
+   "synonyms": [
+    "25-hydroxyvitamin D"
+   ]
+  },
+  {
+   "id": "calcitriol",
+   "name": "Calcitriol",
+   "parent": "vitamin_d_system",
+   "etymology": "Latin calx 'lime' + -triol 'three OH groups'",
+   "function": "Active form from the kidney; increases the uptake of calcium and phosphate in the gut.",
+   "images": [],
+   "synonyms": [
+    "1,25-dihydroxyvitamin D"
+   ]
+  },
+  {
+   "id": "calcium_pools",
+   "name": "Calcium in the body",
+   "parent": "calcium_group",
+   "etymology": "Latin calx 'lime'",
+   "function": "About 1 kg, 99 percent of it in the skeleton.",
+   "images": []
+  },
+  {
+   "id": "blood_calcium",
+   "name": "Blood calcium",
+   "parent": "calcium_pools",
+   "etymology": "Latin calx 'lime'",
+   "function": "Kept at 2.2 to 2.6 mmol/l; about half is free and active.",
+   "images": []
+  },
+  {
+   "id": "bone_store",
+   "name": "Bone as a mineral store",
+   "parent": "calcium_pools",
+   "etymology": "Old English ban 'bone'",
+   "function": "Gives off or takes up minerals all the time through its remodelling.",
+   "images": []
+  },
+  {
+   "id": "osteoclasts_endo",
+   "name": "Osteoclasts",
+   "parent": "calcium_pools",
+   "etymology": "Greek osteon 'bone' + klastos 'broken'",
+   "function": "Giant cells that dissolve mineral; indirectly driven by osteoblasts and RANKL.",
+   "images": []
+  },
+  {
+   "id": "osteoblasts_endo",
+   "name": "Osteoblasts",
+   "parent": "calcium_pools",
+   "etymology": "Greek osteon 'bone' + blastos 'germ'",
+   "function": "Build new matrix and carry the receptors for PTH.",
+   "images": []
+  },
+  {
+   "id": "intestinal_calcium",
+   "name": "Calcium uptake in the gut",
+   "parent": "calcium_pools",
+   "etymology": "Latin intestinus 'internal'",
+   "function": "Normally about 30 percent of the food content, more in growth and pregnancy.",
+   "images": []
+  },
+  {
+   "id": "renal_calcium",
+   "name": "Calcium recovery in the kidney",
+   "parent": "calcium_pools",
+   "etymology": "Latin recuperare 'to regain'",
+   "function": "The distal tubule decides how much is saved.",
+   "images": []
+  },
+  {
+   "id": "blood_phosphate",
+   "name": "Blood phosphate",
+   "parent": "calcium_group",
+   "etymology": "Greek phosphoros 'light-bringer'",
+   "function": "Partner of calcium; if both are high, salts settle in the tissues.",
+   "images": []
+  },
+  {
+   "id": "adrenal_cortex",
+   "name": "Adrenal cortex",
+   "parent": "adrenal_gland",
+   "etymology": "Latin cortex 'bark'",
+   "function": "Outer 90 percent of the gland in three layers, each with its own steroid.",
+   "images": []
+  },
+  {
+   "id": "zona_glomerulosa",
+   "name": "Zona glomerulosa",
+   "parent": "adrenal_cortex",
+   "etymology": "Greek zone 'belt' + Latin glomerulus 'small ball'",
+   "function": "Outermost layer; makes aldosterone and obeys angiotensin II and potassium.",
+   "images": []
+  },
+  {
+   "id": "zona_fasciculata",
+   "name": "Zona fasciculata",
+   "parent": "adrenal_cortex",
+   "etymology": "Greek zone 'belt' + Latin fasciculus 'small bundle'",
+   "function": "Widest middle layer with fat-rich cells in columns; makes cortisol.",
+   "images": []
+  },
+  {
+   "id": "zona_reticularis",
+   "name": "Zona reticularis",
+   "parent": "adrenal_cortex",
+   "etymology": "Greek zone 'belt' + Latin reticulum 'small net'",
+   "function": "Innermost layer; makes weak androgens from about the age of seven on.",
+   "images": []
+  },
+  {
+   "id": "adrenal_medulla",
+   "name": "Adrenal medulla",
+   "parent": "adrenal_gland",
+   "etymology": "Latin medulla 'marrow'",
+   "function": "Core that works like a sympathetic ganglion without nerve fibres.",
+   "images": []
+  },
+  {
+   "id": "chromaffin_cells",
+   "name": "Chromaffin cells",
+   "parent": "adrenal_medulla",
+   "etymology": "Greek chroma 'colour' + Latin affinis 'related'",
+   "function": "Turn tyrosine into adrenaline and release it into the blood on a nerve command.",
+   "images": []
+  },
+  {
+   "id": "preganglionic_fibres",
+   "name": "Preganglionic sympathetic fibres",
+   "parent": "adrenal_medulla",
+   "etymology": "Latin prae 'before' + Greek ganglion 'knot'",
+   "function": "Come from the spinal cord through the splanchnic nerves and release acetylcholine.",
+   "images": []
+  },
+  {
+   "id": "pnmt",
+   "name": "PNMT",
+   "parent": "adrenal_medulla",
+   "etymology": "abbreviation: phenylethanolamine N-methyltransferase",
+   "function": "Turns noradrenaline into adrenaline; needs cortisol from the outer layer.",
+   "images": []
+  },
+  {
+   "id": "corticosteroids",
+   "name": "Hormones of the adrenal cortex",
+   "parent": "adrenal_gland",
+   "etymology": "Latin cortex 'bark' + Greek stereos 'solid'",
+   "function": "Steroids for salt, sugar and sex, from the outside to the inside.",
+   "images": []
+  },
+  {
+   "id": "aldosterone",
+   "name": "Aldosterone",
+   "parent": "corticosteroids",
+   "etymology": "from aldehyde + Greek stereos 'solid'",
+   "function": "Saves sodium and releases potassium and acid in the collecting duct.",
+   "images": []
+  },
+  {
+   "id": "cortisol",
+   "name": "Cortisol",
+   "parent": "corticosteroids",
+   "etymology": "Latin cortex 'bark'",
+   "function": "Vital stress hormone: provides glucose, supports blood pressure and dampens inflammation.",
+   "images": [],
+   "synonyms": [
+    "hydrocortisone"
+   ]
+  },
+  {
+   "id": "dhea",
+   "name": "DHEA",
+   "parent": "corticosteroids",
+   "etymology": "abbreviation: dehydroepiandrosterone",
+   "function": "Weak male hormone that other tissues turn into testosterone or oestrogen.",
+   "images": [],
+   "synonyms": [
+    "dehydroepiandrosterone"
+   ]
+  },
+  {
+   "id": "steroid_enzymes",
+   "name": "Enzymes of steroid synthesis",
+   "parent": "adrenal_gland",
+   "etymology": "Greek en 'in' + zyme 'leaven'",
+   "function": "Mostly cytochrome P450 enzymes that change the ring system step by step.",
+   "images": []
+  },
+  {
+   "id": "hydroxylase_21",
+   "name": "21-hydroxylase",
+   "parent": "steroid_enzymes",
+   "etymology": "Greek hydor 'water' + oxys 'sharp'",
+   "function": "Needed for cortisol and aldosterone; its lack is the main cause of congenital adrenal hyperplasia.",
+   "images": [],
+   "synonyms": [
+    "CYP21A2"
+   ]
+  },
+  {
+   "id": "hydroxylase_11",
+   "name": "11-beta-hydroxylase",
+   "parent": "steroid_enzymes",
+   "etymology": "Greek hydor 'water' + oxys 'sharp'",
+   "function": "Last step on the way to cortisol, inside the mitochondria.",
+   "images": [],
+   "synonyms": [
+    "CYP11B1"
+   ]
+  },
+  {
+   "id": "aldosterone_synthase",
+   "name": "Aldosterone synthase",
+   "parent": "steroid_enzymes",
+   "etymology": "Greek synthesis 'putting together'",
+   "function": "Found only in the outermost layer; finishes the salt-saving steroid.",
+   "images": [],
+   "synonyms": [
+    "CYP11B2"
+   ]
+  },
+  {
+   "id": "hsd11b2",
+   "name": "11-beta-HSD type 2",
+   "parent": "steroid_enzymes",
+   "etymology": "abbreviation: hydroxysteroid dehydrogenase",
+   "function": "Makes cortisol inactive in the kidney, so that it does not act like aldosterone; blocked by liquorice.",
+   "images": []
+  },
+  {
+   "id": "cortisol_effects",
+   "name": "Effects of cortisol",
+   "parent": "adrenal_gland",
+   "etymology": "Latin effectus 'accomplishment'",
+   "function": "Act on nearly all tissues within hours by changing the reading of genes.",
+   "images": []
+  },
+  {
+   "id": "cortisol_metabolism",
+   "name": "Effect on metabolism",
+   "parent": "cortisol_effects",
+   "etymology": "Greek metabole 'change'",
+   "function": "Breaks down muscle protein and fat and lets the liver make new sugar.",
+   "images": []
+  },
+  {
+   "id": "cortisol_immunity",
+   "name": "Effect on the immune system",
+   "parent": "cortisol_effects",
+   "etymology": "Latin immunis 'exempt'",
+   "function": "Slows cytokines and lymphocytes; the reason for its use as a drug.",
+   "images": []
+  },
+  {
+   "id": "cortisol_circulation",
+   "name": "Effect on the circulation",
+   "parent": "cortisol_effects",
+   "etymology": "Latin circulatio 'circular course'",
+   "function": "Makes vessels respond to adrenaline and noradrenaline.",
+   "images": []
+  },
+  {
+   "id": "catecholamines",
+   "name": "Catecholamines",
+   "parent": "adrenal_gland",
+   "etymology": "from catechol, Malay kachu (a tanning plant extract) + amine",
+   "function": "Fast messengers for fight and flight, broken down within minutes.",
+   "images": []
+  },
+  {
+   "id": "adrenaline",
+   "name": "Adrenaline (epinephrine)",
+   "parent": "catecholamines",
+   "etymology": "Latin ad 'at' + ren 'kidney'",
+   "function": "About 80 percent of the output of the core; speeds up the heart, widens bronchi and frees sugar and fat.",
+   "images": []
+  },
+  {
+   "id": "noradrenaline",
+   "name": "Noradrenaline (norepinephrine)",
+   "parent": "catecholamines",
+   "etymology": "probably from N ohne Radikal (German, 'N without radical') + Latin ad 'at' + ren 'kidney'",
+   "function": "Mainly a nerve messenger; narrows vessels and raises blood pressure.",
+   "images": []
+  },
+  {
+   "id": "metanephrines",
+   "name": "Metanephrines",
+   "parent": "catecholamines",
+   "etymology": "Greek meta 'after' + nephros 'kidney'",
+   "function": "Breakdown products whose blood level reveals a tumour of the core.",
+   "images": []
+  },
+  {
+   "id": "adrenal_vessels",
+   "name": "Vessels of the adrenal gland",
+   "parent": "adrenal_gland",
+   "etymology": "Latin vas 'vessel'",
+   "function": "Three small arteries on each side but only one main vein; blood flows from the outside to the core.",
+   "images": []
+  },
+  {
+   "id": "islets",
+   "name": "Islets of Langerhans",
+   "parent": "endocrine_pancreas",
+   "etymology": "after the German physician Paul Langerhans",
+   "function": "About one million small cell balls among the enzyme-making tissue, with a rich blood supply.",
+   "images": [],
+   "synonyms": [
+    "pancreatic islets"
+   ]
+  },
+  {
+   "id": "beta_cells",
+   "name": "Beta cells",
+   "parent": "islets",
+   "etymology": "Greek beta, second letter",
+   "function": "About 60 percent of the cell balls; measure glucose and release insulin.",
+   "images": []
+  },
+  {
+   "id": "alpha_cells",
+   "name": "Alpha cells",
+   "parent": "islets",
+   "etymology": "Greek alpha, first letter",
+   "function": "About 30 percent; release glucagon when glucose is low.",
+   "images": []
+  },
+  {
+   "id": "delta_cells",
+   "name": "Delta cells",
+   "parent": "islets",
+   "etymology": "Greek delta, fourth letter",
+   "function": "Few cells that slow down their neighbours with somatostatin.",
+   "images": []
+  },
+  {
+   "id": "pp_cells",
+   "name": "PP cells",
+   "parent": "islets",
+   "etymology": "abbreviation: pancreatic polypeptide",
+   "function": "Mostly in the head of the organ; their messenger slows down enzyme juice and appetite.",
+   "images": []
+  },
+  {
+   "id": "pancreatic_hormones",
+   "name": "Hormones of the islets",
+   "parent": "endocrine_pancreas",
+   "etymology": "Latin insula 'island'",
+   "function": "Opponents and brakes that keep fasting glucose at about 4 to 5.5 mmol/l.",
+   "images": []
+  },
+  {
+   "id": "insulin",
+   "name": "Insulin",
+   "parent": "pancreatic_hormones",
+   "etymology": "Latin insula 'island'",
+   "function": "The only hormone that clearly lowers blood glucose; stores sugar, fat and protein.",
+   "images": []
+  },
+  {
+   "id": "proinsulin",
+   "name": "Proinsulin",
+   "parent": "pancreatic_hormones",
+   "etymology": "Greek pro 'before' + Latin insula 'island'",
+   "function": "Precursor folded into one chain that is cut into two pieces before release.",
+   "images": []
+  },
+  {
+   "id": "c_peptide",
+   "name": "C-peptide",
+   "parent": "pancreatic_hormones",
+   "etymology": "C for connecting + Greek peptos 'digested'",
+   "function": "Cut-out middle piece, released in equal amounts; shows how much the body still makes itself.",
+   "images": []
+  },
+  {
+   "id": "glucagon",
+   "name": "Glucagon",
+   "parent": "pancreatic_hormones",
+   "etymology": "Greek gleukos 'sweet wine' + agon 'leading'",
+   "function": "Makes the liver release sugar and form ketone bodies between meals.",
+   "images": []
+  },
+  {
+   "id": "islet_somatostatin",
+   "name": "Islet somatostatin",
+   "parent": "pancreatic_hormones",
+   "etymology": "Greek soma 'body' + statos 'standing'",
+   "function": "Local brake on both opponents and on digestion.",
+   "images": []
+  },
+  {
+   "id": "insulin_release_steps",
+   "name": "Steps of insulin release",
+   "parent": "endocrine_pancreas",
+   "etymology": "Old French relaisser 'to let go'",
+   "function": "How a cell translates the sugar level into a messenger.",
+   "images": []
+  },
+  {
+   "id": "glut2",
+   "name": "GLUT2",
+   "parent": "insulin_release_steps",
+   "etymology": "abbreviation: glucose transporter 2",
+   "function": "Always open carrier that lets sugar into liver and gland cells according to the blood level.",
+   "images": []
+  },
+  {
+   "id": "glucokinase",
+   "name": "Glucokinase",
+   "parent": "insulin_release_steps",
+   "etymology": "Greek gleukos 'sweet wine' + kinein 'to move'",
+   "function": "Enzyme that serves as the actual sugar sensor.",
+   "images": []
+  },
+  {
+   "id": "katp_channel",
+   "name": "KATP channel",
+   "parent": "insulin_release_steps",
+   "etymology": "abbreviation: ATP-sensitive potassium channel",
+   "function": "Closes when the cell has much ATP, which makes its membrane fire; target of sulfonylureas.",
+   "images": []
+  },
+  {
+   "id": "insulin_targets",
+   "name": "Targets of insulin",
+   "parent": "endocrine_pancreas",
+   "etymology": "Old French targette 'small shield'",
+   "function": "Three tissues that take up and store most of the fuel.",
+   "images": []
+  },
+  {
+   "id": "glut4",
+   "name": "GLUT4",
+   "parent": "insulin_targets",
+   "etymology": "abbreviation: glucose transporter 4",
+   "function": "Sugar carrier of muscle and fat that insulin or exercise brings to the surface.",
+   "images": []
+  },
+  {
+   "id": "liver_glucose",
+   "name": "Glucose balance of the liver",
+   "parent": "insulin_targets",
+   "etymology": "Old English lifer 'liver'",
+   "function": "Stores sugar as glycogen after a meal and gives it back during fasting.",
+   "images": []
+  },
+  {
+   "id": "muscle_uptake",
+   "name": "Glucose uptake in muscle",
+   "parent": "insulin_targets",
+   "etymology": "Latin musculus 'little mouse'",
+   "function": "Takes up most of the sugar after a meal and keeps it as glycogen for itself.",
+   "images": []
+  },
+  {
+   "id": "fat_storage",
+   "name": "Fat storage in adipose tissue",
+   "parent": "insulin_targets",
+   "etymology": "Latin adeps 'fat'",
+   "function": "Keeps fatty acids as triglycerides; the breakdown is stopped by insulin.",
+   "images": []
+  },
+  {
+   "id": "glucose_level",
+   "name": "Blood glucose level",
+   "parent": "endocrine_pancreas",
+   "etymology": "Greek gleukos 'sweet wine'",
+   "function": "Main fuel of the brain; must not fall far below 3.5 mmol/l.",
+   "images": []
+  },
+  {
+   "id": "hba1c",
+   "name": "HbA1c",
+   "parent": "endocrine_pancreas",
+   "etymology": "abbreviation: haemoglobin A1c",
+   "function": "Share of haemoglobin with bound sugar; mirrors the mean level of the last two to three months.",
+   "images": [],
+   "synonyms": [
+    "glycated haemoglobin"
+   ]
+  },
+  {
+   "id": "ovary_endocrine",
+   "name": "Ovary",
+   "parent": "gonadal_hormones",
+   "etymology": "Latin ovum 'egg'",
+   "function": "Lets eggs ripen and makes the female sex hormones in a monthly rhythm.",
+   "images": []
+  },
+  {
+   "id": "theca_cells",
+   "name": "Theca cells",
+   "parent": "ovary_endocrine",
+   "etymology": "Greek theke 'case'",
+   "function": "Outer coat of the follicle; make androgens under the influence of LH.",
+   "images": []
+  },
+  {
+   "id": "granulosa_cells",
+   "name": "Granulosa cells",
+   "parent": "ovary_endocrine",
+   "etymology": "Latin granulum 'small grain'",
+   "function": "Inner coat of the follicle; turn androgens into oestrogen under the influence of FSH.",
+   "images": []
+  },
+  {
+   "id": "dominant_follicle",
+   "name": "Dominant follicle",
+   "parent": "ovary_endocrine",
+   "etymology": "Latin dominari 'to rule'",
+   "function": "The one that wins the race of the month and bursts at ovulation.",
+   "images": []
+  },
+  {
+   "id": "corpus_luteum",
+   "name": "Corpus luteum",
+   "parent": "ovary_endocrine",
+   "etymology": "Latin corpus 'body' + luteus 'yellow'",
+   "function": "Remains of the burst follicle; makes progesterone for about 14 days.",
+   "images": [],
+   "synonyms": [
+    "yellow body"
+   ]
+  },
+  {
+   "id": "testis_endocrine",
+   "name": "Testis",
+   "parent": "gonadal_hormones",
+   "etymology": "Latin testis 'witness'",
+   "function": "Makes sperm and the male sex hormone at about 34 degrees Celsius.",
+   "images": []
+  },
+  {
+   "id": "leydig_cells",
+   "name": "Leydig cells",
+   "parent": "testis_endocrine",
+   "etymology": "after the German anatomist Franz von Leydig",
+   "function": "Lie between the seminal tubules and make testosterone.",
+   "images": [],
+   "synonyms": [
+    "interstitial cells of the testis"
+   ]
+  },
+  {
+   "id": "sertoli_cells",
+   "name": "Sertoli cells",
+   "parent": "testis_endocrine",
+   "etymology": "after the Italian physiologist Enrico Sertoli",
+   "function": "Nurse the sperm cells, form the blood-testis barrier and make inhibin.",
+   "images": [],
+   "synonyms": [
+    "sustentacular cells"
+   ]
+  },
+  {
+   "id": "spermatogenesis_endo",
+   "name": "Sperm formation",
+   "parent": "testis_endocrine",
+   "etymology": "Greek sperma 'seed'",
+   "function": "Takes about 74 days and needs FSH and a high local testosterone level.",
+   "images": [],
+   "synonyms": [
+    "spermatogenesis"
+   ]
+  },
+  {
+   "id": "sex_steroids",
+   "name": "Sex steroids",
+   "parent": "gonadal_hormones",
+   "etymology": "Latin sexus 'sex' + Greek stereos 'solid'",
+   "function": "Shape the body in puberty and control fertility in both sexes.",
+   "images": []
+  },
+  {
+   "id": "oestradiol",
+   "name": "Oestradiol",
+   "parent": "sex_steroids",
+   "etymology": "Greek oistros 'frenzy'",
+   "function": "Strongest oestrogen: builds up the uterine lining, breast and bone and closes the growth plates.",
+   "images": [],
+   "synonyms": [
+    "E2"
+   ]
+  },
+  {
+   "id": "progesterone",
+   "name": "Progesterone",
+   "parent": "sex_steroids",
+   "etymology": "Latin pro 'for' + gestare 'to carry'",
+   "function": "Prepares the uterine lining for an embryo, calms the uterus and raises body temperature by about 0.5 degrees.",
+   "images": []
+  },
+  {
+   "id": "testosterone",
+   "name": "Testosterone",
+   "parent": "sex_steroids",
+   "etymology": "Latin testis 'witness' + Greek stereos 'solid'",
+   "function": "Builds muscle and bone, deepens the voice and drives sperm formation and libido.",
+   "images": []
+  },
+  {
+   "id": "dihydrotestosterone",
+   "name": "Dihydrotestosterone",
+   "parent": "sex_steroids",
+   "etymology": "Greek di 'two' + hydor 'water' + Latin testis 'witness'",
+   "function": "Stronger form in skin and prostate; responsible for beard growth, baldness and prostate enlargement.",
+   "images": [],
+   "synonyms": [
+    "DHT"
+   ]
+  },
+  {
+   "id": "aromatase",
+   "name": "Aromatase",
+   "parent": "sex_steroids",
+   "etymology": "Greek aroma 'spice'",
+   "function": "Enzyme that turns androgens into oestrogens, also in fat tissue; blocked in breast cancer treatment.",
+   "images": []
+  },
+  {
+   "id": "reductase_5a",
+   "name": "5-alpha-reductase",
+   "parent": "sex_steroids",
+   "etymology": "Latin reducere 'to lead back'",
+   "function": "Enzyme that makes the male hormone stronger; blocked against hair loss and a large prostate.",
+   "images": []
+  },
+  {
+   "id": "inhibin",
+   "name": "Inhibin",
+   "parent": "gonadal_hormones",
+   "etymology": "Latin inhibere 'to hold back'",
+   "function": "Protein from ovary and testis that slows down FSH alone.",
+   "images": []
+  },
+  {
+   "id": "amh",
+   "name": "Anti-Müllerian hormone",
+   "parent": "gonadal_hormones",
+   "etymology": "after the German anatomist Johannes Müller",
+   "function": "Makes the female ducts disappear in male embryos; in women it shows the egg reserve.",
+   "images": [],
+   "synonyms": [
+    "AMH",
+    "Müllerian-inhibiting substance"
+   ]
+  },
+  {
+   "id": "menstrual_cycle",
+   "name": "Menstrual cycle",
+   "parent": "gonadal_hormones",
+   "etymology": "Latin menstruus 'monthly'",
+   "function": "Hormonal interplay that prepares one egg and the uterus each month.",
+   "images": []
+  },
+  {
+   "id": "follicular_phase",
+   "name": "Follicular phase",
+   "parent": "menstrual_cycle",
+   "etymology": "Latin folliculus 'small bag'",
+   "function": "First half of variable length with rising oestrogen.",
+   "images": []
+  },
+  {
+   "id": "lh_surge",
+   "name": "LH surge",
+   "parent": "menstrual_cycle",
+   "etymology": "Latin surgere 'to rise'",
+   "function": "Sudden peak in mid-cycle; ovulation follows about 36 hours after its start.",
+   "images": []
+  },
+  {
+   "id": "ovulation",
+   "name": "Ovulation",
+   "parent": "menstrual_cycle",
+   "etymology": "Latin ovulum 'small egg'",
+   "function": "Release of the egg, which can be fertilised for about 12 to 24 hours.",
+   "images": []
+  },
+  {
+   "id": "luteal_phase",
+   "name": "Luteal phase",
+   "parent": "menstrual_cycle",
+   "etymology": "Latin luteus 'yellow'",
+   "function": "Second half, fairly constant at 14 days, ruled by progesterone.",
+   "images": []
+  },
+  {
+   "id": "menstruation",
+   "name": "Menstruation",
+   "parent": "menstrual_cycle",
+   "etymology": "Latin mensis 'month'",
+   "function": "Shedding of the uterine lining when progesterone falls.",
+   "images": [],
+   "synonyms": [
+    "period"
+   ]
+  },
+  {
+   "id": "endometrium_endo",
+   "name": "Endometrium",
+   "parent": "gonadal_hormones",
+   "etymology": "Greek endon 'within' + metra 'womb'",
+   "function": "Lining of the uterus that grows, ripens and is shed in the rhythm of the hormones.",
+   "images": []
+  },
+  {
+   "id": "hormonal_contraception",
+   "name": "Hormonal contraception",
+   "parent": "gonadal_hormones",
+   "etymology": "Latin contra 'against' + conceptio 'conception'",
+   "function": "Constant gestagen, often with oestrogen, holds back the LH peak and thickens the mucus of the cervix.",
+   "images": []
+  },
+  {
+   "id": "placenta_endo",
+   "name": "Placenta",
+   "parent": "pregnancy_hormones",
+   "etymology": "Greek plakous 'flat cake'",
+   "function": "Feeds the child and takes over hormone production from about week 8 to 10.",
+   "images": []
+  },
+  {
+   "id": "hcg",
+   "name": "Human chorionic gonadotropin",
+   "parent": "pregnancy_hormones",
+   "etymology": "Greek chorion 'skin, membrane' + gone 'seed'",
+   "function": "Keeps the yellow body alive in early pregnancy; basis of the pregnancy test.",
+   "images": [],
+   "synonyms": [
+    "hCG"
+   ]
+  },
+  {
+   "id": "placental_lactogen",
+   "name": "Human placental lactogen",
+   "parent": "pregnancy_hormones",
+   "etymology": "Latin lac 'milk' + Greek gennan 'to produce'",
+   "function": "Makes the mother less sensitive to insulin, so that more sugar reaches the child.",
+   "images": [],
+   "synonyms": [
+    "hPL",
+    "chorionic somatomammotropin"
+   ]
+  },
+  {
+   "id": "placental_steroids",
+   "name": "Placental oestrogen and progesterone",
+   "parent": "pregnancy_hormones",
+   "etymology": "Greek plakous 'flat cake' + stereos 'solid'",
+   "function": "Hold the pregnancy, let the uterus grow and prepare the breast.",
+   "images": []
+  },
+  {
+   "id": "relaxin",
+   "name": "Relaxin",
+   "parent": "pregnancy_hormones",
+   "etymology": "Latin relaxare 'to loosen'",
+   "function": "Softens ligaments and the cervix and widens the vessels of the mother.",
+   "images": []
+  },
+  {
+   "id": "birth_control_loop",
+   "name": "Birth reflex (Ferguson reflex)",
+   "parent": "pregnancy_hormones",
+   "etymology": "after the Canadian physician James Ferguson",
+   "function": "Pressure of the head on the cervix releases more oxytocin, and stronger labour follows.",
+   "images": []
+  },
+  {
+   "id": "milk_making",
+   "name": "Milk production",
+   "parent": "pregnancy_hormones",
+   "etymology": "Old English meolc 'milk'",
+   "function": "Starts two to four days after birth when the placental steroids fall.",
+   "images": [],
+   "synonyms": [
+    "lactogenesis"
+   ]
+  },
+  {
+   "id": "milk_ejection",
+   "name": "Milk ejection",
+   "parent": "pregnancy_hormones",
+   "etymology": "Latin eicere 'to throw out'",
+   "function": "Muscle-like cells squeeze the milk into the ducts within a minute of sucking.",
+   "images": [],
+   "synonyms": [
+    "let-down reflex"
+   ]
+  },
+  {
+   "id": "suckling_stimulus",
+   "name": "Suckling stimulus",
+   "parent": "pregnancy_hormones",
+   "etymology": "Latin stimulus 'goad'",
+   "function": "Touch at the nipple that is reported to the hypothalamus.",
+   "images": []
+  },
+  {
+   "id": "cervix_stretch",
+   "name": "Stretch of the cervix",
+   "parent": "pregnancy_hormones",
+   "etymology": "Latin cervix 'neck'",
+   "function": "Mechanical signal in labour that is sent through the spinal cord to the brain.",
+   "images": []
+  },
+  {
+   "id": "uterine_muscle",
+   "name": "Uterine muscle (myometrium)",
+   "parent": "pregnancy_hormones",
+   "etymology": "Greek mys 'muscle' + metra 'womb'",
+   "function": "Grows during pregnancy and becomes full of oxytocin receptors shortly before birth.",
+   "images": []
+  },
+  {
+   "id": "heart_hormones",
+   "name": "Hormones of the heart",
+   "parent": "tissue_hormones",
+   "etymology": "Old English heorte 'heart'",
+   "function": "Stretched muscle cells report too much volume.",
+   "images": []
+  },
+  {
+   "id": "anp",
+   "name": "Atrial natriuretic peptide",
+   "parent": "heart_hormones",
+   "etymology": "Latin atrium 'hall' + natrium 'sodium'",
+   "function": "From the atria; gets rid of salt and water and widens vessels.",
+   "images": [],
+   "synonyms": [
+    "ANP"
+   ]
+  },
+  {
+   "id": "bnp",
+   "name": "Brain natriuretic peptide",
+   "parent": "heart_hormones",
+   "etymology": "named after the pig brain in which it was first found",
+   "function": "From the ventricles; blood marker of heart failure.",
+   "images": [],
+   "synonyms": [
+    "BNP"
+   ]
+  },
+  {
+   "id": "kidney_hormones",
+   "name": "Hormones of the kidney",
+   "parent": "tissue_hormones",
+   "etymology": "Middle English kidenei 'kidney'",
+   "function": "Messengers for blood formation and blood pressure.",
+   "images": []
+  },
+  {
+   "id": "erythropoietin",
+   "name": "Erythropoietin",
+   "parent": "kidney_hormones",
+   "etymology": "Greek erythros 'red' + poiein 'to make'",
+   "function": "Raises the number of red blood cells when oxygen is short.",
+   "images": [],
+   "synonyms": [
+    "EPO"
+   ]
+  },
+  {
+   "id": "renin",
+   "name": "Renin",
+   "parent": "kidney_hormones",
+   "etymology": "Latin ren 'kidney'",
+   "function": "Enzyme that cuts angiotensinogen and starts the salt-saving chain.",
+   "images": []
+  },
+  {
+   "id": "liver_hormones",
+   "name": "Hormones and precursors of the liver",
+   "parent": "tissue_hormones",
+   "etymology": "Old English lifer 'liver'",
+   "function": "The liver makes messengers, precursors and most carrier proteins.",
+   "images": []
+  },
+  {
+   "id": "igf1",
+   "name": "IGF-1 (somatomedin C)",
+   "parent": "liver_hormones",
+   "etymology": "abbreviation: insulin-like growth factor 1",
+   "function": "Carries out most growth effects in bone and cartilage; its blood level is steady all day.",
+   "images": [],
+   "synonyms": [
+    "insulin-like growth factor 1"
+   ]
+  },
+  {
+   "id": "angiotensinogen",
+   "name": "Angiotensinogen",
+   "parent": "liver_hormones",
+   "etymology": "Greek angeion 'vessel' + Latin tensio 'stretching'",
+   "function": "Inactive precursor in the blood that is waiting to be cut.",
+   "images": []
+  },
+  {
+   "id": "hepcidin",
+   "name": "Hepcidin",
+   "parent": "liver_hormones",
+   "etymology": "Greek hepar 'liver' + Latin caedere 'to kill'",
+   "function": "Holds iron back in gut and stores; rises in inflammation.",
+   "images": []
+  },
+  {
+   "id": "angiotensin_2",
+   "name": "Angiotensin II",
+   "parent": "tissue_hormones",
+   "etymology": "Greek angeion 'vessel' + Latin tensio 'stretching'",
+   "function": "Narrows vessels and orders the salt-saving steroid from the adrenal cortex.",
+   "images": []
+  },
+  {
+   "id": "gut_hormones",
+   "name": "Hormones of the gut",
+   "parent": "tissue_hormones",
+   "etymology": "Old English guttas 'bowels'",
+   "function": "More than 20 messengers that match digestion, appetite and glucose to the meal.",
+   "images": []
+  },
+  {
+   "id": "gastrin",
+   "name": "Gastrin",
+   "parent": "gut_hormones",
+   "etymology": "Greek gaster 'belly'",
+   "function": "From the end of the stomach; increases acid and stomach movement.",
+   "images": []
+  },
+  {
+   "id": "secretin",
+   "name": "Secretin",
+   "parent": "gut_hormones",
+   "etymology": "Latin secernere 'to set apart'",
+   "function": "First hormone ever discovered (1902); calls for bicarbonate from the pancreas.",
+   "images": []
+  },
+  {
+   "id": "cholecystokinin",
+   "name": "Cholecystokinin",
+   "parent": "gut_hormones",
+   "etymology": "Greek chole 'bile' + kystis 'bladder' + kinein 'to move'",
+   "function": "Empties the gallbladder, calls for enzymes and makes us feel full.",
+   "images": [],
+   "synonyms": [
+    "CCK"
+   ]
+  },
+  {
+   "id": "ghrelin",
+   "name": "Ghrelin",
+   "parent": "gut_hormones",
+   "etymology": "Indo-European ghre 'to grow'",
+   "function": "Hunger signal of the empty stomach; also releases growth hormone.",
+   "images": []
+  },
+  {
+   "id": "glp1",
+   "name": "GLP-1",
+   "parent": "gut_hormones",
+   "etymology": "from glucagon, whose precursor it is cut from",
+   "function": "Boosts insulin only when sugar is high, slows the stomach and curbs appetite; model for modern weight-loss drugs.",
+   "images": [],
+   "synonyms": [
+    "glucagon-like peptide 1"
+   ]
+  },
+  {
+   "id": "gip",
+   "name": "GIP",
+   "parent": "gut_hormones",
+   "etymology": "abbreviation: glucose-dependent insulinotropic polypeptide",
+   "function": "Reports sugar and fat in the upper gut and boosts insulin.",
+   "images": [],
+   "synonyms": [
+    "gastric inhibitory polypeptide"
+   ]
+  },
+  {
+   "id": "fat_hormones",
+   "name": "Hormones of adipose tissue",
+   "parent": "tissue_hormones",
+   "etymology": "Latin adeps 'fat'",
+   "function": "Fat is also a gland and reports how large its stores are.",
+   "images": []
+  },
+  {
+   "id": "leptin",
+   "name": "Leptin",
+   "parent": "fat_hormones",
+   "etymology": "Greek leptos 'thin'",
+   "function": "Reports full fat stores to the brain; in obesity the brain hardly reacts any more.",
+   "images": []
+  },
+  {
+   "id": "adiponectin",
+   "name": "Adiponectin",
+   "parent": "fat_hormones",
+   "etymology": "Latin adeps 'fat' + nectere 'to bind'",
+   "function": "Improves the insulin effect; falls when belly fat grows.",
+   "images": []
+  },
+  {
+   "id": "bone_hormones",
+   "name": "Hormones of bone",
+   "parent": "tissue_hormones",
+   "etymology": "Old English ban 'bone'",
+   "function": "Bone cells talk to kidney and metabolism.",
+   "images": []
+  },
+  {
+   "id": "fgf23",
+   "name": "FGF23",
+   "parent": "bone_hormones",
+   "etymology": "abbreviation: fibroblast growth factor 23",
+   "function": "Gets rid of phosphate through the kidney and slows down active vitamin D.",
+   "images": []
+  },
+  {
+   "id": "osteocalcin",
+   "name": "Osteocalcin",
+   "parent": "bone_hormones",
+   "etymology": "Greek osteon 'bone' + Latin calx 'lime'",
+   "function": "Bone protein that is used in the blood as a marker of bone building.",
+   "images": []
+  },
+  {
+   "id": "thymus_endo",
+   "name": "Thymus",
+   "parent": "tissue_hormones",
+   "etymology": "Greek thymos 'warty growth' or 'spirit'",
+   "function": "School of the T cells; its messengers help them to ripen; shrinks after puberty.",
+   "images": []
+  },
+  {
+   "id": "fed_state",
+   "name": "Fed state",
+   "parent": "metabolic_states",
+   "etymology": "Old English fedan 'to feed'",
+   "function": "Hours after a meal in which insulin leads and stores are filled.",
+   "images": []
+  },
+  {
+   "id": "fasting_state",
+   "name": "Fasting state",
+   "parent": "metabolic_states",
+   "etymology": "Old English faestan 'to hold firm'",
+   "function": "Between meals and at night; glucagon leads and the liver supplies the brain.",
+   "images": []
+  },
+  {
+   "id": "glycogenolysis",
+   "name": "Glycogenolysis",
+   "parent": "fasting_state",
+   "etymology": "Greek gleukos 'sweet wine' + lysis 'loosening'",
+   "function": "Quick release of stored sugar; the liver store lasts about a day.",
+   "images": []
+  },
+  {
+   "id": "gluconeogenesis",
+   "name": "Gluconeogenesis",
+   "parent": "fasting_state",
+   "etymology": "Greek gleukos 'sweet wine' + neos 'new' + genesis 'origin'",
+   "function": "New sugar from amino acids, lactate and glycerol.",
+   "images": []
+  },
+  {
+   "id": "lipolysis",
+   "name": "Lipolysis",
+   "parent": "fasting_state",
+   "etymology": "Greek lipos 'fat' + lysis 'loosening'",
+   "function": "Splitting of stored fat into fatty acids and glycerol.",
+   "images": []
+  },
+  {
+   "id": "ketogenesis",
+   "name": "Ketogenesis",
+   "parent": "fasting_state",
+   "etymology": "German Keton (from Aketon 'acetone') + Greek genesis 'origin'",
+   "function": "The liver turns fatty acids into substitute fuel for brain and heart.",
+   "images": []
+  },
+  {
+   "id": "counterregulation",
+   "name": "Counter-regulation",
+   "parent": "metabolic_states",
+   "etymology": "Latin contra 'against' + regula 'rule'",
+   "function": "Emergency programme against low sugar, in the order glucagon, adrenaline, cortisol and growth hormone.",
+   "images": []
+  },
+  {
+   "id": "stress_response",
+   "name": "Stress response",
+   "parent": "metabolic_states",
+   "etymology": "Latin stringere 'to draw tight'",
+   "function": "Two waves: nerves and adrenaline in seconds, cortisol in minutes to hours.",
+   "images": []
+  },
+  {
+   "id": "acute_stress",
+   "name": "Alarm phase",
+   "parent": "stress_response",
+   "etymology": "Italian all'arme 'to arms'",
+   "function": "Heart rate, breathing and sugar rise; digestion pauses.",
+   "images": []
+  },
+  {
+   "id": "chronic_stress",
+   "name": "Long-lasting stress",
+   "parent": "stress_response",
+   "etymology": "Latin stringere 'to draw tight'",
+   "function": "Cortisol that stays high harms sleep, muscles, immune defence and memory.",
+   "images": []
+  },
+  {
+   "id": "growth_process",
+   "name": "Growth in length",
+   "parent": "metabolic_states",
+   "etymology": "Old English growan 'to grow'",
+   "function": "Needs growth hormone, IGF-1, thyroid hormones, sex steroids, food and sleep.",
+   "images": []
+  },
+  {
+   "id": "growth_plate",
+   "name": "Growth plate",
+   "parent": "growth_process",
+   "etymology": "Greek platys 'flat, broad'",
+   "function": "Cartilage zone of the long bones; closes under oestrogen in both sexes.",
+   "images": [],
+   "synonyms": [
+    "epiphyseal plate"
+   ]
+  },
+  {
+   "id": "puberty",
+   "name": "Puberty",
+   "parent": "metabolic_states",
+   "etymology": "Latin pubertas 'adulthood'",
+   "function": "Starts when the fertility pulses awake, at about 8 to 13 years in girls and 9 to 14 in boys.",
+   "images": []
+  },
+  {
+   "id": "adrenarche",
+   "name": "Adrenarche",
+   "parent": "puberty",
+   "etymology": "Latin ad 'at' + ren 'kidney' + Greek arche 'beginning'",
+   "function": "Earlier rise of adrenal androgens with pubic hair, body odour and spots.",
+   "images": []
+  },
+  {
+   "id": "menarche",
+   "name": "Menarche",
+   "parent": "puberty",
+   "etymology": "Greek men 'month' + arche 'beginning'",
+   "function": "First period, about two years after the first breast growth.",
+   "images": []
+  },
+  {
+   "id": "menopause",
+   "name": "Menopause",
+   "parent": "metabolic_states",
+   "etymology": "Greek men 'month' + pausis 'ceasing'",
+   "function": "Last period at about 51 years; oestrogen falls while FSH rises.",
+   "images": []
+  },
+  {
+   "id": "appetite_control",
+   "name": "Control of appetite",
+   "parent": "metabolic_states",
+   "etymology": "Latin appetere 'to strive for'",
+   "function": "Short signals from the gut and long ones from fat meet in the hypothalamus.",
+   "images": []
+  },
+  {
+   "id": "sleep_wake",
+   "name": "Sleep-wake cycle",
+   "parent": "metabolic_states",
+   "etymology": "Old English slaep 'sleep'",
+   "function": "Inner clock, darkness hormone and morning cortisol work hand in hand.",
+   "images": []
+  },
+  {
+   "id": "disorder_principles",
+   "name": "Principles of endocrine disease",
+   "parent": "endocrine_disorders",
+   "etymology": "Latin principium 'beginning'",
+   "function": "The level of the fault shows in the pattern of the blood values.",
+   "images": []
+  },
+  {
+   "id": "primary_failure",
+   "name": "Primary failure",
+   "parent": "disorder_principles",
+   "etymology": "Latin primus 'first'",
+   "function": "The target gland itself is ill; its hormone is low, the controlling one high.",
+   "images": []
+  },
+  {
+   "id": "secondary_failure",
+   "name": "Secondary failure",
+   "parent": "disorder_principles",
+   "etymology": "Latin secundus 'following'",
+   "function": "The pituitary is ill; both the controlling and the target hormone are low.",
+   "images": []
+  },
+  {
+   "id": "hormone_resistance",
+   "name": "Hormone resistance",
+   "parent": "disorder_principles",
+   "etymology": "Latin resistere 'to withstand'",
+   "function": "Enough messenger is there, but the cells do not answer.",
+   "images": []
+  },
+  {
+   "id": "stimulation_test",
+   "name": "Stimulation test",
+   "parent": "disorder_principles",
+   "etymology": "Latin stimulus 'goad'",
+   "function": "A messenger is injected to see whether a gland can still answer.",
+   "images": []
+  },
+  {
+   "id": "suppression_test",
+   "name": "Suppression test",
+   "parent": "disorder_principles",
+   "etymology": "Latin supprimere 'to press down'",
+   "function": "A brake such as dexamethasone or sugar is given to unmask uncontrolled production.",
+   "images": []
+  },
+  {
+   "id": "pituitary_disorders",
+   "name": "Disorders of the pituitary",
+   "parent": "endocrine_disorders",
+   "etymology": "Latin pituita 'phlegm'",
+   "function": "Mostly benign tumours that make too much or press on their surroundings.",
+   "images": []
+  },
+  {
+   "id": "prolactinoma",
+   "name": "Prolactinoma",
+   "parent": "pituitary_disorders",
+   "etymology": "Latin pro 'for' + lac 'milk' + Greek -oma 'swelling'",
+   "function": "Most common hormone-making tumour there; periods stop, milk flows; tablets usually shrink it.",
+   "images": []
+  },
+  {
+   "id": "acromegaly",
+   "name": "Acromegaly",
+   "parent": "pituitary_disorders",
+   "etymology": "Greek akron 'tip' + megas 'large'",
+   "function": "Too much growth hormone in adults: hands, feet, jaw and organs become larger.",
+   "images": []
+  },
+  {
+   "id": "gigantism",
+   "name": "Gigantism",
+   "parent": "pituitary_disorders",
+   "etymology": "Greek gigas 'giant'",
+   "function": "Too much growth hormone before the growth plates close.",
+   "images": []
+  },
+  {
+   "id": "growth_hormone_deficiency",
+   "name": "Growth hormone deficiency",
+   "parent": "pituitary_disorders",
+   "etymology": "Latin deficere 'to be lacking'",
+   "function": "Children stay small but well proportioned; can be treated with injections.",
+   "images": []
+  },
+  {
+   "id": "hypopituitarism",
+   "name": "Hypopituitarism",
+   "parent": "pituitary_disorders",
+   "etymology": "Greek hypo 'under' + Latin pituita 'phlegm'",
+   "function": "Several hormones of the front lobe are missing; the lack of ACTH is the most dangerous.",
+   "images": []
+  },
+  {
+   "id": "diabetes_insipidus",
+   "name": "Diabetes insipidus",
+   "parent": "pituitary_disorders",
+   "etymology": "Greek diabetes 'passing through' + Latin insipidus 'tasteless'",
+   "function": "ADH is missing or has no effect; litres of thin urine and great thirst.",
+   "images": [],
+   "synonyms": [
+    "water diabetes"
+   ]
+  },
+  {
+   "id": "visual_field_loss",
+   "name": "Loss of the outer visual field",
+   "parent": "pituitary_disorders",
+   "etymology": "Latin videre 'to see'",
+   "function": "A large tumour presses on the crossing of the optic nerves from below.",
+   "images": []
+  },
+  {
+   "id": "thyroid_disorders",
+   "name": "Disorders of the thyroid",
+   "parent": "endocrine_disorders",
+   "etymology": "Greek thyreos 'shield'",
+   "function": "Very common, in women more often than in men.",
+   "images": []
+  },
+  {
+   "id": "hypothyroidism",
+   "name": "Hypothyroidism",
+   "parent": "thyroid_disorders",
+   "etymology": "Greek hypo 'under' + thyreos 'shield'",
+   "function": "Tiredness, feeling cold, weight gain, slow pulse and dry skin.",
+   "images": []
+  },
+  {
+   "id": "hyperthyroidism",
+   "name": "Hyperthyroidism",
+   "parent": "thyroid_disorders",
+   "etymology": "Greek hyper 'over' + thyreos 'shield'",
+   "function": "Racing heart, sweating, weight loss, trembling and restlessness.",
+   "images": []
+  },
+  {
+   "id": "graves_disease",
+   "name": "Graves disease",
+   "parent": "thyroid_disorders",
+   "etymology": "after the Irish physician Robert Graves",
+   "function": "Antibodies imitate TSH and drive the gland; the eyes may bulge.",
+   "images": [],
+   "synonyms": [
+    "Basedow disease"
+   ]
+  },
+  {
+   "id": "hashimoto",
+   "name": "Hashimoto thyroiditis",
+   "parent": "thyroid_disorders",
+   "etymology": "after the Japanese physician Hakaru Hashimoto",
+   "function": "The immune system slowly destroys the gland; most common cause of low function where iodine is sufficient.",
+   "images": [],
+   "synonyms": [
+    "chronic lymphocytic thyroiditis"
+   ]
+  },
+  {
+   "id": "goitre",
+   "name": "Goitre",
+   "parent": "thyroid_disorders",
+   "etymology": "Latin guttur 'throat'",
+   "function": "Enlarged gland, often from lack of iodine; may press on windpipe and gullet.",
+   "images": [],
+   "synonyms": [
+    "struma"
+   ]
+  },
+  {
+   "id": "congenital_hypothyroidism",
+   "name": "Congenital hypothyroidism",
+   "parent": "thyroid_disorders",
+   "etymology": "Latin congenitus 'born with'",
+   "function": "Found by a heel prick in newborns; early tablets save brain development.",
+   "images": []
+  },
+  {
+   "id": "parathyroid_disorders",
+   "name": "Disorders of calcium balance",
+   "parent": "endocrine_disorders",
+   "etymology": "Latin calx 'lime'",
+   "function": "Too much makes tired and forms stones, too little makes nerves over-excitable.",
+   "images": []
+  },
+  {
+   "id": "hyperparathyroidism",
+   "name": "Hyperparathyroidism",
+   "parent": "parathyroid_disorders",
+   "etymology": "Greek hyper 'over' + para 'beside' + thyreos 'shield'",
+   "function": "Mostly one benign tumour; calcium is high and bone is lost.",
+   "images": []
+  },
+  {
+   "id": "hypoparathyroidism",
+   "name": "Hypoparathyroidism",
+   "parent": "parathyroid_disorders",
+   "etymology": "Greek hypo 'under' + para 'beside' + thyreos 'shield'",
+   "function": "Often after neck surgery; calcium falls and phosphate rises.",
+   "images": []
+  },
+  {
+   "id": "tetany",
+   "name": "Tetany",
+   "parent": "parathyroid_disorders",
+   "etymology": "Greek tetanos 'stretched'",
+   "function": "Cramps and tingling in hands and around the mouth from low free calcium.",
+   "images": []
+  },
+  {
+   "id": "rickets",
+   "name": "Rickets",
+   "parent": "parathyroid_disorders",
+   "etymology": "origin uncertain, perhaps Middle English wrikken 'to twist'",
+   "function": "Lack of vitamin D in children: soft, bent bones; in adults it is called osteomalacia.",
+   "images": []
+  },
+  {
+   "id": "adrenal_disorders",
+   "name": "Disorders of the adrenal gland",
+   "parent": "endocrine_disorders",
+   "etymology": "Latin ad 'at' + ren 'kidney'",
+   "function": "Rare except for tumours found by chance, but often dangerous.",
+   "images": []
+  },
+  {
+   "id": "cushing_syndrome",
+   "name": "Cushing syndrome",
+   "parent": "adrenal_disorders",
+   "etymology": "after the American surgeon Harvey Cushing",
+   "function": "Too much cortisol, mostly from tablets: round face, belly fat, thin skin and high pressure.",
+   "images": [],
+   "synonyms": [
+    "hypercortisolism"
+   ]
+  },
+  {
+   "id": "addison_disease",
+   "name": "Addison disease",
+   "parent": "adrenal_disorders",
+   "etymology": "after the English physician Thomas Addison",
+   "function": "The outer layers are destroyed: weakness, low pressure, craving for salt and dark skin.",
+   "images": [],
+   "synonyms": [
+    "primary adrenal insufficiency"
+   ]
+  },
+  {
+   "id": "adrenal_crisis",
+   "name": "Adrenal crisis",
+   "parent": "adrenal_disorders",
+   "etymology": "Greek krisis 'decision'",
+   "function": "Life-threatening lack of cortisol under strain; needs hydrocortisone and fluid at once.",
+   "images": []
+  },
+  {
+   "id": "conn_syndrome",
+   "name": "Primary aldosteronism (Conn syndrome)",
+   "parent": "adrenal_disorders",
+   "etymology": "after the American physician Jerome Conn",
+   "function": "High blood pressure from too much aldosterone, sometimes with low potassium.",
+   "images": []
+  },
+  {
+   "id": "phaeochromocytoma",
+   "name": "Phaeochromocytoma",
+   "parent": "adrenal_disorders",
+   "etymology": "Greek phaios 'dusky' + chroma 'colour' + kytos 'hollow vessel'",
+   "function": "Tumour of the core with attacks of headache, sweating and racing heart.",
+   "images": []
+  },
+  {
+   "id": "cah",
+   "name": "Congenital adrenal hyperplasia",
+   "parent": "adrenal_disorders",
+   "etymology": "Greek hyper 'over' + plasis 'forming'",
+   "function": "An enzyme defect blocks cortisol; the material is turned into androgens instead.",
+   "images": [],
+   "synonyms": [
+    "adrenogenital syndrome"
+   ]
+  },
+  {
+   "id": "glucose_disorders",
+   "name": "Disorders of glucose balance",
+   "parent": "endocrine_disorders",
+   "etymology": "Greek gleukos 'sweet wine'",
+   "function": "Too little insulin, too little effect, or too much of it.",
+   "images": []
+  },
+  {
+   "id": "type_1_diabetes",
+   "name": "Type 1 diabetes",
+   "parent": "glucose_disorders",
+   "etymology": "Greek diabetes 'passing through'",
+   "function": "Immune cells destroy the beta cells; insulin must be given for life.",
+   "images": [],
+   "synonyms": [
+    "type 1 diabetes mellitus"
+   ]
+  },
+  {
+   "id": "type_2_diabetes",
+   "name": "Type 2 diabetes",
+   "parent": "glucose_disorders",
+   "etymology": "Greek diabetes 'passing through'",
+   "function": "Poor insulin effect and tiring beta cells; about 90 percent of all cases.",
+   "images": [],
+   "synonyms": [
+    "type 2 diabetes mellitus"
+   ]
+  },
+  {
+   "id": "gestational_diabetes",
+   "name": "Gestational diabetes",
+   "parent": "glucose_disorders",
+   "etymology": "Latin gestare 'to carry'",
+   "function": "High sugar that first appears in pregnancy; the child becomes large.",
+   "images": []
+  },
+  {
+   "id": "insulin_resistance",
+   "name": "Insulin resistance",
+   "parent": "glucose_disorders",
+   "etymology": "Latin resistere 'to withstand'",
+   "function": "Muscle, fat and liver react weakly; favoured by belly fat and lack of exercise.",
+   "images": []
+  },
+  {
+   "id": "ketoacidosis",
+   "name": "Diabetic ketoacidosis",
+   "parent": "glucose_disorders",
+   "etymology": "German Keton + Latin acidus 'sour'",
+   "function": "Without insulin ketone bodies make the blood acid; deep breathing and smell of acetone.",
+   "images": [],
+   "synonyms": [
+    "DKA"
+   ]
+  },
+  {
+   "id": "hypoglycaemia",
+   "name": "Hypoglycaemia",
+   "parent": "glucose_disorders",
+   "etymology": "Greek hypo 'under' + gleukos 'sweet wine' + haima 'blood'",
+   "function": "Sugar below about 3.9 mmol/l: trembling, sweating, confusion; sugar helps at once.",
+   "images": [],
+   "synonyms": [
+    "low blood sugar"
+   ]
+  },
+  {
+   "id": "diabetic_complications",
+   "name": "Late damage of diabetes",
+   "parent": "glucose_disorders",
+   "etymology": "Latin complicare 'to fold together'",
+   "function": "High sugar over years harms eyes, kidneys, nerves and arteries.",
+   "images": []
+  },
+  {
+   "id": "metabolic_syndrome",
+   "name": "Metabolic syndrome",
+   "parent": "glucose_disorders",
+   "etymology": "Greek metabole 'change' + syndrome 'running together'",
+   "function": "Belly fat, high pressure, high sugar and unfavourable blood fats together.",
+   "images": []
+  },
+  {
+   "id": "gonadal_disorders",
+   "name": "Disorders of the sex hormones",
+   "parent": "endocrine_disorders",
+   "etymology": "Greek gone 'seed'",
+   "function": "Affect fertility, bones, mood and the shape of the body.",
+   "images": []
+  },
+  {
+   "id": "hypogonadism",
+   "name": "Hypogonadism",
+   "parent": "gonadal_disorders",
+   "etymology": "Greek hypo 'under' + gone 'seed'",
+   "function": "Too few sex hormones; puberty fails to come or bone and libido decline.",
+   "images": []
+  },
+  {
+   "id": "pcos",
+   "name": "Polycystic ovary syndrome",
+   "parent": "gonadal_disorders",
+   "etymology": "Greek polys 'many' + kystis 'bladder'",
+   "function": "Many small follicles, too many androgens and rare ovulation; often with poor insulin effect.",
+   "images": [],
+   "synonyms": [
+    "PCOS"
+   ]
+  },
+  {
+   "id": "turner_syndrome",
+   "name": "Turner syndrome",
+   "parent": "gonadal_disorders",
+   "etymology": "after the American physician Henry Turner",
+   "function": "Only one complete X chromosome; short stature and ovaries without function.",
+   "images": []
+  },
+  {
+   "id": "klinefelter_syndrome",
+   "name": "Klinefelter syndrome",
+   "parent": "gonadal_disorders",
+   "etymology": "after the American physician Harry Klinefelter",
+   "function": "An extra X chromosome in men; small testes and little testosterone.",
+   "images": []
+  },
+  {
+   "id": "men_syndromes",
+   "name": "Multiple endocrine neoplasia",
+   "parent": "endocrine_disorders",
+   "etymology": "Greek neos 'new' + plasis 'forming'",
+   "function": "Inherited tumours in several glands at once.",
+   "images": [],
+   "synonyms": [
+    "MEN"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "median_eminence",
+   "to": "hypophyseal_portal_system",
+   "name": "Emptying into the private vessels",
+   "etymology": "Latin privatus 'set apart'",
+   "function": "Nerve endings give their messengers to the first capillary bed.",
+   "images": []
+  },
+  {
+   "id": "e2",
+   "from": "hypophyseal_portal_system",
+   "to": "anterior_pituitary",
+   "name": "Short way to the front lobe",
+   "etymology": "Old English weg 'way'",
+   "function": "The messengers arrive undiluted within seconds, so tiny amounts are enough.",
+   "images": []
+  },
+  {
+   "id": "e3",
+   "from": "supraoptic_nucleus",
+   "to": "posterior_pituitary",
+   "name": "Axons for the water saver",
+   "etymology": "Greek axon 'axle'",
+   "function": "The hormone travels in vesicles along the nerve fibres through the stalk.",
+   "images": []
+  },
+  {
+   "id": "e4",
+   "from": "paraventricular_nucleus",
+   "to": "posterior_pituitary",
+   "name": "Axons for the birth hormone",
+   "etymology": "Greek axon 'axle'",
+   "function": "Electrical impulses of these cells trigger the release directly into the blood.",
+   "images": []
+  },
+  {
+   "id": "e5",
+   "from": "paraventricular_nucleus",
+   "to": "crh",
+   "name": "Start of the stress chain",
+   "etymology": "Latin stringere 'to draw tight'",
+   "function": "Pain, fear, infection and the morning clock excite these cells.",
+   "images": []
+  },
+  {
+   "id": "e6",
+   "from": "arcuate_nucleus",
+   "to": "ghrh",
+   "name": "Start of the night-time chain",
+   "etymology": "Old English niht 'night'",
+   "function": "Active mainly in the first hours of deep sleep.",
+   "images": []
+  },
+  {
+   "id": "e7",
+   "from": "arcuate_nucleus",
+   "to": "dopamine_pif",
+   "name": "Source of the constant brake",
+   "etymology": "Latin surgere 'to rise'",
+   "function": "The messenger flows without pause through the private vessels.",
+   "images": []
+  },
+  {
+   "id": "e8",
+   "from": "kisspeptin_neurons",
+   "to": "gnrh",
+   "name": "Driving the fertility pulses",
+   "etymology": "Old English drifan 'to drive'",
+   "function": "Underweight or heavy stress silences them, and periods stop.",
+   "images": []
+  },
+  {
+   "id": "e9",
+   "from": "trh",
+   "to": "thyrotrophs",
+   "name": "First call of the iodine chain",
+   "etymology": "Old Norse kalla 'to call'",
+   "function": "Works through IP3 and calcium and starts the release within minutes.",
+   "images": []
+  },
+  {
+   "id": "e10",
+   "from": "crh",
+   "to": "corticotrophs",
+   "name": "First call of the stress chain",
+   "etymology": "Old Norse kalla 'to call'",
+   "function": "Works through cAMP; ADH strengthens it.",
+   "images": []
+  },
+  {
+   "id": "e11",
+   "from": "gnrh",
+   "to": "gonadotrophs",
+   "name": "Pulsed call for the fertility pair",
+   "etymology": "Latin pulsus 'beat'",
+   "function": "Constant instead of pulsed supply switches the cells off; this is used as treatment.",
+   "images": []
+  },
+  {
+   "id": "e12",
+   "from": "ghrh",
+   "to": "somatotrophs",
+   "name": "First call for body building",
+   "etymology": "Old Norse kalla 'to call'",
+   "function": "Works through cAMP and also lets the cells multiply.",
+   "images": []
+  },
+  {
+   "id": "e13",
+   "from": "somatostatin_hyp",
+   "to": "somatotrophs",
+   "name": "Brake between the bursts",
+   "etymology": "Middle Dutch braeke 'flax brake'",
+   "function": "Its rhythm shapes the peaks; long-acting copies treat acromegaly.",
+   "images": []
+  },
+  {
+   "id": "e14",
+   "from": "dopamine_pif",
+   "to": "lactotrophs",
+   "name": "Permanent brake on milk",
+   "etymology": "Latin permanere 'to remain'",
+   "function": "Drugs that block this messenger can therefore cause milk flow.",
+   "images": []
+  },
+  {
+   "id": "e15",
+   "from": "trh",
+   "to": "lactotrophs",
+   "name": "Side call for milk",
+   "etymology": "Old English side 'side'",
+   "function": "Explains high values when the thyroid is underactive.",
+   "images": []
+  },
+  {
+   "id": "e16",
+   "from": "somatotrophs",
+   "to": "growth_hormone",
+   "name": "Bursts in deep sleep",
+   "etymology": "Middle English bursten 'to break'",
+   "function": "The largest peak of the day comes about an hour after falling asleep.",
+   "images": []
+  },
+  {
+   "id": "e17",
+   "from": "lactotrophs",
+   "to": "prolactin",
+   "name": "Release when the brake is off",
+   "etymology": "Latin relaxare 'to loosen'",
+   "function": "Rises in pregnancy, breastfeeding, sleep and stress.",
+   "images": []
+  },
+  {
+   "id": "e18",
+   "from": "corticotrophs",
+   "to": "acth",
+   "name": "Cut from a large precursor",
+   "etymology": "Latin praecurrere 'to run ahead'",
+   "function": "The same precursor yields melanotropin and endorphin.",
+   "images": []
+  },
+  {
+   "id": "e19",
+   "from": "thyrotrophs",
+   "to": "tsh",
+   "name": "Release under the iodine messengers' watch",
+   "etymology": "Old English waeccan 'to watch'",
+   "function": "Even small changes in the thyroid level alter the output strongly.",
+   "images": []
+  },
+  {
+   "id": "e20",
+   "from": "gonadotrophs",
+   "to": "lh",
+   "name": "Output with fast pulses",
+   "etymology": "Latin pulsus 'beat'",
+   "function": "Quick pulses favour this one of the two partners.",
+   "images": []
+  },
+  {
+   "id": "e21",
+   "from": "gonadotrophs",
+   "to": "fsh",
+   "name": "Output with slow pulses",
+   "etymology": "Latin pulsus 'beat'",
+   "function": "Slow pulses favour this one of the two partners.",
+   "images": []
+  },
+  {
+   "id": "e22",
+   "from": "growth_hormone",
+   "to": "igf1",
+   "name": "Order to the liver",
+   "etymology": "Latin ordo 'row, order'",
+   "function": "Works only with enough food; in hunger the answer fails.",
+   "images": []
+  },
+  {
+   "id": "e23",
+   "from": "igf1",
+   "to": "growth_plate",
+   "name": "Lengthening of the cartilage columns",
+   "etymology": "Latin cartilago 'gristle'",
+   "function": "Column cells divide and swell, and the bone gets longer.",
+   "images": []
+  },
+  {
+   "id": "e24",
+   "from": "igf1",
+   "to": "somatostatin_hyp",
+   "name": "Signal: enough growth",
+   "etymology": "Latin signum 'sign'",
+   "function": "Closes the loop and slows down further release.",
+   "images": []
+  },
+  {
+   "id": "e25",
+   "from": "growth_hormone",
+   "to": "lipolysis",
+   "name": "Fuel from fat",
+   "etymology": "Old French fouaille 'fuel'",
+   "function": "Saves protein and sugar during the night.",
+   "images": []
+  },
+  {
+   "id": "e26",
+   "from": "ghrelin",
+   "to": "somatotrophs",
+   "name": "Extra push from the stomach",
+   "etymology": "Latin pulsare 'to push'",
+   "function": "Second way to the building hormone besides the brain.",
+   "images": []
+  },
+  {
+   "id": "e27",
+   "from": "retinal_light_input",
+   "to": "suprachiasmatic_nucleus",
+   "name": "Morning sun sets the clock",
+   "etymology": "Old English sunne 'sun'",
+   "function": "Runs through a separate path of the optic nerve, even in many blind people.",
+   "images": []
+  },
+  {
+   "id": "e28",
+   "from": "suprachiasmatic_nucleus",
+   "to": "pinealocytes",
+   "name": "Release of the night signal",
+   "etymology": "Old English niht 'night'",
+   "function": "Goes down to the upper thoracic cord and back up through the neck; light stops it.",
+   "images": []
+  },
+  {
+   "id": "e29",
+   "from": "pinealocytes",
+   "to": "melatonin",
+   "name": "Night-time production",
+   "etymology": "Latin producere 'to bring forth'",
+   "function": "The key enzyme becomes many times more active in the dark.",
+   "images": []
+  },
+  {
+   "id": "e30",
+   "from": "melatonin",
+   "to": "sleep_wake",
+   "name": "Message: it is night",
+   "etymology": "Latin missus 'sent'",
+   "function": "Lowers body temperature a little and makes falling asleep easier.",
+   "images": []
+  },
+  {
+   "id": "e31",
+   "from": "suprachiasmatic_nucleus",
+   "to": "paraventricular_nucleus",
+   "name": "Morning wake-up order",
+   "etymology": "Old English morgen 'morning'",
+   "function": "Therefore the stress steroid peaks at about 6 to 8 o'clock.",
+   "images": []
+  },
+  {
+   "id": "e32",
+   "from": "tsh",
+   "to": "follicular_cells",
+   "name": "Drive for the iodine factory",
+   "etymology": "Old English drifan 'to drive'",
+   "function": "Raises every step of production; too much for long makes a goitre.",
+   "images": []
+  },
+  {
+   "id": "e33",
+   "from": "iodide",
+   "to": "nis",
+   "name": "Loading of the trace element",
+   "etymology": "Old English lad 'way, load'",
+   "function": "Two sodium ions help to carry one iodide ion.",
+   "images": []
+  },
+  {
+   "id": "e34",
+   "from": "nis",
+   "to": "thyroid_peroxidase",
+   "name": "Delivery to the enzyme",
+   "etymology": "Latin liberare 'to set free'",
+   "function": "Iodide passes through the cell to the edge of the store.",
+   "images": []
+  },
+  {
+   "id": "e35",
+   "from": "thyroid_peroxidase",
+   "to": "thyroglobulin",
+   "name": "Attaching iodine to the workbench",
+   "etymology": "Old French atachier 'to fasten'",
+   "function": "One or two atoms are bound to each tyrosine ring, then two rings are joined.",
+   "images": []
+  },
+  {
+   "id": "e36",
+   "from": "thyroglobulin",
+   "to": "t4",
+   "name": "Main product cut free",
+   "etymology": "Latin producere 'to bring forth'",
+   "function": "The cells take the protein back in and split it with lysosomes.",
+   "images": []
+  },
+  {
+   "id": "e37",
+   "from": "thyroglobulin",
+   "to": "t3",
+   "name": "Small direct product",
+   "etymology": "Latin directus 'straight'",
+   "function": "Only about a fifth of the daily amount comes straight from the gland.",
+   "images": []
+  },
+  {
+   "id": "e38",
+   "from": "t4",
+   "to": "deiodinases",
+   "name": "Arrival at the activating enzyme",
+   "etymology": "Latin adventus 'arrival'",
+   "function": "Takes place mainly in liver, kidney and the brain itself.",
+   "images": []
+  },
+  {
+   "id": "e39",
+   "from": "deiodinases",
+   "to": "t3",
+   "name": "One atom less, more effect",
+   "etymology": "Greek atomos 'indivisible'",
+   "function": "About 80 percent of the active form arises this way.",
+   "images": []
+  },
+  {
+   "id": "e40",
+   "from": "deiodinases",
+   "to": "reverse_t3",
+   "name": "Switch to saving mode",
+   "etymology": "Old French sauver 'to keep safe'",
+   "function": "The wrong ring loses an atom, and the effect is gone.",
+   "images": []
+  },
+  {
+   "id": "e41",
+   "from": "t3",
+   "to": "nuclear_receptors",
+   "name": "Entry into the nucleus",
+   "etymology": "Latin nucleus 'kernel'",
+   "function": "Carriers such as MCT8 bring it through the membrane.",
+   "images": []
+  },
+  {
+   "id": "e42",
+   "from": "t3",
+   "to": "basal_metabolic_rate",
+   "name": "More heat and oxygen use",
+   "etymology": "Old English haetu 'heat'",
+   "function": "Too much makes us sweat and lose weight, too little makes us feel cold.",
+   "images": []
+  },
+  {
+   "id": "e43",
+   "from": "t3",
+   "to": "thyroid_heart_effect",
+   "name": "Faster and stronger beat",
+   "etymology": "Old English faest 'firm', later 'quick'",
+   "function": "In older people an overactive gland may show only as atrial fibrillation.",
+   "images": []
+  },
+  {
+   "id": "e44",
+   "from": "t3",
+   "to": "thyroid_brain_development",
+   "name": "Ripening of nerve cells",
+   "etymology": "Old English ripe 'ripe'",
+   "function": "Needed for myelin and synapses before and after birth.",
+   "images": []
+  },
+  {
+   "id": "e45",
+   "from": "t3",
+   "to": "thyrotrophs",
+   "name": "Report: enough hormone",
+   "etymology": "Latin reportare 'to carry back'",
+   "function": "Most important loop for diagnosis: a high level pushes TSH towards zero.",
+   "images": []
+  },
+  {
+   "id": "e46",
+   "from": "t4",
+   "to": "trh",
+   "name": "Report to the top level",
+   "etymology": "Latin reportare 'to carry back'",
+   "function": "It is turned into the active form in the brain first.",
+   "images": []
+  },
+  {
+   "id": "e47",
+   "from": "blood_calcium",
+   "to": "calcium_sensing_receptor",
+   "name": "Measuring at the cell surface",
+   "etymology": "Latin mensura 'measure'",
+   "function": "Even a fall of a few percent is noticed within seconds.",
+   "images": []
+  },
+  {
+   "id": "e48",
+   "from": "c_cells",
+   "to": "calcitonin",
+   "name": "Release when calcium is high",
+   "etymology": "Latin relaxare 'to loosen'",
+   "function": "A strongly raised level points to a tumour of these cells.",
+   "images": []
+  },
+  {
+   "id": "e49",
+   "from": "calcium_sensing_receptor",
+   "to": "pth",
+   "name": "Brake on release",
+   "etymology": "Middle Dutch braeke 'flax brake'",
+   "function": "With low calcium the receptor is empty and the brake is off.",
+   "images": []
+  },
+  {
+   "id": "e50",
+   "from": "pth",
+   "to": "osteoblasts_endo",
+   "name": "Order to the builders",
+   "etymology": "Old English byldan 'to build'",
+   "function": "They answer with RANKL, which calls the dissolving cells.",
+   "images": []
+  },
+  {
+   "id": "e51",
+   "from": "osteoblasts_endo",
+   "to": "osteoclasts_endo",
+   "name": "RANKL call",
+   "etymology": "abbreviation: receptor activator of nuclear factor kappa-B ligand",
+   "function": "Makes precursors fuse into giant cells; the decoy OPG stops it.",
+   "images": []
+  },
+  {
+   "id": "e52",
+   "from": "osteoclasts_endo",
+   "to": "blood_calcium",
+   "name": "Mineral out of the store",
+   "etymology": "Medieval Latin minerale 'something mined'",
+   "function": "Acid and enzymes free calcium and phosphate.",
+   "images": []
+  },
+  {
+   "id": "e53",
+   "from": "calcitonin",
+   "to": "osteoclasts_endo",
+   "name": "Pause for the dissolving cells",
+   "etymology": "Greek pausis 'ceasing'",
+   "function": "They pull back their ruffled border within minutes.",
+   "images": []
+  },
+  {
+   "id": "e54",
+   "from": "pth",
+   "to": "renal_calcium",
+   "name": "Saving in the distal tubule",
+   "etymology": "Old French sauver 'to keep safe'",
+   "function": "Works within minutes and prevents loss with the urine.",
+   "images": []
+  },
+  {
+   "id": "e55",
+   "from": "renal_calcium",
+   "to": "blood_calcium",
+   "name": "Return from the filtrate",
+   "etymology": "Old French retorner 'to turn back'",
+   "function": "About 98 percent of the filtered amount comes back.",
+   "images": []
+  },
+  {
+   "id": "e56",
+   "from": "pth",
+   "to": "calcitriol",
+   "name": "Last activation step in the kidney",
+   "etymology": "Latin activus 'busy'",
+   "function": "Switches on the enzyme 1-alpha-hydroxylase.",
+   "images": []
+  },
+  {
+   "id": "e57",
+   "from": "cholecalciferol",
+   "to": "calcidiol",
+   "name": "First step in the liver",
+   "etymology": "Old English lifer 'liver'",
+   "function": "Hardly regulated, so its level mirrors sun and food.",
+   "images": []
+  },
+  {
+   "id": "e58",
+   "from": "calcidiol",
+   "to": "calcitriol",
+   "name": "Second step in the kidney",
+   "etymology": "Latin secundus 'following'",
+   "function": "Strictly regulated by PTH, phosphate and FGF23.",
+   "images": []
+  },
+  {
+   "id": "e59",
+   "from": "calcitriol",
+   "to": "intestinal_calcium",
+   "name": "More carriers in the gut",
+   "etymology": "Old French carier 'to transport'",
+   "function": "Raises channel and binding protein in the duodenum.",
+   "images": []
+  },
+  {
+   "id": "e60",
+   "from": "intestinal_calcium",
+   "to": "blood_calcium",
+   "name": "Supply from food",
+   "etymology": "Latin supplere 'to fill up'",
+   "function": "The only real gain; bone and kidney merely shift or save.",
+   "images": []
+  },
+  {
+   "id": "e61",
+   "from": "fgf23",
+   "to": "blood_phosphate",
+   "name": "Lowering through the urine",
+   "etymology": "Old English lah 'low'",
+   "function": "Reacts to phosphate-rich food within hours to days.",
+   "images": []
+  },
+  {
+   "id": "e62",
+   "from": "acth",
+   "to": "zona_fasciculata",
+   "name": "Order for the stress steroid",
+   "etymology": "Latin ordo 'row, order'",
+   "function": "Acts through cAMP within minutes; without it the layer shrinks.",
+   "images": []
+  },
+  {
+   "id": "e63",
+   "from": "acth",
+   "to": "zona_reticularis",
+   "name": "Order for weak androgens",
+   "etymology": "Latin ordo 'row, order'",
+   "function": "Explains hair growth when the level is very high.",
+   "images": []
+  },
+  {
+   "id": "e64",
+   "from": "cholesterol_precursor",
+   "to": "star_protein",
+   "name": "Raw material to the mitochondria",
+   "etymology": "Greek mitos 'thread' + chondros 'grain'",
+   "function": "This transport decides how fast the gland can answer.",
+   "images": []
+  },
+  {
+   "id": "e65",
+   "from": "zona_fasciculata",
+   "to": "cortisol",
+   "name": "Fresh production on demand",
+   "etymology": "Latin producere 'to bring forth'",
+   "function": "About 10 to 20 mg a day, many times more in severe stress.",
+   "images": []
+  },
+  {
+   "id": "e66",
+   "from": "zona_reticularis",
+   "to": "dhea",
+   "name": "Output of the innermost layer",
+   "etymology": "Old English ut 'out'",
+   "function": "Peaks at about 25 years and falls steadily afterwards.",
+   "images": []
+  },
+  {
+   "id": "e67",
+   "from": "zona_glomerulosa",
+   "to": "aldosterone",
+   "name": "Output of the outermost layer",
+   "etymology": "Old English ut 'out'",
+   "function": "Only a hundredth of the amount of the stress steroid.",
+   "images": []
+  },
+  {
+   "id": "e68",
+   "from": "renin",
+   "to": "angiotensinogen",
+   "name": "First cut of the pressure chain",
+   "etymology": "Latin pressura 'pressing'",
+   "function": "Starts when kidney pressure or salt is low.",
+   "images": []
+  },
+  {
+   "id": "e69",
+   "from": "angiotensinogen",
+   "to": "angiotensin_2",
+   "name": "Two cuts to the active form",
+   "etymology": "Latin activus 'busy'",
+   "function": "The second is done by ACE, mainly in the lung vessels.",
+   "images": []
+  },
+  {
+   "id": "e70",
+   "from": "angiotensin_2",
+   "to": "zona_glomerulosa",
+   "name": "Order to save salt",
+   "etymology": "Latin ordo 'row, order'",
+   "function": "A rise in blood potassium gives the same order.",
+   "images": []
+  },
+  {
+   "id": "e71",
+   "from": "anp",
+   "to": "zona_glomerulosa",
+   "name": "Counter-order: let salt go",
+   "etymology": "Latin contra 'against'",
+   "function": "Stops the outermost layer when the heart is overfilled.",
+   "images": []
+  },
+  {
+   "id": "e72",
+   "from": "hydroxylase_21",
+   "to": "cortisol",
+   "name": "Needed step of synthesis",
+   "etymology": "Greek synthesis 'putting together'",
+   "function": "If it is missing, ACTH rises and the gland grows without success.",
+   "images": []
+  },
+  {
+   "id": "e73",
+   "from": "cortisol",
+   "to": "corticotrophs",
+   "name": "Report: enough stress steroid",
+   "etymology": "Latin reportare 'to carry back'",
+   "function": "Tablets do the same, so a long treatment must never be stopped suddenly.",
+   "images": []
+  },
+  {
+   "id": "e74",
+   "from": "cortisol",
+   "to": "crh",
+   "name": "Report to the brain",
+   "etymology": "Latin reportare 'to carry back'",
+   "function": "Closes the long loop at the highest level.",
+   "images": []
+  },
+  {
+   "id": "e75",
+   "from": "cortisol",
+   "to": "hsd11b2",
+   "name": "Protection of the salt receptor",
+   "etymology": "Latin protegere 'to cover'",
+   "function": "Changed there into inactive cortisone.",
+   "images": []
+  },
+  {
+   "id": "e76",
+   "from": "cortisol",
+   "to": "pnmt",
+   "name": "Help for the core",
+   "etymology": "Old English helpan 'to help'",
+   "function": "Reaches it with the blood that flows from the outside inwards.",
+   "images": []
+  },
+  {
+   "id": "e77",
+   "from": "cortisol",
+   "to": "gluconeogenesis",
+   "name": "Building sugar from protein",
+   "etymology": "Old English byldan 'to build'",
+   "function": "Long excess therefore causes thin muscles and high sugar.",
+   "images": []
+  },
+  {
+   "id": "e78",
+   "from": "preganglionic_fibres",
+   "to": "chromaffin_cells",
+   "name": "Nerve command to the core",
+   "etymology": "Latin commendare 'to entrust'",
+   "function": "Acetylcholine opens channels and calcium flows in.",
+   "images": []
+  },
+  {
+   "id": "e79",
+   "from": "chromaffin_cells",
+   "to": "adrenaline",
+   "name": "Emptying of the granules",
+   "etymology": "Latin granulum 'small grain'",
+   "function": "Raises the blood level up to a hundredfold within seconds.",
+   "images": []
+  },
+  {
+   "id": "e80",
+   "from": "adrenaline",
+   "to": "glycogenolysis",
+   "name": "Quick sugar for flight",
+   "etymology": "Old English fleon 'to flee'",
+   "function": "Acts in liver and muscle through cAMP.",
+   "images": []
+  },
+  {
+   "id": "e81",
+   "from": "adrenaline",
+   "to": "lipolysis",
+   "name": "Fat as fuel for effort",
+   "etymology": "Old French fouaille 'fuel'",
+   "function": "Beta receptors switch on the splitting enzyme.",
+   "images": []
+  },
+  {
+   "id": "e82",
+   "from": "adrenaline",
+   "to": "metanephrines",
+   "name": "Breakdown by COMT",
+   "etymology": "abbreviation: catechol-O-methyltransferase",
+   "function": "Happens partly inside the tumour cells, so the values are always raised there.",
+   "images": []
+  },
+  {
+   "id": "e83",
+   "from": "acute_stress",
+   "to": "preganglionic_fibres",
+   "name": "Quick order through the spinal cord",
+   "etymology": "Latin ordo 'row, order'",
+   "function": "Comes from hypothalamus and brainstem without delay.",
+   "images": []
+  },
+  {
+   "id": "e84",
+   "from": "glucose_level",
+   "to": "glut2",
+   "name": "Sugar streams into the sensor cell",
+   "etymology": "Old English stream 'flowing water'",
+   "function": "The more sugar in the blood, the more enters.",
+   "images": []
+  },
+  {
+   "id": "e85",
+   "from": "glut2",
+   "to": "glucokinase",
+   "name": "Handing over to the sensor",
+   "etymology": "Old English hand 'hand'",
+   "function": "The enzyme works faster only above about 5 mmol/l.",
+   "images": []
+  },
+  {
+   "id": "e86",
+   "from": "glucokinase",
+   "to": "katp_channel",
+   "name": "More ATP closes the gate",
+   "etymology": "Old English geat 'gate'",
+   "function": "Potassium stays inside, the membrane fires and calcium flows in.",
+   "images": []
+  },
+  {
+   "id": "e87",
+   "from": "katp_channel",
+   "to": "insulin",
+   "name": "Calcium wave and release",
+   "etymology": "Latin calx 'lime'",
+   "function": "First stored vesicles empty in minutes, then new ones follow.",
+   "images": []
+  },
+  {
+   "id": "e88",
+   "from": "proinsulin",
+   "to": "c_peptide",
+   "name": "Cutting out the middle piece",
+   "etymology": "Middle English cutten 'to cut'",
+   "function": "Takes place in the vesicles; injected hormone lacks this piece.",
+   "images": []
+  },
+  {
+   "id": "e89",
+   "from": "glp1",
+   "to": "beta_cells",
+   "name": "Advance notice from the gut",
+   "etymology": "Old French avancier 'to move forward'",
+   "function": "Sugar by mouth therefore releases more hormone than sugar into a vein.",
+   "images": []
+  },
+  {
+   "id": "e90",
+   "from": "gip",
+   "to": "beta_cells",
+   "name": "Second notice from the gut",
+   "etymology": "Latin secundus 'following'",
+   "function": "In type 2 diabetes this answer is largely lost.",
+   "images": []
+  },
+  {
+   "id": "e91",
+   "from": "insulin",
+   "to": "glut4",
+   "name": "Carriers move to the surface",
+   "etymology": "Latin movere 'to move'",
+   "function": "PI3 kinase and Akt let vesicles fuse with the membrane.",
+   "images": []
+  },
+  {
+   "id": "e92",
+   "from": "glut4",
+   "to": "muscle_uptake",
+   "name": "Opening the largest store",
+   "etymology": "Old English open 'open'",
+   "function": "Muscle work does the same without the hormone.",
+   "images": []
+  },
+  {
+   "id": "e93",
+   "from": "insulin",
+   "to": "liver_glucose",
+   "name": "Order to store",
+   "etymology": "Latin ordo 'row, order'",
+   "function": "Builds glycogen and stops the making of new sugar.",
+   "images": []
+  },
+  {
+   "id": "e94",
+   "from": "insulin",
+   "to": "fat_storage",
+   "name": "Order to keep the fat",
+   "etymology": "Latin ordo 'row, order'",
+   "function": "Even low levels are enough to stop splitting.",
+   "images": []
+  },
+  {
+   "id": "e95",
+   "from": "insulin",
+   "to": "alpha_cells",
+   "name": "Silencing the neighbour",
+   "etymology": "Latin silere 'to be silent'",
+   "function": "If it is missing, the opponent rises although sugar is high.",
+   "images": []
+  },
+  {
+   "id": "e96",
+   "from": "alpha_cells",
+   "to": "glucagon",
+   "name": "Release when sugar is low",
+   "etymology": "Latin relaxare 'to loosen'",
+   "function": "Protein-rich food and exercise also trigger it.",
+   "images": []
+  },
+  {
+   "id": "e97",
+   "from": "glucagon",
+   "to": "glycogenolysis",
+   "name": "Opening the liver store",
+   "etymology": "Old English lifer 'liver'",
+   "function": "Acts through cAMP within minutes.",
+   "images": []
+  },
+  {
+   "id": "e98",
+   "from": "glucagon",
+   "to": "ketogenesis",
+   "name": "Substitute fuel for the brain",
+   "etymology": "Latin substituere 'to put in place of'",
+   "function": "Runs only when insulin is low at the same time.",
+   "images": []
+  },
+  {
+   "id": "e99",
+   "from": "glycogenolysis",
+   "to": "glucose_level",
+   "name": "Quick supply",
+   "etymology": "Latin supplere 'to fill up'",
+   "function": "Covers the need between meals and during the night.",
+   "images": []
+  },
+  {
+   "id": "e100",
+   "from": "gluconeogenesis",
+   "to": "glucose_level",
+   "name": "Slow, lasting supply",
+   "etymology": "Latin supplere 'to fill up'",
+   "function": "Carries the main load after about a day without food.",
+   "images": []
+  },
+  {
+   "id": "e101",
+   "from": "delta_cells",
+   "to": "islet_somatostatin",
+   "name": "Release of the local brake",
+   "etymology": "Latin locus 'place'",
+   "function": "Acts on neighbours through the tissue fluid.",
+   "images": []
+  },
+  {
+   "id": "e102",
+   "from": "islet_somatostatin",
+   "to": "alpha_cells",
+   "name": "Calming the neighbours",
+   "etymology": "Greek kauma 'heat' (rest in the midday heat)",
+   "function": "Prevents both opponents from overshooting.",
+   "images": []
+  },
+  {
+   "id": "e103",
+   "from": "leptin",
+   "to": "arcuate_nucleus",
+   "name": "Report: the stores are full",
+   "etymology": "Latin reportare 'to carry back'",
+   "function": "If it is missing from birth, children eat without limit.",
+   "images": []
+  },
+  {
+   "id": "e104",
+   "from": "ghrelin",
+   "to": "arcuate_nucleus",
+   "name": "Report: the stomach is empty",
+   "etymology": "Latin reportare 'to carry back'",
+   "function": "Rises before meals and falls afterwards; lack of sleep raises it.",
+   "images": []
+  },
+  {
+   "id": "e105",
+   "from": "arcuate_nucleus",
+   "to": "appetite_control",
+   "name": "Balance of hunger and fullness",
+   "etymology": "Latin bilanx 'having two pans'",
+   "function": "Two groups of cells work against each other here.",
+   "images": []
+  },
+  {
+   "id": "e106",
+   "from": "lh",
+   "to": "theca_cells",
+   "name": "Order for the raw steroid",
+   "etymology": "Latin crudus 'raw'",
+   "function": "The cells form androgens but cannot finish them.",
+   "images": []
+  },
+  {
+   "id": "e107",
+   "from": "theca_cells",
+   "to": "granulosa_cells",
+   "name": "Handing the androgen inwards",
+   "etymology": "Greek andros 'of a man'",
+   "function": "Two cells share the work.",
+   "images": []
+  },
+  {
+   "id": "e108",
+   "from": "fsh",
+   "to": "granulosa_cells",
+   "name": "Order to grow and convert",
+   "etymology": "Latin convertere 'to turn round'",
+   "function": "Only the follicle with the most receptors survives the later fall.",
+   "images": []
+  },
+  {
+   "id": "e109",
+   "from": "aromatase",
+   "to": "oestradiol",
+   "name": "From male to female steroid",
+   "etymology": "Greek stereos 'solid'",
+   "function": "One ring of the molecule is changed.",
+   "images": []
+  },
+  {
+   "id": "e110",
+   "from": "granulosa_cells",
+   "to": "oestradiol",
+   "name": "Output of the ripe follicle",
+   "etymology": "Old English ut 'out'",
+   "function": "More than 200 pg/ml for two days turn the brake into a push.",
+   "images": []
+  },
+  {
+   "id": "e111",
+   "from": "oestradiol",
+   "to": "lh_surge",
+   "name": "From brake to push",
+   "etymology": "Latin pulsare 'to push'",
+   "function": "Rare case in which the result strengthens its cause.",
+   "images": []
+  },
+  {
+   "id": "e112",
+   "from": "lh_surge",
+   "to": "ovulation",
+   "name": "Bursting of the follicle",
+   "etymology": "Old English berstan 'to break'",
+   "function": "Enzymes and prostaglandins weaken the wall.",
+   "images": []
+  },
+  {
+   "id": "e113",
+   "from": "ovulation",
+   "to": "corpus_luteum",
+   "name": "Remodelling of the empty follicle",
+   "etymology": "Latin modulus 'small measure'",
+   "function": "Its cells fill with fat and yellow dye.",
+   "images": []
+  },
+  {
+   "id": "e114",
+   "from": "corpus_luteum",
+   "to": "progesterone",
+   "name": "Output of the second half",
+   "etymology": "Old English ut 'out'",
+   "function": "Highest about a week after the egg has left.",
+   "images": []
+  },
+  {
+   "id": "e115",
+   "from": "progesterone",
+   "to": "endometrium_endo",
+   "name": "Ripening of the lining",
+   "etymology": "Old English ripe 'ripe'",
+   "function": "Glands release sugar and the vessels coil.",
+   "images": []
+  },
+  {
+   "id": "e116",
+   "from": "oestradiol",
+   "to": "endometrium_endo",
+   "name": "Regrowth of the lining",
+   "etymology": "Old English growan 'to grow'",
+   "function": "Also makes the receptors for the hormone of the second half.",
+   "images": []
+  },
+  {
+   "id": "e117",
+   "from": "endometrium_endo",
+   "to": "menstruation",
+   "name": "Shedding after hormone loss",
+   "etymology": "Old English sceadan 'to separate'",
+   "function": "Vessels cramp, and the upper layer dies and comes off.",
+   "images": []
+  },
+  {
+   "id": "e118",
+   "from": "oestradiol",
+   "to": "growth_plate",
+   "name": "Fusing of the cartilage zone",
+   "etymology": "Latin fundere 'to melt'",
+   "function": "Applies to boys too, who make it from testosterone.",
+   "images": []
+  },
+  {
+   "id": "e119",
+   "from": "lh",
+   "to": "leydig_cells",
+   "name": "Order for the male steroid",
+   "etymology": "Latin ordo 'row, order'",
+   "function": "About 5 to 7 mg are formed a day, most in the morning.",
+   "images": []
+  },
+  {
+   "id": "e120",
+   "from": "leydig_cells",
+   "to": "testosterone",
+   "name": "Output between the tubules",
+   "etymology": "Old English ut 'out'",
+   "function": "The local level is far higher than in the blood.",
+   "images": []
+  },
+  {
+   "id": "e121",
+   "from": "testosterone",
+   "to": "spermatogenesis_endo",
+   "name": "Local support of the germ cells",
+   "etymology": "Latin germen 'sprout'",
+   "function": "Hormone taken from outside lowers LH and thus makes infertile.",
+   "images": []
+  },
+  {
+   "id": "e122",
+   "from": "testosterone",
+   "to": "reductase_5a",
+   "name": "Way to the stronger form",
+   "etymology": "Old English strang 'strong'",
+   "function": "Happens in skin, hair roots and prostate.",
+   "images": []
+  },
+  {
+   "id": "e123",
+   "from": "reductase_5a",
+   "to": "dihydrotestosterone",
+   "name": "Making of the stronger form",
+   "etymology": "Old English macian 'to make'",
+   "function": "Binds its receptor more firmly and for longer.",
+   "images": []
+  },
+  {
+   "id": "e124",
+   "from": "testosterone",
+   "to": "aromatase",
+   "name": "Way to oestrogen in men",
+   "etymology": "Greek oistros 'frenzy'",
+   "function": "Important for male bone; much belly fat increases it.",
+   "images": []
+  },
+  {
+   "id": "e125",
+   "from": "testosterone",
+   "to": "gnrh",
+   "name": "Report from the testis",
+   "etymology": "Latin reportare 'to carry back'",
+   "function": "Lowers the pulse rate at the highest level.",
+   "images": []
+  },
+  {
+   "id": "e126",
+   "from": "fsh",
+   "to": "sertoli_cells",
+   "name": "Order to nurse the sperm",
+   "etymology": "Latin nutrire 'to nourish'",
+   "function": "Sets the number of these cells in childhood.",
+   "images": []
+  },
+  {
+   "id": "e127",
+   "from": "sertoli_cells",
+   "to": "inhibin",
+   "name": "Counting signal",
+   "etymology": "Latin computare 'to reckon'",
+   "function": "Mirrors how well sperm formation is running.",
+   "images": []
+  },
+  {
+   "id": "e128",
+   "from": "inhibin",
+   "to": "gonadotrophs",
+   "name": "Selective brake",
+   "etymology": "Latin seligere 'to choose'",
+   "function": "Slows down only one of the two partners.",
+   "images": []
+  },
+  {
+   "id": "e129",
+   "from": "placenta_endo",
+   "to": "hcg",
+   "name": "First message of the embryo",
+   "etymology": "Greek embryon 'that which grows within'",
+   "function": "Doubles about every two days in the first weeks.",
+   "images": []
+  },
+  {
+   "id": "e130",
+   "from": "hcg",
+   "to": "corpus_luteum",
+   "name": "Rescue of the yellow body",
+   "etymology": "Old French rescourre 'to set free'",
+   "function": "It imitates LH, so no period follows.",
+   "images": []
+  },
+  {
+   "id": "e131",
+   "from": "placenta_endo",
+   "to": "placental_steroids",
+   "name": "Taking over from the ovary",
+   "etymology": "Old Norse taka 'to take'",
+   "function": "From then on the pregnancy no longer needs the ovaries.",
+   "images": []
+  },
+  {
+   "id": "e132",
+   "from": "placental_lactogen",
+   "to": "insulin_resistance",
+   "name": "More sugar for the child",
+   "etymology": "Old English cild 'child'",
+   "function": "If the beta cells cannot follow, gestational diabetes develops.",
+   "images": []
+  },
+  {
+   "id": "e133",
+   "from": "placental_steroids",
+   "to": "milk_making",
+   "name": "Holding back until birth",
+   "etymology": "Old English healdan 'to hold'",
+   "function": "Only their fall after birth lets milk flow.",
+   "images": []
+  },
+  {
+   "id": "e134",
+   "from": "cervix_stretch",
+   "to": "paraventricular_nucleus",
+   "name": "Pressure report in labour",
+   "etymology": "Latin pressura 'pressing'",
+   "function": "Goes up through the spinal cord with every contraction.",
+   "images": []
+  },
+  {
+   "id": "e135",
+   "from": "suckling_stimulus",
+   "to": "paraventricular_nucleus",
+   "name": "Touch report from the breast",
+   "etymology": "Old French touchier 'to touch'",
+   "function": "The crying of the child can be enough.",
+   "images": []
+  },
+  {
+   "id": "e136",
+   "from": "posterior_pituitary",
+   "to": "uterine_muscle",
+   "name": "Bursts of the labour hormone",
+   "etymology": "Latin labor 'toil'",
+   "function": "Every contraction presses the head down and calls for the next burst.",
+   "images": []
+  },
+  {
+   "id": "e137",
+   "from": "posterior_pituitary",
+   "to": "milk_ejection",
+   "name": "Bursts for letting milk down",
+   "etymology": "Old English meolc 'milk'",
+   "function": "Reaches the breast through the blood within a minute.",
+   "images": []
+  },
+  {
+   "id": "e138",
+   "from": "prolactin",
+   "to": "milk_making",
+   "name": "Order for new milk",
+   "etymology": "Old English niwe 'new'",
+   "function": "The emptier the breast, the more is made.",
+   "images": []
+  },
+  {
+   "id": "e139",
+   "from": "prolactin",
+   "to": "kisspeptin_neurons",
+   "name": "Fertility pause",
+   "etymology": "Greek pausis 'ceasing'",
+   "function": "Full breastfeeding delays the next ovulation, but not reliably.",
+   "images": []
+  },
+  {
+   "id": "e140",
+   "from": "graves_disease",
+   "to": "hyperthyroidism",
+   "name": "Antibody in the role of TSH",
+   "etymology": "Greek anti 'against' + Old English bodig 'body'",
+   "function": "The gland no longer listens to the pituitary.",
+   "images": []
+  },
+  {
+   "id": "e141",
+   "from": "hashimoto",
+   "to": "hypothyroidism",
+   "name": "Slow loss of gland tissue",
+   "etymology": "Old English los 'loss'",
+   "function": "One tablet of thyroxine a day replaces the hormone.",
+   "images": []
+  },
+  {
+   "id": "e142",
+   "from": "hypoparathyroidism",
+   "to": "tetany",
+   "name": "Over-excitable nerves",
+   "etymology": "Latin excitare 'to call forth'",
+   "function": "With little calcium, sodium channels open too easily.",
+   "images": []
+  },
+  {
+   "id": "e143",
+   "from": "addison_disease",
+   "to": "adrenal_crisis",
+   "name": "Collapse under strain",
+   "etymology": "Latin collabi 'to fall together'",
+   "function": "Fever, vomiting or surgery raise the need; patients carry an emergency card.",
+   "images": []
+  },
+  {
+   "id": "e144",
+   "from": "insulin_resistance",
+   "to": "type_2_diabetes",
+   "name": "Exhaustion of the beta cells",
+   "etymology": "Latin exhaurire 'to draw out'",
+   "function": "Can be held up for years by exercise and weight loss.",
+   "images": []
+  },
+  {
+   "id": "e145",
+   "from": "type_1_diabetes",
+   "to": "ketoacidosis",
+   "name": "Unbraked fat splitting",
+   "etymology": "Middle Dutch braeke 'flax brake'",
+   "function": "Often the first sign of the disease in children.",
+   "images": []
+  },
+  {
+   "id": "e146",
+   "from": "type_2_diabetes",
+   "to": "diabetic_complications",
+   "name": "Harm to small and large vessels",
+   "etymology": "Latin vas 'vessel'",
+   "function": "Good values for sugar, pressure and fats prevent much of it.",
+   "images": []
+  },
+  {
+   "id": "e147",
+   "from": "hypoglycaemia",
+   "to": "counterregulation",
+   "name": "Emergency call",
+   "etymology": "Latin emergere 'to come up'",
+   "function": "After many episodes the warning signs become weaker.",
+   "images": []
+  },
+  {
+   "id": "e148",
+   "from": "acromegaly",
+   "to": "visual_field_loss",
+   "name": "Pressure on the optic crossing",
+   "etymology": "Latin pressura 'pressing'",
+   "function": "Applies to every large tumour in this place.",
+   "images": []
+  }
+ ]
+}

@@ -106,3 +106,7 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - **„Reset progress“ behält die Studienliste**, denn die Rückfrage nennt nur Karten und Quiz.
 - **Quizfragen verdecken den Namen im Funktionstext** (`maskPhrase`), auch Zweitnamen.
 - **Datensatz Harnwege:** Die Regelkreise (ADH, Renin-Angiotensin-Aldosteron, Macula densa) sind als Verbindungen angelegt, damit „Order the path“ sie abfragt.
+
+## 2026-12-23 · Datensatz Hormone
+- **Rückkopplungen sind eigene Verbindungen** (z. B. Cortisol → CRH), damit jede Achse als Kreis sichtbar ist. Ihre Namen nennen die Wirkung („Report: enough stress steroid“), nicht das Ziel.
+- **Hormone stehen bei ihrer Drüse**, auch wenn Niere, Herz und Verdauung sie im eigenen Datensatz schon haben; jeder Datensatz soll allein lernbar sein.
