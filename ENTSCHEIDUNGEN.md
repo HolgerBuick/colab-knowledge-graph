@@ -114,3 +114,10 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 ## 2026-12-23 · Datensatz Immunsystem
 - **Lymphgefäße gehören hierher**, nicht zum Kreislauf, weil Lymphknoten und wandernde Abwehrzellen ohne sie nicht verständlich sind.
 - **Hemmende Wirkungen sind auch Verbindungen** (z. B. PD-1 → Killerzelle); der Name sagt, dass gebremst wird („Brake in the tissue“).
+
+## 2026-12-23 · Karte, gemeinsame Lernrunde, Test und Datensatz Fortpflanzung
+- **Karte in Ebenen statt frei schwebendem Netz:** oben, was vorher kommt, unten, was folgt. Auf dem Handy bleibt das lesbar, passt in die Breite und braucht keine Fremdbibliothek. Vorgabe zwei Schritte, volle Ebenen werden mit „＋ more“ gekürzt.
+- **„Learn all together“ nimmt neue Karten nur aus begonnenen Datensätzen** (oder dem geöffneten). Sonst kämen bei elf Datensätzen jeden Tag Karten aus allen Gebieten durcheinander. Das gemeinsame Tageslimit gilt weiter.
+- **Der Test ändert den Kartenplan nicht**, sondern zeigt nur Lücken; Fehler lassen sich in die Studienliste übernehmen. Antworten erscheinen erst am Ende.
+- **„Also in other datasets“ vergleicht nur Namen und Zweitnamen**, bis es globale IDs gibt (Phase 3).
+- **Datensatz Fortpflanzung enthält Schwangerschaft, Entwicklung und Geburt**, weil Hormone, Plazenta und Kreislauf vor der Geburt nur zusammen verständlich sind.

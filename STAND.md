@@ -18,12 +18,13 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-23: Zweite Code-Durchsicht mit Korrekturen (`test_session.py`): „Next“ nach falsch getippter Antwort, Namen ähnlicher Strukturen gelten nicht mehr als Tippfehler, Lernrunde geht nach dem Nachschlagen weiter, neue Karten vom Überblick zum Detail, ungespeicherter Text im Bearbeiten-Formular bleibt, Zurücksetzen behält die Studienliste. Neuer Datensatz **Human Urinary System** (335/125), Test `test_urinary.py`. Aus Fachwissen, auf dem Handy ungeprüft.
 - 2026-12-23: Neuer Datensatz **Human Endocrine System** (309/148), Test `test_endocrine.py`. Aus Fachwissen, nicht gegen ein Lehrbuch geprüft.
 - 2026-12-23: Neuer Datensatz **Human Immune System** (299/145), Test `test_immune.py`. Aus Fachwissen, nicht gegen ein Lehrbuch geprüft.
+- 2026-12-23: App: **Karte** der Verbindungen um eine Struktur (🗺 Map), **„Learn all together“** (eine Lernrunde über alle Datensätze), **Test** mit 10/20/40 Fragen und Auswertung nach Themen, „Also in other datasets“, Fortschritt nach Themen (`test_map_mix.py`). Neuer Datensatz **Human Reproductive System** (426/206), Test `test_reproductive.py`. Aus Fachwissen, auf dem Handy ungeprüft.
 
 ## Offen / nächste Schritte
 
 1. Holger lernt mit den Datensätzen und meldet Fehler; Bilder (Wellcome, Commons) und die neuen Spiele auf dem Handy bestätigen.
 2. Auf dem Handy prüfen: „Back up everything“ und „Share backup“ (wohin speichert Android?), Wiederherstellen auf einem zweiten Gerät, Aussprache 🔊, Schnellrunde, Textgröße.
-3. Fachliche Prüfung der zehn Datensätze gegen ein Lehrbuch (auch das Durchlesen vom 2026-12-23 war nur aus Fachwissen). Auf dem Handy: Today → „Show“ → „Update all“, damit die neuen Texte ankommen; prüfen, ob das klappt.
+3. Fachliche Prüfung der elf Datensätze gegen ein Lehrbuch (auch das Durchlesen vom 2026-12-23 war nur aus Fachwissen). Auf dem Handy: Today → „Show“ → „Update all“, damit die neuen Texte ankommen; prüfen, ob das klappt.
 4. Automatische Sicherung auf einer echten SD-Karte prüfen (☰ → Storage and images). Zweitnamen bei Bedarf in `datasets/<name>/synonyms.txt` ergänzen.
-5. Phase 3: Mehrdatei-Themen mit globalen IDs, `type` an Kanten. Weitere Themen: Fortpflanzung, Haut und Sinne als eigene Quellordner (Muster: `datasets/skeletal/`, Test `test_skeletal.py`).
+5. Phase 3: Mehrdatei-Themen mit globalen IDs, `type` an Kanten. Weitere Themen: Haut und Sinne als eigene Quellordner (Muster: `datasets/skeletal/`, Test `test_skeletal.py`).
 6. Android-APK nur falls der Browser-Speicher nicht reicht.

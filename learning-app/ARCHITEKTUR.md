@@ -33,3 +33,8 @@ Auszug aus der früheren CLAUDE.md (Abschnitt 3). Kurzfassung steht in `CLAUDE.m
   - **Fortschritt:** Vorschau „Coming up (next 7 days)“ (nur mit fälligen Karten) und „Forgotten most often“ (`lapses`, Top 10) mit Knopf `data-act="hardlist"` → Studienliste. Speicherplatz in „Storage & SD card“: `storageLine()` (`navigator.storage.estimate`, `persisted`), `fmtMB` mit GB.
   - **Schnellrunde (Practice):** `SPEED_MS` (60 s, Tests kürzen), `spdTimer`, `speedQ`, `newSpeed`, `speedTick`; Bestwert in `P().speed`; ändert den Kartenplan nicht. Test: `test_review.py`.
 - **App teilen (2026-12-19):** ☰ `data-m="shareapp"` → `openShareApp()` (Dialog `#dShareApp`, `dlg.share`), `shareApp()` (`navigator.share` mit Titel, `SHARE_TXT`, Link), Kopieren über `copyText`; Adresse `appUrl()` (eigene http(s)-Adresse, sonst `APP_URL`). Test: Abschnitt „share“ in `test_review.py`.
+
+- **Karte (2026-12-23):** `showMap(id,edge)`, `drawMap`, `mapLayers` (Ebenen −n…+n), `mapSteps` (localStorage `wg_map`), Ansicht `k:'m'`; Klicks über `data-map`, `data-mapedge`, `data-mapmore`. Test: `test_map_mix.py`.
+- **Lernrunde über alle Datensätze:** `showMix`, `startMix`, `mixPlan`, `withDeck(title,fn)` (kurz in einen anderen Datensatz schauen, danach alles zurück). Karten tragen `c.t` (Datensatz), Schlüssel `ckey(c)`; `ls.mix` ist gesetzt; `drawLearn` öffnet mit `switchTo` den Datensatz der aktuellen Karte. `learnTab()` führt eine laufende Runde fort.
+- **Test (Practice):** `newTest(n)`, `testHtml`, `endTest`, `topicOf(id)` (Hauptthema); Ergebnisse in `P().tests` (höchstens 20). Fortschritt nach Themen: `topicProgress`.
+- **Gleiche Struktur anderswo:** `alsoIn(n)`, `alsoHtml(n)`.
