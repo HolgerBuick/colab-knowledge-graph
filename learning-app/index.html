@@ -78,6 +78,12 @@ button.tag{border:0;cursor:pointer;font:inherit;font-size:12px;padding:2px 10px;
 .fg.bad img{display:none}.fg.bad .ib{display:block}
 .xd{position:absolute;top:6px;right:6px;z-index:1;width:32px;height:32px;min-height:0;padding:0;border-radius:50%;line-height:1;background:var(--card);color:var(--dng);box-shadow:0 1px 4px #0005}
 #toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1f2937ee;color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;z-index:1000;display:none;max-width:90vw;text-align:center}
+.mapc{position:relative;margin-top:8px}.mapc svg{position:absolute;inset:0;overflow:visible}
+.mb{position:absolute;padding:3px 6px;min-height:0;font-size:12.5px;font-size:calc(12.5px * var(--fz,1));line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 1px 3px #0002}.mb span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.mb.mid{background:var(--ac);border-color:var(--ac);color:var(--acx);font-weight:600}.mb.more{border-style:dashed;color:var(--mut)}
+.ml{fill:none;stroke:var(--mut);stroke-width:1.3;opacity:.55}.ml.own{stroke:var(--ac);stroke-width:2;opacity:.9}.ml.on{stroke:var(--badb);stroke-width:3.5;opacity:1}.ml.back{stroke-dasharray:5 4}
+.mh1{fill:none;stroke:transparent;stroke-width:22;cursor:pointer;pointer-events:stroke}.mk0{fill:var(--mut)}.mk1{fill:var(--ac)}
+.tpr{margin:8px 0}.tpr>div:first-child{display:flex;justify-content:space-between;gap:10px}.tpr .bar{margin:2px 0}.tpr .bar .st{background:#9db4ff}
 #sv{padding:2px 8px;min-height:36px;font-size:13px}
 #sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
 .sgb{display:block;width:100%;padding:0;text-align:left;overflow:hidden;border-radius:12px;min-height:0}
@@ -180,7 +186,7 @@ dialog label{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 <dialog id="dMenu"><h3>Menu</h3><div class="menu">
   <div class="mh">Learn</div><div class="mg">
     <button data-m="study">★ My study list</button><button data-m="prog">📈 Progress</button>
-    <button data-m="cards">🃏 Flashcards</button><button data-m="quiz">🎲 Quiz</button><button data-m="practice" class="full">🎮 Practice games (pairs, path, speed round)</button>
+    <button data-m="cards">🃏 Flashcards</button><button data-m="quiz">🎲 Quiz</button><button data-m="practice" class="full">🎮 Practice: test, pairs, path, speed round</button>
     <button data-m="srs" class="full">⚙ Study settings (daily limits, steps)</button></div>
   <div class="mh">Datasets</div><div class="mg">
     <button data-m="lib">📚 Library</button><button data-m="cat">🌐 Catalog</button>
@@ -535,18 +541,104 @@ function showNode(id){
   const sub=ks.length?`<details class="dsec" open><summary>Consists of (${ks.length})</summary><div class="chips">${ks.map(k=>link(k,N[k].name)).join('')}</div></details>`:'';
   $('#detail').innerHTML=`${hrow(n.name)}${n.parent&&N[n.parent]?`<span class="hint">Part of</span> ${plink(n.parent)}`:'<span class="tag">Top-level structure</span>'}
 ${synOf(n).length?`<div class="hint" style="margin-top:4px">Also called: ${esc(synOf(n).join(', '))}</div>`:''}
-<div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Learn this</button><button data-act="study-toggle">${studySet().has(id)?'★ In study list · remove':'☆ Add to study list'}</button>${(kids[id]||[]).length?`<button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'− Remove with substructures':'＋ Add with substructures ('+(branchIds(id).length-1)+')'}</button>`:''}</div>
+<div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Learn this</button><button data-act="study-toggle">${studySet().has(id)?'★ In study list · remove':'☆ Add to study list'}</button>${(kids[id]||[]).length?`<button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'− Remove with substructures':'＋ Add with substructures ('+(branchIds(id).length-1)+')'}</button>`:''}${cons.length||branchIds(id).some(i=>i!==id&&data.edges.some(e=>e.from===i||e.to===i))?`<button data-map="${esc(id)}">🗺 Map</button>`:''}</div>
 <div class="sec"><b>Function &amp; description</b>${n.function?esc(n.function):'<span class="hint">Nothing written yet.</span>'}</div>
 ${n.note?`<div class="sec note"><b>My note</b>${esc(n.note)}</div>`:''}
 ${n.etymology?`<div class="sec"><b>Etymology</b>${esc(n.etymology)}</div>`:''}
 ${gallery(n)}
 ${sub}
 <details class="dsec" open><summary>Connections &amp; pathways (${cons.length})</summary>${cons.length?connRows(cons.filter(e=>e.from===id),'out','Leads to')+connRows(cons.filter(e=>e.to===id&&e.from!==id),'in','Comes from'):'<span class="hint">—</span>'}<div class="hint" style="margin-top:6px">${cons.length?'Tap a name to go there. ⓘ shows the connection itself.':''}</div></details>
+${alsoHtml(n)}
 <details class="dsec ed"><summary>Edit</summary><div class="row" style="margin-top:0"><button data-act="edit-n">✎ Edit</button><button data-act="add-sub">＋ Substructure</button><button data-act="add-edge">＋ Connection</button></div></details>
 ${qboxHtml()}`;
   nextQ();goTab('d');$('#pDetail').scrollTop=0;hydrateImgs();
   lastDetail={k:'n',id};pushView(lastDetail);
 }
+/* ---------- Map: the pathways around one structure, drawn from top (what comes before) to bottom (what follows) ---------- */
+let mapId=null,mapE='',mapAll=new Set(),mapSteps=2;try{mapSteps=Math.min(3,Math.max(1,+localStorage.getItem('wg_map')||2))}catch(e){}
+function mapLayers(id,steps){
+  const lv=new Map([[id,0]]);let dn=[id],up=[id];
+  for(let d=1;d<=steps;d++){
+    const nd=[],nu=[];
+    dn.forEach(i=>data.edges.forEach(e=>{if(e.from===i&&N[e.to]&&!lv.has(e.to)){lv.set(e.to,d);nd.push(e.to)}}));
+    up.forEach(i=>data.edges.forEach(e=>{if(e.to===i&&N[e.from]&&!lv.has(e.from)){lv.set(e.from,-d);nu.push(e.from)}}));
+    dn=nd;up=nu;
+  }
+  const out=[];for(let d=-steps;d<=steps;d++){const ids=[...lv].filter(x=>x[1]===d).map(x=>x[0]);if(ids.length)out.push({d,ids})}
+  return out;
+}
+function showMap(id,edge){
+  if(!N[id])return;
+  if(id!==mapId)mapAll=new Set();
+  mapId=id;mapE=edge||'';selId=id;selE=null;ed=null;
+  $('#crumbs').innerHTML='Map: '+esc(N[id].name);
+  $('#detail').innerHTML=`<h2>🗺 Map</h2><div class="qh"><button data-go="${esc(id)}">📖 Details</button><select id="mapst" aria-label="Steps shown">${[1,2,3].map(k=>`<option value="${k}"${k===mapSteps?' selected':''}>${k} step${k>1?'s':''} each way</option>`).join('')}</select></div><div id="mapbox"></div>`;
+  goTab('d');drawMap();
+  lastDetail={k:'m',id};pushView(lastDetail);
+}
+function drawMap(keep){
+  const box=$('#mapbox');if(!box||!N[mapId])return;
+  const pane=$('#pDetail'),L=mapLayers(mapId,mapSteps),W=Math.max(260,box.clientWidth),cols=Math.max(2,Math.min(6,Math.floor(W/112))),gap=8,bw=Math.floor((W-gap*(cols-1))/cols),bh=Math.round(58*(+fz||1)),cap=cols*2;
+  if(L.length<2){
+    /* nothing attached to the structure itself: offer the parts inside it that have connections */
+    const cn={};data.edges.forEach(e=>{cn[e.from]=(cn[e.from]|0)+1;cn[e.to]=(cn[e.to]|0)+1});
+    const parts=branchIds(mapId).filter(i=>i!==mapId&&cn[i]).sort((a,b)=>cn[b]-cn[a]).slice(0,24);
+    box.innerHTML='<p class="hint">'+esc(N[mapId].name)+' has no connections of its own.'+(parts.length?' These parts of it do; tap one to see its map:':'')+'</p><div class="chips">'+parts.map(i=>`<span class="lk" data-map="${esc(i)}" tabindex="0" role="link">${esc(N[i].name)} <span class="hint">${cn[i]}</span></span>`).join('')+'</div>';
+    pane.scrollTop=0;return;
+  }
+  /* a long single word gets smaller letters instead of being cut in two */
+  const fit=s=>{const w=Math.max(...s.split(/[\s-]+/).map(x=>x.length)),f=(bw-16)/(w*6.8*(+fz||1));return f<1?` style="font-size:${Math.max(.72,f).toFixed(2)}em"`:''};
+  const pos={},seen=new Map(),btn=[];let y=18,mid=0;
+  /* place the layers from the middle outwards, so that each row can be ordered by the partners it already has */
+  const order=[...L].sort((a,b)=>Math.abs(a.d)-Math.abs(b.d)),ord={};
+  order.forEach(l=>{
+    const at=i=>{const p=data.edges.filter(e=>e.from===i||e.to===i).map(e=>e.from===i?e.to:e.from).filter(o=>o in ord);return p.length?p.reduce((s,o)=>s+ord[o],0)/p.length:.5};
+    const ids=l.ids.map(i=>[at(i),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),all=mapAll.has(String(l.d))||ids.length<=cap;
+    l.show=all?ids:ids.slice(0,cap-1);l.more=all?0:ids.length-l.show.length;
+    l.show.forEach((i,k)=>{ord[i]=(k%cols+.5)/Math.min(cols,l.show.length)});
+  });
+  L.forEach(l=>{
+    const cells=[...l.show,...(l.more?['']:[])],rows=[];for(let k=0;k<cells.length;k+=cols)rows.push(cells.slice(k,k+cols));
+    const y0=y;if(l.d===0)mid=y;
+    rows.forEach((r,ri)=>{
+      const x0=(W-(r.length*bw+(r.length-1)*gap))/2;
+      r.forEach((i,k)=>{
+        const x=Math.round(x0+k*(bw+gap)),st=`left:${x}px;top:${y}px;width:${bw}px;height:${bh}px`;
+        if(!i&&l.more){btn.push(`<button class="mb more" style="${st}" data-mapmore="${l.d}">＋ ${l.more} more</button>`);return}
+        pos[i]={x:x+bw/2,y,lt:y0,lb:y0+rows.length*(bh+16)-16};
+        btn.push(`<button class="mb${i===mapId?' mid':''}" style="${st}" ${i===mapId?'data-go':'data-map'}="${esc(i)}" title="${esc(N[i].name)}"><span${fit(N[i].name)}>${esc(N[i].name)}</span></button>`);
+      });
+      y+=bh+(ri<rows.length-1?16:0);
+    });
+    y+=46;
+  });
+  const H=y-46+22,lines=data.edges.filter(e=>pos[e.from]&&pos[e.to]&&e.from!==e.to).map(e=>{
+    const a=pos[e.from],b=pos[e.to],on=e.id===mapE,own=e.from===mapId||e.to===mapId;let d,back=false;
+    const pk=[e.from,e.to].sort().join('>'),n=seen.get(pk)|0;seen.set(pk,n+1);const sh=n*12;   /* two connections between the same pair lie side by side */
+    if(b.lt>a.lt){const h=(b.lt-a.lb)/2;d=`M${a.x+sh} ${a.y+bh} V${a.lb} C${a.x+sh} ${a.lb+h} ${b.x+sh} ${b.lt-5-h} ${b.x+sh} ${b.lt-5}${b.y>b.lt?' V'+(b.y-5):''}`}
+    else if(b.lt<a.lt){back=true;const h=(a.lt-b.lb)/2,s=sh+14;d=`M${a.x+s} ${a.y} V${a.lt} C${a.x+s} ${a.lt-h} ${b.x+s} ${b.lb+5+h} ${b.x+s} ${b.lb+5}${b.y+bh<b.lb?' V'+(b.y+bh+5):''}`}
+    else if(a.y!==b.y){const dn=b.y>a.y,s=sh+7;back=!dn;d=dn?`M${a.x+s} ${a.y+bh} L${b.x+s} ${b.y-5}`:`M${a.x+s} ${a.y} L${b.x+s} ${b.y+bh+5}`}
+    else{back=a.x>b.x;d=back?`M${a.x} ${a.y} C${a.x} ${a.y-20} ${b.x} ${b.y-20} ${b.x} ${b.y-5}`:`M${a.x} ${a.y+bh} C${a.x} ${a.y+bh+20} ${b.x} ${b.y+bh+20} ${b.x} ${b.y+bh+5}`}
+    return{z:on?2:own?1:0,h:`<path class="ml${on?' on':own?' own':''}${back?' back':''}" d="${d}" marker-end="url(#ma${on||own?'1':'0'})"/><path class="mh1" d="${d}" data-mapedge="${esc(e.id)}"><title>${esc(e.name)}</title></path>`};
+  }).sort((a,b)=>a.z-b.z).map(x=>x.h).join('');
+  const s=E[mapE],keepTop=pane.scrollTop;
+  box.innerHTML=`<div id="mapinf" class="sec note" aria-live="polite">${s?`<b>Connection</b><strong>${esc(s.name)}</strong><br><span class="hint">${esc(nm(s.from))} → ${esc(nm(s.to))}</span><br>${esc(s.function||'')}<br><span class="lk" data-edge="${esc(s.id)}" tabindex="0" role="link">Open connection</span>`:'<span class="hint">Arrows show the direction. Tap a box to put it in the middle, tap a line to read about the connection. Dashed lines lead back (feedback).</span>'}</div>`+
+    `<div class="mapc" style="height:${H}px"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${['0','1'].map(k=>`<marker id="ma${k}" class="mk${k}" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>`).join('')}</defs>${lines}</svg>${btn.join('')}</div>`;
+  if(keep)pane.scrollTop=keepTop;
+  else{const c=box.querySelector('.mapc'),top=c.getBoundingClientRect().top-pane.getBoundingClientRect().top+pane.scrollTop+mid-(pane.clientHeight-bh)/2;pane.scrollTop=Math.max(0,top)}
+}
+document.addEventListener('change',e=>{if(e.target.id!=='mapst')return;mapSteps=+e.target.value;mapAll=new Set();try{localStorage.setItem('wg_map',mapSteps)}catch(err){}drawMap()});
+let mapRs=0;window.addEventListener('resize',()=>{clearTimeout(mapRs);mapRs=setTimeout(()=>{if(curView&&curView.k==='m')drawMap(true)},150)});
+/* ---------- The same structure in other datasets of the library ---------- */
+const nameKeys=n=>[...new Set([n.name,n.name.replace(/\(.*?\)/g,' ')].map(s=>usTxt(normTxt(s))).filter(s=>s.length>2))];
+const sameIdx=new WeakMap();
+function sameOf(g){let m=sameIdx.get(g);if(!m){m=new Map();g.nodes.forEach(n=>nameKeys(n).forEach(k=>{if(!m.has(k))m.set(k,n)}));sameIdx.set(g,m)}return m}
+function alsoIn(n){
+  const out=[],ks=[...new Set([...nameKeys(n),...synOf(n).map(s=>usTxt(normTxt(s))).filter(s=>s.length>3)])];
+  Object.keys(lib).forEach(t=>{if(t===curTitle||/ \(backup \d{4}-/.test(t))return;const m=sameOf(lib[t].data),k=ks.find(x=>m.has(x));if(k)out.push({t,n:m.get(k)})});
+  return out;
+}
+const alsoHtml=n=>{const a=alsoIn(n);return a.length?`<details class="dsec" id="also" open><summary>Also in other datasets (${a.length})</summary>${a.map(x=>`<div class="cr"><button class="cgo" data-xgo="${esc(x.n.id)}" data-xt="${esc(x.t)}"><b>${esc(x.t)}</b><small>${esc(clip(x.n.function||x.n.name,110))}</small></button></div>`).join('')}</details>`:''};
 const pbtn=(id,lab)=>N[id]?`<button class="cgo" data-go="${esc(id)}"><small>${lab}</small><b>${esc(N[id].name)}</b></button>`:`<div class="cgo hint"><small>${lab}</small><b>${esc(id)}</b> · not loaded</div>`;
 /* follow a pathway step by step: what comes next after the end of this connection, and what came before its start */
 function pathRows(e){
@@ -560,7 +652,7 @@ function showEdge(id){
   selE=id;selId=null;ed=null;q.value='';list.style.display='none';q.blur();
   $('#crumbs').textContent='Connection: '+e.name;
   $('#detail').innerHTML=`<h2>${esc(e.name)}</h2><span class="tag">Connection / pathway</span>
-<div class="sec"><b>Connects</b><div class="cr">${pbtn(e.from,'From')}</div><div class="cr">${pbtn(e.to,'To')}</div></div>
+<div class="sec"><b>Connects</b><div class="cr">${pbtn(e.from,'From')}</div><div class="cr">${pbtn(e.to,'To')}</div>${N[e.from]&&N[e.to]?'<div class="row"><button data-act="edgemap">🗺 Show on the map</button></div>':''}</div>
 <div class="sec"><b>Function</b>${e.function?esc(e.function):'<span class="hint">Nothing written yet.</span>'}</div>
 ${e.note?`<div class="sec note"><b>My note</b>${esc(e.note)}</div>`:''}
 ${e.etymology?`<div class="sec"><b>Etymology</b>${esc(e.etymology)}</div>`:''}
@@ -1080,7 +1172,7 @@ function overviewOrder(cards){
   return cards.map(c=>[rk(c),c]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 }
 /* sorts the cards of a scope into learning cards due soon, due reviews and new cards, within today's limits */
-function buildQueue(all,cap=20){
+function cardPools(all){
   const now=Date.now(),pc=P().cards,q=quota(curTitle),learn=[],rev=[],fresh=[];
   all.forEach(c=>{
     const s=pc[c.key],n=s?normCard(s):null;
@@ -1088,7 +1180,10 @@ function buildQueue(all,cap=20){
     else if(n.st==='review'){if(n.due<=now)rev.push(c)}
     else if(n.due<=now+srs.aheadMin*MIN)learn.push(c);
   });
-  const r=shuffle(rev).slice(0,q.rev),f=(srs.mixNew?shuffle(fresh):overviewOrder(fresh)).slice(0,q.new),pool=learnOnly==='new'?f:learnOnly==='learning'?learn:learnOnly==='review'?r:[...learn,...r,...f];
+  return{learn,rev,fresh,r:shuffle(rev).slice(0,q.rev),f:(srs.mixNew?shuffle(fresh):overviewOrder(fresh)).slice(0,q.new)};
+}
+function buildQueue(all,cap=20){
+  const{learn,rev,fresh,r,f}=cardPools(all),pool=learnOnly==='new'?f:learnOnly==='learning'?learn:learnOnly==='review'?r:[...learn,...r,...f];
   return{queue:shuffle(pool).slice(0,cap),due:pool.length,cappedNew:fresh.length>f.length,cappedRev:rev.length>r.length};
 }
 /* the study list: structures the user picked to learn (per dataset, saved with the progress) */
@@ -1249,6 +1344,13 @@ function rateCard(r){
   if(inLearning(nu))cs.queue.splice(Math.min(3,cs.queue.length),0,c);else cs.known++;
   cs.shown=false;drawCard();
 }
+/* how far each main topic is: cards started and cards that are safe (mature) */
+function topicProgress(all,pc){
+  const by=new Map(),memo={};
+  all.forEach(c=>{const id=c.kind==='n'?c.id:(E[c.id]||{}).from;if(!N[id])return;const k=memo[id]??=topicOf(id),v=by.get(k)||{n:0,s:0,m:0,l:0},x=normCard(pc[c.key]);v.n++;if(x.st!=='new')v.s++;if(x.st==='review'&&x.ivl>=21)v.m++;v.l+=x.lapses|0;by.set(k,v)});
+  if(by.size<2||![...by.values()].some(v=>v.s))return '';
+  return `<div class="sec"><b>By topic</b>${[...by].filter(([k])=>N[k].parent||![...by.keys()].some(x=>N[x].parent)).map(([k,v])=>`<div class="tpr"><div>${link(k,nm(k))}<span class="hint">${v.s} of ${v.n} started${v.l?' · '+v.l+'× forgotten':''}</span></div><div class="bar" title="${v.m} mature"><i class="st" style="width:${Math.round(v.s/v.n*100)}%"></i></div></div>`).join('')}<span class="hint">Tap a topic, then “Learn this”, to work on just that part.</span></div>`;
+}
 function showProgress(){
   selE=null;ed=null;
   const all=cardList('all'),pc=P().cards,qz=P().quiz,di=deckInfo(curTitle);
@@ -1269,6 +1371,7 @@ function showProgress(){
   $('#detail').innerHTML=`<h2>Progress</h2><p class="hint">${esc(curTitle)}: ${all.length} flashcards, ${di.due} due today (${di.fresh} new, ${di.learning} learning, ${di.review} to review).</p>`+
     `<div class="sec"><b>Flashcards</b>${cnt.map((n,i)=>`<div class="pb"><span>${lbl[i]}</span><i style="width:${Math.round(n/max*60)}%"></i><em>${n}</em></div>`).join('')}`+
     `<span class="hint">${lapses} lapse${lapses===1?'':'s'}${en?' · average ease '+Math.round(es/en*100)+'%':''}</span></div>`+
+    topicProgress(all,pc)+
     (fc.some(n=>n)?`<div class="sec"><b>Coming up (next 7 days)</b>${fc.map((n,i)=>`<div class="pb"><span>${flab(i)}</span><i style="width:${Math.round(n/fmax*60)}%"></i><em>${n}</em></div>`).join('')}<span class="hint">Cards you have already started; new cards come on top, up to ${srs.newPerDay} a day.</span></div>`:'')+
     (hard.length?`<div class="sec"><b>Forgotten most often</b>${hard.map(x=>`<div class="trow">${x.c.kind==='n'?link(x.c.id,nm(x.c.id)):elink(x.c.id,E[x.c.id].name)}<span class="hint">${x.n.lapses}× forgotten</span></div>`).join('')}<div class="row"><button data-act="hardlist">★ Add these to my study list</button></div></div>`:'')+
     `<div class="sec"><b>Last 28 days</b><div class="cal">${Array.from({length:28},(_,i)=>{const k=dayKeyAgo(27-i),n=hist[k]|0,l=!n?'':n>=srs.goal?' l3':n>=srs.goal/2?' l2':' l1';return `<i class="${l.trim()}" title="${k}: ${n} answers"></i>`}).join('')}</div><span class="hint">${streakDays()} day streak · darker = more answers (goal ${srs.goal} per day)</span></div>`+
@@ -1320,6 +1423,7 @@ function showToday(){
   $('#crumbs').textContent='Today';
   const dn=todayCount(),sk=streakDays(),goalPct=Math.min(100,Math.round(dn/srs.goal*100));
   $('#detail').innerHTML='<h2>Today</h2><div class="goal"><div class="bar" title="Daily goal"><i style="width:'+goalPct+'%"></i></div><span class="hint">'+(dn>=srs.goal?'✓ Goal reached: ':'')+dn+' of '+srs.goal+' answers today'+(sk?' · 🔥 '+sk+' day'+(sk>1?'s':'')+' in a row':'')+'</span></div><p class="hint">'+(totalDue?totalDue+' card'+(totalDue>1?'s':'')+' to study'+(infos.length>1?' in '+infos.length+' datasets: '+repeat+' to repeat, '+newLeft+' new (your choice from which dataset)':''):'Nothing due. Come back later, or browse and explore.')+'</p>'+
+    (()=>{if(infos.length<2)return '';const m=mixPlan();return m.due&&m.decks>1?'<div class="row" style="margin:0 0 12px"><button class="p" data-act="learnall" style="flex:1;min-height:50px;font-weight:600">🎓 Learn all together ('+Math.min(m.due,20)+')</button></div>':''})()+
     '<div id="updn">'+updHtml()+'</div>'+
     infos.map(i=>`<div class="deck${i.title===curTitle?' cur':''}"><h3>${esc(i.title)}${i.title===curTitle?' <span class="hint">· open</span>':''}${i.listed?` <button class="tag" data-slist="${esc(i.title)}">★ study list</button>`:''}</h3>`+
       `<div class="stats">${i.due?`${[['new',i.fresh,'new'],['learning',i.learning,'learning'],['review',i.review,'to review']].map(([k,n,l])=>n?`<button class="tag" data-lonly="${esc(i.title)}|${k}">${n} ${l}</button>`:`<span class="tag off">${n} ${l}</span>`).join('')}`:`<span class="tag">${i.capped?'Daily limit reached ✓':'All caught up ✓'}</span>`}</div>`+
@@ -1420,13 +1524,56 @@ function maskName(n){
 /* leaving the page (to look something up, to another tab) does not end a session: it goes on as long as nothing about it changed */
 const lsSig=()=>JSON.stringify([curTitle,cardScopeNow(),['branch','node'].includes(cardScopeNow())?selId:'',cardScopeNow()==='list'?[...studySet()]:0,learnMode,learnAhead,learnOnly,srs,extraQ,data.nodes.length,data.edges.length,new Date(dayStart()).toDateString()]);
 function canResume(){
-  if(!ls||!ls.queue.length||!(ls.done||ls.undo||(ls.step&&ls.step.picked>=0))||Date.now()-ls.at>2*36e5)return false;
+  if(!ls||ls.mix||!ls.queue.length||!(ls.done||ls.undo||(ls.step&&ls.step.picked>=0))||Date.now()-ls.at>2*36e5)return false;
   const was=selId;
   if(['branch','node'].includes(ls.scope)&&N[ls.sel])selId=ls.sel;   /* looking at another structure does not change what is being learned */
   const pc=P().cards;
   if(ls.sig===lsSig()&&ls.queue.every(c=>JSON.stringify(pc[c.key]||null)===ls.st[c.key]))return true;
   selId=was;return false;   /* graded elsewhere, reset, restored or other settings: start afresh */
 }
+/* ---- one session over all datasets: what is due everywhere, mixed; the right dataset is opened behind each card ---- */
+/* look into another dataset without opening it on screen */
+function withDeck(title,fn){
+  if(title===curTitle)return fn();
+  const was=[data,curTitle,N,E,kids,selId];
+  try{data=lib[title].data;curTitle=title;selId=null;index();return fn()}finally{[data,curTitle,N,E,kids,selId]=was}
+}
+/* repeats of every dataset; new cards only from datasets already started (or the open one), shared out evenly within today's amount */
+function mixPlan(){
+  const infos=Object.keys(lib).map(deckInfo).filter(i=>i&&i.due),rep=infos.reduce((s,i)=>s+i.learning+i.review,0);
+  const src=infos.filter(i=>i.fresh&&(i.learned||i.title===curTitle)).sort((a,b)=>(b.title===curTitle)-(a.title===curTitle)||a.title.localeCompare(b.title));
+  const fresh=Math.min(quota('').new,src.reduce((s,i)=>s+i.fresh,0));
+  return{infos,src,rep,fresh,due:rep+fresh,decks:infos.filter(i=>i.learning+i.review||src.includes(i)).length};
+}
+function startMix(){
+  learnAhead=false;learnOnly='';
+  const m=mixPlan(),rep=[],fr=[];
+  m.infos.forEach(i=>{
+    const useNew=m.src.includes(i);if(!i.learning&&!i.review&&!useNew)return;
+    withDeck(i.title,()=>{
+      const x=cardPools(cardList(cardScope==='list'&&hasList(i.title)?'list':'all').filter(modeCardOk)),tag=c=>markImgFront({...c,t:i.title,tries:0,retry:false,again:false});
+      rep.push(...[...x.learn,...x.r].map(tag));if(useNew&&x.f.length)fr.push(x.f.slice(0,20).map(tag));
+    });
+  });
+  const neu=[];for(let k=0;neu.length<m.fresh&&fr.some(l=>l.length>k);k++)for(const l of fr)if(l[k]&&neu.length<m.fresh)neu.push(l[k]);
+  const queue=shuffle([...rep,...neu]).slice(0,20);
+  ls={mix:true,queue,total:queue.length,done:0,firstTry:0,all:1,due:rep.length+neu.length,cappedNew:false,step:null,missed:new Map(),sig:mixSig()};
+  drawLearn();
+}
+const mixSig=()=>JSON.stringify([learnMode,srs,extraQ,cardScope==='list',new Date(dayStart()).toDateString()]);
+const canResumeMix=()=>!!(ls&&ls.mix&&ls.queue.length&&Date.now()-ls.at<=2*36e5&&ls.sig===mixSig()&&ls.queue.every(c=>lib[c.t]&&lib[c.t].data[c.kind==='n'?'nodes':'edges'].some(x=>x.id===c.id)&&JSON.stringify(((prog[c.t]||{}).cards||{})[c.key]||null)===ls.st[ckey(c)]));
+const ckey=c=>(c.t?c.t+'|':'')+c.key;
+function showMix(fresh){
+  selE=null;ed=null;
+  const go=fresh!==true&&canResumeMix();
+  $('#crumbs').textContent='Learn';
+  $('#detail').innerHTML='<h2>Learn: all datasets</h2><div id="lbox"></div>';
+  go?drawLearn():startMix();goTab('l');$('#pDetail').scrollTop=0;
+  lastDetail={k:'l',mix:1};pushView(lastDetail);
+}
+/* the Learn tab goes back to a session over all datasets while one is running */
+const learnTab=()=>canResumeMix()?showMix():showLearn();
+const againLearn=()=>ls&&ls.mix?startMix():startLearn();
 function startLearn(){
   const all=cardList(cardScopeNow()).filter(modeCardOk),b=learnAhead?buildAhead(all):buildQueue(all);
   const queue=b.queue.map(c=>markImgFront({...c,tries:0,retry:false,again:false}));
@@ -1446,11 +1593,18 @@ function learnStep(){
 }
 function drawLearn(){
   const box=$('#lbox');if(!box)return;
-  ls.at=Date.now();ls.st={};{const pc=P().cards;ls.queue.forEach(c=>{ls.st[c.key]=JSON.stringify(pc[c.key]||null)})}
+  if(ls.mix&&ls.queue.length&&!switchTo(ls.queue[0].t))return;
+  ls.at=Date.now();ls.st={};{const pc=P().cards;ls.queue.forEach(c=>{ls.st[ckey(c)]=JSON.stringify((ls.mix?((prog[c.t]||{}).cards||{}):pc)[c.key]||null)})}
   const has=!!(selId&&N[selId]),sc=cardScopeNow();
   const o=scopeOptions(has);
-  const head=`<div class="qh"><span class="hint">${esc(curTitle)} · ${learnAhead?'studying ahead · ':''}${ls.due} ${learnAhead?'coming up':'due'}</span>${scopeSel('lscope','Learn scope',sc,o)}</div><div class="qh" style="margin-top:6px"><span class="hint">How to learn</span><select id="lmode" aria-label="Learn mode">${LMODES.map(([k,t])=>`<option value="${k}"${k===learnMode?' selected':''}>${t}</option>`).join('')}</select></div>`;
+  const howTo=`<div class="qh" style="margin-top:6px"><span class="hint">How to learn</span><select id="lmode" aria-label="Learn mode">${LMODES.map(([k,t])=>`<option value="${k}"${k===learnMode?' selected':''}>${t}</option>`).join('')}</select></div>`;
+  const head=ls.mix?(ls.queue.length?`<div style="margin-top:4px"><span class="tag" id="lds">${esc(curTitle)}</span></div>`:'')+howTo:`<div class="qh"><span class="hint">${esc(curTitle)} · ${learnAhead?'studying ahead · ':''}${ls.due} ${learnAhead?'coming up':'due'}</span>${scopeSel('lscope','Learn scope',sc,o)}</div>`+howTo;
   if(!ls.all){box.innerHTML=head+'<p class="hint">'+(LFILTER[learnMode]?'No cards for this way of learning in this scope yet ('+(LMODES.find(m=>m[0]===learnMode)||[])[1]+'). Try another scope or another method.':'No cards in this scope yet.')+'</p>';return}
+  if(!ls.queue.length&&ls.mix){
+    const left=mixPlan().due;
+    box.innerHTML=head+`<div class="fc"><h2>${ls.total?'Session complete ✓':'Nothing due ✓'}</h2><p>${ls.total?`${ls.done} card${ls.done>1?'s':''} studied, ${ls.firstTry} right the first time.`:'No cards are due in any dataset'+(LFILTER[learnMode]?' for this way of learning':'')+'.'}</p>${ls.missed.size?'<div class="sec"><b>Look these up</b>'+[...ls.missed.values()].map(c=>`<div class="trow"><span class="lk" ${c.kind==='n'?'data-xgo':'data-xedge'}="${esc(c.id)}" data-xt="${esc(c.t)}" tabindex="0" role="link">${esc(c.nm)}</span><span class="hint">${esc(c.t)}</span></div>`).join('')+'</div>':''}<div class="row">${left&&ls.total?`<button class="p" data-act="lagain">Study more (${Math.min(left,20)})</button>`:''}<button data-act="today">🏠 Today</button><button data-act="cprog">📈 Progress</button></div></div>`;
+    return;
+  }
   if(!ls.queue.length){
     box.innerHTML=head+`<div class="fc"><h2>${ls.total?'Session complete ✓':'Nothing due ✓'}</h2><p>${ls.total?`${ls.done} card${ls.done>1?'s':''} studied, ${ls.firstTry} right the first time.`:'No more cards are due today in this scope.'}</p><p class="hint">Cards you know return after longer breaks; missed cards come back sooner.</p>${ls.missed.size?'<div class="sec"><b>Look these up</b>'+[...ls.missed.values()].map(c=>c.kind==='n'?link(c.id,nm(c.id)):elink(c.id,E[c.id]?E[c.id].name:c.id)).join(' · ')+'</div>':''}<div class="row">${ls.due>ls.total?'<button class="p" data-act="lagain">Study more</button>':''}${(!ls.total&&!learnAhead&&(deckInfo(curTitle)||{}).ahead)?'<button data-ahead="'+esc(curTitle)+'">⏩ Study ahead</button>':''}${ls.cappedNew?'<button data-act="morenew">＋ 20 more new cards today</button>':''}${ls.due>ls.total?'':nextBtn()}<button data-act="today">🏠 Today</button><button data-act="cprog">📈 Progress</button></div></div>`;
     return;
@@ -1515,13 +1669,13 @@ function learnNext(){   /* after a wrong answer: the card was already graded Aga
 function learnAdvance(c,nu,r){
   ls.undo=ls.cur;
   ls.queue.shift();
-  if(r===1){c.again=true;ls.missed.set(c.key,c)}
+  if(r===1){c.again=true;c.nm=c.kind==='n'?nm(c.id):(E[c.id]||{name:c.id}).name;ls.missed.set(ckey(c),c)}
   if(inLearning(nu)){c.retry=true;c.tries++;ls.queue.splice(Math.min(3,ls.queue.length),0,c)}
   else{ls.done++;if(!c.again)ls.firstTry++}
   ls.step=null;drawLearn();
 }
 document.addEventListener('change',e=>{
-  if(e.target.id==='lmode'){learnMode=e.target.value;try{localStorage.setItem('wg_lmode',learnMode)}catch(err){}startLearn();return}
+  if(e.target.id==='lmode'){learnMode=e.target.value;try{localStorage.setItem('wg_lmode',learnMode)}catch(err){}againLearn();return}
   if(e.target.id!=='lscope')return;
   cardScope=e.target.value;try{localStorage.setItem('wg_cscope',cardScope)}catch(err){}
   startLearn();sbSync();
@@ -1628,7 +1782,7 @@ const ACT={
   'edit-e':()=>editEdge(E[selE]),
   'save-n':saveNode,'save-e':saveEdge,'del-n':delNode,'del-e':delEdge,
   cancel:()=>{ed=null;draft=null;selE?showEdge(selE):selId?showNode(selId):clearDetail()},
-  next:nextQ,sug:openSug,
+  next:nextQ,sug:openSug,edgemap:()=>{const e=E[selE];if(e)showMap(e.from,e.id)},
   cflip:()=>{if(cs){cs.shown=true;drawCard()}},
   'learn-here':()=>{if(!selId)return;cardScope='branch';try{localStorage.setItem('wg_cscope','branch')}catch(e){}showLearn(false,'',true)},
   'study-toggle':()=>{if(!selId)return;const on=toggleOne(selId);toast(on?'Added to your study list.':'Removed from your study list.');renderTree();showNode(selId)},
@@ -1646,13 +1800,13 @@ const ACT={
     else toast('Study list is empty. Everything is used.');
   },
   lshow:()=>{if(!ls||!ls.queue.length)return;const c=ls.queue[0];c.kind==='n'?selectNode(c.id):showEdge(c.id)},
-  crestart:()=>startCards(),cstart:showCards,cprog:showProgress,today:showToday,lagain:()=>startLearn(),
+  crestart:()=>startCards(),cstart:showCards,cprog:showProgress,today:showToday,lagain:againLearn,learnall:()=>showMix(true),
   ltcheck:()=>learnType(false),ltskip:()=>learnType(true),
   lflip:()=>{if(ls&&ls.step&&ls.step.mode==='c'){ls.step.shown=true;drawLearn()}},
   lnext:()=>{if(ls&&ls.queue.length&&ls.step&&ls.step.picked>=0&&(ls.step.mode==='t'?!ls.step.right:ls.step.mode==='q'&&ls.step.picked!==ls.step.ok))learnNext()},
   undo:()=>{
     if(ls&&ls.undo&&document.querySelector('#lbox')){
-      const u=ls.undo,s=u.sess;restoreData(u);
+      const u=ls.undo,s=u.sess;if(ls.mix&&!switchTo(s.queue[0].t))return;restoreData(u);
       ls.queue=s.queue.map(x=>({...x}));ls.done=s.done;ls.firstTry=s.firstTry;ls.missed=new Map(s.missed.map(([k,v])=>[k,{...v}]));
       ls.undo=null;ls.step=null;drawLearn();return}
     if(cs&&cs.undo&&document.querySelector('#fbox')){
@@ -1891,6 +2045,7 @@ function mergeProgress(inc){
     }
     if(o.study&&Array.isArray(o.study.ids)&&!hasList(title))cur.study={ids:o.study.ids.filter(i=>typeof i==='string')};
     if(Number.isFinite(o.speed)&&o.speed>(cur.speed|0)&&o.speed<10000)cur.speed=o.speed|0;
+    if(Array.isArray(o.tests)){const m=new Map([...(cur.tests||[]),...o.tests].filter(x=>x&&Number.isFinite(x.d)&&Number.isFinite(x.r)&&x.n>0).map(x=>[x.d,{d:x.d,r:x.r,n:x.n}]));cur.tests=[...m.values()].sort((a,b)=>a.d-b.d).slice(-20)}
     const q=o.quiz;
     if(q&&Number.isFinite(q.total)&&q.total>cur.quiz.total){cur.quiz={right:Math.min(q.right|0,q.total|0),total:q.total|0};quiz++}
   }
@@ -2258,10 +2413,41 @@ function newPath(){
   let order=shuffle([...r.ch]);if(order.join()===r.ch.join())order.reverse();
   return{g:'path',ch:r.ch,es:r.es,order,next:0,miss:0,bad:null};
 }
-function showPractice(g){
+/* the main topic a structure belongs to: the branch directly below the single top structure */
+function topicOf(id){let c=N[id];if(!c)return null;while(c.parent&&N[c.parent]&&N[c.parent].parent&&N[N[c.parent].parent])c=N[c.parent];const roots=data.nodes.filter(n=>!n.parent||!N[n.parent]).length;return roots>1&&c.parent&&N[c.parent]?c.parent:c.id}
+/* test: all questions first, the result at the end, like in an exam; does not change the card schedule */
+function newTest(n){
+  const qs=[],used=new Set();
+  for(let round=0;round<3&&qs.length<n;round++)for(const id of shuffle([...practiceIds()])){
+    if(qs.length>=n)break;
+    const pool=questions(id).filter(q=>!used.has(q.q));if(!pool.length)continue;
+    const q=pool[Math.random()*pool.length|0],opts=optsOf(q);used.add(q.q);qs.push({id,q,opts,ok:opts.indexOf(q.correct),picked:-1});
+  }
+  return qs.length>=3?{g:'test',t:curTitle,n,qs,i:0,over:false}:null;
+}
+function endTest(){
+  const T=pg_,right=T.qs.filter(x=>x.picked===x.ok).length,done=T.qs.filter(x=>x.picked>=0).length,p=P();
+  T.over=true;T.right=right;
+  p.quiz.right+=right;p.quiz.total+=done;p.tests=[...(p.tests||[]),{d:Date.now(),r:right,n:T.qs.length}].slice(-20);
+  saveProg();if(done)histBump(done);drawPractice();$('#pDetail').scrollTop=0;
+}
+function testHtml(T){
+  if(!T.over){
+    const c=T.qs[T.i],last=T.i===T.qs.length-1,open=T.qs.filter(x=>x.picked<0).length;
+    return `<div class="spd"><span>Question ${T.i+1} of ${T.qs.length}</span></div><div class="lp"><i style="width:${Math.round((T.i+1)/T.qs.length*100)}%"></i></div><div class="fc"><p style="margin-top:0">${c.q.q}</p>${c.opts.map((x,i)=>`<button class="pgb${i===c.picked?' sel':''}" data-pg="tq" data-i="${i}" aria-pressed="${i===c.picked}">${esc(x)}</button>`).join('')}</div><div class="rt"><button data-pg="tb"${T.i?'':' disabled'}>← Back</button>${last?'<button class="p" data-pg="te">Finish</button>':`<button class="p" data-pg="tn">${c.picked<0?'Skip':'Next'} ➔</button>`}</div><p class="hint">The answers are shown at the end.${last&&open?' '+open+' question'+(open>1?'s are':' is')+' still open.':''}</p><div class="row"><button data-pg="menu">Stop the test</button></div>`;
+  }
+  const pct=Math.round(T.right/T.qs.length*100),by=new Map(),bad=T.qs.filter(x=>x.picked!==x.ok);
+  T.qs.forEach(x=>{const k=topicOf(x.id);if(!k)return;const v=by.get(k)||[0,0];v[1]++;if(x.picked===x.ok)v[0]++;by.set(k,v)});
+  return `<div class="fdb ${pct>=60?'ok':'no'}"><h2>${T.right} of ${T.qs.length} right (${pct}%)</h2><span class="hint">${pct>=90?'Excellent.':pct>=75?'Good. A few gaps are left.':pct>=60?'Passed. Look at the weaker topics below.':'Not there yet. Learn the topics below and try again.'}</span></div>`+
+    `<div class="sec"><b>By topic</b>${[...by].sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([k,v])=>`<div class="tpr"><div>${link(k,nm(k))}<span class="hint">${v[0]} of ${v[1]}</span></div><div class="bar"><i style="width:${Math.round(v[0]/v[1]*100)}%"></i></div></div>`).join('')}</div>`+
+    (bad.length?`<div class="sec"><b>To look at again (${bad.length})</b>${bad.map(x=>`<div class="fc" style="min-height:0;padding:12px"><div>${x.q.q}</div><div style="margin-top:6px">✓ <b>${esc(x.q.correct)}</b></div><div class="hint">${x.picked<0?'Not answered':'Your answer: '+esc(x.opts[x.picked])}</div><div>${N[x.id]?link(x.id,'📖 '+nm(x.id)):''}</div></div>`).join('')}<div class="row"><button data-pg="tl">★ Add these to my study list</button></div></div>`:'')+
+    `<div class="row"><button class="p" data-pg="start-test" data-n="${T.n}">New test</button><button data-pg="menu">Back</button></div>`;
+}
+function showPractice(g,n){
   selE=null;ed=null;
   if(g==='match')pg_=newMatch()||{g:'menu',msg:'Not enough structures with a description in this scope.'};
   else if(g==='path')pg_=newPath()||{g:'menu',msg:'No connected chain of at least 3 structures found in this scope. Choose a larger scope.'};
+  else if(g==='test')pg_=n?newTest(n)||{g:'menu',msg:'Not enough data for a test in this scope.'}:pg_&&pg_.g==='test'&&pg_.t===curTitle?pg_:{g:'menu'};
   else if(g==='speed')pg_=newSpeed()||{g:'menu',msg:'Not enough data for questions in this scope.'};
   else pg_={g:'menu'};
   clearInterval(spdTimer);
@@ -2272,12 +2458,16 @@ function showPractice(g){
 function drawPractice(){
   const sc=cardScopeNow(),o=scopeOptions(!!(selId&&N[selId])),P_=pg_;
   $('#crumbs').textContent='Practice';
-  const head='<h2>🎮 Practice</h2>'+scopeBarHtml()+'<div class="qh"><span class="hint">Scope</span>'+scopeSel('pscope','Practice scope',sc,o)+'</div>';
+  const inTest=P_.g==='test';
+  const head=inTest?'<h2>📝 Test</h2>':'<h2>🎮 Practice</h2>'+scopeBarHtml()+'<div class="qh"><span class="hint">Scope</span>'+scopeSel('pscope','Practice scope',sc,o)+'</div>';
   let h=head;
   if(P_.g==='menu'){
     h+=(P_.msg?`<p class="hint">${esc(P_.msg)}</p>`:'')+'<p class="hint">Short games for revision. They count for your daily goal but do not change your card schedule.</p>'+
       '<div class="row"><button class="p" data-pg="start-match">🔗 Match pairs</button><button class="p" data-pg="start-path">🧭 Order the path</button><button class="p" data-pg="start-speed">⏱ Speed round</button></div>'+
       '<p class="hint"><b>Match pairs:</b> tap a name, then the description that belongs to it.<br><b>Order the path:</b> tap the structures in the order a signal or blood flows through them, from start to end.<br><b>Speed round:</b> answer as many questions as you can in '+Math.round(SPEED_MS/1000)+' seconds'+((P().speed|0)?' (your best: '+(P().speed|0)+')':'')+'.</p>';
+    const ts=(P().tests||[]).slice(-5);
+    h+='<div class="sec"><b>Test yourself</b><p class="hint" style="margin:0">Like an exam: all questions first, then the result with your weak topics. Uses the scope chosen above.</p><div class="row">'+[10,20,40].map(n=>`<button data-pg="start-test" data-n="${n}">📝 ${n} questions</button>`).join('')+'</div>'+(ts.length?'<p class="hint">Your last results: '+ts.map(x=>Math.round(x.r/x.n*100)+'%').join(' · ')+'</p>':'')+'</div>';
+  }else if(inTest){h+=testHtml(P_);
   }else if(P_.g==='speed'){
     if(P_.over)h+=`<div class="fdb ok"><b>⏱ Time is up!</b><br>${P_.right} right, ${P_.wrong} wrong.${P_.newBest?'<br>🏆 New best score!':P_.best?'<br>Your best: '+P_.best:''}</div><div class="row"><button class="p" data-pg="start-speed">Play again</button><button data-pg="menu">Back</button></div>`;
     else{const c=P_.cur,left=Math.max(0,P_.end-Date.now()),an=c.picked>=0;
@@ -2294,7 +2484,7 @@ function drawPractice(){
       `<div class="row"><button class="p" data-pg="start-path">${fin?'Play again':'New path'}</button><button data-pg="menu">Back</button></div>`;
   }
   $('#detail').innerHTML=h;
-  if(P_.g==='speed')hydrateImgs();
+  if(P_.g==='speed'||inTest)hydrateImgs();
 }
 document.addEventListener('change',e=>{
   if(e.target.id!=='pscope')return;
@@ -2304,10 +2494,23 @@ document.addEventListener('change',e=>{
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-pg]');if(!b||!pg_)return;
   const a=b.dataset.pg;
-  if(a==='menu')return showPractice();
+  if(a==='menu'&&pg_.g!=='test')return showPractice();
   if(a==='start-match')return showPractice('match');
   if(a==='start-path')return showPractice('path');
   if(a==='start-speed')return showPractice('speed');
+  if(a==='start-test')return showPractice('test',+b.dataset.n);
+  if(pg_.g==='test'){
+    const T=pg_,go=i=>{T.i=i;drawPractice();$('#pDetail').scrollTop=0};
+    if(a==='tl'){const s=studySet();let k=0;T.qs.forEach(x=>{if(x.picked!==x.ok&&N[x.id]&&!s.has(x.id)){s.add(x.id);k++}});saveStudy(s);renderTree();toast(k?k+' structure'+(k>1?'s':'')+' added to your study list.':'They are all in your study list already.');return}
+    if(a==='menu'&&!T.over&&T.qs.some(x=>x.picked>=0)){ask('Stop this test? Your answers are not counted.','Stop').then(y=>{if(y&&pg_===T)showPractice()});return}
+    if(a==='menu')return showPractice();
+    if(T.over)return;
+    if(a==='tq'){T.qs[T.i].picked=+b.dataset.i;return drawPractice()}
+    if(a==='tb'&&T.i)return go(T.i-1);
+    if(a==='tn'&&T.i<T.qs.length-1)return go(T.i+1);
+    if(a==='te'){const o=T.qs.filter(x=>x.picked<0).length;if(!o)return endTest();ask(o+' question'+(o>1?'s are':' is')+' still open. Finish anyway?','Finish').then(y=>{if(y&&pg_===T&&!T.over)endTest()});return}
+    return;
+  }
   if(a==='s'&&pg_.g==='speed'){
     const P_=pg_,c=P_.cur;if(P_.over||c.picked>=0)return;
     c.picked=+b.dataset.i;const ok=c.picked===c.ok;ok?P_.right++:P_.wrong++;histBump(1);drawPractice();
@@ -2393,7 +2596,7 @@ $('#tq').oninput=e=>{treeQ=e.target.value;clearTimeout(tqT);tqT=setTimeout(rende
 $('#tf').onchange=e=>{treeF=e.target.value;renderTree()};
 $('#bStar').onclick=need(()=>{if(!studySet().size){toast('Your study list is empty. Tap ☑ to choose structures.');return}treeOnly=!treeOnly;goTab('o');renderTree()});
 $('#bSel').onclick=need(()=>{goTab('o');setSelMode(!selMode)});
-$('#bLearn').onclick=need(showLearn);
+$('#bLearn').onclick=need(learnTab);
 
 /* keyboard (computer): Enter opens links and outline rows; in Learn, Flashcards and Quiz: Space or Enter shows the answer or goes on,
    1 to 4 choose an answer or rate (Again, Hard, Good, Easy), arrow keys fold and unfold the outline */
@@ -2450,10 +2653,14 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-act]'))return ACT[x.dataset.act]?.();
   if(selMode&&(x=t.closest('#tree [data-branch]'))){toggleBranch(x.dataset.branch);renderTree();selUpdate();return}
   if(selMode&&(x=t.closest('#tree .tr[data-go]'))){toggleOne(x.dataset.go);renderTree();selUpdate();return}
+  if(x=t.closest('[data-xedge]')){const id=x.dataset.xedge;if(switchTo(x.dataset.xt)){renderTree();showEdge(id)}return}
+  if(x=t.closest('[data-map]'))return showMap(x.dataset.map);
+  if(x=t.closest('[data-mapmore]')){mapAll.add(x.dataset.mapmore);return drawMap()}
+  if(x=t.closest('[data-mapedge]')){mapE=x.dataset.mapedge;return drawMap(true)}
   if(x=t.closest('[data-xgo]')){const id=x.dataset.xgo;if(switchTo(x.dataset.xt)){q.value='';list.style.display='none';selectNode(id)}return}
   if(x=t.closest('[data-go]'))return selectNode(x.dataset.go);
   if(x=t.closest('[data-edge]'))return showEdge(x.dataset.edge);
-  if(x=t.closest('[data-tab]')){const tb=x.dataset.tab;if(tb==='t')return need(showToday)();if(tb==='l')return need(showLearn)();goTab(tb);pushView(tb==='o'?{k:'o'}:(lastDetail||{k:'o'}));return}
+  if(x=t.closest('[data-tab]')){const tb=x.dataset.tab;if(tb==='t')return need(showToday)();if(tb==='l')return need(learnTab)();goTab(tb);pushView(tb==='o'?{k:'o'}:(lastDetail||{k:'o'}));return}
   if(x=t.closest('[data-m]')){dlg.menu.close();return MENU[x.dataset.m]()}
   if(t.closest('[data-limp]')){dlg.lib.close();MENU.data();return}
   if(t.closest('[data-wel]')){MENU.data();return}
@@ -2501,7 +2708,8 @@ function restoreView(v){
     else if(v&&v.k==='s')showStudy();
     else if(v&&v.k==='t')showToday();
     else if(v&&v.k==='g')showPractice(v.g);
-    else if(v&&v.k==='l')showLearn();
+    else if(v&&v.k==='l')v.mix?learnTab():showLearn();
+    else if(v&&v.k==='m'&&N[v.id])showMap(v.id);
     else{goTab('o');curView={k:'o'};return}
     curView=v;
   }finally{restoring=false}
