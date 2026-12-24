@@ -11,10 +11,10 @@ load=lambda f:json.loads((APP/'datasets'/f).read_text(encoding='utf-8')); en,de,
 T='Human Cardiovascular System'; ds={e['title']:load(e['file']) for e in ix['datasets']}
 flat=lambda p:[(t,k,i) for t,o in p.items() for k,l in o.items() for i in l]
 check('both languages: same pictures, all entries exist',[(t,k,i['url'],i['credit'],i.get('many')) for t,k,i in flat(en)]==[(t,k,i['url'],i['credit'],i.get('many')) for t,k,i in flat(de)] and all(k[2:] in {n['id'] for n in ds[t]['nodes']} for t,k,_ in flat(en)),len(flat(en)))
-check('every picture: caption, author, free licence, direct address',all(i['caption'] and re.fullmatch(r'Wikimedia Commons, .{2,}, (CC0|CC BY(-SA)? \d\.\d|Public domain)',i['credit']) and i['url'].startswith('https://upload.wikimedia.org/wikipedia/commons/') for _,_,i in flat(en)))
+check('every picture: caption, author, free licence, direct address',all(i['caption'] and re.fullmatch(r'Wikimedia Commons, .{2,}, (CC0|CC BY(-SA)? \d\.\d( JP)?|Public domain)',i['credit']) and i['url'].startswith('https://upload.wikimedia.org/wikipedia/commons/') for _,_,i in flat(en)))
 check('catalog knows the collection',ix['pictures']['count']==len(flat(en)) and ix['pictures']['de']['file']=='pictures/de.json')
 check('datasets themselves stay free of pictures',not any(n.get('images') for d in ds.values() for n in d['nodes']+d['edges']))
-one=[k[2:] for _,k,i in flat(en) if not i.get('many')]; many=[k for k in en[T] if all(i.get('many') for i in en[T][k])]
+one=[k[2:] for t,k,i in flat(en) if t==T and not i.get('many')]; many=[k for k in en[T] if all(i.get('many') for i in en[T][k])]
 PNG=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==')
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a): pass
@@ -32,7 +32,7 @@ with sync_playwright() as pw:
     q="id=>questions(id,true).filter(q=>q.t==='img').length"
     check('asked: clear pictures yes, labelled ones never',all(ev(q,i)==1 for i in one if i!='heart') and not any(ev(q,k[2:]) for k in many),one)
     check('card front only with clear pictures, back shows any',ev("quizPic(N.cardiac_cycle)")is None and 'data-img' in ev("cardBack(cardList('all').find(c=>c.key==='n:cardiac_cycle'))"))
-    ev("prefetchImages()"); pg.wait_for_function("!imgJob"); u=[i['url'] for _,_,i in flat(en)]; check('saved for offline like own ones',ev("async l=>{for(const u of l)if(!await imgHas(u))return false;return true}",u)); check('and not counted as unused',ev("async()=>(await imgUnused()).unused.length")==0)
+    ev("prefetchImages()"); pg.wait_for_function("!imgJob"); u=[i['url'] for t,_,i in flat(en) if t==T]; check('saved for offline like own ones',ev("async l=>{for(const u of l)if(!await imgHas(u))return false;return true}",u)); check('and not counted as unused',ev("async()=>(await imgUnused()).unused.length")==0)
     check('sharing passes on only own pictures',ev("Object.keys(shMine()).length")==0)
     ev("(()=>{N.neutrophils.images=[{url:'https://upload.wikimedia.org/own.png',caption:'mein Bild',credit:''}];persist();selectNode('neutrophils')})()"); check('an own picture comes first, the one of the app stays below',ev("quizPic(N.neutrophils).url").endswith('own.png') and ev("[...document.querySelectorAll('#detail figure img')].map(x=>x.dataset.u)")[0].endswith('own.png') and fig('#apics')==1)
     ev("(()=>{N.neutrophils.images=[];persist();selectNode('neutrophils')})()"); pg.click('#apics [data-shp]'); check('taken over: now an own one, shown once',ev("N.neutrophils.images.length")==1 and pg.locator('#apics').count()==0)
@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     ev("()=>{apDoc=null;apSha=''}"); ev("loadPics()"); pg.wait_for_timeout(300); pg.click('[data-tab=o]'); pg.click('#bFlt'); pg.click('[data-tf=img]'); pg.wait_for_function("document.querySelectorAll('#tree .pgr img:not([src])').length===0"); n=ev("data.nodes.filter(n=>picsOf(n).length).length")
     check('filter shows the pictures themselves, one tile per structure, no names without picture',pg.locator('#tree .pgr button').count()==n and pg.locator('#tree .tr').count()==0 and pg.locator('#tree .pgr img[src]').count()==n,n)
     pg.evaluate("$('#tree').scrollTop=900"); pg.locator('#tree [data-go=neutrophils], #tree [data-go=eosinophils]').first.click(); pg.wait_for_timeout(300); check('a tap opens the structure',ev("curView.k")=='n'); pg.go_back(); pg.wait_for_timeout(400); check('and back leads to the same place',pg.locator('#tree .pgr').is_visible() and ev("$('#tree').scrollTop")>300)
-    pg.click('[data-tf=img]'); check('off: the outline is back',pg.locator('#tree .pgr').count()==0 and pg.locator('#tree .tr').count()>5); ev("openDeck('Human Skeletal System')"); pg.wait_for_timeout(300); pg.click('[data-tf=img]'); check('dataset without pictures says so and leads to those that have some','noch keine Bilder' in pg.inner_text('#tree')); pg.click('#tree [data-open]'); pg.wait_for_timeout(400); check('one tap further there they are',ev("curTitle")==T and pg.locator('#tree .pgr button').count()==n)
+    pg.click('[data-tf=img]'); check('off: the outline is back',pg.locator('#tree .pgr').count()==0 and pg.locator('#tree .tr').count()>5); ev("openDeck('Cell Biology')"); pg.wait_for_timeout(300); pg.click('[data-tf=img]'); check('dataset without pictures says so and leads to those that have some','noch keine Bilder' in pg.inner_text('#tree')); pg.click('#tree [data-open="'+T+'"]'); pg.wait_for_timeout(400); check('one tap further there they are',ev("curTitle")==T and pg.locator('#tree .pgr button').count()==n)
     t=ev("()=>{apC=null;const a=performance.now();data.nodes.forEach(picsOf);return performance.now()-a}"); check('fast',t<300,round(t)); check('no page overflow',ev("document.documentElement.scrollWidth<=390")); check('no script errors',not je,je); b.close()
 print('FAILED:',errs or 'none')
 if errs: sys.exit(1)
