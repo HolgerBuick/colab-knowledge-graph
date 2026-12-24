@@ -136,7 +136,7 @@ dialog label{display:block;margin-top:12px;font-size:calc(12px*var(--fz,1));colo
 #err{color:var(--dng);margin-top:8px;white-space:pre-wrap}
 .cr{display:flex;align-items:stretch;gap:6px;margin:6px 0}
 .cgo{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:10px 12px;min-height:48px;background:var(--card)}
-.fnp{margin-top:8px}.fnp b{display:inline!important}
+.fnp{margin-top:8px}.fnp b{display:inline!important}.fnp[data-warn]{border-left:3px solid #d9822b;padding-left:9px}
 .cgo small{color:var(--mut);font-size:calc(12px*var(--fz,1))}.cinfo{flex:none;width:48px;min-height:48px;padding:0}
 .cl{margin:10px 0 2px;font-size:calc(12px*var(--fz,1));color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
 .ck{width:32px;flex:none;text-align:center;color:var(--ac);font-size:calc(18px*var(--fz,1))}
@@ -3539,8 +3539,8 @@ const casesHtml=n=>{const l=casesWith(n);return l.length?`<details class="dsec" 
 /* ---------- Diseases: the dataset DIS names for every disease the affected structures of the other datasets (refs [[title,id,name],...]) ---------- */
 const DIS='Common Diseases';
 /* a disease text has three parts: what happens, typical signs, treatment */
-const fnHtml=n=>n.refs?esc(n.function).replace(/ (Typical|Treatment|Typisch|Behandlung): /g,(_,w)=>`<div class="fnp"><b>${w}:</b> `).replace(/<div class="fnp">[^]*?(?=<div class="fnp">|$)/g,'$&</div>'):esc(n.function);
-const refsHtml=n=>n.refs&&n.refs.length?`<div class="sec" id="nrefs"><b>Affected structures</b><div class="chips">${n.refs.map(caseRef).join('')}</div><p class="hint">For learning, not medical advice.</p></div>`:'';
+const fnHtml=n=>n.refs?esc(n.function).replace(/ (Typical|Treatment|Danger signs|Typisch|Behandlung|Warnzeichen): /g,(_,w)=>`<div class="fnp"${/^[DW]/.test(w)?' data-warn':''}><b>${w}:</b> `).replace(/<div class="fnp"[^]*?(?=<div class="fnp"|$)/g,'$&</div>'):esc(n.function);
+const refsHtml=n=>n.refs&&n.refs.length?`<div class="sec" id="nrefs"><b>Affected structures</b><div class="chips">${n.refs.map(caseRef).join('')}</div><p class="hint">For learning, not medical advice. In an emergency call 112 (Europe).</p></div>`:'';
 let disC=null;
 function disWith(n){
   const d=lib[DIS]&&lib[DIS].data;if(!d||curTitle===DIS)return [];

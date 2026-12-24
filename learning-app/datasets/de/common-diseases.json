@@ -29,7 +29,7 @@
    "name": "Bluthochdruck",
    "parent": "heart_vessels",
    "etymology": "Griechisch hyper 'über' + lateinisch tensio 'Spannung'",
-   "function": "Der Druck in den Arterien ist dauerhaft erhöht, meist ohne einzelne Ursache; das verschleißt Gefäße, Herz und Nieren. Typisch: jahrelang meist nichts, manchmal Kopfschmerz oder Nasenbluten. Behandlung: Bewegung, weniger Salz und Gewicht, Medikamente, die Gefäße weiten oder Wasser ausschwemmen.",
+   "function": "Der Druck in den Arterien ist dauerhaft erhöht, meist ohne einzelne Ursache; das verschleißt Gefäße, Herz und Nieren. Typisch: jahrelang meist nichts, manchmal Kopfschmerz oder Nasenbluten. Behandlung: Bewegung, weniger Salz und Gewicht, Medikamente, die Gefäße weiten oder Wasser ausschwemmen; ab 140 zu 90 gilt er als hoch, unter Behandlung sind oben 120 bis 129 das Ziel, wenn man es gut verträgt. Warnzeichen: sehr hohe Werte zusammen mit Brustschmerz, Atemnot, Lähmung oder unscharfem Sehen: Notruf.",
    "images": [],
    "en": "High blood pressure",
    "synonyms": [
@@ -137,7 +137,7 @@
    "name": "Herzschwäche",
    "parent": "heart_vessels",
    "etymology": "Englisch 'Versagen des Herzens'",
-   "function": "Das Herz pumpt nicht mehr genug Blut für den Körper; es staut sich in die Lunge oder in die Beine zurück. Typisch: Atemnot auf der Treppe oder im Liegen, dicke Knöchel, Müdigkeit. Behandlung: Medikamente, die das Herz entlasten und Wasser ausschwemmen, Training, Behandlung der Ursache.",
+   "function": "Das Herz pumpt nicht mehr genug Blut für den Körper; es staut sich in die Lunge oder in die Beine zurück. Typisch: Atemnot auf der Treppe oder im Liegen, dicke Knöchel, Müdigkeit. Behandlung: mehrere Medikamente zusammen, die das Herz entlasten und Wasser ausschwemmen, darunter ursprüngliche Diabetes-Tabletten (SGLT2-Hemmer); Training, Behandlung der Ursache. Warnzeichen: mehr als zwei Kilogramm Zunahme innerhalb von drei Tagen, Atemnot in Ruhe oder nachts.",
    "images": [],
    "en": "Heart failure",
    "synonyms": [
@@ -307,7 +307,7 @@
    "name": "Myokarditis",
    "parent": "heart_vessels",
    "etymology": "Griechisch mys 'Muskel' + kardia 'Herz'",
-   "function": "Der Herzmuskel ist entzündet, meist nach einer Virusinfektion wie einer Erkältung. Typisch: Müdigkeit, Herzstolpern, Brustschmerz oder Atemnot Tage nach einem Infekt. Behandlung: monatelang kein Sport, Schonung, Medikamente für das Herz.",
+   "function": "Der Herzmuskel ist entzündet, meist nach einer Virusinfektion wie einer Erkältung. Typisch: Müdigkeit, Herzstolpern, Brustschmerz oder Atemnot Tage nach einem Infekt. Behandlung: kein Sport, solange sie aktiv ist, Medikamente für das Herz; Untersuchungen wie Ultraschall und MRT entscheiden, wann Training wieder erlaubt ist, oft nach Wochen bis Monaten.",
    "images": [],
    "en": "Myocarditis",
    "synonyms": [
@@ -401,7 +401,7 @@
    "name": "Tiefe Venenthrombose",
    "parent": "heart_vessels",
    "etymology": "Griechisch thrombos 'Gerinnsel'",
-   "function": "Ein Gerinnsel verschließt eine tiefe Vene, meist im Bein, nach langem Liegen, einer Operation oder Verletzung. Typisch: ein Bein geschwollen, warm, gespannt und schmerzhaft. Behandlung: gerinnungshemmende Medikamente, Kompression, Bewegung.",
+   "function": "Ein Gerinnsel verschließt eine tiefe Vene, meist im Bein, nach langem Liegen, einer Operation oder Verletzung. Typisch: ein Bein geschwollen, warm, gespannt und schmerzhaft. Behandlung: gerinnungshemmende Medikamente, Kompression, Bewegung. Warnzeichen: plötzliche Atemnot oder Schmerz beim Einatmen: Das Gerinnsel kann in der Lunge sein, Notruf.",
    "images": [],
    "en": "Deep vein thrombosis",
    "synonyms": [
@@ -475,7 +475,7 @@
    "name": "Ohnmacht",
    "parent": "heart_vessels",
    "etymology": "Griechisch synkope 'Abschneiden'",
-   "function": "Gefäße weiten sich und das Herz wird kurz langsamer, sodass das Gehirn für einen Moment zu wenig Blut bekommt. Typisch: Wärme, Schwindel und Schwarzwerden vor Augen, kurzes Umfallen, schnelle Erholung. Behandlung: hinlegen mit hohen Beinen, trinken; Untersuchung, wenn es bei Belastung oder ohne Vorwarnung passiert.",
+   "function": "Gefäße weiten sich und das Herz wird kurz langsamer, sodass das Gehirn für einen Moment zu wenig Blut bekommt. Typisch: Wärme, Schwindel und Schwarzwerden vor Augen, kurzes Umfallen, schnelle Erholung. Behandlung: hinlegen mit hohen Beinen, trinken; Untersuchung, wenn es bei Belastung oder ohne Vorwarnung passiert. Warnzeichen: bei Belastung, im Liegen, mit Brustschmerz oder Herzrasen oder bei einem plötzlichen Todesfall in der Familie.",
    "images": [],
    "en": "Fainting",
    "synonyms": [
@@ -514,6 +514,113 @@
    ]
   },
   {
+   "id": "pericarditis",
+   "name": "Herzbeutelentzündung",
+   "parent": "heart_vessels",
+   "etymology": "Griechisch peri 'um herum' + kardia 'Herz'",
+   "function": "Der Beutel um das Herz ist entzündet, meist nach einer Virusinfektion; seine Blätter reiben, und dazwischen kann sich Flüssigkeit sammeln. Typisch: stechender Schmerz hinter dem Brustbein, stärker beim Einatmen und im Liegen, besser beim Vorbeugen. Behandlung: entzündungshemmende Medikamente zusammen mit Colchicin über Wochen, kein Sport, bis sie ausgeheilt ist. Warnzeichen: Ohnmacht, gestaute Halsvenen und Atemnot: Flüssigkeit drückt das Herz zusammen, Notruf.",
+   "images": [],
+   "en": "Pericarditis",
+   "synonyms": [
+    "Perikarditis"
+   ],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "pericardium",
+     "Herzbeutel"
+    ],
+    [
+     "Human Cardiovascular System",
+     "pericardial_fluid",
+     "Perikardflüssigkeit"
+    ]
+   ]
+  },
+  {
+   "id": "supraventricular_tachycardia",
+   "name": "Anfallsweises Herzrasen",
+   "parent": "heart_vessels",
+   "etymology": "Lateinisch supra 'oberhalb' + griechisch tachys 'schnell'",
+   "function": "Eine zusätzliche elektrische Bahn lässt das Signal an der Grenze von Vorhöfen und Kammern im Kreis laufen; das Herz rast plötzlich los. Typisch: Puls von 150 bis 220, der wie auf Knopfdruck beginnt und endet, oft bei jungen gesunden Menschen. Behandlung: kräftig pressen wie auf der Toilette, dann hinlegen mit hohen Beinen; ein Medikament über die Vene; auf Dauer Veröden der Bahn über einen Katheter. Warnzeichen: Brustschmerz, Ohnmacht, Atemnot.",
+   "images": [],
+   "en": "Supraventricular tachycardia",
+   "synonyms": [
+    "Supraventrikuläre Tachykardie"
+   ],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "av_node",
+     "AV-Knoten"
+    ],
+    [
+     "Human Cardiovascular System",
+     "av_bundle",
+     "His-Bündel"
+    ]
+   ]
+  },
+  {
+   "id": "aortic_dissection",
+   "name": "Aortendissektion",
+   "parent": "heart_vessels",
+   "etymology": "Lateinisch dissecare 'zerschneiden'",
+   "function": "Die innere Schicht der Aorta reißt ein; Blut drängt in die Wand, spaltet sie und kann Äste abschneiden. Typisch: plötzlicher reißender Schmerz in der Brust oder zwischen den Schulterblättern, der wandern kann, unterschiedlicher Puls an beiden Armen. Behandlung: Notruf, sofort den Blutdruck senken, Operation oder Stent. Warnzeichen: Jeder plötzliche reißende Brustschmerz ist ein Notfall.",
+   "images": [],
+   "en": "Aortic dissection",
+   "synonyms": [
+    "Riss in der Aortenwand"
+   ],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "tunica_intima",
+     "Tunica intima"
+    ],
+    [
+     "Human Cardiovascular System",
+     "tunica_media",
+     "Tunica media"
+    ],
+    [
+     "Human Cardiovascular System",
+     "ascending_aorta",
+     "Aufsteigende Aorta"
+    ]
+   ]
+  },
+  {
+   "id": "venous_insufficiency",
+   "name": "Chronische Venenschwäche",
+   "parent": "heart_vessels",
+   "etymology": "Lateinisch vena 'Vene' + insufficiens 'nicht ausreichend'",
+   "function": "Undichte Klappen lassen Blut in die Beinvenen zurücksacken; der Druck presst Flüssigkeit ins Gewebe und schädigt die Haut. Typisch: schwere, abends geschwollene Beine, braune Flecken über dem Knöchel, später eine offene Wunde, die kaum heilt. Behandlung: Kompressionsstrümpfe, gehen, Beine hochlegen, kranke Venen verschließen, Wundpflege.",
+   "images": [],
+   "en": "Chronic venous insufficiency",
+   "synonyms": [
+    "Offenes Bein",
+    "Chronisch-venöse Insuffizienz"
+   ],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "venous_valves",
+     "Venenklappen"
+    ],
+    [
+     "Human Cardiovascular System",
+     "perforating_veins",
+     "Perforansvenen"
+    ],
+    [
+     "Human Skin and Senses",
+     "subcutis",
+     "Unterhaut"
+    ]
+   ]
+  },
+  {
    "id": "lungs",
    "name": "Krankheiten: Atemwege und Lunge",
    "parent": "diseases",
@@ -527,7 +634,7 @@
    "name": "Erkältung",
    "parent": "lungs",
    "etymology": "Altenglisch cald 'kalt'",
-   "function": "Eines von vielen Viren befällt die Schleimhaut von Nase und Rachen; der Körper braucht etwa eine Woche, um es loszuwerden. Typisch: laufende Nase, Halsweh, Husten, wenig oder kein Fieber. Behandlung: Ruhe, trinken, wenige Tage Nasenspray; Antibiotika helfen nicht.",
+   "function": "Eines von vielen Viren befällt die Schleimhaut von Nase und Rachen; der Körper braucht etwa eine Woche, um es loszuwerden. Typisch: laufende Nase, Halsweh, Husten, wenig oder kein Fieber. Behandlung: Ruhe, trinken, wenige Tage Nasenspray; Antibiotika helfen nicht. Warnzeichen: Atemnot, Fieber über mehr als drei Tage oder erneute Verschlechterung nach einer Besserung.",
    "images": [],
    "en": "Common cold",
    "synonyms": [
@@ -552,7 +659,7 @@
    "name": "Grippe",
    "parent": "lungs",
    "etymology": "Italienisch influenza 'Einfluss'",
-   "function": "Das Influenzavirus zerstört Zellen der Atemwege und kann Bakterien den Weg bahnen. Typisch: plötzlich hohes Fieber, Gliederschmerzen, trockener Husten, starke Erschöpfung. Behandlung: Ruhe, trinken, bei frühem Beginn Medikamente gegen das Virus; jährliche Impfung beugt vor.",
+   "function": "Das Influenzavirus zerstört Zellen der Atemwege und kann Bakterien den Weg bahnen. Typisch: plötzlich hohes Fieber, Gliederschmerzen, trockener Husten, starke Erschöpfung. Behandlung: Ruhe, trinken, bei frühem Beginn Medikamente gegen das Virus; jährliche Impfung senkt das Risiko, vor allem für einen schweren Verlauf. Warnzeichen: Atemnot, Verwirrtheit, Brustschmerz oder erneutes Fieber nach einer Besserung.",
    "images": [],
    "en": "Influenza",
    "synonyms": [
@@ -576,7 +683,7 @@
    "name": "COVID-19",
    "parent": "lungs",
    "etymology": "Englische Abkürzung: coronavirus disease 2019",
-   "function": "Ein Coronavirus dringt über ein Eiweiß auf der Oberfläche in Zellen ein; in schweren Fällen entzünden sich Lunge und Gefäße. Typisch: Fieber, Husten, Riechverlust, Müdigkeit, in schweren Fällen Atemnot. Behandlung: Ruhe; bei schwerem Verlauf Sauerstoff und Medikamente, die die Entzündung dämpfen; Impfung schützt vor schwerer Krankheit.",
+   "function": "Ein Coronavirus dringt über ein Eiweiß auf der Oberfläche in Zellen ein; in schweren Fällen entzünden sich Lunge und Gefäße. Typisch: Fieber, Husten, Riechverlust, Müdigkeit, in schweren Fällen Atemnot. Behandlung: Ruhe; bei schwerem Verlauf Sauerstoff und Medikamente, die die Entzündung dämpfen; Impfung schützt vor schwerer Krankheit. Warnzeichen: Atemnot in Ruhe, blaue Lippen, Verwirrtheit, Brustschmerz.",
    "images": [],
    "en": "COVID-19",
    "synonyms": [
@@ -600,7 +707,7 @@
    "name": "Nasennebenhöhlenentzündung",
    "parent": "lungs",
    "etymology": "Lateinisch sinus 'Höhlung, Krümmung'",
-   "function": "Geschwollene Schleimhaut verschließt die Ausgänge der Nasennebenhöhlen; Schleim staut sich und entzündet sich. Typisch: Druck in Stirn oder Wangen, der beim Bücken zunimmt, verstopfte Nase. Behandlung: Nasenspray, Spülen mit Salzwasser, Schmerzmittel; nur selten Antibiotika.",
+   "function": "Geschwollene Schleimhaut verschließt die Ausgänge der Nasennebenhöhlen; Schleim staut sich und entzündet sich. Typisch: Druck in Stirn oder Wangen, der beim Bücken zunimmt, verstopfte Nase. Behandlung: Nasenspray, Spülen mit Salzwasser, Schmerzmittel; nur selten Antibiotika. Warnzeichen: geschwollenes Augenlid, Doppelbilder, steifer Nacken, starker Kopfschmerz.",
    "images": [],
    "en": "Sinusitis",
    "synonyms": [
@@ -624,7 +731,7 @@
    "name": "Mandelentzündung",
    "parent": "lungs",
    "etymology": "Lateinisch tonsillae 'Mandeln'",
-   "function": "Viren oder Streptokokken entzünden die Gaumenmandeln. Typisch: Halsschmerzen, Schmerz beim Schlucken, Fieber, rote Mandeln mit gelben Flecken. Behandlung: Schmerzmittel, trinken; Antibiotika, wenn Bakterien die Ursache sind.",
+   "function": "Viren oder Streptokokken entzünden die Gaumenmandeln. Typisch: Halsschmerzen, Schmerz beim Schlucken, Fieber, rote Mandeln mit gelben Flecken. Behandlung: Schmerzmittel, trinken; Antibiotika nur, wenn Streptokokken wahrscheinlich sind und man schwer krank ist; die meisten heilen ohne. Warnzeichen: der Mund geht kaum auf, Speichel lässt sich nicht schlucken, Atemnot.",
    "images": [],
    "en": "Tonsillitis",
    "synonyms": [
@@ -668,7 +775,7 @@
    "name": "Akute Bronchitis",
    "parent": "lungs",
    "etymology": "Griechisch bronchos 'Luftröhre'",
-   "function": "Viren entzünden die Schleimhaut der Bronchien, meist nach einer Erkältung. Typisch: Husten über zwei bis drei Wochen, erst trocken, dann mit Auswurf. Behandlung: Ruhe, trinken; Antibiotika sind fast nie nötig.",
+   "function": "Viren entzünden die Schleimhaut der Bronchien, meist nach einer Erkältung. Typisch: Husten über zwei bis drei Wochen, erst trocken, dann mit Auswurf. Behandlung: Ruhe, trinken; Antibiotika sind fast nie nötig. Warnzeichen: Blut im Auswurf, Atemnot, hohes Fieber, Husten über mehr als acht Wochen.",
    "images": [],
    "en": "Acute bronchitis",
    "refs": [
@@ -708,7 +815,7 @@
    "name": "Asthma",
    "parent": "lungs",
    "etymology": "Griechisch asthma 'Keuchen'",
-   "function": "Überempfindliche Atemwege reagieren auf Pollen, kalte Luft oder Anstrengung: Der Muskel verkrampft, die Schleimhaut schwillt, Schleim entsteht. Typisch: Anfälle von Atemnot mit Pfeifen beim Ausatmen, nächtlicher Husten. Behandlung: Spray, das die Atemwege öffnet, Spray, das die Entzündung beruhigt, Auslöser meiden.",
+   "function": "Überempfindliche Atemwege reagieren auf Pollen, kalte Luft oder Anstrengung: Der Muskel verkrampft, die Schleimhaut schwillt, Schleim entsteht. Typisch: Anfälle von Atemnot mit Pfeifen beim Ausatmen, nächtlicher Husten. Behandlung: Spray, das die Entzündung beruhigt, oft in einem Gerät mit einem, das die Atemwege öffnet; das öffnende Spray allein wird Erwachsenen und Jugendlichen nicht mehr empfohlen; Auslöser meiden. Warnzeichen: das Spray hilft nicht, Sprechen nur in einzelnen Wörtern, blaue Lippen: Notruf.",
    "images": [],
    "en": "Asthma",
    "synonyms": [
@@ -778,7 +885,7 @@
    "name": "Tuberkulose",
    "parent": "lungs",
    "etymology": "Lateinisch tuberculum 'Klümpchen'",
-   "function": "Langsam wachsende Bakterien aus der Luft setzen sich in der Lunge fest; Abwehrzellen mauern sie ein, manchmal für Jahrzehnte. Typisch: wochenlanger Husten, Nachtschweiß, Gewichtsverlust, Blut im Auswurf. Behandlung: mehrere Antibiotika zusammen für mindestens sechs Monate.",
+   "function": "Langsam wachsende Bakterien aus der Luft setzen sich in der Lunge fest; Abwehrzellen mauern sie ein, manchmal für Jahrzehnte. Typisch: wochenlanger Husten, Nachtschweiß, Gewichtsverlust, Blut im Auswurf. Behandlung: mehrere Antibiotika zusammen, meist sechs Monate lang; bei manchen reichen vier Monate.",
    "images": [],
    "en": "Tuberculosis",
    "synonyms": [
@@ -826,7 +933,7 @@
    "name": "Pneumothorax",
    "parent": "lungs",
    "etymology": "Griechisch pneuma 'Luft' + thorax 'Brust'",
-   "function": "Luft dringt in den Spalt zwischen Lunge und Brustwand; die Lunge verliert ihren Halt und fällt zusammen. Typisch: plötzlicher stechender Schmerz auf einer Seite, Atemnot. Behandlung: kleine heilen von selbst, größere brauchen einen Schlauch, der die Luft absaugt.",
+   "function": "Luft dringt in den Spalt zwischen Lunge und Brustwand; die Lunge verliert ihren Halt und fällt zusammen. Typisch: plötzlicher stechender Schmerz auf einer Seite, Atemnot. Behandlung: bei wenig Beschwerden reicht oft Beobachten; sonst wird die Luft über eine Nadel oder einen Schlauch abgesaugt; bei zunehmender Atemnot ist es ein Notfall.",
    "images": [],
    "en": "Pneumothorax",
    "synonyms": [
@@ -912,7 +1019,7 @@
    "name": "Mukoviszidose",
    "parent": "lungs",
    "etymology": "Lateinisch mucus 'Schleim' + viscidus 'klebrig'",
-   "function": "Ein fehlerhafter Chloridkanal, von beiden Eltern geerbt, macht Schleim zäh; er verstopft Atemwege und Bauchspeicheldrüse. Typisch: ständiger Husten, wiederholte Lungeninfekte, fettiger Stuhl, salziger Schweiß. Behandlung: täglich Schleim lösen, Antibiotika, Enzyme zum Essen, Medikamente, die den Kanal reparieren.",
+   "function": "Ein fehlerhafter Chloridkanal, von beiden Eltern geerbt, macht Schleim zäh; er verstopft Atemwege und Bauchspeicheldrüse. Typisch: ständiger Husten, wiederholte Lungeninfekte, fettiger Stuhl, salziger Schweiß. Behandlung: täglich Schleim lösen, Antibiotika, Enzyme zum Essen, Medikamente, die dem fehlerhaften Kanal zur Arbeit verhelfen (Modulatoren).",
    "images": [],
    "en": "Cystic fibrosis",
    "synonyms": [
@@ -947,6 +1054,79 @@
      "Human Respiratory System",
      "peripheral_chemoreceptors",
      "Periphere Chemorezeptoren"
+    ]
+   ]
+  },
+  {
+   "id": "croup",
+   "name": "Pseudokrupp",
+   "parent": "lungs",
+   "etymology": "Schottisch croup 'krächzen'",
+   "function": "Ein Virus lässt die Schleimhaut unter den Stimmlippen anschwellen; bei kleinen Kindern ist der Atemweg dort ohnehin eng. Typisch: nachts bellender Husten, heisere Stimme, lautes Einatmen. Behandlung: das Kind beruhigen, kühle Luft, eine einzelne Gabe Kortison; im Krankenhaus ein Medikament zum Inhalieren. Warnzeichen: Geräusch auch in Ruhe, eingezogene Haut zwischen den Rippen, blaue Lippen: Notruf.",
+   "images": [],
+   "en": "Croup",
+   "synonyms": [
+    "Krupphusten"
+   ],
+   "refs": [
+    [
+     "Human Respiratory System",
+     "larynx",
+     "Kehlkopf"
+    ],
+    [
+     "Human Respiratory System",
+     "trachea",
+     "Luftröhre"
+    ]
+   ]
+  },
+  {
+   "id": "bronchiolitis",
+   "name": "Bronchiolitis",
+   "parent": "lungs",
+   "etymology": "Griechisch bronchion 'kleine Luftröhre'",
+   "function": "Ein Virus, meist RSV, entzündet die kleinsten Atemwege von Babys; Schwellung, Schleim und tote Zellen verstopfen sie. Typisch: erst Schnupfen, dann schnelle Atmung, Husten, schlechtes Trinken im ersten Lebensjahr. Behandlung: Nase spülen, kleine Mahlzeiten, bei Bedarf Sauerstoff und Flüssigkeit; Sprays, Kortison und Antibiotika helfen nicht. Eine Spritze mit fertigen Antikörpern schützt Babys in ihrer ersten RSV-Saison. Warnzeichen: Atempausen, Trinken von weniger als der Hälfte, blaue Lippen.",
+   "images": [],
+   "en": "Bronchiolitis",
+   "synonyms": [
+    "RSV-Infektion"
+   ],
+   "refs": [
+    [
+     "Human Respiratory System",
+     "bronchioles",
+     "Bronchiolen"
+    ],
+    [
+     "Human Immune System",
+     "viruses",
+     "Viren"
+    ]
+   ]
+  },
+  {
+   "id": "carbon_monoxide_poisoning",
+   "name": "Kohlenmonoxidvergiftung",
+   "parent": "lungs",
+   "etymology": "Griechisch monos 'einzeln' + oxys 'scharf'",
+   "function": "Ein geruchloses Gas aus einer defekten Heizung oder einem Holzkohlegrill im Haus bindet viel fester an Hämoglobin als Sauerstoff; das Gewebe erstickt. Typisch: Kopfschmerz, Schwindel und Übelkeit bei mehreren Bewohnern gleichzeitig, draußen besser. Behandlung: hinaus, Fenster nur im Vorbeigehen öffnen, Notruf, reiner Sauerstoff. Ein Warnmelder in der Wohnung warnt rechtzeitig. Warnzeichen: Schläfrigkeit, Verwirrtheit, Ohnmacht.",
+   "images": [],
+   "en": "Carbon monoxide poisoning",
+   "synonyms": [
+    "CO-Vergiftung",
+    "Rauchgasvergiftung"
+   ],
+   "refs": [
+    [
+     "Human Respiratory System",
+     "carbon_monoxide",
+     "Kohlenmonoxid"
+    ],
+    [
+     "Human Cardiovascular System",
+     "carboxyhaemoglobin",
+     "Carboxyhämoglobin"
     ]
    ]
   },
@@ -1013,7 +1193,7 @@
    "name": "Refluxkrankheit",
    "parent": "digestion",
    "etymology": "Lateinisch refluere 'zurückfließen'",
-   "function": "Der untere Schließmuskel der Speiseröhre schließt schlecht; Magensäure steigt auf und verätzt die Schleimhaut. Typisch: Brennen hinter dem Brustbein, stärker nach dem Essen und im Liegen, saurer Geschmack. Behandlung: kleine Mahlzeiten, nachts den Kopf hochlagern, abnehmen, Medikamente gegen Säure.",
+   "function": "Der untere Schließmuskel der Speiseröhre schließt schlecht; Magensäure steigt auf und verätzt die Schleimhaut. Typisch: Brennen hinter dem Brustbein, stärker nach dem Essen und im Liegen, saurer Geschmack. Behandlung: kleine Mahlzeiten, nachts den Kopf hochlagern, abnehmen, Medikamente gegen Säure. Warnzeichen: Schluckstörung, Erbrechen von Blut, schwarzer Stuhl, Gewichtsverlust; Druck in der Brust bei Belastung kann vom Herzen kommen.",
    "images": [],
    "en": "Gastro-oesophageal reflux disease",
    "synonyms": [
@@ -1088,7 +1268,7 @@
    "name": "Magen-Darm-Infekt",
    "parent": "digestion",
    "etymology": "Griechisch gaster 'Magen' + enteron 'Darm'",
-   "function": "Viren, Bakterien oder ihre Gifte reizen die Darmschleimhaut; sie gibt Wasser und Salze ab, statt sie aufzunehmen. Typisch: Durchfall, Erbrechen, Krämpfe, manchmal Fieber; gefährlich ist der Wasserverlust. Behandlung: Trinken mit Zucker und Salz, Ruhe, Hände waschen.",
+   "function": "Viren, Bakterien oder ihre Gifte reizen die Darmschleimhaut; sie gibt Wasser und Salze ab, statt sie aufzunehmen. Typisch: Durchfall, Erbrechen, Krämpfe, manchmal Fieber; gefährlich ist der Wasserverlust. Behandlung: Trinken mit Zucker und Salz, Ruhe, Hände waschen. Warnzeichen: Blut im Stuhl, stundenlang kein Urin, Schläfrigkeit; Babys und alte Menschen trocknen schnell aus.",
    "images": [],
    "en": "Gastroenteritis",
    "synonyms": [
@@ -1137,7 +1317,7 @@
    "name": "Blinddarmentzündung",
    "parent": "digestion",
    "etymology": "Lateinisch appendix 'Anhängsel'",
-   "function": "Der Eingang des Wurmfortsatzes ist verstopft; Bakterien vermehren sich darin und entzünden die Wand, die platzen kann. Typisch: Schmerz, der vom Nabel in den rechten Unterbauch wandert, Fieber, Übelkeit. Behandlung: Entfernen des Wurmfortsatzes, in leichten Fällen Antibiotika.",
+   "function": "Der Eingang des Wurmfortsatzes ist verstopft; Bakterien vermehren sich darin und entzünden die Wand, die platzen kann. Typisch: Schmerz, der vom Nabel in den rechten Unterbauch wandert, Fieber, Übelkeit. Behandlung: Entfernen des Wurmfortsatzes; in leichten Fällen können Antibiotika reichen, aber etwa vier von zehn bekommen sie dann innerhalb von zehn Jahren wieder.",
    "images": [],
    "en": "Appendicitis",
    "synonyms": [
@@ -1201,7 +1381,7 @@
    "name": "Verstopfung",
    "parent": "digestion",
    "etymology": "Lateinisch constipare 'zusammendrücken'",
-   "function": "Stuhl bleibt zu lange im Dickdarm; ihm wird immer mehr Wasser entzogen und er wird hart. Typisch: seltener harter Stuhl, starkes Pressen, Völlegefühl. Behandlung: Ballaststoffe, trinken, Bewegung, genug Zeit; milde Abführmittel.",
+   "function": "Stuhl bleibt zu lange im Dickdarm; ihm wird immer mehr Wasser entzogen und er wird hart. Typisch: seltener harter Stuhl, starkes Pressen, Völlegefühl. Behandlung: Ballaststoffe, trinken, Bewegung, genug Zeit; milde Abführmittel. Warnzeichen: Blut im Stuhl, Gewichtsverlust, plötzliche Veränderung nach dem 50. Lebensjahr, Erbrechen mit aufgetriebenem Bauch.",
    "images": [],
    "en": "Constipation",
    "synonyms": [
@@ -1225,7 +1405,7 @@
    "name": "Hämorrhoiden",
    "parent": "digestion",
    "etymology": "Griechisch haima 'Blut' + rhoos 'fließen'",
-   "function": "Die Gefäßpolster, die den After mit abdichten, sind vergrößert und rutschen nach unten, oft durch Pressen. Typisch: hellrotes Blut am Papier, Jucken, Knoten am After. Behandlung: weicher Stuhl, Salben, Abbinden mit Gummiringen.",
+   "function": "Die Gefäßpolster, die den After mit abdichten, sind vergrößert und rutschen nach unten, oft durch Pressen. Typisch: hellrotes Blut am Papier, Jucken, Knoten am After. Behandlung: weicher Stuhl, Salben, Abbinden mit Gummiringen. Warnzeichen: Blut im Stuhl sollte man immer untersuchen lassen, weil Darmkrebs genauso bluten kann.",
    "images": [],
    "en": "Haemorrhoids",
    "synonyms": [
@@ -1432,7 +1612,7 @@
    "name": "Fettleber",
    "parent": "digestion",
    "etymology": "Englisch 'Leber voller Fett'",
-   "function": "Leberzellen speichern Fett, durch Übergewicht, Zucker oder Alkohol; ein Teil der Lebern entzündet sich. Typisch: meist nichts, manchmal Druck auf der rechten Seite. Behandlung: abnehmen, Bewegung, kein Alkohol; frühe Stadien bilden sich ganz zurück.",
+   "function": "Leberzellen speichern Fett, durch Übergewicht, Zucker oder Alkohol; bei manchen Menschen entzündet sich die Leber und vernarbt. Typisch: meist nichts, manchmal Druck auf der rechten Seite. Behandlung: abnehmen, Bewegung, kein Alkohol; frühe Stadien können sich ganz zurückbilden; für vernarbte, noch nicht zirrhotische Lebern gibt es neuere Medikamente.",
    "images": [],
    "en": "Fatty liver disease",
    "synonyms": [
@@ -1480,7 +1660,7 @@
    "name": "Gallensteine",
    "parent": "digestion",
    "etymology": "Altenglisch galla 'Galle'",
-   "function": "Cholesterin in eingedickter Galle bildet Kristalle, die zu Steinen wachsen; einer kann in einem Gang stecken bleiben. Typisch: Krämpfe im rechten Oberbauch nach fettem Essen; Fieber oder gelbe Haut bedeuten Notfall. Behandlung: Schmerzmittel, Entfernen der Gallenblase, Herausholen eines festen Steins über ein Endoskop.",
+   "function": "Cholesterin in eingedickter Galle bildet Kristalle, die zu Steinen wachsen; einer kann in einem Gang stecken bleiben. Typisch: Krämpfe im rechten Oberbauch nach fettem Essen; Fieber oder gelbe Haut bedeuten Notfall. Behandlung: Schmerzmittel, Entfernen der Gallenblase, Herausholen eines festen Steins über ein Endoskop. Warnzeichen: Fieber, Schüttelfrost, gelbe Augen, Schmerz über mehr als sechs Stunden.",
    "images": [],
    "en": "Gallstones",
    "synonyms": [
@@ -1504,7 +1684,7 @@
    "name": "Akute Pankreatitis",
    "parent": "digestion",
    "etymology": "Griechisch pan 'alle' + kreas 'Fleisch'",
-   "function": "Verdauungsenzyme werden zu früh aktiv und verdauen die Drüse selbst, meist wegen eines Gallensteins oder Alkohols. Typisch: starker gürtelförmiger Schmerz im Oberbauch bis in den Rücken, Erbrechen. Behandlung: Krankenhaus, Flüssigkeit, Schmerzmittel, Beseitigen der Ursache.",
+   "function": "Verdauungsenzyme werden zu früh aktiv und verdauen die Drüse selbst, meist wegen eines Gallensteins oder Alkohols. Typisch: starker gürtelförmiger Schmerz im Oberbauch bis in den Rücken, Erbrechen. Behandlung: Krankenhaus, Flüssigkeit, Schmerzmittel, in leichten Fällen früh wieder essen, Beseitigen der Ursache.",
    "images": [],
    "en": "Acute pancreatitis",
    "synonyms": [
@@ -1572,6 +1752,88 @@
    ]
   },
   {
+   "id": "anal_fissure",
+   "name": "Analfissur",
+   "parent": "digestion",
+   "etymology": "Lateinisch fissura 'Spaltung'",
+   "function": "Harter Stuhl reißt die Haut im Analkanal ein; der Schließmuskel verkrampft vor Schmerz und drückt die Durchblutung ab, deshalb heilt der Riss schlecht. Typisch: schneidender Schmerz beim Stuhlgang und lange danach, hellrotes Blut am Papier. Behandlung: weicher Stuhl durch Ballaststoffe und Trinken, warme Sitzbäder, Salbe, die den Schließmuskel entspannt; selten eine Operation.",
+   "images": [],
+   "en": "Anal fissure",
+   "synonyms": [
+    "Einriss am After"
+   ],
+   "refs": [
+    [
+     "Human Digestive System",
+     "anal_canal",
+     "Analkanal"
+    ],
+    [
+     "Human Digestive System",
+     "internal_anal_sphincter",
+     "Innerer Afterschließmuskel"
+    ]
+   ]
+  },
+  {
+   "id": "oesophageal_cancer",
+   "name": "Speiseröhrenkrebs",
+   "parent": "digestion",
+   "etymology": "Griechisch oisophagos 'Speiseröhre'",
+   "function": "Schleimhautzellen werden zu Krebs: im oberen Teil meist durch Rauchen und Alkohol, im unteren durch jahrelangen Säurerückfluss. Typisch: Essen bleibt stecken, erst festes, später auch weiches; Gewichtsverlust. Behandlung: Medikamente und Bestrahlung, Operation, Stent, der den Weg offen hält. Warnzeichen: Jede neue Schluckstörung sollte bald untersucht werden.",
+   "images": [],
+   "en": "Oesophageal cancer",
+   "synonyms": [
+    "Ösophaguskarzinom"
+   ],
+   "refs": [
+    [
+     "Human Digestive System",
+     "oesophagus",
+     "Speiseröhre"
+    ],
+    [
+     "Human Digestive System",
+     "lower_oesophageal_sphincter",
+     "Unterer Speiseröhrenschließmuskel"
+    ],
+    [
+     "Cell Biology",
+     "cancer_cell",
+     "Krebszelle"
+    ]
+   ]
+  },
+  {
+   "id": "liver_cancer",
+   "name": "Leberkrebs",
+   "parent": "digestion",
+   "etymology": "Griechisch hepar 'Leber' + karkinos 'Krebs'",
+   "function": "Leberzellen, die sich in einer vernarbten oder infizierten Leber immer wieder teilen müssen, werden zu Krebs. Typisch: lange nichts, dann Druck rechts oben, Gewichtsverlust, gelbe Augen. Behandlung: Herausschneiden oder neue Leber, Zerstören mit Hitze, Medikamente; Impfung gegen Hepatitis B und regelmäßiger Ultraschall bei Zirrhose schützen.",
+   "images": [],
+   "en": "Liver cancer",
+   "synonyms": [
+    "Leberzellkarzinom"
+   ],
+   "refs": [
+    [
+     "Human Digestive System",
+     "hepatocytes",
+     "Hepatozyten"
+    ],
+    [
+     "Human Digestive System",
+     "liver",
+     "Leber"
+    ],
+    [
+     "Cell Biology",
+     "cancer_cell",
+     "Krebszelle"
+    ]
+   ]
+  },
+  {
    "id": "kidneys",
    "name": "Krankheiten: Nieren und Harnwege",
    "parent": "diseases",
@@ -1585,7 +1847,7 @@
    "name": "Blasenentzündung",
    "parent": "kidneys",
    "etymology": "Griechisch kystis 'Blase'",
-   "function": "Darmbakterien steigen durch die Harnröhre in die Blase auf; Frauen trifft es öfter, weil ihre Harnröhre kurz ist. Typisch: Brennen beim Wasserlassen, ständiger Drang, trüber Urin, kein Fieber. Behandlung: trinken, Schmerzmittel, kurz Antibiotika.",
+   "function": "Darmbakterien steigen durch die Harnröhre in die Blase auf; Frauen trifft es öfter, weil ihre Harnröhre kurz ist. Typisch: Brennen beim Wasserlassen, ständiger Drang, trüber Urin, kein Fieber. Behandlung: trinken, Schmerzmittel; leichte heilen oft so, sonst kurz Antibiotika. Warnzeichen: Fieber, Flankenschmerz, Blut im Urin; Männer, Kinder und Schwangere sollten immer zum Arzt.",
    "images": [],
    "en": "Cystitis",
    "synonyms": [
@@ -1633,7 +1895,7 @@
    "name": "Nierensteine",
    "parent": "kidneys",
    "etymology": "Griechisch nephros 'Niere' + lithos 'Stein'",
-   "function": "Salze in konzentriertem Urin bilden Kristalle; der Schmerz beginnt, wenn ein Stein in den Harnleiter rutscht und stecken bleibt. Typisch: heftiger wellenförmiger Schmerz von der Flanke zur Leiste, Unruhe, Blut im Urin. Behandlung: Schmerzmittel, trinken, Zertrümmern oder Entfernen größerer Steine; Fieber ist ein Notfall.",
+   "function": "Salze in konzentriertem Urin bilden Kristalle; der Schmerz beginnt, wenn ein Stein in den Harnleiter rutscht und stecken bleibt. Typisch: heftiger wellenförmiger Schmerz von der Flanke zur Leiste, Unruhe, Blut im Urin. Behandlung: Schmerzmittel, trinken, Zertrümmern oder Entfernen größerer Steine; Fieber ist ein Notfall. Warnzeichen: Fieber oder Schüttelfrost oder gar kein Urin: Notfall.",
    "images": [],
    "en": "Kidney stones",
    "synonyms": [
@@ -1681,7 +1943,7 @@
    "name": "Chronische Nierenkrankheit",
    "parent": "kidneys",
    "etymology": "Griechisch chronos 'Zeit'",
-   "function": "Diabetes, Bluthochdruck oder Entzündung zerstören über Jahre einen Filter nach dem anderen. Typisch: lange nichts, dann Müdigkeit, Juckreiz, Schwellungen, hoher Blutdruck. Behandlung: Blutdruck und Zucker einstellen, schützende Medikamente, zuletzt Dialyse oder eine neue Niere.",
+   "function": "Diabetes, Bluthochdruck oder Entzündung zerstören über Jahre einen Filter nach dem anderen. Typisch: lange nichts, dann Müdigkeit, Juckreiz, Schwellungen, hoher Blutdruck. Behandlung: Blutdruck und Zucker einstellen, Medikamente, die die Filter schützen (etwa SGLT2-Hemmer), zuletzt Dialyse oder eine neue Niere.",
    "images": [],
    "en": "Chronic kidney disease",
    "synonyms": [
@@ -1794,6 +2056,80 @@
    ]
   },
   {
+   "id": "nephrotic_syndrome",
+   "name": "Nephrotisches Syndrom",
+   "parent": "kidneys",
+   "etymology": "Griechisch nephros 'Niere'",
+   "function": "Die Füßchenzellen des Nierenfilters versagen und Eiweiß geht in den Urin verloren; ohne Eiweiß kann das Blut sein Wasser nicht halten. Typisch: morgens geschwollene Lider, dicke Beine, schäumender Urin, oft bei kleinen Kindern. Behandlung: Kortison, wenig Salz, Wassertabletten; bei Kindern heilt es meist, kann aber wiederkehren. Warnzeichen: Fieber, Bauchschmerz, ein geschwollenes schmerzendes Bein.",
+   "images": [],
+   "en": "Nephrotic syndrome",
+   "refs": [
+    [
+     "Human Urinary System",
+     "podocytes",
+     "Podozyten"
+    ],
+    [
+     "Human Urinary System",
+     "slit_diaphragm",
+     "Schlitzmembran"
+    ],
+    [
+     "Human Urinary System",
+     "albuminuria",
+     "Albuminurie"
+    ]
+   ]
+  },
+  {
+   "id": "kidney_cancer",
+   "name": "Nierenkrebs",
+   "parent": "kidneys",
+   "etymology": "Lateinisch ren 'Niere' + griechisch karkinos 'Krebs'",
+   "function": "Zellen der Nierenkanälchen werden zu Krebs; Rauchen, Übergewicht und Bluthochdruck erhöhen das Risiko. Typisch: meist nichts, Zufallsfund im Ultraschall; spät Blut im Urin oder Flankenschmerz. Behandlung: Entfernen des Tumors oder der Niere, Medikamente, die die Abwehr wecken oder das Wachstum von Gefäßen bremsen. Warnzeichen: Blut im Urin ohne Schmerzen immer untersuchen lassen.",
+   "images": [],
+   "en": "Kidney cancer",
+   "synonyms": [
+    "Nierenzellkarzinom"
+   ],
+   "refs": [
+    [
+     "Human Urinary System",
+     "proximal_tubule",
+     "Proximaler Tubulus"
+    ],
+    [
+     "Cell Biology",
+     "cancer_cell",
+     "Krebszelle"
+    ]
+   ]
+  },
+  {
+   "id": "bedwetting",
+   "name": "Bettnässen",
+   "parent": "kidneys",
+   "etymology": "Griechisch enourein 'hineinurinieren'",
+   "function": "Das Signal der vollen Blase weckt das Kind noch nicht, und oft fehlt nachts ADH; es liegt in der Familie und niemand ist schuld. Typisch: nasses Bett nach dem fünften Geburtstag, tagsüber trocken. Behandlung: Geduld ohne Strafe, Trinken über den Tag verteilen, ein Gerät, das bei den ersten Tropfen klingelt, manchmal ein Medikament wie ADH. Warnzeichen: großer Durst oder wieder nass nach Monaten, in denen es trocken war.",
+   "images": [],
+   "en": "Bedwetting",
+   "synonyms": [
+    "Enuresis"
+   ],
+   "refs": [
+    [
+     "Human Urinary System",
+     "frontal_bladder_control",
+     "Blasenkontrolle im Stirnhirn"
+    ],
+    [
+     "Human Urinary System",
+     "adh",
+     "Antidiuretisches Hormon"
+    ]
+   ]
+  },
+  {
    "id": "hormones",
    "name": "Krankheiten: Hormone und Stoffwechsel",
    "parent": "diseases",
@@ -1807,7 +2143,7 @@
    "name": "Typ-1-Diabetes",
    "parent": "hormones",
    "etymology": "Griechisch diabetes 'Hindurchgehen'",
-   "function": "Das Immunsystem zerstört die Betazellen der Bauchspeicheldrüse; ohne Insulin kommt Zucker nicht in die Zellen. Typisch: starker Durst, viel Urin, Gewichtsverlust innerhalb von Wochen, Atem riecht nach Obst. Behandlung: lebenslang Insulin, Blutzucker messen.",
+   "function": "Das Immunsystem zerstört die Betazellen der Bauchspeicheldrüse; ohne Insulin kommt Zucker nicht in die Zellen. Typisch: starker Durst, viel Urin, Gewichtsverlust innerhalb von Wochen, Atem riecht nach Obst. Behandlung: lebenslang Insulin, Blutzucker messen. Warnzeichen: Erbrechen, tiefe Atmung und Schläfrigkeit: Notruf.",
    "images": [],
    "en": "Type 1 diabetes",
    "synonyms": [
@@ -1831,7 +2167,7 @@
    "name": "Typ-2-Diabetes",
    "parent": "hormones",
    "etymology": "Griechisch diabetes 'Hindurchgehen' + lateinisch mellitus 'honigsüß'",
-   "function": "Die Zellen sprechen schlecht auf Insulin an, meist bei Übergewicht; die Bauchspeicheldrüse ermüdet über Jahre und der Blutzucker steigt. Typisch: lange nichts, dann Durst, Müdigkeit, Infekte, schlecht heilende Wunden. Behandlung: abnehmen, Bewegung, Tabletten, später vielleicht Insulin.",
+   "function": "Die Zellen sprechen schlecht auf Insulin an, meist bei Übergewicht; die Bauchspeicheldrüse ermüdet über Jahre und der Blutzucker steigt. Typisch: lange nichts, dann Durst, Müdigkeit, Infekte, schlecht heilende Wunden. Behandlung: abnehmen, Bewegung, Tabletten; Medikamente, die auch Herz und Nieren schützen (SGLT2-Hemmer, GLP-1-Mittel), später vielleicht Insulin.",
    "images": [],
    "en": "Type 2 diabetes",
    "synonyms": [
@@ -1885,7 +2221,7 @@
    "name": "Unterzuckerung",
    "parent": "hormones",
    "etymology": "Griechisch hypo 'unter' + glykys 'süß'",
-   "function": "Zu viel Insulin oder eine ausgelassene Mahlzeit senkt den Blutzucker so weit, dass dem Gehirn der Brennstoff fehlt. Typisch: Zittern, Schwitzen, Hunger, Verwirrtheit, Bewusstlosigkeit. Behandlung: bei Bewusstsein sofort Zucker oder Saft; bei Bewusstlosigkeit Notruf und nichts in den Mund.",
+   "function": "Zu viel Insulin oder eine ausgelassene Mahlzeit senkt den Blutzucker so weit, dass dem Gehirn der Brennstoff fehlt. Typisch: Zittern, Schwitzen, Hunger, Verwirrtheit, Bewusstlosigkeit. Behandlung: bei Bewusstsein sofort 15 bis 20 Gramm Traubenzucker oder ein Glas Saft; bei Bewusstlosigkeit Notruf und nichts in den Mund.",
    "images": [],
    "en": "Hypoglycaemia",
    "synonyms": [
@@ -2031,7 +2367,7 @@
    "name": "Adipositas",
    "parent": "hormones",
    "etymology": "Lateinisch obesus 'fett'",
-   "function": "Über lange Zeit wird mehr Energie aufgenommen als verbraucht; Fettgewebe wächst und sendet entzündliche Botenstoffe aus. Typisch: Atemnot, Gelenkschmerz, schlechter Schlaf; erhöht das Risiko für Diabetes und Herzkrankheiten. Behandlung: Essen und Bewegung schrittweise ändern, Medikamente, Magenoperation.",
+   "function": "Vererbung, Hungerhormone, Essen und Umgebung wirken zusammen, sodass über lange Zeit mehr Energie aufgenommen als verbraucht wird; es ist eine Krankheit und keine Willensschwäche; Fettgewebe wächst und sendet entzündliche Botenstoffe aus. Typisch: Atemnot, Gelenkschmerz, schlechter Schlaf; erhöht das Risiko für Diabetes und Herzkrankheiten. Behandlung: Essen und Bewegung schrittweise ändern, Medikamente, Magenoperation.",
    "images": [],
    "en": "Obesity",
    "synonyms": [
@@ -2142,6 +2478,148 @@
      "Human Skeletal System",
      "epiphyseal_plate",
      "Epiphysenfuge"
+    ]
+   ]
+  },
+  {
+   "id": "hyperparathyroidism",
+   "name": "Überfunktion der Nebenschilddrüse",
+   "parent": "hormones",
+   "etymology": "Griechisch hyper 'über' + para 'neben'",
+   "function": "Ein kleiner gutartiger Knoten in einer Nebenschilddrüse gibt zu viel Hormon ab; es holt Kalzium aus den Knochen ins Blut. Typisch: oft Zufallsfund; Müdigkeit, gedrückte Stimmung, Verstopfung, Durst, Nierensteine, brüchige Knochen. Behandlung: Entfernen der Drüse oder in leichten Fällen Beobachten; genug trinken.",
+   "images": [],
+   "en": "Overactive parathyroid gland",
+   "synonyms": [
+    "Primärer Hyperparathyreoidismus"
+   ],
+   "refs": [
+    [
+     "Human Endocrine System",
+     "pth",
+     "Parathormon"
+    ],
+    [
+     "Human Endocrine System",
+     "hyperparathyroidism",
+     "Hyperparathyreoidismus"
+    ],
+    [
+     "Human Skeletal System",
+     "osteoclast",
+     "Osteoklast"
+    ]
+   ]
+  },
+  {
+   "id": "hyponatraemia",
+   "name": "Natriummangel im Blut",
+   "parent": "hormones",
+   "etymology": "Griechisch hypo 'unter' + neulateinisch natrium 'Natrium'",
+   "function": "Im Blut ist zu viel Wasser für das Natrium, oft durch Wassertabletten, manche Mittel gegen Depression oder zu viel ADH; Wasser strömt in die Gehirnzellen. Typisch: unsicherer Gang, Übelkeit, Kopfschmerz, Verwirrtheit, meist bei alten Menschen. Behandlung: Ursache suchen, Medikamente umstellen, weniger trinken oder Salz geben; langsam anheben, denn zu schnell schädigt das Gehirn. Warnzeichen: Krampfanfall, Schläfrigkeit.",
+   "images": [],
+   "en": "Low blood sodium",
+   "synonyms": [
+    "Hyponatriämie"
+   ],
+   "refs": [
+    [
+     "Human Endocrine System",
+     "adh",
+     "Antidiuretisches Hormon"
+    ],
+    [
+     "Human Urinary System",
+     "sodium_handling",
+     "Natriumtransport der Niere"
+    ],
+    [
+     "Human Urinary System",
+     "plasma_osmolality",
+     "Plasmaosmolalität"
+    ]
+   ]
+  },
+  {
+   "id": "phenylketonuria",
+   "name": "Phenylketonurie",
+   "parent": "hormones",
+   "etymology": "Englische Abkürzung: PKU",
+   "function": "Ein Enzym der Leber fehlt, von beiden Eltern geerbt; die Aminosäure Phenylalanin staut sich und schadet dem wachsenden Gehirn. Typisch: bei der Geburt nichts; unbehandelt verzögerte geistige Entwicklung und Krampfanfälle. Behandlung: Ein Tropfen Blut bei jedem Neugeborenen deckt sie auf; mit besonderer eiweißarmer Kost ab den ersten Wochen entwickelt sich das Kind normal.",
+   "images": [],
+   "en": "Phenylketonuria",
+   "synonyms": [
+    "PKU"
+   ],
+   "refs": [
+    [
+     "Human Digestive System",
+     "liver",
+     "Leber"
+    ],
+    [
+     "Human Nervous System",
+     "myelin_sheath",
+     "Myelinscheide"
+    ],
+    [
+     "Cell Biology",
+     "enzyme",
+     "Enzym"
+    ]
+   ]
+  },
+  {
+   "id": "heat_stroke",
+   "name": "Hitzschlag",
+   "parent": "hormones",
+   "etymology": "Altenglisch haetu 'Wärme'",
+   "function": "Der Körper nimmt mehr Wärme auf, als er abgeben kann; über etwa 40 °C versagt die Regelung im Gehirn und Organe nehmen Schaden. Typisch: heiße Haut, Verwirrtheit, Taumeln, Krampfanfall oder Bewusstlosigkeit nach Hitze oder hartem Sport. Behandlung: Notruf, Schatten, Kleidung ausziehen, schnell kühlen mit kaltem Bad oder mit Wasser und Luftzug. Warnzeichen: Verwirrtheit bei Hitze ist immer ein Notfall.",
+   "images": [],
+   "en": "Heat stroke",
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "thermoregulation",
+     "Wärmeregulation durch die Haut"
+    ],
+    [
+     "Human Skin and Senses",
+     "eccrine_gland",
+     "Ekkrine Schweißdrüse"
+    ],
+    [
+     "Human Nervous System",
+     "hypothalamus",
+     "Hypothalamus"
+    ]
+   ]
+  },
+  {
+   "id": "hypothermia",
+   "name": "Unterkühlung",
+   "parent": "hormones",
+   "etymology": "Griechisch hypo 'unter' + therme 'Wärme'",
+   "function": "Der Körper verliert mehr Wärme, als er bildet, und kühlt unter 35 °C aus; Nerven, Muskeln und Herz werden langsam. Typisch: erst starkes Zittern, dann keins mehr, verwaschene Sprache, Stolpern, Schläfrigkeit. Behandlung: aus dem Wind, trockene Kleidung, zuerst den Rumpf wärmen, bei Bewusstsein warme süße Getränke; vorsichtig bewegen. Warnzeichen: Hört das Zittern auf, Notruf; wer stark ausgekühlt ist, gilt erst als tot, wenn er warm und tot ist.",
+   "images": [],
+   "en": "Hypothermia",
+   "synonyms": [
+    "Hypothermie"
+   ],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "thermoregulation",
+     "Wärmeregulation durch die Haut"
+    ],
+    [
+     "Human Nervous System",
+     "hypothalamus",
+     "Hypothalamus"
+    ],
+    [
+     "Human Cardiovascular System",
+     "sa_node",
+     "Sinusknoten"
     ]
    ]
   },
@@ -2310,7 +2788,7 @@
    "name": "Sepsis",
    "parent": "blood_defence",
    "etymology": "Griechisch sepsis 'Verfall'",
-   "function": "Die Abwehr gegen eine Infektion gerät außer Kontrolle und schädigt die eigenen Organe; Gefäße werden undicht und der Druck fällt. Typisch: Fieber oder Schüttelfrost, schnelle Atmung, Verwirrtheit, schwerstes Krankheitsgefühl. Behandlung: Notruf, Antibiotika innerhalb der ersten Stunde, Flüssigkeit, Intensivstation.",
+   "function": "Die Abwehr gegen eine Infektion gerät außer Kontrolle und schädigt die eigenen Organe; Gefäße werden undicht und der Druck fällt. Typisch: Fieber oder Schüttelfrost, schnelle Atmung, Verwirrtheit, schwerstes Krankheitsgefühl. Behandlung: Notruf, Antibiotika so früh wie möglich, am besten innerhalb einer Stunde, sobald eine Sepsis wahrscheinlich ist, Flüssigkeit, Intensivstation.",
    "images": [],
    "en": "Sepsis",
    "synonyms": [
@@ -2359,7 +2837,7 @@
    "name": "Anaphylaxie",
    "parent": "blood_defence",
    "etymology": "Griechisch ana 'gegen' + phylaxis 'Schutz'",
-   "function": "Innerhalb von Minuten setzen Mastzellen im ganzen Körper nach einem Stich, Essen oder Medikament Histamin frei; Gefäße weiten sich und Atemwege schwellen zu. Typisch: Quaddeln, Schwellung im Gesicht, Atemnot, Blutdruckabfall. Behandlung: sofort Adrenalin-Pen in den Oberschenkel, Notruf, flach lagern.",
+   "function": "Innerhalb von Minuten setzen Mastzellen im ganzen Körper nach einem Stich, Essen oder Medikament Histamin frei; Gefäße weiten sich und Atemwege schwellen zu. Typisch: Quaddeln, Schwellung im Gesicht, Atemnot, Blutdruckabfall. Behandlung: sofort Adrenalin-Pen in den Oberschenkel, Notruf; flach liegen mit hohen Beinen, nur bei Atemnot sitzen; nicht aufstehen.",
    "images": [],
    "en": "Anaphylaxis",
    "synonyms": [
@@ -2429,6 +2907,117 @@
    ]
   },
   {
+   "id": "food_allergy",
+   "name": "Nahrungsmittelallergie",
+   "parent": "blood_defence",
+   "etymology": "Griechisch allos 'anderer' + ergon 'Arbeit'",
+   "function": "IgE-Antikörper auf Mastzellen halten ein Eiweiß im Essen für einen Feind, bei Kindern oft Milch, Ei oder Erdnuss, bei Erwachsenen Nüsse oder mit Pollen verwandtes Obst. Typisch: innerhalb von Minuten bis zwei Stunden juckender Mund, Quaddeln, Erbrechen, Atemnot. Behandlung: Auslöser finden und meiden, Notfallset mit Adrenalin-Pen; Milch- und Eiallergie verschwinden oft mit dem Alter. Warnzeichen: Atemnot, Schwindel, heisere Stimme: Adrenalin und Notruf.",
+   "images": [],
+   "en": "Food allergy",
+   "synonyms": [
+    "Lebensmittelallergie"
+   ],
+   "refs": [
+    [
+     "Human Immune System",
+     "ige",
+     "IgE"
+    ],
+    [
+     "Human Immune System",
+     "mast_cells",
+     "Mastzellen"
+    ]
+   ]
+  },
+  {
+   "id": "immune_thrombocytopenia",
+   "name": "Immunthrombozytopenie",
+   "parent": "blood_defence",
+   "etymology": "Griechisch thrombos 'Gerinnsel' + kytos 'Zelle' + penia 'Mangel'",
+   "function": "Antikörper markieren die eigenen Blutplättchen und die Milz baut sie ab. Typisch: winzige rote Punkte an den Unterschenkeln, blaue Flecken, Nasenbluten, starke Regel; bei Kindern oft nach einem Infekt. Behandlung: oft nur beobachten, bei Blutungen Kortison oder Antikörper, Medikamente, die die Bildung von Blutplättchen antreiben. Warnzeichen: starker Kopfschmerz, Blut in Stuhl oder Urin.",
+   "images": [],
+   "en": "Immune thrombocytopenia",
+   "synonyms": [
+    "ITP"
+   ],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "platelets",
+     "Blutplättchen"
+    ],
+    [
+     "Human Immune System",
+     "spleen",
+     "Milz"
+    ],
+    [
+     "Human Immune System",
+     "antibody_effects",
+     "Wirkungen der Antikörper"
+    ]
+   ]
+  },
+  {
+   "id": "multiple_myeloma",
+   "name": "Multiples Myelom",
+   "parent": "blood_defence",
+   "etymology": "Griechisch myelos 'Mark'",
+   "function": "Eine einzelne Plasmazelle vermehrt sich im Knochenmark, bildet massenhaft einen nutzlosen Antikörper und löst Knochen auf. Typisch: Knochenschmerzen, vor allem im Rücken, Müdigkeit, häufige Infekte, schwache Nieren, meist nach 60. Behandlung: mehrere Medikamente zusammen, eigene Stammzellen, trainierte T-Zellen; es lässt sich oft viele Jahre zurückhalten.",
+   "images": [],
+   "en": "Multiple myeloma",
+   "synonyms": [
+    "Plasmozytom"
+   ],
+   "refs": [
+    [
+     "Human Immune System",
+     "plasma_cells",
+     "Plasmazellen"
+    ],
+    [
+     "Human Immune System",
+     "bone_marrow_immune",
+     "Knochenmark"
+    ],
+    [
+     "Human Skeletal System",
+     "osteoclast",
+     "Osteoklast"
+    ]
+   ]
+  },
+  {
+   "id": "thalassaemia",
+   "name": "Thalassämie",
+   "parent": "blood_defence",
+   "etymology": "Griechisch thalassa 'Meer' + haima 'Blut'",
+   "function": "Ein erblicher Fehler lässt zu wenig von einer Hämoglobinkette entstehen; rote Blutkörperchen bleiben klein und sterben früh. Typisch: Überträger spüren nichts und bekommen oft zu Unrecht Eisen; bei zwei fehlerhaften Genen beginnt im ersten Lebensjahr eine schwere Blutarmut. Behandlung: bei Überträgern keine; sonst regelmäßig Bluttransfusionen, Medikamente, die Eisen entfernen, Stammzellen oder Gentherapie.",
+   "images": [],
+   "en": "Thalassaemia",
+   "synonyms": [
+    "Mittelmeeranämie"
+   ],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "haemoglobin_group",
+     "Hämoglobin"
+    ],
+    [
+     "Human Cardiovascular System",
+     "erythrocytes",
+     "Erythrozyten"
+    ],
+    [
+     "Human Immune System",
+     "bone_marrow_immune",
+     "Knochenmark"
+    ]
+   ]
+  },
+  {
    "id": "infections",
    "name": "Krankheiten: Infektionen",
    "parent": "diseases",
@@ -2442,7 +3031,7 @@
    "name": "Masern",
    "parent": "infections",
    "etymology": "Althochdeutsch masa 'Fleck'",
-   "function": "Ein sehr ansteckendes Virus breitet sich im ganzen Körper aus und löscht einen Teil des Immungedächtnisses. Typisch: hohes Fieber, Husten, rote Augen, dann ein Ausschlag von den Ohren abwärts. Behandlung: Ruhe; gegen das Virus gibt es kein Mittel; die Impfung schützt lebenslang.",
+   "function": "Ein sehr ansteckendes Virus breitet sich im ganzen Körper aus und löscht einen Teil des Immungedächtnisses. Typisch: hohes Fieber, Husten, rote Augen, dann ein Ausschlag, der hinter den Ohren und im Gesicht beginnt und nach unten wandert. Behandlung: Ruhe; gegen das Virus gibt es kein Mittel; zwei Impfungen schützen fast alle lebenslang.",
    "images": [],
    "en": "Measles",
    "refs": [
@@ -2463,7 +3052,7 @@
    "name": "Windpocken",
    "parent": "infections",
    "etymology": "Englisch pock 'Bläschen'",
-   "function": "Ein Virus verbreitet sich über die Luft, macht Bläschen auf der Haut und versteckt sich dann lebenslang in Nervenzellen. Typisch: juckende Flecken, Bläschen und Krusten nebeneinander, leichtes Fieber. Behandlung: kühlende Lotion, kurze Nägel; Impfung beugt vor.",
+   "function": "Ein Virus verbreitet sich über die Luft, macht Bläschen auf der Haut und versteckt sich dann lebenslang in Nervenzellen. Typisch: juckende Flecken, Bläschen und Krusten nebeneinander, leichtes Fieber. Behandlung: kühlende Lotion, kurze Nägel; Impfung beugt vor. Warnzeichen: Atemnot, steifer Nacken, rote heiße Haut um ein Bläschen; gefährlich in der Schwangerschaft und bei schwacher Abwehr.",
    "images": [],
    "en": "Chickenpox",
    "synonyms": [
@@ -2487,7 +3076,7 @@
    "name": "Gürtelrose",
    "parent": "infections",
    "etymology": "Lateinisch cingulum 'Gürtel'",
-   "function": "Das Windpockenvirus erwacht Jahrzehnte später in einer Nervenwurzel und wandert den Nerv entlang zur Haut. Typisch: brennender Schmerz, dann Bläschen wie ein Gürtel auf einer Körperseite. Behandlung: Mittel gegen das Virus innerhalb von drei Tagen, Schmerzmittel; Impfung in höherem Alter.",
+   "function": "Das Windpockenvirus erwacht Jahrzehnte später in einer Nervenwurzel und wandert den Nerv entlang zur Haut. Typisch: brennender Schmerz, dann Bläschen wie ein Gürtel auf einer Körperseite. Behandlung: Mittel gegen das Virus innerhalb von drei Tagen, Schmerzmittel; Impfung, in Deutschland ab 60, bei erhöhtem Risiko ab 18. Warnzeichen: Bläschen an Stirn, Nase oder nahe am Auge: sofort zum Augenarzt.",
    "images": [],
    "en": "Shingles",
    "synonyms": [
@@ -2739,6 +3328,140 @@
    ]
   },
   {
+   "id": "long_covid",
+   "name": "Long COVID und ME/CFS",
+   "parent": "infections",
+   "etymology": "Englisch 'lange Krankheit nach COVID'",
+   "function": "Nach COVID oder einer anderen Infektion bleiben Beschwerden monatelang; die Ursache ist nicht ganz geklärt, untersucht werden Abwehr, kleine Gefäße und Energieversorgung. Typisch: Erschöpfung, Konzentrationsstörung, Atemnot, schlechter Schlaf; bei ME/CFS wird alles einen Tag nach kleiner Anstrengung schlimmer. Behandlung: noch keine Heilung; einzelne Beschwerden lindern, Kräfte gut einteilen (Pacing) und nicht gegen die Erschöpfung antrainieren. Warnzeichen: Bei Brustschmerz, Ohnmacht oder Gedanken an Suizid sofort Hilfe holen.",
+   "images": [],
+   "en": "Long COVID and ME/CFS",
+   "synonyms": [
+    "Post-COVID",
+    "Chronisches Fatigue-Syndrom"
+   ],
+   "refs": [
+    [
+     "Human Immune System",
+     "cytokines",
+     "Zytokine"
+    ],
+    [
+     "Cell Biology",
+     "mitochondrion",
+     "Mitochondrium"
+    ],
+    [
+     "Human Nervous System",
+     "sympathetic_division",
+     "Sympathikus"
+    ]
+   ]
+  },
+  {
+   "id": "tbe",
+   "name": "FSME (Frühsommer-Meningoenzephalitis)",
+   "parent": "infections",
+   "etymology": "Griechisch enkephalos 'Gehirn'",
+   "function": "Zecken übertragen ein Virus mit dem Speichel schon Minuten nach dem Stich; bei manchen erreicht es Hirnhäute und Gehirn. Typisch: wie eine Sommergrippe, eine Woche Ruhe, dann hohes Fieber, Kopfschmerz, unsicherer Gang, manchmal Lähmungen. Behandlung: kein Mittel gegen das Virus, nur Pflege; die Impfung schützt in Risikogebieten, in Deutschland vor allem im Süden. Warnzeichen: Fieber und Kopfschmerz Wochen nach einem Zeckenstich.",
+   "images": [],
+   "en": "Tick-borne encephalitis (TBE)",
+   "synonyms": [
+    "FSME",
+    "Zeckenenzephalitis"
+   ],
+   "refs": [
+    [
+     "Human Nervous System",
+     "meninges",
+     "Hirnhäute"
+    ],
+    [
+     "Human Nervous System",
+     "ventral_horn",
+     "Vorderhorn"
+    ],
+    [
+     "Human Immune System",
+     "viruses",
+     "Viren"
+    ]
+   ]
+  },
+  {
+   "id": "hand_foot_mouth",
+   "name": "Hand-Fuß-Mund-Krankheit",
+   "parent": "infections",
+   "etymology": "Englisch 'nach den Stellen des Ausschlags benannt'",
+   "function": "Ein sehr ansteckendes Darmvirus verbreitet sich in Kitas über Hände, Speichel und Stuhl. Typisch: Fieber, schmerzhafte Stellen im Mund, kleine Bläschen an Handflächen und Fußsohlen; Wochen später können sich Nägel lösen. Behandlung: kühle weiche Kost, trinken, Schmerzmittel, Hände waschen; sie heilt in etwa einer Woche von selbst. Warnzeichen: Das Kind trinkt nicht mehr, steifer Nacken, große Schläfrigkeit.",
+   "images": [],
+   "en": "Hand, foot and mouth disease",
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "epidermis",
+     "Oberhaut"
+    ],
+    [
+     "Human Immune System",
+     "viruses",
+     "Viren"
+    ]
+   ]
+  },
+  {
+   "id": "dengue",
+   "name": "Denguefieber",
+   "parent": "infections",
+   "etymology": "Spanisch dengue 'Geziertheit'",
+   "function": "Tagaktive Mücken übertragen ein Virus mit vier Typen, meist in den Tropen, ab und zu auch in Südeuropa; nach einer zweiten Infektion mit einem anderen Typ können Gefäße undicht werden. Typisch: hohes Fieber, Schmerz hinter den Augen, starke Gelenk- und Muskelschmerzen, Ausschlag. Behandlung: trinken, Paracetamol, kein Aspirin oder Ibuprofen wegen der Blutungen; Mückenschutz. Warnzeichen: starker Bauchschmerz, Erbrechen oder Blutungen gerade dann, wenn das Fieber sinkt.",
+   "images": [],
+   "en": "Dengue fever",
+   "synonyms": [
+    "Dengue"
+   ],
+   "refs": [
+    [
+     "Human Immune System",
+     "macrophages",
+     "Makrophagen"
+    ],
+    [
+     "Human Cardiovascular System",
+     "capillaries",
+     "Kapillaren"
+    ],
+    [
+     "Human Cardiovascular System",
+     "platelets",
+     "Blutplättchen"
+    ]
+   ]
+  },
+  {
+   "id": "threadworms",
+   "name": "Madenwürmer",
+   "parent": "infections",
+   "etymology": "Griechisch enteron 'Darm' + bios 'Leben'",
+   "function": "Kleine weiße Würmer leben im Dickdarm; nachts legen die Weibchen Eier am After ab, und Kratzen bringt die Eier wieder zum Mund. Typisch: abends Jucken am After, unruhiger Schlaf, weiße Fäden im Stuhl, meist bei Kindern. Behandlung: Tabletten für die ganze Familie, nach zwei Wochen wiederholt, kurze Nägel, Hände und Bettwäsche waschen; harmlos.",
+   "images": [],
+   "en": "Threadworms",
+   "synonyms": [
+    "Oxyuren"
+   ],
+   "refs": [
+    [
+     "Human Digestive System",
+     "large_intestine",
+     "Dickdarm"
+    ],
+    [
+     "Human Digestive System",
+     "anal_canal",
+     "Analkanal"
+    ]
+   ]
+  },
+  {
    "id": "nerves_mind",
    "name": "Krankheiten: Gehirn, Nerven und Seele",
    "parent": "diseases",
@@ -2800,7 +3523,7 @@
    "name": "Gehirnerschütterung",
    "parent": "nerves_mind",
    "etymology": "Lateinisch concutere 'erschüttern'",
-   "function": "Ein Stoß erschüttert das Gehirn; seine Nervenzellen arbeiten tagelang schlecht, obwohl kein Schaden zu sehen ist. Typisch: Kopfschmerz, Übelkeit, Erinnerungslücke, Schwindel; zunehmende Schläfrigkeit ist ein Warnzeichen. Behandlung: einige Tage Ruhe, auf Warnzeichen achten, langsam zurück zum Sport.",
+   "function": "Ein Stoß erschüttert das Gehirn; seine Nervenzellen arbeiten tagelang schlecht, obwohl kein Schaden zu sehen ist. Typisch: Kopfschmerz, Übelkeit, Erinnerungslücke, Schwindel. Behandlung: ein bis zwei Tage schonen, dann leichte Bewegung wie Spazierengehen; lange strenge Ruhe hilft nicht; Schritt für Schritt zurück zum Sport. Warnzeichen: wiederholtes Erbrechen, zunehmende Schläfrigkeit, Krampfanfall, ungleiche Pupillen, Schwäche in Arm oder Bein: Notruf.",
    "images": [],
    "en": "Concussion",
    "synonyms": [
@@ -2824,7 +3547,7 @@
    "name": "Migräne",
    "parent": "nerves_mind",
    "etymology": "Griechisch hemi 'halb' + kranion 'Schädel'",
-   "function": "Übererregbare Hirnbereiche aktivieren den Trigeminusnerv; er entzündet die Gefäße der Hirnhäute. Typisch: stundenlang pochender Schmerz auf einer Seite, Übelkeit, Lichtempfindlichkeit, manchmal vorher Zickzacklinien. Behandlung: dunkler ruhiger Raum, früh im Anfall Medikamente, bei häufigen Anfällen Vorbeugung.",
+   "function": "Übererregbare Hirnbereiche aktivieren den Trigeminusnerv; er entzündet die Gefäße der Hirnhäute. Typisch: stundenlang pochender Schmerz auf einer Seite, Übelkeit, Lichtempfindlichkeit, manchmal vorher Zickzacklinien. Behandlung: dunkler ruhiger Raum, früh im Anfall Medikamente, bei häufigen Anfällen Vorbeugung, zum Beispiel mit Antikörpern gegen den Botenstoff CGRP. Warnzeichen: ein Kopfschmerz, der innerhalb von Sekunden am stärksten ist, ein erster Anfall nach 50 oder Taubheit, die nicht innerhalb einer Stunde vergeht.",
    "images": [],
    "en": "Migraine",
    "refs": [
@@ -2845,7 +3568,7 @@
    "name": "Spannungskopfschmerz",
    "parent": "nerves_mind",
    "etymology": "Lateinisch tensio 'Spannung'",
-   "function": "Schmerzsignale aus verspannten Nacken- und Kopfmuskeln werden verstärkt, oft bei Stress oder Schlafmangel. Typisch: dumpf drückender Schmerz auf beiden Seiten wie ein enges Band, keine Übelkeit. Behandlung: Bewegung, Entspannung, Schlaf, nur ab und zu Schmerzmittel.",
+   "function": "Schmerzsignale aus verspannten Nacken- und Kopfmuskeln werden verstärkt, oft bei Stress oder Schlafmangel. Typisch: dumpf drückender Schmerz auf beiden Seiten wie ein enges Band, keine Übelkeit. Behandlung: Bewegung, Entspannung, Schlaf, nur ab und zu Schmerzmittel. Warnzeichen: plötzlich und so stark wie nie, mit Fieber und steifem Nacken, mit Lähmung oder nach einem Sturz.",
    "images": [],
    "en": "Tension headache",
    "refs": [
@@ -2915,7 +3638,7 @@
    "name": "Alzheimer-Krankheit",
    "parent": "nerves_mind",
    "etymology": "Nach dem deutschen Psychiater Alois Alzheimer",
-   "function": "Eiweiß verklumpt zwischen und in Nervenzellen; erst schrumpft der Hippocampus, später die ganze Hirnrinde. Typisch: Neues vergessen, sich verlaufen, Wortfindungsstörungen, verändertes Verhalten. Behandlung: Medikamente, die sie etwas bremsen, fester Tagesablauf, Unterstützung der Familie.",
+   "function": "Eiweiß verklumpt zwischen und in Nervenzellen; erst schrumpft der Hippocampus, später die ganze Hirnrinde. Typisch: Neues vergessen, sich verlaufen, Wortfindungsstörungen, verändertes Verhalten. Behandlung: Medikamente, die die Zeichen eine Zeit lang lindern; Antikörper gegen das Eiweiß bekommen manche im frühen Stadium, ihr Nutzen ist klein und umstritten; fester Tagesablauf, Unterstützung der Familie.",
    "images": [],
    "en": "Alzheimer disease",
    "synonyms": [
@@ -3008,7 +3731,7 @@
    "name": "Gesichtslähmung",
    "parent": "nerves_mind",
    "etymology": "Griechisch paralysis 'Erschlaffung'",
-   "function": "Der Gesichtsnerv schwillt in seinem engen Knochenkanal an, meist ohne bekannte Ursache, und fällt auf einer Seite aus. Typisch: eine Gesichtshälfte hängt und das Auge schließt nicht, auch die Stirn ist schwach. Behandlung: früh Kortison, Auge mit Tropfen schützen; die meisten erholen sich.",
+   "function": "Der Gesichtsnerv schwillt in seinem engen Knochenkanal an, meist ohne bekannte Ursache, und fällt auf einer Seite aus. Typisch: eine Gesichtshälfte hängt und das Auge schließt nicht, auch die Stirn ist schwach. Behandlung: früh Kortison, Auge mit Tropfen schützen; die meisten erholen sich. Warnzeichen: wenn sich die Stirn noch bewegt oder auch ein Arm schwach ist, kann es ein Schlaganfall sein: Notruf.",
    "images": [],
    "en": "Facial palsy",
    "synonyms": [
@@ -3185,7 +3908,7 @@
    "name": "Schlaflosigkeit",
    "parent": "nerves_mind",
    "etymology": "Lateinisch in 'nicht' + somnus 'Schlaf'",
-   "function": "Stress, Licht und unregelmäßige Zeiten halten das Wachsystem des Gehirns aktiv. Typisch: mehr als einen Monat Mühe beim Ein- oder Durchschlafen, Müdigkeit am Tag. Behandlung: feste Zeiten, dunkler kühler Raum, keine Bildschirme; Schlaftraining vor Tabletten.",
+   "function": "Stress, Licht und unregelmäßige Zeiten halten das Wachsystem des Gehirns aktiv. Typisch: mehrmals pro Woche Mühe beim Ein- oder Durchschlafen, Müdigkeit am Tag; nach drei Monaten heißt sie chronisch. Behandlung: zuerst ein Schlaftraining aus der Verhaltenstherapie (KVT-I), Tabletten erst, wenn das nicht reicht; feste Zeiten, dunkler kühler Raum.",
    "images": [],
    "en": "Insomnia",
    "synonyms": [
@@ -3256,6 +3979,318 @@
    ]
   },
   {
+   "id": "tia",
+   "name": "Vorübergehende Durchblutungsstörung des Gehirns (TIA)",
+   "parent": "nerves_mind",
+   "etymology": "Griechisch ischein 'zurückhalten' + haima 'Blut'",
+   "function": "Ein kleines Gerinnsel verschließt eine Hirnarterie und löst sich wieder auf, bevor Gewebe abstirbt. Typisch: Zeichen wie beim Schlaganfall, etwa schiefer Mund, schwacher Arm, fehlende Wörter oder Blindheit auf einem Auge, die nach Minuten bis einer Stunde vergehen. Behandlung: wie beim Schlaganfall: Ursache suchen, Medikamente gegen Gerinnsel, Blutdruck und Cholesterin. Warnzeichen: Notruf, auch wenn alles wieder gut ist, denn die Gefahr eines echten Schlaganfalls ist in den nächsten Tagen am größten.",
+   "images": [],
+   "en": "Transient ischaemic attack (TIA)",
+   "synonyms": [
+    "TIA",
+    "Mini-Schlaganfall"
+   ],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "internal_carotid",
+     "Innere Halsschlagader"
+    ],
+    [
+     "Human Cardiovascular System",
+     "middle_cerebral",
+     "Mittlere Hirnarterie"
+    ],
+    [
+     "Human Nervous System",
+     "cerebral_cortex",
+     "Großhirnrinde"
+    ]
+   ]
+  },
+  {
+   "id": "vascular_dementia",
+   "name": "Vaskuläre Demenz",
+   "parent": "nerves_mind",
+   "etymology": "Lateinisch vasculum 'kleines Gefäß' + de 'weg' + mens 'Geist'",
+   "function": "Viele kleine Schlaganfälle oder verengte kleine Gefäße unterbrechen nach und nach die Nervenbahnen des Gehirns. Typisch: verlangsamtes Denken, Mühe beim Planen, kleine Schritte beim Gehen, oft stufenweise schlechter. Behandlung: Blutdruck, Zucker und Rauchen angehen hält sie auf; Bewegung, Gesellschaft, fester Tagesablauf.",
+   "images": [],
+   "en": "Vascular dementia",
+   "synonyms": [
+    "Durchblutungsbedingte Demenz"
+   ],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "cerebral_circulation",
+     "Hirnkreislauf"
+    ],
+    [
+     "Human Nervous System",
+     "cerebral_cortex",
+     "Großhirnrinde"
+    ]
+   ]
+  },
+  {
+   "id": "delirium",
+   "name": "Delir",
+   "parent": "nerves_mind",
+   "etymology": "Lateinisch delirare 'aus der Furche geraten'",
+   "function": "Ein Infekt, eine Operation, Wassermangel oder ein neues Medikament bringt ein anfälliges Gehirn innerhalb von Stunden durcheinander; es ist keine Demenz, auch wenn beides oft zusammentrifft. Typisch: plötzlich verwirrt, abends schlimmer, unruhig oder auffallend still, sieht Dinge, die nicht da sind. Behandlung: Ursache suchen und behandeln, Brille und Hörgerät, Tageslicht, vertraute Menschen, trinken, aufstehen; beruhigende Medikamente nur in der Not. Etwa vier von zehn Fällen ließen sich so verhindern. Warnzeichen: Plötzliche Verwirrtheit ist ein Notfall.",
+   "images": [],
+   "en": "Delirium",
+   "synonyms": [
+    "Akute Verwirrtheit",
+    "Durchgangssyndrom"
+   ],
+   "refs": [
+    [
+     "Human Nervous System",
+     "reticular_formation",
+     "Formatio reticularis"
+    ],
+    [
+     "Human Nervous System",
+     "cerebral_cortex",
+     "Großhirnrinde"
+    ],
+    [
+     "Human Immune System",
+     "cytokines",
+     "Zytokine"
+    ]
+   ]
+  },
+  {
+   "id": "restless_legs",
+   "name": "Unruhige Beine",
+   "parent": "nerves_mind",
+   "etymology": "Englisch 'Beine, die nicht stillhalten können'",
+   "function": "Das Dopaminsystem des Gehirns arbeitet unregelmäßig, oft durch Vererbung oder Eisenmangel. Typisch: Ziehen oder Kribbeln in den Beinen in Ruhe und abends mit starkem Bewegungsdrang, beim Gehen sofort besser; schlechter Schlaf. Behandlung: Eisen, wenn die Speicher leer sind, auslösende Medikamente prüfen, wenig Alkohol und Kaffee; in schweren Fällen andere Medikamente.",
+   "images": [],
+   "en": "Restless legs syndrome",
+   "synonyms": [
+    "Restless-Legs-Syndrom"
+   ],
+   "refs": [
+    [
+     "Human Nervous System",
+     "substantia_nigra",
+     "Substantia nigra"
+    ],
+    [
+     "Human Nervous System",
+     "putamen",
+     "Putamen"
+    ]
+   ]
+  },
+  {
+   "id": "trigeminal_neuralgia",
+   "name": "Trigeminusneuralgie",
+   "parent": "nerves_mind",
+   "etymology": "Griechisch neuron 'Nerv' + algos 'Schmerz'",
+   "function": "Eine Arterie drückt auf die Wurzel des Trigeminusnervs und reibt seine Hülle ab; Berührung löst dann Schmerz aus. Typisch: blitzartiger Schmerz in einer Wange oder im Kiefer für Sekunden, ausgelöst durch Kauen, Sprechen, Rasieren oder Wind. Behandlung: Medikamente, die den Nerv beruhigen, wie bei Epilepsie; gewöhnliche Schmerzmittel helfen nicht; eine Operation, die ein Polster zwischen Gefäß und Nerv legt.",
+   "images": [],
+   "en": "Trigeminal neuralgia",
+   "synonyms": [
+    "Gesichtsschmerz"
+   ],
+   "refs": [
+    [
+     "Human Nervous System",
+     "cn5",
+     "Nervus trigeminus"
+    ],
+    [
+     "Human Nervous System",
+     "trigeminal_ganglion",
+     "Ganglion trigeminale"
+    ]
+   ]
+  },
+  {
+   "id": "cluster_headache",
+   "name": "Clusterkopfschmerz",
+   "parent": "nerves_mind",
+   "etymology": "Englisch cluster 'Gruppe'",
+   "function": "Die innere Uhr des Gehirns und der Trigeminusnerv schalten Anfälle ein, oft wochenlang zur gleichen Stunde. Typisch: unerträglicher Schmerz um ein Auge für 15 Minuten bis drei Stunden, rotes tränendes Auge, laufende Nase, Hin- und Herlaufen. Behandlung: reinen Sauerstoff atmen, im Anfall ein Mittel als Spritze oder Nasenspray, andere Medikamente zur Vorbeugung.",
+   "images": [],
+   "en": "Cluster headache",
+   "refs": [
+    [
+     "Human Nervous System",
+     "cn5",
+     "Nervus trigeminus"
+    ],
+    [
+     "Human Nervous System",
+     "hypothalamus",
+     "Hypothalamus"
+    ]
+   ]
+  },
+  {
+   "id": "brain_tumour",
+   "name": "Hirntumor",
+   "parent": "nerves_mind",
+   "etymology": "Lateinisch tumor 'Schwellung'",
+   "function": "Zellen des Stützgewebes oder der Hirnhäute vermehren sich, oder Krebs aus einem anderen Organ siedelt sich im Gehirn an; der Platz im Schädel ist begrenzt, deshalb drücken auch gutartige. Typisch: erster Krampfanfall als Erwachsener, neuer Kopfschmerz, morgens stärker, verändertes Wesen, Schwäche. Behandlung: Operation, Bestrahlung, Medikamente, je nach Art; viele Tumoren der Hirnhäute sind gutartig. Warnzeichen: Ein erster Krampfanfall muss immer untersucht werden.",
+   "images": [],
+   "en": "Brain tumour",
+   "synonyms": [
+    "Gehirntumor"
+   ],
+   "refs": [
+    [
+     "Human Nervous System",
+     "cerebral_cortex",
+     "Großhirnrinde"
+    ],
+    [
+     "Human Nervous System",
+     "meninges",
+     "Hirnhäute"
+    ],
+    [
+     "Cell Biology",
+     "cancer_cell",
+     "Krebszelle"
+    ]
+   ]
+  },
+  {
+   "id": "bipolar_disorder",
+   "name": "Bipolare Störung",
+   "parent": "nerves_mind",
+   "etymology": "Lateinisch bi 'zwei' + polus 'Stange'",
+   "function": "Stimmung und Antrieb schlagen wochenlang weit in beide Richtungen aus; Vererbung spielt eine große Rolle. Typisch: Phasen mit wenig Schlaf, rasenden Gedanken und leichtsinnigem Geldausgeben und Phasen tiefer Depression. Behandlung: Medikamente, die die Stimmung stabilisieren, wie Lithium, Therapie, regelmäßiger Schlaf, ein Plan für frühe Zeichen. Warnzeichen: Bei Gedanken an Suizid oder Verlust des Bezugs zur Wirklichkeit sofort Hilfe holen.",
+   "images": [],
+   "en": "Bipolar disorder",
+   "synonyms": [
+    "Manisch-depressive Erkrankung"
+   ],
+   "refs": [
+    [
+     "Human Nervous System",
+     "prefrontal_cortex",
+     "Präfrontaler Kortex"
+    ],
+    [
+     "Human Nervous System",
+     "amygdala",
+     "Amygdala"
+    ]
+   ]
+  },
+  {
+   "id": "ptsd",
+   "name": "Posttraumatische Belastungsstörung",
+   "parent": "nerves_mind",
+   "etymology": "Griechisch trauma 'Wunde'",
+   "function": "Nach einem schrecklichen Ereignis speichert das Gehirn die Erinnerung ohne Datum, sodass sie wiederkehrt, als geschähe es jetzt. Typisch: Flashbacks, Albträume, Meiden von allem, was erinnert, ständig auf der Hut, länger als einen Monat. Behandlung: Therapie, die die Erinnerung in Sicherheit durchgeht, sichere Umgebung; Medikamente gegen einzelne Beschwerden. Warnzeichen: Bei Gedanken an Suizid sofort Hilfe holen.",
+   "images": [],
+   "en": "Post-traumatic stress disorder",
+   "synonyms": [
+    "PTBS"
+   ],
+   "refs": [
+    [
+     "Human Nervous System",
+     "amygdala",
+     "Amygdala"
+    ],
+    [
+     "Human Nervous System",
+     "hippocampal_formation",
+     "Hippocampusformation"
+    ],
+    [
+     "Human Endocrine System",
+     "stress_response",
+     "Stressreaktion"
+    ]
+   ]
+  },
+  {
+   "id": "ocd",
+   "name": "Zwangsstörung",
+   "parent": "nerves_mind",
+   "etymology": "Lateinisch obsidere 'belagern'",
+   "function": "Eine Schleife zwischen Stirnhirn und Basalganglien schaltet nicht ab; das Gefühl, dass etwas erledigt ist, bleibt aus. Typisch: sich aufdrängende Gedanken, etwa Angst vor Keimen, und stundenlange Handlungen wie Waschen oder Kontrollieren, obwohl man weiß, dass es übertrieben ist. Behandlung: Therapie, in der man sich der Angst ohne das Ritual stellt, Medikamente.",
+   "images": [],
+   "en": "Obsessive-compulsive disorder",
+   "synonyms": [
+    "Zwänge"
+   ],
+   "refs": [
+    [
+     "Human Nervous System",
+     "caudate_nucleus",
+     "Nucleus caudatus"
+    ],
+    [
+     "Human Nervous System",
+     "prefrontal_cortex",
+     "Präfrontaler Kortex"
+    ]
+   ]
+  },
+  {
+   "id": "anorexia_nervosa",
+   "name": "Magersucht",
+   "parent": "nerves_mind",
+   "etymology": "Griechisch an 'ohne' + orexis 'Verlangen'",
+   "function": "Angst vor Gewichtszunahme und ein verändertes Bild vom eigenen Körper führen dazu, zu wenig zu essen; der Körper spart Energie und fährt Hormone, Puls und Knochenaufbau herunter. Typisch: starker Gewichtsverlust, Frieren, ausbleibende Regel, viel Sport, Verheimlichen vor anderen. Behandlung: Psychotherapie zusammen mit vorsichtiger Gewichtszunahme, bei Jugendlichen mit der Familie; je früher, desto besser die Aussicht. Warnzeichen: Ohnmacht, sehr langsamer Puls, Schwäche, geschwollene Beine beim Wiederessen: Krankenhaus.",
+   "images": [],
+   "en": "Anorexia nervosa",
+   "synonyms": [
+    "Anorexia nervosa"
+   ],
+   "refs": [
+    [
+     "Human Endocrine System",
+     "leptin",
+     "Leptin"
+    ],
+    [
+     "Human Skeletal System",
+     "spongy_bone",
+     "Schwammiger Knochen"
+    ],
+    [
+     "Human Nervous System",
+     "hypothalamus",
+     "Hypothalamus"
+    ]
+   ]
+  },
+  {
+   "id": "autism",
+   "name": "Autismus-Spektrum-Störung",
+   "parent": "nerves_mind",
+   "etymology": "Griechisch autos 'selbst'",
+   "function": "Das Gehirn entwickelt sich von Anfang an anders und verarbeitet Reize und soziale Signale auf eigene Weise, meist durch Vererbung; Impfungen haben nichts damit zu tun. Typisch: Mühe mit unausgesprochenen Regeln und Blickkontakt, Bedürfnis nach festen Abläufen, starke Spezialinteressen, empfindlich gegen Lärm. Behandlung: Er wird nicht geheilt, sondern verstanden: frühe Förderung, klare Sprache, ruhige Orte, Hilfe für die Familie; begleitende Angst oder Epilepsie ist behandelbar.",
+   "images": [],
+   "en": "Autism spectrum disorder",
+   "synonyms": [
+    "Autismus"
+   ],
+   "refs": [
+    [
+     "Human Nervous System",
+     "prefrontal_cortex",
+     "Präfrontaler Kortex"
+    ],
+    [
+     "Human Nervous System",
+     "amygdala",
+     "Amygdala"
+    ]
+   ]
+  },
+  {
    "id": "bones_muscles",
    "name": "Krankheiten: Knochen, Gelenke und Muskeln",
    "parent": "diseases",
@@ -3317,7 +4352,7 @@
    "name": "Arthrose",
    "parent": "bones_muscles",
    "etymology": "Griechisch osteon 'Knochen' + arthron 'Gelenk'",
-   "function": "Der Knorpel eines Gelenks nutzt sich ab und erneuert sich kaum; Knochen reibt und bildet Zacken. Typisch: Schmerz beim Anlaufen und nach Belastung, wenige Minuten Steifheit, meist Knie, Hüfte und Finger. Behandlung: Bewegung, abnehmen, Schmerzmittel, künstliches Gelenk.",
+   "function": "Das ganze Gelenk ist krank: Knorpel baut sich ab und erneuert sich kaum, die Innenhaut ist leicht entzündet und der Knochen bildet Zacken. Typisch: Schmerz beim Anlaufen und nach Belastung, wenige Minuten Steifheit, meist Knie, Hüfte und Finger. Behandlung: Bewegung, abnehmen, Schmerzmittel, künstliches Gelenk.",
    "images": [],
    "en": "Osteoarthritis",
    "synonyms": [
@@ -3365,7 +4400,7 @@
    "name": "Kreuzschmerzen",
    "parent": "bones_muscles",
    "etymology": "Lateinisch lumbus 'Lende'",
-   "function": "Muskeln, kleine Gelenke und Bandscheiben im unteren Rücken sind überlastet oder gereizt, meist ohne bleibenden Schaden. Typisch: Schmerz im unteren Rücken, steife Haltung; schwaches Bein oder tauber Schritt sind Warnzeichen. Behandlung: aktiv bleiben, Wärme, kurzzeitig Schmerzmittel.",
+   "function": "Muskeln, kleine Gelenke und Bandscheiben im unteren Rücken sind überlastet oder gereizt, meist ohne bleibenden Schaden. Typisch: Schmerz im unteren Rücken, steife Haltung. Behandlung: aktiv bleiben, Wärme, kurzzeitig Schmerzmittel. Warnzeichen: schwaches Bein, Taubheit zwischen den Beinen, Probleme mit Blase oder Darm, Fieber, Schmerz nach einem Sturz.",
    "images": [],
    "en": "Low back pain",
    "synonyms": [
@@ -3390,7 +4425,7 @@
    "name": "Bandscheibenvorfall",
    "parent": "bones_muscles",
    "etymology": "Lateinisch hernia 'Riss'",
-   "function": "Der weiche Kern einer Bandscheibe bricht durch ihren Ring und drückt auf eine Nervenwurzel. Typisch: Schmerz, der vom Rücken ins Bein schießt, Kribbeln, schwacher Fuß. Behandlung: Bewegung, Schmerzmittel; die meisten schrumpfen von selbst; Operation bei Lähmung.",
+   "function": "Der weiche Kern einer Bandscheibe bricht durch ihren Ring und drückt auf eine Nervenwurzel. Typisch: Schmerz, der vom Rücken ins Bein schießt, Kribbeln, schwacher Fuß. Behandlung: Bewegung, Schmerzmittel; die meisten schrumpfen von selbst; Operation bei Lähmung. Warnzeichen: Taubheit zwischen den Beinen, Urin, der sich nicht lassen oder halten lässt, ein zunehmend schwaches Bein: sofort ins Krankenhaus.",
    "images": [],
    "en": "Slipped disc",
    "refs": [
@@ -3432,7 +4467,7 @@
    "name": "Umgeknickter Knöchel",
    "parent": "bones_muscles",
    "etymology": "Lateinisch ligare 'binden'",
-   "function": "Der Fuß knickt nach innen um und die äußeren Bänder überdehnen sich oder reißen. Typisch: Schmerz und Schwellung am Außenknöchel, Bluterguss. Behandlung: Pause, Eis, Verband, hochlagern; dann Schiene und Gleichgewichtstraining.",
+   "function": "Der Fuß knickt nach innen um und die äußeren Bänder überdehnen sich oder reißen. Typisch: Schmerz und Schwellung am Außenknöchel, Bluterguss. Behandlung: kurz schonen, Verband, hochlagern, kühlen gegen den Schmerz; dann Schiene, früh bewegen und Gleichgewichtstraining statt langer Ruhe. Warnzeichen: vier Schritte sind nicht möglich oder Druck auf den Knochen tut weh: Er kann gebrochen sein.",
    "images": [],
    "en": "Sprained ankle",
    "synonyms": [
@@ -3502,7 +4537,7 @@
    "name": "Impingement der Schulter",
    "parent": "bones_muscles",
    "etymology": "Englisch impinge 'anstoßen'",
-   "function": "Die Supraspinatussehne wird unter dem Schulterdach eingeklemmt, franst aus und kann reißen. Typisch: Schmerz beim seitlichen Heben des Arms und beim Liegen auf der Seite. Behandlung: Übungen für die Rotatorenmanschette, Schmerzmittel, manchmal Nähen der Sehne.",
+   "function": "Die Supraspinatussehne und ihr Schleimbeutel unter dem Schulterdach sind überlastet und gereizt; mit dem Alter kann die Sehne ausfransen und reißen. Typisch: Schmerz beim seitlichen Heben des Arms und beim Liegen auf der Seite. Behandlung: Übungen für die Rotatorenmanschette, Schmerzmittel, manchmal Nähen der Sehne.",
    "images": [],
    "en": "Shoulder impingement",
    "synonyms": [
@@ -3640,6 +4675,163 @@
    ]
   },
   {
+   "id": "fibromyalgia",
+   "name": "Fibromyalgie",
+   "parent": "bones_muscles",
+   "etymology": "Lateinisch fibra 'Faser' + griechisch mys 'Muskel' + algos 'Schmerz'",
+   "function": "Das Nervensystem verstärkt Schmerzsignale, obwohl Muskeln und Gelenke gesund sind. Typisch: Schmerzen in vielen Körperregionen über mehr als drei Monate, nicht erholsamer Schlaf, Erschöpfung, schlechte Konzentration. Behandlung: regelmäßiges sanftes Ausdauer- und Krafttraining, Wärme, Entspannung, die Krankheit verstehen; starke Schmerzmittel helfen nicht.",
+   "images": [],
+   "en": "Fibromyalgia",
+   "synonyms": [
+    "Fibromyalgie-Syndrom"
+   ],
+   "refs": [
+    [
+     "Human Muscular System",
+     "trapezius",
+     "Trapezmuskel"
+    ],
+    [
+     "Human Nervous System",
+     "dorsal_horn",
+     "Hinterhorn"
+    ],
+    [
+     "Human Nervous System",
+     "thalamus",
+     "Thalamus"
+    ]
+   ]
+  },
+  {
+   "id": "ankylosing_spondylitis",
+   "name": "Morbus Bechterew",
+   "parent": "bones_muscles",
+   "etymology": "Griechisch ankylos 'gebogen' + spondylos 'Wirbel'",
+   "function": "Das Immunsystem entzündet die Gelenke zwischen Kreuzbein und Hüftbein und später die Wirbelsäule, die versteifen kann. Typisch: tiefer Rückenschmerz vor dem 45. Lebensjahr, der nachts weckt und sich durch Bewegung bessert, durch Ruhe nicht. Behandlung: tägliche Gymnastik, entzündungshemmende Medikamente, Antikörper gegen Botenstoffe wie TNF oder Interleukin-17. Warnzeichen: Ein rotes schmerzendes Auge gehört zum Augenarzt.",
+   "images": [],
+   "en": "Ankylosing spondylitis",
+   "synonyms": [
+    "Spondylitis ankylosans",
+    "Axiale Spondyloarthritis"
+   ],
+   "refs": [
+    [
+     "Human Skeletal System",
+     "sacroiliac_joint",
+     "Iliosakralgelenk"
+    ],
+    [
+     "Human Skeletal System",
+     "spinal_ligaments",
+     "Bänder der Wirbelsäule"
+    ],
+    [
+     "Human Immune System",
+     "interleukin_17",
+     "Interleukin-17"
+    ]
+   ]
+  },
+  {
+   "id": "frozen_shoulder",
+   "name": "Schultersteife",
+   "parent": "bones_muscles",
+   "etymology": "Englisch 'Schulter, die sich nicht bewegen lässt'",
+   "function": "Die Kapsel des Schultergelenks entzündet sich, wird dick und schrumpft, häufiger bei Diabetes. Typisch: erst monatelang Schmerz, vor allem nachts, dann Steifheit in alle Richtungen, vor allem beim Drehen nach außen, dann langsame Erholung über ein bis drei Jahre. Behandlung: Schmerzmittel, in der frühen Phase Kortison ins Gelenk, sanftes Dehnen; Geduld.",
+   "images": [],
+   "en": "Frozen shoulder",
+   "synonyms": [
+    "Frozen Shoulder",
+    "Adhäsive Kapsulitis"
+   ],
+   "refs": [
+    [
+     "Human Skeletal System",
+     "glenohumeral_joint",
+     "Schultergelenk"
+    ],
+    [
+     "Human Skeletal System",
+     "joint_capsule",
+     "Gelenkkapsel"
+    ]
+   ]
+  },
+  {
+   "id": "hip_fracture",
+   "name": "Schenkelhalsbruch",
+   "parent": "bones_muscles",
+   "etymology": "Althochdeutsch huf 'Hüfte'",
+   "function": "Ein Sturz aus dem Stand bricht den Hals des Oberschenkelknochens, wenn der Knochen brüchig ist. Typisch: Ein alter Mensch kann nach einem Sturz nicht aufstehen, das Bein ist kürzer und nach außen gedreht, Schmerz in der Leiste. Behandlung: Operation möglichst innerhalb eines Tages, am Tag danach aufstehen, Osteoporose behandeln, weiteren Stürzen vorbeugen. Warnzeichen: Notruf wählen und nicht am Bein ziehen.",
+   "images": [],
+   "en": "Hip fracture",
+   "synonyms": [
+    "Hüftbruch",
+    "Oberschenkelhalsbruch"
+   ],
+   "refs": [
+    [
+     "Human Skeletal System",
+     "femoral_neck",
+     "Schenkelhals"
+    ],
+    [
+     "Human Skeletal System",
+     "femoral_head",
+     "Oberschenkelkopf"
+    ]
+   ]
+  },
+  {
+   "id": "hallux_valgus",
+   "name": "Ballenzeh",
+   "parent": "bones_muscles",
+   "etymology": "Lateinisch hallux 'große Zehe' + valgus 'nach außen gebogen'",
+   "function": "Der Vorfuß geht in die Breite und die große Zehe weicht zu den anderen ab, durch Vererbung und enge hohe Schuhe. Typisch: Vorsprung am inneren Fußrand, der rot wird und im Schuh schmerzt, gedrängte Zehen. Behandlung: weite flache Schuhe, Fußgymnastik, Polster; Operation nur bei Schmerzen, nicht wegen des Aussehens.",
+   "images": [],
+   "en": "Bunion",
+   "synonyms": [
+    "Hallux valgus"
+   ],
+   "refs": [
+    [
+     "Human Skeletal System",
+     "metatarsals",
+     "Mittelfußknochen"
+    ]
+   ]
+  },
+  {
+   "id": "osteomyelitis",
+   "name": "Knochenentzündung",
+   "parent": "bones_muscles",
+   "etymology": "Griechisch osteon 'Knochen' + myelos 'Mark'",
+   "function": "Bakterien erreichen den Knochen über das Blut oder eine Wunde, zum Beispiel am diabetischen Fuß; Eiter schneidet die Durchblutung ab. Typisch: Fieber, tiefer Schmerz, Schwellung; bei Kindern oft nahe einer Wachstumsfuge, die das Bein oder den Arm dann schonen. Behandlung: wochenlang Antibiotika, Entfernen von totem Knochen. Warnzeichen: ein Kind mit Fieber, das plötzlich nicht mehr laufen will.",
+   "images": [],
+   "en": "Osteomyelitis",
+   "synonyms": [
+    "Osteomyelitis"
+   ],
+   "refs": [
+    [
+     "Human Skeletal System",
+     "red_marrow",
+     "Rotes Knochenmark"
+    ],
+    [
+     "Human Skeletal System",
+     "periosteum",
+     "Knochenhaut"
+    ],
+    [
+     "Human Immune System",
+     "neutrophils",
+     "Neutrophile"
+    ]
+   ]
+  },
+  {
    "id": "skin_diseases",
    "name": "Krankheiten: Haut",
    "parent": "diseases",
@@ -3718,7 +4910,7 @@
    "name": "Nesselsucht",
    "parent": "skin_diseases",
    "etymology": "Lateinisch urtica 'Nessel'",
-   "function": "Mastzellen in der Haut setzen Histamin frei; Gefäße werden undicht und Flüssigkeit hebt die Haut an. Typisch: juckende Quaddeln, die wandern und innerhalb eines Tages verschwinden. Behandlung: Tabletten gegen Histamin; Schwellung im Hals ist ein Notfall.",
+   "function": "Mastzellen in der Haut setzen Histamin frei; Gefäße werden undicht und Flüssigkeit hebt die Haut an. Typisch: juckende Quaddeln, die wandern und innerhalb eines Tages verschwinden. Behandlung: Tabletten gegen Histamin; Schwellung im Hals ist ein Notfall. Warnzeichen: geschwollene Zunge, heisere Stimme, Atemnot, Schwindel: Notruf.",
    "images": [],
    "en": "Hives",
    "synonyms": [
@@ -3803,7 +4995,7 @@
    "name": "Wundrose",
    "parent": "skin_diseases",
    "etymology": "Griechisch erythros 'rot' + pella 'Haut'",
-   "function": "Streptokokken dringen durch eine kleine Wunde ein und breiten sich in den Lymphgefäßen der Haut aus. Typisch: scharf begrenzte, heiße, schmerzhafte Rötung, meist am Unterschenkel, Fieber. Behandlung: Antibiotika, Bein hochlagern, Eintrittsstelle behandeln.",
+   "function": "Streptokokken dringen durch eine kleine Wunde ein und breiten sich in den Lymphgefäßen der Haut aus. Typisch: scharf begrenzte, heiße, schmerzhafte Rötung, meist am Unterschenkel, Fieber. Behandlung: Antibiotika, Bein hochlagern, Eintrittsstelle behandeln. Warnzeichen: Schüttelfrost, Verwirrtheit, schwarze Stellen oder unerträglicher Schmerz: sofort ins Krankenhaus.",
    "images": [],
    "en": "Erysipelas",
    "synonyms": [
@@ -3846,7 +5038,7 @@
    "name": "Verbrennung",
    "parent": "skin_diseases",
    "etymology": "Altenglisch baernan 'brennen'",
-   "function": "Hitze zerstört Hautschichten; je tiefer sie reicht, desto weniger schmerzt es und desto schlechter heilt es. Typisch: Rötung, Blasen, weiße oder schwarze Haut; große Flächen verlieren viel Flüssigkeit. Behandlung: zehn Minuten mit lauwarmem Wasser kühlen, sauber abdecken, bei großer Fläche Notruf.",
+   "function": "Hitze zerstört Hautschichten; je tiefer sie reicht, desto weniger schmerzt es und desto schlechter heilt es. Typisch: Rötung, Blasen, weiße oder schwarze Haut; große Flächen verlieren viel Flüssigkeit. Behandlung: kleine Verbrennungen sofort unter kühlem fließendem Wasser kühlen, nie mit Eis; über die Dauer gehen die Empfehlungen auseinander (Deutschland: bis der Schmerz nachlässt, Großbritannien: 20 Minuten); große Flächen nicht kühlen, sondern warm halten und Notruf; sauber abdecken.",
    "images": [],
    "en": "Burn",
    "synonyms": [
@@ -3932,6 +5124,152 @@
      "Human Skeletal System",
      "sacrum",
      "Kreuzbein"
+    ]
+   ]
+  },
+  {
+   "id": "rosacea",
+   "name": "Rosazea",
+   "parent": "skin_diseases",
+   "etymology": "Lateinisch rosaceus 'rosenfarben'",
+   "function": "Gefäße und Abwehr der Gesichtshaut sind übererregbar; Milben, die auf jeder Haut leben, spielen mit. Typisch: rote Wangen und Nase, sichtbare Äderchen, Pickel ohne Mitesser, meist nach 30; schlimmer durch Sonne, Hitze, Alkohol und scharfe Gewürze. Behandlung: Auslöser meiden, Sonnenschutz, Cremes, Laser für die Äderchen. Warnzeichen: Brennende rote Augen gehören zum Augenarzt.",
+   "images": [],
+   "en": "Rosacea",
+   "synonyms": [
+    "Rosacea",
+    "Kupferfinne"
+   ],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "skin_blood_supply",
+     "Blutgefäße der Haut"
+    ],
+    [
+     "Human Skin and Senses",
+     "sebaceous_gland",
+     "Talgdrüse"
+    ]
+   ]
+  },
+  {
+   "id": "impetigo",
+   "name": "Borkenflechte",
+   "parent": "skin_diseases",
+   "etymology": "Lateinisch impetere 'angreifen'",
+   "function": "Staphylokokken oder Streptokokken breiten sich in der obersten Hautschicht aus, oft auf kleinen Kratzern oder Ekzem. Typisch: honiggelbe Krusten um Mund und Nase, unter Kindern sehr ansteckend. Behandlung: Krusten abwaschen, antibiotische Salbe, bei großer Ausbreitung Tabletten, kurze Nägel, eigenes Handtuch; nicht in die Kita, bis sie abheilt.",
+   "images": [],
+   "en": "Impetigo",
+   "synonyms": [
+    "Impetigo contagiosa",
+    "Grindflechte"
+   ],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "epidermis",
+     "Oberhaut"
+    ],
+    [
+     "Human Immune System",
+     "neutrophils",
+     "Neutrophile"
+    ]
+   ]
+  },
+  {
+   "id": "vitiligo",
+   "name": "Weißfleckenkrankheit",
+   "parent": "skin_diseases",
+   "etymology": "Lateinisch vitiligo 'Hautfehler'",
+   "function": "T-Zellen zerstören die Pigmentzellen der Haut; sie ist nicht ansteckend und nicht gefährlich. Typisch: scharf begrenzte weiße Flecken an Händen, Gesicht oder um die Augen, die leicht Sonnenbrand bekommen. Behandlung: Sonnenschutz, Cremes, die die Abwehr beruhigen, Lichttherapie, auf Wunsch Make-up; Schilddrüse prüfen lassen.",
+   "images": [],
+   "en": "Vitiligo",
+   "synonyms": [
+    "Vitiligo"
+   ],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "melanocytes",
+     "Melanozyten"
+    ],
+    [
+     "Human Immune System",
+     "cd8_cytotoxic",
+     "Zytotoxische CD8-T-Zellen"
+    ]
+   ]
+  },
+  {
+   "id": "alopecia_areata",
+   "name": "Kreisrunder Haarausfall",
+   "parent": "skin_diseases",
+   "etymology": "Griechisch alopex 'Fuchs'",
+   "function": "T-Zellen greifen Haarwurzeln an, die Wurzeln bleiben aber am Leben und können wieder anfangen. Typisch: innerhalb von Wochen runde glatte kahle Stellen, manchmal Dellen in den Nägeln; oft Kinder und junge Erwachsene. Behandlung: Kleine Stellen wachsen oft innerhalb eines Jahres zu; Kortison, in schweren Fällen Tabletten, die die Abwehr bremsen.",
+   "images": [],
+   "en": "Alopecia areata",
+   "synonyms": [
+    "Alopecia areata"
+   ],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "hair_follicle",
+     "Haarfollikel"
+    ],
+    [
+     "Human Immune System",
+     "t_cells",
+     "T-Zellen"
+    ]
+   ]
+  },
+  {
+   "id": "nail_fungus",
+   "name": "Nagelpilz",
+   "parent": "skin_diseases",
+   "etymology": "Griechisch onyx 'Nagel' + mykes 'Pilz'",
+   "function": "Pilze wachsen von der Fußhaut in den Nagel und leben von seinem Keratin. Typisch: dicke, gelbe, bröckelige Zehennägel, meist bei älteren Menschen. Behandlung: bei kleinem Befall monatelang feilen und medizinischer Nagellack, sonst Tabletten; der Nagel braucht bis zu einem Jahr zum Herauswachsen; Fußpilz mitbehandeln.",
+   "images": [],
+   "en": "Nail fungus",
+   "synonyms": [
+    "Onychomykose"
+   ],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "nail_plate",
+     "Nagelplatte"
+    ],
+    [
+     "Human Skin and Senses",
+     "nail_bed",
+     "Nagelbett"
+    ]
+   ]
+  },
+  {
+   "id": "head_lice",
+   "name": "Kopfläuse",
+   "parent": "skin_diseases",
+   "etymology": "Lateinisch pediculus 'kleine Laus'",
+   "function": "Kleine Insekten klammern sich ans Haar und saugen mehrmals am Tag Blut aus der Kopfhaut; sie wandern von Kopf zu Kopf und haben nichts mit Schmutz zu tun. Typisch: Jucken hinter den Ohren und im Nacken, ans Haar geklebte Eier. Behandlung: ein Mittel aus der Apotheke, das sie erstickt, feiner Kamm im nassen Haar, zweite Behandlung nach etwa neun Tagen; Schule und Freunden Bescheid sagen.",
+   "images": [],
+   "en": "Head lice",
+   "synonyms": [
+    "Läuse"
+   ],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "hair_shaft",
+     "Haarschaft"
+    ],
+    [
+     "Human Skin and Senses",
+     "epidermis",
+     "Oberhaut"
     ]
    ]
   },
@@ -4104,7 +5442,7 @@
    "name": "Bindehautentzündung",
    "parent": "eyes_ears",
    "etymology": "Lateinisch coniungere 'zusammenfügen'",
-   "function": "Viren, Bakterien oder Pollen entzünden die dünne Haut über dem Weiß des Auges. Typisch: rotes, tränendes oder verklebtes Auge, Sandgefühl, das Sehen bleibt gut. Behandlung: Hände waschen, eigenes Handtuch, Tropfen je nach Ursache.",
+   "function": "Viren, Bakterien oder Pollen entzünden die dünne Haut über dem Weiß des Auges. Typisch: rotes, tränendes oder verklebtes Auge, Sandgefühl, das Sehen bleibt gut. Behandlung: Hände waschen, eigenes Handtuch, Tropfen je nach Ursache. Warnzeichen: starker Schmerz, schlechteres Sehen, große Lichtempfindlichkeit, Kontaktlinsen: noch am selben Tag zum Augenarzt.",
    "images": [],
    "en": "Conjunctivitis",
    "synonyms": [
@@ -4123,7 +5461,7 @@
    "name": "Mittelohrentzündung",
    "parent": "eyes_ears",
    "etymology": "Griechisch ous 'Ohr' + lateinisch medius 'mittlerer'",
-   "function": "Nach einer Erkältung ist die Ohrtrompete geschwollen; Flüssigkeit bleibt im Mittelohr und Keime vermehren sich. Typisch: pochender Ohrenschmerz, Fieber, dumpfes Hören, meist bei kleinen Kindern. Behandlung: Schmerzmittel, Nasentropfen; Antibiotika, wenn es nicht besser wird.",
+   "function": "Nach einer Erkältung ist die Ohrtrompete geschwollen; Flüssigkeit bleibt im Mittelohr und Keime vermehren sich. Typisch: pochender Ohrenschmerz, Fieber, dumpfes Hören, meist bei kleinen Kindern. Behandlung: Schmerzmittel; die meisten heilen von selbst, deshalb wartet man oft zwei bis drei Tage mit Antibiotika; Babys und schwer kranke Kinder bekommen sie früher. Warnzeichen: Schwellung hinter dem Ohr, abstehendes Ohr, steifer Nacken, schiefes Gesicht.",
    "images": [],
    "en": "Middle ear infection",
    "synonyms": [
@@ -4212,6 +5550,148 @@
    ]
   },
   {
+   "id": "sudden_hearing_loss",
+   "name": "Hörsturz",
+   "parent": "eyes_ears",
+   "etymology": "Englisch 'innerhalb von Stunden verlorenes Gehör'",
+   "function": "Innerhalb von Stunden arbeitet das Innenohr auf einer Seite schlecht; vermutet werden Durchblutung, Viren oder Druck, meist bleibt die Ursache offen. Typisch: Gefühl von Watte in einem Ohr, Tinnitus, manchmal Schwindel, kein Schmerz. Behandlung: Untersuchung innerhalb weniger Tage; vieles bessert sich von selbst; Kortison ist verbreitet, sein Nutzen aber nicht gut belegt. Warnzeichen: Bei Lähmung, Sprechstörung oder starkem Schwindel Notruf.",
+   "images": [],
+   "en": "Sudden hearing loss",
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "cochlea",
+     "Hörschnecke"
+    ],
+    [
+     "Human Skin and Senses",
+     "outer_hair_cells",
+     "Äußere Haarzellen"
+    ]
+   ]
+  },
+  {
+   "id": "tinnitus",
+   "name": "Tinnitus",
+   "parent": "eyes_ears",
+   "etymology": "Lateinisch tinnire 'klingeln'",
+   "function": "Nach einem Schaden an Haarzellen dreht das Gehirn die Lautstärke auf und hört seine eigene Aktivität; Stress macht ihn lauter. Typisch: Pfeifen, Rauschen oder Brummen, das sonst niemand hört, am auffälligsten in Stille. Behandlung: Hörverlust mit Hörgerät ausgleichen, Verhaltenstherapie, die ihm die Bedeutung nimmt, leise Hintergrundgeräusche; für kein Medikament ist ein Nutzen belegt. Warnzeichen: Ein Geräusch im Takt des Pulses untersuchen lassen.",
+   "images": [],
+   "en": "Tinnitus",
+   "synonyms": [
+    "Ohrgeräusche"
+   ],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "outer_hair_cells",
+     "Äußere Haarzellen"
+    ],
+    [
+     "Human Skin and Senses",
+     "cochlear_nuclei",
+     "Kochleariskerne"
+    ]
+   ]
+  },
+  {
+   "id": "stye",
+   "name": "Gerstenkorn",
+   "parent": "eyes_ears",
+   "etymology": "Altenglisch stigend 'aufsteigend'",
+   "function": "Bakterien entzünden eine kleine Drüse am Lidrand. Typisch: roter schmerzhafter Knoten am Lid, nach einigen Tagen mit gelber Spitze. Behandlung: mehrmals täglich trockene Wärme, Hände waschen, niemals ausdrücken; es entleert sich innerhalb von etwa einer Woche von selbst. Warnzeichen: Schwellung des ganzen Lids mit Fieber oder Doppelbildern.",
+   "images": [],
+   "en": "Stye",
+   "synonyms": [
+    "Hordeolum"
+   ],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "eyelids",
+     "Augenlider"
+    ],
+    [
+     "Human Skin and Senses",
+     "meibomian_glands",
+     "Meibom-Drüsen"
+    ]
+   ]
+  },
+  {
+   "id": "dry_eye",
+   "name": "Trockenes Auge",
+   "parent": "eyes_ears",
+   "etymology": "Griechisch xeros 'trocken'",
+   "function": "Es werden zu wenig Tränen gebildet, oder sie verdunsten zu schnell, weil das Fett der Liddrüsen fehlt; am Bildschirm blinzelt man seltener. Typisch: Brennen, Sandgefühl, seltsamerweise auch tränende Augen, abends müde Augen. Behandlung: Tränenersatz ohne Konservierungsmittel, Wärme und Reinigung der Lider, Bildschirmpausen, bewusst blinzeln.",
+   "images": [],
+   "en": "Dry eye",
+   "synonyms": [
+    "Sicca-Syndrom"
+   ],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "tear_film",
+     "Tränenfilm"
+    ],
+    [
+     "Human Skin and Senses",
+     "meibomian_glands",
+     "Meibom-Drüsen"
+    ],
+    [
+     "Human Skin and Senses",
+     "lacrimal_gland",
+     "Tränendrüse"
+    ]
+   ]
+  },
+  {
+   "id": "amblyopia",
+   "name": "Schwachsichtigkeit",
+   "parent": "eyes_ears",
+   "etymology": "Griechisch amblys 'stumpf' + ops 'Auge'",
+   "function": "Ein Auge schielt in der Kindheit oder sieht unscharf; das Gehirn schaltet sein Bild ab und lernt nie, damit zu sehen. Typisch: meist fällt nichts auf, manchmal sichtbares Schielen; entdeckt bei Sehtests mit drei bis vier Jahren. Behandlung: Brille, stundenweise Abkleben des guten Auges, Operation bei starkem Schielen; am besten wirkt es vor dem Schulalter.",
+   "images": [],
+   "en": "Lazy eye",
+   "synonyms": [
+    "Amblyopie"
+   ],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "retina",
+     "Netzhaut"
+    ],
+    [
+     "Human Nervous System",
+     "primary_visual_cortex",
+     "Primärer visueller Kortex"
+    ]
+   ]
+  },
+  {
+   "id": "otitis_externa",
+   "name": "Gehörgangsentzündung",
+   "parent": "eyes_ears",
+   "etymology": "Lateinisch externus 'äußerer'",
+   "function": "Wasser oder Wattestäbchen schädigen die Haut im Gehörgang; Bakterien oder Pilze siedeln sich an. Typisch: Jucken, dann starker Schmerz beim Ziehen am Ohr, Ausfluss, meist im Sommer. Behandlung: Reinigung beim Arzt, Ohrentropfen mit Antibiotikum und Kortison, Ohr trocken halten, keine Wattestäbchen. Warnzeichen: starker nächtlicher Schmerz bei Menschen mit Diabetes.",
+   "images": [],
+   "en": "Swimmer's ear",
+   "synonyms": [
+    "Badeotitis",
+    "Otitis externa"
+   ],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "external_acoustic_meatus",
+     "Äußerer Gehörgang"
+    ]
+   ]
+  },
+  {
    "id": "reproduction",
    "name": "Krankheiten: Geschlechtsorgane und Schwangerschaft",
    "parent": "diseases",
@@ -4246,7 +5726,7 @@
    "name": "Polyzystisches Ovarsyndrom",
    "parent": "reproduction",
    "etymology": "Griechisch polys 'viele' + kystis 'Blase'",
-   "function": "Zu viele männliche Hormone und schlechtes Ansprechen auf Insulin lassen Eizellen nicht ausreifen. Typisch: seltene Regel, mehr Körperhaare, Akne, unerfüllter Kinderwunsch. Behandlung: abnehmen, Bewegung, Hormone, Medikamente, die den Eisprung fördern.",
+   "function": "Zu viele männliche Hormone und schlechtes Ansprechen auf Insulin lassen Eizellen nicht ausreifen; Fachleute nennen es seit 2026 polyendokrines metabolisches Ovarsyndrom (PMOS), weil in den Eierstöcken stehen gebliebene Eibläschen liegen und keine echten Zysten. Typisch: seltene Regel, mehr Körperhaare, Akne, unerfüllter Kinderwunsch. Behandlung: Bewegung, bei Übergewicht abnehmen, Hormone, Medikamente, die den Eisprung fördern.",
    "images": [],
    "en": "Polycystic ovary syndrome",
    "synonyms": [
@@ -4339,7 +5819,7 @@
    "name": "Syphilis",
    "parent": "reproduction",
    "etymology": "Nach einem Hirten in einem Gedicht von 1530",
-   "function": "Beim Sex übertragene schraubenförmige Bakterien breiten sich über Jahre in Stadien im ganzen Körper aus. Typisch: schmerzloses Geschwür, Wochen später Ausschlag auch an den Handflächen, spät Schäden an Gehirn und Aorta. Behandlung: Penicillin heilt jedes Stadium; Kondome schützen.",
+   "function": "Beim Sex übertragene schraubenförmige Bakterien breiten sich über Jahre in Stadien im ganzen Körper aus. Typisch: schmerzloses Geschwür, Wochen später Ausschlag auch an den Handflächen, spät Schäden an Gehirn und Aorta. Behandlung: Penicillin tötet die Bakterien in jedem Stadium, schon entstandene Schäden bleiben aber; Kondome schützen.",
    "images": [],
    "en": "Syphilis",
    "synonyms": [
@@ -4497,7 +5977,7 @@
    "name": "Fehlgeburt",
    "parent": "reproduction",
    "etymology": "Lateinisch aboriri 'vergehen'",
-   "function": "Eine Schwangerschaft endet früh von selbst, meist durch einen zufälligen Fehler der Chromosomen; niemand ist schuld. Typisch: Blutung und Krämpfe in den ersten zwölf Wochen. Behandlung: Kontrolle mit Ultraschall, Abwarten, Medikament oder kleine Operation, Trost.",
+   "function": "Eine Schwangerschaft endet früh von selbst, meist durch einen zufälligen Fehler der Chromosomen; niemand ist schuld. Typisch: Blutung und Krämpfe in den ersten zwölf Wochen. Behandlung: Kontrolle mit Ultraschall, Abwarten, Medikament oder kleine Operation, Trost. Warnzeichen: starke Blutung, Fieber, starker Schmerz auf einer Seite oder Ohnmacht.",
    "images": [],
    "en": "Miscarriage",
    "synonyms": [
@@ -4569,7 +6049,7 @@
    "name": "Brustentzündung",
    "parent": "reproduction",
    "etymology": "Griechisch mastos 'Brust'",
-   "function": "In der Stillzeit staut sich Milch und Bakterien dringen durch rissige Brustwarzen ein. Typisch: rote, heiße, harte und schmerzhafte Stelle der Brust, Fieber. Behandlung: Brust weiter leeren, kühlen, Antibiotika, wenn es nicht besser wird.",
+   "function": "In der Stillzeit staut sich Milch und Bakterien dringen durch rissige Brustwarzen ein. Typisch: rote, heiße, harte und schmerzhafte Stelle der Brust, Fieber. Behandlung: wie gewohnt weiterstillen, ohne zusätzlich abzupumpen, kühlen, Schmerzmittel, Antibiotika, wenn es nicht innerhalb eines Tages besser wird.",
    "images": [],
    "en": "Mastitis",
    "synonyms": [
@@ -4585,6 +6065,192 @@
      "Human Reproductive System",
      "nipple",
      "Brustwarze"
+    ]
+   ]
+  },
+  {
+   "id": "menopause_symptoms",
+   "name": "Wechseljahresbeschwerden",
+   "parent": "reproduction",
+   "etymology": "Griechisch men 'Monat' + pausis 'Aufhören'",
+   "function": "Den Eierstöcken gehen die Eibläschen aus, das Östrogen schwankt und sinkt dann; der Temperaturregler im Gehirn reagiert darauf. Die Umstellung ist keine Krankheit, die Beschwerden sind aber behandelbar. Typisch: Hitzewallungen, Schwitzen in der Nacht, schlechter Schlaf, wechselnde Stimmung, trockene Scheide, meist zwischen 45 und 55. Behandlung: Hormone als Gel, Pflaster oder Tablette nach Abwägen von Nutzen und Risiko, Mittel ohne Hormone gegen Hitzewallungen, Verhaltenstherapie, Bewegung. Warnzeichen: Jede Blutung nach der letzten Regel untersuchen lassen.",
+   "images": [],
+   "en": "Menopausal complaints",
+   "synonyms": [
+    "Klimakterisches Syndrom",
+    "Hitzewallungen"
+   ],
+   "refs": [
+    [
+     "Human Reproductive System",
+     "oestradiol",
+     "Östradiol"
+    ],
+    [
+     "Human Reproductive System",
+     "ovary",
+     "Eierstock"
+    ],
+    [
+     "Human Nervous System",
+     "hypothalamus",
+     "Hypothalamus"
+    ]
+   ]
+  },
+  {
+   "id": "erectile_dysfunction",
+   "name": "Erektionsstörung",
+   "parent": "reproduction",
+   "etymology": "Lateinisch erigere 'heben'",
+   "function": "Die Gefäße des Penis weiten sich nicht mehr genug, meist durch verkalkte Arterien, Diabetes oder Medikamente; Stress und Sorgen kommen dazu. Typisch: Die Erektion ist nicht fest genug oder hält nicht an, länger als sechs Monate. Behandlung: Bewegung, nicht rauchen, Herz und Blutzucker prüfen, Tabletten, die Stickstoffmonoxid unterstützen (nie zusammen mit Nitraten), Therapie. Warnzeichen: Sie kann eine Herzkrankheit Jahre vorher ankündigen.",
+   "images": [],
+   "en": "Erectile dysfunction",
+   "synonyms": [
+    "Erektile Dysfunktion",
+    "Potenzstörung"
+   ],
+   "refs": [
+    [
+     "Human Reproductive System",
+     "corpus_cavernosum_penis",
+     "Schwellkörper des Penis"
+    ],
+    [
+     "Human Reproductive System",
+     "nitric_oxide_erection",
+     "Stickstoffmonoxid im Schwellkörper"
+    ]
+   ]
+  },
+  {
+   "id": "gonorrhoea",
+   "name": "Tripper",
+   "parent": "reproduction",
+   "etymology": "Griechisch gone 'Samen' + rhoia 'Fluss'",
+   "function": "Beim Sex übertragene Bakterien heften sich an die Schleimhaut von Harnröhre, Gebärmutterhals, Rachen oder Enddarm. Typisch: bei Männern nach wenigen Tagen gelber Ausfluss und Brennen beim Wasserlassen; bei Frauen und im Rachen oft nichts. Behandlung: ein Antibiotikum als Spritze, weil viele Tabletten nicht mehr wirken; Partner testen und behandeln; Kondome schützen. Warnzeichen: Fieber mit schmerzenden Gelenken oder starker Schmerz im Unterbauch.",
+   "images": [],
+   "en": "Gonorrhoea",
+   "synonyms": [
+    "Gonorrhö"
+   ],
+   "refs": [
+    [
+     "Human Urinary System",
+     "urethra",
+     "Harnröhre"
+    ],
+    [
+     "Human Reproductive System",
+     "cervix",
+     "Gebärmutterhals"
+    ]
+   ]
+  },
+  {
+   "id": "bacterial_vaginosis",
+   "name": "Bakterielle Vaginose",
+   "parent": "reproduction",
+   "etymology": "Lateinisch vagina 'Scheide'",
+   "function": "Die schützenden Milchsäurebakterien werden weniger, die Säure geht verloren und andere Bakterien übernehmen. Typisch: dünner grauer Ausfluss, der nach Fisch riecht, kaum Jucken; oft nichts. Behandlung: Antibiotikum als Creme oder Tablette; keine Scheidenspülungen; sie kommt oft wieder. Warnzeichen: Fieber oder Unterbauchschmerz oder Beschwerden in der Schwangerschaft.",
+   "images": [],
+   "en": "Bacterial vaginosis",
+   "synonyms": [
+    "Scheidenentzündung durch Bakterien"
+   ],
+   "refs": [
+    [
+     "Human Reproductive System",
+     "lactobacilli",
+     "Milchsäurebakterien"
+    ],
+    [
+     "Human Reproductive System",
+     "vagina",
+     "Scheide"
+    ]
+   ]
+  },
+  {
+   "id": "pelvic_inflammatory_disease",
+   "name": "Eileiterentzündung",
+   "parent": "reproduction",
+   "etymology": "Lateinisch pelvis 'Becken'",
+   "function": "Bakterien, oft Chlamydien oder Gonokokken, steigen vom Gebärmutterhals in Gebärmutter und Eileiter auf; Narben können die Eileiter verschließen. Typisch: Schmerz im Unterbauch, Ausfluss, Schmerz beim Sex, manchmal Fieber. Behandlung: sofort mehrere Antibiotika, ohne alle Ergebnisse abzuwarten, Partner mitbehandeln. Warnzeichen: hohes Fieber, Erbrechen, mögliche Schwangerschaft: Krankenhaus.",
+   "images": [],
+   "en": "Pelvic inflammatory disease",
+   "synonyms": [
+    "Adnexitis",
+    "Unterleibsentzündung"
+   ],
+   "refs": [
+    [
+     "Human Reproductive System",
+     "uterine_tube",
+     "Eileiter"
+    ],
+    [
+     "Human Reproductive System",
+     "ovary",
+     "Eierstock"
+    ]
+   ]
+  },
+  {
+   "id": "ovarian_cancer",
+   "name": "Eierstockkrebs",
+   "parent": "reproduction",
+   "etymology": "Lateinisch ovum 'Ei'",
+   "function": "Krebszellen entstehen am Ende des Eileiters oder am Eierstock und breiten sich früh im Bauchraum aus; fehlerhafte BRCA-Gene erhöhen das Risiko. Typisch: lange unklar: Blähbauch, schnell satt, wachsender Bauchumfang, häufiger Harndrang. Behandlung: große Operation, Chemotherapie, Medikamente, die die Reparatur der Krebszellen blockieren. Warnzeichen: solche Beschwerden fast täglich über Wochen nach dem 50. Lebensjahr.",
+   "images": [],
+   "en": "Ovarian cancer",
+   "synonyms": [
+    "Ovarialkarzinom"
+   ],
+   "refs": [
+    [
+     "Human Reproductive System",
+     "ovary",
+     "Eierstock"
+    ],
+    [
+     "Human Reproductive System",
+     "fimbriae",
+     "Fimbrien des Eileiters"
+    ],
+    [
+     "Cell Biology",
+     "cancer_cell",
+     "Krebszelle"
+    ]
+   ]
+  },
+  {
+   "id": "endometrial_cancer",
+   "name": "Gebärmutterkörperkrebs",
+   "parent": "reproduction",
+   "etymology": "Griechisch endon 'innerhalb' + metra 'Gebärmutter'",
+   "function": "Östrogen ohne seinen Gegenspieler Progesteron treibt die Gebärmutterschleimhaut jahrelang an, oft bei Übergewicht, weil Fettgewebe Östrogen bildet. Typisch: Blutung nach den Wechseljahren, deshalb meist früh entdeckt. Behandlung: Entfernen von Gebärmutter und Eierstöcken, manchmal Bestrahlung oder Medikamente; die meisten Frauen werden geheilt. Warnzeichen: Jede Blutung nach den Wechseljahren bald untersuchen lassen.",
+   "images": [],
+   "en": "Endometrial cancer",
+   "synonyms": [
+    "Endometriumkarzinom"
+   ],
+   "refs": [
+    [
+     "Human Reproductive System",
+     "endometrium",
+     "Endometrium"
+    ],
+    [
+     "Human Reproductive System",
+     "oestradiol",
+     "Östradiol"
+    ],
+    [
+     "Cell Biology",
+     "cancer_cell",
+     "Krebszelle"
     ]
    ]
   }
@@ -5709,6 +7375,516 @@
    "function": "Alkohol und Vitaminmangel schädigen die langen Nerven zu den Füßen.",
    "images": [],
    "en": "Poisons long nerves"
+  },
+  {
+   "id": "e113",
+   "from": "hypertension",
+   "to": "aortic_dissection",
+   "name": "Belastet die Wand",
+   "etymology": "",
+   "function": "Hoher Druck reißt die innere Schicht einer geschwächten Aorta ein.",
+   "images": [],
+   "en": "Strains the wall"
+  },
+  {
+   "id": "e114",
+   "from": "varicose_veins",
+   "to": "venous_insufficiency",
+   "name": "Undichte Klappen",
+   "etymology": "",
+   "function": "Zurücksackendes Blut hält den Druck in den Beinvenen hoch.",
+   "images": [],
+   "en": "Leaky valves"
+  },
+  {
+   "id": "e115",
+   "from": "deep_vein_thrombosis",
+   "to": "venous_insufficiency",
+   "name": "Zerstörte Klappen",
+   "etymology": "",
+   "function": "Nach einem Gerinnsel schließen die Klappen der tiefen Venen oft nicht mehr.",
+   "images": [],
+   "en": "Destroyed valves"
+  },
+  {
+   "id": "e116",
+   "from": "venous_insufficiency",
+   "to": "erysipelas",
+   "name": "Offene Wunde",
+   "etymology": "",
+   "function": "Durch die geschädigte Haut am Unterschenkel dringen Bakterien ein.",
+   "images": [],
+   "en": "Open wound"
+  },
+  {
+   "id": "e117",
+   "from": "atherosclerosis",
+   "to": "tia",
+   "name": "Kleine Gerinnsel",
+   "etymology": "",
+   "function": "Teile einer Ablagerung der Halsschlagader verschließen kurz eine Hirnarterie.",
+   "images": [],
+   "en": "Small clots"
+  },
+  {
+   "id": "e118",
+   "from": "atrial_fibrillation",
+   "to": "tia",
+   "name": "Kleines Gerinnsel aus dem Vorhof",
+   "etymology": "",
+   "function": "Ein kleines Gerinnsel aus dem linken Vorhof erreicht das Gehirn und löst sich wieder auf.",
+   "images": [],
+   "en": "Clot from the atrium"
+  },
+  {
+   "id": "e119",
+   "from": "tia",
+   "to": "stroke",
+   "name": "Vorbote des Schlaganfalls",
+   "etymology": "",
+   "function": "Die Quelle des Gerinnsels ist noch da; das nächste kann bleiben.",
+   "images": [],
+   "en": "Warning before the stroke"
+  },
+  {
+   "id": "e120",
+   "from": "hypertension",
+   "to": "vascular_dementia",
+   "name": "Verhärtet kleine Gefäße",
+   "etymology": "",
+   "function": "Die kleinen Arterien tief im Gehirn werden eng und Nervenbahnen fallen aus.",
+   "images": [],
+   "en": "Hardens small vessels"
+  },
+  {
+   "id": "e121",
+   "from": "stroke",
+   "to": "vascular_dementia",
+   "name": "Verlorenes Hirngewebe",
+   "etymology": "",
+   "function": "Mehrere Schlaganfälle summieren sich, bis das Denken leidet.",
+   "images": [],
+   "en": "Lost brain tissue"
+  },
+  {
+   "id": "e122",
+   "from": "cystitis",
+   "to": "delirium",
+   "name": "Infekt verwirrt das Gehirn",
+   "etymology": "",
+   "function": "Bei alten Menschen können Botenstoffe eines Infekts plötzliche Verwirrtheit auslösen.",
+   "images": [],
+   "en": "Infection upsets the brain"
+  },
+  {
+   "id": "e123",
+   "from": "dehydration",
+   "to": "delirium",
+   "name": "Wassermangel",
+   "etymology": "",
+   "function": "Zu wenig Flüssigkeit und verschobene Salze stören die Nervenzellen.",
+   "images": [],
+   "en": "Lack of water"
+  },
+  {
+   "id": "e124",
+   "from": "hip_fracture",
+   "to": "delirium",
+   "name": "Operation und Schmerz",
+   "etymology": "",
+   "function": "Verletzung, Narkose und fremde Umgebung überfordern ein anfälliges Gehirn.",
+   "images": [],
+   "en": "Operation and pain"
+  },
+  {
+   "id": "e125",
+   "from": "alzheimer",
+   "to": "delirium",
+   "name": "Anfälliges Gehirn",
+   "etymology": "",
+   "function": "Bei Demenz reicht schon ein kleiner Infekt.",
+   "images": [],
+   "en": "Vulnerable brain"
+  },
+  {
+   "id": "e126",
+   "from": "hyponatraemia",
+   "to": "epilepsy",
+   "name": "Geschwollene Nervenzellen",
+   "etymology": "",
+   "function": "Wasser strömt in die Gehirnzellen und Krampfanfälle können folgen.",
+   "images": [],
+   "en": "Swollen nerve cells"
+  },
+  {
+   "id": "e127",
+   "from": "brain_tumour",
+   "to": "epilepsy",
+   "name": "Gereizte Hirnrinde",
+   "etymology": "",
+   "function": "Der Tumor erregt die Hirnrinde um ihn herum.",
+   "images": [],
+   "en": "Irritated cortex"
+  },
+  {
+   "id": "e128",
+   "from": "osteoporosis",
+   "to": "hip_fracture",
+   "name": "Brüchiger Schenkelhals",
+   "etymology": "",
+   "function": "Ein einfacher Sturz genügt, um den dünnen Knochen zu brechen.",
+   "images": [],
+   "en": "Brittle neck of the femur"
+  },
+  {
+   "id": "e129",
+   "from": "anorexia_nervosa",
+   "to": "osteoporosis",
+   "name": "Hormone und Kalzium fehlen",
+   "etymology": "",
+   "function": "Ohne Östrogen und Nahrung wird Knochen früh abgebaut.",
+   "images": [],
+   "en": "Hormones and calcium are missing"
+  },
+  {
+   "id": "e130",
+   "from": "hyperparathyroidism",
+   "to": "osteoporosis",
+   "name": "Hormon holt Kalzium",
+   "etymology": "",
+   "function": "Parathormon holt ständig Kalzium aus dem Knochen.",
+   "images": [],
+   "en": "Hormone takes calcium"
+  },
+  {
+   "id": "e131",
+   "from": "hyperparathyroidism",
+   "to": "kidney_stones",
+   "name": "Viel Kalzium im Urin",
+   "etymology": "",
+   "function": "Das überschüssige Kalzium bildet Kristalle im Urin.",
+   "images": [],
+   "en": "Much calcium in the urine"
+  },
+  {
+   "id": "e132",
+   "from": "multiple_myeloma",
+   "to": "fracture",
+   "name": "Aufgelöster Knochen",
+   "etymology": "",
+   "function": "Löcher in den Wirbeln lassen sie einbrechen.",
+   "images": [],
+   "en": "Dissolved bone"
+  },
+  {
+   "id": "e133",
+   "from": "multiple_myeloma",
+   "to": "chronic_kidney_disease",
+   "name": "Eiweiß verstopft Kanälchen",
+   "etymology": "",
+   "function": "Teile des nutzlosen Antikörpers verstopfen die Nierenkanälchen.",
+   "images": [],
+   "en": "Protein clogs tubules"
+  },
+  {
+   "id": "e134",
+   "from": "iron_deficiency",
+   "to": "restless_legs",
+   "name": "Zu wenig Eisen im Gehirn",
+   "etymology": "",
+   "function": "Das Dopaminsystem braucht Eisen.",
+   "images": [],
+   "en": "Too little iron in the brain"
+  },
+  {
+   "id": "e135",
+   "from": "covid",
+   "to": "long_covid",
+   "name": "Beschwerden bleiben",
+   "etymology": "",
+   "function": "Bei manchen halten Erschöpfung und andere Beschwerden monatelang an.",
+   "images": [],
+   "en": "Complaints stay"
+  },
+  {
+   "id": "e136",
+   "from": "glandular_fever",
+   "to": "long_covid",
+   "name": "Erschöpfung nach dem Virus",
+   "etymology": "",
+   "function": "Auch das Epstein-Barr-Virus kann ME/CFS auslösen.",
+   "images": [],
+   "en": "Exhaustion after the virus"
+  },
+  {
+   "id": "e137",
+   "from": "bronchiolitis",
+   "to": "pneumonia",
+   "name": "Entzündung wandert weiter",
+   "etymology": "",
+   "function": "Die Entzündung kann auf die Lungenbläschen übergreifen.",
+   "images": [],
+   "en": "Infection moves on"
+  },
+  {
+   "id": "e138",
+   "from": "eczema",
+   "to": "food_allergy",
+   "name": "Allergie über die Haut",
+   "etymology": "",
+   "function": "Nahrungseiweiße erreichen über die undichte Haut die Abwehr.",
+   "images": [],
+   "en": "Allergy through the skin"
+  },
+  {
+   "id": "e139",
+   "from": "eczema",
+   "to": "impetigo",
+   "name": "Eintritt für Bakterien",
+   "etymology": "",
+   "function": "Aufgekratzte Haut lässt Bakterien hinein.",
+   "images": [],
+   "en": "Entry for bacteria"
+  },
+  {
+   "id": "e140",
+   "from": "food_allergy",
+   "to": "anaphylaxis",
+   "name": "Reaktion des ganzen Körpers",
+   "etymology": "",
+   "function": "Die Mastzellen des ganzen Körpers reagieren, nicht nur die im Mund.",
+   "images": [],
+   "en": "Reaction of the whole body"
+  },
+  {
+   "id": "e141",
+   "from": "constipation",
+   "to": "anal_fissure",
+   "name": "Harter Stuhl",
+   "etymology": "",
+   "function": "Harter Stuhl reißt die Haut ein.",
+   "images": [],
+   "en": "Hard stool"
+  },
+  {
+   "id": "e142",
+   "from": "reflux",
+   "to": "oesophageal_cancer",
+   "name": "Säure verändert die Schleimhaut",
+   "etymology": "",
+   "function": "Nach vielen Jahren kann aus der veränderten Schleimhaut Krebs werden.",
+   "images": [],
+   "en": "Acid changes the lining"
+  },
+  {
+   "id": "e143",
+   "from": "tobacco",
+   "to": "oesophageal_cancer",
+   "name": "Gifte im Rauch",
+   "etymology": "",
+   "function": "Rauch und Alkohol zusammen vervielfachen das Risiko.",
+   "images": [],
+   "en": "Poisons in smoke"
+  },
+  {
+   "id": "e144",
+   "from": "cirrhosis",
+   "to": "liver_cancer",
+   "name": "Ständige Teilung",
+   "etymology": "",
+   "function": "Zellen, die sich immer wieder teilen müssen, sammeln Fehler an.",
+   "images": [],
+   "en": "Constant division"
+  },
+  {
+   "id": "e145",
+   "from": "hepatitis",
+   "to": "liver_cancer",
+   "name": "Dauernde Infektion",
+   "etymology": "",
+   "function": "Hepatitis B und C halten die Entzündung jahrzehntelang in Gang.",
+   "images": [],
+   "en": "Lasting infection"
+  },
+  {
+   "id": "e146",
+   "from": "tobacco",
+   "to": "kidney_cancer",
+   "name": "Gefilterte Gifte",
+   "etymology": "",
+   "function": "Die Nieren filtern die Gifte des Rauchs.",
+   "images": [],
+   "en": "Filtered poisons"
+  },
+  {
+   "id": "e147",
+   "from": "nephrotic_syndrome",
+   "to": "deep_vein_thrombosis",
+   "name": "Dickeres Blut",
+   "etymology": "",
+   "function": "Eiweiße, die Gerinnsel verhindern, gehen mit dem Urin verloren.",
+   "images": [],
+   "en": "Thicker blood"
+  },
+  {
+   "id": "e148",
+   "from": "diabetes_2",
+   "to": "erectile_dysfunction",
+   "name": "Geschädigte Gefäße und Nerven",
+   "etymology": "",
+   "function": "Zucker schadet der Gefäßinnenhaut und den Nerven des Penis.",
+   "images": [],
+   "en": "Damaged vessels and nerves"
+  },
+  {
+   "id": "e149",
+   "from": "atherosclerosis",
+   "to": "erectile_dysfunction",
+   "name": "Enge Arterien",
+   "etymology": "",
+   "function": "Die dünnen Arterien des Penis werden früher eng als die des Herzens.",
+   "images": [],
+   "en": "Narrow arteries"
+  },
+  {
+   "id": "e150",
+   "from": "diabetes_2",
+   "to": "frozen_shoulder",
+   "name": "Steife Kapsel",
+   "etymology": "",
+   "function": "Hoher Zucker macht Bindegewebe steif.",
+   "images": [],
+   "en": "Stiff capsule"
+  },
+  {
+   "id": "e151",
+   "from": "diabetes_2",
+   "to": "osteomyelitis",
+   "name": "Wunde am Fuß",
+   "etymology": "",
+   "function": "Durch eine unbemerkte Wunde erreichen Bakterien den Knochen.",
+   "images": [],
+   "en": "Wound on the foot"
+  },
+  {
+   "id": "e152",
+   "from": "athletes_foot",
+   "to": "nail_fungus",
+   "name": "Pilz wandert weiter",
+   "etymology": "",
+   "function": "Der Pilz wächst von der Haut in den Nagel.",
+   "images": [],
+   "en": "Fungus moves on"
+  },
+  {
+   "id": "e153",
+   "from": "hearing_loss",
+   "to": "tinnitus",
+   "name": "Gehirn dreht lauter",
+   "etymology": "",
+   "function": "Den fehlenden Schall ersetzt das Gehirn durch eigene Aktivität.",
+   "images": [],
+   "en": "Brain turns up the volume"
+  },
+  {
+   "id": "e154",
+   "from": "sudden_hearing_loss",
+   "to": "tinnitus",
+   "name": "Pfeifen bleibt",
+   "etymology": "",
+   "function": "Das Pfeifen kann bleiben, auch wenn das Gehör zurückkommt.",
+   "images": [],
+   "en": "Ringing remains"
+  },
+  {
+   "id": "e155",
+   "from": "hyperopia",
+   "to": "amblyopia",
+   "name": "Unscharfes Bild",
+   "etymology": "",
+   "function": "Ein stark weitsichtiges Auge liefert ein unscharfes Bild, das das Gehirn abschaltet.",
+   "images": [],
+   "en": "Blurred picture"
+  },
+  {
+   "id": "e156",
+   "from": "chlamydia",
+   "to": "pelvic_inflammatory_disease",
+   "name": "Bakterien steigen auf",
+   "etymology": "",
+   "function": "Sie wandern vom Gebärmutterhals in die Eileiter.",
+   "images": [],
+   "en": "Bacteria climb"
+  },
+  {
+   "id": "e157",
+   "from": "gonorrhoea",
+   "to": "pelvic_inflammatory_disease",
+   "name": "Keime steigen auf",
+   "etymology": "",
+   "function": "Unbehandelt erreichen sie die Eileiter.",
+   "images": [],
+   "en": "Germs climb"
+  },
+  {
+   "id": "e158",
+   "from": "pelvic_inflammatory_disease",
+   "to": "ectopic_pregnancy",
+   "name": "Narben im Eileiter",
+   "etymology": "",
+   "function": "Die Eizelle bleibt im verengten Eileiter stecken.",
+   "images": [],
+   "en": "Scarred tube"
+  },
+  {
+   "id": "e159",
+   "from": "obesity",
+   "to": "endometrial_cancer",
+   "name": "Östrogen aus dem Fett",
+   "etymology": "",
+   "function": "Fettgewebe bildet Östrogen, das die Schleimhaut antreibt.",
+   "images": [],
+   "en": "Oestrogen from fat"
+  },
+  {
+   "id": "e160",
+   "from": "endometrial_cancer",
+   "to": "iron_deficiency",
+   "name": "Blutung",
+   "etymology": "",
+   "function": "Anhaltende Blutung verbraucht die Eisenspeicher.",
+   "images": [],
+   "en": "Bleeding"
+  },
+  {
+   "id": "e161",
+   "from": "heat_stroke",
+   "to": "acute_kidney_injury",
+   "name": "Hitze und Wassermangel",
+   "etymology": "",
+   "function": "Wenig Flüssigkeit und Muskelabfall schaden den Nieren.",
+   "images": [],
+   "en": "Heat and lack of water"
+  },
+  {
+   "id": "e162",
+   "from": "menopause_symptoms",
+   "to": "insomnia",
+   "name": "Nächtliches Schwitzen",
+   "etymology": "",
+   "function": "Hitzewallungen wecken immer wieder.",
+   "images": [],
+   "en": "Sweating at night"
+  },
+  {
+   "id": "e163",
+   "from": "ptsd",
+   "to": "depression",
+   "name": "Dauernde Belastung",
+   "etymology": "",
+   "function": "Der ständige Alarm zermürbt.",
+   "images": [],
+   "en": "Lasting strain"
   }
  ]
 }

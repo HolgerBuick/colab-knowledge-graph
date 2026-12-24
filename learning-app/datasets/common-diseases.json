@@ -26,7 +26,7 @@
    "name": "High blood pressure",
    "parent": "heart_vessels",
    "etymology": "Greek hyper 'over' + Latin tensio 'tension'",
-   "function": "The pressure in the arteries is raised permanently, usually without a single cause; it wears out vessels, heart and kidneys. Typical: mostly none for years, sometimes headache or nosebleed. Treatment: exercise, less salt and weight, medicines that widen vessels or remove water.",
+   "function": "The pressure in the arteries is raised permanently, usually without a single cause; it wears out vessels, heart and kidneys. Typical: mostly none for years, sometimes headache or nosebleed. Treatment: exercise, less salt and weight, medicines that widen vessels or remove water; from 140 over 90 it counts as high, under treatment about 120 to 129 is the aim if well tolerated. Danger signs: very high values together with chest pain, breathlessness, paralysis or blurred sight: emergency call.",
    "images": [],
    "synonyms": [
     "Hypertension",
@@ -129,7 +129,7 @@
    "name": "Heart failure",
    "parent": "heart_vessels",
    "etymology": "English 'failure of the heart'",
-   "function": "The heart no longer pumps enough blood for the body; blood backs up into the lungs or the legs. Typical: breathlessness on stairs or lying flat, swollen ankles, tiredness. Treatment: medicines that relieve the heart and remove water, training, treating the cause.",
+   "function": "The heart no longer pumps enough blood for the body; blood backs up into the lungs or the legs. Typical: breathlessness on stairs or lying flat, swollen ankles, tiredness. Treatment: several medicines together that relieve the heart and remove water, among them tablets first made for diabetes (SGLT2 inhibitors); training, treating the cause. Danger signs: more than two kilograms gained within three days, breathlessness at rest or at night.",
    "images": [],
    "refs": [
     [
@@ -280,7 +280,7 @@
    "name": "Myocarditis",
    "parent": "heart_vessels",
    "etymology": "Greek mys 'muscle' + kardia 'heart'",
-   "function": "The heart muscle is inflamed, most often after a viral infection such as a cold. Typical: tiredness, palpitations, chest pain or breathlessness days after an infection. Treatment: strict rest without sport for months, medicines for the heart.",
+   "function": "The heart muscle is inflamed, most often after a viral infection such as a cold. Typical: tiredness, palpitations, chest pain or breathlessness days after an infection. Treatment: no sport while it is active, medicines for the heart; tests such as ultrasound and MRI decide when training may begin again, often after weeks to months.",
    "images": [],
    "refs": [
     [
@@ -363,7 +363,7 @@
    "name": "Deep vein thrombosis",
    "parent": "heart_vessels",
    "etymology": "Greek thrombos 'clot'",
-   "function": "A clot closes a deep vein, usually in the leg, after long lying, an operation or an injury. Typical: one leg swollen, warm, tight and painful. Treatment: medicines against clotting, compression, movement.",
+   "function": "A clot closes a deep vein, usually in the leg, after long lying, an operation or an injury. Typical: one leg swollen, warm, tight and painful. Treatment: medicines against clotting, compression, movement. Danger signs: sudden breathlessness or pain on breathing in: the clot may be in the lung, emergency call.",
    "images": [],
    "refs": [
     [
@@ -428,7 +428,7 @@
    "name": "Fainting",
    "parent": "heart_vessels",
    "etymology": "Greek synkope 'cutting short'",
-   "function": "Vessels widen and the heart slows for a moment, so that the brain briefly gets too little blood. Typical: feeling warm, dizzy and black before the eyes, short collapse, quick recovery. Treatment: lying down with raised legs, drinking; tests if it happens on effort or without warning.",
+   "function": "Vessels widen and the heart slows for a moment, so that the brain briefly gets too little blood. Typical: feeling warm, dizzy and black before the eyes, short collapse, quick recovery. Treatment: lying down with raised legs, drinking; tests if it happens on effort or without warning. Danger signs: on effort, while lying, with chest pain or palpitations, or a sudden death in the family.",
    "images": [],
    "synonyms": [
     "Syncope"
@@ -462,6 +462,102 @@
    ]
   },
   {
+   "id": "pericarditis",
+   "name": "Pericarditis",
+   "parent": "heart_vessels",
+   "etymology": "Greek peri 'around' + kardia 'heart'",
+   "function": "The sac around the heart is inflamed, mostly after a viral infection; its layers rub and fluid may collect between them. Typical: sharp pain behind the breastbone, worse on breathing in and lying down, better on leaning forward. Treatment: anti-inflammatory medicine together with colchicine for weeks, no sport until it has healed. Danger signs: fainting, swollen neck veins and breathlessness: fluid is squeezing the heart, emergency call.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "pericardium",
+     "Pericardium"
+    ],
+    [
+     "Human Cardiovascular System",
+     "pericardial_fluid",
+     "Pericardial fluid"
+    ]
+   ]
+  },
+  {
+   "id": "supraventricular_tachycardia",
+   "name": "Supraventricular tachycardia",
+   "parent": "heart_vessels",
+   "etymology": "Latin supra 'above' + Greek tachys 'fast'",
+   "function": "An extra electrical path lets the signal run in a circle at the border of atria and ventricles; the heart suddenly races. Typical: pulse of 150 to 220 that starts and stops like a switch, often in young healthy people. Treatment: pressing hard as if on the toilet, then lying down with raised legs; a medicine through the vein; for good, closing the extra path with a catheter. Danger signs: chest pain, fainting, breathlessness.",
+   "images": [],
+   "synonyms": [
+    "Paroxysmal tachycardia"
+   ],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "av_node",
+     "Atrioventricular node"
+    ],
+    [
+     "Human Cardiovascular System",
+     "av_bundle",
+     "Atrioventricular bundle"
+    ]
+   ]
+  },
+  {
+   "id": "aortic_dissection",
+   "name": "Aortic dissection",
+   "parent": "heart_vessels",
+   "etymology": "Latin dissecare 'to cut apart'",
+   "function": "The inner layer of the aorta tears; blood pushes into the wall, splits it and can cut off branches. Typical: sudden tearing pain in chest or between the shoulder blades that may wander, different pulse in both arms. Treatment: emergency call, lowering the blood pressure at once, operation or stent. Danger signs: every sudden tearing chest pain is an emergency.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "tunica_intima",
+     "Tunica intima"
+    ],
+    [
+     "Human Cardiovascular System",
+     "tunica_media",
+     "Tunica media"
+    ],
+    [
+     "Human Cardiovascular System",
+     "ascending_aorta",
+     "Ascending aorta"
+    ]
+   ]
+  },
+  {
+   "id": "venous_insufficiency",
+   "name": "Chronic venous insufficiency",
+   "parent": "heart_vessels",
+   "etymology": "Latin vena 'vein' + insufficiens 'not sufficient'",
+   "function": "Leaky valves let blood sink back into the leg veins; the pressure pushes fluid into the tissue and harms the skin. Typical: heavy legs swollen in the evening, brown patches above the ankle, later an open wound that hardly heals. Treatment: compression stockings, walking, raising the legs, closing diseased veins, wound care.",
+   "images": [],
+   "synonyms": [
+    "Leg ulcer"
+   ],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "venous_valves",
+     "Venous valves"
+    ],
+    [
+     "Human Cardiovascular System",
+     "perforating_veins",
+     "Perforating veins"
+    ],
+    [
+     "Human Skin and Senses",
+     "subcutis",
+     "Subcutis"
+    ]
+   ]
+  },
+  {
    "id": "lungs",
    "name": "Diseases: airways and lungs",
    "parent": "diseases",
@@ -474,7 +570,7 @@
    "name": "Common cold",
    "parent": "lungs",
    "etymology": "Old English cald 'cold'",
-   "function": "One of many viruses infects the lining of nose and throat; the body needs about a week to clear it. Typical: runny nose, sore throat, cough, little or no fever. Treatment: rest, drinking, nasal spray for a few days; antibiotics do not help.",
+   "function": "One of many viruses infects the lining of nose and throat; the body needs about a week to clear it. Typical: runny nose, sore throat, cough, little or no fever. Treatment: rest, drinking, nasal spray for a few days; antibiotics do not help. Danger signs: breathlessness, fever for more than three days, or getting worse again after it was better.",
    "images": [],
    "refs": [
     [
@@ -494,7 +590,7 @@
    "name": "Influenza",
    "parent": "lungs",
    "etymology": "Italian influenza 'influence'",
-   "function": "The influenza virus destroys cells of the airways and can open the way for bacteria. Typical: sudden high fever, aching limbs, dry cough, strong exhaustion. Treatment: rest, drinking, medicines against the virus if started early; yearly vaccination prevents it.",
+   "function": "The influenza virus destroys cells of the airways and can open the way for bacteria. Typical: sudden high fever, aching limbs, dry cough, strong exhaustion. Treatment: rest, drinking, medicines against the virus if started early; yearly vaccination lowers the risk, above all of a severe illness. Danger signs: breathlessness, confusion, chest pain, or a new fever after it was better.",
    "images": [],
    "synonyms": [
     "Flu"
@@ -517,7 +613,7 @@
    "name": "COVID-19",
    "parent": "lungs",
    "etymology": "abbreviation: coronavirus disease 2019",
-   "function": "A coronavirus enters cells through a protein on their surface; in severe cases lungs and vessels become inflamed. Typical: fever, cough, loss of smell, tiredness, breathlessness in severe cases. Treatment: rest; oxygen and medicines that damp the inflammation if severe; vaccination protects from severe illness.",
+   "function": "A coronavirus enters cells through a protein on their surface; in severe cases lungs and vessels become inflamed. Typical: fever, cough, loss of smell, tiredness, breathlessness in severe cases. Treatment: rest; oxygen and medicines that damp the inflammation if severe; vaccination protects from severe illness. Danger signs: breathlessness at rest, blue lips, confusion, chest pain.",
    "images": [],
    "refs": [
     [
@@ -537,7 +633,7 @@
    "name": "Sinusitis",
    "parent": "lungs",
    "etymology": "Latin sinus 'hollow, curve'",
-   "function": "Swollen lining closes the outlets of the paranasal sinuses; mucus collects and becomes inflamed. Typical: pressure in forehead or cheeks that grows on bending down, blocked nose. Treatment: nasal spray, rinsing with salt water, pain medicine; antibiotics only rarely.",
+   "function": "Swollen lining closes the outlets of the paranasal sinuses; mucus collects and becomes inflamed. Typical: pressure in forehead or cheeks that grows on bending down, blocked nose. Treatment: nasal spray, rinsing with salt water, pain medicine; antibiotics only rarely. Danger signs: swollen eyelid, double vision, stiff neck, severe headache.",
    "images": [],
    "refs": [
     [
@@ -557,7 +653,7 @@
    "name": "Tonsillitis",
    "parent": "lungs",
    "etymology": "Latin tonsillae 'tonsils'",
-   "function": "Viruses or streptococci inflame the palatine tonsils. Typical: sore throat, pain on swallowing, fever, red tonsils with yellow spots. Treatment: pain medicine, drinking; antibiotics if bacteria are the cause.",
+   "function": "Viruses or streptococci inflame the palatine tonsils. Typical: sore throat, pain on swallowing, fever, red tonsils with yellow spots. Treatment: pain medicine, drinking; antibiotics only if streptococci are likely and the illness is severe; most heal without. Danger signs: the mouth hardly opens, saliva cannot be swallowed, breathlessness.",
    "images": [],
    "synonyms": [
     "Strep throat"
@@ -595,7 +691,7 @@
    "name": "Acute bronchitis",
    "parent": "lungs",
    "etymology": "Greek bronchos 'windpipe'",
-   "function": "Viruses inflame the lining of the bronchi, usually after a cold. Typical: cough for two to three weeks, first dry, then with phlegm. Treatment: rest, drinking; antibiotics are hardly ever needed.",
+   "function": "Viruses inflame the lining of the bronchi, usually after a cold. Typical: cough for two to three weeks, first dry, then with phlegm. Treatment: rest, drinking; antibiotics are hardly ever needed. Danger signs: blood in the phlegm, breathlessness, high fever, cough for more than eight weeks.",
    "images": [],
    "refs": [
     [
@@ -630,7 +726,7 @@
    "name": "Asthma",
    "parent": "lungs",
    "etymology": "Greek asthma 'gasping'",
-   "function": "Over-sensitive airways react to pollen, cold air or effort: the muscle tightens, the lining swells, mucus forms. Typical: attacks of breathlessness with whistling on breathing out, cough at night. Treatment: spray that opens the airways, spray that calms the inflammation, avoiding triggers.",
+   "function": "Over-sensitive airways react to pollen, cold air or effort: the muscle tightens, the lining swells, mucus forms. Typical: attacks of breathlessness with whistling on breathing out, cough at night. Treatment: a spray that calms the inflammation, often in one device with one that opens the airways; the opening spray alone is no longer advised for adults and teenagers; avoiding triggers. Danger signs: the spray does not help, speaking only in single words, blue lips: emergency call.",
    "images": [],
    "refs": [
     [
@@ -690,7 +786,7 @@
    "name": "Tuberculosis",
    "parent": "lungs",
    "etymology": "Latin tuberculum 'small lump'",
-   "function": "Slow-growing bacteria from the air settle in the lung; defence cells wall them in, sometimes for decades. Typical: cough for weeks, night sweats, loss of weight, blood in the phlegm. Treatment: several antibiotics together for at least six months.",
+   "function": "Slow-growing bacteria from the air settle in the lung; defence cells wall them in, sometimes for decades. Typical: cough for weeks, night sweats, loss of weight, blood in the phlegm. Treatment: several antibiotics together, usually for six months; for some patients four months are enough.",
    "images": [],
    "refs": [
     [
@@ -733,7 +829,7 @@
    "name": "Pneumothorax",
    "parent": "lungs",
    "etymology": "Greek pneuma 'air' + thorax 'chest'",
-   "function": "Air enters the gap between lung and chest wall; the lung loses its hold and collapses. Typical: sudden stabbing pain on one side, breathlessness. Treatment: small ones heal by themselves, larger ones need a tube that sucks the air out.",
+   "function": "Air enters the gap between lung and chest wall; the lung loses its hold and collapses. Typical: sudden stabbing pain on one side, breathlessness. Treatment: if there is little trouble, watching is often enough; otherwise the air is drawn off through a needle or a tube; with worsening breathlessness it is an emergency.",
    "images": [],
    "synonyms": [
     "Collapsed lung"
@@ -806,7 +902,7 @@
    "name": "Cystic fibrosis",
    "parent": "lungs",
    "etymology": "Latin mucus 'slime' + viscidus 'sticky'",
-   "function": "A faulty chloride channel, inherited from both parents, makes mucus thick; it blocks airways and pancreas. Typical: constant cough, repeated lung infections, fatty stools, salty sweat. Treatment: loosening mucus every day, antibiotics, enzymes with meals, medicines that repair the channel.",
+   "function": "A faulty chloride channel, inherited from both parents, makes mucus thick; it blocks airways and pancreas. Typical: constant cough, repeated lung infections, fatty stools, salty sweat. Treatment: loosening mucus every day, antibiotics, enzymes with meals, medicines that help the faulty channel to work (modulators).",
    "images": [],
    "synonyms": [
     "Mucoviscidosis"
@@ -839,6 +935,69 @@
      "Human Respiratory System",
      "peripheral_chemoreceptors",
      "Peripheral chemoreceptors"
+    ]
+   ]
+  },
+  {
+   "id": "croup",
+   "name": "Croup",
+   "parent": "lungs",
+   "etymology": "Scottish croup 'to croak'",
+   "function": "A virus makes the lining below the vocal folds swell; in small children the airway there is narrow anyway. Typical: at night barking cough, hoarse voice, noisy breathing in. Treatment: calming the child, cool air, a single dose of cortisone; medicine to inhale in hospital. Danger signs: noise while at rest, skin pulled in between the ribs, blue lips: emergency call.",
+   "images": [],
+   "refs": [
+    [
+     "Human Respiratory System",
+     "larynx",
+     "Larynx"
+    ],
+    [
+     "Human Respiratory System",
+     "trachea",
+     "Trachea"
+    ]
+   ]
+  },
+  {
+   "id": "bronchiolitis",
+   "name": "Bronchiolitis",
+   "parent": "lungs",
+   "etymology": "Greek bronchion 'small windpipe'",
+   "function": "A virus, mostly RSV, inflames the smallest airways of babies; swelling, mucus and dead cells plug them. Typical: first a cold, then fast breathing, cough, poor drinking in the first year of life. Treatment: rinsing the nose, small meals, oxygen and fluid if needed; sprays, cortisone and antibiotics do not help. An injection of ready-made antibodies protects babies in their first RSV season. Danger signs: pauses in breathing, drinking less than half, blue lips.",
+   "images": [],
+   "synonyms": [
+    "RSV infection"
+   ],
+   "refs": [
+    [
+     "Human Respiratory System",
+     "bronchioles",
+     "Bronchioles"
+    ],
+    [
+     "Human Immune System",
+     "viruses",
+     "Viruses"
+    ]
+   ]
+  },
+  {
+   "id": "carbon_monoxide_poisoning",
+   "name": "Carbon monoxide poisoning",
+   "parent": "lungs",
+   "etymology": "Greek monos 'single' + oxys 'sharp'",
+   "function": "A gas without smell from a faulty heater or a charcoal grill indoors binds to haemoglobin far more firmly than oxygen; the tissue suffocates. Typical: headache, dizziness and nausea in several people of one home at the same time, better outdoors. Treatment: get out, open windows only on the way, emergency call, pure oxygen. An alarm device at home warns in time. Danger signs: drowsiness, confusion, fainting.",
+   "images": [],
+   "refs": [
+    [
+     "Human Respiratory System",
+     "carbon_monoxide",
+     "Carbon monoxide"
+    ],
+    [
+     "Human Cardiovascular System",
+     "carboxyhaemoglobin",
+     "Carboxyhaemoglobin"
     ]
    ]
   },
@@ -901,7 +1060,7 @@
    "name": "Gastro-oesophageal reflux disease",
    "parent": "digestion",
    "etymology": "Latin refluere 'to flow back'",
-   "function": "The lower sphincter of the oesophagus closes poorly; stomach acid rises and burns the lining. Typical: burning behind the breastbone, worse after meals and lying down, sour taste. Treatment: small meals, raised head at night, losing weight, medicines that reduce acid.",
+   "function": "The lower sphincter of the oesophagus closes poorly; stomach acid rises and burns the lining. Typical: burning behind the breastbone, worse after meals and lying down, sour taste. Treatment: small meals, raised head at night, losing weight, medicines that reduce acid. Danger signs: trouble swallowing, vomiting blood, black stools, loss of weight; pressure in the chest on effort may come from the heart.",
    "images": [],
    "synonyms": [
     "Heartburn"
@@ -964,7 +1123,7 @@
    "name": "Gastroenteritis",
    "parent": "digestion",
    "etymology": "Greek gaster 'stomach' + enteron 'intestine'",
-   "function": "Viruses, bacteria or their poisons irritate the gut lining; it gives off water and salts instead of taking them up. Typical: diarrhoea, vomiting, cramps, sometimes fever; the danger is loss of water. Treatment: drinking with sugar and salt, rest, washing hands.",
+   "function": "Viruses, bacteria or their poisons irritate the gut lining; it gives off water and salts instead of taking them up. Typical: diarrhoea, vomiting, cramps, sometimes fever; the danger is loss of water. Treatment: drinking with sugar and salt, rest, washing hands. Danger signs: blood in the stool, no urine for hours, drowsiness; babies and old people dry out quickly.",
    "images": [],
    "synonyms": [
     "Stomach flu"
@@ -1010,7 +1169,7 @@
    "name": "Appendicitis",
    "parent": "digestion",
    "etymology": "Latin appendix 'attachment'",
-   "function": "The opening of the appendix is blocked; bacteria multiply inside and inflame its wall, which can burst. Typical: pain wandering from the navel to the right lower belly, fever, nausea. Treatment: removing the appendix, in mild cases antibiotics.",
+   "function": "The opening of the appendix is blocked; bacteria multiply inside and inflame its wall, which can burst. Typical: pain wandering from the navel to the right lower belly, fever, nausea. Treatment: removing the appendix; in mild cases antibiotics can be enough, but about four in ten of these people have it again within ten years.",
    "images": [],
    "refs": [
     [
@@ -1065,7 +1224,7 @@
    "name": "Constipation",
    "parent": "digestion",
    "etymology": "Latin constipare 'to press together'",
-   "function": "Stool stays in the colon too long; more and more water is removed and it becomes hard. Typical: rare, hard stools, straining, full feeling. Treatment: fibre, drinking, exercise, enough time; mild laxatives.",
+   "function": "Stool stays in the colon too long; more and more water is removed and it becomes hard. Typical: rare, hard stools, straining, full feeling. Treatment: fibre, drinking, exercise, enough time; mild laxatives. Danger signs: blood in the stool, loss of weight, sudden change after the age of 50, vomiting with a swollen belly.",
    "images": [],
    "refs": [
     [
@@ -1085,7 +1244,7 @@
    "name": "Haemorrhoids",
    "parent": "digestion",
    "etymology": "Greek haima 'blood' + rhoos 'flow'",
-   "function": "The vessel cushions that help to seal the anus are enlarged and slip downwards, often from straining. Typical: bright red blood on the paper, itching, a lump at the anus. Treatment: soft stools, creams, closing them with rubber bands.",
+   "function": "The vessel cushions that help to seal the anus are enlarged and slip downwards, often from straining. Typical: bright red blood on the paper, itching, a lump at the anus. Treatment: soft stools, creams, closing them with rubber bands. Danger signs: blood in the stool should always be examined, because bowel cancer can bleed in the same way.",
    "images": [],
    "synonyms": [
     "Piles"
@@ -1272,7 +1431,7 @@
    "name": "Fatty liver disease",
    "parent": "digestion",
    "etymology": "English 'liver full of fat'",
-   "function": "Liver cells store fat because of overweight, sugar or alcohol; part of the livers become inflamed. Typical: mostly none, sometimes pressure on the right side. Treatment: losing weight, exercise, no alcohol; early stages go back completely.",
+   "function": "Liver cells store fat because of overweight, sugar or alcohol; in some people the liver becomes inflamed and scarred. Typical: mostly none, sometimes pressure on the right side. Treatment: losing weight, exercise, no alcohol; early stages can go back completely; newer medicines exist for scarred but not yet cirrhotic livers.",
    "images": [],
    "refs": [
     [
@@ -1315,7 +1474,7 @@
    "name": "Gallstones",
    "parent": "digestion",
    "etymology": "Old English galla 'bile'",
-   "function": "Cholesterol in thick bile forms crystals that grow into stones; one can get stuck in a duct. Typical: cramps in the right upper belly after a fatty meal; fever or yellow skin mean emergency. Treatment: pain medicine, removing the gallbladder, removing a stuck stone through an endoscope.",
+   "function": "Cholesterol in thick bile forms crystals that grow into stones; one can get stuck in a duct. Typical: cramps in the right upper belly after a fatty meal; fever or yellow skin mean emergency. Treatment: pain medicine, removing the gallbladder, removing a stuck stone through an endoscope. Danger signs: fever, chills, yellow eyes, pain for more than six hours.",
    "images": [],
    "refs": [
     [
@@ -1335,7 +1494,7 @@
    "name": "Acute pancreatitis",
    "parent": "digestion",
    "etymology": "Greek pan 'all' + kreas 'flesh'",
-   "function": "Digestive enzymes become active too early and digest the gland itself, mostly because of a gallstone or alcohol. Typical: strong belt-like pain in the upper belly into the back, vomiting. Treatment: hospital, fluid, pain medicine, removing the cause.",
+   "function": "Digestive enzymes become active too early and digest the gland itself, mostly because of a gallstone or alcohol. Typical: strong belt-like pain in the upper belly into the back, vomiting. Treatment: hospital, fluid, pain medicine, eating again early if it is mild, removing the cause.",
    "images": [],
    "synonyms": [
     "Pancreatitis"
@@ -1397,6 +1556,76 @@
    ]
   },
   {
+   "id": "anal_fissure",
+   "name": "Anal fissure",
+   "parent": "digestion",
+   "etymology": "Latin fissura 'a splitting'",
+   "function": "Hard stool tears the lining of the anal canal; the sphincter cramps with pain and squeezes the blood supply, so it heals badly. Typical: cutting pain during and long after passing stool, bright red blood on the paper. Treatment: soft stool through fibre and drinking, warm baths, ointment that relaxes the sphincter; rarely an operation.",
+   "images": [],
+   "refs": [
+    [
+     "Human Digestive System",
+     "anal_canal",
+     "Anal canal"
+    ],
+    [
+     "Human Digestive System",
+     "internal_anal_sphincter",
+     "Internal anal sphincter"
+    ]
+   ]
+  },
+  {
+   "id": "oesophageal_cancer",
+   "name": "Oesophageal cancer",
+   "parent": "digestion",
+   "etymology": "Greek oisophagos 'gullet'",
+   "function": "Cells of the lining turn into cancer: in the upper part mostly through smoking and alcohol, in the lower part through years of acid reflux. Typical: food gets stuck, first solid, later also soft; loss of weight. Treatment: medicines and radiation, operation, stent to keep the way open. Danger signs: any new trouble swallowing should be examined soon.",
+   "images": [],
+   "refs": [
+    [
+     "Human Digestive System",
+     "oesophagus",
+     "Oesophagus"
+    ],
+    [
+     "Human Digestive System",
+     "lower_oesophageal_sphincter",
+     "Lower oesophageal sphincter"
+    ],
+    [
+     "Cell Biology",
+     "cancer_cell",
+     "Cancer cell"
+    ]
+   ]
+  },
+  {
+   "id": "liver_cancer",
+   "name": "Liver cancer",
+   "parent": "digestion",
+   "etymology": "Greek hepar 'liver' + karkinos 'crab'",
+   "function": "Liver cells that have to divide again and again in a scarred or infected liver turn into cancer. Typical: long nothing, then pressure on the upper right, loss of weight, yellow eyes. Treatment: cutting it out or a new liver, destroying it with heat, medicines; vaccination against hepatitis B and regular ultrasound with cirrhosis protect.",
+   "images": [],
+   "refs": [
+    [
+     "Human Digestive System",
+     "hepatocytes",
+     "Hepatocytes"
+    ],
+    [
+     "Human Digestive System",
+     "liver",
+     "Liver"
+    ],
+    [
+     "Cell Biology",
+     "cancer_cell",
+     "Cancer cell"
+    ]
+   ]
+  },
+  {
    "id": "kidneys",
    "name": "Diseases: kidneys and urinary tract",
    "parent": "diseases",
@@ -1409,7 +1638,7 @@
    "name": "Cystitis",
    "parent": "kidneys",
    "etymology": "Greek kystis 'bladder'",
-   "function": "Gut bacteria climb through the urethra into the bladder; women have it more often because their urethra is short. Typical: burning on passing urine, constant urge, cloudy urine, no fever. Treatment: drinking, pain medicine, antibiotics for a short time.",
+   "function": "Gut bacteria climb through the urethra into the bladder; women have it more often because their urethra is short. Typical: burning on passing urine, constant urge, cloudy urine, no fever. Treatment: drinking, pain medicine; mild ones often heal like this, otherwise antibiotics for a short time. Danger signs: fever, pain in the flank, blood in the urine; in men, children and pregnant women always see a doctor.",
    "images": [],
    "synonyms": [
     "Bladder infection"
@@ -1455,7 +1684,7 @@
    "name": "Kidney stones",
    "parent": "kidneys",
    "etymology": "Greek nephros 'kidney' + lithos 'stone'",
-   "function": "Salts in concentrated urine form crystals; pain begins when a stone slips into the ureter and gets stuck. Typical: severe pain in waves from flank to groin, restlessness, blood in the urine. Treatment: pain medicine, drinking, breaking or removing larger stones; fever is an emergency.",
+   "function": "Salts in concentrated urine form crystals; pain begins when a stone slips into the ureter and gets stuck. Typical: severe pain in waves from flank to groin, restlessness, blood in the urine. Treatment: pain medicine, drinking, breaking or removing larger stones; fever is an emergency. Danger signs: fever or chills, or no urine at all: emergency.",
    "images": [],
    "synonyms": [
     "Nephrolithiasis"
@@ -1498,7 +1727,7 @@
    "name": "Chronic kidney disease",
    "parent": "kidneys",
    "etymology": "Greek chronos 'time'",
-   "function": "Diabetes, high blood pressure or inflammation destroy one filter after another over years. Typical: long nothing, then tiredness, itching, swelling, high blood pressure. Treatment: control of blood pressure and sugar, protecting medicines, finally dialysis or a new kidney.",
+   "function": "Diabetes, high blood pressure or inflammation destroy one filter after another over years. Typical: long nothing, then tiredness, itching, swelling, high blood pressure. Treatment: control of blood pressure and sugar, medicines that protect the filters (such as SGLT2 inhibitors), finally dialysis or a new kidney.",
    "images": [],
    "refs": [
     [
@@ -1592,6 +1821,74 @@
    ]
   },
   {
+   "id": "nephrotic_syndrome",
+   "name": "Nephrotic syndrome",
+   "parent": "kidneys",
+   "etymology": "Greek nephros 'kidney'",
+   "function": "The foot cells of the kidney filter fail and protein escapes into the urine; without protein the blood cannot hold its water. Typical: swollen eyelids in the morning, swollen legs, foaming urine, mostly in small children. Treatment: cortisone, less salt, water tablets; in children it usually heals, but may return. Danger signs: fever, belly pain, a swollen painful leg.",
+   "images": [],
+   "refs": [
+    [
+     "Human Urinary System",
+     "podocytes",
+     "Podocytes"
+    ],
+    [
+     "Human Urinary System",
+     "slit_diaphragm",
+     "Slit diaphragm"
+    ],
+    [
+     "Human Urinary System",
+     "albuminuria",
+     "Albuminuria"
+    ]
+   ]
+  },
+  {
+   "id": "kidney_cancer",
+   "name": "Kidney cancer",
+   "parent": "kidneys",
+   "etymology": "Latin ren 'kidney' + Greek karkinos 'crab'",
+   "function": "Cells of the kidney tubules turn into cancer; smoking, overweight and high blood pressure raise the risk. Typical: usually none, found by chance on ultrasound; late blood in the urine or pain in the flank. Treatment: removing the tumour or the kidney, medicines that wake the immune system or stop the growth of vessels. Danger signs: blood in the urine without pain should always be examined.",
+   "images": [],
+   "refs": [
+    [
+     "Human Urinary System",
+     "proximal_tubule",
+     "Proximal tubule"
+    ],
+    [
+     "Cell Biology",
+     "cancer_cell",
+     "Cancer cell"
+    ]
+   ]
+  },
+  {
+   "id": "bedwetting",
+   "name": "Bedwetting",
+   "parent": "kidneys",
+   "etymology": "Greek enourein 'to urinate in'",
+   "function": "The signal of the full bladder does not yet wake the child, and often too little ADH is made at night; it runs in families and nobody is to blame. Typical: wet bed after the age of five, dry by day. Treatment: patience without punishment, drinking spread over the day, an alarm that rings at the first drops, sometimes a medicine like ADH. Danger signs: great thirst, or wet again after months of being dry.",
+   "images": [],
+   "synonyms": [
+    "Enuresis"
+   ],
+   "refs": [
+    [
+     "Human Urinary System",
+     "frontal_bladder_control",
+     "Frontal bladder control"
+    ],
+    [
+     "Human Urinary System",
+     "adh",
+     "Antidiuretic hormone"
+    ]
+   ]
+  },
+  {
    "id": "hormones",
    "name": "Diseases: hormones and metabolism",
    "parent": "diseases",
@@ -1604,7 +1901,7 @@
    "name": "Type 1 diabetes",
    "parent": "hormones",
    "etymology": "Greek diabetes 'passing through'",
-   "function": "The immune system destroys the beta cells of the pancreas; without insulin sugar cannot enter the cells. Typical: strong thirst, much urine, loss of weight within weeks, breath smelling of fruit. Treatment: insulin for life, measuring blood sugar.",
+   "function": "The immune system destroys the beta cells of the pancreas; without insulin sugar cannot enter the cells. Typical: strong thirst, much urine, loss of weight within weeks, breath smelling of fruit. Treatment: insulin for life, measuring blood sugar. Danger signs: vomiting, deep breathing and drowsiness: emergency call.",
    "images": [],
    "refs": [
     [
@@ -1624,7 +1921,7 @@
    "name": "Type 2 diabetes",
    "parent": "hormones",
    "etymology": "Greek diabetes 'passing through' + Latin mellitus 'honey-sweet'",
-   "function": "Cells respond poorly to insulin, mostly with overweight; the pancreas tires over the years and blood sugar rises. Typical: long nothing, then thirst, tiredness, infections, poorly healing wounds. Treatment: losing weight, exercise, tablets, later perhaps insulin.",
+   "function": "Cells respond poorly to insulin, mostly with overweight; the pancreas tires over the years and blood sugar rises. Typical: long nothing, then thirst, tiredness, infections, poorly healing wounds. Treatment: losing weight, exercise, tablets; medicines that also protect heart and kidneys (SGLT2 inhibitors, GLP-1 medicines), later perhaps insulin.",
    "images": [],
    "refs": [
     [
@@ -1669,7 +1966,7 @@
    "name": "Hypoglycaemia",
    "parent": "hormones",
    "etymology": "Greek hypo 'under' + glykys 'sweet'",
-   "function": "Too much insulin or a missed meal lowers blood sugar so far that the brain lacks fuel. Typical: trembling, sweating, hunger, confusion, unconsciousness. Treatment: sugar or juice at once if awake; emergency call and nothing by mouth if unconscious.",
+   "function": "Too much insulin or a missed meal lowers blood sugar so far that the brain lacks fuel. Typical: trembling, sweating, hunger, confusion, unconsciousness. Treatment: 15 to 20 grams of glucose or a glass of juice at once if awake; emergency call and nothing by mouth if unconscious.",
    "images": [],
    "synonyms": [
     "Low blood sugar"
@@ -1806,7 +2103,7 @@
    "name": "Obesity",
    "parent": "hormones",
    "etymology": "Latin obesus 'fat'",
-   "function": "More energy is taken in than used for a long time; fat tissue grows and sends out inflammatory messengers. Typical: breathlessness, joint pain, poor sleep; raises the risk of diabetes and heart disease. Treatment: changing food and movement step by step, medicines, operation on the stomach.",
+   "function": "Heredity, hunger hormones, food and surroundings act together, so that more energy is taken in than used for a long time; it is an illness and no weakness of will; fat tissue grows and sends out inflammatory messengers. Typical: breathlessness, joint pain, poor sleep; raises the risk of diabetes and heart disease. Treatment: changing food and movement step by step, medicines, operation on the stomach.",
    "images": [],
    "refs": [
     [
@@ -1904,6 +2201,140 @@
      "Human Skeletal System",
      "epiphyseal_plate",
      "Epiphyseal plate"
+    ]
+   ]
+  },
+  {
+   "id": "hyperparathyroidism",
+   "name": "Overactive parathyroid gland",
+   "parent": "hormones",
+   "etymology": "Greek hyper 'over' + para 'beside'",
+   "function": "A small benign lump in one parathyroid gland releases too much hormone; it takes calcium out of the bones into the blood. Typical: often found by chance; tiredness, low mood, constipation, thirst, kidney stones, brittle bones. Treatment: removing the gland, or watching mild cases; drinking enough.",
+   "images": [],
+   "synonyms": [
+    "Primary hyperparathyroidism"
+   ],
+   "refs": [
+    [
+     "Human Endocrine System",
+     "pth",
+     "Parathyroid hormone"
+    ],
+    [
+     "Human Endocrine System",
+     "hyperparathyroidism",
+     "Hyperparathyroidism"
+    ],
+    [
+     "Human Skeletal System",
+     "osteoclast",
+     "Osteoclast"
+    ]
+   ]
+  },
+  {
+   "id": "hyponatraemia",
+   "name": "Low blood sodium",
+   "parent": "hormones",
+   "etymology": "Greek hypo 'under' + New Latin natrium 'sodium'",
+   "function": "There is too much water for the sodium in the blood, often through water tablets, some medicines against depression or too much ADH; water moves into the brain cells. Typical: unsteady walking, nausea, headache, confusion, mostly in old people. Treatment: finding the cause, changing medicines, drinking less or giving salt; raising it slowly, because too fast damages the brain. Danger signs: seizure, drowsiness.",
+   "images": [],
+   "synonyms": [
+    "Hyponatraemia"
+   ],
+   "refs": [
+    [
+     "Human Endocrine System",
+     "adh",
+     "Antidiuretic hormone"
+    ],
+    [
+     "Human Urinary System",
+     "sodium_handling",
+     "Sodium handling"
+    ],
+    [
+     "Human Urinary System",
+     "plasma_osmolality",
+     "Plasma osmolality"
+    ]
+   ]
+  },
+  {
+   "id": "phenylketonuria",
+   "name": "Phenylketonuria",
+   "parent": "hormones",
+   "etymology": "abbreviation: PKU",
+   "function": "An enzyme of the liver is missing, inherited from both parents; the amino acid phenylalanine piles up and harms the growing brain. Typical: nothing at birth; untreated, slow mental development and seizures. Treatment: a drop of blood from every newborn finds it; with a special low-protein diet from the first weeks the child develops normally.",
+   "images": [],
+   "synonyms": [
+    "PKU"
+   ],
+   "refs": [
+    [
+     "Human Digestive System",
+     "liver",
+     "Liver"
+    ],
+    [
+     "Human Nervous System",
+     "myelin_sheath",
+     "Myelin sheath"
+    ],
+    [
+     "Cell Biology",
+     "enzyme",
+     "Enzyme"
+    ]
+   ]
+  },
+  {
+   "id": "heat_stroke",
+   "name": "Heat stroke",
+   "parent": "hormones",
+   "etymology": "Old English haetu 'heat'",
+   "function": "The body takes up more heat than it can give off; above about 40 °C the regulation in the brain fails and organs are harmed. Typical: hot skin, confusion, staggering, seizure or unconsciousness after heat or hard sport. Treatment: emergency call, shade, clothes off, cooling fast with a cold bath or with water and a fan. Danger signs: confusion in the heat is always an emergency.",
+   "images": [],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "thermoregulation",
+     "Thermoregulation by the skin"
+    ],
+    [
+     "Human Skin and Senses",
+     "eccrine_gland",
+     "Eccrine sweat gland"
+    ],
+    [
+     "Human Nervous System",
+     "hypothalamus",
+     "Hypothalamus"
+    ]
+   ]
+  },
+  {
+   "id": "hypothermia",
+   "name": "Hypothermia",
+   "parent": "hormones",
+   "etymology": "Greek hypo 'under' + therme 'heat'",
+   "function": "The body loses more heat than it makes and cools below 35 °C; nerves, muscles and heart become slow. Typical: first strong shivering, then no more shivering, slurred speech, stumbling, drowsiness. Treatment: out of the wind, dry clothes, warming the trunk first, warm sweet drinks if awake; moving the person gently. Danger signs: when the shivering stops, emergency call; someone very cold is only dead once warm and dead.",
+   "images": [],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "thermoregulation",
+     "Thermoregulation by the skin"
+    ],
+    [
+     "Human Nervous System",
+     "hypothalamus",
+     "Hypothalamus"
+    ],
+    [
+     "Human Cardiovascular System",
+     "sa_node",
+     "Sinoatrial node"
     ]
    ]
   },
@@ -2054,7 +2485,7 @@
    "name": "Sepsis",
    "parent": "blood_defence",
    "etymology": "Greek sepsis 'decay'",
-   "function": "The defence against an infection gets out of control and harms the own organs; vessels leak and pressure falls. Typical: fever or chills, fast breathing, confusion, feeling deathly ill. Treatment: emergency call, antibiotics within the first hour, fluid, intensive care.",
+   "function": "The defence against an infection gets out of control and harms the own organs; vessels leak and pressure falls. Typical: fever or chills, fast breathing, confusion, feeling deathly ill. Treatment: emergency call, antibiotics as early as possible, ideally within an hour once sepsis is likely, fluid, intensive care.",
    "images": [],
    "synonyms": [
     "Blood poisoning"
@@ -2100,7 +2531,7 @@
    "name": "Anaphylaxis",
    "parent": "blood_defence",
    "etymology": "Greek ana 'against' + phylaxis 'protection'",
-   "function": "Within minutes mast cells of the whole body release histamine after a sting, food or medicine; vessels widen and airways swell. Typical: hives, swelling of the face, breathlessness, fall of blood pressure. Treatment: adrenaline pen into the thigh at once, emergency call, lying flat.",
+   "function": "Within minutes mast cells of the whole body release histamine after a sting, food or medicine; vessels widen and airways swell. Typical: hives, swelling of the face, breathlessness, fall of blood pressure. Treatment: adrenaline pen into the thigh at once, emergency call; lying flat with raised legs, sitting up only if breathing is hard; do not stand up.",
    "images": [],
    "synonyms": [
     "Allergic shock"
@@ -2159,6 +2590,104 @@
    ]
   },
   {
+   "id": "food_allergy",
+   "name": "Food allergy",
+   "parent": "blood_defence",
+   "etymology": "Greek allos 'other' + ergon 'work'",
+   "function": "IgE antibodies on mast cells take a protein in food for an enemy, in children often milk, egg or peanut, in adults nuts or fruit related to pollen. Typical: within minutes to two hours itching mouth, hives, vomiting, breathlessness. Treatment: finding and avoiding the trigger, an emergency set with adrenaline pen; milk and egg allergy often disappear with age. Danger signs: breathlessness, dizziness, hoarse voice: adrenaline and emergency call.",
+   "images": [],
+   "refs": [
+    [
+     "Human Immune System",
+     "ige",
+     "IgE"
+    ],
+    [
+     "Human Immune System",
+     "mast_cells",
+     "Mast cells"
+    ]
+   ]
+  },
+  {
+   "id": "immune_thrombocytopenia",
+   "name": "Immune thrombocytopenia",
+   "parent": "blood_defence",
+   "etymology": "Greek thrombos 'clot' + kytos 'cell' + penia 'lack'",
+   "function": "Antibodies mark the own platelets and the spleen breaks them down. Typical: tiny red dots on the lower legs, bruises, nosebleeds, heavy periods; in children often after an infection. Treatment: often only watching, cortisone or antibodies if it bleeds, medicines that drive the making of platelets. Danger signs: severe headache, blood in stool or urine.",
+   "images": [],
+   "synonyms": [
+    "ITP"
+   ],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "platelets",
+     "Platelets"
+    ],
+    [
+     "Human Immune System",
+     "spleen",
+     "Spleen"
+    ],
+    [
+     "Human Immune System",
+     "antibody_effects",
+     "Effects of antibodies"
+    ]
+   ]
+  },
+  {
+   "id": "multiple_myeloma",
+   "name": "Multiple myeloma",
+   "parent": "blood_defence",
+   "etymology": "Greek myelos 'marrow'",
+   "function": "A single plasma cell multiplies in the bone marrow, makes masses of one useless antibody and dissolves bone. Typical: bone pain, above all in the back, tiredness, frequent infections, weak kidneys, mostly after 60. Treatment: several medicines together, own stem cells, trained T cells; it can often be held back for many years.",
+   "images": [],
+   "refs": [
+    [
+     "Human Immune System",
+     "plasma_cells",
+     "Plasma cells"
+    ],
+    [
+     "Human Immune System",
+     "bone_marrow_immune",
+     "Bone marrow"
+    ],
+    [
+     "Human Skeletal System",
+     "osteoclast",
+     "Osteoclast"
+    ]
+   ]
+  },
+  {
+   "id": "thalassaemia",
+   "name": "Thalassaemia",
+   "parent": "blood_defence",
+   "etymology": "Greek thalassa 'sea' + haima 'blood'",
+   "function": "An inherited fault lets the body build too little of one haemoglobin chain; red cells stay small and die early. Typical: carriers feel nothing and are often wrongly given iron; with two faulty genes severe anaemia begins in the first year. Treatment: none for carriers; otherwise regular blood transfusions, medicines that remove iron, stem cells or gene therapy.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "haemoglobin_group",
+     "Haemoglobin"
+    ],
+    [
+     "Human Cardiovascular System",
+     "erythrocytes",
+     "Erythrocytes"
+    ],
+    [
+     "Human Immune System",
+     "bone_marrow_immune",
+     "Bone marrow"
+    ]
+   ]
+  },
+  {
    "id": "infections",
    "name": "Diseases: infections",
    "parent": "diseases",
@@ -2171,7 +2700,7 @@
    "name": "Measles",
    "parent": "infections",
    "etymology": "Old High German masa 'spot'",
-   "function": "A very contagious virus spreads through the whole body and wipes out part of the immune memory. Typical: high fever, cough, red eyes, then a rash from the ears downwards. Treatment: rest; there is no medicine against the virus; vaccination protects for life.",
+   "function": "A very contagious virus spreads through the whole body and wipes out part of the immune memory. Typical: high fever, cough, red eyes, then a rash that starts behind the ears and on the face and moves downwards. Treatment: rest; there is no medicine against the virus; two vaccinations protect almost everyone for life.",
    "images": [],
    "refs": [
     [
@@ -2191,7 +2720,7 @@
    "name": "Chickenpox",
    "parent": "infections",
    "etymology": "English pock 'blister'",
-   "function": "A virus spreads through the air, causes blisters on the skin and then hides in nerve cells for life. Typical: itching spots, blisters and crusts side by side, mild fever. Treatment: cooling lotion, short nails; vaccination prevents it.",
+   "function": "A virus spreads through the air, causes blisters on the skin and then hides in nerve cells for life. Typical: itching spots, blisters and crusts side by side, mild fever. Treatment: cooling lotion, short nails; vaccination prevents it. Danger signs: breathlessness, stiff neck, red hot skin around a blister; dangerous in pregnancy and with a weak defence.",
    "images": [],
    "synonyms": [
     "Varicella"
@@ -2214,7 +2743,7 @@
    "name": "Shingles",
    "parent": "infections",
    "etymology": "Latin cingulum 'belt'",
-   "function": "The chickenpox virus wakes up in a nerve root decades later and travels along the nerve to the skin. Typical: burning pain, then blisters in a belt on one side of the body. Treatment: medicine against the virus within three days, pain medicine; vaccination from middle age.",
+   "function": "The chickenpox virus wakes up in a nerve root decades later and travels along the nerve to the skin. Typical: burning pain, then blisters in a belt on one side of the body. Treatment: medicine against the virus within three days, pain medicine; vaccination, in Germany from 60, with raised risk from 18. Danger signs: blisters on forehead, nose or near the eye: to the eye doctor at once.",
    "images": [],
    "synonyms": [
     "Herpes zoster"
@@ -2446,6 +2975,128 @@
    ]
   },
   {
+   "id": "long_covid",
+   "name": "Long COVID and ME/CFS",
+   "parent": "infections",
+   "etymology": "English 'long illness after COVID'",
+   "function": "After COVID or another infection complaints stay for months; the cause is not fully understood, immune system, small vessels and energy supply are being studied. Typical: exhaustion, trouble concentrating, breathlessness, poor sleep; in ME/CFS everything becomes worse a day after a small effort. Treatment: no cure yet; easing single complaints, dividing the strength carefully (pacing) and not training through the exhaustion. Danger signs: chest pain, fainting or thoughts of suicide need help at once.",
+   "images": [],
+   "synonyms": [
+    "Post-COVID condition",
+    "Chronic fatigue syndrome"
+   ],
+   "refs": [
+    [
+     "Human Immune System",
+     "cytokines",
+     "Cytokines"
+    ],
+    [
+     "Cell Biology",
+     "mitochondrion",
+     "Mitochondrion"
+    ],
+    [
+     "Human Nervous System",
+     "sympathetic_division",
+     "Sympathetic division"
+    ]
+   ]
+  },
+  {
+   "id": "tbe",
+   "name": "Tick-borne encephalitis (TBE)",
+   "parent": "infections",
+   "etymology": "Greek enkephalos 'brain'",
+   "function": "Ticks pass on a virus with their saliva within minutes of the bite; in some people it reaches meninges and brain. Typical: like a summer flu, a week without trouble, then high fever, headache, unsteady walking, sometimes paralysis. Treatment: no medicine against the virus, only care; vaccination protects people in risk areas, in Germany mainly the south. Danger signs: fever and headache weeks after a tick bite.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "meninges",
+     "Meninges"
+    ],
+    [
+     "Human Nervous System",
+     "ventral_horn",
+     "Ventral horn"
+    ],
+    [
+     "Human Immune System",
+     "viruses",
+     "Viruses"
+    ]
+   ]
+  },
+  {
+   "id": "hand_foot_mouth",
+   "name": "Hand, foot and mouth disease",
+   "parent": "infections",
+   "etymology": "English 'named after the places of the rash'",
+   "function": "A very contagious gut virus spreads in nurseries through hands, saliva and stool. Typical: fever, painful sores in the mouth, small blisters on palms and soles; weeks later nails may come off. Treatment: cool soft food, drinking, pain medicine, washing hands; it heals by itself in about a week. Danger signs: the child no longer drinks, stiff neck, great drowsiness.",
+   "images": [],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "epidermis",
+     "Epidermis"
+    ],
+    [
+     "Human Immune System",
+     "viruses",
+     "Viruses"
+    ]
+   ]
+  },
+  {
+   "id": "dengue",
+   "name": "Dengue fever",
+   "parent": "infections",
+   "etymology": "Spanish dengue 'affectation'",
+   "function": "Mosquitoes that bite by day pass on a virus with four types, mostly in the tropics, now and then also in southern Europe; after a second infection with another type vessels can become leaky. Typical: high fever, pain behind the eyes, strong joint and muscle pain, rash. Treatment: drinking, paracetamol, no aspirin or ibuprofen because of bleeding; protection against mosquitoes. Danger signs: strong belly pain, vomiting or bleeding just when the fever falls.",
+   "images": [],
+   "refs": [
+    [
+     "Human Immune System",
+     "macrophages",
+     "Macrophages"
+    ],
+    [
+     "Human Cardiovascular System",
+     "capillaries",
+     "Capillaries"
+    ],
+    [
+     "Human Cardiovascular System",
+     "platelets",
+     "Platelets"
+    ]
+   ]
+  },
+  {
+   "id": "threadworms",
+   "name": "Threadworms",
+   "parent": "infections",
+   "etymology": "Greek enteron 'gut' + bios 'life'",
+   "function": "Small white worms live in the colon; at night the females lay eggs around the anus, and scratching brings the eggs back to the mouth. Typical: itching at the anus in the evening, restless sleep, white threads in the stool, mostly in children. Treatment: tablets for the whole family, repeated after two weeks, short nails, washing hands and bed linen; harmless.",
+   "images": [],
+   "synonyms": [
+    "Pinworms"
+   ],
+   "refs": [
+    [
+     "Human Digestive System",
+     "large_intestine",
+     "Large intestine"
+    ],
+    [
+     "Human Digestive System",
+     "anal_canal",
+     "Anal canal"
+    ]
+   ]
+  },
+  {
    "id": "nerves_mind",
    "name": "Diseases: brain, nerves and mind",
    "parent": "diseases",
@@ -2504,7 +3155,7 @@
    "name": "Concussion",
    "parent": "nerves_mind",
    "etymology": "Latin concutere 'to shake'",
-   "function": "A blow shakes the brain; its nerve cells work badly for days although no damage can be seen. Typical: headache, nausea, gap in memory, dizziness; growing drowsiness is a danger sign. Treatment: rest for a few days, watching for danger signs, returning slowly to sport.",
+   "function": "A blow shakes the brain; its nerve cells work badly for days although no damage can be seen. Typical: headache, nausea, gap in memory, dizziness. Treatment: taking it easy for one to two days, then light movement such as walking; long strict rest does not help; back to sport step by step. Danger signs: repeated vomiting, growing drowsiness, seizure, unequal pupils, weakness of an arm or leg: emergency call.",
    "images": [],
    "refs": [
     [
@@ -2524,7 +3175,7 @@
    "name": "Migraine",
    "parent": "nerves_mind",
    "etymology": "Greek hemi 'half' + kranion 'skull'",
-   "function": "Over-excitable brain areas activate the trigeminal nerve; it inflames the vessels of the meninges. Typical: throbbing pain on one side for hours, nausea, sensitive to light, sometimes zigzag lines before. Treatment: dark quiet room, medicine early in the attack, preventive treatment if frequent.",
+   "function": "Over-excitable brain areas activate the trigeminal nerve; it inflames the vessels of the meninges. Typical: throbbing pain on one side for hours, nausea, sensitive to light, sometimes zigzag lines before. Treatment: dark quiet room, medicine early in the attack, preventive treatment if frequent, for example antibodies against the messenger CGRP. Danger signs: a headache that is strongest within seconds, a first attack after 50, or numbness that does not pass within an hour.",
    "images": [],
    "refs": [
     [
@@ -2544,7 +3195,7 @@
    "name": "Tension headache",
    "parent": "nerves_mind",
    "etymology": "Latin tensio 'tension'",
-   "function": "Pain signals from tense neck and head muscles are amplified, often with stress or lack of sleep. Typical: dull pressing pain on both sides like a tight band, no nausea. Treatment: exercise, relaxation, sleep, painkillers only now and then.",
+   "function": "Pain signals from tense neck and head muscles are amplified, often with stress or lack of sleep. Typical: dull pressing pain on both sides like a tight band, no nausea. Treatment: exercise, relaxation, sleep, painkillers only now and then. Danger signs: sudden and strongest ever, with fever and stiff neck, with paralysis, or after a fall.",
    "images": [],
    "refs": [
     [
@@ -2604,7 +3255,7 @@
    "name": "Alzheimer disease",
    "parent": "nerves_mind",
    "etymology": "after the German psychiatrist Alois Alzheimer",
-   "function": "Protein clumps between and inside nerve cells; first the hippocampus shrinks, later the whole cortex. Typical: forgetting new things, losing the way, trouble finding words, changed behaviour. Treatment: medicines that slow it a little, steady routine, support for the family.",
+   "function": "Protein clumps between and inside nerve cells; first the hippocampus shrinks, later the whole cortex. Typical: forgetting new things, losing the way, trouble finding words, changed behaviour. Treatment: medicines that ease the signs for a while; antibodies against the protein are given in the early stage to some people, their benefit is small and disputed; steady routine, support for the family.",
    "images": [],
    "synonyms": [
     "Dementia"
@@ -2687,7 +3338,7 @@
    "name": "Facial palsy",
    "parent": "nerves_mind",
    "etymology": "Greek paralysis 'loosening'",
-   "function": "The facial nerve swells in its narrow bone canal, usually without a known cause, and fails on one side. Typical: one half of the face droops and the eye does not close, also the forehead is weak. Treatment: cortisone early, protecting the eye with drops; most recover.",
+   "function": "The facial nerve swells in its narrow bone canal, usually without a known cause, and fails on one side. Typical: one half of the face droops and the eye does not close, also the forehead is weak. Treatment: cortisone early, protecting the eye with drops; most recover. Danger signs: if the forehead still moves or an arm is weak too, it may be a stroke: emergency call.",
    "images": [],
    "synonyms": [
     "Bell's palsy"
@@ -2853,7 +3504,7 @@
    "name": "Insomnia",
    "parent": "nerves_mind",
    "etymology": "Latin in 'not' + somnus 'sleep'",
-   "function": "Stress, light and irregular times keep the wake system of the brain active. Typical: trouble falling or staying asleep for more than a month, tiredness by day. Treatment: fixed times, dark cool room, no screens; training of sleep habits before tablets.",
+   "function": "Stress, light and irregular times keep the wake system of the brain active. Typical: trouble falling or staying asleep several times a week, tiredness by day; it is called chronic after three months. Treatment: a sleep training based on behavioural therapy (CBT-I) comes first, tablets only if it is not enough; fixed times, dark cool room.",
    "images": [],
    "refs": [
     [
@@ -2912,6 +3563,286 @@
    ]
   },
   {
+   "id": "tia",
+   "name": "Transient ischaemic attack (TIA)",
+   "parent": "nerves_mind",
+   "etymology": "Greek ischein 'to hold back' + haima 'blood'",
+   "function": "A small clot blocks an artery of the brain and dissolves again before tissue dies. Typical: signs like a stroke, such as a crooked mouth, weak arm, missing words or blindness of one eye, that pass within minutes to an hour. Treatment: treated like a stroke: finding the cause, medicines against clots, blood pressure and cholesterol. Danger signs: emergency call even if all is well again, because the risk of a real stroke is highest in the next days.",
+   "images": [],
+   "synonyms": [
+    "Mini-stroke"
+   ],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "internal_carotid",
+     "Internal carotid artery"
+    ],
+    [
+     "Human Cardiovascular System",
+     "middle_cerebral",
+     "Middle cerebral artery"
+    ],
+    [
+     "Human Nervous System",
+     "cerebral_cortex",
+     "Cerebral cortex"
+    ]
+   ]
+  },
+  {
+   "id": "vascular_dementia",
+   "name": "Vascular dementia",
+   "parent": "nerves_mind",
+   "etymology": "Latin vasculum 'small vessel' + de 'away' + mens 'mind'",
+   "function": "Many small strokes or narrowed small vessels cut off the nerve pathways of the brain bit by bit. Typical: slow thinking, trouble planning, small steps when walking, often getting worse in stages. Treatment: treating blood pressure, sugar and smoking keeps it from going on; movement, company, steady routine.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "cerebral_circulation",
+     "Cerebral circulation"
+    ],
+    [
+     "Human Nervous System",
+     "cerebral_cortex",
+     "Cerebral cortex"
+    ]
+   ]
+  },
+  {
+   "id": "delirium",
+   "name": "Delirium",
+   "parent": "nerves_mind",
+   "etymology": "Latin delirare 'to go off the furrow'",
+   "function": "An infection, operation, lack of water or new medicine upsets a vulnerable brain within hours; it is not dementia, though both often meet. Typical: suddenly confused, worse in the evening, restless or strikingly quiet, seeing things that are not there. Treatment: finding and treating the cause, glasses and hearing aid, daylight, familiar people, drinking, getting up; calming medicines only in need. About four in ten cases could be prevented this way. Danger signs: sudden confusion is an emergency.",
+   "images": [],
+   "synonyms": [
+    "Acute confusion"
+   ],
+   "refs": [
+    [
+     "Human Nervous System",
+     "reticular_formation",
+     "Reticular formation"
+    ],
+    [
+     "Human Nervous System",
+     "cerebral_cortex",
+     "Cerebral cortex"
+    ],
+    [
+     "Human Immune System",
+     "cytokines",
+     "Cytokines"
+    ]
+   ]
+  },
+  {
+   "id": "restless_legs",
+   "name": "Restless legs syndrome",
+   "parent": "nerves_mind",
+   "etymology": "English 'legs that cannot keep still'",
+   "function": "The dopamine system of the brain works irregularly, often through heredity or lack of iron. Typical: pulling or tingling in the legs at rest and in the evening with a strong urge to move, better at once on walking; poor sleep. Treatment: replacing iron if stores are low, checking medicines that trigger it, little alcohol and coffee; other medicines if it is severe.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "substantia_nigra",
+     "Substantia nigra"
+    ],
+    [
+     "Human Nervous System",
+     "putamen",
+     "Putamen"
+    ]
+   ]
+  },
+  {
+   "id": "trigeminal_neuralgia",
+   "name": "Trigeminal neuralgia",
+   "parent": "nerves_mind",
+   "etymology": "Greek neuron 'nerve' + algos 'pain'",
+   "function": "An artery presses on the root of the trigeminal nerve and wears off its sheath; touch then fires pain. Typical: lightning pain in one cheek or jaw for seconds, set off by chewing, speaking, shaving or wind. Treatment: medicines that calm the nerve, as for epilepsy; ordinary painkillers do not help; an operation that puts a pad between vessel and nerve.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "cn5",
+     "Trigeminal nerve"
+    ],
+    [
+     "Human Nervous System",
+     "trigeminal_ganglion",
+     "Trigeminal ganglion"
+    ]
+   ]
+  },
+  {
+   "id": "cluster_headache",
+   "name": "Cluster headache",
+   "parent": "nerves_mind",
+   "etymology": "English cluster 'group'",
+   "function": "The inner clock of the brain and the trigeminal nerve switch on attacks, often for weeks at the same hour. Typical: unbearable pain around one eye for 15 minutes to three hours, red watering eye, runny nose, pacing up and down. Treatment: breathing pure oxygen, a medicine as injection or nasal spray in the attack, other medicines to prevent it.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "cn5",
+     "Trigeminal nerve"
+    ],
+    [
+     "Human Nervous System",
+     "hypothalamus",
+     "Hypothalamus"
+    ]
+   ]
+  },
+  {
+   "id": "brain_tumour",
+   "name": "Brain tumour",
+   "parent": "nerves_mind",
+   "etymology": "Latin tumor 'swelling'",
+   "function": "Cells of the supporting tissue or the meninges multiply, or cancer from another organ settles in the brain; the space in the skull is limited, so even benign ones press. Typical: first seizure as an adult, new headache worse in the morning, changed character, weakness. Treatment: operation, radiation, medicines, depending on the kind; many tumours of the meninges are benign. Danger signs: a first seizure always needs an examination.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "cerebral_cortex",
+     "Cerebral cortex"
+    ],
+    [
+     "Human Nervous System",
+     "meninges",
+     "Meninges"
+    ],
+    [
+     "Cell Biology",
+     "cancer_cell",
+     "Cancer cell"
+    ]
+   ]
+  },
+  {
+   "id": "bipolar_disorder",
+   "name": "Bipolar disorder",
+   "parent": "nerves_mind",
+   "etymology": "Latin bi 'two' + polus 'pole'",
+   "function": "Mood and drive swing far out in both directions, for weeks at a time; heredity plays a large part. Typical: phases with little sleep, racing thoughts and careless spending, and phases of deep depression. Treatment: medicines that steady the mood such as lithium, therapy, regular sleep, a plan for early signs. Danger signs: thoughts of suicide or losing touch with reality need help at once.",
+   "images": [],
+   "synonyms": [
+    "Manic depression"
+   ],
+   "refs": [
+    [
+     "Human Nervous System",
+     "prefrontal_cortex",
+     "Prefrontal cortex"
+    ],
+    [
+     "Human Nervous System",
+     "amygdala",
+     "Amygdala"
+    ]
+   ]
+  },
+  {
+   "id": "ptsd",
+   "name": "Post-traumatic stress disorder",
+   "parent": "nerves_mind",
+   "etymology": "Greek trauma 'wound'",
+   "function": "After a terrible event the brain stores the memory without a date, so that it returns as if it were happening now. Typical: flashbacks, nightmares, avoiding everything that reminds, always on guard, for more than a month. Treatment: therapy that goes through the memory in safety, safe surroundings; medicines for single complaints. Danger signs: thoughts of suicide need help at once.",
+   "images": [],
+   "synonyms": [
+    "PTSD"
+   ],
+   "refs": [
+    [
+     "Human Nervous System",
+     "amygdala",
+     "Amygdala"
+    ],
+    [
+     "Human Nervous System",
+     "hippocampal_formation",
+     "Hippocampal formation"
+    ],
+    [
+     "Human Endocrine System",
+     "stress_response",
+     "Stress response"
+    ]
+   ]
+  },
+  {
+   "id": "ocd",
+   "name": "Obsessive-compulsive disorder",
+   "parent": "nerves_mind",
+   "etymology": "Latin obsidere 'to besiege'",
+   "function": "A loop between frontal lobe and basal ganglia does not switch off; the feeling that something is finished never comes. Typical: thoughts that force themselves in, such as fear of germs, and actions like washing or checking for hours, although the person knows it is excessive. Treatment: therapy with practice in facing the fear without the ritual, medicines.",
+   "images": [],
+   "synonyms": [
+    "OCD"
+   ],
+   "refs": [
+    [
+     "Human Nervous System",
+     "caudate_nucleus",
+     "Caudate nucleus"
+    ],
+    [
+     "Human Nervous System",
+     "prefrontal_cortex",
+     "Prefrontal cortex"
+    ]
+   ]
+  },
+  {
+   "id": "anorexia_nervosa",
+   "name": "Anorexia nervosa",
+   "parent": "nerves_mind",
+   "etymology": "Greek an 'without' + orexis 'appetite'",
+   "function": "Fear of gaining weight and a changed view of the own body lead to eating too little; the body saves energy and shuts down hormones, heart rate and bone building. Typical: strong loss of weight, feeling cold, period stops, much sport, hiding it from others. Treatment: talking therapy together with careful gain of weight, for young people with the family; the earlier, the better the chance. Danger signs: fainting, very slow pulse, weakness, swollen legs on eating again: hospital.",
+   "images": [],
+   "refs": [
+    [
+     "Human Endocrine System",
+     "leptin",
+     "Leptin"
+    ],
+    [
+     "Human Skeletal System",
+     "spongy_bone",
+     "Spongy bone"
+    ],
+    [
+     "Human Nervous System",
+     "hypothalamus",
+     "Hypothalamus"
+    ]
+   ]
+  },
+  {
+   "id": "autism",
+   "name": "Autism spectrum disorder",
+   "parent": "nerves_mind",
+   "etymology": "Greek autos 'self'",
+   "function": "The brain develops differently from the start and processes sensations and social signals in its own way, mostly through heredity; vaccinations have nothing to do with it. Typical: difficulty with unspoken rules and eye contact, need for fixed routines, strong special interests, sensitive to noise. Treatment: it is not cured but understood: early support, clear language, quiet places, help for the family; accompanying anxiety or epilepsy can be treated.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "prefrontal_cortex",
+     "Prefrontal cortex"
+    ],
+    [
+     "Human Nervous System",
+     "amygdala",
+     "Amygdala"
+    ]
+   ]
+  },
+  {
    "id": "bones_muscles",
    "name": "Diseases: bones, joints and muscles",
    "parent": "diseases",
@@ -2964,7 +3895,7 @@
    "name": "Osteoarthritis",
    "parent": "bones_muscles",
    "etymology": "Greek osteon 'bone' + arthron 'joint'",
-   "function": "The cartilage of a joint wears down and hardly repairs itself; bone rubs and grows spurs. Typical: pain on starting to move and after load, stiffness for a few minutes, mostly knee, hip and fingers. Treatment: exercise, losing weight, pain medicine, artificial joint.",
+   "function": "The whole joint is ill: cartilage breaks down and hardly repairs itself, the lining is mildly inflamed and bone grows spurs. Typical: pain on starting to move and after load, stiffness for a few minutes, mostly knee, hip and fingers. Treatment: exercise, losing weight, pain medicine, artificial joint.",
    "images": [],
    "refs": [
     [
@@ -3004,7 +3935,7 @@
    "name": "Low back pain",
    "parent": "bones_muscles",
    "etymology": "Latin lumbus 'loin'",
-   "function": "Muscles, small joints and discs of the lower back are overloaded or irritated, usually without lasting damage. Typical: pain in the lower back, stiff posture; weak leg or numb saddle area are danger signs. Treatment: staying active, warmth, pain medicine for a short time.",
+   "function": "Muscles, small joints and discs of the lower back are overloaded or irritated, usually without lasting damage. Typical: pain in the lower back, stiff posture. Treatment: staying active, warmth, pain medicine for a short time. Danger signs: weak leg, numbness between the legs, trouble with bladder or bowel, fever, pain after a fall.",
    "images": [],
    "synonyms": [
     "Lumbago"
@@ -3027,7 +3958,7 @@
    "name": "Slipped disc",
    "parent": "bones_muscles",
    "etymology": "Latin hernia 'rupture'",
-   "function": "The soft core of a disc breaks through its ring and presses on a nerve root. Typical: pain shooting from the back into the leg, tingling, weak foot. Treatment: movement, pain medicine; most shrink by themselves; operation for paralysis.",
+   "function": "The soft core of a disc breaks through its ring and presses on a nerve root. Typical: pain shooting from the back into the leg, tingling, weak foot. Treatment: movement, pain medicine; most shrink by themselves; operation for paralysis. Danger signs: numbness between the legs, urine that cannot be passed or held, a leg that grows weaker: hospital at once.",
    "images": [],
    "synonyms": [
     "Disc herniation"
@@ -3070,7 +4001,7 @@
    "name": "Sprained ankle",
    "parent": "bones_muscles",
    "etymology": "Latin ligare 'to bind'",
-   "function": "The foot rolls inwards and the outer ligaments stretch or tear. Typical: pain and swelling at the outer ankle, bruise. Treatment: rest, ice, compression, raising it; then a brace and balance training.",
+   "function": "The foot rolls inwards and the outer ligaments stretch or tear. Typical: pain and swelling at the outer ankle, bruise. Treatment: protecting it briefly, bandage, raising it, cooling against the pain; then a brace, early movement and balance training instead of long rest. Danger signs: four steps are impossible, or pressing on the bone hurts: it may be broken.",
    "images": [],
    "synonyms": [
     "Torn ligament"
@@ -3133,7 +4064,7 @@
    "name": "Shoulder impingement",
    "parent": "bones_muscles",
    "etymology": "English impinge 'to strike against'",
-   "function": "The supraspinatus tendon is squeezed under the roof of the shoulder, frays and may tear. Typical: pain on raising the arm sideways and lying on that side. Treatment: exercises for the rotator cuff, pain medicine, sometimes sewing the tendon.",
+   "function": "The supraspinatus tendon and its bursa under the roof of the shoulder are overloaded and irritated; with age the tendon may fray and tear. Typical: pain on raising the arm sideways and lying on that side. Treatment: exercises for the rotator cuff, pain medicine, sometimes sewing the tendon.",
    "images": [],
    "synonyms": [
     "Rotator cuff tear"
@@ -3258,6 +4189,145 @@
    ]
   },
   {
+   "id": "fibromyalgia",
+   "name": "Fibromyalgia",
+   "parent": "bones_muscles",
+   "etymology": "Latin fibra 'fibre' + Greek mys 'muscle' + algos 'pain'",
+   "function": "The nervous system amplifies pain signals although muscles and joints are healthy. Typical: pain in many parts of the body for more than three months, sleep that does not refresh, exhaustion, poor concentration. Treatment: regular gentle endurance and strength training, warmth, relaxation, understanding the illness; strong painkillers do not help.",
+   "images": [],
+   "refs": [
+    [
+     "Human Muscular System",
+     "trapezius",
+     "Trapezius"
+    ],
+    [
+     "Human Nervous System",
+     "dorsal_horn",
+     "Dorsal horn"
+    ],
+    [
+     "Human Nervous System",
+     "thalamus",
+     "Thalamus"
+    ]
+   ]
+  },
+  {
+   "id": "ankylosing_spondylitis",
+   "name": "Ankylosing spondylitis",
+   "parent": "bones_muscles",
+   "etymology": "Greek ankylos 'bent' + spondylos 'vertebra'",
+   "function": "The immune system inflames the joints between sacrum and hip bone and later the spine, which can grow stiff. Typical: deep back pain before the age of 45 that wakes at night and improves with movement but not with rest. Treatment: exercise every day, anti-inflammatory medicine, antibodies against messengers such as TNF or interleukin-17. Danger signs: a red painful eye needs an eye doctor.",
+   "images": [],
+   "refs": [
+    [
+     "Human Skeletal System",
+     "sacroiliac_joint",
+     "Sacroiliac joint"
+    ],
+    [
+     "Human Skeletal System",
+     "spinal_ligaments",
+     "Ligaments of the vertebral column"
+    ],
+    [
+     "Human Immune System",
+     "interleukin_17",
+     "Interleukin-17"
+    ]
+   ]
+  },
+  {
+   "id": "frozen_shoulder",
+   "name": "Frozen shoulder",
+   "parent": "bones_muscles",
+   "etymology": "English 'shoulder that will not move'",
+   "function": "The capsule of the shoulder joint becomes inflamed, then thick and shrunken, more often with diabetes. Typical: first pain for months, mostly at night, then stiffness in all directions, above all on turning outwards, then slow recovery over one to three years. Treatment: pain medicine, cortisone into the joint in the early phase, gentle stretching; patience.",
+   "images": [],
+   "refs": [
+    [
+     "Human Skeletal System",
+     "glenohumeral_joint",
+     "Glenohumeral joint"
+    ],
+    [
+     "Human Skeletal System",
+     "joint_capsule",
+     "Joint capsule"
+    ]
+   ]
+  },
+  {
+   "id": "hip_fracture",
+   "name": "Hip fracture",
+   "parent": "bones_muscles",
+   "etymology": "Old High German huf 'hip'",
+   "function": "A fall from standing height breaks the neck of the femur when the bone is brittle. Typical: an old person cannot stand up after a fall, the leg is shorter and turned outwards, pain in the groin. Treatment: operation within a day or so, standing up the day after, treating osteoporosis, preventing further falls. Danger signs: call the emergency number and do not pull at the leg.",
+   "images": [],
+   "synonyms": [
+    "Broken neck of the femur"
+   ],
+   "refs": [
+    [
+     "Human Skeletal System",
+     "femoral_neck",
+     "Neck of the femur"
+    ],
+    [
+     "Human Skeletal System",
+     "femoral_head",
+     "Head of the femur"
+    ]
+   ]
+  },
+  {
+   "id": "hallux_valgus",
+   "name": "Bunion",
+   "parent": "bones_muscles",
+   "etymology": "Latin hallux 'big toe' + valgus 'bent outwards'",
+   "function": "The forefoot spreads and the big toe drifts towards the others, through heredity and narrow high shoes. Typical: a bump on the inner edge of the foot that is red and hurts in shoes, crowded toes. Treatment: wide flat shoes, foot exercises, pads; an operation only for pain and not for looks.",
+   "images": [],
+   "synonyms": [
+    "Hallux valgus"
+   ],
+   "refs": [
+    [
+     "Human Skeletal System",
+     "metatarsals",
+     "Metatarsals"
+    ]
+   ]
+  },
+  {
+   "id": "osteomyelitis",
+   "name": "Osteomyelitis",
+   "parent": "bones_muscles",
+   "etymology": "Greek osteon 'bone' + myelos 'marrow'",
+   "function": "Bacteria reach the bone through the blood or a wound, for example a sore on a diabetic foot; pus cuts off the blood supply. Typical: fever, deep pain, swelling; in children often near a growth plate, who then no longer use the limb. Treatment: antibiotics for weeks, removing dead bone. Danger signs: a child with fever who suddenly will not walk.",
+   "images": [],
+   "synonyms": [
+    "Bone infection"
+   ],
+   "refs": [
+    [
+     "Human Skeletal System",
+     "red_marrow",
+     "Red marrow"
+    ],
+    [
+     "Human Skeletal System",
+     "periosteum",
+     "Periosteum"
+    ],
+    [
+     "Human Immune System",
+     "neutrophils",
+     "Neutrophils"
+    ]
+   ]
+  },
+  {
    "id": "skin_diseases",
    "name": "Diseases: skin",
    "parent": "diseases",
@@ -3328,7 +4398,7 @@
    "name": "Hives",
    "parent": "skin_diseases",
    "etymology": "Latin urtica 'nettle'",
-   "function": "Mast cells in the skin release histamine; vessels leak and fluid lifts the skin. Typical: itching wheals that wander and vanish within a day. Treatment: tablets against histamine; swelling of the throat is an emergency.",
+   "function": "Mast cells in the skin release histamine; vessels leak and fluid lifts the skin. Typical: itching wheals that wander and vanish within a day. Treatment: tablets against histamine; swelling of the throat is an emergency. Danger signs: swollen tongue, hoarse voice, breathlessness, dizziness: emergency call.",
    "images": [],
    "synonyms": [
     "Urticaria"
@@ -3407,7 +4477,7 @@
    "name": "Erysipelas",
    "parent": "skin_diseases",
    "etymology": "Greek erythros 'red' + pella 'skin'",
-   "function": "Streptococci enter through a small wound and spread in the lymph vessels of the skin. Typical: sharply edged, hot, painful redness, mostly on the lower leg, fever. Treatment: antibiotics, raising the leg, treating the entry point.",
+   "function": "Streptococci enter through a small wound and spread in the lymph vessels of the skin. Typical: sharply edged, hot, painful redness, mostly on the lower leg, fever. Treatment: antibiotics, raising the leg, treating the entry point. Danger signs: chills, confusion, black patches or unbearable pain: hospital at once.",
    "images": [],
    "synonyms": [
     "Cellulitis"
@@ -3445,7 +4515,7 @@
    "name": "Burn",
    "parent": "skin_diseases",
    "etymology": "Old English baernan 'to burn'",
-   "function": "Heat destroys skin layers; the deeper it goes, the less it hurts and the worse it heals. Typical: redness, blisters, white or black skin; large areas lose much fluid. Treatment: cooling with tepid water for ten minutes, clean cover, emergency call if large.",
+   "function": "Heat destroys skin layers; the deeper it goes, the less it hurts and the worse it heals. Typical: redness, blisters, white or black skin; large areas lose much fluid. Treatment: cooling small burns at once under cool running water, never ice; advice on the time differs (Germany: until the pain eases, Britain: 20 minutes); do not cool large areas, keep the person warm and call the emergency number; clean cover.",
    "images": [],
    "synonyms": [
     "Scald",
@@ -3525,6 +4595,126 @@
      "Human Skeletal System",
      "sacrum",
      "Sacrum"
+    ]
+   ]
+  },
+  {
+   "id": "rosacea",
+   "name": "Rosacea",
+   "parent": "skin_diseases",
+   "etymology": "Latin rosaceus 'rose-coloured'",
+   "function": "Vessels and defence in the skin of the face are over-excitable; mites that live on every skin play a part. Typical: red cheeks and nose, small visible vessels, pimples without blackheads, mostly after 30; worse with sun, heat, alcohol and hot spices. Treatment: avoiding triggers, sun protection, creams, laser for vessels. Danger signs: burning red eyes need an eye doctor.",
+   "images": [],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "skin_blood_supply",
+     "Blood vessels of the skin"
+    ],
+    [
+     "Human Skin and Senses",
+     "sebaceous_gland",
+     "Sebaceous gland"
+    ]
+   ]
+  },
+  {
+   "id": "impetigo",
+   "name": "Impetigo",
+   "parent": "skin_diseases",
+   "etymology": "Latin impetere 'to attack'",
+   "function": "Staphylococci or streptococci spread in the top layer of the skin, often on small scratches or eczema. Typical: honey-yellow crusts around mouth and nose, very contagious among children. Treatment: washing off the crusts, antibiotic ointment, tablets if widespread, short nails, own towel; not to nursery until it is healing.",
+   "images": [],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "epidermis",
+     "Epidermis"
+    ],
+    [
+     "Human Immune System",
+     "neutrophils",
+     "Neutrophils"
+    ]
+   ]
+  },
+  {
+   "id": "vitiligo",
+   "name": "Vitiligo",
+   "parent": "skin_diseases",
+   "etymology": "Latin vitiligo 'skin blemish'",
+   "function": "T cells destroy the pigment cells of the skin; it is not contagious and not dangerous. Typical: sharply bordered white patches on hands, face or around the eyes that sunburn easily. Treatment: sun protection, creams that calm the defence, light treatment, make-up if wanted; checking the thyroid gland.",
+   "images": [],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "melanocytes",
+     "Melanocytes"
+    ],
+    [
+     "Human Immune System",
+     "cd8_cytotoxic",
+     "CD8 cytotoxic T cells"
+    ]
+   ]
+  },
+  {
+   "id": "alopecia_areata",
+   "name": "Alopecia areata",
+   "parent": "skin_diseases",
+   "etymology": "Greek alopex 'fox'",
+   "function": "T cells attack hair roots, but the roots stay alive and can start again. Typical: round smooth bald patches within weeks, sometimes pitted nails; often children and young adults. Treatment: small patches often grow back within a year; cortisone, in severe cases tablets that slow the defence.",
+   "images": [],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "hair_follicle",
+     "Hair follicle"
+    ],
+    [
+     "Human Immune System",
+     "t_cells",
+     "T cells"
+    ]
+   ]
+  },
+  {
+   "id": "nail_fungus",
+   "name": "Nail fungus",
+   "parent": "skin_diseases",
+   "etymology": "Greek onyx 'nail' + mykes 'fungus'",
+   "function": "Fungi grow from the skin of the foot into the nail and live on its keratin. Typical: thick, yellow, crumbly toenails, mostly in older people. Treatment: filing and medicated varnish for months if little is affected, otherwise tablets; the nail needs up to a year to grow out; treating athlete's foot too.",
+   "images": [],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "nail_plate",
+     "Nail plate"
+    ],
+    [
+     "Human Skin and Senses",
+     "nail_bed",
+     "Nail bed"
+    ]
+   ]
+  },
+  {
+   "id": "head_lice",
+   "name": "Head lice",
+   "parent": "skin_diseases",
+   "etymology": "Latin pediculus 'little louse'",
+   "function": "Small insects cling to the hair and suck blood from the scalp several times a day; they walk from head to head and have nothing to do with dirt. Typical: itching behind the ears and in the neck, eggs glued to the hair. Treatment: an agent from the pharmacy that suffocates them, a fine comb on wet hair, a second treatment after about nine days; telling school and friends.",
+   "images": [],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "hair_shaft",
+     "Hair shaft"
+    ],
+    [
+     "Human Skin and Senses",
+     "epidermis",
+     "Epidermis"
     ]
    ]
   },
@@ -3677,7 +4867,7 @@
    "name": "Conjunctivitis",
    "parent": "eyes_ears",
    "etymology": "Latin coniungere 'to join together'",
-   "function": "Viruses, bacteria or pollen inflame the thin skin over the white of the eye. Typical: red, watering or sticky eye, feeling of sand, sight stays good. Treatment: washing hands, own towel, drops depending on the cause.",
+   "function": "Viruses, bacteria or pollen inflame the thin skin over the white of the eye. Typical: red, watering or sticky eye, feeling of sand, sight stays good. Treatment: washing hands, own towel, drops depending on the cause. Danger signs: strong pain, worse sight, great sensitivity to light, contact lenses: to the eye doctor the same day.",
    "images": [],
    "synonyms": [
     "Pink eye"
@@ -3695,7 +4885,7 @@
    "name": "Middle ear infection",
    "parent": "eyes_ears",
    "etymology": "Greek ous 'ear' + Latin medius 'middle'",
-   "function": "After a cold the Eustachian tube is swollen; fluid stays in the middle ear and germs multiply. Typical: throbbing ear pain, fever, dull hearing, mostly in small children. Treatment: pain medicine, nasal drops; antibiotics if it does not improve.",
+   "function": "After a cold the Eustachian tube is swollen; fluid stays in the middle ear and germs multiply. Typical: throbbing ear pain, fever, dull hearing, mostly in small children. Treatment: pain medicine; most heal by themselves, so doctors often wait two to three days before giving antibiotics; babies and very sick children get them sooner. Danger signs: swelling behind the ear, ear that sticks out, stiff neck, crooked face.",
    "images": [],
    "synonyms": [
     "Otitis media"
@@ -3774,6 +4964,135 @@
    ]
   },
   {
+   "id": "sudden_hearing_loss",
+   "name": "Sudden hearing loss",
+   "parent": "eyes_ears",
+   "etymology": "English 'hearing lost within hours'",
+   "function": "Within hours the inner ear works badly on one side; blood supply, viruses or pressure are suspected, the cause usually stays open. Typical: feeling of cotton wool in one ear, tinnitus, sometimes dizziness, no pain. Treatment: examination within days; many cases improve by themselves; cortisone is widely used, although its benefit is not well proven. Danger signs: with paralysis, trouble speaking or strong dizziness call the emergency number.",
+   "images": [],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "cochlea",
+     "Cochlea"
+    ],
+    [
+     "Human Skin and Senses",
+     "outer_hair_cells",
+     "Outer hair cells"
+    ]
+   ]
+  },
+  {
+   "id": "tinnitus",
+   "name": "Tinnitus",
+   "parent": "eyes_ears",
+   "etymology": "Latin tinnire 'to ring'",
+   "function": "After damage to hair cells the brain turns up the volume and hears its own activity; stress makes it louder. Typical: ringing, hissing or humming that nobody else hears, most striking in silence. Treatment: treating hearing loss with a hearing aid, behavioural therapy that takes away its importance, quiet background sound; no medicine is proven to help. Danger signs: a noise in time with the pulse should be examined.",
+   "images": [],
+   "synonyms": [
+    "Ringing in the ears"
+   ],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "outer_hair_cells",
+     "Outer hair cells"
+    ],
+    [
+     "Human Skin and Senses",
+     "cochlear_nuclei",
+     "Cochlear nuclei"
+    ]
+   ]
+  },
+  {
+   "id": "stye",
+   "name": "Stye",
+   "parent": "eyes_ears",
+   "etymology": "Old English stigend 'rising'",
+   "function": "Bacteria inflame a small gland at the edge of the eyelid. Typical: red painful lump at the lid with a yellow head after some days. Treatment: warm dry compresses several times a day, washing hands, never squeezing; it empties by itself within about a week. Danger signs: swelling of the whole lid with fever or double vision.",
+   "images": [],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "eyelids",
+     "Eyelids"
+    ],
+    [
+     "Human Skin and Senses",
+     "meibomian_glands",
+     "Tarsal glands"
+    ]
+   ]
+  },
+  {
+   "id": "dry_eye",
+   "name": "Dry eye",
+   "parent": "eyes_ears",
+   "etymology": "Greek xeros 'dry'",
+   "function": "Too few tears are made, or they evaporate too fast because the fat of the lid glands is missing; staring at screens means less blinking. Typical: burning, feeling of sand, strangely also watering eyes, tired eyes in the evening. Treatment: tears from the bottle without preservatives, warmth and cleaning of the lids, breaks from the screen, blinking on purpose.",
+   "images": [],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "tear_film",
+     "Tear film"
+    ],
+    [
+     "Human Skin and Senses",
+     "meibomian_glands",
+     "Tarsal glands"
+    ],
+    [
+     "Human Skin and Senses",
+     "lacrimal_gland",
+     "Lacrimal gland"
+    ]
+   ]
+  },
+  {
+   "id": "amblyopia",
+   "name": "Lazy eye",
+   "parent": "eyes_ears",
+   "etymology": "Greek amblys 'dull' + ops 'eye'",
+   "function": "One eye squints or is out of focus in childhood; the brain switches off its picture and never learns to see with it. Typical: mostly nothing noticed, sometimes a visible squint; found in eye tests at three to four years. Treatment: glasses, covering the good eye for hours a day, operation for a strong squint; it works best before school age.",
+   "images": [],
+   "synonyms": [
+    "Amblyopia"
+   ],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "retina",
+     "Retina"
+    ],
+    [
+     "Human Nervous System",
+     "primary_visual_cortex",
+     "Primary visual cortex"
+    ]
+   ]
+  },
+  {
+   "id": "otitis_externa",
+   "name": "Swimmer's ear",
+   "parent": "eyes_ears",
+   "etymology": "Latin externus 'outer'",
+   "function": "Water or cotton buds damage the skin of the ear canal; bacteria or fungi settle there. Typical: itching, then strong pain when pulling at the ear, discharge, mostly in summer. Treatment: cleaning by the doctor, ear drops with antibiotic and cortisone, keeping the ear dry, no cotton buds. Danger signs: severe pain at night in people with diabetes.",
+   "images": [],
+   "synonyms": [
+    "Otitis externa"
+   ],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "external_acoustic_meatus",
+     "External acoustic meatus"
+    ]
+   ]
+  },
+  {
    "id": "reproduction",
    "name": "Diseases: sexual organs and pregnancy",
    "parent": "diseases",
@@ -3806,7 +5125,7 @@
    "name": "Polycystic ovary syndrome",
    "parent": "reproduction",
    "etymology": "Greek polys 'many' + kystis 'bladder'",
-   "function": "Too many male hormones and poor response to insulin stop egg cells from ripening. Typical: rare periods, more body hair, acne, difficulty becoming pregnant. Treatment: losing weight, exercise, hormones, medicines that help ovulation.",
+   "function": "Too many male hormones and poor response to insulin stop egg cells from ripening; since 2026 experts call it polyendocrine metabolic ovarian syndrome (PMOS), because the ovaries contain follicles that stopped growing and no real cysts. Typical: rare periods, more body hair, acne, difficulty becoming pregnant. Treatment: exercise, losing weight if overweight, hormones, medicines that help ovulation.",
    "images": [],
    "refs": [
     [
@@ -3884,7 +5203,7 @@
    "name": "Syphilis",
    "parent": "reproduction",
    "etymology": "after a shepherd in a poem of 1530",
-   "function": "Spiral bacteria passed on during sex spread in stages over years through the whole body. Typical: painless sore, weeks later a rash also on the palms, late damage to brain and aorta. Treatment: penicillin heals every stage; condoms protect.",
+   "function": "Spiral bacteria passed on during sex spread in stages over years through the whole body. Typical: painless sore, weeks later a rash also on the palms, late damage to brain and aorta. Treatment: penicillin kills the bacteria in every stage, but damage already done remains; condoms protect.",
    "images": [],
    "refs": [
     [
@@ -4014,7 +5333,7 @@
    "name": "Miscarriage",
    "parent": "reproduction",
    "etymology": "Latin aboriri 'to pass away'",
-   "function": "A pregnancy ends early by itself, mostly because of a chance error in the chromosomes; nobody is to blame. Typical: bleeding and cramps in the first twelve weeks. Treatment: check by ultrasound, waiting, medicine or a small operation, comfort.",
+   "function": "A pregnancy ends early by itself, mostly because of a chance error in the chromosomes; nobody is to blame. Typical: bleeding and cramps in the first twelve weeks. Treatment: check by ultrasound, waiting, medicine or a small operation, comfort. Danger signs: heavy bleeding, fever, strong pain on one side or fainting.",
    "images": [],
    "refs": [
     [
@@ -4074,7 +5393,7 @@
    "name": "Mastitis",
    "parent": "reproduction",
    "etymology": "Greek mastos 'breast'",
-   "function": "Milk is held up during breastfeeding and bacteria enter through cracked nipples. Typical: red, hot, hard and painful area of the breast, fever. Treatment: going on emptying the breast, cooling, antibiotics if it does not improve.",
+   "function": "Milk is held up during breastfeeding and bacteria enter through cracked nipples. Typical: red, hot, hard and painful area of the breast, fever. Treatment: going on breastfeeding as usual without extra pumping, cooling, pain medicine, antibiotics if it does not improve within a day.",
    "images": [],
    "refs": [
     [
@@ -4086,6 +5405,174 @@
      "Human Reproductive System",
      "nipple",
      "Nipple"
+    ]
+   ]
+  },
+  {
+   "id": "menopause_symptoms",
+   "name": "Menopausal complaints",
+   "parent": "reproduction",
+   "etymology": "Greek men 'month' + pausis 'ending'",
+   "function": "The ovaries run out of follicles, oestrogen swings and then falls; the thermostat in the brain reacts to it. The change itself is no disease, but the complaints can be treated. Typical: hot flushes, sweating at night, poor sleep, changing mood, dry vagina, mostly between 45 and 55. Treatment: hormones as gel, patch or tablet after weighing benefit and risk, medicines without hormones against hot flushes, behavioural therapy, exercise. Danger signs: any bleeding after the last period should be examined.",
+   "images": [],
+   "synonyms": [
+    "Hot flushes"
+   ],
+   "refs": [
+    [
+     "Human Reproductive System",
+     "oestradiol",
+     "Oestradiol"
+    ],
+    [
+     "Human Reproductive System",
+     "ovary",
+     "Ovary"
+    ],
+    [
+     "Human Nervous System",
+     "hypothalamus",
+     "Hypothalamus"
+    ]
+   ]
+  },
+  {
+   "id": "erectile_dysfunction",
+   "name": "Erectile dysfunction",
+   "parent": "reproduction",
+   "etymology": "Latin erigere 'to raise'",
+   "function": "Vessels of the penis no longer widen enough, mostly through hardened arteries, diabetes or medicines; stress and worry add to it. Typical: an erection is not firm enough or does not last, for more than six months. Treatment: exercise, no smoking, checking heart and blood sugar, tablets that support nitric oxide (never together with nitrates), therapy. Danger signs: it can announce a heart disease years ahead.",
+   "images": [],
+   "refs": [
+    [
+     "Human Reproductive System",
+     "corpus_cavernosum_penis",
+     "Corpus cavernosum of the penis"
+    ],
+    [
+     "Human Reproductive System",
+     "nitric_oxide_erection",
+     "Nitric oxide in the erectile tissue"
+    ]
+   ]
+  },
+  {
+   "id": "gonorrhoea",
+   "name": "Gonorrhoea",
+   "parent": "reproduction",
+   "etymology": "Greek gone 'seed' + rhoia 'flow'",
+   "function": "Bacteria passed on during sex cling to the mucous membrane of urethra, cervix, throat or rectum. Typical: in men yellow discharge and burning on passing urine within days; in women and in the throat often nothing. Treatment: an antibiotic as injection, because many tablets no longer work; testing and treating partners; condoms protect. Danger signs: fever with painful joints or strong pain in the lower belly.",
+   "images": [],
+   "synonyms": [
+    "Gonorrhea",
+    "Clap"
+   ],
+   "refs": [
+    [
+     "Human Urinary System",
+     "urethra",
+     "Urethra"
+    ],
+    [
+     "Human Reproductive System",
+     "cervix",
+     "Cervix of the uterus"
+    ]
+   ]
+  },
+  {
+   "id": "bacterial_vaginosis",
+   "name": "Bacterial vaginosis",
+   "parent": "reproduction",
+   "etymology": "Latin vagina 'sheath'",
+   "function": "The protecting lactobacilli become few, the acid is lost and other bacteria take over. Typical: thin grey discharge that smells of fish, hardly any itching; often nothing. Treatment: antibiotic as cream or tablet; no vaginal douches; it often comes back. Danger signs: fever or pain in the lower belly, or complaints in pregnancy.",
+   "images": [],
+   "refs": [
+    [
+     "Human Reproductive System",
+     "lactobacilli",
+     "Lactobacilli"
+    ],
+    [
+     "Human Reproductive System",
+     "vagina",
+     "Vagina"
+    ]
+   ]
+  },
+  {
+   "id": "pelvic_inflammatory_disease",
+   "name": "Pelvic inflammatory disease",
+   "parent": "reproduction",
+   "etymology": "Latin pelvis 'basin'",
+   "function": "Bacteria, often chlamydia or gonococci, climb from the cervix into uterus and uterine tubes; scars can close the tubes. Typical: pain in the lower belly, discharge, pain during sex, sometimes fever. Treatment: several antibiotics at once without waiting for all results, treating partners. Danger signs: high fever, vomiting, possible pregnancy: hospital.",
+   "images": [],
+   "synonyms": [
+    "PID"
+   ],
+   "refs": [
+    [
+     "Human Reproductive System",
+     "uterine_tube",
+     "Uterine tube"
+    ],
+    [
+     "Human Reproductive System",
+     "ovary",
+     "Ovary"
+    ]
+   ]
+  },
+  {
+   "id": "ovarian_cancer",
+   "name": "Ovarian cancer",
+   "parent": "reproduction",
+   "etymology": "Latin ovum 'egg'",
+   "function": "Cancer cells arise in the end of the uterine tube or on the ovary and spread early inside the belly; faulty BRCA genes raise the risk. Typical: vague for long: bloating, feeling full quickly, bigger waist, frequent urge to pass urine. Treatment: large operation, chemotherapy, medicines that block the repair of cancer cells. Danger signs: such complaints almost daily for weeks after the age of 50.",
+   "images": [],
+   "refs": [
+    [
+     "Human Reproductive System",
+     "ovary",
+     "Ovary"
+    ],
+    [
+     "Human Reproductive System",
+     "fimbriae",
+     "Fimbriae of the uterine tube"
+    ],
+    [
+     "Cell Biology",
+     "cancer_cell",
+     "Cancer cell"
+    ]
+   ]
+  },
+  {
+   "id": "endometrial_cancer",
+   "name": "Endometrial cancer",
+   "parent": "reproduction",
+   "etymology": "Greek endon 'within' + metra 'womb'",
+   "function": "Oestrogen without its opponent progesterone drives the lining of the uterus for years, often with overweight, because fat tissue makes oestrogen. Typical: bleeding after the menopause, therefore usually found early. Treatment: removing uterus and ovaries, sometimes radiation or medicines; most women are cured. Danger signs: any bleeding after the menopause should be examined soon.",
+   "images": [],
+   "synonyms": [
+    "Cancer of the uterus"
+   ],
+   "refs": [
+    [
+     "Human Reproductive System",
+     "endometrium",
+     "Endometrium"
+    ],
+    [
+     "Human Reproductive System",
+     "oestradiol",
+     "Oestradiol"
+    ],
+    [
+     "Cell Biology",
+     "cancer_cell",
+     "Cancer cell"
     ]
    ]
   }
@@ -5097,6 +6584,465 @@
    "name": "Poisons long nerves",
    "etymology": "",
    "function": "Alcohol and lack of vitamins damage the long nerves to the feet.",
+   "images": []
+  },
+  {
+   "id": "e113",
+   "from": "hypertension",
+   "to": "aortic_dissection",
+   "name": "Strains the wall",
+   "etymology": "",
+   "function": "High pressure tears the inner layer of a weakened aorta.",
+   "images": []
+  },
+  {
+   "id": "e114",
+   "from": "varicose_veins",
+   "to": "venous_insufficiency",
+   "name": "Leaky valves",
+   "etymology": "",
+   "function": "Blood that sinks back keeps the pressure in the leg veins high.",
+   "images": []
+  },
+  {
+   "id": "e115",
+   "from": "deep_vein_thrombosis",
+   "to": "venous_insufficiency",
+   "name": "Destroyed valves",
+   "etymology": "",
+   "function": "After a clot the valves of the deep veins often no longer close.",
+   "images": []
+  },
+  {
+   "id": "e116",
+   "from": "venous_insufficiency",
+   "to": "erysipelas",
+   "name": "Open wound",
+   "etymology": "",
+   "function": "Bacteria enter through the damaged skin of the lower leg.",
+   "images": []
+  },
+  {
+   "id": "e117",
+   "from": "atherosclerosis",
+   "to": "tia",
+   "name": "Small clots",
+   "etymology": "",
+   "function": "Pieces from a plaque in the neck artery block a brain artery for a short time.",
+   "images": []
+  },
+  {
+   "id": "e118",
+   "from": "atrial_fibrillation",
+   "to": "tia",
+   "name": "Clot from the atrium",
+   "etymology": "",
+   "function": "A small clot from the left atrium reaches the brain and dissolves again.",
+   "images": []
+  },
+  {
+   "id": "e119",
+   "from": "tia",
+   "to": "stroke",
+   "name": "Warning before the stroke",
+   "etymology": "",
+   "function": "The source of the clot is still there; the next one may stay.",
+   "images": []
+  },
+  {
+   "id": "e120",
+   "from": "hypertension",
+   "to": "vascular_dementia",
+   "name": "Hardens small vessels",
+   "etymology": "",
+   "function": "The small arteries deep in the brain grow narrow and nerve pathways fail.",
+   "images": []
+  },
+  {
+   "id": "e121",
+   "from": "stroke",
+   "to": "vascular_dementia",
+   "name": "Lost brain tissue",
+   "etymology": "",
+   "function": "Several strokes add up until thinking suffers.",
+   "images": []
+  },
+  {
+   "id": "e122",
+   "from": "cystitis",
+   "to": "delirium",
+   "name": "Infection upsets the brain",
+   "etymology": "",
+   "function": "In old people messengers of an infection can cause sudden confusion.",
+   "images": []
+  },
+  {
+   "id": "e123",
+   "from": "dehydration",
+   "to": "delirium",
+   "name": "Lack of water",
+   "etymology": "",
+   "function": "Too little fluid and shifted salts disturb the nerve cells.",
+   "images": []
+  },
+  {
+   "id": "e124",
+   "from": "hip_fracture",
+   "to": "delirium",
+   "name": "Operation and pain",
+   "etymology": "",
+   "function": "Injury, anaesthesia and a strange place overtax a vulnerable brain.",
+   "images": []
+  },
+  {
+   "id": "e125",
+   "from": "alzheimer",
+   "to": "delirium",
+   "name": "Vulnerable brain",
+   "etymology": "",
+   "function": "With dementia even a small infection is enough.",
+   "images": []
+  },
+  {
+   "id": "e126",
+   "from": "hyponatraemia",
+   "to": "epilepsy",
+   "name": "Swollen nerve cells",
+   "etymology": "",
+   "function": "Water moves into the brain cells and seizures can follow.",
+   "images": []
+  },
+  {
+   "id": "e127",
+   "from": "brain_tumour",
+   "to": "epilepsy",
+   "name": "Irritated cortex",
+   "etymology": "",
+   "function": "The tumour excites the cortex around it.",
+   "images": []
+  },
+  {
+   "id": "e128",
+   "from": "osteoporosis",
+   "to": "hip_fracture",
+   "name": "Brittle neck of the femur",
+   "etymology": "",
+   "function": "A simple fall is enough to break the thin bone.",
+   "images": []
+  },
+  {
+   "id": "e129",
+   "from": "anorexia_nervosa",
+   "to": "osteoporosis",
+   "name": "Hormones and calcium are missing",
+   "etymology": "",
+   "function": "Without oestrogen and food bone is broken down early.",
+   "images": []
+  },
+  {
+   "id": "e130",
+   "from": "hyperparathyroidism",
+   "to": "osteoporosis",
+   "name": "Hormone takes calcium",
+   "etymology": "",
+   "function": "Parathyroid hormone keeps drawing calcium out of the bone.",
+   "images": []
+  },
+  {
+   "id": "e131",
+   "from": "hyperparathyroidism",
+   "to": "kidney_stones",
+   "name": "Much calcium in the urine",
+   "etymology": "",
+   "function": "The surplus calcium forms crystals in the urine.",
+   "images": []
+  },
+  {
+   "id": "e132",
+   "from": "multiple_myeloma",
+   "to": "fracture",
+   "name": "Dissolved bone",
+   "etymology": "",
+   "function": "Holes in the vertebrae let them collapse.",
+   "images": []
+  },
+  {
+   "id": "e133",
+   "from": "multiple_myeloma",
+   "to": "chronic_kidney_disease",
+   "name": "Protein clogs tubules",
+   "etymology": "",
+   "function": "Parts of the useless antibody block the kidney tubules.",
+   "images": []
+  },
+  {
+   "id": "e134",
+   "from": "iron_deficiency",
+   "to": "restless_legs",
+   "name": "Too little iron in the brain",
+   "etymology": "",
+   "function": "The dopamine system needs iron.",
+   "images": []
+  },
+  {
+   "id": "e135",
+   "from": "covid",
+   "to": "long_covid",
+   "name": "Complaints stay",
+   "etymology": "",
+   "function": "In some people exhaustion and other complaints last for months.",
+   "images": []
+  },
+  {
+   "id": "e136",
+   "from": "glandular_fever",
+   "to": "long_covid",
+   "name": "Exhaustion after the virus",
+   "etymology": "",
+   "function": "The Epstein-Barr virus too can set off ME/CFS.",
+   "images": []
+  },
+  {
+   "id": "e137",
+   "from": "bronchiolitis",
+   "to": "pneumonia",
+   "name": "Infection moves on",
+   "etymology": "",
+   "function": "The inflammation can spread into the alveoli.",
+   "images": []
+  },
+  {
+   "id": "e138",
+   "from": "eczema",
+   "to": "food_allergy",
+   "name": "Allergy through the skin",
+   "etymology": "",
+   "function": "Food proteins reach the defence through the leaky skin.",
+   "images": []
+  },
+  {
+   "id": "e139",
+   "from": "eczema",
+   "to": "impetigo",
+   "name": "Entry for bacteria",
+   "etymology": "",
+   "function": "Scratched skin gives bacteria a way in.",
+   "images": []
+  },
+  {
+   "id": "e140",
+   "from": "food_allergy",
+   "to": "anaphylaxis",
+   "name": "Reaction of the whole body",
+   "etymology": "",
+   "function": "The mast cells of the whole body react, not only those in the mouth.",
+   "images": []
+  },
+  {
+   "id": "e141",
+   "from": "constipation",
+   "to": "anal_fissure",
+   "name": "Hard stool",
+   "etymology": "",
+   "function": "Hard stool tears the lining.",
+   "images": []
+  },
+  {
+   "id": "e142",
+   "from": "reflux",
+   "to": "oesophageal_cancer",
+   "name": "Acid changes the lining",
+   "etymology": "",
+   "function": "After many years the changed lining can turn into cancer.",
+   "images": []
+  },
+  {
+   "id": "e143",
+   "from": "tobacco",
+   "to": "oesophageal_cancer",
+   "name": "Poisons in smoke",
+   "etymology": "",
+   "function": "Smoke and alcohol together multiply the risk.",
+   "images": []
+  },
+  {
+   "id": "e144",
+   "from": "cirrhosis",
+   "to": "liver_cancer",
+   "name": "Constant division",
+   "etymology": "",
+   "function": "Cells that must divide again and again collect faults.",
+   "images": []
+  },
+  {
+   "id": "e145",
+   "from": "hepatitis",
+   "to": "liver_cancer",
+   "name": "Lasting infection",
+   "etymology": "",
+   "function": "Hepatitis B and C keep the inflammation going for decades.",
+   "images": []
+  },
+  {
+   "id": "e146",
+   "from": "tobacco",
+   "to": "kidney_cancer",
+   "name": "Filtered poisons",
+   "etymology": "",
+   "function": "The kidneys filter the poisons of the smoke.",
+   "images": []
+  },
+  {
+   "id": "e147",
+   "from": "nephrotic_syndrome",
+   "to": "deep_vein_thrombosis",
+   "name": "Thicker blood",
+   "etymology": "",
+   "function": "Proteins that prevent clots are lost with the urine.",
+   "images": []
+  },
+  {
+   "id": "e148",
+   "from": "diabetes_2",
+   "to": "erectile_dysfunction",
+   "name": "Damaged vessels and nerves",
+   "etymology": "",
+   "function": "Sugar harms the lining of the vessels and the nerves of the penis.",
+   "images": []
+  },
+  {
+   "id": "e149",
+   "from": "atherosclerosis",
+   "to": "erectile_dysfunction",
+   "name": "Narrow arteries",
+   "etymology": "",
+   "function": "The thin arteries of the penis become narrow earlier than those of the heart.",
+   "images": []
+  },
+  {
+   "id": "e150",
+   "from": "diabetes_2",
+   "to": "frozen_shoulder",
+   "name": "Stiff capsule",
+   "etymology": "",
+   "function": "High sugar makes connective tissue stiff.",
+   "images": []
+  },
+  {
+   "id": "e151",
+   "from": "diabetes_2",
+   "to": "osteomyelitis",
+   "name": "Wound on the foot",
+   "etymology": "",
+   "function": "Bacteria reach the bone through an unnoticed sore.",
+   "images": []
+  },
+  {
+   "id": "e152",
+   "from": "athletes_foot",
+   "to": "nail_fungus",
+   "name": "Fungus moves on",
+   "etymology": "",
+   "function": "The fungus grows from the skin into the nail.",
+   "images": []
+  },
+  {
+   "id": "e153",
+   "from": "hearing_loss",
+   "to": "tinnitus",
+   "name": "Brain turns up the volume",
+   "etymology": "",
+   "function": "The missing sound is replaced by the brain's own activity.",
+   "images": []
+  },
+  {
+   "id": "e154",
+   "from": "sudden_hearing_loss",
+   "to": "tinnitus",
+   "name": "Ringing remains",
+   "etymology": "",
+   "function": "The ringing may stay after the hearing has come back.",
+   "images": []
+  },
+  {
+   "id": "e155",
+   "from": "hyperopia",
+   "to": "amblyopia",
+   "name": "Blurred picture",
+   "etymology": "",
+   "function": "A strongly far-sighted eye sends a blurred picture that the brain switches off.",
+   "images": []
+  },
+  {
+   "id": "e156",
+   "from": "chlamydia",
+   "to": "pelvic_inflammatory_disease",
+   "name": "Bacteria climb",
+   "etymology": "",
+   "function": "They move from the cervix into the uterine tubes.",
+   "images": []
+  },
+  {
+   "id": "e157",
+   "from": "gonorrhoea",
+   "to": "pelvic_inflammatory_disease",
+   "name": "Germs climb",
+   "etymology": "",
+   "function": "Untreated, they reach the uterine tubes.",
+   "images": []
+  },
+  {
+   "id": "e158",
+   "from": "pelvic_inflammatory_disease",
+   "to": "ectopic_pregnancy",
+   "name": "Scarred tube",
+   "etymology": "",
+   "function": "The egg cell gets stuck in the narrowed tube.",
+   "images": []
+  },
+  {
+   "id": "e159",
+   "from": "obesity",
+   "to": "endometrial_cancer",
+   "name": "Oestrogen from fat",
+   "etymology": "",
+   "function": "Fat tissue makes oestrogen that drives the lining.",
+   "images": []
+  },
+  {
+   "id": "e160",
+   "from": "endometrial_cancer",
+   "to": "iron_deficiency",
+   "name": "Bleeding",
+   "etymology": "",
+   "function": "Lasting bleeding uses up the iron stores.",
+   "images": []
+  },
+  {
+   "id": "e161",
+   "from": "heat_stroke",
+   "to": "acute_kidney_injury",
+   "name": "Heat and lack of water",
+   "etymology": "",
+   "function": "Little fluid and muscle waste harm the kidneys.",
+   "images": []
+  },
+  {
+   "id": "e162",
+   "from": "menopause_symptoms",
+   "to": "insomnia",
+   "name": "Sweating at night",
+   "etymology": "",
+   "function": "Hot flushes wake again and again.",
+   "images": []
+  },
+  {
+   "id": "e163",
+   "from": "ptsd",
+   "to": "depression",
+   "name": "Lasting strain",
+   "etymology": "",
+   "function": "The constant alarm wears people out.",
    "images": []
   }
  ]
