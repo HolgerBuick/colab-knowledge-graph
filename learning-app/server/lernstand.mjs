@@ -80,7 +80,10 @@ export function lernstand({ dir, maxBytes = 4e6, maxTotal = 2e9, newPerHour = 20
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const saves = lernstand({ dir: process.env.DIR ?? 'lernstand-data' });
+  /* behind a web server (PROXY=1) that one names the visitor, last in the list */
+  const ipOf = req => (process.env.PROXY && String(req.headers['x-forwarded-for'] ?? '').split(',').pop().trim()) || req.socket.remoteAddress;
+  for (const g of ['SIGTERM', 'SIGINT']) process.on(g, () => process.exit(0));   /* files are written in one go, nothing is half done */
   const s = createServer(async (req, res) => {
-    try { if (!(await saves(req, res))) { res.writeHead(404); res.end(); } } catch (e) { console.error(e.message); if (!res.headersSent) res.writeHead(500); res.end(); }
-  }).listen(Number(process.env.PORT ?? 3100), '127.0.0.1', () => console.log('port ' + s.address().port));
+    try { if (!(await saves(req, res, ipOf(req)))) { res.writeHead(404); res.end(); } } catch (e) { console.error(e.message); if (!res.headersSent) res.writeHead(500); res.end(); }
+  }).listen(Number(process.env.PORT ?? 3100), process.env.HOST ?? '127.0.0.1', () => console.log('port ' + s.address().port));
 }
