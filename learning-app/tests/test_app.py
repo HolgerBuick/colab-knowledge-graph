@@ -74,7 +74,7 @@ with sync_playwright() as pw:
     pg.click('#bMenu'); pg.click('[data-m=prog]'); pg.click('[data-act=preset]')
     check('reset asks in-page',pg.is_visible('#dAsk'))
     pg.click('#askYes')
-    check('reset clears',kv(pg,'prog').get('Brain – Example') is None)
+    check('reset clears',not (kv(pg,'prog').get('Brain – Example') or {}).get('cards') and not (kv(pg,'prog').get('Brain – Example') or {}).get('quiz'))
     # delete a node through the in-page dialog (cancel first, then confirm)
     pg.click('[data-tab=o]'); pg.click('#tree [data-go=lgn]')
     pg.click('.dsec.ed>summary'); pg.click('[data-act=edit-n]'); pg.click('[data-act=del-n]')

@@ -130,7 +130,7 @@ with sync_playwright() as pw:
     ev(pg,"document.querySelectorAll('dialog[open]').forEach(d=>d.close())"); pg.wait_for_timeout(500)
     # ---- full backup: download, then restore on a fresh device
     ev(pg,"hist[dayKeyAgo(3)]=11;kvSet('hist',hist);P().speed=7;saveProg()"); ev(pg,"kvGet('last')")
-    with pg.expect_download() as dl: pg.click('#bMenu'); pg.click('[data-m=backup]')
+    with pg.expect_download() as dl: pg.click('#bMenu'); pg.click('[data-m=save]'); pg.click('#dSave [data-m=backup]')
     bf=tmp/'backup.json'; dl.value.save_as(str(bf)); j=json.loads(bf.read_text())
     check('backup file: type, every dataset, progress, history, settings',j['type']=='wg-backup' and [d['title'] for d in j['datasets']]==[TITLE] and TITLE in j['progress'] and j['history'].get(ev(pg,"dayKeyAgo(3)"))==11 and 'srs' in j['settings'])
     check('backup file name has the date',dl.value.suggested_filename.startswith('study-backup-20') and dl.value.suggested_filename.endswith('.json'),dl.value.suggested_filename)

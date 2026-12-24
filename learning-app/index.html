@@ -210,7 +210,7 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
   <div class="mh">App</div><div class="mg">
     <button data-m="lang" lang="de">🇩🇪 App auf Deutsch</button><button data-m="upd">🔄 Check for updates</button>
     <button data-m="fz" id="mFz">🔠 Text size: Normal</button><button data-m="theme" id="mTheme">🌓 Theme: Auto</button>
-    <button data-m="backup">💾 Back up everything</button><button data-m="shareapp">🔗 Share this app</button>
+    <button data-m="save">💾 Save progress</button><button data-m="shareapp">🔗 Share this app</button>
     <button data-m="inst" id="mInst" class="full" style="display:none">📲 Install app</button></div>
   <div class="row"><button data-mp="2" style="flex:1">🛠 More: edit, files, images</button><button data-close>Close</button></div></div>
 <div class="menu" data-page="2" hidden><h3>More</h3>
@@ -298,6 +298,12 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
   <p id="p_info" class="sec note" aria-live="polite"></p>
   <div class="row"><button class="p" id="p_ok">Save</button><button class="d" id="p_end">End the plan</button><button data-close>Close</button></div></dialog>
 
+<dialog id="dSave"><h3>💾 Save progress</h3>
+  <div class="box" id="cl_box" hidden><b>☁ Online</b><div id="cl_in"></div><p id="cl_msg" class="hint" aria-live="polite" style="margin:8px 0 0"></p></div>
+  <div class="box"><b>📄 As a file</b><p class="hint" style="margin:6px 0">Everything in one file: datasets, progress and settings.</p>
+  <div class="row"><button data-m="backup">💾 Back up everything</button><button data-m="data">📂 Restore from a file</button></div></div>
+  <div class="row"><button data-close>Close</button></div></dialog>
+
 <dialog id="dShareApp"><h3>Share this app</h3>
   <p class="hint" style="margin-top:0">Send this link. It opens the app in the browser; on Android tap ⋮ → “Install app” (or “Add to Home screen”) to keep it like an app. The app starts empty: datasets come from 🌐 Dataset catalog. Your own datasets and progress are not sent (for that use 💾 Back up everything).</p>
   <input id="saUrl" readonly aria-label="Link to the app" style="width:100%">
@@ -350,6 +356,7 @@ const sayBtn=t=>canSay?`<button class="say" data-say="${esc(t)}" aria-label="Pro
 const hrow=(t,attr='')=>`<div class="hrow"><h2${attr}>${esc(t)}</h2>${sayBtn(t)}</div>`;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
+let cloud=null;   /* online saving: {code,ver,base,own,at,skip} */
 let caseList=[],caseSha='',caseProg={},caseIdx=null;   /* cases: stories across datasets */
 let data,N={},E={},kids={},collapsed=new Set(),selId=null,selE=null,curTitle='',lib={},ed=null,curQ=null,score={right:0,total:0},loadNotes=[];
 
@@ -425,11 +432,13 @@ async function initStore(){
   for(const [k,v] of Object.entries(all.caseProg||{})){const x=caseClean(v);if(x)caseProg[k]=x}
   for(const [k,v] of Object.entries(all.roots||{})){const x=rootClean(v);if(x)rootProg[k]=x}
   prog=all.prog||{};last=all.last||'';lastExport=all.lastExport||0;
+  cloud=all.cloud&&all.cloud.code?all.cloud:null;
   srs=sanitizeSrs(all.srs);hist=(all.hist&&typeof all.hist==='object')?all.hist:{};
   firstUse=all.firstUse||Date.now();if(!all.firstUse)await kvSet('firstUse',firstUse);
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 }
 function backupReminder(){
+  if(cloud&&Date.now()-cloud.at<14*864e5)return;   /* saved online */
   if(!Object.keys(lib).length)return;
   if(Date.now()-(lastExport||firstUse||Date.now())>14*864e5){tipShown=true;warn('Backup tip: you have not saved a backup for more than 14 days. One file keeps all datasets, your progress and settings.','tip',{label:'💾 Back up now',fn:()=>backupAll()})}
 }
@@ -545,7 +554,7 @@ function renderTree(){
     $('#tcount').textContent=hit.length+' of '+data.nodes.length+' structures shown';
   }else $('#tcount').textContent='';
   $('#bStar').classList.toggle('on',!!treeVis);
-  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Welcome 👋</h2><p>Learn anatomy and physiology with flashcards, quizzes and maps.</p><p class="hint" id="welInfo">'+welInfo()+'</p><div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600">⬇ Get all datasets</button><button data-wcat>🌐 Choose from the catalog</button><button data-wel>📂 Import file(s)</button></div><div id="welMsg" aria-live="polite"></div></div>':data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">No structures yet. Use ☰ → More → ＋ Structure.</p>';
+  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Welcome 👋</h2><p>Learn anatomy and physiology with flashcards, quizzes and maps.</p><p class="hint" id="welInfo">'+welInfo()+'</p><div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600">⬇ Get all datasets</button><button data-wcat>🌐 Choose from the catalog</button><button data-wel>📂 Import file(s)</button></div><p id="welCloud" hidden><span class="lk" data-m="save" tabindex="0" role="button">☁ I have a code from another device</span></p><div id="welMsg" aria-live="polite"></div></div>':data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">No structures yet. Use ☰ → More → ＋ Structure.</p>';
   t.scrollTop=st;
 }
 function clearDetail(){
@@ -1243,7 +1252,7 @@ $('#ist_clean').onclick=async()=>{
 
 /* ---------- Progress & flashcards ---------- */
 let prog={};
-const saveProg=()=>kvSet('prog',prog);
+const saveProg=()=>{cloudSoon();return kvSet('prog',prog)};
 const P=()=>{const o=(prog[curTitle]??={});o.cards??={};o.quiz??={right:0,total:0};return o};
 /* ---- Spaced repetition (the scheme used by Anki): new cards go through learning steps, then review intervals grow by an
    ease factor; a forgotten card lapses into relearning. Ratings: 1 Again, 2 Hard, 3 Good, 4 Easy. ---- */
@@ -1574,7 +1583,7 @@ function showProgress(){
     `<div class="sec"><b>Last 28 days</b><div class="cal">${Array.from({length:28},(_,i)=>{const k=dayKeyAgo(27-i),n=hist[k]|0,l=!n?'':n>=srs.goal?' l3':n>=srs.goal/2?' l2':' l1';return `<i class="${l.trim()}" title="${k}: ${n} answers"></i>`}).join('')}</div><span class="hint">${streakDays()} day streak · darker = more answers (goal ${srs.goal} per day)</span></div>`+
     `<div class="sec"><b>Quiz</b>${qz.total?`${qz.right} of ${qz.total} answers correct (${Math.round(qz.right/qz.total*100)}%)`:'<span class="hint">No quiz answers yet.</span>'}</div>`+
     `<div class="row"><button class="p" data-act="cstart">🃏 Study flashcards</button><button data-m="srs">⚙ Study settings</button><button class="d" data-act="preset">Reset progress</button></div>`+
-    `<div class="sec"><b>Backup</b><span class="hint">Progress lives on this device only. A backup keeps it safe and moves it to another device.</span><div class="row"><button class="p" data-m="backup">💾 Back up everything</button><button data-act="pexp">⬇ Export progress</button><button data-act="pcopy">📋 Copy</button><button data-act="pimp">⬆ Import</button></div></div>`;
+    `<div class="sec"><b>Backup</b><span class="hint">A backup keeps your progress safe and moves it to another device.</span><div class="row"><button class="p" data-m="save">💾 Save progress</button><button data-act="pexp">⬇ Export progress</button><button data-act="pcopy">📋 Copy</button><button data-act="pimp">⬆ Import</button></div></div>`;
   goTab('t');$('#pDetail').scrollTop=0;
   lastDetail={k:'p'};pushView(lastDetail);
 }
@@ -2043,7 +2052,7 @@ const ACT={
     saveStudy(s);renderTree();toast(n?n+' structure'+(n>1?'s':'')+' added to your study list.':'They are all in your study list already.');showProgress();
   },
   pexp:exportProgress,pcopy:copyProgress,pimp:()=>{$('#perr').textContent='';$('#dProg').showModal()},
-  preset:async()=>{if(await ask('Reset all flashcard and quiz progress for "'+dsN(curTitle)+'"? Your study list stays.','Reset')){const st=(prog[curTitle]||{}).study;delete prog[curTitle];if(st)prog[curTitle]={study:st};saveProg();showProgress()}}
+  preset:async()=>{if(await ask('Reset all flashcard and quiz progress for "'+dsN(curTitle)+'"? Your study list stays.','Reset')){const st=(prog[curTitle]||{}).study;prog[curTitle]={...(st?{study:st}:{}),reset:Date.now()};saveProg();showProgress()}}
 };
 
 /* ---------- Search ---------- */
@@ -2241,6 +2250,190 @@ async function shareBackup(){
   try{await navigator.share({files:[new File([backupText()],backupName(),{type:'application/json'})],title:'Study app backup'});markExport()}
   catch(e){if(!e||e.name!=='AbortError')toast('Sharing did not work here. Use “Back up everything” instead.')}
 }
+/* ---------- Saving online ----------
+   A personal code instead of an account. From the code the device derives a file name and a key; only encrypted data leave it.
+   Every sync fetches the online copy, merges it into this device and stores the result, so two devices never overwrite each other.
+   Server side: learning-app/server/lernstand.mjs */
+let CLOUD_URL='https://insel.tsoo.de/api/lernstand';
+const CL_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   /* 32 signs, none that look alike */
+const clNew=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>CL_ABC[b&31]).join('');
+const clShow=c=>c.match(/.{4}/g).join('-');
+const clRead=t=>{const c=String(t).toUpperCase().replace(/[\s-]/g,'');return c.length===16&&[...c].every(x=>CL_ABC.includes(x))?c:''};
+const clSha=async t=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)));
+const clId=async c=>[...await clSha('lernapp-id:'+c)].map(b=>b.toString(16).padStart(2,'0')).join('');
+const clKey=async c=>crypto.subtle.importKey('raw',await clSha('lernapp-key:'+c),'AES-GCM',false,['encrypt','decrypt']);
+const clPipe=async(b,s)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
+async function clPack(c,txt){
+  let b=new TextEncoder().encode(txt),z=0;
+  if(window.CompressionStream){b=await clPipe(b,new CompressionStream('gzip'));z=1}
+  const iv=crypto.getRandomValues(new Uint8Array(12)),x=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await clKey(c),b)),out=new Uint8Array(13+x.length);
+  out[0]=z;out.set(iv,1);out.set(x,13);return out;
+}
+async function clOpen(c,u){
+  let b=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(1,13)},await clKey(c),u.slice(13)));
+  if(u[0])b=await clPipe(b,new DecompressionStream('gzip'));
+  return new TextDecoder().decode(b);
+}
+async function clFetch(path,o={}){
+  const a=new AbortController(),t=setTimeout(()=>a.abort(),20000);
+  try{return await fetch(CLOUD_URL+path,{...o,signal:a.signal,credentials:'omit',referrerPolicy:'no-referrer'})}finally{clearTimeout(t)}
+}
+async function cloudUp(){try{return !!(kvMode==='idb'&&window.crypto&&crypto.subtle)&&(await clFetch('')).ok}catch(e){return false}}
+/* the user's own things: changed or added entries, own datasets, study lists, settings. key -> text */
+const CL_N=['id','name','parent','etymology','function','synonyms','note','images'],CL_E=['from','to','name','en','etymology','function','note','images'];
+function ownMap(){
+  const m={},pick=(o,l)=>{const x={};l.forEach(k=>{const v=o[k];if(v&&(!Array.isArray(v)||v.length))x[k]=v});return JSON.stringify(x)};
+  for(const t of Object.keys(lib)){
+    if(isBackup(t))continue;
+    const d=lib[t].data,b=lib[t].src&&lib[t].src.base;
+    if(!b){m['d|'+t]=JSON.stringify(d);continue}
+    const have=new Set(),add=(o,k,fp,l)=>{
+      have.add(k);const mine=b[k]!==fp(o);
+      /* catalog text with an own note or picture: only these travel, the other device may use another language */
+      if(mine||o.note||normImgs(o.images).length)m['x|'+t+'|'+k]=pick(o,mine?l:['note','images']);
+    };
+    d.nodes.forEach(n=>add(n,nkey(n),nfp,CL_N));d.edges.forEach(e=>add(e,ekey(e),efp,CL_E));
+    for(const k of Object.keys(b))if(!have.has(k))m['x|'+t+'|'+k]='null';   /* deleted by the user */
+  }
+  for(const t of Object.keys(prog)){const i=!isBackup(t)&&((prog[t].study||{}).ids||[]);if(i&&i.length)m['s|'+t]=JSON.stringify(i)}
+  m.set=JSON.stringify({srs,learnMode,extraQ});
+  return m;
+}
+const clSplit=k=>{const a=k.split('|');return{kind:a[0],t:a[0]==='x'?a[1]:a.slice(1).join('|'),k:a.slice(2).join('|')}};
+/* both devices changed the same entry: this device's text stays, the other one is kept in the note */
+function clBoth(kind,l,r){
+  if(kind==='s')return JSON.stringify([...new Set([...JSON.parse(l),...JSON.parse(r)])]);
+  if(kind!=='x'||l==='null'||r==='null')return l==='null'?r:l;
+  const a=JSON.parse(l),b=JSON.parse(r),add=[b.note,b.function!==a.function&&b.function,b.name!==a.name&&b.name].filter(x=>x&&!(a.note||'').includes(x));
+  return add.length?JSON.stringify({...a,note:[a.note,...add].filter(Boolean).join('\n')}):l;
+}
+/* three-way merge: base = what both sides last had in common */
+async function clMerge(R){
+  const S=cloud.base||{},L=ownMap(),skip=cloud.skip||{},out={},take={},base={};
+  for(const k of Object.keys(skip))if(L[k]===skip[k])delete L[k];else delete skip[k];
+  for(const k of new Set([...Object.keys(S),...Object.keys(L),...Object.keys(R)])){
+    const{kind,t}=k==='set'?{kind:'set'}:clSplit(k),s=S[k],l=L[k],r=R[k];
+    if(kind==='x'&&!lib[t]){if(r!==undefined)out[k]=r;continue}   /* dataset not on this device: pass on untouched */
+    let v=l;
+    if(l!==r){
+      if(l===s)v=r;
+      else if(r!==s&&r!==undefined)v=l===undefined?r:kind==='set'&&s===undefined?(JSON.stringify(srs)===JSON.stringify(SRS_DEF)&&learnMode==='mix'&&extraQ?r:l):clBoth(kind,l,r);
+    }
+    if(kind==='d'&&v===undefined&&l!==undefined){skip[k]=l;continue}   /* deleted elsewhere: the copy here stays, but is no longer sent */
+    /* the open dataset is not exchanged under a running session or map: next time */
+    if(v!==l&&v===r&&(kind==='x'||kind==='d')&&t===curTitle&&!(curView&&'tones'.includes(curView.k))){if(r!==undefined)out[k]=r;if(s!==undefined)base[k]=s;continue}
+    if(v!==l)take[k]=v;
+    if(v!==undefined){out[k]=v;base[k]=v}
+  }
+  const by={};let n=0;
+  for(const[k,v]of Object.entries(take)){
+    n++;
+    if(k==='set'){const x=JSON.parse(v);srs=sanitizeSrs(x.srs);planC=undefined;await kvSet('srs',srs);if(LMODES.some(m=>m[0]===x.learnMode))learnMode=x.learnMode;extraQ=x.extraQ!==false;try{localStorage.setItem('wg_lmode',learnMode);localStorage.setItem('wg_xq',extraQ?'1':'0')}catch(e){}continue}
+    const c=clSplit(k);
+    if(c.kind==='s'){const p=prog[c.t]??={};if(v)p.study={ids:JSON.parse(v).filter(i=>typeof i==='string')};else delete p.study}
+    else if(c.kind==='d'){const d=JSON.parse(v);validate(d);d.meta.title=c.t;await saveEntry(c.t,{...(lib[c.t]||{}),saved:Date.now(),data:d})}
+    else(by[c.t]??=[]).push([c.k,v]);
+  }
+  for(const[t,l]of Object.entries(by)){
+    const d=clone(lib[t].data),b=lib[t].src.base;
+    for(const[k,v]of l){
+      const node=k[0]==='n',list=node?d.nodes:d.edges,key=node?nkey:ekey,i=list.findIndex(o=>key(o)===k),x=v&&JSON.parse(v);
+      if(x){
+        if(i<0){if(x.name)list.push({...x,id:x.id||uid()});continue}
+        const o=list[i],id=o.id;(x.name?(node?CL_N:CL_E):['note','images']).forEach(f=>{if(f!=='en')delete o[f]});Object.assign(o,x,{id});
+      }
+      else if(i>=0){if(v==='null'||b[k]===undefined)list.splice(i,1);else{list[i].note='';list[i].images=[]}}
+    }
+    validate(d);await saveEntry(t,{...lib[t],saved:Date.now(),data:d});
+  }
+  return{out,base,skip,n};
+}
+/* the same content always gives the same text, whatever order it came about in */
+const clText=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(x=>[x,v[x]])):v);
+let clBusy=null,clT=0,clErr='';
+function cloudSoon(){if(cloud&&!clT)clT=setTimeout(()=>{clT=0;cloudSync()},60000)}
+/* resolves to true when the online copy and this device are level */
+function cloudSync(){
+  if(!cloud||ed)return Promise.resolve(false);
+  return clBusy??=(async()=>{
+    try{
+      clearTimeout(clT);clT=0;
+      const code=cloud.code,id='/'+await clId(code);
+      for(let i=0;i<4;i++){
+        const g=await clFetch(id,{headers:cloud.ver?{'x-version':cloud.ver}:{}});
+        if(!g.ok&&g.status!==404)throw new Error('http '+g.status);
+        const ver=g.status===404?'new':g.headers.get('x-version');let far=null;
+        if(g.status===200)far=JSON.parse(await clOpen(code,new Uint8Array(await g.arrayBuffer())));
+        if(!cloud||cloud.code!==code||ed)return false;
+        const was=JSON.stringify([prog,hist]);if(far)mergeProgress(far,true);
+        /* nothing new online: the last common state is what is there */
+        const m=await clMerge(far?far.own||{}:g.status===404?(cloud.base={},Object.fromEntries(Object.entries(cloud.own||{}).filter(([k])=>k[0]==='x'&&!lib[clSplit(k).t]))):cloud.own||{});
+        const pr={};for(const t of Object.keys(prog))if(!isBackup(t)){const{study,day,...x}=prog[t];if(Object.keys(x).length)pr[t]=x}
+        const txt=clText({type:'wg-cloud',version:1,progress:pr,history:hist,cases:caseProg,roots:rootProg,own:m.out}),sum=fpOf(txt);
+        const done=v=>{cloud={...cloud,ver:v,sum,base:m.base,own:m.out,skip:m.skip,at:Date.now()};clErr=''};
+        const changed=m.n||was!==JSON.stringify([prog,hist]);
+        if(far?clText(far)===txt:g.status===204&&sum===cloud.sum)done(ver);
+        else{
+          const pk=await clPack(code,txt);if(pk.length>4e6)throw new Error('http 413');
+          const p=await clFetch(id,{method:'PUT',headers:{'x-version':ver},body:pk});
+          if(!cloud||cloud.code!==code)return false;
+          if(p.status===409)continue;   /* another device was faster: fetch and merge again */
+          if(!p.ok)throw new Error('http '+p.status);
+          done(p.headers.get('x-version'));
+        }
+        await kvSet('cloud',cloud);
+        if(changed&&atHome())showToday();
+        return true;
+      }
+      throw new Error('busy');
+    }catch(e){clErr=e.message==='http 413'?'big':'net';return false}
+    finally{clBusy=null;clDraw()}
+  })();
+}
+document.addEventListener('visibilitychange',()=>{if(cloud&&(document.visibilityState==='hidden'?clT:Date.now()-cloud.at>12e4))cloudSync()});
+window.addEventListener('online',()=>{if(cloud)cloudSync()});
+function clDraw(){
+  if(!$('#dSave').open)return;
+  if(!cloud){
+    if($('#cl_in').dataset.s==='off')return;$('#cl_in').dataset.s='off';
+    $('#cl_in').innerHTML='<p class="hint" style="margin:6px 0">Saves by itself and continues on another device. No name, no e-mail: you get a personal code. Your data are encrypted on this device, nobody else can read them.</p><div class="row"><button class="p" data-cl="new">☁ Save online</button><button data-cl="code">I have a code</button></div><div id="cl_enter" hidden><label for="cl_code">Your code</label><input id="cl_code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"><div class="row"><button class="p" data-cl="join">Continue here</button></div></div>';
+    return;
+  }
+  $('#cl_in').dataset.s='on';
+  $('#cl_in').innerHTML='<p style="margin:6px 0">'+(clErr==='big'?'⚠ There is too much data to save online. Please use a file.':clErr?'Not possible right now. The app tries again by itself.':cloud.at?'✓ Saved online: '+new Date(cloud.at).toLocaleString(LANG==='de'?'de-DE':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Saving…')+'</p><p class="hint" style="margin:6px 0">Your code. Write it down: without it nobody can get your data back.</p><p style="font:600 1.15em ui-monospace,monospace;margin:6px 0;user-select:all">'+clShow(cloud.code)+'</p><div class="row"><button data-cl="copy">📋 Copy code</button><button data-cl="now">🔄 Save now</button></div><details class="adv"><summary>Stop saving online</summary><div class="row"><button data-cl="off">Only on this device</button><button class="d" data-cl="del">Delete online copy</button></div></details>';
+}
+async function openSave(){
+  $('#cl_msg').textContent='';$('#cl_box').hidden=!cloud;$('#dSave').showModal();clDraw();
+  if(!cloud&&await cloudUp())$('#cl_box').hidden=false;
+}
+async function clStart(code){cloud={code,ver:'',base:{},at:0};clErr='';clDraw();const ok=await cloudSync();if(!ok&&!clErr)clErr='net';return ok}
+const clSay=t=>{$('#cl_msg').textContent=t};   /* a toast would lie behind the dialog */
+const CL_ACT={
+  code:()=>{$('#cl_enter').hidden=false;$('#cl_code').focus()},
+  copy:async()=>{try{await navigator.clipboard.writeText(clShow(cloud.code));clSay('Code copied.')}catch(e){clSay('Copy was blocked. Please write the code down.')}},
+  now:async b=>{b.disabled=true;clSay(await cloudSync()?'Saved online.':'Not possible right now.')},
+  new:async b=>{b.disabled=true;if(await clStart(clNew()))clSay('');else{cloud=null;b.disabled=false;$('#cl_in').dataset.s='';clDraw();clSay('That did not work. Are you online? Please try again.')}},
+  join:async b=>{
+    const c=clRead($('#cl_code').value),say=clSay;
+    if(!c)return say('A code has 16 letters and digits (never O, I, 0 or 1). Please check it.');
+    b.disabled=true;say('Loading…');
+    try{
+      const g=await clFetch('/'+await clId(c));
+      if(g.status===404){b.disabled=false;return say('This code is not known. Please check it.')}
+      if(!g.ok)throw 0;
+      if(!Object.keys(lib).length)await getAll();   /* empty app: fetch the datasets first */
+      if(!(await clStart(c)))throw 0;
+      say('Your progress is here.');if(curTitle)showToday();
+    }catch(e){cloud=null;b.disabled=false;say('That did not work. Are you online? Please try again.')}
+  },
+  off:()=>{cloud=null;kvDel('cloud');clearTimeout(clT);clT=0;clDraw();clSay('Online saving is off here. Your progress stays on this device.')},
+  del:async()=>{
+    const c=cloud;if(!(await ask('Delete the online copy? Your progress stays on this device. Other devices with this code would create it again.','Delete'))||cloud!==c)return;
+    if(clBusy)await clBusy;
+    try{const g=await clFetch('/'+await clId(c.code),{method:'DELETE'});if(!g.ok)throw 0;CL_ACT.off()}catch(e){clSay('Not possible right now.')}
+  }
+};
+$('#dSave').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(b)CL_ACT[b.dataset.cl](b);else if(e.target.closest('[data-m]'))$('#dSave').close()});
 /* a backup file: datasets that are already here unchanged are skipped quietly; for a changed one you choose (replace, keep both, skip) */
 async function restoreBackup(j){
   let added=0,same=0,skipped=0;
@@ -2254,11 +2447,14 @@ async function restoreBackup(j){
   return {added,same,skipped,...mergeProgress(j)};
 }
 async function copyProgress(){if(await copyText(progressText(),'Progress copied to the clipboard'))markExport()}
-function mergeProgress(inc){
+function mergeProgress(inc,live){
   let cards=0,quiz=0;
   for(const [title,o] of Object.entries(inc.progress||{})){
     if(!o||typeof o!=='object')continue;
-    const cur=(prog[title]??={});cur.cards??={};cur.quiz??={right:0,total:0};
+    const cur=(prog[title]??={});
+    /* online saving: "Reset progress" on one device counts on the others too */
+    if(live){const a=+cur.reset||0,b=+o.reset||0;if(a>b)continue;if(b>a)Object.assign(cur,{cards:{},quiz:{right:0,total:0},conf:{},tests:[],speed:0,reset:b})}
+    cur.cards??={};cur.quiz??={right:0,total:0};
     for(const [k,c] of Object.entries(o.cards||{})){
       if(!c||!Number.isFinite(c.due)||!(Number.isFinite(c.b)||['learn','relearn','review'].includes(c.st)))continue;
       const old=cur.cards[k];
@@ -3418,7 +3614,7 @@ const MENU={lang:()=>setLang(LANG==='de'?'en':'de'),
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();dlg.prompt.showModal()},
   cards:need(showCards),chk:need(showCheck),prog:need(showProgress),img:need(()=>prefetchImages(true)),
-  imgst:openImgSt,fz:cycleFz,backup:backupAll,share:shareBackup,shareapp:openShareApp,
+  imgst:openImgSt,fz:cycleFz,save:openSave,backup:backupAll,share:shareBackup,shareapp:openShareApp,
   imgclear:async()=>{await imgReady;if(await ask('Delete ALL offline images from '+(IMG.mode==='dir'?'the folder “'+IMG.dir.name+'”':'this device')+'? They are downloaded again when needed.','Delete')){await imgClear();objUrls.clear();imgLast=null;setImgStat();toast('Offline images deleted.')}},
   exp:need(exportJSON),copy:need(copyJSON),link:need(linkFile),unlink:unlinkFile,
   addN:need(()=>editNode({id:uid(),name:'',parent:selId,etymology:'',function:''},true)),
@@ -3622,13 +3818,13 @@ document.addEventListener('close',e=>{
 /* ---------- Start ---------- */
 function showEmpty(){
   data={meta:{title:''},nodes:[],edges:[]};curTitle='';loadNotes=[];collapsed=new Set();ed=null;fh=null;setSv();
-  index();$('#title').textContent='Study app';renderTree();clearDetail();
+  index();$('#title').textContent='Study app';renderTree();clearDetail();if(webVersion())cloudUp().then(ok=>{const e=$('#welCloud');if(e&&ok&&!cloud)e.hidden=false});
 }
 (async()=>{
   await initStore();
   const t=lib[last]?last:Object.keys(lib)[0];
   if(t){load(clone(lib[t].data),true);showToday()}else showEmpty();
-  autoBackup().then(backupReminder);readBack();goBack();lookForDataUpdates().then(goBack);setupSW();setupInstall();
+  autoBackup().then(backupReminder);if(cloud)setTimeout(cloudSync,1500);readBack();goBack();lookForDataUpdates().then(goBack);setupSW();setupInstall();
   if(canShareFiles())$('#mShare').style.display='';
   $('#saShare').onclick=shareApp;$('#saCopy').onclick=()=>copyText(appUrl(),'Link copied: '+appUrl());$('#saUrl').onfocus=e=>e.target.select();
   document.documentElement.dataset.ready='1';

@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     pg.click('[data-mp="2"]'); two=ev(vis); check('second page has the rare things',set(two)>={'addN','addE','prompt','chk','exp','copy','link','img','imgst','imgclear','fresh'} and not set(one)&set(two),two)
     pg.click('[data-mp="1"]'); check('back to the first page',ev(vis)==one); pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
     every=set(ev("Object.keys(MENU)")); ev("showPractice()"); ways=set(ev("[...document.querySelectorAll('.ways [data-m]')].map(x=>x.dataset.m)"))
-    hid=set(ev("[...document.querySelectorAll('#dMenu [data-m]')].map(x=>x.dataset.m)")); check('nothing got lost: every action is in the menu or on the page of ways',every-{'plan'}==hid|ways,every^(hid|ways))
+    hid=set(ev("[...document.querySelectorAll('#dMenu [data-m]')].map(x=>x.dataset.m)")); check('nothing got lost: every action is in the menu or on the page of ways',every-{'plan','backup'}==hid|ways,every^(hid|ways))
     # one line instead of five fields
     for fn,sel in (("showLearn()",'#lscope'),("showCards()",'#cscope'),("quizScope='all';showQuiz()",'#qscope'),("showPractice()",'#pscope')):
         ev(fn); pg.wait_for_timeout(150); check(fn+': choices are folded, one line tells them',not pg.is_visible(sel) and not pg.is_visible('#sb_ds') and 'Skeletal' in pg.inner_text('#sbTx'),pg.inner_text('#sbTx'))
