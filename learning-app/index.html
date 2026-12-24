@@ -2381,7 +2381,7 @@ function mergeUpdate(old,base,neu){
 async function saveEntry(title,entry){
   const prev=lib[title];lib[title]=entry;
   if(!(await kvSet('g:'+title,entry))){lib[title]=prev;throw new Error('Could not save on this device, nothing was changed.')}
-  if(title===curTitle){const home=curView&&curView.k==='t';const v=curView,c=collapsed;load(clone(entry.data),true);if(home)showToday();else if(v&&'one'.includes(v.k)){collapsed=c;renderTree();restoreView(v)}}
+  if(title===curTitle){const home=curView&&curView.k==='t';const v=curView,c=collapsed;load(clone(entry.data),true);if(home)showToday();else if(v&&'onea'.includes(v.k)){collapsed=c;renderTree();restoreView(v)}}
 }
 async function updateDataset(title,neu,sha){
   validate(neu);const cur=lib[title],r=mergeUpdate(clone(cur.data),cur.src&&cur.src.base,neu);
@@ -2597,7 +2597,7 @@ function langBox(){
 async function turnLang(l){
   let i=0,fail=0,wait=0;langSt={n:0,of:l.length};
   if(atHome())showToday();else toast('The datasets are changing to English');
-  const free=e=>e.title!==curTitle||!!(curView&&'tone'.includes(curView.k)&&!ed&&!document.querySelector('dialog[open]'));
+  const free=e=>e.title!==curTitle||!!(curView&&'tonea'.includes(curView.k)&&!ed&&!document.querySelector('dialog[open]'));
   await Promise.all([1,2,3,4,5,6].map(async()=>{
     while(i<l.length){
       const e=l[i++];
