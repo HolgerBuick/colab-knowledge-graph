@@ -38,7 +38,7 @@ with sync_playwright() as pw:
     check('dangling edge to unknown node is kept',d['e']==['e1','e2'],d)
     check('unknown parent is kept',d['p']=='outside_skull',d)
     check('edge without an end is skipped and reported',any('without a start or an end' in t for t in pg.evaluate('dataIssues()')))
-    pg.click('#bMenu'); pg.click('[data-mp="2"]'); pg.click('[data-m=chk]')
+    pg.click('[data-tab=m]'); pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); pg.click('#more [data-m=chk]')
     ct=pg.inner_text('#chkBody')
     check('data check lists the open parent',"outside_skull" in ct and 'not loaded' in ct,ct[:200])
     check('data check lists the open connection','heart_ext' in ct or 'point to structures' in ct,ct[:300])
@@ -54,7 +54,7 @@ with sync_playwright() as pw:
     pg.click('[data-act=save-n]')
     check('saving a node keeps the open parent',pg.evaluate("N.n1.parent")=='outside_skull',pg.evaluate("N.n1.parent"))
     # flashcards must not crash with open references
-    pg.click('[data-tab=o]'); pg.click('#bCards')
+    pg.evaluate('showCards()')
     n=0
     while pg.query_selector('[data-act=cflip]') and n<30:
         pg.click('[data-act=cflip]'); pg.click('[data-crate="3"]'); n+=1
@@ -96,13 +96,13 @@ with sync_playwright() as pw:
 
     # ---- 4. progress export / import round trip and merge rule
     ctx,pg,logs=fresh(b); pg.goto(URL); ready(pg); fixture(pg)
-    pg.click('[data-tab=o]'); pg.click('#bCards'); n=0
+    pg.evaluate('showCards()'); n=0
     while pg.query_selector('[data-act=cflip]') and n<60:
         pg.click('[data-act=cflip]'); pg.click('[data-crate="3"]'); n+=1
     txt=pg.evaluate("progressText()")
     j=json.loads(txt)
     check('progress file has type, version and cards',j['type']=='wg-progress' and j['version']==1 and len(j['progress']['Brain – Example']['cards'])==11)
-    pg.click('#bMenu'); pg.click('[data-m=prog]'); pg.click('[data-act=preset]'); pg.click('#askYes')
+    pg.click('[data-tab=l]'); pg.click('#detail [data-m=prog]'); pg.click('[data-act=preset]'); pg.click('#askYes')
     check('after reset no cards are saved',pg.evaluate("Object.keys((prog['Brain – Example']||{cards:{}}).cards).length")==0)
     pg.click('[data-act=pimp]'); pg.fill('#ppaste',txt); pg.click('#bPImp')
     check('import restores the 11 cards',pg.evaluate("Object.keys(prog['Brain – Example'].cards).length")==11)

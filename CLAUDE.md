@@ -8,7 +8,7 @@ Stand: 2026-12-24.
 
 - **Holger**, kein Programmierer, schreibt Deutsch, arbeitet meist am Handy (Android; iPhone später). Antworte auf Deutsch, kurz und handytauglich, ohne Fachjargon.
 - Du übernimmst Architektur und Programmierung und **schlägst selbst sinnvolle nächste Schritte vor**. Er will echte Ergebnisse, keine Pläne ohne Umsetzung. Er kopiert nichts von Hand: fertige Dateien liefern.
-- **Git:** auf dem Sitzungs-Branch committen und pushen. **Nach `main` darfst du selbst, sobald eine Änderung getestet ist** (Holger hat das am 2026-12-09 dauerhaft erlaubt; nicht mehr jedes Mal fragen, nur Fast-Forward, nie Force-Push). GitHub Pages liest `main`; danach braucht es 1–2 Minuten, dann ☰ → „Check for updates“. Das Repository ist öffentlich. Commit-Trailer so, wie die Sitzung sie vorgibt.
+- **Git:** auf dem Sitzungs-Branch committen und pushen. **Nach `main` darfst du selbst, sobald eine Änderung getestet ist** (Holger hat das am 2026-12-09 dauerhaft erlaubt; nicht mehr jedes Mal fragen, nur Fast-Forward, nie Force-Push). GitHub Pages liest `main`; danach braucht es 1–2 Minuten, dann ⚙ Mehr → „Nach neuer Version sehen“. Das Repository ist öffentlich. Commit-Trailer so, wie die Sitzung sie vorgibt.
 - Prüfe vor jeder Fertigmeldung wirklich (Tests, Browser). Sage offen, was **nicht** geprüft werden konnte.
 - Die App gibt es **englisch und deutsch** (Oberfläche, Datensätze, Fallbeispiele). **Jede Textänderung immer in beiden Sprachen** (Abschnitt 5a). Gespräch und interne Doku sind deutsch.
 
@@ -21,10 +21,10 @@ Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Rep
 
 ## 3. Lern-App: Aufbau (Kurzfassung)
 
-- **Eine einzige Datei `learning-app/index.html`** (Vanilla JS, kein Build, offline). Kein eingebauter Datensatz: JSON in `learning-app/datasets/`, Import über ☰. Was auf dem Handy liegt, gehört dem Nutzer (neue Fassungen aus dem Katalog kommen seit 2026-12-23 auf Holgers Wunsch von selbst, abschaltbar im Katalog; eigene Einträge, Notizen, Bilder und Lernstand bleiben, siehe `mergeUpdate`, `autoUpdate`). Beim ersten Öffnen: „Get all datasets“.
+- **Eine einzige Datei `learning-app/index.html`** (Vanilla JS, kein Build, offline). Kein eingebauter Datensatz: JSON in `learning-app/datasets/`, Import über ⚙ Mehr. Was auf dem Handy liegt, gehört dem Nutzer (neue Fassungen aus dem Katalog kommen seit 2026-12-23 auf Holgers Wunsch von selbst, abschaltbar im Katalog; eigene Einträge, Notizen, Bilder und Lernstand bleiben, siehe `mergeUpdate`, `autoUpdate`). Beim ersten Öffnen: „Get all datasets“.
 - Speicher: IndexedDB (`wg_main`, `wg_images`), Fallback localStorage. PWA mit `sw.js`; **`stamp_sw.py` nach jeder Änderung an index.html/Manifest/Symbolen.**
 - Lernen: Today, einheitliche Lernsitzung, Spaced Repetition (Anki V2), Studienliste, Quiz/Karten/Practice, Karte der Verbindungen und Weg zwischen zwei Strukturen (auch über Datensätze hinweg), „⭐ Essentials“ (das Wichtigste jedes Datensatzes), Themen-Zusammenfassung, Test mit Auswertung, **Fallbeispiele** (🩺 Cases, mehrere Systeme in einer Geschichte), Verwechslungen (🔀 Mix-ups) mit Gegenüberstellung (⚖ Compare), Wortstämme (🏛 Word roots), Vorlesen (🎧 Listen), Bilder-Vorschläge.
-- **Stolperfallen (nicht vergessen):** Tests warten auf `html[data-ready]`; Tests klicken `#bCards`, `#bRand`, `#bSel`, `#bStar` und `[data-m=…]`, seltene Menüpunkte liegen auf der zweiten Menüseite (`[data-mp="2"]`), alle Lernarten auf der Seite „All ways to learn“ (`showPractice()`); die Auswahl über den Karten ist eingeklappt (`#sbTog`, Klasse `cfg` am `html`, Tests setzen sie); `FUZZ` ist in Tests abschaltbar; keine erfundenen Bild-URLs.
+- **Stolperfallen (nicht vergessen):** Tests warten auf `html[data-ready]`; **vier Orte** in der unteren Leiste (`[data-tab=t|l|o|m]`: Heute, Lernen, Nachschlagen, Mehr), jede Seite gehört zu genau einem und hat oben eine Zeile eine Stufe zurück (`upTo`, `upLearn`, `upNode`); neue Funktionen kommen als Kachel auf die Lernen-Seite (`showPractice()`) oder auf `#more`, nie an zwei Stellen; Seltenes ist dort eingeklappt; Tests klicken `#bSel`, `#bStar`, `#bFlt`; die Auswahl über den Karten ist eingeklappt (`#sbTog`, Klasse `cfg` am `html`, Tests setzen sie); `FUZZ` ist in Tests abschaltbar; keine erfundenen Bild-URLs.
 - **Details (Funktionsnamen, Speicherschlüssel, Navigation, Bilderquellen, Tests): `learning-app/ARCHITEKTUR.md` — bei Bedarf gezielt mit `grep` lesen.**
 
 ## 4. Datenmodell und Regeln (wichtig, hier gab es Fehler)
@@ -46,7 +46,7 @@ Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Rep
 - **Oberfläche:** `de.html` wird erzeugt, nie von Hand ändern: Texte in `i18n/de.txt`, dann `build_de.py` (bricht ab, wenn ein Text fehlt), dann `stamp_sw.py`. Nach jeder Änderung an `index.html` nötig.
 - **Datensätze:** `datasets/<name>/de.txt` (gleiche ids, `id | Name | Funktion | Zweitnamen`, Verbindungen in der Reihenfolge von `edges.txt`). Herkunftsangaben übersetzt `etym_de.py` mit `datasets/de_words.txt`; ein neues Wort dort ergänzen. Ergebnis: `datasets/de/*.json`. Der Schlüssel bleibt der englische Titel (`meta.title`), angezeigt wird `meta.label`.
 - **Fallbeispiele:** `datasets/cases/de.txt`, gleiche Reihenfolge wie die englischen.
-- Beide Seiten teilen einen Speicher; beim Umschalten (☰ → „App auf Deutsch“ / „App in English“) bleiben Lernstand, Notizen und eigene Texte. Gleicher deutscher Name, andere Sache: `HOMONYM` in `index.html`. Tests: `test_german.py`, `test_language_switch.py`.
+- Beide Seiten teilen einen Speicher; beim Umschalten (⚙ Mehr → „App auf Deutsch“ / „App in English“) bleiben Lernstand, Notizen und eigene Texte. Gleicher deutscher Name, andere Sache: `HOMONYM` in `index.html`. Tests: `test_german.py`, `test_language_switch.py`.
 
 ## 6. Befehle
 

@@ -51,7 +51,7 @@ with sync_playwright() as pw:
     pg.evaluate("srs.newPerDay=5"); pg.click('[data-tab=t]')
     t=pg.locator('.deck').first.inner_text().lower()
     check('Today limits new cards per day (5 new)','5 new' in t and 'to review' not in t,t[:120])
-    pg.click('[data-tab=l]'); pg.wait_for_selector('#lbox .fc')
+    pg.click('[data-tab=l]'); pg.click('[data-pg=learn]'); pg.wait_for_selector('#lbox .fc')
     check('session holds only the 5 allowed new cards',pg.evaluate("ls.queue.length")==5)
     pg.click('[data-act=lflip]')
     lab=pg.locator('.rt4 button').all_inner_texts()

@@ -21,7 +21,7 @@ with sync_playwright() as pw:
     pg.on('pageerror',lambda e:je.append(str(e)))
     pg.goto(URL); pg.wait_for_selector('html[data-ready]'); pg.evaluate('extraQ=false'); pg.click('[data-wel]'); pg.set_input_files('#file',str(f)); pg.wait_for_function("document.querySelector('#title').textContent==='Heart test'"); pg.wait_for_timeout(800)
     pg.click('[data-tab=o]'); pg.evaluate("document.querySelector('#bOpen').click()")
-    pg.fill('#tq','lun'); pg.wait_for_timeout(400)
+    pg.click('#bFlt'); pg.fill('#tq','lun'); pg.wait_for_timeout(400)
     names=pg.locator('#tree .tl').all_inner_texts()
     check('text filter shows match and its path',any('Lungs' in n for n in names) and any('Body' in n for n in names) and not any('Liver' in n for n in names),names)
     check('count line shown','1 of' in pg.inner_text('#tcount'))

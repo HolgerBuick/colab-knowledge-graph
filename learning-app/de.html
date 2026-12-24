@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4f6bed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1e26" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest-de.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
@@ -12,10 +12,10 @@
 <script>/* the language chosen last */try{var l=localStorage.getItem('wg_lang'),h=document.documentElement.lang;if(l&&l!==h&&/^(de|en)$/.test(l)&&/^http/.test(location.protocol))location.replace(l==='de'?'de.html':'index.html');else if(!l&&h==='de')localStorage.setItem('wg_lang','de')}catch(e){}</script>
 <meta name="claude:search" content="A study app for anatomy and physiology. Browse an outline tree of structures, read details such as function and etymology, practise with multiple-choice quizzes and spaced-repetition flashcards, and track your progress. Works on phones. Loads and exports JSON datasets. Similar to a flashcard and mind-map study tool.">
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--ac:#4f6bed;--acx:#fff;--acl:#eef2ff;--bd:#e5e7eb;--ok:#dcfce7;--okb:#22c55e;--bad:#fee2e2;--badb:#ef4444;--dng:#b91c1c}
-@media(prefers-color-scheme:dark){:root{--bg:#111318;--card:#1b1e26;--tx:#e5e7eb;--mut:#9ca3af;--ac:#8097ff;--acx:#0b1020;--acl:#262c48;--bd:#2d323d;--ok:#12351f;--bad:#401a1a;--dng:#f87171}}
-html[data-theme=dark]{--bg:#111318;--card:#1b1e26;--tx:#e5e7eb;--mut:#9ca3af;--ac:#8097ff;--acx:#0b1020;--acl:#262c48;--bd:#2d323d;--ok:#12351f;--bad:#401a1a;--dng:#f87171}
-html[data-theme=light]{--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--ac:#4f6bed;--acx:#fff;--acl:#eef2ff;--bd:#e5e7eb;--ok:#dcfce7;--bad:#fee2e2;--dng:#b91c1c}
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--ac:#45608f;--pb:#dce5f3;--pbb:#c3d1e8;--pt:#27426d;--acl:#edf1f8;--bd:#e5e7eb;--ok:#dcfce7;--okb:#22c55e;--bad:#fee2e2;--badb:#ef4444;--dng:#b91c1c}
+@media(prefers-color-scheme:dark){:root{--bg:#111318;--card:#1b1e26;--tx:#e5e7eb;--mut:#9ca3af;--ac:#9fb4dc;--pb:#2d3b58;--pbb:#3d4e72;--pt:#dce7fb;--acl:#242b3b;--bd:#2d323d;--ok:#12351f;--bad:#401a1a;--dng:#f87171}}
+html[data-theme=dark]{--bg:#111318;--card:#1b1e26;--tx:#e5e7eb;--mut:#9ca3af;--ac:#9fb4dc;--pb:#2d3b58;--pbb:#3d4e72;--pt:#dce7fb;--acl:#242b3b;--bd:#2d323d;--ok:#12351f;--bad:#401a1a;--dng:#f87171}
+html[data-theme=light]{--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--ac:#45608f;--pb:#dce5f3;--pbb:#c3d1e8;--pt:#27426d;--acl:#edf1f8;--bd:#e5e7eb;--ok:#dcfce7;--bad:#fee2e2;--dng:#b91c1c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
 body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:calc(15px * var(--fz,1));color:var(--tx);background:var(--bg)}
@@ -24,12 +24,12 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--bd);bo
 textarea{min-height:110px;resize:vertical;font:13px/1.4 ui-monospace,Consolas,monospace}
 button{padding:9px 14px;min-height:40px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);cursor:pointer;font:inherit}
 button:hover{border-color:var(--ac);color:var(--ac)}
-button.p{background:var(--ac);border-color:var(--ac);color:var(--acx)}
+button.p{background:var(--pb);border-color:var(--pbb);color:var(--pt);font-weight:600}
 /* picker */.pk .pkl{border:1px solid var(--bd);border-radius:10px;background:var(--card);margin-top:4px;max-height:280px;overflow:auto}.pk .pkl button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bd);border-radius:0;min-height:44px}.pk .pkl button span{display:block;font-size:calc(12px*var(--fz,1))}
 #title{cursor:pointer}#title::after{content:' ▾';color:var(--mut)}
 .sbar{margin:6px 0 10px}.sbar select{margin-bottom:6px}.sbrow{display:flex;gap:6px}.sbrow input{flex:1;min-width:0}.sbar .pkl{border:1px solid var(--bd);border-radius:10px;background:var(--card);margin-top:4px;max-height:280px;overflow:auto}.sbar .pkl button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bd);border-radius:0;min-height:44px}.sbar .pkl button span{display:block;font-size:calc(12px*var(--fz,1))}
 button.pgb{display:block;width:100%;text-align:left;margin:4px 0;white-space:normal}button.pgb.sel{border-color:var(--ac);background:var(--acl)}button.pgb.ok{background:var(--ok);border-color:var(--okb)}button.pgb.no{background:var(--bad);border-color:var(--badb)}
-button.p:hover{color:var(--acx);opacity:.9}
+button.p:hover{color:var(--pt);border-color:var(--ac)}
 button.d{color:var(--dng)}
 .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .hint{color:var(--mut)}.pad{padding:14px}
@@ -67,7 +67,7 @@ button.tag{border:0;cursor:pointer;font:inherit;font-size:calc(12px*var(--fz,1))
 .tfilter{display:flex;gap:6px;padding:6px 12px;border-bottom:1px solid var(--bd)}.tfilter input{flex:1;min-width:0;padding:6px 10px;font-size:calc(14px*var(--fz,1))}.tfilter select{width:auto;max-width:48%;padding:6px 8px;font-size:calc(14px*var(--fz,1))}
 #tcount{padding:2px 14px;font-size:calc(12px*var(--fz,1))}#tcount:empty{display:none}
 .goal{margin:6px 0 10px}.goal .bar{margin-bottom:4px}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:210px}.cal i{aspect-ratio:1;border-radius:5px;background:var(--bd);display:block}.cal i.l1{background:#9db4ff}.cal i.l2{background:#6b87f5}.cal i.l3{background:var(--ac)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:210px}.cal i{aspect-ratio:1;border-radius:5px;background:var(--bd);display:block}.cal i.l1{background:#b9c8e2}.cal i.l2{background:#7d97c4}.cal i.l3{background:var(--ac)}
 .dsec{margin-top:16px}.dsec>summary{cursor:pointer;font-size:calc(11px*var(--fz,1));text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:6px;padding:4px 0}
 .sec.note{background:var(--acl);border-radius:10px;padding:8px 12px}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
@@ -86,7 +86,7 @@ button.tag{border:0;cursor:pointer;font:inherit;font-size:calc(12px*var(--fz,1))
 @media print{body>*:not(#app),.top,#warn,#upd,.tabs,#pOutline,#crumbs,.noprint{display:none!important}html,body,#app,#panes,#pDetail{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;position:static!important;background:#fff!important;color:#000!important}.su{break-inside:avoid;border-color:#ccc}.lk{color:#000!important}.cov .st:not(.open){background:none;border-bottom:1px dotted #999}}
 .mapc{position:relative;margin-top:8px}.mapc svg{position:absolute;inset:0;overflow:visible}
 .mb{position:absolute;padding:3px 6px;min-height:0;font-size:12.5px;font-size:calc(12.5px * var(--fz,1));line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 1px 3px #0002}.mb span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.mb:has(.via){flex-direction:column;gap:2px}.mb:has(.via) span{-webkit-line-clamp:2;font-weight:600}.mb small.via{font-size:calc(10.5px*var(--fz,1));white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#nlist{margin-top:4px}#mapbox[data-in] .mapc{margin-bottom:-8px}.mb.mid{background:var(--ac);border-color:var(--ac);color:var(--acx);font-weight:600}.mb.more{border-style:dashed;color:var(--mut)}
+.mb:has(.via){flex-direction:column;gap:2px}.mb:has(.via) span{-webkit-line-clamp:2;font-weight:600}.mb small.via{font-size:calc(10.5px*var(--fz,1));white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#nlist{margin-top:4px}#mapbox[data-in] .mapc{margin-bottom:-8px}.mb.mid{background:var(--pb);border-color:var(--ac);color:var(--pt);font-weight:600}.mb.more{border-style:dashed;color:var(--mut)}
 .mb.far,.rt0.far{border-color:var(--ac);border-style:dashed;background:var(--acl)}.mb.far{flex-direction:column}.mb.far span{-webkit-line-clamp:2}.mb small{font-size:calc(9.5px*var(--fz,1));color:var(--mut);line-height:1.1;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .box{border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:12px 14px;margin:0 0 12px}.deck.slim{display:flex;gap:8px;align-items:center;padding:8px 12px;margin-bottom:8px}.deck.slim>div{flex:1;min-width:0}.deck.slim h3{margin:0;font-size:calc(15px*var(--fz,1))}
 .ml{fill:none;stroke:var(--mut);stroke-width:1.3;opacity:.55}.ml.own{stroke:var(--ac);stroke-width:2;opacity:.9}.ml.on{stroke:var(--badb);stroke-width:3.5;opacity:1}.ml.back{stroke-dasharray:5 4}
@@ -117,18 +117,16 @@ blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--ac);backgro
 .qo{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;line-height:1.35}
 .qo:disabled{color:var(--tx);opacity:1}.qo.ok{background:var(--ok);border-color:var(--okb)}.qo.no{background:var(--bad);border-color:var(--badb)}
 .qf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
-.tabs{display:none;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{flex:1;border:0;border-radius:0;min-height:52px;background:transparent;font-size:13px;padding:6px 2px;white-space:nowrap}
 .tabs button.on{color:var(--ac);font-weight:600;box-shadow:inset 0 3px 0 var(--ac)}
 dialog{border:1px solid var(--bd);border-radius:16px;padding:18px;width:min(720px,calc(100vw - 20px));max-height:90vh;max-height:90dvh;overflow:auto;background:var(--card);color:var(--tx);box-shadow:0 20px 60px #0005}
 dialog::backdrop{background:#0007}
 dialog h3{margin:0 0 10px}
 .r3{flex-wrap:nowrap}.r3 button{flex:1 1 auto;padding-left:6px;padding-right:6px;white-space:nowrap}
-.olang{min-height:36px;padding:4px 12px;font-size:calc(13px*var(--fz,1))}#updn .box,#welLang .box{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:12px}#updn button{margin-left:6px}
+.olang{min-height:36px;padding:4px 12px;font-size:calc(13px*var(--fz,1))}#updn .box,#welLang .box,#helpBox{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:12px}#updn button{margin-left:6px}
 dialog .sgrp,dialog .box{border:1px solid var(--bd);border-radius:12px;padding:6px 12px 12px;margin-top:10px}.sgrp>b,dialog .box>b{font-size:calc(13px*var(--fz,1))}.adv{margin-top:10px}.adv summary{cursor:pointer;color:var(--ac)}
 dialog label{display:block;margin-top:12px;font-size:calc(12px*var(--fz,1));color:var(--mut)}
-.menu .mh{margin:14px 0 6px;font-size:calc(11px*var(--fz,1));text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.menu .mh:first-child{margin-top:0}
-.mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mg button{width:100%;min-height:46px;text-align:left;font-size:calc(14px*var(--fz,1));padding:6px 10px}.mg .full{grid-column:1/-1}
 #catList .li:not(.have){display:block}#catList .li:not(.have)>.row{margin-top:8px!important}
 .li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
 .li>div:first-child{min-width:0;overflow-wrap:anywhere}.li .row{flex-wrap:nowrap;flex:none}
@@ -146,9 +144,9 @@ dialog label{display:block;margin-top:12px;font-size:calc(12px*var(--fz,1));colo
 .cnt{margin-left:6px;font-size:calc(11px*var(--fz,1));color:var(--mut);background:var(--bd);border-radius:99px;padding:1px 7px;font-weight:400;vertical-align:1px}
 .inc{flex:none;margin:0 6px 0 auto;min-width:44px;text-align:center;font-size:calc(12px*var(--fz,1));padding:6px 8px;border-radius:99px;border:1px solid var(--ac);color:var(--ac)}.inc.all{background:var(--acl)}
 #pOutline.selmode .cnt{display:none}
-#bStar.on{background:var(--ac);color:var(--acx)}
+#bStar.on{background:var(--pb);border-color:var(--pbb);color:var(--pt)}
 .srow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}.srow .lk{flex:1;min-width:0}.srow button{min-height:36px;padding:2px 12px;flex:none}
-#bSel.on{background:var(--ac);color:var(--acx)}
+#bSel.on{background:var(--pb);border-color:var(--pbb);color:var(--pt)}
 .rt4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.rt4 button{min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;padding:4px 2px}
 .rt4 small{font-weight:400;color:var(--mut);font-size:calc(12px*var(--fz,1))}.rt4 .no{background:var(--bad);border-color:var(--badb)}.rt4 .yes{background:var(--ok);border-color:var(--okb)}
 .deck{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}.deck.cur{border-color:var(--ac)}
@@ -157,25 +155,29 @@ dialog label{display:block;margin-top:12px;font-size:calc(12px*var(--fz,1));colo
 .lp{height:6px;border-radius:3px;background:var(--acl);overflow:hidden;margin:4px 0 10px}.lp i{display:block;height:100%;background:var(--ac)}
 .fdb{margin-top:12px}.fdb.ok{border-left:4px solid var(--okb);padding-left:10px}.fdb.no{border-left:4px solid var(--badb);padding-left:10px}
 @media(max-width:800px){
- .wide-only{display:none}
  #pOutline{width:100%;border-right:0}#pDetail{display:none}
  #app.detail #pOutline{display:none}#app.detail #pDetail{display:block}
- .tabs{display:flex}.tr{min-height:46px}.ta{height:46px;width:44px}
+ .tr{min-height:46px}.ta{height:46px;width:44px}
  #detail h2{font-size:calc(20px * var(--fz,1))}
 }
 .sbt{display:flex;gap:8px;margin:0 0 10px}.sbt button{min-height:40px;font-size:calc(14px*var(--fz,1));padding:4px 12px}#sbTog{flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}#sbTx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}
 input:disabled{opacity:.45}#sbTog[aria-expanded=true]{border-color:var(--ac)}#sbTog[aria-expanded=true] #sbTx{white-space:normal}
 html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{display:none}
 .ways{display:grid;gap:8px;margin:10px 0}.ways button{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 12px;min-height:56px;width:100%;background:var(--card)}.ways i{font-style:normal;font-size:calc(22px*var(--fz,1));flex:none;width:1.3em;text-align:center}.ways b{display:block;font-size:calc(15px*var(--fz,1))}.ways small{display:block;color:var(--mut);font-size:calc(13px*var(--fz,1));font-weight:400}
-#pOutline.empty .tools,#pOutline.empty .tfilter{display:none}.menu h3{margin-top:0}.tag.big{font-size:calc(14px*var(--fz,1))!important;padding:7px 12px!important;border-radius:10px}.row.sm button{min-height:38px;padding:4px 12px;font-size:calc(14px*var(--fz,1))}.mg .p{text-align:center;font-weight:600}
-@media(max-width:800px){#crumbs:not(:has(*)){display:none}}
+#pOutline.empty .tools,#pOutline.empty .tfilter{display:none}.tag.big{font-size:calc(14px*var(--fz,1))!important;padding:7px 12px!important;border-radius:10px}.row.sm button{min-height:38px;padding:4px 12px;font-size:calc(14px*var(--fz,1))}.mg .p{text-align:center;font-weight:600}
+#crumbs:not(:has(*)){display:none}
+#crumbs{white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px}.tabs i{font-style:normal;font-size:20px;line-height:1.15}
+#more{display:none;max-width:820px;padding:16px}#more h2{margin:0 0 6px;font-size:calc(20px*var(--fz,1))}.tfilter[hidden]{display:none!important}#crumbs .root{position:sticky;left:-16px;margin-left:-16px;padding:0 6px 0 16px;background:var(--card)}#app.more #more{display:block}#app.more #crumbs,#app.more #detail{display:none}
+.ways.two{grid-template-columns:repeat(auto-fill,minmax(calc(150px*var(--fz,1)),1fr))}.ways.two button{align-items:flex-start;gap:8px;padding:10px}.ways.two i{font-size:calc(19px*var(--fz,1))}
+#help p{margin:6px 0}
+@media(min-width:801px){.top{order:-2}.tabs{order:-1;border-top:0;border-bottom:1px solid var(--bd)}.tabs button{flex:0 1 150px;flex-direction:row;gap:8px;font-size:14px;min-height:44px}}
 </style>
 </head>
 <body>
 <div id="app">
 <header class="top">
   <div id="sugg"><input id="q" type="search" placeholder="Alles durchsuchen…" autocomplete="off"><div id="list"></div></div>
-  <button id="bMenu" aria-label="Menü">☰</button>
 </header>
 <div id="warn" role="alert" hidden><span id="warnTx"></span><button id="warnGo" class="p" hidden></button><button id="warnX" aria-label="Ausblenden">✕</button></div>
 <div id="upd" role="status" hidden><span>Eine neue Version der App ist bereit.</span><button class="p" id="updGo">Aktualisieren</button><button id="updX" aria-label="Später">✕</button></div>
@@ -183,49 +185,51 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 <div id="panes">
   <section id="pOutline">
     <div class="ph"><h1 id="title">Wissensgraph</h1><div class="b">
-      <button id="sv" style="display:none" aria-label="Stand der automatischen Speicherung"></button><button id="bToday" class="wide-only" title="Heute" aria-label="Heute">🏠</button><button id="bLearn" class="wide-only" title="Lernen" aria-label="Lernen">🎓</button>
+      <button id="sv" style="display:none" aria-label="Stand der automatischen Speicherung"></button>
     </div></div>
     <div class="tools" role="toolbar" aria-label="Werkzeuge der Gliederung">
-      <button id="bSel" title="Auswählen, was du lernen willst" aria-label="Auswählen, was du lernen willst">☑ Wählen</button><button id="bStar" title="Nur meine Studienliste zeigen" aria-label="Nur meine Studienliste zeigen">★ Liste</button><button id="bCards" title="Karteikarten" aria-label="Karteikarten">🃏</button><button id="bRand" title="Quiz (alles)" aria-label="Quiz (alles)">🎲</button><span class="sp"></span><button id="bOpen" title="Alles aufklappen" aria-label="Alles aufklappen">⊞</button><button id="bShut" title="Alles zuklappen" aria-label="Alles zuklappen">⊟</button>
+      <button id="bSel" title="Auswählen, was du lernen willst" aria-label="Auswählen, was du lernen willst">☑ Wählen</button><button id="bStar" title="Nur meine Studienliste zeigen" aria-label="Nur meine Studienliste zeigen">★ Liste</button><button id="bFlt" aria-expanded="false">▽ Filter</button><span class="sp"></span><button id="bOpen" title="Alles aufklappen" aria-label="Alles aufklappen">⊞</button><button id="bShut" title="Alles zuklappen" aria-label="Alles zuklappen">⊟</button>
     </div>
-    <div class="tfilter"><input id="tq" type="search" placeholder="Gliederung filtern…" autocomplete="off" aria-label="Gliederung filtern"><select id="tf" aria-label="Nur zeigen"><option value="">Alle Strukturen</option><option value="nofn">Ohne Beschreibung</option><option value="noety">Ohne Wortherkunft</option><option value="noimg">Ohne Bild</option><option value="img">Mit Bild</option><option value="note">Mit meiner Notiz</option></select></div>
+    <div class="tfilter" hidden><input id="tq" type="search" placeholder="Gliederung filtern…" autocomplete="off" aria-label="Gliederung filtern"><select id="tf" aria-label="Nur zeigen"><option value="">Alle Strukturen</option><option value="nofn">Ohne Beschreibung</option><option value="noety">Ohne Wortherkunft</option><option value="noimg">Ohne Bild</option><option value="img">Mit Bild</option><option value="note">Mit meiner Notiz</option></select></div>
     <div id="tcount" class="hint"></div>
     <div id="tree"></div>
     <div id="selbar"><span id="selTx"></span><button data-act="studymgr">Liste</button><button data-act="selall">Alle</button><button data-act="selnone">Keine</button><button class="p" data-act="seldone">Erledigt</button></div>
   </section>
-  <section id="pDetail"><div id="crumbs">Übersicht</div><div id="detail"></div></section>
+  <section id="pDetail"><div id="crumbs">Übersicht</div><div id="detail"></div><div id="more"><h2>Mehr</h2>
+<details class="dsec" id="help"><summary>So findest du dich zurecht</summary><div id="helpTx"></div></details>
+<div class="sec"><b>Datensätze</b><div class="ways two">
+<button data-m="lib"><i aria-hidden="true">📚</i><span><b>Meine Datensätze</b><small>Öffnen, speichern, löschen</small></span></button>
+<button data-m="cat"><i aria-hidden="true">🌐</i><span><b>Katalog</b><small>Weitere Themen und neue Fassungen</small></span></button>
+<button data-m="data"><i aria-hidden="true">📂</i><span><b>Datensatz importieren</b><small>Aus Datei oder Text</small></span></button></div></div>
+<div class="sec"><b>App</b><div class="ways two">
+<button data-m="lang"><i aria-hidden="true">🌍</i><span><b lang="en">App in English</b><small>Lernstand und Notizen bleiben</small></span></button>
+<button data-m="fz"><i aria-hidden="true">🔠</i><span><b id="mFz">Schrift: Normal</b><small>Antippen zum Ändern</small></span></button>
+<button data-m="theme"><i aria-hidden="true">🌓</i><span><b id="mTheme">Farben: Auto</b><small>Antippen zum Ändern</small></span></button>
+<button data-m="upd"><i aria-hidden="true">🔄</i><span><b>Nach neuer Version sehen</b><small>App und Datensätze</small></span></button>
+<button data-m="backup"><i aria-hidden="true">💾</i><span><b>Alles sichern</b><small>Lernstand, Notizen und Datensätze in einer Datei</small></span></button>
+<button data-m="share" id="mShare" style="display:none"><i aria-hidden="true">📤</i><span><b>Sicherung teilen</b><small>Drive, Mail, …</small></span></button>
+<button data-m="shareapp"><i aria-hidden="true">🔗</i><span><b>App teilen</b><small>Link verschicken</small></span></button>
+<button data-m="inst" id="mInst" style="display:none"><i aria-hidden="true">📲</i><span><b>App installieren</b><small>Wie eine normale App, auch ohne Internet</small></span></button></div></div>
+<details class="dsec"><summary>Bilder und Speicher</summary><div class="ways two">
+<button data-m="img"><i aria-hidden="true">🖼</i><span><b id="mImg">Offline-Bilder</b><small>Alle Bilder für ohne Internet speichern</small></span></button>
+<button data-m="imgst"><i aria-hidden="true">📁</i><span><b>Speicher &amp; SD-Karte</b><small>Wo die Bilder liegen</small></span></button>
+<button data-m="imgclear"><i aria-hidden="true">🗑</i><span><b>Alle Bilder löschen</b><small>Macht Platz auf dem Gerät</small></span></button>
+<button data-m="fresh"><i aria-hidden="true">♻</i><span><b>App neu laden</b><small>Wenn etwas nicht stimmt</small></span></button></div></details>
+<details class="dsec"><summary>Datensätze selbst schreiben</summary><div class="ways two">
+<button data-m="addN"><i aria-hidden="true">＋</i><span><b>Struktur</b><small>Eigenen Eintrag anlegen</small></span></button>
+<button data-m="addE"><i aria-hidden="true">＋</i><span><b>Verbindung</b><small>Zwei Strukturen verbinden</small></span></button>
+<button data-m="prompt"><i aria-hidden="true">✨</i><span><b>KI-Auftrag für neue Themen</b><small>Eine KI schreibt den Datensatz</small></span></button>
+<button data-m="chk"><i aria-hidden="true">🩺</i><span><b>Datenprüfung</b><small>Findet Fehler in diesem Datensatz</small></span></button>
+<button data-m="exp"><i aria-hidden="true">⬇</i><span><b>Datensatz speichern</b><small>Als Datei</small></span></button>
+<button data-m="copy"><i aria-hidden="true">📋</i><span><b>JSON kopieren</b><small>In die Zwischenablage</small></span></button>
+<button data-m="link"><i aria-hidden="true">🔗</i><span><b id="mLink">Datei verknüpfen</b><small>Speichert jede Änderung selbst</small></span></button>
+<button data-m="unlink" id="mUnlink" style="display:none"><i aria-hidden="true">✖</i><span><b>Verknüpfung lösen</b><small>Nicht mehr dort speichern</small></span></button></div></details>
+</div></section>
 </div>
-<nav class="tabs"><button data-tab="t">🏠 Heute</button><button data-tab="o" class="on">☰ Gliederung</button><button data-tab="d">📖 Details</button><button data-tab="l">🎓 Lernen</button></nav>
+<nav class="tabs"><button data-tab="t"><i aria-hidden="true">🏠</i><span>Heute</span></button><button data-tab="l"><i aria-hidden="true">🎓</i><span>Lernen</span></button><button data-tab="o"><i aria-hidden="true">📖</i><span>Nachschlagen</span></button><button data-tab="m"><i aria-hidden="true">⚙</i><span>Mehr</span></button></nav>
 </div>
 
 <div id="toast" role="status"></div>
-<dialog id="dMenu"><div class="menu" data-page="1"><h3>Menü</h3>
-  <div class="mg">
-    <button data-m="practice" class="full p">🎮 Alle Lernwege</button>
-    <button data-m="prog">📈 Fortschritt</button><button data-m="study">★ Meine Studienliste</button>
-    <button data-m="srs" class="full">⚙ Lerneinstellungen (Tagesmenge, Schritte)</button></div>
-  <div class="mh">Datensätze</div><div class="mg">
-    <button data-m="lib">📚 Bibliothek</button><button data-m="cat">🌐 Katalog</button>
-    <button data-m="data" class="full">📂 Datensatz importieren (Datei oder Text)</button></div>
-  <div class="mh">App</div><div class="mg">
-    <button data-m="lang" lang="en">🇬🇧 App in English</button><button data-m="upd">🔄 Nach neuer Version sehen</button>
-    <button data-m="fz" id="mFz">🔠 Schrift: Normal</button><button data-m="theme" id="mTheme">🌓 Farben: Auto</button>
-    <button data-m="backup">💾 Alles sichern</button><button data-m="shareapp">🔗 App teilen</button>
-    <button data-m="inst" id="mInst" class="full" style="display:none">📲 App installieren</button></div>
-  <div class="row"><button data-mp="2" style="flex:1">🛠 Mehr: Bearbeiten, Dateien, Bilder</button><button data-close>Schließen</button></div></div>
-<div class="menu" data-page="2" hidden><h3>Mehr</h3>
-  <div class="mg">
-    <button data-m="addN">＋ Struktur</button><button data-m="addE">＋ Verbindung</button>
-    <button data-m="prompt">✨ KI-Auftrag für neue Themen</button><button data-m="chk">🩺 Datenprüfung</button></div>
-  <div class="mh">Dateien</div><div class="mg">
-    <button data-m="exp">⬇ Datensatz speichern</button><button data-m="copy">📋 JSON kopieren</button>
-    <button data-m="link" id="mLink" class="full">🔗 Datei verknüpfen (speichert selbst)</button><button data-m="unlink" id="mUnlink" class="full" style="display:none">✖ Datei lösen</button>
-    <button data-m="share" id="mShare" class="full" style="display:none">📤 Sicherung teilen (Drive, Mail, …)</button></div>
-  <div class="mh">Bilder und Speicher</div><div class="mg">
-    <button data-m="img" id="mImg">🖼 Offline-Bilder</button><button data-m="imgst">📁 Speicher &amp; SD-Karte</button>
-    <button data-m="imgclear">🗑 Alle Bilder löschen</button><button data-m="fresh">♻ App neu laden</button></div>
-  <div class="row"><button data-mp="1" style="flex:1">← Zurück</button><button data-close>Schließen</button></div></div></dialog>
-
 <dialog id="dImgSt"><h3>Speicher und Bilder</h3>
   <p class="hint" id="ist_quota" style="margin-top:0"></p>
   <p id="ist_now"></p><p class="hint" id="ist_stat"></p>
@@ -367,7 +371,7 @@ function warn(msg,key,act){
   $('#warnTx').textContent=msg;$('#warn').hidden=false;
   const g=$('#warnGo');g.hidden=!act;if(act){g.textContent=act.label;g.onclick=()=>{$('#warn').hidden=true;act.fn()}}
 }
-function saveFail(e){warn('⚠ Deine Änderungen konnten auf diesem Gerät nicht gespeichert werden ('+((e&&e.name)||'error')+'). Öffne ☰ und nutze jetzt „JSON kopieren“ oder „Datensatz speichern“, damit nichts verloren geht.')}
+function saveFail(e){warn('⚠ Deine Änderungen konnten auf diesem Gerät nicht gespeichert werden ('+((e&&e.name)||'error')+'). Öffne „Mehr“ und nutze jetzt „JSON kopieren“ oder „Datensatz speichern“, damit nichts verloren geht.')}
 function lsSaveAll(){try{localStorage.setItem('wg_lib',JSON.stringify(lib));localStorage.setItem('wg_prog',JSON.stringify(prog));localStorage.setItem('wg_last',curTitle);return true}catch(e){saveFail(e);return false}}
 async function kvSet(k,v){
   if(kvMode==='ls')return lsSaveAll();
@@ -505,12 +509,22 @@ function load(d,noSave,keep){
   if(selMode){selMode=false;$('#pOutline').classList.remove('selmode');$('#bSel').classList.remove('on')}
   $('#title').textContent=dsN(curTitle);renderTree();if(keep){selId=selE=null;ed=null}else clearDetail();
   clearTimeout(pfT);pfT=setTimeout(prefetchImages,800);
-  {const n=dataIssues(false).length;if(n)toast('Geladen mit '+n+' Hinweis'+(n>1?'en':'')+'. Siehe ☰ → Mehr → Datenprüfung.')}
+  {const n=dataIssues(false).length;if(n)toast('Geladen mit '+n+' Hinweis'+(n>1?'en':'')+'. Siehe Mehr → Datenprüfung.')}
   return true;
 }
 
 /* ---------- Navigation ---------- */
-const goTab=t=>{$('#app').classList.toggle('detail',t!=='o');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t))};
+/* four places, each with a start page: t Today, l Learn, o Browse (outline; 'd' = a page inside it), m More.
+   Every page below a start page has a line on top that leads one step up (upTo) */
+const goTab=t=>{const on=t==='d'?'o':t==='o'&&!curTitle?'t':t;$('#app').classList.toggle('detail',t!=='o');$('#app').classList.toggle('more',t==='m');document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===on);b.dataset.tab===on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})};
+const upTo=(at,l)=>{$('#crumbs').innerHTML=`<span class="lk" ${at} tabindex="0" role="link">‹ ${l}</span>`},upLearn=()=>upTo('data-m="practice"','Lernen'),upNode=id=>N[id]?upTo(`data-go="${esc(id)}"`,esc(N[id].name)):upTo('data-act="outline"','Nachschlagen');
+const HELP=()=>'<p>🏠 <b>Heute</b>: was heute dran ist und wie weit du bist.</p><p>🎓 <b>Lernen</b>: Karten, Quiz, Fälle, Spiele, dein Fortschritt.</p><p>📖 <b>Nachschlagen</b>: alle Strukturen geordnet. Antippen zeigt die Erklärung.</p><p>⚙ <b>Mehr</b>: Datensätze, Sprache, Schriftgröße, Sicherung.</p><p class="hint">Die blaue Zeile oben auf einer Seite (‹) führt eine Stufe zurück.</p>';
+function showMore(){selE=null;ed=null;$('#helpTx').innerHTML=HELP();goTab('m');$('#pDetail').scrollTop=0;pushView({k:'a'})}
+/* Browse: the outline; on a wide screen it is always there, so the last structure comes back next to it */
+function browse(){
+  if(matchMedia('(min-width:801px)').matches&&curTitle&&!'onemruv'.includes((curView||{}).k))return selId&&N[selId]?selectNode(selId):clearDetail();
+  goTab('o');pushView({k:'o'});$('#tree').querySelector('.tr.sel')?.scrollIntoView({block:'nearest'});
+}
 const link=(id,t)=>`<span class="lk" data-go="${esc(id)}" tabindex="0" role="link">${esc(t||id)}</span>`;
 const nm=id=>N[id]?N[id].name:String(id);
 const plink=id=>N[id]?link(id,N[id].name):`<span class="hint">${esc(id)} · nicht geladen</span>`;
@@ -545,14 +559,14 @@ function renderTree(){
     $('#tcount').textContent=hit.length+' von '+data.nodes.length+' Strukturen angezeigt';
   }else $('#tcount').textContent='';
   $('#bStar').classList.toggle('on',!!treeVis);
-  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Willkommen 👋</h2><p>Lerne Anatomie und Physiologie mit Karteikarten, Quiz und Übersichtskarten.</p><p class="hint" id="welInfo">'+welInfo()+'</p><div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600">⬇ Alle Datensätze holen</button><button data-wcat>🌐 Aus dem Katalog wählen</button><button data-wel>📂 Datei(en) importieren</button></div><div id="welMsg" aria-live="polite"></div></div>':data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">Noch keine Strukturen. Nutze ☰ → Mehr → ＋ Struktur.</p>';
+  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Willkommen 👋</h2><p>Lerne Anatomie und Physiologie mit Karteikarten, Quiz und Übersichtskarten.</p><p class="hint" id="welInfo">'+welInfo()+'</p><div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600">⬇ Alle Datensätze holen</button><button data-wcat>🌐 Aus dem Katalog wählen</button><button data-wel>📂 Datei(en) importieren</button></div><div id="welMsg" aria-live="polite"></div></div>':data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">Noch keine Strukturen. Nutze Mehr → ＋ Struktur.</p>';
   t.scrollTop=st;
 }
 function clearDetail(){
   selId=selE=null;ed=null;
   $('#detail').innerHTML=curTitle?'<p class="hint">Wähle in der Gliederung eine Struktur, um Einzelheiten und Fragen dazu zu sehen.</p>':'<p class="hint">Importiere einen Datensatz, dann stehen hier seine Strukturen.</p>';
   $('#crumbs').textContent='Übersicht';goTab('o');
-  lastDetail=null;pushView({k:'o'});
+  pushView({k:'o'});
 }
 function selectNode(id){
   if(!N[id])return;
@@ -574,7 +588,7 @@ function showNode(id){
   const n=N[id];if(!n)return;
   selId=id;selE=null;ed=null;onNode=true;
   const chain=[];for(let c=n;c;c=c.parent?N[c.parent]:null)chain.unshift(c);
-  $('#crumbs').innerHTML=chain.map(c=>link(c.id,c.name)).join(' › ');
+  $('#crumbs').innerHTML=['<span class="lk root" data-act="outline" tabindex="0" role="link">‹ Nachschlagen</span>',...chain.slice(0,-1).map(c=>link(c.id,c.name))].join(' › ');
   const ks=kids[id]||[],cons=data.edges.filter(e=>e.from===id||e.to===id);
   const sub=ks.length?`<details class="dsec" open><summary>Besteht aus (${ks.length})</summary><div class="chips">${ks.map(k=>link(k,N[k].name)).join('')}</div><div class="row sm"><button data-act="sum">📄 Zusammenfassung</button><button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'★ Alle auf der Studienliste · entfernen':'☆ Alle auf die Studienliste ('+branchIds(id).length+')'}</button></div></details>`:'';
   /* the connections as a small map; the list with the names of all of them is folded below it */
@@ -596,8 +610,8 @@ ${alsoHtml(n)}
 ${casesHtml(n)}
 <details class="dsec ed"><summary>Bearbeiten</summary><div class="row" style="margin-top:0"><button data-act="edit-n">✎ Bearbeiten</button><button data-act="add-sub">＋ Unterstruktur</button><button data-act="add-edge">＋ Verbindung</button></div></details>
 ${qboxHtml()}`;
-  nextQ();goTab('d');drawMap();$('#pDetail').scrollTop=0;hydrateImgs();
-  lastDetail={k:'n',id};pushView(lastDetail);
+  nextQ();goTab('d');drawMap();$('#pDetail').scrollTop=0;$('#crumbs').scrollLeft=1e5;hydrateImgs();
+  pushView({k:'n',id});
 }
 /* ---------- Map: the pathways around one structure, drawn from top (what comes before) to bottom (what follows) ---------- */
 let mapId=null,mapE='',mapAll=new Set(),mapSteps=2;try{mapSteps=Math.min(3,Math.max(1,+localStorage.getItem('wg_map')||2))}catch(e){}
@@ -619,10 +633,10 @@ function showMap(id,edge){
   if(!N[id])return;
   if(id!==mapId)mapAll=new Set();
   mapId=id;mapE=edge||'';selId=id;selE=null;ed=null;
-  $('#crumbs').innerHTML='Karte: '+esc(N[id].name);
-  $('#detail').innerHTML=`<h2>🗺 Karte</h2><div class="qh"><button data-go="${esc(id)}">📖 Details</button><button data-act="route">🧭 Weg zu…</button>${manyDs()?`<button data-act="mapx" aria-pressed="${mapX}">${mapX?'🌐 Alle Datensätze':'🌐 Nur dieser Datensatz'}</button>`:''}<select id="mapst" aria-label="Gezeigte Schritte">${[1,2,3].map(k=>`<option value="${k}"${k===mapSteps?' selected':''}>${k} Schritt${k>1?'e':''} je Richtung</option>`).join('')}</select></div><div id="mapbox"></div>`;
+  upNode(id);
+  $('#detail').innerHTML=`<h2>🗺 Karte</h2><div class="qh"><button data-act="route">🧭 Weg zu…</button>${manyDs()?`<button data-act="mapx" aria-pressed="${mapX}">${mapX?'🌐 Alle Datensätze':'🌐 Nur dieser Datensatz'}</button>`:''}<select id="mapst" aria-label="Gezeigte Schritte">${[1,2,3].map(k=>`<option value="${k}"${k===mapSteps?' selected':''}>${k} Schritt${k>1?'e':''} je Richtung</option>`).join('')}</select></div><div id="mapbox"></div>`;
   goTab('d');drawMap();
-  lastDetail={k:'m',id};pushView(lastDetail);
+  pushView({k:'m',id});
 }
 function drawMap(keep){
   const box=$('#mapbox');if(!box||!N[mapId])return;
@@ -678,7 +692,7 @@ function drawMap(keep){
   box.innerHTML=(inn?'':info)+`<div class="mapc" style="height:${H}px"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${['0','1'].map(k=>`<marker id="ma${k}" class="mk${k}" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>`).join('')}</defs>${lines}</svg>${btn.join('')}</div>`+(inn?info+'<p class="hint">Tippe auf ein Feld, um dorthin zu gehen, oder auf eine Linie für Einzelheiten.</p>':`<p class="hint">Die Pfeile zeigen die Richtung. Tippe auf ein Feld, um es in die Mitte zu holen, und auf eine Linie, um über die Verbindung zu lesen. Gestrichelte Linien führen zurück (Rückkopplung).${GE!==data.edges?' Farbige Felder stammen aus deinen anderen Datensätzen.':''}</p>`);
   if(inn)return;
   if(keep)pane.scrollTop=keepTop;
-  else{const c=box.querySelector('.mapc'),top=c.getBoundingClientRect().top-pane.getBoundingClientRect().top+pane.scrollTop+mid-(pane.clientHeight-bh)/2;pane.scrollTop=Math.max(0,top)}
+  else{const c=box.querySelector('.mapc');pane.scrollTop=0;const top=c.getBoundingClientRect().top-pane.getBoundingClientRect().top+pane.scrollTop+mid-(pane.clientHeight-bh)/2;pane.scrollTop=top>(pane.clientHeight-bh)/2-12?top:0}
 }
 document.addEventListener('change',e=>{if(e.target.id!=='mapst')return;mapSteps=+e.target.value;mapAll=new Set();try{localStorage.setItem('wg_map',mapSteps)}catch(err){}drawMap()});
 let mapRs=0;window.addEventListener('resize',()=>{clearTimeout(mapRs);mapRs=setTimeout(()=>{if(curView&&'mn'.includes(curView.k))drawMap(true)},150)});
@@ -724,10 +738,10 @@ function showRoute(a,b){
     const ex=reachFrom(a,X);
     if(ex.length)h+=`<div class="sec"><b>Zum Beispiel nach</b><div class="chips">${ex.map(i=>`<button class="tag big" data-rto="${esc(i)}">${esc(it(i).name)}</button>`).join('')}</div></div>`;
   }
-  $('#crumbs').textContent='Weg';$('#detail').innerHTML=h;
+  upNode(a);$('#detail').innerHTML=h;
   const go=()=>{const x=$('#r_a').value,y=$('#r_b').value;if(x)showRoute(x,y)};
   wirePick('r_a',items,null,go);wirePick('r_b',items,null,go);
-  goTab('d');$('#pDetail').scrollTop=0;lastDetail={k:'r',id:a,to:b||''};pushView(lastDetail);
+  goTab('d');$('#pDetail').scrollTop=0;pushView({k:'r',id:a,to:b||''});
 }
 /* ---------- Summary: a whole topic on one page, to read, to test yourself with covered descriptions, or to print ---------- */
 let sumHide=false,sumId=null;
@@ -735,11 +749,11 @@ function showSummary(id){
   if(!N[id])return;
   sumId=selId=id;selE=null;ed=null;
   const lvl={[id]:0},all=[];(function walk(i){all.push(i);(kids[i]||[]).forEach(k=>{if(!(k in lvl)){lvl[k]=lvl[i]+1;walk(k)}})})(id);
-  $('#crumbs').textContent='Zusammenfassung: '+N[id].name;
+  upNode(id);
   $('#detail').innerHTML=`<h2>📄 ${esc(N[id].name)}</h2><p class="hint noprint">${all.length} Strukturen auf einer Seite. Decke die Beschreibungen ab, sage sie selbst auf und tippe zum Prüfen.</p><div class="row noprint"><button data-act="sumhide" aria-pressed="${sumHide}">${sumHide?'👁 Alles zeigen':'🙈 Abdecken'}</button><button data-act="sumprint">🖨 Drucken / PDF</button><button data-go="${esc(id)}">📖 Details</button></div>`+
     `<div id="sum" class="${sumHide?'cov':''}">`+all.map(i=>{const n=N[i],l=Math.min(lvl[i],5),out=data.edges.filter(e=>e.from===i&&N[e.to]);
       return `<div class="su su${l}" style="margin-left:${Math.min(l,4)*10}px"><b class="lk" data-go="${esc(i)}" tabindex="0" role="link">${esc(n.name)}</b>${n.function||n.etymology?`<div class="st" data-uncov tabindex="0">${esc(n.function||'')}${n.etymology?` <span class="hint">(${esc(n.etymology)})</span>`:''}${n.note?`<div class="hint">✎ ${esc(n.note)}</div>`:''}${out.length?`<div class="hint">→ ${out.map(e=>esc(nm(e.to))).join(', ')}</div>`:''}</div>`:''}</div>`}).join('')+'</div>';
-  goTab('d');$('#pDetail').scrollTop=0;lastDetail={k:'u',id};pushView(lastDetail);
+  goTab('d');$('#pDetail').scrollTop=0;pushView({k:'u',id});
 }
 /* ---------- The same structure in other datasets of the library ---------- */
 const isBackup=t=>/ \(backup \d{4}-/.test(t);
@@ -801,7 +815,7 @@ function pathRows(e){
 function showEdge(id){
   const e=E[id];if(!e)return;
   selE=id;selId=null;ed=null;q.value='';list.style.display='none';q.blur();
-  $('#crumbs').textContent='Verbindung: '+e.name;
+  upNode(N[e.from]?e.from:e.to);
   $('#detail').innerHTML=`<h2>${esc(e.name)}</h2><span class="tag">Verbindung / Weg</span>
 <div class="sec"><b>Verbindet</b><div class="cr">${pbtn(e.from,'Von')}</div><div class="cr">${pbtn(e.to,'Nach')}</div>${N[e.from]&&N[e.to]?'<div class="row"><button data-act="edgemap">🗺 Auf der Karte zeigen</button></div>':''}</div>
 <div class="sec"><b>Funktion</b>${e.function?esc(e.function):'<span class="hint">Noch nichts eingetragen.</span>'}</div>
@@ -811,7 +825,7 @@ ${gallery(e)}
 ${pathRows(e)}
 <details class="dsec ed"><summary>Bearbeiten</summary><div class="row" style="margin-top:0"><button data-act="edit-e">✎ Bearbeiten</button></div></details>`;
   goTab('d');$('#pDetail').scrollTop=0;hydrateImgs();
-  lastDetail={k:'e',id};pushView(lastDetail);
+  pushView({k:'e',id});
 }
 
 /* ---------- Image suggestions (Wikimedia Commons) ---------- */
@@ -897,7 +911,7 @@ $('#sq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();c
 
 /* ---------- Quiz ---------- */
 /* a picture for a question or card: the same figure as in the gallery, without a caption (the caption could give the answer away) */
-const figHtml=(im,cls='')=>`<figure class="fg qfig ${cls}"><img data-u="${esc(im.url)}" alt="Bild" referrerpolicy="no-referrer" data-img="1"><div class="ib">Bild konnte nicht geladen werden<br>(dafür braucht es einmal Internet, oder speichere es mit ☰ → Mehr → Offline-Bilder)</div></figure>`;
+const figHtml=(im,cls='')=>`<figure class="fg qfig ${cls}"><img data-u="${esc(im.url)}" alt="Bild" referrerpolicy="no-referrer" data-img="1"><div class="ib">Bild konnte nicht geladen werden<br>(dafür braucht es einmal Internet, oder speichere es mit Mehr → Offline-Bilder)</div></figure>`;
 function questions(id,forceExtra){
   const n=N[id],qs=[],others=data.nodes.filter(x=>x.id!==id);
   /* never offer a second right answer: no wrong option may contain the structure or share its text or picture;
@@ -1028,10 +1042,10 @@ function nextQ(){
 function showQuiz(){
   onNode=false;
   selE=null;ed=null;
-  $('#crumbs').textContent='Quiz';
+  upLearn();
   $('#detail').innerHTML='<h2>Quiz</h2>'+scopeBarHtml('q')+qboxHtml();
   nextQ();goTab('l');$('#pDetail').scrollTop=0;
-  lastDetail={k:'q'};pushView(lastDetail);
+  pushView({k:'q'});
 }
 document.addEventListener('change',e=>{
   if(e.target.id!=='qscope')return;
@@ -1144,12 +1158,12 @@ let imgJob=null,imgLast=null,imgWarned=false;
 function setImgStat(){
   const b=$('#mImg');if(!b)return;
   const j=imgJob||imgLast;
-  b.textContent=!j?'🖼 Offline-Bilder':imgJob?`🖼 Speichere Bilder… ${j.done}/${j.total}`:`🖼 Offline-Bilder: ${j.saved}/${j.total} gespeichert${j.failed?' · '+j.failed+' fehlgeschlagen (tippen für neuen Versuch)':''}`;
+  b.textContent=!j?'Offline-Bilder':imgJob?`Speichere Bilder… ${j.done}/${j.total}`:`Offline-Bilder: ${j.saved}/${j.total} gespeichert${j.failed?' · '+j.failed+' fehlgeschlagen (tippen für neuen Versuch)':''}`;
 }
 async function prefetchImages(manual){
   if(imgJob||!data)return;
   if(navigator.onLine===false){if(manual)toast('Du bist offline. Die Bilder werden gespeichert, wenn du die App das nächste Mal mit Internet öffnest.');return}
-  await imgReady;if(IMG.mode==='dir'&&IMG.need){if(manual)toast('Der Bilderordner braucht erst deine Erlaubnis (☰ → Mehr → Speicher & SD-Karte → Zugriff erlauben).');return}
+  await imgReady;if(IMG.mode==='dir'&&IMG.need){if(manual)toast('Der Bilderordner braucht erst deine Erlaubnis (Mehr → Speicher & SD-Karte → Zugriff erlauben).');return}
   const urls=imgUrls(),todo=[];
   for(const u of urls)if(!(await imgHas(u)))todo.push(u);
   if(!todo.length){imgLast={total:urls.length,saved:urls.length,failed:0};setImgStat();if(manual)toast('Alle '+urls.length+' Bilder sind offline gespeichert.');return}
@@ -1161,7 +1175,7 @@ async function prefetchImages(manual){
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   hydrateImgs();
   /* failures in the background are mentioned once per session; the menu entry keeps showing them (tap to retry) */
-  if(manual||(imgLast.failed&&!imgWarned)){if(!manual)imgWarned=true;toast(imgLast.failed?imgLast.failed+' Bild(er) konnten nicht gespeichert werden (gesperrt oder offline). ☰ → Mehr → Offline-Bilder versucht es noch einmal.':'Bilder für offline gespeichert.')}
+  if(manual||(imgLast.failed&&!imgWarned)){if(!manual)imgWarned=true;toast(imgLast.failed?imgLast.failed+' Bild(er) konnten nicht gespeichert werden (gesperrt oder offline). Mehr → Offline-Bilder versucht es noch einmal.':'Bilder für offline gespeichert.')}
 }
 window.addEventListener('online',()=>prefetchImages());
 
@@ -1183,7 +1197,7 @@ async function storageLine(){
     const est=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null;
     const per=navigator.storage&&navigator.storage.persisted?await navigator.storage.persisted():null;
     el.textContent=(est?'Diese App belegt '+fmtMB(est.usage||0)+' auf diesem Gerät'+(est.quota?' (der Browser erlaubt bis zu '+fmtMB(est.quota)+')':'')+'. ':'')+
-      (per===true?'Vor automatischem Aufräumen geschützt ✓':per===false?'Der Browser kann diese Daten löschen, wenn das Handy keinen Platz mehr hat. Davor schützen: App installieren (☰ → App installieren) und eine Sicherung aufheben.':'');
+      (per===true?'Vor automatischem Aufräumen geschützt ✓':per===false?'Der Browser kann diese Daten löschen, wenn das Handy keinen Platz mehr hat. Davor schützen: App installieren (Mehr → App installieren) und eine Sicherung aufheben.':'');
   }catch(e){el.textContent=''}
 }
 async function renderImgSt(){
@@ -1193,8 +1207,8 @@ async function renderImgSt(){
   $('#ist_now').textContent=dirM?'📁 Ordner „'+IMG.dir.name+'“':'🌐 Browser-Speicher (in dieser App)';
   $('#ist_perm').hidden=!(dirM&&IMG.need);$('#ist_db').hidden=!dirM;$('#ist_dir').hidden=!sup;
   $('#ist_dir').textContent=dirM?'📁 Anderen Ordner wählen':'📁 Ordner / SD-Karte wählen';
-  $('#ist_help').textContent=sup?'Tipp für die SD-Karte: Tippe in der Auswahl oben links auf das Menü, wähle die SD-Karte, lege einen neuen Ordner an (zum Beispiel „Bilder“) und bestätige mit „Diesen Ordner verwenden“. Schon gespeicherte Bilder ziehen dorthin um. Nach einem Neustart fragt Android vielleicht noch einmal nach dem Zugriff; tippe dann auf „Zugriff erlauben“.':'Dieser Browser kann keinen Ordner auswählen. Unter Android geht es in Chrome oder Edge mit der installierten App (☰ → App installieren).';
-  $('#ist_auto').textContent=!sup?'':!dirM?'Mit einem Ordner legt die App dort auch einmal am Tag eine Sicherung von allem ab.':IMG.need?'':autoLast?'💾 Automatische Sicherung: einmal am Tag in diesen Ordner. Zuletzt: '+autoLast+'. Zurückholen: ☰ → Datensatz importieren.':'💾 Automatische Sicherung: einmal am Tag in diesen Ordner.';
+  $('#ist_help').textContent=sup?'Tipp für die SD-Karte: Tippe in der Auswahl oben links auf das Menü, wähle die SD-Karte, lege einen neuen Ordner an (zum Beispiel „Bilder“) und bestätige mit „Diesen Ordner verwenden“. Schon gespeicherte Bilder ziehen dorthin um. Nach einem Neustart fragt Android vielleicht noch einmal nach dem Zugriff; tippe dann auf „Zugriff erlauben“.':'Dieser Browser kann keinen Ordner auswählen. Unter Android geht es in Chrome oder Edge mit der installierten App (Mehr → App installieren).';
+  $('#ist_auto').textContent=!sup?'':!dirM?'Mit einem Ordner legt die App dort auch einmal am Tag eine Sicherung von allem ab.':IMG.need?'':autoLast?'💾 Automatische Sicherung: einmal am Tag in diesen Ordner. Zuletzt: '+autoLast+'. Zurückholen: Mehr → Datensatz importieren.':'💾 Automatische Sicherung: einmal am Tag in diesen Ordner.';
   if(dirM&&IMG.need){$('#ist_stat').textContent='Der Ordner braucht deine Erlaubnis. Tippe auf „Zugriff erlauben“. Bis dahin kommen die Bilder aus dem Internet.';$('#ist_clean').disabled=true;return}
   $('#ist_clean').disabled=false;
   $('#ist_stat').textContent='Zähle…';
@@ -1404,14 +1418,14 @@ function showStudy(){
   const s=studySet(),rows=[];
   const walk=(id,d)=>{if(s.has(id))rows.push([id,d]);(kids[id]||[]).forEach(k=>walk(k,s.has(id)?d+1:d))};
   data.nodes.filter(n=>!n.parent||!N[n.parent]).forEach(n=>walk(n.id,0));
-  $('#crumbs').textContent='Studienliste';
+  upLearn();
   $('#detail').innerHTML=`<h2>★ Meine Studienliste</h2>`+(s.size
     ?`<p class="hint">${s.size} Struktur${s.size>1?'en':''} · ${cardList('list').length} Karten. Lernen, Karteikarten und Quiz können diese Liste verwenden (im Feld Umfang „Meine Studienliste“ wählen). ✕ entfernt nur diese eine Struktur.</p>`
      +`<div class="row"><button class="p" data-act="studylearn">🎓 Diese Liste lernen</button><button data-act="studyedit">☑ In der Gliederung wählen</button><button data-act="studytree">${treeOnly?'☰ Ganze Gliederung zeigen':'★ Gliederung: nur meine Liste'}</button><button class="d" data-act="studyclear">Liste leeren</button></div>`
      +`<div class="sec"><b>Gewählte Strukturen</b>${rows.map(([id,d])=>`<div class="srow" style="padding-left:${Math.min(d,6)*14}px">${link(id,nm(id))}<button data-unstudy="${esc(id)}" aria-label="${esc(nm(id))} von der Liste nehmen">✕</button></div>`).join('')}</div>`
     :`<p class="hint">Deine Liste ist leer, deshalb verwenden Lernen, Karteikarten und Quiz den ganzen Datensatz. Wähle Strukturen aus, um genau das zu lernen, was du willst: Tippe in der Gliederung auf ☑ oder auf einer Strukturseite auf „☆ Studienliste“.</p><div class="row"><button class="p" data-act="studyedit">☑ In der Gliederung wählen</button></div>`);
   goTab('l');$('#pDetail').scrollTop=0;
-  lastDetail={k:'s'};pushView(lastDetail);
+  pushView({k:'s'});
 }
 function selUpdate(){
   const el=$('#selTx');if(!el)return;
@@ -1492,10 +1506,10 @@ function cardBack(c){
 }
 function showCards(){
   selE=null;ed=null;
-  $('#crumbs').textContent='Karteikarten';
+  upLearn();
   $('#detail').innerHTML='<h2>Karteikarten</h2>'+scopeBarHtml()+'<div id="fbox"></div>';
   startCards();goTab('l');$('#pDetail').scrollTop=0;
-  lastDetail={k:'f'};pushView(lastDetail);
+  pushView({k:'f'});
 }
 function startCards(){
   const all=cardList(cardScopeNow()),b=buildQueue(all);
@@ -1575,7 +1589,7 @@ function showProgress(){
   const fmax=Math.max(1,...fc),flab=i=>i===0?'Heute':i===1?'Morgen':new Date(t0+i*DAY+8*36e5).toLocaleDateString(LANG==='de'?'de-DE':'en-GB',{weekday:'long'});
   /* the cards forgotten most often after they had been learned */
   const hard=all.map(c=>({c,n:normCard(pc[c.key])})).filter(x=>(x.n.lapses|0)>0&&(x.c.kind==='n'?N[x.c.id]:E[x.c.id])).sort((a,b)=>b.n.lapses-a.n.lapses).slice(0,10);
-  $('#crumbs').textContent='Fortschritt';
+  upLearn();
   $('#detail').innerHTML=`<h2>Fortschritt</h2><p class="hint">${esc(dsN(curTitle))}: ${all.length} Karteikarten, ${di.due} heute fällig (${di.fresh} neu, ${di.learning} im Lernen, ${di.review} zu wiederholen).</p>`+
     `<div class="sec"><b>Karteikarten</b>${cnt.map((n,i)=>`<div class="pb"><span>${lbl[i]}</span><i style="width:${Math.round(n/max*60)}%"></i><em>${n}</em></div>`).join('')}`+
     `<span class="hint">${lapses}× vergessen</span>${cnt[0]&&newAmt()?`<br><span class="hint">Bei ${newAmt()} neuen Karten am Tag hast du alles einmal gesehen in ${daysFor(cnt[0])}${(k=>k?`, ⭐ das Wichtigste in ${daysFor(k)}`:'')(cardList('core').filter(c=>normCard(pc[c.key]).st==='new').length)}.</span>`:''}</div>`+
@@ -1586,8 +1600,8 @@ function showProgress(){
     `<div class="sec"><b>Quiz</b>${qz.total?`${qz.right} von ${qz.total} Antworten richtig (${Math.round(qz.right/qz.total*100)}%)`:'<span class="hint">Noch keine Quizantworten.</span>'}</div>`+
     `<div class="row"><button class="p" data-act="cstart">🃏 Karteikarten lernen</button><button data-m="srs">⚙ Lerneinstellungen</button><button class="d" data-act="preset">Lernstand zurücksetzen</button></div>`+
     `<div class="sec"><b>Sicherung</b><span class="hint">Der Lernstand liegt nur auf diesem Gerät. Eine Sicherung schützt ihn und bringt ihn auf ein anderes Gerät.</span><div class="row"><button class="p" data-m="backup">💾 Alles sichern</button><button data-act="pexp">⬇ Lernstand speichern</button><button data-act="pcopy">📋 Kopieren</button><button data-act="pimp">⬆ Importieren</button></div></div>`;
-  goTab('t');$('#pDetail').scrollTop=0;
-  lastDetail={k:'p'};pushView(lastDetail);
+  goTab('l');$('#pDetail').scrollTop=0;
+  pushView({k:'p'});
 }
 document.addEventListener('change',e=>{
   if(e.target.id!=='cscope')return;
@@ -1631,6 +1645,7 @@ const inWords=ms=>{const h=Math.round(ms/36e5);return h<1?'weniger als einer Stu
 /* datasets without any answer yet take one line each, so that Today stays short */
 const slim=i=>Object.keys(lib).length>3&&i.title!==curTitle;
 const slimDeck=i=>`<div class="deck slim"><div><h3>${esc(dsHead(i.title))}${i.core?' ⭐':''}${i.listed?` <button class="tag" data-slist="${esc(i.title)}">★ Studienliste</button>`:''}</h3><span class="hint">${i.learned?(i.learning+i.review?`<button class="tag" data-lonly="${esc(i.title)}|${i.review?'review':'learning'}">${i.learning+i.review} zu wiederholen</button>`:i.learned+' / '+i.total):i.total+' Karten'}${i.capped&&!i.due?' · Tagesmenge erreicht ✓':''}</span></div><button data-open="${esc(i.title)}" aria-label="${esc(dsN(i.title))} ansehen">☰</button>${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 neue</button>`:!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Voraus</button>`:`<button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'} aria-label="${esc(dsN(i.title))} lernen">🎓 Lernen</button>`}</div>`;
+const helpSeen=()=>{try{return !!localStorage.getItem('wg_help')}catch(e){return true}};
 function showToday(){
   if(!autoBusy&&!(langSt&&langSt.fail)&&catItems.some(e=>langOff(e)&&turnable(e)))setTimeout(autoUpdate,300);   /* the change of language was interrupted: go on */
   selE=null;ed=null;
@@ -1645,17 +1660,17 @@ function showToday(){
       `<div class="stats">${i.due?`${[['new',i.fresh,'neu'],['learning',i.learning,'im Lernen'],['review',i.review,'zu wiederholen']].map(([k,n,l])=>n?`<button class="tag" data-lonly="${esc(i.title)}|${k}">${n} ${l}</button>`:'').join('')}`:`<span class="tag">${i.capped?'Tagesmenge erreicht ✓':'Alles erledigt ✓'}</span>`}</div>`+
       `<div class="bar" title="${i.mastered} von ${i.total} Karten sicher"><i style="width:${i.total?Math.round(i.mastered/i.total*100):0}%"></i></div>`+
       `<span class="hint">${i.learned} von ${i.total} Karten begonnen · ${i.mastered} sicher${!i.due&&i.next<Infinity?' · nächste Karte in '+inWords(i.next-Date.now()):''}</span>`+
-      `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Lernen${i.due?' ('+Math.min(i.due,20)+')':''}</button>${!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Vorauslernen (${Math.min(i.ahead,20)})</button>`:''}${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 weitere neue</button>`:''}<button data-open="${esc(i.title)}">☰ Ansehen</button><button data-deckact="${esc(i.title)}|practice" aria-label="Alle Lernwege">🎮</button></div></div>`;
+      `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Lernen${i.due?' ('+Math.min(i.due,20)+')':''}</button>${!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Vorauslernen (${Math.min(i.ahead,20)})</button>`:''}${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 weitere neue</button>`:''}<button data-open="${esc(i.title)}">📖 Nachschlagen</button></div></div>`;
   const mix=infos.length>1?mixPlan():null,pl=planOn(),rest=infos.filter(i=>slim(i)&&!i.learned&&!i.listed&&!(pl&&pl.titles.includes(i.title))),first=infos.filter(i=>!rest.includes(i));
-  $('#detail').innerHTML='<h2>Heute</h2><div class="goal"><div class="bar" title="Tagesziel"><i style="width:'+goalPct+'%"></i></div><span class="hint">'+(dn>=srs.goal?'✓ Ziel erreicht: ':'')+dn+' von '+srs.goal+' Antworten heute'+(sk?' · 🔥 '+sk+' Tag'+(sk>1?'e':'')+' in Folge':'')+'</span></div>'+planLine()+
+  $('#detail').innerHTML='<h2>Heute</h2>'+(helpSeen()?'':'<div class="box" id="helpBox"><b>So findest du dich zurecht</b>'+HELP()+'<div class="row"><button class="p" data-act="helpok">Verstanden</button></div></div>')+'<div class="goal"><div class="bar" title="Tagesziel"><i style="width:'+goalPct+'%"></i></div><span class="hint">'+(dn>=srs.goal?'✓ Ziel erreicht: ':'')+dn+' von '+srs.goal+' Antworten heute'+(sk?' · 🔥 '+sk+' Tag'+(sk>1?'e':'')+' in Folge':'')+'</span></div>'+planLine()+
     '<p class="hint" style="margin-top:4px">'+(totalDue?(repeat?repeat+' zu wiederholen · ':'')+newLeft+' neue heute':'Nichts fällig. Komm später wieder oder stöbere ein wenig.')+'</p>'+
     (mix&&mix.due&&mix.decks>1?'<div class="row" style="margin:0 0 12px"><button class="p" data-act="learnall" style="flex:1;min-height:50px;font-weight:600">🎓 Alles zusammen lernen ('+Math.min(mix.due,20)+')</button></div>':'')+
     '<div id="updn">'+updHtml()+'</div>'+first.map(deck).join('')+caseBox()+confBox()+
     (rest.length?`<details class="dsec" id="unstarted"${first.some(i=>i.learned)?'':' open'}><summary>Noch nicht begonnen (${rest.length})</summary>${rest.map(deck).join('')}</details>`:'')+
     (infos.length?`<div class="row" style="align-items:center"><button data-act="corescope" aria-pressed="${cardScope==='core'}">${cardScope==='core'?'⭐ Nur das Wichtigste · auf alles umschalten':'⭐ Mit dem Wichtigsten anfangen'}</button>${srs.plan?'':'<button data-m="plan">📅 Lernplan bis zu einem Datum</button>'}</div>${cardScope==='core'?'<p class="hint">'+coreNote(infos)+'</p>':''}`:'<p class="hint">Noch keine Datensätze.</p>')+
-    `<div class="row"><button data-m="practice">🎮 Alle Lernwege</button><button data-act="cprog">📈 Fortschritt</button></div>`;
+    '';
   goTab('t');$('#pDetail').scrollTop=0;
-  lastDetail={k:'t'};pushView(lastDetail);
+  pushView({k:'t'});
 }
 /* open another dataset without touching the screen the user is on; the caller then shows what they asked for */
 function switchTo(title){
@@ -1671,7 +1686,6 @@ function openDeck(title,thenLearn,only){
   if(!switchTo(title))return;
   if(thenLearn)showLearn(false,only);else{goTab('o');pushView({k:'o'})}
 }
-const DECK_ACT={cards:()=>showCards(),quiz:()=>{quizScope='all';showQuiz()},practice:()=>showPractice()};
 let ls=null;
 /* question for one card, so a due card can be answered as a multiple-choice question; null when none can be made */
 function questionFor(c){
@@ -1690,10 +1704,10 @@ function showLearn(ahead,only,fresh){
   learnAhead=ahead===true;learnOnly=only||'';
   selE=null;ed=null;
   const go=fresh!==true&&canResume();
-  $('#crumbs').textContent='Lernen';
-  $('#detail').innerHTML='<h2>Lernen</h2>'+scopeBarHtml()+'<div id="lbox"></div>';
+  upLearn();
+  $('#detail').innerHTML='<h2>Lernrunde</h2>'+scopeBarHtml()+'<div id="lbox"></div>';
   go?drawLearn():startLearn();goTab('l');$('#pDetail').scrollTop=0;
-  lastDetail={k:'l'};pushView(lastDetail);
+  pushView({k:'l'});
 }
 /* One session: up to 20 due cards. Cards in review come as a question; new and learning cards as a flashcard. */
 /* what a learn session asks: 'mix' = new cards as flashcards, then questions; 'cards' = flashcards only; 'quiz' = multiple-choice questions only */
@@ -1794,10 +1808,10 @@ const ckey=c=>(c.t?c.t+'|':'')+c.key;
 function showMix(fresh){
   selE=null;ed=null;
   const go=fresh!==true&&canResumeMix();
-  $('#crumbs').textContent='Lernen';
-  $('#detail').innerHTML='<h2>Lernen: alle Datensätze</h2>'+cfgBar()+'<div id="lbox"></div>';
+  upLearn();
+  $('#detail').innerHTML='<h2>Lernrunde: alle Datensätze</h2>'+cfgBar()+'<div id="lbox"></div>';
   go?drawLearn():startMix();goTab('l');$('#pDetail').scrollTop=0;
-  lastDetail={k:'l',mix:1};pushView(lastDetail);
+  pushView({k:'l',mix:1});
 }
 /* the Learn tab goes back to a session over all datasets while one is running */
 const learnTab=()=>canResumeMix()?showMix():showLearn();
@@ -2014,6 +2028,7 @@ const ACT={
   cases:showCases,casenext:caseNext,casestudy:caseStudy,caseagain:()=>showCase(cr.id,true),caseget:()=>caseGet($('[data-act=caseget]')),
   mapx:()=>{mapX=!mapX;try{localStorage.setItem('wg_mapx',mapX?'1':'0')}catch(e){}mapAll=new Set();showMap(mapId)},
   corescope:()=>{cardScope=cardScope==='core'?'all':'core';try{localStorage.setItem('wg_cscope',cardScope)}catch(e){}showToday()},
+  outline:browse,helpok:()=>{try{localStorage.setItem('wg_help','1')}catch(e){}$('#helpBox')?.remove()},
   rswap:()=>{const v=curView;if(v&&v.k==='r'&&v.to)showRoute(v.to,v.id)},route:()=>showRoute(mapId),
   sum:()=>{if(selId)showSummary(selId)},sumhide:()=>{sumHide=!sumHide;const y=$('#pDetail').scrollTop;showSummary(sumId);$('#pDetail').scrollTop=y},sumprint:()=>{try{window.print()}catch(e){toast('Drucken geht hier nicht.')}},
   othl:showOther,next:nextQ,sug:openSug,edgemap:()=>{const e=E[selE];if(e)showMap(e.from,e.id)},
@@ -2140,7 +2155,7 @@ function setSv(s){
   const b=$('#sv');b.style.display=fh?'':'none';
   b.textContent=s==='ok'?'💾':s==='perm'?'💾 ⚠':s==='err'?'💾 ✖':'💾 …';
   b.title=!fh?'':s==='ok'?'Automatisch gespeichert in '+fh.name+' (tippen, um jetzt zu speichern)':s==='perm'?'Tippen, um das Speichern zu erlauben in '+fh.name:s==='err'?'Speichern fehlgeschlagen: '+lastErr+' (tippen für neuen Versuch)':'Prüfe den Zugriff auf die Datei…';
-  $('#mLink').textContent=fh?'🔗 Verknüpft: '+fh.name+' (Datei wechseln)':'🔗 Datei verknüpfen (speichert selbst)';
+  $('#mLink').textContent=fh?'Verknüpft: '+fh.name+' (Datei wechseln)':'Datei verknüpfen';
   $('#mUnlink').style.display=fh?'':'none';
 }
 async function checkPerm(writeNow){
@@ -2179,7 +2194,7 @@ async function linkFile(){
 function unlinkFile(){fh=null;permWait=false;clearTimeout(wt);idbSet(curTitle,null);setSv()}
 
 /* ---------- Library, load, export ---------- */
-const dlg={share:$('#dShareApp'),inst:$('#dInst'),menu:$('#dMenu'),lib:$('#dLib'),cat:$('#dCat'),data:$('#dData'),prompt:$('#dPrompt')};
+const dlg={share:$('#dShareApp'),inst:$('#dInst'),lib:$('#dLib'),cat:$('#dCat'),data:$('#dData'),prompt:$('#dPrompt')};
 function openLib(){
   const k=Object.keys(lib);
   $('#libList').innerHTML=(k.length?k.map(t=>{const g=lib[t].data;
@@ -2201,7 +2216,7 @@ async function saveText(name,text){
   return true;
 }
 async function exportJSON(){
-  if(await saveText((curTitle||'knowledge-graph').replace(/[^\w\-]+/g,'_')+'.json',JSON.stringify(data,null,2)))toast('Datensatz gespeichert. Für alles samt Lernstand nutze ☰ → Alles sichern.');
+  if(await saveText((curTitle||'knowledge-graph').replace(/[^\w\-]+/g,'_')+'.json',JSON.stringify(data,null,2)))toast('Datensatz gespeichert. Für alles samt Lernstand nutze Mehr → Alles sichern.');
 }
 async function copyText(t,okMsg){
   try{await navigator.clipboard.writeText(t);toast(okMsg);return true}
@@ -2210,7 +2225,7 @@ async function copyText(t,okMsg){
 async function copyJSON(){await copyText(JSON.stringify(data,null,2),'JSON in die Zwischenablage kopiert')}
 const progressText=()=>JSON.stringify({type:'wg-progress',version:1,exported:new Date().toISOString(),progress:prog,history:hist,cases:caseProg,roots:rootProg,settings:{srs,learnMode,extraQ}},null,2);
 async function exportProgress(){if(await saveText('flashcard-progress-'+todayStr()+'.json',progressText()))markExport()}
-/* everything in one file; restore it with ☰ → Import dataset (same file picker) */
+/* everything in one file; restore it with More → Import dataset (same file picker) */
 const backupText=()=>JSON.stringify({type:'wg-backup',version:1,exported:new Date().toISOString(),datasets:Object.keys(lib).map(t=>({title:t,saved:lib[t].saved||0,data:lib[t].data,...(lib[t].src?{src:lib[t].src}:{})})),progress:prog,history:hist,cases:caseProg,roots:rootProg,settings:{srs,learnMode,extraQ}});
 const backupName=()=>'study-backup-'+todayStr()+'.json';
 async function backupAll(){
@@ -2533,12 +2548,12 @@ async function openCatalog(){
     await loadIndex();
     renderCatalog();
   }catch(e){
-    box.innerHTML='<p>Der Katalog konnte nicht geladen werden'+(navigator.onLine===false?' (du bist offline)':'')+'.</p><p class="hint">'+esc(e.message)+'. Schon gespeicherte Datensätze findest du weiter unter ☰ → Bibliothek.</p>';
+    box.innerHTML='<p>Der Katalog konnte nicht geladen werden'+(navigator.onLine===false?' (du bist offline)':'')+'.</p><p class="hint">'+esc(e.message)+'. Schon gespeicherte Datensätze findest du weiter unter Mehr → Meine Datensätze.</p>';
   }
 }
 function renderCatalog(){
   const ups=catItems.filter(needsUpdate).length,mis=missing();
-  $('#catList').innerHTML=(mis.length>1?`<div class="box"><b>${mis.length} Datensätze sind noch nicht auf diesem Gerät</b> <span class="hint">(${sizeOf(mis)})</span><br><button class="p" data-getall style="margin-top:8px">⬇ Alle holen</button></div>`:'')+`<label class="chk" style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" id="autoUpd" style="width:20px;height:20px;flex:none;margin:0"${autoUpd?' checked':''}> Datensätze automatisch aktualisieren</label>`+(ups?`<div class="box"><b>${ups} Aktualisierung${ups>1?'en':''} verfügbar</b><p class="hint">Berichtigte und verbesserte Texte. Dein Lernstand, Notizen, Bilder und eigene Einträge bleiben. Zurück geht es unter ☰ → Bibliothek.</p>${ups>1?'<button class="p" data-cupall>🔄 Alle aktualisieren</button>':''}</div>`:'')+(catItems.length?catItems.map((e,i)=>({e,i,o:needsUpdate(e)?0:lib[e.title]?2:1})).sort((a,b)=>a.o-b.o||a.i-b.i).map(({e,i})=>{
+  $('#catList').innerHTML=(mis.length>1?`<div class="box"><b>${mis.length} Datensätze sind noch nicht auf diesem Gerät</b> <span class="hint">(${sizeOf(mis)})</span><br><button class="p" data-getall style="margin-top:8px">⬇ Alle holen</button></div>`:'')+`<label class="chk" style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" id="autoUpd" style="width:20px;height:20px;flex:none;margin:0"${autoUpd?' checked':''}> Datensätze automatisch aktualisieren</label>`+(ups?`<div class="box"><b>${ups} Aktualisierung${ups>1?'en':''} verfügbar</b><p class="hint">Berichtigte und verbesserte Texte. Dein Lernstand, Notizen, Bilder und eigene Einträge bleiben. Zurück geht es unter Mehr → Meine Datensätze.</p>${ups>1?'<button class="p" data-cupall>🔄 Alle aktualisieren</button>':''}</div>`:'')+(catItems.length?catItems.map((e,i)=>({e,i,o:needsUpdate(e)?0:lib[e.title]?2:1})).sort((a,b)=>a.o-b.o||a.i-b.i).map(({e,i})=>{
     const inLib=!!lib[e.title],up=needsUpdate(e),have=inLib&&!up;
     return `<div class="li${have?' have':''}"><div><b>${have?'✓ ':''}${esc(have?dsHead(e.title):dsN(e.title))}</b>${up&&inLib?' <span class="tag">Neuerung da</span>':''}<br><span class="hint">${have?'in der Bibliothek · ':''}${+e.structures||0} Strukturen · ${+e.connections||0} Verbindungen${!have&&e.bytes?' · '+Math.round(e.bytes/1024)+' KB':''}</span>${e.description&&!have?'<div class="hint" style="margin-top:4px">'+esc(e.description)+'</div>':''}</div><div class="row" style="margin:0">${up?`<button class="p" data-cupd="${i}">🔄 Aktualisieren</button>`:`<button${inLib?'':' class="p"'} data-cadd="${i}">${inLib?'Neu holen':'Hinzufügen'}</button>`}</div></div>`}).join(''):'<p class="hint">Der Katalog ist leer.</p>');
 }
@@ -2667,16 +2682,16 @@ async function reloadFresh(){
 let theme='auto';try{theme=localStorage.getItem('wg_theme')||'auto'}catch(e){}
 function applyTheme(){
   if(theme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',theme);
-  const b=document.querySelector('#mTheme');if(b)b.textContent='🌓 Farben: '+({auto:'Auto',light:'Hell',dark:'Dunkel'})[theme];
-  document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.content=theme==='dark'||(theme==='auto'&&/dark/.test(m.media))?'#1b1e26':'#4f6bed'});
+  const b=document.querySelector('#mTheme');if(b)b.textContent='Farben: '+({auto:'Auto',light:'Hell',dark:'Dunkel'})[theme];
+  document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.content=theme==='dark'||(theme==='auto'&&/dark/.test(m.media))?'#1b1e26':'#ffffff'});
 }
 function cycleTheme(){theme=theme==='auto'?'dark':theme==='dark'?'light':'auto';try{localStorage.setItem('wg_theme',theme)}catch(e){}applyTheme()}
 applyTheme();
 /* text size for reading on the phone: Normal, Large, Larger */
 const FZ={'1':'Normal','1.13':'Groß','1.27':'Größer'};
 let fz='1';try{fz=localStorage.getItem('wg_fz')||'1'}catch(e){}
-function applyFz(){if(!FZ[fz])fz='1';document.documentElement.style.setProperty('--fz',fz);const b=$('#mFz');if(b)b.textContent='🔠 Schrift: '+FZ[fz]}
-function cycleFz(){const k=Object.keys(FZ);fz=k[(k.indexOf(fz)+1)%k.length];try{localStorage.setItem('wg_fz',fz)}catch(e){}applyFz();toast('Schriftgröße: '+FZ[fz])}
+function applyFz(){if(!FZ[fz])fz='1';document.documentElement.style.setProperty('--fz',fz);const b=$('#mFz');if(b)b.textContent='Schrift: '+FZ[fz]}
+function cycleFz(){const k=Object.keys(FZ);fz=k[(k.indexOf(fz)+1)%k.length];try{localStorage.setItem('wg_fz',fz)}catch(e){}applyFz();toast('Schrift: '+FZ[fz])}
 applyFz();
 function setupSW(){
   if(!('serviceWorker' in navigator)||!webVersion())return;
@@ -2786,7 +2801,7 @@ async function planSet(p,msg){
 $('#p_ok').onclick=()=>planSet(planForm(),'Plan gespeichert. „Heute“ zeigt, was dran ist.');
 $('#p_end').onclick=()=>planSet(null,'Plan beendet.');
 /* nothing to work on until a dataset is open */
-const need=fn=>(...a)=>{if(!curTitle){toast('Importiere zuerst einen Datensatz (☰ → Datensatz importieren).');return}return fn(...a)};
+const need=fn=>(...a)=>{if(!curTitle){toast('Importiere zuerst einen Datensatz (Mehr → Datensatz importieren).');return}return fn(...a)};
 /* ---------- Practice games (no scheduling; just for fun and revision) ---------- */
 let pg_=null;   /* {g:'menu'|'match'|'path'|'speed', ...} */
 let SPEED_MS=60000,spdTimer=0;
@@ -2863,6 +2878,12 @@ function testHtml(T){
     (bad.length?`<div class="sec"><b>Noch einmal ansehen (${bad.length})</b>${bad.map(x=>`<div class="fc" style="min-height:0;padding:12px"><div>${x.q.q}</div><div style="margin-top:6px">✓ <b>${esc(x.q.correct)}</b></div><div class="hint">${x.picked<0?'Nicht beantwortet':'Deine Antwort: '+esc(x.opts[x.picked])}</div>${x.picked<0?'':whyNot(x.q,x.opts[x.picked],x.id)}<div>${N[x.id]?link(x.id,'📖 '+nm(x.id)):''}</div></div>`).join('')}<div class="row"><button data-pg="tl">★ Auf meine Studienliste</button></div></div>`:'')+
     `<div class="row"><button class="p" data-pg="start-test" data-n="${T.n}">Neuer Test</button><button data-pg="menu">Zurück</button></div>`;
 }
+/* the start page of Learn; a test that is running is not dropped without asking */
+function goHub(){
+  const T=pg_;
+  if(T&&T.g==='test'&&!T.over&&T.qs.some(x=>x.picked>=0)&&curView.k==='g'&&curView.g==='test')return ask('Diesen Test abbrechen? Deine Antworten zählen dann nicht.','Beenden').then(y=>{if(y&&pg_===T)showPractice()});
+  showPractice();
+}
 function showPractice(g,n){
   selE=null;ed=null;
   if(g==='match')pg_=newMatch()||{g:'menu',msg:'In diesem Umfang gibt es nicht genug Strukturen mit Beschreibung.'};
@@ -2875,7 +2896,7 @@ function showPractice(g,n){
   clearInterval(spdTimer);
   drawPractice();goTab('l');$('#pDetail').scrollTop=0;
   if(pg_.g==='speed')spdTimer=setInterval(speedTick,250);
-  lastDetail={k:'g',g:pg_.g==='menu'?undefined:pg_.g};pushView(lastDetail);
+  pushView({k:'g',g:pg_.g==='menu'?undefined:pg_.g});
 }
 /* ---------- Cases: short patient stories that connect several datasets ----------
    Content: datasets/cases/cases.json, listed in the catalog index, kept on the device (kv "cases"). Results: kv "caseProg"
@@ -2908,19 +2929,19 @@ function casesWith(n){
 const casesHtml=n=>{const l=casesWith(n);return l.length?`<details class="dsec" id="ncases"><summary>In Fällen (${l.length})</summary>${l.map(c=>`<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>🩺 ${esc(c.title)}</b><small>${esc(caseSys(c))}</small></button></div>`).join('')}</details>`:''};
 let cr=null;
 function showCases(){
-  selE=null;ed=null;upWays();
+  selE=null;ed=null;upLearn();
   const g=[['Zu wiederholen',caseDue],['Neu',c=>!caseProg[c.id]],['Erledigt',c=>caseProg[c.id]&&!caseDue(c)]],full=caseList.filter(c=>caseProg[c.id]&&caseProg[c.id].r===caseProg[c.id].of).length;
   $('#detail').innerHTML='<h2>🩺 Fälle</h2><p class="hint">Kurze Geschichten, in denen mehrere Systeme zusammenspielen. Finde heraus, was passiert ist, und bringe die Ereignisse in die richtige Reihenfolge.</p>'+
     (caseList.length?`<div class="bar"><i style="width:${Math.round(full/caseList.length*100)}%"></i></div><p class="hint">${full} von ${caseList.length} ohne Fehler gelöst</p>`+g.map(([t,f])=>{const l=caseList.filter(f).sort((a,b)=>(a.level|0)-(b.level|0));return l.length?`<div class="sec"><b>${t} (${l.length})</b>${l.map(c=>{const p=caseProg[c.id];return `<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>${esc(c.title)}</b><small>${['Leicht','Mittel','Schwer'][Math.max(0,Math.min(2,(c.level|0)-1))]}${p?` · zuletzt ${p.r} von ${p.of}${p.r===p.of?' ✓':''}`:''} · ${esc(caseSys(c))}</small></button></div>`}).join('')}</div>`:''}).join('')+'<p class="hint">Erfundene Geschichten zum Lernen, keine medizinische Beratung.</p>'
     :'<div class="row"><button class="p" data-act="caseget">⬇ Fälle holen</button></div><div id="caseMsg" aria-live="polite"></div>');
-  goTab('l');$('#pDetail').scrollTop=0;lastDetail={k:'c'};pushView(lastDetail);
+  goTab('l');$('#pDetail').scrollTop=0;pushView({k:'c'});
 }
 function showCase(id,again){
   const c=caseOf(id);if(!c)return showCases();
   selE=null;ed=null;
   if(again||!cr||cr.id!==id||cr.sha!==caseSha)cr={id,sha:caseSha,i:0,qs:c.qs.map(q=>({ord:shuffle(q.o.map((_,i)=>i)),pick:-1})),ord:shuffle(c.chain.map((_,i)=>i)),k:0,miss:0,bad:-1,over:false};
   if(cr.k===0&&cr.ord.every((x,i)=>x===i))cr.ord.reverse();
-  drawCase();goTab('l');$('#pDetail').scrollTop=0;lastDetail={k:'c',id};pushView(lastDetail);
+  drawCase();goTab('l');$('#pDetail').scrollTop=0;pushView({k:'c',id});
 }
 function drawCase(){
   const c=caseOf(cr.id),nq=c.qs.length;upTo('data-act="cases"','Fälle');
@@ -2973,25 +2994,20 @@ async function caseGet(b){
 }
 function drawPractice(){
   const sc=cardScopeNow(),o=scopeOptions(!!(selId&&N[selId])),P_=pg_;
-  $('#crumbs').textContent='Üben';
+  if(pg_.g==='menu')$('#crumbs').textContent='Lernen';else upLearn();
   const inTest=P_.g==='test',rnd={pair:'🔀 Unterscheiden',root:'🏛 Wortstämme'}[P_.g];
-  const head=inTest?'<h2>📝 Test</h2>':rnd?`<h2>${rnd}</h2>`:(P_.g==='menu'?'<h2>Alle Lernwege</h2>':'<h2>🎮 Üben</h2>')+scopeBarHtml(P_.g==='menu'?'m':'')+'<div class="qh cfgx"><span class="hint">Umfang</span>'+scopeSel('pscope','Umfang beim Üben',sc,o)+'</div>';
+  const head=inTest?'<h2>📝 Test</h2>':rnd?`<h2>${rnd}</h2>`:(P_.g==='menu'?'<h2>Lernen</h2>':'<h2>🎮 Üben</h2>')+scopeBarHtml(P_.g==='menu'?'m':'')+'<div class="qh cfgx"><span class="hint">Umfang</span>'+scopeSel('pscope','Umfang beim Üben',sc,o)+'</div>';
   let h=head;
   if(P_.g==='menu'){
-    const ts=(P().tests||[]).slice(-5),sp=P().speed|0,way=(at,ic,t,d)=>`<button ${at}><i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${d}</small></span></button>`;
+    const ts=(P().tests||[]).slice(-5),sp=P().speed|0,way=(at,ic,t,d)=>`<button ${at}><i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${d}</small></span></button>`,
+      on=ls&&ls.queue.length&&ls.done&&(canResumeMix()||canResume()),di=deckInfo(curTitle),group=(t,...w)=>`<div class="sec"><b>${t}</b><div class="ways two">${w.join('')}</div></div>`;
     h+=(P_.msg?`<p class="hint">${esc(P_.msg)}</p>`:'')+
-      '<div class="sec"><b>Nach deinem Zeitplan</b><div class="ways">'+way('data-pg="learn"','🎓','Lernen','Karten und Fragen, was heute dran ist')+way('data-m="cards"','🃏','Karteikarten','Überlegen, umdrehen, selbst bewerten')+'</div></div>'+
-      '<div class="sec"><b>Frei üben</b><div class="ways">'+
-        way('data-m="quiz"','🎲','Quiz','Fragen ohne Ende mit vier Antworten')+
-        way('data-m="cases"','🩺','Fälle','Was ist diesem Menschen passiert?')+
-        way('data-pg="start-match"','🔗','Paare finden','Tippe auf einen Namen, dann auf die Beschreibung')+
-        way('data-pg="start-path"','🧭','Weg ordnen','In welcher Reihenfolge fließt das Blut oder das Signal?')+
-        way('data-pg="start-speed"','⏱','Schnellrunde','So viele du schaffst in '+Math.round(SPEED_MS/1000)+' Sekunden'+(sp?' · dein Rekord: '+sp:''))+
-        way('data-m="conf"','🔀','Verwechslungen','Was du verwechselt hast, nebeneinander')+
-        way('data-m="roots"','🏛','Wortstämme','Griechische und lateinische Namen verstehen')+
-        way('data-m="hear"','🎧','Vorlesen','Zuhören, Hände frei')+'</div></div>'+
-      '<div class="sec"><b>Teste dich</b><p class="hint" style="margin:0">Wie eine Prüfung: erst alle Fragen, dann das Ergebnis mit deinen schwachen Themen.</p><div class="row">'+[10,20,40].map(n=>`<button data-pg="start-test" data-n="${n}">📝 ${n} Fragen</button>`).join('')+'</div>'+(ts.length?'<p class="hint">Deine letzten Ergebnisse: '+ts.map(x=>Math.round(x.r/x.n*100)+'%').join(' · ')+'</p>':'')+'</div>'+
-      '<p class="hint">Freies Üben zählt für dein Tagesziel, ändert aber nicht den Zeitplan deiner Karten.</p>';
+      `<div class="row"><button class="p" data-pg="learn" style="flex:1;min-height:56px;font-weight:600">🎓 ${on?'Runde fortsetzen ('+ls.queue.length+' left)':'Lernrunde starten'}</button></div><p class="hint">${di&&di.due?di.due+' Karten sind heute in diesem Datensatz dran.':'Karten und Fragen, passend zu deinem Zeitplan.'}</p>`+
+      group('Karten und Fragen',way('data-m="cards"','🃏','Karteikarten','Überlegen, umdrehen, selbst bewerten'),way('data-m="quiz"','🎲','Quiz','Fragen ohne Ende mit vier Antworten'),way('data-m="cases"','🩺','Fälle','Was ist diesem Menschen passiert?'),way('data-m="hear"','🎧','Vorlesen','Zuhören, Hände frei'))+
+      '<div class="sec"><b>Teste dich</b><p class="hint" style="margin:0">Wie eine Prüfung: erst alle Fragen, dann das Ergebnis mit deinen schwachen Themen.</p><div class="row r3">'+[10,20,40].map(n=>`<button data-pg="start-test" data-n="${n}">${n} Fragen</button>`).join('')+'</div>'+(ts.length?'<p class="hint">Deine letzten Ergebnisse: '+ts.map(x=>Math.round(x.r/x.n*100)+'%').join(' · ')+'</p>':'')+'</div>'+
+      group('Spiele und Fachwörter',way('data-pg="start-match"','🔗','Paare finden','Name und Beschreibung'),way('data-pg="start-path"','🧭','Weg ordnen','In welcher Reihenfolge fließt das Blut oder das Signal?'),way('data-pg="start-speed"','⏱','Schnellrunde','So viele du schaffst in '+Math.round(SPEED_MS/1000)+' Sekunden'+(sp?' · dein Rekord: '+sp:'')),way('data-m="conf"','🔀','Verwechslungen','Was du verwechselt hast, nebeneinander'),way('data-m="roots"','🏛','Wortstämme','Griechische und lateinische Namen verstehen'))+
+      group('Plan und Fortschritt',way('data-m="prog"','📈','Fortschritt','Was du kannst, was noch fehlt'),way('data-m="study"','★','Meine Studienliste','Nur lernen, was du auswählst'),way('data-m="plan"','📅','Lernplan bis zu einem Datum','Für eine Prüfung: wie viel am Tag'),way('data-m="srs"','⚙','Lerneinstellungen','Neue Karten am Tag, Tagesziel'))+
+      '<p class="hint">Quiz und Spiele zählen für dein Tagesziel, ändern aber nicht den Zeitplan deiner Karten.</p>';
   }else if(inTest){h+=testHtml(P_);
   }else if(rnd){h+=roundHtml(P_);
   }else if(P_.g==='speed'){
@@ -3029,8 +3045,7 @@ document.addEventListener('click',e=>{
   if(pg_.g==='test'){
     const T=pg_,go=i=>{T.i=i;drawPractice();$('#pDetail').scrollTop=0};
     if(a==='tl'){const s=studySet();let k=0;T.qs.forEach(x=>{if(x.picked!==x.ok&&N[x.id]&&!s.has(x.id)){s.add(x.id);k++}});saveStudy(s);renderTree();toast(k?k+' Struktur'+(k>1?'en':'')+' zur Studienliste hinzugefügt.':'Sie stehen schon alle auf deiner Studienliste.');return}
-    if(a==='menu'&&!T.over&&T.qs.some(x=>x.picked>=0)){ask('Diesen Test abbrechen? Deine Antworten zählen dann nicht.','Beenden').then(y=>{if(y&&pg_===T)showPractice()});return}
-    if(a==='menu')return showPractice();
+    if(a==='menu')return goHub();
     if(T.over)return;
     if(a==='tq'){T.qs[T.i].picked=+b.dataset.i;return drawPractice()}
     if(a==='tb'&&T.i)return go(T.i-1);
@@ -3088,16 +3103,15 @@ function confAll(){
   return out.sort((x,y)=>y.n-x.n||y.d-x.d);
 }
 const confDue=()=>confAll().filter(x=>x.due<=Date.now());
-const upTo=(act,l)=>{$('#crumbs').innerHTML=`<span class="lk" ${act} tabindex="0" role="link">‹ ${l}</span>`},upWays=()=>upTo('data-m="practice"','Alle Lernwege');
 function showConf(){
-  selE=null;ed=null;upWays();
+  selE=null;ed=null;upLearn();
   const l=confAll(),due=l.filter(x=>x.due<=Date.now()).length,done=Object.keys(lib).reduce((s,t)=>s+Object.values((prog[t]||{}).conf||{}).filter(v=>v.ok>=CONF_DONE).length,0),by={};
   l.forEach(x=>(by[x.t]??=[]).push(x));
   $('#detail').innerHTML='<h2>🔀 Verwechslungen</h2><p class="hint">Paare, die du beim Lernen, im Quiz oder im Test verwechselt hast. Sieh sie dir nebeneinander an und übe dann, sie zu unterscheiden. Nach drei fehlerfreien Runden an verschiedenen Tagen verschwindet ein Paar.</p>'+
     (l.length?`<div class="row"><button class="p" data-pg0="pair" style="flex:1;min-height:48px">🔀 Unterscheiden (${Math.min(10,due||l.length)})</button></div>${due?'':'<p class="hint">Heute ist nichts zu wiederholen. Du kannst trotzdem üben, das zählt nur nicht als neuer Tag.</p>'}`+
       Object.entries(by).map(([t,a])=>`<div class="sec"><b>${esc(dsN(t))} (${a.length})</b>${a.slice(0,30).map(x=>`<div class="cr"><button class="cgo" data-cmp="${esc(x.a)}" data-cmpb="${esc(x.b)}" data-xt="${esc(t)}"><b>${esc(x.na)} ⇄ ${esc(x.nb)}</b><small>${x.n}× verwechselt${x.ok?' · unterschieden '+x.ok+' von '+CONF_DONE:''}</small></button></div>`).join('')}${a.length>30?`<p class="hint">und ${a.length-30} weitere</p>`:''}</div>`).join('')
     :'<p>Noch nichts da. Wählst du eine falsche Antwort, merkt sich die App hier die beiden Strukturen.</p>')+(done?`<p class="hint">✓ ${done} Paar${done>1?'e':''} sicher unterschieden.</p>`:'');
-  goTab('l');$('#pDetail').scrollTop=0;lastDetail={k:'x'};pushView(lastDetail);
+  goTab('l');$('#pDetail').scrollTop=0;pushView({k:'x'});
 }
 const confBox=()=>{const n=confDue().length;return n<3?'':`<div class="box" id="confBox">🔀 <b>Du verwechselst ${n} Paare</b><div class="row" style="margin-top:6px"><button data-pg0="pair">Unterscheiden</button><button data-act="conf">Zeigen</button></div></div>`};
 /* ---------- Compare: two structures side by side ---------- */
@@ -3123,12 +3137,12 @@ function cmpHtml(a,b){
 }
 function showCmp(a,b){
   if(!N[a])return;if(b===a||!N[b])b='';
-  selE=null;ed=null;$('#crumbs').innerHTML='Vergleich: '+link(a,nm(a));
+  selE=null;ed=null;upNode(a);
   const near=[...new Set([...Object.values(P().conf||{}).filter(v=>v.a===a||v.b===a).map(v=>v.a===a?v.b:v.a),...(kids[N[a].parent]||[])])].filter(i=>i!==a&&i!==b&&N[i]).slice(0,8),items=pickItems(data.nodes.filter(n=>n.id!==a),[]);
   $('#detail').innerHTML=`<h2>⚖ Vergleichen</h2>${b?'':`<p><b>${esc(nm(a))}</b> und …</p>`}`+(b?cmpHtml(a,b)+(pairQs(a,b).length?`<div class="row"><button class="p" data-pg0="pair" data-a="${esc(a)}" data-b="${esc(b)}">🔀 Frag mich zu diesen beiden</button></div>`:''):'')+
     `<div class="noprint">${pickFld(b?nm(a)+' mit etwas anderem vergleichen':'Zweite Struktur','cmp2','',items,'Namen tippen zum Suchen…')}${near.length?`<div class="sec"><b>Leicht zu verwechselnde Nachbarn</b><div class="chips">${near.map(i=>`<span class="lk" data-cmp="${esc(a)}" data-cmpb="${esc(i)}" tabindex="0" role="button">${esc(nm(i))}</span>`).join('')}</div></div>`:''}</div>`;
   wirePick('cmp2',items,null,v=>{if(v)showCmp(a,v)});
-  goTab('d');$('#pDetail').scrollTop=0;hydrateImgs();lastDetail={k:'v',id:a,to:b};pushView(lastDetail);
+  goTab('d');$('#pDetail').scrollTop=0;hydrateImgs();pushView({k:'v',id:a,to:b});
 }
 /* questions with only these two as answers; a clue is used only when it fits one of them and not the other */
 function pairQs(a,b){
@@ -3210,14 +3224,14 @@ function showRoots(k){
   selE=null;ed=null;const r=k&&rootMap().get(k);
   if(r){
     const more=r.terms.length-200;
-    $('#crumbs').innerHTML='<span class="lk" data-act="roots" tabindex="0" role="link">Wortstämme</span> › '+esc(r.w);
+    upTo('data-act="roots"','Wortstämme');
     $('#detail').innerHTML=`${`<div class="hrow"><h2>${esc(r.w)}</h2></div>`}<p><span class="tag">${esc(r.lang||'Wortstamm')}</span> ‘${esc(rootMeans(r))}’</p><div class="sec"><b>In ${r.terms.length} Begriff${r.terms.length>1?'en':''}</b>${r.terms.slice(0,200).map(x=>`<div class="cr"><button class="cgo" data-xgo="${esc(x.id)}" data-xt="${esc(x.t)}"><b>${rootMark(r.w,x.name)}</b><small>${esc(clip(x.fn,90))}${manyDs()?' · '+esc(dsShort(x.t)):''}</small></button></div>`).join('')}${more>0?`<p class="hint">und ${more} weitere</p>`:''}</div>`;
   }else{
-    k='';const l=rootList(),kn=l.filter(x=>rootKnown(x.k)).length;upWays();
+    k='';const l=rootList(),kn=l.filter(x=>rootKnown(x.k)).length;upLearn();
     $('#detail').innerHTML='<h2>🏛 Wortstämme</h2><p class="hint">Fachwörter sind aus griechischen und lateinischen Bausteinen zusammengesetzt. Lerne die häufigen, dann verstehst du auch Wörter, die du nie gesehen hast.</p>'+
       (l.length?`<div class="bar"><i style="width:${Math.round(kn/l.length*100)}%"></i></div><p class="hint">${kn} von ${l.length} Wortstämmen bekannt</p>${l.length>=8?'<div class="row"><button class="p" data-pg0="root" style="flex:1;min-height:48px">🏛 10 Wortstämme üben</button></div>':''}<input id="rootq" type="search" autocomplete="off" placeholder="Wortstamm, Bedeutung oder Begriff…" aria-label="Wortstämme suchen" value="${esc(rootQ)}" style="margin:12px 0 6px"><div id="rootl">${rootRows()}</div>`:'<p>In deinen Datensätzen steht keine Herkunft in der Form: griechisch haima \'Blut\'.</p>');
   }
-  goTab('l');$('#pDetail').scrollTop=0;lastDetail={k:'w',id:k||''};pushView(lastDetail);
+  goTab('l');$('#pDetail').scrollTop=0;pushView({k:'w',id:k||''});
 }
 document.addEventListener('input',e=>{if(e.target.id==='rootq'){rootQ=e.target.value;const l=$('#rootl');if(l)l.innerHTML=rootRows()}});
 /* meanings that are too close to stand next to each other as options */
@@ -3300,13 +3314,13 @@ function hearDraw(){
     `<div class="rt"><button data-hear="prev" aria-label="Zurück"${he.i?'':' disabled'}>⏮</button><button class="p" data-hear="play">${he.on?'⏸ Pause':'▶ Abspielen'}</button><button data-hear="next" aria-label="Weiter">⏭</button></div><div class="row"><button data-hear="star">${studySet().has(n.id)?'★ Auf der Studienliste':'☆ Auf die Studienliste'}</button></div>`;
 }
 function showHear(){
-  selE=null;ed=null;upWays();
+  selE=null;ed=null;upLearn();
   const sig=hearSig();if(!he||he.sig!==sig||he.ids.some(i=>!N[i])){hearStop();he={sig,ids:hearIds(),i:0,on:false,tok:0}}
   const s=(id,lab,v,o)=>`<div class="qh"><span class="hint">${lab}</span>${scopeSel(id,lab,v,o)}</div>`;
   $('#detail').innerHTML='<h2>🎧 Vorlesen</h2>'+(canSay?scopeBarHtml()+s('hscope','Umfang',cardScopeNow(),scopeOptions(!!(selId&&N[selId]))).replace('"qh"','"qh cfgx"')+'<div id="hear"></div>'+
     `<details class="dsec"><summary>Einstellungen</summary>${s('hdir','Was kommt zuerst',hp.dir,[['nf','Name, dann Beschreibung'],['fn','Beschreibung, dann Name']])}${s('hgap','Zeit zum Überlegen',String(hp.gap),[['1','1 Sekunde'],['3','3 Sekunden'],['6','6 Sekunden']])}${s('hrate','Tempo',String(hp.rate),[['0.7','Langsam'],['0.9','Normal'],['1.1','Schnell']])}${s('hmix','Reihenfolge',hp.mix?'1':'0',[['1','Gemischt'],['0','Wie in der Gliederung']])}</details><p class="hint">Nutzt die Stimme deines Geräts und lässt den Bildschirm an, weil viele Handys sonst verstummen. Vorlesen ändert den Zeitplan deiner Karten nicht.</p>`
     :'<p>Dieser Browser kann nicht vorlesen. Versuche Chrome auf Android oder Safari auf dem iPhone.</p>');
-  hearDraw();goTab('l');$('#pDetail').scrollTop=0;lastDetail={k:'h'};pushView(lastDetail);
+  hearDraw();goTab('l');$('#pDetail').scrollTop=0;pushView({k:'h'});
 }
 document.addEventListener('change',e=>{
   const id=e.target.id,v=e.target.value;if(!['hscope','hdir','hgap','hrate','hmix'].includes(id))return;
@@ -3329,7 +3343,7 @@ let sbKind='';
 const sbCur=()=>{const sc=sbKind==='q'?curScope():cardScopeNow();return selId&&N[selId]&&(sc==='branch'||sc==='node')?N[selId].name:''};
 function sbSync(){const el=document.querySelector('.sbar');if(el)el.outerHTML=sbarHtml()}
 /* one line says what is being learned; a tap opens the choices (dataset, structure, scope, method). Closed after a start of the app. */
-const cfgBar=more=>`<div class="sbt"><button id="sbTog" aria-expanded="${document.documentElement.classList.contains('cfg')}"><span id="sbTx"></span><span aria-hidden="true">⚙</span></button>${more?'<button data-m="practice" aria-label="Alle Lernwege" title="Alle Lernwege">🎮</button>':''}</div>`;
+const cfgBar=()=>`<div class="sbt"><button id="sbTog" aria-expanded="${document.documentElement.classList.contains('cfg')}"><span id="sbTx"></span><span aria-hidden="true">⚙</span></button></div>`;
 function cfgText(){
   const t=$('#sbTx');if(!t)return;
   const v=[...document.querySelectorAll('#detail .cfgx select')].map(x=>x.selectedOptions[0]&&x.value!=='all'?x.selectedOptions[0].textContent:''),b=$('#sb_t'),
@@ -3340,7 +3354,7 @@ new MutationObserver(cfgText).observe($('#detail'),{childList:true,subtree:true}
 document.addEventListener('click',e=>{const b=e.target.closest('#sbTog');if(b)b.setAttribute('aria-expanded',document.documentElement.classList.toggle('cfg'))});
 function scopeBarHtml(kind){
   sbKind=kind||'';
-  return cfgBar(kind!=='m')+sbarHtml();
+  return cfgBar()+sbarHtml();
 }
 function sbarHtml(){
   const titles=Object.keys(lib),cur=sbCur();
@@ -3424,8 +3438,8 @@ function goBack(){
   }catch(e){showToday()}
 }
 const MENU={lang:()=>setLang(LANG==='de'?'en':'de'),
-  lib:openLib,
-  cat:openCatalog,inst:showInstall,srs:openSrs,plan:need(openPlan),study:need(showStudy),practice:need(()=>showPractice()),cases:need(showCases),hear:need(showHear),roots:need(()=>showRoots()),conf:need(showConf),theme:cycleTheme,upd:checkUpdate,fresh:reloadFresh,quiz:need(()=>{quizScope='all';showQuiz()}),
+  more:showMore,lib:openLib,
+  cat:openCatalog,inst:showInstall,srs:openSrs,plan:need(openPlan),study:need(showStudy),practice:need(goHub),cases:need(showCases),hear:need(showHear),roots:need(()=>showRoots()),conf:need(showConf),theme:cycleTheme,upd:checkUpdate,fresh:reloadFresh,quiz:need(()=>{quizScope='all';showQuiz()}),
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();dlg.prompt.showModal()},
   cards:need(showCards),chk:need(showCheck),prog:need(showProgress),img:need(()=>prefetchImages(true)),
@@ -3435,21 +3449,15 @@ const MENU={lang:()=>setLang(LANG==='de'?'en':'de'),
   addN:need(()=>editNode({id:uid(),name:'',parent:selId,etymology:'',function:''},true)),
   addE:need(()=>editEdge({id:uid(),from:selId,to:'',name:'',etymology:'',function:''},true))
 };
-const menuPage=n=>{dlg.menu.querySelectorAll('[data-page]').forEach(x=>{x.hidden=x.dataset.page!==String(n)});dlg.menu.scrollTop=0};
-$('#bMenu').onclick=()=>{menuPage(1);dlg.menu.showModal()};
-dlg.menu.addEventListener('click',e=>{const b=e.target.closest('[data-mp]');if(b)menuPage(b.dataset.mp)});
 $('#title').onclick=()=>openLib();
 $('#bOpen').onclick=()=>{collapsed.clear();renderTree()};
 $('#bShut').onclick=()=>{collapsed=new Set(Object.keys(kids));renderTree()};
-$('#bRand').onclick=need(()=>{quizScope='all';showQuiz()});
-$('#bCards').onclick=need(showCards);
-$('#bToday').onclick=need(showToday);
 let tqT=null;
 $('#tq').oninput=e=>{treeQ=e.target.value;clearTimeout(tqT);tqT=setTimeout(renderTree,200)};
 $('#tf').onchange=e=>{treeF=e.target.value;renderTree()};
+$('#bFlt').onclick=()=>{const f=$('.tfilter'),on=f.hidden;f.hidden=!on;$('#bFlt').setAttribute('aria-expanded',on);if(on)$('#tq').focus();else if(treeQ||treeF){treeQ=treeF=$('#tq').value=$('#tf').value='';renderTree()}};
 $('#bStar').onclick=need(()=>{if(!studySet().size){toast('Deine Studienliste ist leer. Tippe auf ☑, um Strukturen zu wählen.');return}treeOnly=!treeOnly;goTab('o');renderTree()});
 $('#bSel').onclick=need(()=>{goTab('o');setSelMode(!selMode)});
-$('#bLearn').onclick=need(learnTab);
 
 /* keyboard (computer): Enter opens links and outline rows; in Learn, Flashcards and Quiz: Space or Enter shows the answer or goes on,
    1 to 4 choose an answer or rate (Again, Hard, Good, Easy), arrow keys fold and unfold the outline */
@@ -3495,7 +3503,6 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-opt]'))return answer(x);
   if(x=t.closest('[data-unstudy]')){const s=studySet();s.delete(x.dataset.unstudy);saveStudy(s);if(!s.size&&cardScope==='list'){cardScope='all';try{localStorage.setItem('wg_cscope','all')}catch(e){}}renderTree();showStudy();return}
   if(x=t.closest('[data-ahead]')){if(!switchTo(x.dataset.ahead))return;showLearn(true);return}
-  if(x=t.closest('[data-deckact]')){const[ti,k]=x.dataset.deckact.split('|');if(!switchTo(ti))return;DECK_ACT[k]();return}
   if(x=t.closest('[data-lopt]'))return learnAnswer(x);
   if(x=t.closest('[data-lrate]'))return learnRate(+x.dataset.lrate);
   if(x=t.closest('[data-crate]'))return rateCard(+x.dataset.crate);
@@ -3524,13 +3531,13 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-xgo]')){const id=x.dataset.xgo;if(switchTo(x.dataset.xt)){q.value='';list.style.display='none';selectNode(id)}return}
   if(x=t.closest('[data-go]'))return selectNode(x.dataset.go);
   if(x=t.closest('[data-edge]'))return showEdge(x.dataset.edge);
-  if(x=t.closest('[data-tab]')){const tb=x.dataset.tab;if(tb==='t')return need(showToday)();if(tb==='l')return need(learnTab)();goTab(tb);pushView(tb==='o'?{k:'o'}:(lastDetail||{k:'o'}));return}
-  if(x=t.closest('[data-m]')){dlg.menu.close();return MENU[x.dataset.m]()}
+  if(x=t.closest('[data-tab]')){const tb=x.dataset.tab;if(tb==='t')return curTitle?showToday():browse();if(tb==='l')return need(goHub)();return tb==='m'?showMore():browse()}
+  if(x=t.closest('[data-m]')){return MENU[x.dataset.m]()}
   if(t.closest('[data-limp]')){dlg.lib.close();MENU.data();return}
   if(t.closest('[data-wel]')){MENU.data();return}
   if(t.closest('[data-lcat]')){dlg.lib.close();dlg.data.close();MENU.cat();return}
   if(x=t.closest('[data-getall]')){getAll(x);return}
-  if(t.closest('[data-seen]')){markSeen(catItems.map(e=>e.title)).then(updNote);toast('Du findest sie jederzeit unter ☰ → Katalog.');return}
+  if(t.closest('[data-seen]')){markSeen(catItems.map(e=>e.title)).then(updNote);toast('Du findest sie jederzeit unter Mehr → Katalog.');return}
   if(t.closest('[data-langretry]')){langSt=null;updNote();lookForDataUpdates();return}
   if(t.closest('[data-keepen]')){try{localStorage.setItem('wg_lang','en')}catch(x){}document.querySelectorAll('[data-langhint]').forEach(x=>x.remove());return}
   if(t.closest('[data-updok]')){updDone=[];updNote();return}
@@ -3548,7 +3555,7 @@ document.addEventListener('click',e=>{
 });
 
 /* ---------- Back button / history ---------- */
-let histReady=false,curView={k:'o'},lastDetail=null,restoring=false,exitUntil=0,toastT=0;
+let histReady=false,curView={k:'o'},restoring=false,exitUntil=0,toastT=0;
 const vkey=v=>JSON.stringify(v||null);
 /* long messages stay longer on screen */
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',Math.min(6000,1800+String(m).length*40))}
@@ -3586,16 +3593,18 @@ function restoreView(v){
     else if(v&&v.k==='m'&&N[v.id])showMap(v.id);
     else if(v&&v.k==='r'&&(N[v.id]||netAll().N[v.id]))showRoute(v.id,v.to);
     else if(v&&v.k==='u'&&N[v.id])showSummary(v.id);
+    else if(v&&v.k==='a')showMore();
     else{goTab('o');curView={k:'o'};return}
     curView=v;
   }finally{restoring=false}
 }
+const homeV=()=>curTitle?{k:'t',t:curTitle}:{k:'o',t:curTitle};
 function initHist(){
   if(histReady)return;
   try{
     history.replaceState({wg:0},'');
-    history.pushState({wg:1,v:{k:'o'}},'');
-    if(vkey(curView)!==vkey({k:'o'}))history.pushState({wg:1,v:curView},'');   /* the page on screen at the first tap: closing a dialog or going back returns to it */
+    history.pushState({wg:1,v:homeV()},'');
+    if(vkey(curView)!==vkey(homeV()))history.pushState({wg:1,v:curView},'');   /* the page on screen at the first tap: closing a dialog or going back returns to it */
     histReady=true;
   }catch(e){}
 }
@@ -3610,12 +3619,12 @@ window.addEventListener('popstate',e=>{
   if(st.wg===0){
     if(Date.now()<exitUntil){
       histReady=false;history.back();
-      setTimeout(()=>{try{history.pushState({wg:1,v:{k:'o'}},'');histReady=true}catch(err){}},500);
+      setTimeout(()=>{try{history.pushState({wg:1,v:homeV()},'');histReady=true}catch(err){}},500);
       return;
     }
     exitUntil=Date.now()+2000;toast('Noch einmal zurück, um die App zu verlassen');
-    try{history.pushState({wg:1,v:{k:'o'}},'')}catch(err){}
-    goTab('o');curView={k:'o'};return;
+    try{history.pushState({wg:1,v:homeV()},'')}catch(err){}
+    restoreView(homeV());return;
   }
   if(vkey(st.v)===vkey(curView))return;
   restoreView(st.v);

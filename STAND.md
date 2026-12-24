@@ -31,6 +31,7 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-24: **Zweiter Durchgang:** Schriftgröße wirkt überall, Fragen auf der Strukturseite handeln von dieser Struktur, Katalog kurz, „Weg zu…“ schlägt Ziele vor, Erklärung der Karte unter der Zeichnung, Rückweg „‹ Alle Lernwege“, leerer Start ohne Werkzeugleiste. Prüfungen in `test_tidy.py`. Auf dem Handy ungeprüft.
 - 2026-12-24: **Lernplan bis zu einem Datum** (Heute → 📅): Datum, Datensätze, auf Wunsch nur das Wichtigste; die App rechnet täglich die Zahl neuer Karten aus und hält die letzten Tage zum Wiederholen frei. Test `test_plan.py`. Dazu: Schließen eines Fensters gleich nach dem Start bleibt auf „Heute“ (führte in die Gliederung), Bibliothek mit kurzen Namen, Fortschritt kürzer. Auf dem Handy ungeprüft.
 - 2026-12-24: **Strukturseite neu geordnet:** Verbindungen direkt als Karte (Name der Verbindung im Feld, Linie antippen erklärt), Liste darunter eingeklappt, danach „Besteht aus“; „Auch in anderen Datensätzen“ und „In Fällen“ eingeklappt. Test in `test_map_mix.py`. Auf dem Handy ungeprüft.
+- 2026-12-24: **Menüführung neu:** vier Orte (Heute, Lernen, Nachschlagen, Mehr) statt Menüfenster und Extra-Symbolen; Startseite „Lernen“ mit allen Lernwegen, Fortschritt und Einstellungen; auf jeder Unterseite oben „‹“ eine Stufe zurück; einmalige Kurzerklärung auf „Heute“; ruhigere Farben. Prüfung in `test_tidy.py` (Ort und Rückweg jeder Seite).
 
 ## Offen / nächste Schritte
 

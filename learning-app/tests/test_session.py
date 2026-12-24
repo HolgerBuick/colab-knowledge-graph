@@ -30,9 +30,9 @@ with sync_playwright() as pw:
     check('real slips and other names are still accepted',ty('gastrocnemus','gastrocnemius') and ty('abducter hallucis','abductor_hallucis') and ty('quads','quadriceps_femoris') and ty('muscle cell','muscle_fibre') and ty('supraspinatis','supraspinatus'))
     c=ev("(()=>{let c=[];data.nodes.forEach(a=>data.nodes.forEach(b=>{if(a!==b&&typedRight(b.name,a.id))c.push([a.name,b.name])}));return c})()"); check('no structure name counts for another structure',not c,c[:5])
     # session goes on
-    done=ev("ls.done"); key=ev("ls.queue.map(c=>c.key).join()"); pg.click('[data-tab=o]'); ev("selectNode('masseter')"); pg.click('[data-tab=l]')
+    done=ev("ls.done"); key=ev("ls.queue.map(c=>c.key).join()"); pg.click('[data-tab=o]'); ev("selectNode('masseter')"); pg.click('[data-tab=l]'); pg.click('[data-pg=learn]')
     check('looking something up does not restart the session',ev("ls.done")==done and ev("ls.queue.map(c=>c.key).join()")==key and done>=1,done)
-    ev("cardScope='branch';selId='deltoid';selectNode('rotator_cuff');ACT['learn-here']()"); q=ev("ls.queue.length"); ev("learnMode='mix';startLearn();ACT.lflip()"); pg.click('[data-lrate="4"]'); ev("ACT.lshow()"); pg.click('[data-tab=l]')
+    ev("cardScope='branch';selId='deltoid';selectNode('rotator_cuff');ACT['learn-here']()"); q=ev("ls.queue.length"); ev("learnMode='mix';startLearn();ACT.lflip()"); pg.click('[data-lrate="4"]'); ev("ACT.lshow()"); pg.click('[data-tab=l]'); pg.click('[data-pg=learn]')
     check('the chosen branch stays the scope after "In outline"',ev("selId")=='rotator_cuff' and ev("ls.done")==1 and ev("ls.queue.length")==q-1,(ev("selId"),q))
     ev("selectNode('masseter');ACT['learn-here']()"); check('"Learn this" always starts a new session',ev("selId")=='masseter' and ev("ls.done")==0)
     ev("cardScope='all';startLearn();ACT.lflip()"); pg.click('[data-lrate="4"]'); ev("P().cards[ls.queue[0].key]={st:'review',ivl:5,ease:2.5,step:0,due:Date.now()+9e8,lapses:0,seen:1};showLearn(false)"); check('a card graded elsewhere starts a new session',ev("ls.done")==0)
@@ -43,7 +43,7 @@ with sync_playwright() as pw:
     ev("selectNode('soleus');editNode(N.soleus)"); check('unsaved text comes back',pg.input_value('#f_note')=='my half finished note' and not ev("N.soleus.note"))
     pg.click('[data-act=cancel]'); ev("editNode(N.soleus)"); check('Cancel discards it',pg.input_value('#f_note')==''); pg.fill('#f_note','saved'); pg.click('[data-act=save-n]'); check('Save keeps it',ev("N.soleus.note")=='saved' and ev("draft")is None)
     # outline filter, reminder
-    pg.click('[data-tab=o]'); pg.fill('#tq','six-pack'); pg.wait_for_timeout(350); check('outline filter finds other names','Rectus abdominis' in pg.inner_text('#tree')); pg.fill('#tq','')
+    pg.click('[data-tab=o]'); pg.click('#bFlt'); pg.fill('#tq','six-pack'); pg.wait_for_timeout(350); check('outline filter finds other names','Rectus abdominis' in pg.inner_text('#tree')); pg.fill('#tq','')
     ev("lastExport=0;copyJSON()"); pg.wait_for_timeout(200); check('exporting one dataset does not count as a backup',ev("lastExport")==0); ev("document.querySelectorAll('dialog[open]').forEach(d=>d.close())"); pg.wait_for_timeout(500)
     # more new cards, reset, odd files, linked file
     ev("cardScope='all';learnMode='mix';P().cards={};saveProg();showLearn(false,'review')"); ev("ACT.morenew()"); check('"20 more new" really gives new cards',ev("ls.queue.length")>=20,ev("ls.queue.length"))

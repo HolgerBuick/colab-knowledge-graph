@@ -29,11 +29,11 @@ with sync_playwright() as pw:
     # ---- empty start
     check('starts empty with welcome text and import button',pg.inner_text('#title')=='Study app' and pg.is_visible('[data-wel]') and 'Welcome' in pg.inner_text('#tree'))
     check('nothing saved yet',titles(pg)==[])
-    pg.click('#bMenu'); pg.click('[data-m=practice]')
+    pg.click('[data-tab=l]')
     check('learning without a dataset only explain what to do','Import a dataset first' in pg.inner_text('#toast'),pg.inner_text('#toast'))
-    pg.evaluate("document.querySelector('#bRand').click()")
+    pg.evaluate("MENU.quiz()")
     check('quiz without a dataset only explains what to do','Import a dataset first' in pg.inner_text('#toast') and not pg.query_selector('#qbox'))
-    pg.click('#bMenu'); pg.click('[data-m=lib]')
+    pg.click('[data-tab=m]'); pg.click('#more [data-m=lib]')
     check('empty library says so and offers import','No datasets yet' in pg.inner_text('#libList') and pg.is_visible('[data-limp]'))
     pg.click('[data-limp]')
     check('import button of the library opens the import dialog',pg.is_visible('#dData') and not pg.is_visible('#dLib'))
@@ -42,7 +42,7 @@ with sync_playwright() as pw:
 
     # ---- several files at once
     fa,fb=write('a.json',ds('Topic A')),write('b.json',ds('Topic B'))
-    pg.click('[data-wel]'); pg.set_input_files('#file',[fa,fb]); wait_title(pg,'Topic A')
+    pg.click('[data-tab=t]'); pg.click('[data-wel]'); pg.set_input_files('#file',[fa,fb]); wait_title(pg,'Topic A')
     check('both files are in the library',titles(pg)==['Topic A','Topic B'],titles(pg))
     check('the first file is opened and the dialog closed',pg.inner_text('#title')=='Topic A' and not pg.is_visible('#dData'))
     check('both are stored on the device',bool(kv(pg,'g:Topic A')) and bool(kv(pg,'g:Topic B')) and kv(pg,'last')=='Topic A')
@@ -53,7 +53,7 @@ with sync_playwright() as pw:
     pg.evaluate("data.nodes[0].function='My own edit';persist()"); kv(pg,'last')
     pg.evaluate("prog['Topic A']={cards:{'n:a':{b:3,due:9999999999999,seen:4}},quiz:{right:1,total:2}};saveProg()"); kv(pg,'last')
     new=write('a_new.json',ds('Topic A','Corrected text'))
-    pg.click('#bMenu'); pg.click('[data-m=data]'); pg.set_input_files('#file',new)
+    pg.click('[data-tab=m]'); pg.click('#more [data-m=data]'); pg.set_input_files('#file',new)
     pg.wait_for_selector('#dDup',state='visible')
     check('same title asks with three choices',all(pg.is_visible('[data-dup=%s]'%x) for x in ('replace','both','skip')))
     pg.click('[data-dup=skip]'); pg.wait_for_selector('#dDup',state='hidden')
@@ -65,7 +65,7 @@ with sync_playwright() as pw:
     check('and opens it',pg.inner_text('#title')=='Topic A (2)')
     check('the original copy is untouched',pg.evaluate("lib['Topic A'].data.nodes[0].function")=='My own edit')
 
-    pg.click('#bMenu'); pg.click('[data-m=data]'); pg.set_input_files('#file',new)
+    pg.click('[data-tab=m]'); pg.click('#more [data-m=data]'); pg.set_input_files('#file',new)
     pg.wait_for_selector('#dDup',state='visible'); pg.click('[data-dup=replace]'); pg.wait_for_selector('#dData',state='hidden')
     today=datetime.date.today().isoformat(); bt='Topic A (backup %s)'%today
     check('replace keeps a dated backup of the old copy',bt in titles(pg),titles(pg))
@@ -75,39 +75,39 @@ with sync_playwright() as pw:
     check('progress of Topic A is kept after replacing',pg.evaluate("prog['Topic A'].cards['n:a'].seen")==4)
     check('backup is stored on the device',bool(kv(pg,'g:'+bt)))
     # replacing again on the same day makes a second backup instead of overwriting the first
-    pg.click('#bMenu'); pg.click('[data-m=data]'); pg.set_input_files('#file',write('a_new2.json',ds('Topic A','Third text')))
+    pg.click('[data-tab=m]'); pg.click('#more [data-m=data]'); pg.set_input_files('#file',write('a_new2.json',ds('Topic A','Third text')))
     pg.wait_for_selector('#dDup',state='visible'); pg.click('[data-dup=replace]'); pg.wait_for_selector('#dData',state='hidden')
     check('a second replace the same day does not overwrite the first backup',pg.evaluate("lib[%s].data.nodes[0].function"%json.dumps(bt))=='My own edit' and bt+' (2)' in titles(pg),titles(pg))
 
     # ---- an invalid file next to a valid one
     bad=write('bad.json','this is not json'); good=write('c.json',ds('Topic C'))
-    pg.click('#bMenu'); pg.click('[data-m=data]'); pg.set_input_files('#file',[bad,good]); wait_title(pg,'Topic C')
+    pg.click('[data-tab=m]'); pg.click('#more [data-m=data]'); pg.set_input_files('#file',[bad,good]); wait_title(pg,'Topic C')
     err=pg.inner_text('#err')
     check('the valid file is imported',bool(kv(pg,'g:Topic C')))
     check('the error names the bad file in plain words','bad.json' in err and 'not valid JSON' in err,err)
     check('the dialog stays open so the message can be read',pg.is_visible('#dData'))
     pg.click('#dData [data-close]')
     structure=write('nostruct.json',{"meta":{"title":"Broken"},"nodes":[{"id":"x"}],"edges":[]})
-    pg.click('#bMenu'); pg.click('[data-m=data]'); pg.set_input_files('#file',structure); pg.wait_for_function("document.querySelector('#err').textContent.length>0")
+    pg.click('[data-tab=m]'); pg.click('#more [data-m=data]'); pg.set_input_files('#file',structure); pg.wait_for_function("document.querySelector('#err').textContent.length>0")
     check('a file with a faulty structure is rejected with a message',"needs" in pg.inner_text('#err') and 'Broken' not in titles(pg),pg.inner_text('#err'))
     pg.click('#dData [data-close]')
 
     # ---- paste import still works
-    pg.click('#bMenu'); pg.click('[data-m=data]'); pg.fill('#paste','```json\n'+json.dumps(ds('Pasted'))+'\n```'); pg.click('#bLoad'); wait_title(pg,'Pasted')
+    pg.click('[data-tab=m]'); pg.click('#more [data-m=data]'); pg.fill('#paste','```json\n'+json.dumps(ds('Pasted'))+'\n```'); pg.click('#bLoad'); wait_title(pg,'Pasted')
     check('pasted JSON (even inside code fences) is imported',bool(kv(pg,'g:Pasted')))
-    pg.click('#bMenu'); pg.click('[data-m=data]'); pg.click('#bLoad')
+    pg.click('[data-tab=m]'); pg.click('#more [data-m=data]'); pg.click('#bLoad')
     check('empty paste field gives a hint instead of an error','Paste JSON first' in pg.inner_text('#err'))
     pg.click('#dData [data-close]')
 
     # ---- delete
-    pg.click('#bMenu'); pg.click('[data-m=lib]')
+    pg.click('[data-tab=m]'); pg.click('#more [data-m=lib]')
     check('library lists every dataset once',pg.inner_text('#libList').count('Topic B')==1)
     pg.click('[data-ldel="Pasted"]'); pg.click('#askYes')
     check('deleting the open dataset opens another one',pg.inner_text('#title')!='Pasted' and 'Pasted' not in titles(pg) and pg.inner_text('#title')!='Study app',pg.inner_text('#title'))
     check('deleted dataset is gone from the device',kv(pg,'g:Pasted') is None)
     check('learning progress of a deleted dataset is kept',pg.evaluate("'Topic A' in prog"))
     for t in titles(pg):
-        if not pg.is_visible('#dLib'): pg.click('#bMenu'); pg.click('[data-m=lib]')
+        if not pg.is_visible('#dLib'): pg.click('[data-tab=m]'); pg.click('#more [data-m=lib]')
         pg.click('[data-ldel=%s]'%json.dumps(t)); pg.click('#askYes')
     check('deleting everything returns to the empty start',pg.inner_text('#title')=='Study app' and titles(pg)==[] and pg.is_visible('#dLib'))
     pg.click('#dLib [data-close]')

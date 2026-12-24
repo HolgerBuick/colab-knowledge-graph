@@ -59,8 +59,8 @@ with sync_playwright() as pw:
         ok=ok and ev("curTitle===ls.queue[0].t&&$('#lds').textContent===curTitle"); t,k=ev("[ls.queue[0].t,ls.queue[0].key]"); pg.click('[data-act=lflip]'); pg.click('[data-lrate="4"]'); ok=ok and ev("([t,k])=>prog[t].cards[k].seen>0",[t,k])
     check('each card is shown and graded in its own dataset',ok and ev("ls.done")==3)
     t,k=ev("[ls.undo.sess.queue[0].t,ls.undo.key]"); pg.click('[data-act=undo]'); check('undo works across datasets',ev("curTitle")==t and ev("ls.queue[0].key")==k and ev("ls.done")==2)
-    key=ev("ls.queue.map(ckey).join()"); pg.click('[data-act=lflip]'); pg.click('[data-act=lshow]'); pg.click('[data-tab=t]'); pg.click('[data-tab=o]'); pg.click('[data-tab=l]')
-    check('the Learn tab goes back to the running session',ev("ls.mix")==True and ev("ls.queue.map(ckey).join()")==key and 'all datasets' in pg.inner_text('#detail h2'))
+    key=ev("ls.queue.map(ckey).join()"); pg.click('[data-act=lflip]'); pg.click('[data-act=lshow]'); pg.click('[data-tab=t]'); pg.click('[data-tab=o]'); pg.click('[data-tab=l]'); check('Learn offers to go on',' left)' in pg.inner_text('[data-pg=learn]')); pg.click('[data-pg=learn]')
+    check('and goes back to the running session',ev("ls.mix")==True and ev("ls.queue.map(ckey).join()")==key and 'all datasets' in pg.inner_text('#detail h2'))
     pg.click('[data-act=lflip]') if pg.locator('[data-act=lflip]').count() else None
     ev("ACT.lflip()"); pg.click('[data-lrate="1"]'); g=0
     while ev("ls.queue.length") and g<60: ev("ACT.lflip()"); pg.click('[data-lrate="4"]'); g+=1

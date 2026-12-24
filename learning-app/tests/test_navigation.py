@@ -22,12 +22,11 @@ with sync_playwright() as pw:
     pg.on('pageerror',lambda e:je.append(str(e)))
     pg.goto(URL); pg.wait_for_selector('html[data-ready]'); pg.evaluate('extraQ=false')
     pg.click('[data-wel]'); pg.set_input_files('#file',[str(d/'a.json'),str(d/'b.json')]); pg.wait_for_timeout(1500)
-    pg.evaluate("showToday()"); pg.wait_for_selector('[data-deckact]')
-    check('each deck on Today leads to all ways to learn',pg.locator('[data-deckact$="|practice"]').count()==2)
+    pg.evaluate("showToday()"); pg.wait_for_selector('.deck')
     # Practice of the dataset that is NOT open, straight from Today
     other=[t for t in ['Alpha set','Beta set'] if t!=pg.evaluate("curTitle")][0]
-    pg.click('[data-deckact="%s|practice"]'%other); pg.wait_for_selector('[data-pg=start-match]')
-    check('deck button opens that dataset and its practice page',pg.evaluate("curTitle")==other and 'All ways to learn' in pg.inner_text('#detail'))
+    pg.evaluate("t=>switchTo(t)",other); pg.click('[data-tab=l]'); pg.wait_for_selector('[data-pg=start-match]')
+    check('Learn: the start page shows the open dataset',pg.evaluate("curTitle")==other and pg.inner_text('#detail h2')=='Learn')
     check('dataset chooser on the page',pg.locator('#sb_ds').count()==1 and pg.input_value('#sb_ds')==other)
     # choose a structure on the page
     pg.click('#sb_t'); pg.fill('#sb_t','part 3'); pg.click('#sb_l [data-sbpick=n3]')
@@ -52,7 +51,7 @@ with sync_playwright() as pw:
     check('Learn from a deck shows the Learn page',pg.evaluate("curView.k")=='l' and pg.evaluate("curTitle")==other)
     pg.go_back(); pg.wait_for_timeout(500)
     check('Back returns to Today',pg.evaluate("curView.k")=='t',pg.evaluate("curView.k"))
-    pg.click('[data-deckact="%s|practice"]'%first); pg.click('#detail [data-m=quiz]'); pg.wait_for_timeout(300)
+    pg.evaluate("t=>switchTo(t)",first); pg.evaluate('showToday()'); pg.click('[data-tab=l]'); pg.click('#detail [data-m=quiz]'); pg.wait_for_timeout(300)
     pg.go_back(); pg.wait_for_timeout(500); check('Back from a quiz leads to the list of ways',pg.evaluate("curView.k")=='g'); pg.go_back(); pg.wait_for_timeout(500)
     check('Back from a quiz opened on Today returns to Today',pg.evaluate("curView.k")=='t')
     # Back across a dataset switch restores the earlier dataset

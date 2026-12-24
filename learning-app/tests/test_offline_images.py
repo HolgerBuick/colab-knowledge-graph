@@ -32,14 +32,14 @@ def run(pw,mode):
     st=pg.evaluate("imgLast"); n=count(pg)
     if mode in('direct','api'):
         check(mode+': 2 images downloaded',st['saved']==2 and n==2,(st,n))
-        pg.click('#bMenu'); txt=pg.inner_text('#mImg'); check(mode+': menu shows status','2/2 saved' in txt,txt); pg.keyboard.press('Escape')
+        pg.click('[data-tab=m]'); pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); txt=pg.inner_text('#mImg'); check(mode+': menu shows status','2/2 saved' in txt,txt); pg.keyboard.press('Escape')
         ctx.set_offline(True); pg.unroute_all(); pg.reload(); pg.wait_for_selector('html[data-ready]')
         pg.click('[data-tab=o]'); pg.click('#tree [data-go=cerebrum]')
         pg.wait_for_function("[...document.querySelectorAll('img[data-img]')].length>0 && [...document.querySelectorAll('img[data-img]')].every(i=>i.src.startsWith('blob:')&&i.complete)",timeout=10000)
         w=pg.evaluate("document.querySelector('img[data-img]').naturalWidth")
         check(mode+': offline shows image from cache (blob URL, decoded)',w==1,w)
         if mode=='direct':
-            pg.click('#bMenu'); pg.click('[data-mp="2"]'); pg.click('[data-m=imgclear]'); pg.click('#askYes')
+            pg.click('[data-tab=m]'); pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); pg.click('#more [data-m=imgclear]'); pg.click('#askYes')
             check('clear removes cached images',count(pg)==0,count(pg))
     else:
         check('blocked: failures counted, no crash',st['failed']==2 and st['saved']==0 and n==0,st)
