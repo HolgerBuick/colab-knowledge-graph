@@ -97,6 +97,7 @@ mark{background:var(--acl);color:var(--ac);border-radius:3px}
 #sv{padding:2px 8px;min-height:36px;font-size:calc(13px*var(--fz,1))}
 #dSug[open]{display:flex;flex-direction:column;height:90vh;height:90dvh}#dSug h3{outline:none}#sstat{min-height:1.5em;margin-top:8px}
 #sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));grid-auto-rows:max-content;gap:10px;margin-top:6px;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.chk input{accent-color:var(--ac)}
 .sgb.wait{height:166px;background:var(--bd);opacity:.45;animation:sgw 1.2s ease-in-out infinite alternate}@keyframes sgw{to{opacity:.2}}@media(prefers-reduced-motion:reduce){.sgb.wait{animation:none}}
 .sgb{display:block;width:100%;padding:0;text-align:left;overflow:hidden;border-radius:12px;min-height:0}
 .sgb img{display:block;width:100%;height:110px;object-fit:contain;background:#fff}
@@ -204,7 +205,7 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 <button data-m="cat"><i aria-hidden="true">🌐</i><span><b>Themen holen</b><small>Nerven, Herz, Muskeln und mehr; auch neue Fassungen</small></span></button>
 <button data-m="prompt"><i aria-hidden="true">✨</i><span><b>Eigenes Thema erstellen</b><small>Mit einer KI, auch aus deiner Vorlesung</small></span></button>
 <button data-m="save"><i aria-hidden="true">💾</i><span><b>Fortschritt sichern</b><small>Damit nichts verloren geht</small></span></button>
-<button data-m="pics" id="mPics" hidden><i aria-hidden="true">🤝</i><span><b>Bilder teilen</b><small>Eigene freigeben, andere übernehmen</small></span></button></div></div>
+<button data-m="pics" id="mPics" hidden><i aria-hidden="true">🤝</i><span><b>Zusammen lernen</b><small>Lerngruppe, Bilder teilen</small></span></button></div></div>
 <div class="sec"><b>App</b><div class="ways two">
 <button data-m="lang"><i aria-hidden="true">🌍</i><span><b lang="en">App in English</b><small>Lernstand und Notizen bleiben</small></span></button>
 <button data-m="fz"><i aria-hidden="true">🔠</i><span><b id="mFz">Schrift: Normal</b><small>Antippen zum Ändern</small></span></button>
@@ -303,13 +304,15 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
   <div class="box"><b>📄 Als kleine Datei</b><p class="hint" style="margin:6px 0">Enthält deinen Fortschritt, Notizen, Bildlinks und eigene Einträge. Bewahre sie woanders auf, zum Beispiel in Google Drive oder in einer Mail an dich selbst.</p>
   <div class="row"><button data-m="share" id="mShare" style="display:none">📤 Datei verschicken</button><button data-m="backup">⬇ In Downloads speichern</button><button data-m="restore">📂 Aus Datei zurückholen</button></div></div>
   <div class="row"><button data-close>Schließen</button></div></dialog>
-<dialog id="dPics"><h3>🤝 Bilder teilen</h3>
-  <p class="hint" style="margin-top:0">Wer ein gutes Bild gefunden hat, kann anderen damit helfen. Beides ist freiwillig und lässt sich jederzeit abschalten.</p>
+<dialog id="dPics"><h3>🤝 Zusammen lernen</h3>
+  <div class="box"><b id="gr_t">👥 Lerngruppe</b><div id="gr_in"></div><p id="gr_msg" class="hint" aria-live="polite" style="margin:8px 0 0"></p></div>
+  <details class="adv" id="shBox" hidden><summary>Bilder mit allen teilen</summary>
+  <p class="hint">Wer ein gutes Bild gefunden hat, kann anderen damit helfen. Beides ist freiwillig und lässt sich jederzeit abschalten.</p>
   <div class="box"><label class="chk" style="display:flex;gap:10px;align-items:center;margin:0"><input type="checkbox" id="shGive" style="width:22px;height:22px;flex:none;margin:0"> <b style="font-size:calc(15px*var(--fz,1));color:var(--tx)">Andere dürfen meine Bilder nutzen</b></label>
   <p class="hint" style="margin:8px 0 0">Alle, die die App nutzen, sehen dann: den Link, Beschriftung und Quelle und die Struktur dazu. Nicht sichtbar: wer du bist, deine Notizen, dein Lernstand. Weitergegeben werden nur Bilder von Wikimedia und Wellcome, weil man sie frei nutzen darf. Beim Abschalten verschwinden sie bei den anderen; was jemand schon übernommen hat, bleibt dort.</p><p id="shGiveSt" style="margin:8px 0 0"></p><div id="shNeed"><p style="margin:8px 0 0">Dafür zuerst das Online-Speichern einschalten.</p><div class="row"><button data-m="save">💾 Fortschritt sichern</button></div></div></div>
   <div class="box"><label class="chk" style="display:flex;gap:10px;align-items:center;margin:0"><input type="checkbox" id="shTake" style="width:22px;height:22px;flex:none;margin:0"> <b style="font-size:calc(15px*var(--fz,1));color:var(--tx)">Bilder von anderen zeigen</b></label>
   <p class="hint" style="margin:8px 0 0">Sie erscheinen auf der Seite der Struktur. Du entscheidest, welche du übernimmst. Niemand prüft die Bilder vorher.</p><p id="shTakeSt" style="margin:8px 0 0"></p><div class="row"><button class="p" id="shAll" hidden></button></div></div>
-  <p id="shMsg" class="hint" aria-live="polite"></p>
+  <p id="shMsg" class="hint" aria-live="polite"></p></details>
   <div class="row"><button data-close>Schließen</button></div></dialog>
 <dialog id="dShareApp"><h3>App teilen</h3>
   <p class="hint" style="margin-top:0">Verschicke diesen Link. Er öffnet die App im Browser; auf Android auf ⋮ → „App installieren“ (oder „Zum Startbildschirm hinzufügen“) tippen, dann bleibt sie wie eine App. Die App startet leer: Datensätze kommen aus dem 🌐 Datensatz-Katalog. Deine eigenen Datensätze und dein Lernstand werden nicht mitgeschickt (dafür gibt es 💾 Fortschritt sichern).</p>
@@ -396,7 +399,7 @@ function warn(msg,key,act){
 function saveFail(e){warn('⚠ Deine Änderungen konnten auf diesem Gerät nicht gespeichert werden ('+((e&&e.name)||'error')+'). Öffne „Mehr“ und nutze jetzt „JSON kopieren“ oder „Datensatz speichern“, damit nichts verloren geht.')}
 function lsSaveAll(){try{localStorage.setItem('wg_lib',JSON.stringify(lib));localStorage.setItem('wg_prog',JSON.stringify(prog));localStorage.setItem('wg_last',curTitle);return true}catch(e){saveFail(e);return false}}
 async function kvSet(k,v){
-  if(CL_KEYS.test(k))cloudSoon();
+  if(CL_KEYS.test(k)){cloudSoon();if(k[1]===':')grSoon()}
   if(kvMode==='ls')return lsSaveAll();
   try{
     const d=kvH||await kvOpen();
@@ -405,7 +408,7 @@ async function kvSet(k,v){
   }catch(e){saveFail(e);return false}
 }
 async function kvDel(k){
-  if(CL_KEYS.test(k))cloudSoon();
+  if(CL_KEYS.test(k)){cloudSoon();if(k[1]===':')grSoon()}
   if(kvMode==='ls')return lsSaveAll();
   try{
     const d=kvH||await kvOpen();
@@ -455,6 +458,7 @@ async function initStore(){
   prog=all.prog||{};last=all.last||'';lastExport=all.lastExport||0;
   cloud=all.cloud&&all.cloud.code?all.cloud:null;
   {const x=all.pics;if(x&&typeof x==='object'){shGive=x.give===true&&!!cloud;shTake=x.take===true;shSum=String(x.sum||'');shHid=Array.isArray(x.hid)?x.hid.filter(u=>typeof u==='string'):[];shMe=String(x.me||'')}}
+  grp=grRead(all.group);if(grp){grp.sum=String(all.group.sum||'');const x=all.groupData;if(x&&x.code===grp.code&&x.doc&&x.doc.m){grDoc=x.doc;grVer=String(x.ver||'')}}
   srs=sanitizeSrs(all.srs);hist=(all.hist&&typeof all.hist==='object')?all.hist:{};
   firstUse=all.firstUse||Date.now();if(!all.firstUse)await kvSet('firstUse',firstUse);
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -2419,7 +2423,7 @@ function ownMap(){
     for(const k of Object.keys(b))if(!have.has(k))m['x|'+t+'|'+k]='null';   /* deleted by the user */
   }
   for(const t of Object.keys(prog)){const i=!isBackup(t)&&((prog[t].study||{}).ids||[]);if(i&&i.length)m['s|'+t]=JSON.stringify(i)}
-  m.set=JSON.stringify({srs,learnMode,extraQ,...(shGive?{give:1}:{}),...(shTake?{take:1}:{})});
+  m.set=JSON.stringify({srs,learnMode,extraQ,...(shGive?{give:1}:{}),...(shTake?{take:1}:{}),...(grp?{group:grOwn()}:{})});
   return m;
 }
 const clSplit=k=>{const a=k.split('|');return{kind:a[0],t:a[0]==='x'?a[1]:a.slice(1).join('|'),k:a.slice(2).join('|')}};
@@ -2444,7 +2448,7 @@ async function clMerge(R,st=cloud,force){
     let v=l;
     if(l!==r){
       if(l===s)v=r;
-      else if(r!==s&&r!==undefined)v=l===undefined?r:kind==='set'&&s===undefined?(JSON.stringify(srs)===JSON.stringify(SRS_DEF)&&learnMode==='mix'&&extraQ&&!shGive&&!shTake?r:l):clBoth(kind,l,r);
+      else if(r!==s&&r!==undefined)v=l===undefined?r:kind==='set'&&s===undefined?(JSON.stringify(srs)===JSON.stringify(SRS_DEF)&&learnMode==='mix'&&extraQ&&!shGive&&!shTake&&!grp?r:l):clBoth(kind,l,r);
     }
     if(kind==='d'&&v===undefined&&l!==undefined){skip[k]=l;continue}   /* deleted elsewhere: the copy here stays, but is no longer sent */
     /* the open dataset is not exchanged under a running session or map: next time */
@@ -2455,7 +2459,7 @@ async function clMerge(R,st=cloud,force){
   const by={};let n=0;
   for(const[k,v]of Object.entries(take)){
     n++;
-    if(k==='set'){const x=JSON.parse(v);srs=sanitizeSrs(x.srs);planC=undefined;await kvSet('srs',srs);if(LMODES.some(m=>m[0]===x.learnMode))learnMode=x.learnMode;extraQ=x.extraQ!==false;shSet(x.give===1,x.take===1);try{localStorage.setItem('wg_lmode',learnMode);localStorage.setItem('wg_xq',extraQ?'1':'0')}catch(e){}continue}
+    if(k==='set'){const x=JSON.parse(v);srs=sanitizeSrs(x.srs);planC=undefined;await kvSet('srs',srs);if(LMODES.some(m=>m[0]===x.learnMode))learnMode=x.learnMode;extraQ=x.extraQ!==false;shSet(x.give===1,x.take===1);grSet(x.group);try{localStorage.setItem('wg_lmode',learnMode);localStorage.setItem('wg_xq',extraQ?'1':'0')}catch(e){}continue}
     const c=clSplit(k);
     if(c.kind==='s'){const p=prog[c.t]??={};if(v)p.study={ids:JSON.parse(v).filter(i=>typeof i==='string')};else delete p.study}
     else if(c.kind==='d'){const d=JSON.parse(v);validate(d);d.meta.title=c.t;await saveEntry(c.t,{...(lib[c.t]||{}),saved:Date.now(),data:d})}
@@ -2564,10 +2568,10 @@ async function openSave(){
 async function clStart(code){cloud={code,ver:'',base:{},at:0};clErr='';clDraw();const ok=await cloudSync();if(!ok&&!clErr)clErr='net';if(ok)clWatch();return ok}
 const clSay=t=>{$('#cl_msg').textContent=t};   /* a toast would lie behind the dialog */
 /* the app was opened through the QR code of another device: ask, then connect. The code leaves the address line at once */
-let clLink='';
-function clTake(){const m=/^#code=([A-Z0-9-]{16,19})$/i.exec(location.hash);if(!m)return false;clLink=clRead(m[1])||'';history.replaceState(history.state,'',location.pathname+location.search);return !!clLink}
-clTake();
+let clLink='',grLink='';
+function clTake(){const h=/^#group=([A-Z0-9-]{16,19})$/i.exec(location.hash);if(h)grLink=clRead(h[1])||'';const m=h||/^#code=([A-Z0-9-]{16,19})$/i.exec(location.hash);if(!m)return false;clLink=h?'':clRead(m[1])||'';history.replaceState(history.state,'',location.pathname+location.search);return !!(clLink||grLink)}
 async function clByLink(){
+  if(grLink)return grByLink();
   const c=clLink;clLink='';if(!c)return;
   if(cloud&&cloud.code===c){toast('Dieses Gerät ist schon verbunden.');return}
   if(!(await ask('Dieses Gerät verbinden? Fortschritt, Notizen und Bilder beider Geräte werden zusammengeführt und bleiben dann überall gleich.'+(cloud?' Die Verbindung mit deinem bisherigen Code endet hier.':'')+' Stimme nur zu, wenn du den Code gerade von deinem eigenen Gerät gescannt hast.','Verbinden')))return;
@@ -2576,6 +2580,7 @@ async function clByLink(){
   await CL_ACT.join($('#dSave [data-cl="join"]'));
   if(!cloud&&old){cloud=old;kvSet('cloud',cloud)}
 }
+clTake();
 window.addEventListener('hashchange',()=>{if(clTake())setTimeout(clByLink,300)});
 const CL_ACT={
   code:()=>{$('#cl_enter').hidden=false;$('#cl_code').focus()},
@@ -2603,6 +2608,178 @@ const CL_ACT={
     try{if(shGive||shSum){const h=await clFetch('/bilder/'+await shId(c.code),{method:'DELETE'});if(!h.ok)throw 0}const g=await clFetch('/'+await clId(c.code),{method:'DELETE'});if(!g.ok)throw 0;CL_ACT.off()}catch(e){clSay('Geht gerade nicht.')}
   }
 };
+/* ---------- Study group ----------
+   One encrypted file for the whole group, kept like the online copy of a person (server/lernstand.mjs), file name and key come from the group code.
+   {type, name, m:{member:{n:name, p:{dataset:{key:[pictures]}}, o:{dataset:{key:note}}, t:{title:own dataset}}}}
+   Every member writes only the own part, so nobody can overwrite anybody by accident. Progress is never in it. */
+let grp=null,grDoc=null,grVer='',grT=0,grBusy=null,grErr='',grMode='',grQr=false,grOn=false,GR_MS=45000;
+const GR_F=['pics','topics','notes'];
+const grText=(x,n)=>typeof x==='string'?x.replace(/\s+/g,' ').trim().slice(0,n):'';
+const grOk=u=>typeof u==='string'&&u.length<=1000&&/^https:\/\/[^\s"'<>\\]+$/.test(u);
+function grRead(x){
+  if(!x||typeof x!=='object'||!clRead(x.code)||!/^[A-Z0-9]{16}$/.test(x.id))return null;
+  const got={};   /* title -> version in the group, own copy at that time */
+  if(x.got&&typeof x.got==='object')for(const[k,v]of Object.entries(x.got))if(typeof v==='string')got[k]=v;
+  return{code:clRead(x.code),id:x.id,me:grText(x.me,30)||'?',pics:x.pics===true,topics:x.topics===true,notes:x.notes===true,got,sum:''};
+}
+const grOwn=()=>{const{sum,...x}=grp;return x};
+const grKeep=()=>kvSet('group',grp),grSave=()=>{cloudSoon();return grKeep()};
+const grGone=()=>{grp=grDoc=null;grVer='';kvDel('group');kvDel('groupData')};
+/* the decision of the own second device */
+function grSet(x){
+  const n=grRead(x);if(!n){if(grp){grGone();shDraw()}return}
+  if(grp&&JSON.stringify(grOwn())===JSON.stringify((({sum,...y})=>y)(n)))return;
+  if(grp&&grp.code===n.code)n.sum=grp.sum;else{grDoc=null;grVer=''}
+  grp=n;grKeep();grSoon();grLoop();shDraw();
+}
+const grOwnTopics=()=>Object.keys(lib).filter(t=>!isBackup(t)&&!lib[t].src);
+function grTopic(t){
+  const d=clone(lib[t].data);
+  [...d.nodes,...d.edges].forEach(o=>{if(o.images)o.images=normImgs(o.images).filter(i=>grOk(i.url));if(!grp.notes)delete o.note});
+  return d;
+}
+function grMine(){
+  const o={n:grp.me};
+  for(const t of Object.keys(lib)){
+    if(isBackup(t)||!lib[t].src)continue;const p={},w={},b=lib[t].src.base;
+    lib[t].data.nodes.forEach(n=>{
+      const k=nkey(n);if(b[k]===undefined)return;
+      if(grp.pics){const l=normImgs(n.images).filter(i=>grOk(i.url)).slice(0,6);if(l.length)p[k]=l}
+      if(grp.notes&&n.note)w[k]=String(n.note).slice(0,3000);
+    });
+    if(Object.keys(p).length)(o.p??={})[t]=p;if(Object.keys(w).length)(o.o??={})[t]=w;
+  }
+  /* a topic taken from the group is passed on only when it has been changed */
+  if(grp.topics)grOwnTopics().forEach(t=>{const d=grTopic(t);if((grp.got[t]||'').split(' ')[1]!==grSum(d))(o.t??={})[t]=d});
+  return o;
+}
+function grSoon(){if(grp&&!grT)grT=setTimeout(()=>{grT=0;grSync()},3000)}
+/* fetches the group and brings the own part up to date. how: 'new' found it, 'join' it must exist, 'leave' takes the own part out */
+function grSync(how=''){
+  if(!grp)return Promise.resolve(false);
+  if(grBusy)return how?grBusy.then(()=>grSync(how)):grBusy;
+  return grBusy=(async()=>{
+    const g0=grp;
+    try{
+      clearTimeout(grT);grT=0;const code=grp.code,id='/'+await clId(code);
+      for(let i=0;i<6;i++){
+        const g=await clFetch(id,{headers:grVer&&grDoc?{'x-version':grVer}:{}});
+        if(!g.ok&&g.status!==404)throw new Error('http '+g.status);
+        if(g.status===404&&how==='join'){grErr='gone';return false}
+        if(g.status===200&&how==='new')throw new Error('taken');
+        let doc=grDoc,ver=g.headers.get('x-version')||'new',fresh=false;
+        if(g.status===200){doc=JSON.parse(await clOpen(code,new Uint8Array(await g.arrayBuffer())));if(!doc||doc.type!=='wg-group'||!doc.m||typeof doc.m!=='object')throw new Error('format');fresh=true}
+        else if(g.status===404){if(how==='leave')return true;doc={type:'wg-group',name:doc&&doc.name||'',m:{}};ver='new';fresh=true}
+        if(grp!==g0&&(!grp||grp.code!==code))return false;
+        /* only the member itself takes the own part out: if it is missing, the group was left on the own second device */
+        if(!how&&grp.sum&&!Object.hasOwn(doc.m,grp.id)&&(g.status===200||!grOthers().length)){grGone();cloudSoon();return true}
+        const mine=how==='leave'?null:grMine(),txt=mine?clText(mine):'',sum=txt&&fpOf(txt),there=Object.hasOwn(doc.m,grp.id)?clText(doc.m[grp.id]):'';
+        const done=(d,v)=>{const ch=fresh||d!==grDoc;grDoc=d;grVer=v;grErr='';if(how!=='leave'){if(grp.sum!==sum){grp.sum=sum;grKeep()}if(ch)kvSet('groupData',{code,ver:v,doc:d})}};
+        /* the own part is written only when it changed here: two devices of one person must not answer each other forever */
+        if(there===txt||(there&&how!=='leave'&&sum===grp.sum)){done(doc,ver);return true}
+        const m={...doc.m};if(mine)m[grp.id]=mine;else delete m[grp.id];
+        if(!Object.keys(m).length){const x=await clFetch(id,{method:'DELETE'});if(!x.ok)throw new Error('http '+x.status);return true}
+        const neu={...doc,m},pk=await clPack(code,clText(neu));if(pk.length>4e6)throw new Error('http 413');
+        const p=await clFetch(id,{method:'PUT',headers:{'x-version':ver},body:pk});
+        if(p.status===409){grVer='';continue}   /* somebody else was faster */
+        if(!p.ok)throw new Error('http '+p.status);
+        done(neu,p.headers.get('x-version'));return true;
+      }
+      throw new Error('busy');
+    }catch(e){grErr=e.message==='http 413'?'big':'net';return false}
+    finally{grBusy=null;grShow()}
+  })();
+}
+/* new things appear on the open page without disturbing it */
+function grShow(){
+  shDraw();const el=$('#shp');if(el&&curView&&curView.k==='n'&&!ed&&N[selId]){const h=shInner(N[selId]);if(el.dataset.h!==fpOf(h)){el.dataset.h=fpOf(h);el.innerHTML=h}}
+}
+async function grLoop(){
+  if(grOn||!grp)return;grOn=true;let at=0;
+  try{while(grp){if(document.visibilityState==='visible'&&Date.now()-at>=($('#dPics').open?Math.min(5000,GR_MS):GR_MS)){await grSync();at=Date.now()}await clSleep(1000)}}finally{grOn=false}
+}
+const grOthers=()=>grp&&grDoc?Object.entries(grDoc.m).filter(([k,m])=>k!==grp.id&&m&&typeof m==='object').slice(0,60).map(([,m])=>({...m,n:grText(m.n,30)||'?'})):[];
+const grAt=(o,t,k)=>o&&typeof o==='object'&&Object.hasOwn(o,t)&&o[t]&&Object.hasOwn(o[t],k)?o[t][k]:null;
+const grKeys=n=>[[curTitle,nkey(n)],...alsoIn(n).map(x=>[x.t,nkey(x.n)])];
+function grPics(n){
+  const l=grOthers();if(!l.length)return [];
+  const have=new Set([...normImgs(n.images).map(i=>i.url),...shHid]),out=[];
+  grKeys(n).forEach(([t,k])=>l.forEach(m=>{const a=grAt(m.p,t,k);if(Array.isArray(a))normImgs(a).forEach(i=>{if(grOk(i.url)&&!have.has(i.url)){have.add(i.url);out.push({...i,by:m.n})}})}));
+  return out.slice(0,12);
+}
+function grInner(n,l){
+  const notes=[],o=grOthers();if(o.length)grKeys(n).forEach(([t,k])=>o.forEach(m=>{const x=grAt(m.o,t,k);if(typeof x==='string'&&x.trim())notes.push([m.n,x.slice(0,3000)])}));
+  return l.length||notes.length?`<div class="sec"><b>👥 Aus deiner Lerngruppe</b>${notes.map(([m,x])=>`<p style="white-space:pre-wrap;margin:8px 0"><b>${esc(m)}:</b> ${esc(x)}</p>`).join('')}${l.length?`<div class="gal">${l.map(i=>`<figure class="fg"><img data-u="${esc(i.url)}" src="${esc(i.url)}" alt="${esc(i.caption||n.name)}" loading="lazy" referrerpolicy="no-referrer" data-img="1"><div class="ib">Bild konnte nicht geladen werden</div><figcaption>${esc(i.caption)} <span class="hint">· ${i.credit?esc(i.credit)+' · ':''}von ${esc(i.by)}</span><div class="row" style="margin:8px 0 0"><button class="p" data-shp="${esc(i.url)}">＋ Übernehmen</button><button data-grx="${esc(i.url)}">Ausblenden</button></div></figcaption></figure>`).join('')}</div>`:''}</div>`:'';
+}
+function grHide(u){shHid=[...shHid.filter(x=>x!==u),u].slice(-500);shSave();if(N[selId])$('#shp').innerHTML=shInner(N[selId]);toast('Dieses Bild siehst du nicht mehr.')}
+/* all pictures of the others in the form shGaps() reads */
+function grAllPics(){
+  const out={};grOthers().forEach(m=>{for(const[t,o]of Object.entries(m.p&&typeof m.p==='object'?m.p:{}))for(const[k,l]of Object.entries(o||{}))if(Array.isArray(l))((out[t]??={})[k]??=[]).push(...l)});return out;
+}
+/* notes do not count: only a change of the topic itself makes a new version */
+const grSum=d=>{const f=l=>(l||[]).map(({note,...x})=>x);return fpOf(clText({...d,nodes:f(d.nodes),edges:f(d.edges)}))};
+const grTopics=()=>grOthers().flatMap(m=>Object.entries(m.t&&typeof m.t==='object'?m.t:{}).filter(([t,d])=>d&&[d.nodes,d.edges||[]].every(l=>Array.isArray(l)&&l.every(x=>x&&typeof x==='object'))).map(([t,d])=>({t:String(t).slice(0,120),d,by:m.n,sum:grSum(d)})));
+const grLinkOf=()=>appUrl()+'#group='+grp.code;
+const grChk=(k,on,txt)=>`<label class="chk" style="display:flex;gap:10px;align-items:center;margin:10px 0 0;font-size:calc(15px*var(--fz,1));color:var(--tx)"><input type="checkbox" data-grs="${k}" style="width:22px;height:22px;flex:none;margin:0"${on?' checked':''}> <span>${txt}</span></label>`;
+const grChks=x=>'<p style="margin:12px 0 0"><b>Das teile ich mit der Gruppe</b></p>'+grChk('pics',x.pics,'Meine Bilder')+grChk('topics',x.topics,'Themen, die ich selbst erstellt habe')+grChk('notes',x.notes,'Meine Notizen');
+function grDraw(){
+  const el=$('#gr_in');$('#gr_t').textContent='👥 '+(grp&&!grMode&&grDoc&&grText(grDoc.name,40)||'Lerngruppe');let h;
+  if(grMode){if(el.dataset.s===grMode)return;el.dataset.s=grMode;
+    el.innerHTML=(grp?'<p style="margin:8px 0 0">Du bist schon in einer Gruppe. Du verlässt sie, wenn du dieser beitrittst.</p>':'')
+      +'<label>Dein Name in der Gruppe</label><input id="gr_me" maxlength="30" autocomplete="off" placeholder="Ein Spitzname genügt" style="width:100%">'
+      +(grMode==='new'?'<label>Name der Gruppe</label><input id="gr_name" maxlength="40" autocomplete="off" placeholder="z. B. Anatomie am Dienstag" style="width:100%">':'<label>Code der Gruppe</label><input id="gr_code" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX" style="width:100%">')
+      +grChks({pics:true,topics:true,notes:false})+'<div class="row"><button class="p" data-gr="ok">'+(grMode==='new'?'Gruppe gründen':'Beitreten')+'</button><button data-gr="back">Abbrechen</button></div>';
+    return}
+  if(!grp)h='<p style="margin:6px 0">Lerne mit Freunden: Was einer findet, haben alle. Bilder, eigene Themen und, wenn du willst, Notizen. Der Lernstand bleibt bei jedem selbst, niemand sonst sieht ihn.</p><div class="row"><button class="p" data-gr="new">Gruppe gründen</button><button data-gr="join">Gruppe beitreten</button></div><p class="hint" style="margin:8px 0 0">Zum Beitreten scannst du am einfachsten den QR-Code eines Mitglieds mit der Kamera.</p>';
+  else{
+    const o=grOthers(),gaps=shGaps(grAllPics(),grOk).length,T=grTopics();
+    h=(grErr?'<p style="margin:6px 0">'+(grErr==='big'?'⚠ Das ist zu viel für eine Gruppe. Bitte teile weniger eigene Themen.':'Geht gerade nicht. Die App versucht es von selbst wieder.')+'</p>':'')
+      +'<p style="margin:6px 0">'+esc(grp.me)+' (du)'+o.map(m=>', '+esc(m.n)).join('')+'</p>'
+      +(o.length?'':'<p class="hint" style="margin:6px 0">Du bist hier noch allein. Lade jemanden ein.</p>')
+      +'<div class="row"><button'+(o.length?'':' class="p"')+' data-gr="qr">▦ Per QR-Code einladen</button><button data-gr="link">📋 Einladung kopieren</button></div>'
+      +(grQr?qrSvg(grLinkOf(),'QR-Code zum Beitreten')+'<p class="hint" style="margin:0 0 8px">Mit der Kamera scannen und den Link öffnen. Code: <b style="user-select:all">'+clShow(grp.code)+'</b><br>Wer ihn hat, kann beitreten und alles sehen, was hier geteilt wird. Gib ihn nur Leuten, denen du vertraust.</p>':'')
+      +(gaps?'<div class="row"><button data-gr="all">＋ Strukturen ohne Bild füllen ('+gaps+')</button></div>':'')
+      +(T.length?'<p style="margin:12px 0 0"><b>Themen der anderen</b></p>'+T.map((x,i)=>{const have=Object.hasOwn(lib,x.t)&&((grp.got[x.t]||'').split(' ')[0]===x.sum||grSum(grTopic(x.t))===x.sum);return '<div style="display:flex;gap:10px;align-items:center;margin-top:8px"><span style="flex:1;min-width:0;overflow-wrap:anywhere">'+esc(x.t)+'<br><span class="hint">'+x.d.nodes.length+' Strukturen · von '+esc(x.by)+'</span></span>'+(have?'<span class="hint">✓ Geladen</span>':'<button data-gr="topic" data-i="'+i+'" data-sum="'+x.sum+'">'+(grp.got[x.t]&&Object.hasOwn(lib,x.t)?'Neue Fassung':'Laden')+'</button>')+'</div>'}).join(''):'')
+      +grChks(grp)+'<details class="adv"><summary>Gruppe verlassen</summary><p class="hint" style="margin:6px 0">Was du geteilt hast, verschwindet bei den anderen. Was jemand schon übernommen hat, behält er, und du behältst, was du übernommen hast.</p><div class="row"><button class="d" data-gr="leave">Jetzt verlassen</button></div></details>';
+  }
+  if(el.dataset.s===fpOf(h))return;const adv=!!$('#gr_in .adv[open]');el.dataset.s=fpOf(h);el.innerHTML=h;if(adv&&$('#gr_in .adv'))$('#gr_in .adv').open=true;
+}
+const grSay=t=>{$('#gr_msg').textContent=t};
+function grByLink(){
+  const c=grLink;grLink='';document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  openPics();if(grp&&grp.code===c){grSay('Du bist schon in dieser Gruppe.');return}
+  grMode='join';grDraw();$('#gr_code').value=clShow(c);grSay('Du wurdest in eine Lerngruppe eingeladen. Gib einen Namen ein und tippe auf „Beitreten“.');
+}
+async function grLeave(){const ok=await grSync('leave');if(ok){grGone();cloudSoon()}return ok}
+const GR_ACT={
+  new:()=>{grMode='new';grSay('');grDraw()},join:()=>{grMode='join';grSay('');grDraw()},back:()=>{grMode='';grSay('');grDraw()},
+  qr:()=>{grQr=!grQr;grDraw()},
+  link:async()=>{try{await navigator.clipboard.writeText('Komm in unsere Lerngruppe: '+grLinkOf());grSay('Kopiert. Du kannst es jetzt in eine Nachricht einfügen.')}catch(e){grQr=true;grDraw();grSay('Kopieren wurde blockiert. Bitte nimm den QR-Code.')}},
+  ok:async b=>{
+    const me=grText($('#gr_me').value,30),how=grMode,code=how==='new'?clNew():clRead($('#gr_code').value),name=how==='new'?grText($('#gr_name').value,40):'',f={};
+    GR_F.forEach(k=>f[k]=$('#gr_in [data-grs="'+k+'"]').checked);
+    if(!me){$('#gr_me').focus();return grSay('Bitte gib einen Namen ein, damit die anderen wissen, von wem etwas ist.')}
+    if(!code)return grSay('Ein Code hat 16 Buchstaben und Ziffern (nie O, I, 0 oder 1). Bitte prüfe ihn.');
+    b.disabled=true;grSay('Lade…');const no=t=>{b.disabled=false;grSay(t)};
+    if(grp){if(grp.code===code){grMode='';grSay('Du bist schon in dieser Gruppe.');return grDraw()}if(!(await grLeave()))return no('Geht gerade nicht.')}
+    if(!Object.keys(lib).length)await getAll();
+    grDoc=how==='new'?{type:'wg-group',name,m:{}}:null;grVer='';grErr='';grp={code,id:clNew(),me,...f,got:{},sum:''};
+    if(!(await grSync(how))){const e=grErr;grp=grDoc=null;grErr='';return no(e==='gone'?'Diesen Code gibt es nicht. Bitte prüfe ihn.':e==='big'?'⚠ Das ist zu viel für eine Gruppe. Bitte teile weniger eigene Themen.':'Das hat nicht geklappt. Hast du Internet? Bitte versuche es noch einmal.')}
+    await grSave();grMode='';grLoop();$('#mPics').hidden=false;if(curTitle&&atHome())showToday();
+    grSay(how==='new'?'Die Gruppe ist da. Lade jetzt jemanden ein.':'Willkommen in der Gruppe!');shDraw();
+  },
+  all:b=>shAll(b,shGaps(grAllPics(),grOk),'#gr_msg'),
+  topic:async b=>{
+    const x=grTopics()[+b.dataset.i];if(!x||x.sum!==b.dataset.sum)return grDraw();
+    b.disabled=true;
+    try{
+      const d=parseDataset(JSON.stringify(x.d));d.meta.title=x.t;const t=await addDataset(d);if(!t){b.disabled=false;return}
+      if(grp){grp.got[t]=x.sum+' '+grSum(grTopic(t));grSave()}grSay('“'+x.t+'“ ist jetzt in deiner Bibliothek.');
+    }catch(e){b.disabled=false;grSay('Dieses Thema konnte nicht geladen werden: '+e.message)}
+    shDraw();
+  },
+  leave:async b=>{b.disabled=true;grSay('');if(await grLeave()){grQr=false;grSay('Du hast die Gruppe verlassen.')}else{b.disabled=false;grSay('Geht gerade nicht.')}shDraw();if(N[selId]&&$('#shp'))$('#shp').innerHTML=shInner(N[selId])}
+};
 /* ---------- Pictures with others ----------
    Give and take are two separate decisions, both off at first. Given are only links (no picture files) of catalog structures, from sources with
    free licences, without a name. They show up on the page of the structure and become own pictures only when the user takes them. */
@@ -2614,7 +2791,7 @@ function shSet(g,t){const n=t&&!shTake;if(g===shGive&&t===shTake)return;shGive=g
 async function shStart(){
   if(!webVersion())return;
   shUp=await clFetch('/bilder',{headers:{'x-version':shVer||'?'}}).then(g=>g.ok&&!!g.headers.get('x-version'),()=>false);
-  $('#mPics').hidden=!shUp&&!shGive&&!shTake;if(shTake)shLoad();
+  $('#mPics').hidden=!shUp&&!shGive&&!shTake&&!grp&&!(await cloudUp());if(shTake)shLoad();grLoop();shDraw();
 }
 /* own pictures of catalog structures that may be passed on */
 function shMine(){
@@ -2654,44 +2831,47 @@ function shFor(o,key,also){
 }
 const shList=n=>shFor(n,nkey(n),alsoIn(n).map(x=>[x.t,nkey(x.n)]));
 function shInner(n){
-  const l=shList(n);return l.length?`<div class="sec"><b>Bilder von anderen</b><div class="gal">${l.map(i=>`<figure class="fg"><img data-u="${esc(i.url)}" src="${esc(i.url)}" alt="${esc(i.caption||n.name)}" loading="lazy" referrerpolicy="no-referrer" data-img="1"><div class="ib">Bild konnte nicht geladen werden</div><figcaption>${esc(i.caption)}${i.credit?` <span class="hint">· ${esc(i.credit)}</span>`:''}<div class="row" style="margin:8px 0 0"><button class="p" data-shp="${esc(i.url)}">＋ Übernehmen</button><button data-shx="${esc(i.url)}">Passt nicht</button></div></figcaption></figure>`).join('')}</div></div>`:'';
+  const own=grPics(n),l=shList(n).filter(i=>!own.some(x=>x.url===i.url));return grInner(n,own)+(l.length?`<div class="sec"><b>Bilder von anderen</b><div class="gal">${l.map(i=>`<figure class="fg"><img data-u="${esc(i.url)}" src="${esc(i.url)}" alt="${esc(i.caption||n.name)}" loading="lazy" referrerpolicy="no-referrer" data-img="1"><div class="ib">Bild konnte nicht geladen werden</div><figcaption>${esc(i.caption)}${i.credit?` <span class="hint">· ${esc(i.credit)}</span>`:''}<div class="row" style="margin:8px 0 0"><button class="p" data-shp="${esc(i.url)}">＋ Übernehmen</button><button data-shx="${esc(i.url)}">Passt nicht</button></div></figcaption></figure>`).join('')}</div></div>`:'');
 }
+/* what comes from the study group stands first; the same picture is not shown twice */
 const shHtml=n=>`<div id="shp">${shInner(n)}</div>`;
 function shAdopt(u){
-  const n=N[selId],i=n&&shList(n).find(x=>x.url===u);if(!i)return;
-  (n.images??=[]).push(i);persist();const y=$('#pDetail').scrollTop;showNode(selId);$('#pDetail').scrollTop=y;toast('Übernommen. Es erscheint jetzt auch auf Karten und im Quiz.');
+  const n=N[selId],i=n&&[...grPics(n),...shList(n)].find(x=>x.url===u);if(!i)return;
+  (n.images??=[]).push({url:i.url,caption:i.caption,credit:i.credit});persist();const y=$('#pDetail').scrollTop;showNode(selId);$('#pDetail').scrollTop=y;toast('Übernommen. Es erscheint jetzt auch auf Karten und im Quiz.');
 }
 async function shHide(u){
   shHid=[...shHid.filter(x=>x!==u),u].slice(-500);shMe=shMe||clNew();shSave();if(N[selId])$('#shp').innerHTML=shInner(N[selId]);toast('Dieses Bild siehst du nicht mehr.');
   try{await clFetch('/bilder/'+await shId(shMe)+'/weg',{method:'PUT',body:u})}catch(e){}
 }
 /* structures without an own picture for which others have one: [dataset, id, picture] */
-function shGaps(){
-  const out=[];if(!shPics)return out;
-  for(const t of Object.keys(lib))if(!isBackup(t)&&lib[t].src&&Object.hasOwn(shPics,t))lib[t].data.nodes.forEach(n=>{
-    const l=!normImgs(n.images).length&&shPics[t][nkey(n)],i=Array.isArray(l)&&normImgs(l).find(x=>picOk(x.url)&&!shHid.includes(x.url));if(i)out.push([t,n.id,i])});
+function shGaps(src=shPics,ok=picOk){
+  const out=[];if(!src)return out;
+  for(const t of Object.keys(lib))if(!isBackup(t)&&lib[t].src&&Object.hasOwn(src,t))lib[t].data.nodes.forEach(n=>{
+    const l=!normImgs(n.images).length&&src[t][nkey(n)],i=Array.isArray(l)&&normImgs(l).find(x=>ok(x.url)&&!shHid.includes(x.url));if(i)out.push([t,n.id,i])});
   return out;
 }
-async function shAll(b){
-  b.disabled=true;const by={};shGaps().forEach(([t,id,i])=>(by[t]??={})[id]=i);let n=0;
+async function shAll(b,gaps=shGaps(),out='#shMsg'){
+  b.disabled=true;const by={};gaps.forEach(([t,id,i])=>(by[t]??={})[id]=i);let n=0;
   try{for(const[t,o]of Object.entries(by)){const d=clone(lib[t].data);d.nodes.forEach(x=>{if(o[x.id]){x.images=[o[x.id]];n++}});await saveEntry(t,{...lib[t],saved:Date.now(),data:d})}}catch(e){}
-  shDraw();$('#shMsg').textContent=n+' Bilder übernommen.';
+  shDraw();$(out).textContent=n+' Bilder übernommen.';
 }
 function shDraw(){
   if(!$('#dPics').open)return;
+  grDraw();$('#shBox').hidden=!shUp&&!shGive&&!shTake;
   const gaps=shTake?shGaps().length:0,mine=shCount(shMine());$('#shGive').checked=shGive;$('#shTake').checked=shTake;$('#shGive').disabled=!cloud;
   $('#shNeed').hidden=!!cloud;
   $('#shGiveSt').textContent=!cloud?'':shGive?(shSum&&shSum===fpOf(clText(shMine()))?'✓ Freigegeben: '+mine+' Bilder':'Die Freigabe wird übertragen…'):mine+' deiner Bilder könnten freigegeben werden.';
   $('#shTakeSt').textContent=!shTake?'':shPics?shCount(shPics)+' Bilder von anderen verfügbar.':'Lade…';
-  $('#shAll').hidden=!gaps;$('#shAll').textContent='＋ Übernehmen für '+gaps+' Strukturen ohne Bild';
+  $('#shAll').hidden=!gaps;$('#shAll').textContent='＋ Strukturen ohne Bild füllen ('+gaps+')';
 }
-function openPics(){$('#shMsg').textContent='';$('#dPics').showModal();shDraw();if(shTake)shLoad()}
+function openPics(){$('#shMsg').textContent=$('#gr_msg').textContent='';grMode='';grQr=false;$('#shBox').open=shGive||shTake;$('#dPics').showModal();shDraw();grSync();if(shTake)shLoad()}
 $('#dPics').addEventListener('change',async e=>{
+  if(e.target.dataset.grs){if(grp&&!grMode){grp[e.target.dataset.grs]=e.target.checked;grSave();grSync()}return}
   if(e.target.id==='shTake')shSet(shGive,e.target.checked);
   else if(e.target.id==='shGive'){shSet(e.target.checked,shTake);await shPush()}
   cloudSoon();
 });
-$('#dPics').addEventListener('click',e=>{if(e.target.id==='shAll')shAll(e.target);else if(e.target.closest('[data-m]'))$('#dPics').close()});
+$('#dPics').addEventListener('click',e=>{const g=e.target.closest('[data-gr]');if(g)GR_ACT[g.dataset.gr](g);else if(e.target.id==='shAll')shAll(e.target);else if(e.target.closest('[data-m]'))$('#dPics').close()});
 $('#dSave').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(b)CL_ACT[b.dataset.cl](b);else if(e.target.closest('[data-m]'))$('#dSave').close()});
 /* a backup file: datasets that are already here unchanged are skipped quietly; for a changed one you choose (replace, keep both, skip) */
 async function restoreBackup(j){
@@ -3947,6 +4127,7 @@ document.addEventListener('click',e=>{
   if(x=t.closest('#sv')){permWait=false;regrant();return}
   if(permWait&&fh){permWait=false;regrant()}
   if(x=t.closest('[data-shp]')){shAdopt(x.dataset.shp);return}
+  if(x=t.closest('[data-grx]')){grHide(x.dataset.grx);return}
   if(x=t.closest('[data-shx]')){shHide(x.dataset.shx);return}
   if(x=t.closest('[data-delimg]')){
     const o=selE?E[selE]:N[selId],k=+x.dataset.delimg;
@@ -4123,7 +4304,7 @@ function showEmpty(){
   await initStore();
   const t=lib[last]?last:Object.keys(lib)[0];
   if(t){load(clone(lib[t].data),true);showToday()}else showEmpty();
-  autoBackup().then(backupReminder);if(clLink)setTimeout(clByLink,600);if(cloud)setTimeout(()=>cloudSync().then(clWatch),1500);setTimeout(shStart,1200);readBack();goBack();lookForDataUpdates().then(goBack);setupSW();setupInstall();
+  autoBackup().then(backupReminder);if(clLink||grLink)setTimeout(clByLink,600);if(cloud)setTimeout(()=>cloudSync().then(clWatch),1500);setTimeout(shStart,1200);readBack();goBack();lookForDataUpdates().then(goBack);setupSW();setupInstall();
   if(canShareFiles())$('#mShare').style.display='';
   $('#saShare').onclick=shareApp;$('#saCopy').onclick=()=>copyText(appUrl(),'Link kopiert: '+appUrl());$('#saUrl').onfocus=e=>e.target.select();
   document.documentElement.dataset.ready='1';

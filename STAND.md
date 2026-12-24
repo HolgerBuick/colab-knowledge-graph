@@ -39,6 +39,7 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-24: **Neue Bibliothek „Häufige Krankheiten“** (191 Krankheiten in 12 Gruppen, 112 Zusammenhänge, beide Sprachen): Entstehung, typische Zeichen, Behandlung, betroffene Strukturen; verknüpft mit allen zwölf anderen Datensätzen und 30 Fällen. Lernen → „Krankheiten & Fälle“. Test `test_diseases.py`. Aus Fachwissen, nicht fachlich gegengelesen; auf dem Handy ungeprüft.
 - 2026-12-24: **Speicherdienst läuft** auf Holgers Server (`install.sh` meldete FERTIG). Von hier nicht erreichbar, in der App auf dem Handy noch zu bestätigen.
 - 2026-12-24: **Sofortiger Abgleich** zwischen Geräten (wenige Sekunden, auch Bilder), **Gerät per QR-Code verbinden**, **Bilder teilen** (⚙ Mehr → Bilder teilen; geben und nehmen einzeln freiwillig), **Bildvorschläge** ohne Springen und mit zwei neuen Quellen (Wikipedia-Artikel, Lehrbilder). Tests `test_live_pictures.py`, `test_qr.py`. Auf echtem Handy und Server ungeprüft; der Server braucht dafür einmal die neue Fassung (`install.sh` erneut ausführen).
+- 2026-12-24: **Lerngruppe** (⚙ Mehr → Zusammen lernen): gründen, per QR-Code oder Link einladen; geteilt werden Bilder, eigene Themen und auf Wunsch Notizen, nie der Lernstand. Braucht keine neue Fassung auf dem Server. Test `test_group.py`. Mit echten Handys ungeprüft.
 
 ## Offen / nächste Schritte
 
@@ -48,5 +49,4 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 4. Automatische Sicherung auf einer echten SD-Karte prüfen (☰ → Storage and images). Zweitnamen bei Bedarf in `datasets/<name>/synonyms.txt` ergänzen.
 5. Phase 3: Mehrdatei-Themen mit globalen IDs, `type` an Kanten. Mögliche weitere Themen: Blut, Stoffwechsel als eigene Quellordner (Muster: `datasets/skeletal/`, Test `test_skeletal.py`).
 6. Android-APK nur falls der Browser-Speicher nicht reicht.
-8. Vorschlag an Holger, noch nicht bestätigt: Lerngruppe mit gemeinsamem Code/QR (Bilder jeder Quelle, eigene Themen, Notizen gemeinsam).
 7. Online-Speicher: regelmäßige Sicherung von `/opt/lernapp/data` auf dem Server; Satz zum Datenschutz.
