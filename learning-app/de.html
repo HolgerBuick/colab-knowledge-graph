@@ -602,7 +602,7 @@ function apSeen(){if(curView&&curView.k==='n'&&!ed&&N[selId]&&$('#shp')){const y
 function apSet(on){apOn=on;try{localStorage.setItem('wg_appics',on?'1':'0')}catch(e){}apSeen();renderTree()}
 const apHtml=n=>{
   const l=apPics(n);if(!l.length)return '';
-  return `<div class="sec" id="apics"><b>Von der App</b><div class="gal">${l.map(i=>`<figure class="fg"><img data-u="${esc(i.url)}" alt="${esc(i.caption||n.name)}" loading="lazy" referrerpolicy="no-referrer" data-img="1"><div class="ib">Bild konnte nicht geladen werden</div><figcaption>${esc(i.caption)}${i.credit?` <span class="hint">· ${esc(i.credit)}</span>`:''}<div class="row" style="margin:8px 0 0"><button data-shp="${esc(i.url)}">＋ Übernehmen</button><button data-grx="${esc(i.url)}">Passt nicht</button></div></figcaption></figure>`).join('')}</div>${n.images&&n.images.length?'':'<button data-act="sug">🖼 Eigenes Bild suchen</button>'}</div>`;
+  return `<div class="sec" id="apics"><b>Von der App</b><div class="gal">${l.map(i=>`<figure class="fg"><img data-u="${esc(i.url)}" alt="${esc(i.caption||n.name)}" loading="lazy" referrerpolicy="no-referrer" data-img="1"><div class="ib">Bild konnte nicht geladen werden</div><figcaption>${esc(i.caption)}${i.credit?` <span class="hint">· ${esc(i.credit)}</span>`:''}<div class="row" style="margin:8px 0 0"><button data-shp="${esc(i.url)}">＋ Übernehmen</button><button data-grx="${esc(i.url)}">Passt nicht</button></div></figcaption></figure>`).join('')}</div>${n.images&&n.images.length?'':'<button data-act="sug" style="margin-top:10px">🖼 Eigenes Bild suchen</button>'}</div>`;
 };
 const descMemo=new Map();
 const descN=id=>{let v=descMemo.get(id);if(v===undefined){v=0;(kids[id]||[]).forEach(k=>{v+=1+descN(k)});descMemo.set(id,v)}return v};
