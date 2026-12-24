@@ -133,6 +133,7 @@ dialog label{display:block;margin-top:12px;font-size:calc(12px*var(--fz,1));colo
 #err{color:var(--dng);margin-top:8px;white-space:pre-wrap}
 .cr{display:flex;align-items:stretch;gap:6px;margin:6px 0}
 .cgo{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:10px 12px;min-height:48px;background:var(--card)}
+.fnp{margin-top:8px}.fnp b{display:inline!important}
 .cgo small{color:var(--mut);font-size:calc(12px*var(--fz,1))}.cinfo{flex:none;width:48px;min-height:48px;padding:0}
 .cl{margin:10px 0 2px;font-size:calc(12px*var(--fz,1));color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
 .ck{width:32px;flex:none;text-align:center;color:var(--ac);font-size:calc(18px*var(--fz,1))}
@@ -463,6 +464,7 @@ function validate(d){
     m[n.id]=n;n.name=String(n.name);n.parent=n.parent?String(n.parent):null;
     n.etymology=String(n.etymology||'');n.function=String(n.function||'');n.note=String(n.note||'');n.images=normImgs(n.images??n.image);
     if(n.synonyms!=null){const s=[].concat(n.synonyms).map(x=>String(x).trim()).filter(Boolean);if(s.length)n.synonyms=s;else delete n.synonyms}
+    if(n.refs!=null&&!(Array.isArray(n.refs)&&n.refs.every(r=>Array.isArray(r)&&r.length>2&&r.every(x=>typeof x==='string'))))delete n.refs;
   });
   /* Parents and connection ends that name structures not in this file are KEPT (they may live in another dataset). */
   d.nodes.forEach(n=>{if(n.parent===n.id){notes.push('"'+n.name+'" war sich selbst übergeordnet und steht jetzt auf der obersten Ebene.');n.parent=null}});
@@ -608,7 +610,8 @@ function showNode(id){
   $('#detail').innerHTML=`${hrow(n.name)}${n.parent&&N[n.parent]?`<span class="hint">Teil von</span> ${plink(n.parent)}`:'<span class="tag">Oberste Ebene</span>'}
 ${synOf(n).length?`<div class="hint" style="margin-top:4px">Auch genannt: ${esc(synOf(n).join(', '))}</div>`:''}${n.en?`<div class="hint" id="nen">Englisch: ${esc(n.en)}</div>`:''}
 <div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Das lernen</button><button data-act="study-toggle" aria-label="${studySet().has(id)?'Auf der Studienliste, entfernen':'Auf die Studienliste'}">${studySet().has(id)?'★ Auf der Studienliste':'☆ Studienliste'}</button>${hasOther(n)?`<button class="olang" data-act="othl" aria-expanded="false" aria-label="${LANG==='de'?'Diesen Text auf Englisch zeigen':'Diesen Text auf Deutsch zeigen'}">🌐 ${LANG==='de'?'EN':'DE'}</button>`:''}</div>${hasOther(n)?'<div id="oth"></div>':''}
-<div class="sec"><b>Funktion &amp; Beschreibung</b>${n.function?esc(n.function):'<span class="hint">Noch nichts eingetragen.</span>'}</div>
+<div class="sec"><b>Funktion &amp; Beschreibung</b>${n.function?fnHtml(n):'<span class="hint">Noch nichts eingetragen.</span>'}</div>
+${refsHtml(n)}
 ${n.note?`<div class="sec note"><b>Meine Notiz</b>${esc(n.note)}</div>`:''}
 ${n.etymology?`<div class="sec"><b>Wortherkunft</b>${esc(n.etymology)}${rootChips(n)}</div>`:''}
 ${pics?gallery(n):''}
@@ -616,6 +619,7 @@ ${links}
 ${sub}
 ${pics?'':gallery(n)}
 ${alsoHtml(n)}
+${disHtml(n)}
 ${casesHtml(n)}
 <details class="dsec ed"><summary>Bearbeiten</summary><div class="row" style="margin-top:0"><button data-act="edit-n">✎ Bearbeiten</button><button data-act="add-sub">＋ Unterstruktur</button><button data-act="add-edge">＋ Verbindung</button></div></details>
 ${qboxHtml()}`;
@@ -767,7 +771,7 @@ function showSummary(id){
 /* ---------- The same structure in other datasets of the library ---------- */
 const isBackup=t=>/ \(backup \d{4}-/.test(t);
 /* same name, different thing: these entries are never joined with others under that name [name, dataset] */
-const HOMONYM=new Set(['foramen ovale|Human Skeletal System','central canal|Human Skeletal System','chief cells|Human Digestive System','corona radiata|Human Reproductive System','granular layer|Human Skin and Senses','infundibulum|Human Cardiovascular System',
+const HOMONYM=new Set(['tetanus|Common Diseases','foramen ovale|Human Skeletal System','central canal|Human Skeletal System','chief cells|Human Digestive System','corona radiata|Human Reproductive System','granular layer|Human Skin and Senses','infundibulum|Human Cardiovascular System',
   /* German names */ 'epiphyse|Human Skeletal System','hauptzellen|Human Digestive System','hauptzellen|Human Urinary System','wechseljahre|Human Reproductive System','unterkieferast|Human Skeletal System','vasodilatation|Human Skin and Senses','dehnbarkeit|Human Cardiovascular System']);
 /* the names under which a structure can be recognised in another dataset (abbreviations of up to three letters mean too many things) */
 function nameKeys(n,title){
@@ -2034,7 +2038,7 @@ const ACT={
   'save-n':saveNode,'save-e':saveEdge,'del-n':delNode,'del-e':delEdge,
   cancel:()=>{ed=null;draft=null;selE?showEdge(selE):selId?showNode(selId):clearDetail()},
   hear:showHear,roots:()=>showRoots(),conf:showConf,
-  cases:showCases,casenext:caseNext,casestudy:caseStudy,caseagain:()=>showCase(cr.id,true),caseget:()=>caseGet($('[data-act=caseget]')),
+  cases:showCases,casenext:caseNext,casestudy:caseStudy,caseagain:()=>showCase(cr.id,true),caseget:()=>caseGet($('[data-act=caseget]')),disget:()=>disGet($('[data-act=disget]')),
   mapx:()=>{mapX=!mapX;try{localStorage.setItem('wg_mapx',mapX?'1':'0')}catch(e){}mapAll=new Set();showMap(mapId)},
   corescope:()=>{cardScope=cardScope==='core'?'all':'core';try{localStorage.setItem('wg_cscope',cardScope)}catch(e){}showToday()},
   outline:browse,helpok:()=>{try{localStorage.setItem('wg_help','1')}catch(e){}$('#helpBox')?.remove()},
@@ -3134,7 +3138,7 @@ async function loadCases(){
   if(!caseSrc||caseSrc.sha1===caseSha)return false;
   const j=JSON.parse(await fetchDataset(caseSrc)),str=x=>typeof x==='string',ref=x=>Array.isArray(x)&&x.length>2&&x.every(str);
   if(!j||j.type!=='wg-cases'||!Array.isArray(j.cases))throw new Error('unerwartetes Format');
-  const l=j.cases.filter(c=>c&&str(c.id)&&/^[\w-]+$/.test(c.id)&&str(c.title)&&str(c.story)&&Array.isArray(c.systems)&&c.systems.every(str)&&Array.isArray(c.qs)&&c.qs.length&&c.qs.every(q=>str(q.q)&&Array.isArray(q.o)&&q.o.length>1&&q.o.every(o=>Array.isArray(o)&&str(o[0])&&str(o[1]))&&Array.isArray(q.refs)&&q.refs.every(ref))&&Array.isArray(c.chain)&&c.chain.every(s=>ref(s[0])&&str(s[1])));
+  const l=j.cases.filter(c=>c&&str(c.id)&&/^[\w-]+$/.test(c.id)&&str(c.title)&&str(c.story)&&Array.isArray(c.systems)&&c.systems.every(str)&&Array.isArray(c.qs)&&c.qs.length&&c.qs.every(q=>str(q.q)&&Array.isArray(q.o)&&q.o.length>1&&q.o.every(o=>Array.isArray(o)&&str(o[0])&&str(o[1]))&&Array.isArray(q.refs)&&q.refs.every(ref))&&Array.isArray(c.chain)&&c.chain.every(s=>ref(s[0])&&str(s[1]))&&(c.dis==null||ref(c.dis)));
   caseList=l;caseSha=caseSrc.sha1||'';caseIdx=null;return await kvSet('cases',{sha:caseSha,list:l});
 }
 const caseOf=id=>caseList.find(c=>c.id===id);
@@ -3151,17 +3155,42 @@ function caseBox(){const c=nextCase();return c?`<div class="box" id="caseBox">�
 const caseRef=r=>lib[r[0]]&&lib[r[0]].data.nodes.some(n=>n.id===r[1])?`<span class="lk" data-xgo="${esc(r[1])}" data-xt="${esc(r[0])}" tabindex="0" role="link">${esc(r[2])}</span>`:`<span class="tag off">${esc(r[2])}</span>`;
 function casesWith(n){
   if(!caseList.length)return [];
-  if(!caseIdx){caseIdx=new Map();caseList.forEach(c=>[...c.qs.flatMap(q=>q.refs),...c.chain.map(s=>s[0])].forEach(r=>{const k=r[0]+'|'+r[1];caseIdx.has(k)||caseIdx.set(k,new Set());caseIdx.get(k).add(c)}))}
+  if(!caseIdx){caseIdx=new Map();caseList.forEach(c=>[...c.qs.flatMap(q=>q.refs),...c.chain.map(s=>s[0]),...(c.dis?[c.dis]:[])].forEach(r=>{const k=r[0]+'|'+r[1];caseIdx.has(k)||caseIdx.set(k,new Set());caseIdx.get(k).add(c)}))}
   const out=new Set();[{t:curTitle,n},...alsoIn(n)].forEach(x=>(caseIdx.get(x.t+'|'+x.n.id)||[]).forEach(c=>out.add(c)));return [...out];
 }
 const casesHtml=n=>{const l=casesWith(n);return l.length?`<details class="dsec" id="ncases"><summary>In Fällen (${l.length})</summary>${l.map(c=>`<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>🩺 ${esc(c.title)}</b><small>${esc(caseSys(c))}</small></button></div>`).join('')}</details>`:''};
+/* ---------- Diseases: the dataset DIS names for every disease the affected structures of the other datasets (refs [[title,id,name],...]) ---------- */
+const DIS='Common Diseases';
+/* a disease text has three parts: what happens, typical signs, treatment */
+const fnHtml=n=>n.refs?esc(n.function).replace(/ (Typical|Treatment|Typisch|Behandlung): /g,(_,w)=>`<div class="fnp"><b>${w}:</b> `).replace(/<div class="fnp">[^]*?(?=<div class="fnp">|$)/g,'$&</div>'):esc(n.function);
+const refsHtml=n=>n.refs&&n.refs.length?`<div class="sec" id="nrefs"><b>Betroffene Strukturen</b><div class="chips">${n.refs.map(caseRef).join('')}</div><p class="hint">Zum Lernen, keine medizinische Beratung.</p></div>`:'';
+let disC=null;
+function disWith(n){
+  const d=lib[DIS]&&lib[DIS].data;if(!d||curTitle===DIS)return [];
+  if(!disC||disC.d!==d){disC={d,m:new Map()};d.nodes.forEach(x=>(x.refs||[]).forEach(r=>{const k=r[0]+'|'+r[1];disC.m.has(k)||disC.m.set(k,[]);disC.m.get(k).push(x)}))}
+  return [...new Set([{t:curTitle,n},...alsoIn(n)].flatMap(x=>disC.m.get(x.t+'|'+x.n.id)||[]))];
+}
+const disHtml=n=>{const l=disWith(n);return l.length?`<details class="dsec" id="ndis"><summary>Krankheiten (${l.length})</summary>${l.map(x=>`<div class="cr"><button class="cgo" data-xgo="${esc(x.id)}" data-xt="${DIS}"><b>${esc(x.name)}</b><small>${esc(clip(x.function,110))}</small></button></div>`).join('')}</details>`:''};
+/* top of the page "Diseases & cases": the parts of the body, or the button that fetches the dataset */
+function disBox(){
+  const d=lib[DIS]&&lib[DIS].data,e=catItems.find(x=>x.title===DIS);if(!d&&!e)return '';
+  if(!d)return `<div class="sec" id="disBox"><b>Krankheiten nachschlagen</b><p class="hint" style="margin:0">${+e.structures||0} Einträge: wie eine Krankheit entsteht, typische Zeichen, Behandlung und was daraus folgen kann.</p><div class="row"><button class="p" data-act="disget">⬇ Krankheiten holen</button> <span class="hint">${sizeOf([e])}</span></div><div id="disMsg" aria-live="polite"></div></div>`;
+  const top=d.nodes.filter(n=>!n.parent).map(n=>n.id),g=d.nodes.filter(n=>top.includes(n.parent));
+  const short=t=>t.replace(/^(?:Diseases|Krankheiten): (.)/,(_,x)=>x.toUpperCase());
+  return `<div class="sec" id="disBox"><b>Krankheiten nachschlagen (${d.nodes.filter(n=>n.refs).length})</b><div class="chips">${g.map(n=>`<span class="lk" data-xgo="${esc(n.id)}" data-xt="${DIS}" tabindex="0" role="link">${esc(short(n.name))}</span>`).join('')}</div></div>`;
+}
+async function disGet(b){
+  const e=catItems.find(x=>x.title===DIS);if(!e)return;b.disabled=true;b.textContent='Lade…';
+  try{const j=parseDataset(await fetchDataset(e));j.meta.title=e.title;if(!lib[DIS])await addDataset(j,e.sha1);await markSeen([DIS]);if($('#disBox'))showCases()}
+  catch(err){b.disabled=false;b.textContent='⬇ Krankheiten holen';if($('#disMsg'))$('#disMsg').innerHTML='<p style="color:var(--dng)">Die Krankheiten konnten nicht geladen werden'+(navigator.onLine===false?' (du bist offline)':'')+': '+esc(err.message)+'</p>'}
+}
 let cr=null,caseSysF='';
 document.addEventListener('change',e=>{if(e.target.id==='csys'){caseSysF=e.target.value;showCases()}});
 function showCases(){
   selE=null;ed=null;upLearn();
   const g=[['Zu wiederholen',caseDue],['Neu',c=>!caseProg[c.id]],['Erledigt',c=>caseProg[c.id]&&!caseDue(c)]],full=caseList.filter(c=>caseProg[c.id]&&caseProg[c.id].r===caseProg[c.id].of).length;
   const sys=[...new Set(caseList.flatMap(c=>c.systems))].sort((a,b)=>dsShort(a).localeCompare(dsShort(b)));if(!sys.includes(caseSysF))caseSysF='';const pick=caseSysF?caseList.filter(c=>c.systems.includes(caseSysF)):caseList;
-  $('#detail').innerHTML='<h2>🩺 Fälle</h2><p class="hint">Kurze Geschichten, in denen mehrere Systeme zusammenspielen. Untersuche, äußere einen Verdacht, finde heraus, was passiert ist, und bringe die Ereignisse in die richtige Reihenfolge.</p>'+
+  $('#detail').innerHTML='<h2>🩺 Krankheiten &amp; Fälle</h2>'+disBox()+'<h3>Einen Fall lösen</h3><p class="hint">Kurze Geschichten, in denen mehrere Systeme zusammenspielen. Untersuche, äußere einen Verdacht, finde heraus, was passiert ist, und bringe die Ereignisse in die richtige Reihenfolge.</p>'+
     (caseList.length?`<div class="bar"><i style="width:${Math.round(full/caseList.length*100)}%"></i></div><p class="hint">${full} von ${caseList.length} ohne Fehler gelöst</p><select id="csys" aria-label="Körpersystem"><option value="">Alle Körpersysteme</option>${sys.map(t=>`<option value="${esc(t)}"${t===caseSysF?' selected':''}>${esc(dsShort(t))}</option>`).join('')}</select>`+g.map(([t,f])=>{const l=pick.filter(f).sort((a,b)=>(a.level|0)-(b.level|0));return l.length?`<div class="sec"><b>${t} (${l.length})</b>${l.map(c=>{const p=caseProg[c.id];return `<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>${esc(c.title)}${p&&c.dx?` <span class="hint">(${esc(c.dx[0])})</span>`:''}</b><small>${['Leicht','Mittel','Schwer'][Math.max(0,Math.min(2,(c.level|0)-1))]}${p?` · zuletzt ${p.r} von ${p.of}${p.r===p.of?' ✓':''}`:''} · ${esc(caseSys(c))}</small></button></div>`}).join('')}</div>`:''}).join('')+'<p class="hint">Erfundene Geschichten zum Lernen, keine medizinische Beratung.</p>'
     :'<div class="row"><button class="p" data-act="caseget">⬇ Fälle holen</button></div><div id="caseMsg" aria-live="polite"></div>');
   goTab('l');$('#pDetail').scrollTop=0;pushView({k:'c'});
@@ -3174,7 +3203,7 @@ function showCase(id,again){
   drawCase();goTab('l');$('#pDetail').scrollTop=0;pushView({k:'c',id});
 }
 function drawCase(){
-  const c=caseOf(cr.id),nq=c.qs.length;upTo('data-act="cases"','Fälle');
+  const c=caseOf(cr.id),nq=c.qs.length;upTo('data-act="cases"','Krankheiten &amp; Fälle');
   let h=`<h2>🩺 ${esc(c.title)}</h2><div class="hint" style="margin-bottom:8px">${esc(caseSys(c))}</div><div class="sec note" style="font-size:1.03em;line-height:1.5">${esc(c.story)}</div>`;
   /* first examine, then say what you suspect; whether that was right is told at the end. The suspicion does not count for the result */
   const sx=c.dx?[c.dx[0],...c.sus]:[],wait=c.dx&&cr.sus<0;
@@ -3192,7 +3221,7 @@ function drawCase(){
       cr.ord.filter(o=>o>=cr.k).map(o=>`<button class="pgb${cr.bad===o?' no':''}" data-cord="${o}">${esc(c.chain[o][1])}</button>`).join('')+(cr.bad>=0?'<p class="hint">Noch nicht, davor passiert etwas anderes.</p>':'')+'</div>';
     if(cr.over){
       const p=caseProg[c.id],n=caseMissed(c).length,nx=nextCase(c.id);
-      if(c.dx)h+=`<div class="sec note" id="cdx"><b>Diagnose</b><strong>${esc(c.dx[0])}</strong><br>${esc(c.dx[1])}<br><span class="hint">${cr.sus?'Du hattest vermutet: '+esc(sx[cr.sus])+'.':'✓ Dein Verdacht war richtig.'}</span></div>`;
+      if(c.dx)h+=`<div class="sec note" id="cdx"><b>Diagnose</b><strong>${esc(c.dx[0])}</strong><br>${esc(c.dx[1])}<br><span class="hint">${cr.sus?'Du hattest vermutet: '+esc(sx[cr.sus])+'.':'✓ Dein Verdacht war richtig.'}</span>${c.dis&&lib[c.dis[0]]?`<div style="margin-top:8px"><span class="hint">Mehr dazu:</span> ${caseRef(c.dis)}</div>`:''}</div>`;
       h+=`<div class="fdb ${cr.r===cr.of?'ok':'no'}"><b>${cr.r===cr.of?'✓ Fall ohne Fehler gelöst':cr.r+' von '+cr.of+' richtig'}</b><br><span class="hint">${cr.r===cr.of?'':(cr.miss>1?cr.miss+'-mal falsch getippt bei der Reihenfolge. ':'')}Kommt wieder in ${p.ivl} Tagen.</span></div>`+
         `<div class="row">${n?`<button data-act="casestudy">★ ${n} Struktur${n>1?'en':''} auf meine Studienliste</button>`:''}<button data-act="caseagain">↻ Noch einmal</button></div><div class="row">${nx?`<button class="p" data-case="${esc(nx.id)}">Nächster Fall: ${esc(nx.title)}</button>`:''}<button data-act="cases">Alle Fälle</button></div>`;
     }
@@ -3240,7 +3269,7 @@ function drawPractice(){
       on=ls&&ls.queue.length&&ls.done&&(canResumeMix()||canResume()),di=deckInfo(curTitle),group=(t,...w)=>`<div class="sec"><b>${t}</b><div class="ways two">${w.join('')}</div></div>`;
     h+=(P_.msg?`<p class="hint">${esc(P_.msg)}</p>`:'')+
       `<div class="row"><button class="p" data-pg="learn" style="flex:1;min-height:56px;font-weight:600">🎓 ${on?'Runde fortsetzen ('+ls.queue.length+' left)':'Lernrunde starten'}</button></div><p class="hint">${di&&di.due?di.due+' Karten sind heute in diesem Datensatz dran.':'Karten und Fragen, passend zu deinem Zeitplan.'}</p>`+
-      group('Karten und Fragen',way('data-m="cards"','🃏','Karteikarten','Überlegen, umdrehen, selbst bewerten'),way('data-m="quiz"','🎲','Quiz','Fragen ohne Ende mit vier Antworten'),way('data-m="cases"','🩺','Fälle','Was ist diesem Menschen passiert?'),way('data-m="hear"','🎧','Vorlesen','Zuhören, Hände frei'))+
+      group('Karten und Fragen',way('data-m="cards"','🃏','Karteikarten','Überlegen, umdrehen, selbst bewerten'),way('data-m="quiz"','🎲','Quiz','Fragen ohne Ende mit vier Antworten'),way('data-m="cases"','🩺','Krankheiten &amp; Fälle','Nachschlagen oder herausfinden, was ein Patient hat'),way('data-m="hear"','🎧','Vorlesen','Zuhören, Hände frei'))+
       '<div class="sec"><b>Teste dich</b><p class="hint" style="margin:0">Wie eine Prüfung: erst alle Fragen, dann das Ergebnis mit deinen schwachen Themen.</p><div class="row r3">'+[10,20,40].map(n=>`<button data-pg="start-test" data-n="${n}">${n} Fragen</button>`).join('')+'</div>'+(ts.length?'<p class="hint">Deine letzten Ergebnisse: '+ts.map(x=>Math.round(x.r/x.n*100)+'%').join(' · ')+'</p>':'')+'</div>'+
       group('Spiele und Fachwörter',way('data-pg="start-match"','🔗','Paare finden','Name und Beschreibung'),way('data-pg="start-path"','🧭','Weg ordnen','In welcher Reihenfolge fließt das Blut oder das Signal?'),way('data-pg="start-speed"','⏱','Schnellrunde','So viele du schaffst in '+Math.round(SPEED_MS/1000)+' Sekunden'+(sp?' · dein Rekord: '+sp:'')),way('data-m="conf"','🔀','Verwechslungen','Was du verwechselt hast, nebeneinander'),way('data-m="roots"','🏛','Wortstämme','Griechische und lateinische Namen verstehen'))+
       group('Plan und Fortschritt',way('data-m="prog"','📈','Fortschritt','Was du kannst, was noch fehlt'),way('data-m="study"','★','Meine Studienliste','Nur lernen, was du auswählst'),way('data-m="plan"','📅','Lernplan bis zu einem Datum','Für eine Prüfung: wie viel am Tag'),way('data-m="srs"','⚙','Lerneinstellungen','Neue Karten am Tag, Tagesziel'))+

@@ -1,6 +1,8 @@
 % Untersuchen, Verdacht und Diagnose zu jedem Fall, beide Sprachen in einer Zeile.
 % # id   = Diagnose | deutsch   : ein Satz dazu | deutsch   ! Untersuchung | Befund | deutsch | deutsch (3 Zeilen)   x falscher Verdacht | deutsch (3 Zeilen)
+% & id der Krankheit in datasets/diseases (freiwillig): verbindet den gelösten Fall mit seinem Eintrag in den Häufigen Krankheiten
 # asthma
+& asthma
 = Asthma attack | Asthmaanfall
 : Over-sensitive airways close for a while; between attacks breathing is normal. | Überempfindliche Atemwege verengen sich für eine Weile; zwischen den Anfällen ist die Atmung normal.
 ! Listen to the lungs | Whistling on both sides, mostly while breathing out | Lunge abhören | Pfeifen auf beiden Seiten, vor allem beim Ausatmen
@@ -10,6 +12,7 @@ x Pneumonia | Lungenentzündung
 x Something stuck in the windpipe | Fremdkörper in der Luftröhre
 x Collapsed lung | Lungenkollaps
 # infarct
+& heart_attack
 = Heart attack | Herzinfarkt
 : A closed coronary artery lets heart muscle die. Every minute counts: call the emergency number. | Ein verschlossenes Herzkranzgefäß lässt Herzmuskel absterben. Jede Minute zählt: Notruf wählen.
 ! Blood test | Troponin is raised | Blut untersuchen | Troponin ist erhöht
@@ -19,6 +22,7 @@ x Heartburn | Sodbrennen
 x Broken rib | Gebrochene Rippe
 x Panic attack | Panikattacke
 # heartfailure
+& heart_failure
 = Heart failure | Herzschwäche
 : The weakened heart does not move enough blood on; it backs up in lungs and legs. | Das geschwächte Herz bewegt nicht genug Blut weiter; es staut sich in Lunge und Beinen.
 ! Listen to the lungs | Crackling at the bottom on both sides | Lunge abhören | Rasseln unten auf beiden Seiten
@@ -28,6 +32,7 @@ x Asthma | Asthma
 x Varicose veins | Krampfadern
 x Kidney stone | Nierenstein
 # shock
+& shock
 = Shock from loss of blood | Schock durch Blutverlust
 : The body defends the blood pressure until it cannot any more; then it falls suddenly. | Der Körper verteidigt den Blutdruck, bis er nicht mehr kann; dann fällt er plötzlich.
 ! Feel the belly | Tense, very painful on the upper left | Bauch abtasten | Gespannt, links oben sehr schmerzhaft
@@ -37,6 +42,7 @@ x Concussion | Gehirnerschütterung
 x Low blood sugar | Unterzucker
 x Bruised rib | Geprellte Rippe
 # stroke
+& stroke
 = Stroke | Schlaganfall
 : A clot from the heart has blocked an artery of the brain. The sooner it is opened, the more is saved: call the emergency number. | Ein Gerinnsel aus dem Herzen hat eine Hirnarterie verstopft. Je früher sie wieder offen ist, desto mehr bleibt erhalten: Notruf wählen.
 ! Lift both arms | The right one sinks | Beide Arme heben lassen | Der rechte sinkt ab
@@ -46,6 +52,7 @@ x Paralysis of the facial nerve | Lähmung des Gesichtsnervs
 x Migraine | Migräne
 x Low blood sugar | Unterzucker
 # disc
+& slipped_disc
 = Slipped disc | Bandscheibenvorfall
 : Disc tissue presses on a nerve root. Most people get better without an operation. | Bandscheibengewebe drückt auf eine Nervenwurzel. Den meisten geht es ohne Operation wieder gut.
 ! Lift the stretched leg | At 40 degrees the pain shoots into the foot | Gestrecktes Bein anheben | Bei 40 Grad schießt der Schmerz in den Fuß
@@ -55,6 +62,7 @@ x Pulled muscle | Muskelzerrung
 x Blocked leg artery | Verschlossene Beinarterie
 x Worn hip joint | Hüftarthrose
 # carpal
+& carpal_tunnel
 = Carpal tunnel syndrome | Karpaltunnelsyndrom
 : The median nerve is squeezed at the wrist. Splints at night help, or a cut through the ligament. | Der Mittelnerv wird am Handgelenk eingeengt. Es helfen Schienen in der Nacht oder ein Schnitt durch das Band.
 ! Bend the wrist for a minute | The fingers tingle | Handgelenk eine Minute beugen | Die Finger kribbeln
@@ -64,6 +72,7 @@ x Stroke | Schlaganfall
 x Slipped disc in the neck | Bandscheibenvorfall am Hals
 x Poor blood flow in the hand | Durchblutungsstörung der Hand
 # dka
+& ketoacidosis
 = Type 1 diabetes with ketoacidosis | Typ-1-Diabetes mit Ketoazidose
 : Without insulin the body burns fat and the blood turns sour. It is an emergency and is treated with fluid and insulin. | Ohne Insulin verbrennt der Körper Fett, und das Blut wird sauer. Das ist ein Notfall; es helfen Flüssigkeit und Insulin.
 ! Blood sugar | 480 mg/dl, far too high | Blutzucker | 480 mg/dl, viel zu hoch
@@ -73,6 +82,7 @@ x Stomach flu | Magen-Darm-Infekt
 x Pneumonia | Lungenentzündung
 x Bladder infection | Blasenentzündung
 # graves
+& hyperthyroidism
 = Graves' disease | Basedow-Krankheit
 : Antibodies imitate TSH and drive the thyroid gland without pause. | Antikörper ahmen TSH nach und treiben die Schilddrüse pausenlos an.
 ! Feel the neck | The thyroid gland is evenly enlarged and soft | Hals abtasten | Die Schilddrüse ist gleichmäßig vergrößert und weich
@@ -82,6 +92,7 @@ x Too much coffee | Zu viel Kaffee
 x Anxiety disorder | Angststörung
 x Underactive thyroid | Schilddrüsenunterfunktion
 # anaphylaxis
+& anaphylaxis
 = Anaphylactic shock | Anaphylaktischer Schock
 : Mast cells all over the body release their messengers at once. Adrenaline into the thigh saves lives; call the emergency number even if it helps. | Mastzellen im ganzen Körper setzen gleichzeitig ihre Botenstoffe frei. Adrenalin in den Oberschenkel rettet Leben; den Notruf wählen, auch wenn es hilft.
 ! Blood pressure | 75 over 40, much too low | Blutdruck | 75 zu 40, viel zu niedrig
@@ -91,6 +102,7 @@ x Fainting from fright | Ohnmacht vor Schreck
 x Normal swelling after a sting | Normale Schwellung nach einem Stich
 x Heart attack | Herzinfarkt
 # measles
+& measles
 = Lasting immunity after vaccination | Bleibender Schutz nach der Impfung
 : Memory cells answer so fast that the virus cannot gain a foothold. | Gedächtniszellen antworten so schnell, dass das Virus nicht Fuß fasst.
 ! Look at the vaccination card | Two measles vaccinations | Impfpass ansehen | Zwei Masernimpfungen
@@ -100,6 +112,7 @@ x She was simply lucky | Sie hatte einfach Glück
 x The virus only infects children | Das Virus befällt nur Kinder
 x She is still in the incubation period | Sie ist noch in der Inkubationszeit
 # coeliac
+& coeliac_disease
 = Coeliac disease | Zöliakie
 : Gluten sets the defence against the lining of the gut. Without gluten the villi grow back. | Gluten lenkt die Abwehr gegen die Darmschleimhaut. Ohne Gluten wachsen die Zotten nach.
 ! Blood test | Antibodies against transglutaminase; iron stores empty | Blut untersuchen | Antikörper gegen Transglutaminase; Eisenspeicher leer
@@ -109,6 +122,7 @@ x Lactose intolerance | Milchzuckerunverträglichkeit
 x Lack of sleep | Schlafmangel
 x Overactive thyroid | Schilddrüsenüberfunktion
 # gallstone
+& gallstones
 = Gallstone in the bile duct | Gallenstein im Gallengang
 : The stone closes the way of the bile. It is taken out through an endoscope. | Der Stein versperrt der Galle den Weg. Er wird über ein Endoskop entfernt.
 ! Press below the right ribs | She stops breathing in because it hurts | Unter die rechten Rippen drücken | Sie hört vor Schmerz auf einzuatmen
@@ -118,6 +132,7 @@ x Stomach ulcer | Magengeschwür
 x Heart attack | Herzinfarkt
 x Kidney stone | Nierenstein
 # cirrhosis
+& cirrhosis
 = Cirrhosis of the liver | Leberzirrhose
 : Scars replace the liver tissue; blood looks for detours and clotting proteins are missing. | Narben ersetzen das Lebergewebe; das Blut sucht Umwege, und Gerinnungseiweiße fehlen.
 ! Tap on the belly | Dull on the sides; the dull area moves when he turns | Bauch abklopfen | An den Seiten dumpf; die dumpfe Stelle wandert, wenn er sich dreht
@@ -127,6 +142,7 @@ x Heart failure | Herzschwäche
 x Overweight | Übergewicht
 x Stomach flu | Magen-Darm-Infekt
 # kidneystone
+& kidney_stones
 = Kidney stone | Nierenstein
 : The ureter works against the stone, hence the waves of pain. Small stones pass by themselves. | Der Harnleiter arbeitet gegen den Stein an, daher die Schmerzwellen. Kleine Steine gehen von selbst ab.
 ! Tap on the right flank | Very painful | Rechte Flanke beklopfen | Sehr schmerzhaft
@@ -136,6 +152,7 @@ x Appendicitis | Blinddarmentzündung
 x Pulled muscle in the back | Zerrung im Rücken
 x Bladder infection | Blasenentzündung
 # copd
+& copd
 = COPD with emphysema | COPD mit Emphysem
 : Destroyed alveoli and narrow bronchi trap the air. Stopping smoking is the most important treatment. | Zerstörte Alveolen und enge Bronchien halten die Luft fest. Aufhören zu rauchen ist die wichtigste Behandlung.
 ! Listen to the lungs | Very quiet breathing sounds, faint whistling | Lunge abhören | Sehr leises Atemgeräusch, leichtes Pfeifen
@@ -145,6 +162,7 @@ x Asthma | Asthma
 x Pneumonia | Lungenentzündung
 x Lack of iron | Eisenmangel
 # embolism
+& pulmonary_embolism
 = Pulmonary embolism | Lungenembolie
 : A clot from the leg vein blocks an artery of the lung. It is an emergency; drugs stop the clot from growing. | Ein Gerinnsel aus der Beinvene verstopft eine Lungenarterie. Das ist ein Notfall; Medikamente verhindern, dass das Gerinnsel wächst.
 ! Oxygen on the finger | 88 %, too low | Sauerstoff am Finger | 88 %, zu niedrig
@@ -154,6 +172,7 @@ x Pneumonia | Lungenentzündung
 x Asthma attack | Asthmaanfall
 x Fear of flying | Flugangst
 # altitude
+& altitude_sickness
 = Acute mountain sickness | Höhenkrankheit
 : The air pressure is low and the body needs days to adapt. If it gets worse, only going down helps. | Der Luftdruck ist niedrig, und der Körper braucht Tage zur Anpassung. Wird es schlimmer, hilft nur der Abstieg.
 ! Oxygen on the finger | 86 % | Sauerstoff am Finger | 86 %
@@ -163,6 +182,7 @@ x Flu | Grippe
 x Food poisoning | Lebensmittelvergiftung
 x Migraine | Migräne
 # osteoporosis
+& osteoporosis
 = Osteoporosis | Osteoporose
 : More bone is broken down than built. Load, calcium and vitamin D slow this down. | Es wird mehr Knochen abgebaut als aufgebaut. Belastung, Kalzium und Vitamin D bremsen das.
 ! X-ray of the spine | Two vertebral bodies have collapsed | Röntgenbild der Wirbelsäule | Zwei Wirbelkörper sind eingesunken
@@ -172,6 +192,7 @@ x Bone cancer | Knochenkrebs
 x Worn joints | Arthrose
 x Simply bad luck with the fall | Einfach Pech beim Sturz
 # rickets
+& vitamin_d_deficiency
 = Rickets | Rachitis
 : Without vitamin D there is too little calcium for the growing bones. Vitamin D heals it. | Ohne Vitamin D fehlt Kalzium für die wachsenden Knochen. Vitamin D heilt es.
 ! Vitamin D in the blood | Very low | Vitamin D im Blut | Sehr niedrig
@@ -190,6 +211,7 @@ x Stroke | Schlaganfall
 x Injury to a single leg nerve | Verletzung eines einzelnen Beinnervs
 x Cut through the whole spinal cord | Ganz durchtrenntes Rückenmark
 # parkinson
+& parkinson
 = Parkinson's disease | Parkinson-Krankheit
 : Dopamine from the substantia nigra is missing, so movements start slowly and stay small. | Es fehlt Dopamin aus der Substantia nigra, darum beginnen Bewegungen langsam und bleiben klein.
 ! Bend his arm slowly | It gives way in small jerks, like a cogwheel | Arm langsam beugen | Er gibt ruckweise nach, wie ein Zahnrad
@@ -199,6 +221,7 @@ x Normal ageing | Normales Altern
 x Essential tremor | Essenzieller Tremor
 x Stroke | Schlaganfall
 # myasthenia
+& myasthenia
 = Myasthenia gravis | Myasthenia gravis
 : Antibodies block the receptors at the motor end plate; the signal runs out with use. | Antikörper blockieren die Rezeptoren an der motorischen Endplatte; das Signal ermüdet bei Gebrauch.
 ! Look up for one minute | The eyelids sink slowly | Eine Minute nach oben schauen | Die Lider sinken langsam
@@ -208,6 +231,7 @@ x Tiredness from work | Müdigkeit von der Arbeit
 x Stroke | Schlaganfall
 x She needs new glasses | Sie braucht eine neue Brille
 # glaucoma
+& glaucoma
 = Acute glaucoma | Akutes Glaukom
 : The outlet of the aqueous humour is blocked and the pressure harms the optic nerve. It is an emergency. | Der Abfluss des Kammerwassers ist verlegt, und der Druck schädigt den Sehnerv. Das ist ein Notfall.
 ! Measure the pressure in the eye | 58 mmHg; up to 21 is normal | Augendruck messen | 58 mmHg; normal sind bis 21
@@ -217,6 +241,7 @@ x Conjunctivitis | Bindehautentzündung
 x Migraine | Migräne
 x Stomach flu | Magen-Darm-Infekt
 # burn
+& burn
 = Scald with areas of different depth | Verbrühung verschiedener Tiefe
 : Blisters hurt and heal by themselves; the white spot is burnt through to the nerves and needs a doctor. | Blasen schmerzen und heilen von selbst; die weiße Stelle ist bis zu den Nerven verbrannt und gehört zum Arzt.
 ! Touch the white spot with a needle | He feels nothing | Weiße Stelle mit einer Nadel berühren | Er spürt nichts
@@ -235,6 +260,7 @@ x Stomach flu | Magen-Darm-Infekt
 x Delay from stress | Verspätung durch Stress
 x Early menopause | Vorzeitige Wechseljahre
 # appendicitis
+& appendicitis
 = Appendicitis | Blinddarmentzündung
 : The appendix is inflamed and may burst. It is usually taken out within a day. | Der Wurmfortsatz ist entzündet und kann platzen. Meist wird er binnen eines Tages entfernt.
 ! Press on the left and let go | It hurts on the right | Links drücken und loslassen | Es tut rechts weh
@@ -244,6 +270,7 @@ x Stomach flu | Magen-Darm-Infekt
 x Kidney stone | Nierenstein
 x Constipation | Verstopfung
 # pneumonia
+& pneumonia
 = Pneumonia | Lungenentzündung
 : Bacteria have filled a part of the lung with inflammation. Antibiotics help; a vaccine protects against the most common germ. | Bakterien haben einen Teil der Lunge mit Entzündung gefüllt. Antibiotika helfen; gegen den häufigsten Erreger schützt eine Impfung.
 ! Listen to the lungs | Crackling at the bottom right, only there | Lunge abhören | Rasseln rechts unten, nur dort
@@ -253,6 +280,7 @@ x Pulmonary embolism | Lungenembolie
 x Heart failure | Herzschwäche
 x Asthma attack | Asthmaanfall
 # hypoglycaemia
+& hypoglycaemia
 = Low blood sugar | Unterzucker
 : Too much insulin for too little sugar. Give sugar at once if she can swallow; never pour anything into the mouth of an unconscious person. | Zu viel Insulin für zu wenig Zucker. Sofort Zucker geben, wenn sie schlucken kann; einem Bewusstlosen nie etwas einflößen.
 ! Blood sugar before the juice | 42 mg/dl, much too low | Blutzucker vor dem Saft | 42 mg/dl, viel zu niedrig
@@ -262,6 +290,7 @@ x Too high blood sugar | Überzucker
 x Alcohol | Alkohol
 x Heat stroke | Hitzschlag
 # gout
+& gout
 = Attack of gout | Gichtanfall
 : Uric acid crystals inflame the joint. Less meat and beer, and if needed a drug that lowers uric acid, prevent new attacks. | Harnsäurekristalle entzünden das Gelenk. Weniger Fleisch und Bier und nötigenfalls ein Medikament, das die Harnsäure senkt, beugen neuen Anfällen vor.
 ! Fluid from the joint under the microscope | Fine needles, no bacteria | Gelenkflüssigkeit unter dem Mikroskop | Feine Nadeln, keine Bakterien
@@ -271,6 +300,7 @@ x Broken toe | Gebrochene Zehe
 x Ingrown nail | Eingewachsener Nagel
 x Worn joint | Arthrose
 # otitis
+& otitis_media
 = Middle ear infection | Mittelohrentzündung
 : Germs have climbed up from the throat. It mostly heals by itself; a doctor should look at an ear that runs. | Keime sind aus dem Rachen aufgestiegen. Meist heilt es von selbst; ein laufendes Ohr sollte ein Arzt ansehen.
 ! Look into the ear | A small hole in a red eardrum | Ins Ohr schauen | Ein kleines Loch im roten Trommelfell
@@ -280,6 +310,7 @@ x Water in the ear | Wasser im Ohr
 x Infection of the ear canal | Gehörgangsentzündung
 x Toothache | Zahnschmerzen
 # ectopic
+& ectopic_pregnancy
 = Ectopic pregnancy with bleeding | Eileiterschwangerschaft mit Blutung
 : The embryo cannot grow in the tube. Bleeding is life-threatening: call the emergency number and operate at once. | Im Eileiter kann der Embryo nicht wachsen. Die Blutung ist lebensbedrohlich: Notruf wählen und sofort operieren.
 ! Blood pressure and pulse | 85 over 50, pulse 125 | Blutdruck und Puls | 85 zu 50, Puls 125

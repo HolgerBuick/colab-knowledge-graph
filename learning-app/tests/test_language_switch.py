@@ -25,23 +25,23 @@ with sync_playwright() as pw:
     def allin(L,ms=30000): pg.wait_for_function("L=>Object.values(lib).every(x=>x.data.meta.language===L)&&!autoBusy&&!langSt",arg=L,timeout=ms)
     def turn(l):
         t=time.time(); ev("l=>setLang(l)",l); pg.wait_for_url('**/'+('de.html' if l=='de' else 'index.html')); pg.wait_for_selector('html[data-ready]'); return t
-    pg.goto(URL+'index.html'); pg.wait_for_selector('html[data-ready]'); pg.wait_for_function("catItems.length>0"); ev("getAll()"); pg.wait_for_function("Object.keys(lib).length===12&&!getting",timeout=60000)
+    pg.goto(URL+'index.html'); pg.wait_for_selector('html[data-ready]'); pg.wait_for_function("catItems.length>0"); ev("getAll()"); pg.wait_for_function("Object.keys(lib).length===13&&!getting",timeout=60000)
     ev("navigator.serviceWorker.ready.then(()=>1)")
     # server refuses the German files: said openly, no endless loop, button repeats
     S['fail']=True; turn('de'); pg.wait_for_selector('[data-langretry]'); pg.wait_for_timeout(1500); h=S['hits']; pg.wait_for_timeout(2000)
-    check('a failure is shown and not repeated without end',S['hits']==h and n('English')==12,S['hits']-h)
+    check('a failure is shown and not repeated without end',S['hits']==h and n('English')==13,S['hits']-h)
     # slow line
     S['fail']=False; S['slow']=1.0; t=time.time(); pg.click('[data-langretry]'); pg.wait_for_selector('[data-langst] .bar'); check('progress is visible at once',time.time()-t<1,pg.inner_text('[data-langst]')[:60])
     check('names of the datasets are German at once','Nervensystem' in pg.inner_text('#detail'))
-    ev("goTab('o');pushView({k:'o'})"); allin('Deutsch'); d=time.time()-t; check('12 files load at the same time, also away from Today',d<7,round(d,1))
+    ev("goTab('o');pushView({k:'o'})"); allin('Deutsch'); d=time.time()-t; check('13 files load at the same time, also away from Today',d<7,round(d,1))
     check('open dataset and outline are German, view stays',ev("curView.k")=='o' and ev("data.meta.language")=='Deutsch' and 'system' in pg.inner_text('#title').lower(),pg.inner_text('#title'))
     ev("kvGet('last')"); pg.wait_for_timeout(500)
     # back without internet
     ctx.set_offline(True); t=turn('en'); allin('English'); d=time.time()-t; check('changing back works offline and fast',d<4,round(d,1))
-    check('English names','Nervous' in ev("dsN('Human Nervous System')") and n('English')==12)
+    check('English names','Nervous' in ev("dsN('Human Nervous System')") and n('English')==13)
     # while a session is open the open dataset waits, the others change; Today finishes it
-    ctx.set_offline(False); S['slow']=0; turn('de'); ev("showLearn()"); pg.wait_for_function("Object.values(lib).filter(x=>x.data.meta.language==='Deutsch').length>=11&&!autoBusy"); pg.wait_for_timeout(500)
-    ev("showToday()"); allin('Deutsch'); check('Today finishes the change after learning',n('Deutsch')==12)
+    ctx.set_offline(False); S['slow']=0; turn('de'); ev("showLearn()"); pg.wait_for_function("Object.values(lib).filter(x=>x.data.meta.language==='Deutsch').length>=12&&!autoBusy"); pg.wait_for_timeout(500)
+    ev("showToday()"); allin('Deutsch'); check('Today finishes the change after learning',n('Deutsch')==13)
     check('no box left',pg.locator('[data-langst]').count()==0 and pg.locator('#updn [data-m=cat]').count()==0)
     # ---- back to the same place
     T='Human Skeletal System'

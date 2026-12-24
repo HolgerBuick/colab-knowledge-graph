@@ -11,6 +11,7 @@ Other names (synonyms.txt, optional):  id | name; name
 German version (de.txt):  id | Name | Funktion | Zweitname; Zweitname   and   from > to | Name | Funktion   (connections in the order of edges.txt).
   Same ids and same title as the English dataset, so progress, notes and pictures stay when the user switches the language. Written to de/<file>.json;
   the origins of the names are translated by etym_de.py (words: de_words.txt). Change an English text -> change its line in de.txt too.
+Links to other datasets (links.txt, optional; used by 'diseases'):  id | sys:Name; sys:Name   (sys = SYS in build_cases.py) -> field refs [[title, id, name], ...]
 Containment ("is part of") belongs in the tree, never in edges.
 """
 import json, re, sys
@@ -30,6 +31,7 @@ DATASETS={
  'reproductive':('reproductive-system.json','Human Reproductive System','Male and female organs, egg and sperm cells, hormones and cycle, fertilisation, early development, placenta, fetal circulation, pregnancy, birth, breastfeeding, life stages, contraception and disorders, with etymology and function.'),
  'skin_senses':('skin-and-senses.json','Human Skin and Senses','Skin with hair, nails and glands, touch and pain, eye and vision, ear, hearing and balance, smell, taste and their common disorders, with etymology and function.'),
  'cell_biology':('cell-biology.json','Cell Biology','Structure and function of the cell: membrane and transport, organelles, cytoskeleton, junctions, biomolecules, gene expression, signalling, cell cycle, cell death and cell types, with etymology and function.'),
+ 'diseases':('common-diseases.json','Common Diseases','Frequent and important diseases of all organ systems: how they arise, typical signs and treatment, what leads to what, linked to the affected structures in the other datasets.'),   # last: links.txt needs the others
 }
 GERMAN={   # name shown in the app, description
  'nervous_system':('Nervensystem des Menschen','Aufbau des zentralen und peripheren Nervensystems mit Wortherkunft, Funktion und den wichtigsten Bahnen.'),
@@ -44,6 +46,7 @@ GERMAN={   # name shown in the app, description
  'reproductive':('Fortpflanzungssystem des Menschen','Männliche und weibliche Organe, Ei- und Samenzellen, Hormone und Zyklus, Befruchtung, frühe Entwicklung, Plazenta, Kreislauf vor der Geburt, Schwangerschaft, Geburt, Stillen, Lebensphasen, Verhütung und Krankheiten, mit Wortherkunft und Funktion.'),
  'skin_senses':('Haut und Sinne des Menschen','Haut mit Haaren, Nägeln und Drüsen, Berührung und Schmerz, Auge und Sehen, Ohr, Hören und Gleichgewicht, Riechen, Schmecken und häufige Krankheiten, mit Wortherkunft und Funktion.'),
  'cell_biology':('Zellbiologie','Aufbau und Funktion der Zelle: Membran und Transport, Organellen, Zytoskelett, Zellkontakte, Biomoleküle, Genexpression, Signalübertragung, Zellzyklus, Zelltod und Zelltypen, mit Wortherkunft und Funktion.'),
+ 'diseases':('Häufige Krankheiten','Häufige und wichtige Krankheiten aller Organsysteme: wie sie entstehen, typische Zeichen und Behandlung, was wozu führt, verknüpft mit den betroffenen Strukturen der anderen Bibliotheken.'),
 }
 SRC=OUT=TITLE=DESC=None
 def select(name):
@@ -109,9 +112,32 @@ def parse_synonyms(nodes):
         if syn: n['synonyms']=syn
     return errs
 
+def parse_links(nodes):
+    """links.txt: affected structures in the other datasets, found by name or other name; needs their finished JSON files"""
+    f=SRC/'links.txt'; errs=[]
+    if not f.exists(): return errs
+    import build_cases as B
+    IDX=B.index(); by={n['id']:n for n in nodes}
+    for ln,raw in enumerate(f.read_text(encoding='utf-8').splitlines(),1):
+        if not raw.strip() or raw.startswith('#'): continue
+        i,_,l=[x.strip() for x in raw.partition('|')]
+        if i not in by or 'refs' in by[i]: errs.append(f'links.txt:{ln} unknown or double {i}'); continue
+        by[i]['refs']=[]
+        for r in l.split(';'):
+            k,_,name=r.strip().partition(':'); t,m=IDX.get(k,('?',{})); j=m.get(B.norm(name))
+            if j: by[i]['refs'].append([t,j,B.names[t][j]])
+            else: errs.append(f'links.txt:{ln} {i}: "{r.strip()}" not found')
+    return errs
+
 def nums(s):
     """numbers of a text, written the same way for both languages (1,500 = 1.500, 2.5 = 2,5)"""
     s=re.sub(r'(?<=\d)[.,](?=\d{3}(?!\d))','',s); return Counter(re.findall(r'\d+(?:\.\d+)?',re.sub(r'(?<=\d),(?=\d)','.',s)))
+_DE={}
+def de_names(title):
+    if title not in _DE:
+        f=next(v[0] for v in DATASETS.values() if v[1]==title)
+        _DE[title]={n['id']:re.sub(r' *\(.*?\)','',n['name']) for n in json.loads((HERE/'de'/f).read_text(encoding='utf-8'))['nodes']}
+    return _DE[title]
 def run_de(name,data):
     """German text version of a dataset; stops when a structure, a connection or a word of an origin is missing"""
     from etym_de import etym
@@ -136,6 +162,7 @@ def run_de(name,data):
         names.setdefault(p[1].lower(),[]).append(x['id'])
         syn=[s.strip() for s in (p[3] if len(p)>3 else '').split(';') if s.strip() and s.strip().lower()!=p[1].lower()]
         if syn: n['synonyms']=syn
+        if x.get('refs'): n['refs']=[[t,i,de_names(t)[i]] for t,i,_ in x['refs']]
     errs+=[f'de.txt:{v[0]} unknown structure {k}' for k,v in N.items()]+[f'de.txt: duplicate name "{k}": {v}' for k,v in names.items() if len(v)>1]
     if len(E)!=len(data['edges']): errs.append(f'de.txt: {len(E)} connections, {len(data["edges"])} expected')
     for x,(ln,p) in zip(data['edges'],E):
@@ -148,7 +175,7 @@ def run_de(name,data):
     print(f'   German: {label} -> de/{out.name}')
 def run(name):
     nodes,errs=parse_tree()
-    errs+=parse_synonyms(nodes)
+    errs+=parse_synonyms(nodes)+parse_links(nodes)
     ids={n['id'] for n in nodes}; par={n['id']:n['parent'] for n in nodes}
     for n in nodes:
         if n['parent'] and n['parent'] not in ids: errs.append(f"{n['id']}: unknown parent {n['parent']}")

@@ -1,0 +1,192 @@
+# id | affected structures in the other datasets (abbreviations: SYS in build_cases.py)
+hypertension | card:Arterioles; card:Left ventricle; urin:Renin
+atherosclerosis | card:Tunica intima; immu:Macrophages
+coronary_disease | card:Left coronary artery; card:Myocardium
+heart_attack | card:Left coronary artery; card:Myocardium; card:Platelets
+heart_failure | card:Left ventricle; card:Right ventricle; resp:Alveoli
+atrial_fibrillation | card:Left atrium; card:Sinoatrial node
+heart_block | card:Atrioventricular node; card:Bundle of His
+cardiac_arrest | card:Left ventricle; card:Purkinje fibres
+aortic_stenosis | card:Aortic valve; card:Left ventricle
+mitral_regurgitation | card:Mitral valve; card:Left atrium
+endocarditis | card:Endocardium; card:Mitral valve
+myocarditis | card:Myocardium; immu:Lymphocytes
+aortic_aneurysm | card:Abdominal aorta; card:Tunica media
+peripheral_artery | card:Femoral artery; musc:Gastrocnemius
+varicose_veins | card:Great saphenous vein; card:Venous valves
+deep_vein_thrombosis | card:Femoral vein; card:Fibrin
+pulmonary_embolism | card:Pulmonary trunk; resp:Pulmonary embolism; card:Right ventricle
+shock | card:Arterioles; card:Baroreceptor reflex
+fainting | card:Baroreceptor reflex; nerv:Vagus nerve
+septal_defect | card:Interventricular septum
+common_cold | resp:Nasal cavity; resp:Pharynx
+influenza | resp:Trachea; immu:Interferons
+covid | resp:Alveoli; skin:Olfactory mucosa
+sinusitis | resp:Paranasal sinuses; resp:Maxillary sinus
+tonsillitis | immu:Tonsils
+laryngitis | resp:Vocal folds; resp:Larynx
+acute_bronchitis | resp:Main bronchi
+pneumonia | resp:Alveoli; immu:Neutrophils
+asthma | resp:Bronchial smooth muscle; immu:Mast cells
+copd | resp:Bronchioles; resp:Alveoli; resp:Emphysema
+pulmonary_fibrosis | resp:Alveoli
+tuberculosis | resp:Alveoli; immu:Macrophages
+whooping_cough | resp:Trachea; cell:Cilium
+pneumothorax | resp:Pleural cavity; resp:Visceral pleura
+pleural_effusion | resp:Pleural cavity
+sleep_apnoea | resp:Pharynx
+lung_cancer | resp:Main bronchi; cell:Cancer cell
+cystic_fibrosis | resp:Main bronchi; dige:Pancreas
+altitude_sickness | resp:Peripheral chemoreceptors
+caries | dige:Enamel; dige:Dentine
+periodontitis | dige:Gingiva; skel:Mandible
+reflux | dige:Lower oesophageal sphincter; dige:Hydrochloric acid
+gastritis | dige:Gastric mucus barrier; dige:Parietal cells
+peptic_ulcer | dige:Duodenum; dige:Gastric mucus barrier
+gastroenteritis | dige:Small intestine; dige:Enterocytes
+food_poisoning | dige:Stomach; dige:Small intestine
+appendicitis | dige:Vermiform appendix; dige:Parietal peritoneum
+diverticulitis | dige:Sigmoid colon
+irritable_bowel | nerv:Enteric nervous system; dige:Large intestine
+constipation | dige:Large intestine; dige:Rectum
+haemorrhoids | dige:Anal canal
+coeliac_disease | dige:Intestinal villi; dige:Small intestine
+lactose_intolerance | dige:Lactase; dige:Large intestine
+crohn_disease | dige:Ileum; immu:T lymphocytes
+ulcerative_colitis | dige:Rectum; dige:Large intestine
+bowel_obstruction | dige:Small intestine; dige:Peristalsis
+inguinal_hernia | musc:Inguinal canal
+colorectal_cancer | dige:Large intestine; dige:Rectum; cell:Cancer cell
+hepatitis | dige:Hepatocytes; dige:Liver
+fatty_liver | dige:Hepatocytes; dige:Liver
+cirrhosis | dige:Liver; dige:Hepatic portal vein
+gallstones | dige:Gallbladder; dige:Common bile duct
+pancreatitis | dige:Pancreas; dige:Trypsinogen
+pancreatic_cancer | dige:Pancreatic duct; dige:Pancreas
+stomach_cancer | dige:Stomach; dige:Gastric mucus barrier
+cystitis | urin:Urinary bladder; urin:Urethra
+pyelonephritis | urin:Renal pelvis; urin:Ureter
+kidney_stones | urin:Ureter; urin:Renal pelvis
+acute_kidney_injury | urin:Glomerulus; urin:Proximal convoluted tubule
+chronic_kidney_disease | urin:Glomerulus; urin:Nephron
+glomerulonephritis | urin:Glomerulus
+incontinence | urin:Detrusor muscle; musc:Levator ani
+prostate_enlargement | repr:Prostate; urin:Urethra
+bladder_cancer | urin:Urinary bladder; urin:Urothelium
+diabetes_1 | endo:Beta cells; endo:Insulin
+diabetes_2 | endo:Insulin; endo:Beta cells; endo:Insulin resistance
+ketoacidosis | endo:Insulin; urin:Metabolic acidosis
+hypoglycaemia | endo:Glucagon; endo:Insulin; endo:Adrenaline
+hypothyroidism | endo:Thyroid gland; endo:Thyroxine
+hyperthyroidism | endo:Thyroid gland; endo:Graves disease
+goitre | endo:Thyroid gland; endo:Iodide
+cushing | endo:Cortisol; endo:Adrenal cortex
+addison | endo:Adrenal cortex; endo:Aldosterone
+obesity | endo:Leptin; dige:Fat metabolism of the liver
+high_cholesterol | cell:Cholesterol; card:Tunica intima
+gout | skel:Synovial membrane; immu:Neutrophils
+dehydration | endo:Antidiuretic hormone; urin:Collecting duct
+vitamin_d_deficiency | endo:Calcitriol; skel:Epiphyseal plate
+iron_deficiency | card:Haemoglobin; card:Red blood cells
+b12_deficiency | dige:Intrinsic factor; nerv:Myelin sheath
+sickle_cell | card:Haemoglobin; card:Red blood cells; card:Capillaries
+haemophilia | card:Fibrin; skel:Synovial membrane
+leukaemia | immu:Bone marrow; immu:Leukaemia
+lymphoma | immu:Lymph node; immu:Lymphocytes
+sepsis | immu:Cytokines; card:Capillaries
+hay_fever | immu:Mast cells; immu:Histamine
+anaphylaxis | immu:Mast cells; immu:Histamine; endo:Adrenaline
+hiv | immu:T helper cells
+lupus | immu:Effects of antibodies; urin:Glomerulus
+measles | immu:Memory B cells; skin:Epidermis
+chickenpox | skin:Epidermis; nerv:Dorsal root ganglion
+shingles | nerv:Dorsal root ganglion; nerv:Dermatome
+herpes | nerv:Trigeminal ganglion; skin:Epidermis
+glandular_fever | immu:Spleen; immu:B lymphocytes
+mumps | dige:Parotid gland; repr:Testis
+rubella | repr:Placenta; immu:Lymph node
+scarlet_fever | immu:Tonsils; skin:Dermis
+tetanus | nerv:Ventral horn; musc:Masseter
+polio | nerv:Ventral horn
+malaria | card:Red blood cells; dige:Hepatocytes
+lyme | skin:Dermis; nerv:Facial nerve
+rabies | nerv:Axon; nerv:Brainstem
+stroke | card:Middle cerebral artery; nerv:Primary motor cortex
+brain_haemorrhage | nerv:Subarachnoid space; card:Circle of Willis
+concussion | nerv:Cerebral cortex; nerv:Axon
+migraine | nerv:Trigeminal nerve; nerv:Dura mater
+tension_headache | musc:Trapezius; nerv:Trigeminal nerve
+epilepsy | nerv:Cerebral cortex; nerv:Hippocampus
+parkinson | nerv:Substantia nigra; nerv:Putamen
+alzheimer | nerv:Hippocampus; nerv:Cerebral cortex
+multiple_sclerosis | nerv:Myelin sheath; nerv:Optic nerve
+als | nerv:Ventral horn; nerv:Lateral corticospinal tract
+meningitis | nerv:Arachnoid mater; nerv:Pia mater
+facial_palsy | nerv:Facial nerve; musc:Orbicularis oculi
+carpal_tunnel | nerv:Median nerve; skel:Carpal bones
+polyneuropathy | nerv:Axon; nerv:Sciatic nerve
+guillain_barre | nerv:Myelin sheath; nerv:Schwann cell
+depression | nerv:Limbic lobe; nerv:Prefrontal cortex
+anxiety_disorder | nerv:Amygdala; endo:Adrenaline
+schizophrenia | nerv:Prefrontal cortex; nerv:Limbic lobe
+adhd | nerv:Prefrontal cortex; nerv:Caudate nucleus
+insomnia | endo:Melatonin; nerv:Suprachiasmatic nucleus
+tobacco | nerv:Nucleus accumbens; resp:Bronchioles
+alcohol | nerv:Nucleus accumbens; dige:Hepatocytes
+osteoporosis | skel:Spongy bone; skel:Osteoclast
+fracture | skel:Fracture healing; skel:Periosteum
+osteoarthritis | skel:Articular cartilage; skel:Knee joint
+rheumatoid_arthritis | skel:Synovial membrane; immu:T lymphocytes
+low_back_pain | musc:Erector spinae; skel:Lumbar vertebrae
+slipped_disc | skel:Intervertebral disc; nerv:Sciatic nerve
+scoliosis | skel:Vertebral column; skel:Ribs
+sprained_ankle | skel:Ankle joint; skel:Fibula
+acl_tear | skel:Anterior cruciate ligament; skel:Knee joint
+meniscus_tear | skel:Meniscus; skel:Knee joint
+shoulder_impingement | musc:Supraspinatus; skel:Acromion
+tennis_elbow | musc:Extensor carpi radialis brevis; skel:Humerus
+plantar_fasciitis | musc:Plantar aponeurosis; skel:Calcaneus
+muscle_strain | musc:Biceps femoris; musc:Muscle fibre
+muscular_dystrophy | musc:Muscle fibre; musc:Diaphragm
+myasthenia | musc:Motor end plate; immu:Effects of antibodies
+eczema | skin:Stratum corneum
+psoriasis | skin:Keratinocytes; immu:T lymphocytes
+acne | skin:Sebaceous gland; endo:Testosterone
+hives | immu:Mast cells; skin:Dermis
+contact_dermatitis | immu:T lymphocytes; skin:Langerhans cells
+athletes_foot | skin:Stratum corneum
+warts | skin:Keratinocytes
+erysipelas | skin:Dermis; immu:Lymphatic vessels
+scabies | skin:Stratum corneum
+burn | skin:Epidermis; skin:Dermis
+melanoma | skin:Melanocytes; cell:Cancer cell
+basal_cell_carcinoma | skin:Stratum basale
+pressure_ulcer | skin:Dermis; skel:Sacrum
+myopia | skin:Retina; skin:Lens
+hyperopia | skin:Lens; skin:Ciliary muscle
+cataract | skin:Lens
+glaucoma | skin:Aqueous humour; nerv:Optic nerve
+macular_degeneration | skin:Macula lutea; skin:Retinal pigment epithelium
+retinal_detachment | skin:Retina; skin:Choroid
+diabetic_retinopathy | skin:Retina
+conjunctivitis | skin:Conjunctiva
+otitis_media | skin:Tympanic membrane; skin:Auditory tube
+hearing_loss | skin:Inner hair cells; skin:Cochlea
+positional_vertigo | skin:Otoliths; skin:Semicircular canals
+meniere | skin:Endolymph; skin:Cochlea
+endometriosis | repr:Endometrium; repr:Ovary
+pcos | repr:Ovary; endo:Insulin
+fibroids | repr:Myometrium; repr:Oestradiol
+vaginal_thrush | repr:Vagina
+chlamydia | repr:Uterine tube; repr:Cervix of the uterus
+syphilis | repr:Penis; card:Ascending aorta
+breast_cancer | repr:Lactiferous ducts; immu:Lymph node
+cervical_cancer | repr:Cervix of the uterus
+prostate_cancer | repr:Prostate; endo:Testosterone
+testicular_cancer | repr:Testis
+testicular_torsion | repr:Spermatic cord; repr:Testis
+ectopic_pregnancy | repr:Uterine tube; repr:Implantation
+miscarriage | repr:Placenta; repr:Uterus
+preeclampsia | repr:Placenta; urin:Glomerulus
+gestational_diabetes | repr:Placenta; endo:Insulin resistance
+mastitis | repr:Lactiferous ducts; repr:Nipple

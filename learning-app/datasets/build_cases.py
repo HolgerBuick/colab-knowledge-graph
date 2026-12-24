@@ -27,12 +27,18 @@ def index():
 def clues(cases,errs):
     """cases/clues.txt: Untersuchen (ex), falsche Verdachte (sus) und Diagnose (dx) in beiden Sprachen; Ergebnis {id: {'en':…, 'de':…}}"""
     out={}; c=None; ids={c['id'] for c in cases}
+    DIS={k:{n['id']:n['name'] for n in json.loads((HERE/f).read_text(encoding='utf-8'))['nodes']} for k,f in (('en','common-diseases.json'),('de','de/common-diseases.json'))}
     for no,l in enumerate((HERE/'cases/clues.txt').read_text(encoding='utf-8').splitlines(),1):
         if not l.strip() or l[0]=='%': continue
         t,p=l[0],[x.strip() for x in l[2:].split(' | ')]; w=f'clues.txt:{no}'
         if t=='#':
             if p[0] not in ids or p[0] in out: errs.append(w+': unknown or double case '+p[0])
             c=out[p[0]]={k:{'dx':['',''],'ex':[],'sus':[]} for k in ('en','de')}; continue
+        if t=='&':
+            if p[0] not in DIS['en']: errs.append(w+': unknown disease '+p[0])
+            else:
+                for k in ('en','de'): c[k]['dis']=['Common Diseases',p[0],DIS[k][p[0]]]
+            continue
         if len(p)!=(4 if t=='!' else 2) or not all(p): errs.append(w+': wrong number of parts'); continue
         for k,i in (('en',0),('de',1)):
             if t=='=': c[k]['dx'][0]=p[i]
