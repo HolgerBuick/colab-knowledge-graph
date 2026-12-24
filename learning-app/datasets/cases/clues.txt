@@ -1,12 +1,12 @@
 % Untersuchen, Verdacht und Diagnose zu jedem Fall, beide Sprachen in einer Zeile.
-% # id   = Diagnose | deutsch   : ein Satz dazu | deutsch   ! Untersuchung | Befund | deutsch | deutsch (3 Zeilen)   x falscher Verdacht | deutsch (3 Zeilen)
+% # id   = Diagnose | deutsch   : ein Satz dazu | deutsch   ! Untersuchung | Befund | deutsch | deutsch (3 Zeilen; freiwillig dahinter | sounds/name.mp3)   x falscher Verdacht | deutsch (3 Zeilen)
 % > Therapie | deutsch   nur bei Fällen ohne Krankheit (&); sonst kommt sie aus dem Text der Krankheit
 % & id der Krankheit in datasets/diseases (freiwillig): verbindet den gelösten Fall mit seinem Eintrag in den Häufigen Krankheiten
 # asthma
 & asthma
 = Asthma attack | Asthmaanfall
 : Over-sensitive airways close for a while; between attacks breathing is normal. | Überempfindliche Atemwege verengen sich für eine Weile; zwischen den Anfällen ist die Atmung normal.
-! Listen to the lungs | Whistling on both sides, mostly while breathing out | Lunge abhören | Pfeifen auf beiden Seiten, vor allem beim Ausatmen
+! Listen to the lungs | Whistling on both sides, mostly while breathing out | Lunge abhören | Pfeifen auf beiden Seiten, vor allem beim Ausatmen | sounds/wheeze.mp3
 ! Measure the breath | Much less air than normal leaves in the first second; after the inhaler it is almost normal | Atemstoß messen | In der ersten Sekunde kommt viel weniger Luft als normal; nach dem Spray fast normal viel
 ! Take the temperature | 36.7 °C | Fieber messen | 36,7 °C
 x Pneumonia | Lungenentzündung
@@ -97,7 +97,7 @@ x Underactive thyroid | Schilddrüsenunterfunktion
 = Anaphylactic shock | Anaphylaktischer Schock
 : Mast cells all over the body release their messengers at once. Adrenaline into the thigh saves lives; call the emergency number even if it helps. | Mastzellen im ganzen Körper setzen gleichzeitig ihre Botenstoffe frei. Adrenalin in den Oberschenkel rettet Leben; den Notruf wählen, auch wenn es hilft.
 ! Blood pressure | 75 over 40, much too low | Blutdruck | 75 zu 40, viel zu niedrig
-! Listen to the lungs | Whistling on both sides | Lunge abhören | Pfeifen auf beiden Seiten
+! Listen to the lungs | Whistling on both sides | Lunge abhören | Pfeifen auf beiden Seiten | sounds/wheeze.mp3
 ! Look at the skin | Red, itchy wheals even far from the sting | Haut ansehen | Rote, juckende Quaddeln auch weit weg vom Stich
 x Fainting from fright | Ohnmacht vor Schreck
 x Normal swelling after a sting | Normale Schwellung nach einem Stich
@@ -276,7 +276,7 @@ x Constipation | Verstopfung
 & pneumonia
 = Pneumonia | Lungenentzündung
 : Bacteria have filled a part of the lung with inflammation. Antibiotics help; a vaccine protects against the most common germ. | Bakterien haben einen Teil der Lunge mit Entzündung gefüllt. Antibiotika helfen; gegen den häufigsten Erreger schützt eine Impfung.
-! Listen to the lungs | Crackling at the bottom right, only there | Lunge abhören | Rasseln rechts unten, nur dort
+! Listen to the lungs | Crackling at the bottom right, only there | Lunge abhören | Rasseln rechts unten, nur dort | sounds/crackles.mp3
 ! X-ray of the chest | A white shadow in the right lower lobe | Röntgenbild der Brust | Ein weißer Schatten im rechten Unterlappen
 ! Look at the calves | Both slim and soft | Waden ansehen | Beide schlank und weich
 x Pulmonary embolism | Lungenembolie
@@ -476,7 +476,7 @@ x Trigeminal neuralgia | Trigeminusneuralgie
 & legionnaires
 = Legionnaires' disease | Legionärskrankheit
 : After a holiday let the hot water run for a few minutes with the window open before showering. With pneumonia tell the doctor about hotels and whirlpools. | Nach dem Urlaub vor dem Duschen das heiße Wasser bei offenem Fenster einige Minuten laufen lassen. Bei Lungenentzündung dem Arzt von Hotels und Whirlpools erzählen.
-! Listen to the lungs | Crackling at the lower right | Lunge abhören | Rechts unten Knistern
+! Listen to the lungs | Crackling at the lower right | Lunge abhören | Rechts unten Knistern | sounds/crackles.mp3
 ! Quick test of the urine | Parts of Legionella found | Schnelltest im Urin | Bestandteile von Legionellen gefunden
 ! Move the neck | Not stiff | Hals bewegen | Nicht steif
 x Flu | Grippe
@@ -702,3 +702,33 @@ x Menopause | Wechseljahre
 x Bowel cancer | Darmkrebs
 x Haemorrhoids | Hämorrhoiden
 x Heartburn | Sodbrennen
+# nightbark
+& croup
+= Croup | Pseudokrupp
+: A swollen lining below the vocal folds. If the harsh sound stays while he is calm, call the emergency number. | Eine geschwollene Schleimhaut unter den Stimmlippen. Bleibt das raue Geräusch auch in Ruhe, den Notruf wählen.
+! Listen without a stethoscope | Barking cough | Ohne Stethoskop zuhören | Bellender Husten | sounds/croup.mp3
+! Listen while he breathes in | A harsh sound, only while he is upset | Beim Einatmen zuhören | Ein raues Geräusch, nur wenn er aufgeregt ist | sounds/stridor.mp3
+! See whether he can swallow | He drinks and does not dribble | Prüfen, ob er schlucken kann | Er trinkt und speichelt nicht
+x Asthma | Asthma
+x Whooping cough | Keuchhusten
+x Something swallowed the wrong way | Verschluckter Gegenstand
+# stairs
+& aortic_stenosis
+= Narrow aortic valve | Verengte Aortenklappe
+: A faint on effort is not old age. It has to be cleared up quickly, because with these signs the valve needs treatment soon. | Eine Ohnmacht bei Anstrengung ist kein Alter. Sie muss schnell geklärt werden, denn mit diesen Zeichen braucht die Klappe bald eine Behandlung.
+! Listen to the heart | A rough murmur between the two sounds, heard up to the neck | Herz abhören | Ein raues Geräusch zwischen den beiden Tönen, bis in den Hals zu hören | sounds/aortic-stenosis.mp3
+! Feel the pulse | Weak, rises slowly | Puls fühlen | Schwach, steigt langsam an
+! Blood pressure standing up | It hardly falls | Blutdruck beim Aufstehen | Er fällt kaum ab
+x Fainting from standing up | Ohnmacht durch Aufstehen
+x Epileptic seizure | Epileptischer Anfall
+x Narrow coronary arteries alone | Nur verengte Herzkranzgefäße
+# whoosh
+& septal_defect
+= Hole in the wall of the heart | Loch in der Herzscheidewand
+: A small one, and she is thriving. It is watched with ultrasound; many such holes close by themselves. | Ein kleines, und sie gedeiht. Es wird mit Ultraschall beobachtet, viele solcher Löcher schließen sich von selbst.
+! Listen to the heart | A loud whoosh from the first to the second sound | Herz abhören | Ein lautes Rauschen vom ersten bis zum zweiten Ton | sounds/septal-defect.mp3
+! Oxygen in the blood | 98 percent | Sauerstoff im Blut | 98 Prozent
+! Watch her drink | She drinks without a break and does not sweat | Beim Trinken zusehen | Sie trinkt ohne Pause und schwitzt nicht
+x Harmless murmur | Harmloses Geräusch
+x Leaking mitral valve | Undichte Mitralklappe
+x Bronchiolitis | Bronchiolitis

@@ -1,0 +1,38 @@
+"""Sounds: files with source and licence, playing on the page of an entry, in cases, as a question, offline.
+Run: python3 tests/test_sounds.py"""
+import functools, http.server, json, threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+APP=Path(__file__).resolve().parent.parent
+errs=[]
+def check(name,cond,extra=''):
+    print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))
+    if not cond: errs.append(name)
+load=lambda f:json.loads((APP/'datasets'/f).read_text(encoding='utf-8'))
+S=APP/'datasets/sounds'; rows=[[x.strip() for x in l.split('|')] for l in (S/'sources.txt').read_text(encoding='utf-8').splitlines() if l and l[0]!='#']
+files={p.name for p in S.glob('*.mp3')}; check('every file has author, licence and source',files=={r[0] for r in rows} and all(len(r)==6 and r[2] and r[3].startswith(('CC','Public')) and r[4].startswith('commons.wikimedia.org/wiki/File:') for r in rows),len(files))
+check('files stay small',sum(p.stat().st_size for p in S.glob('*.mp3'))<4e6 and all(3e4<p.stat().st_size<3e5 for p in S.glob('*.mp3')))
+used=set()
+for f in ('common-diseases.json','cardiovascular-system.json','respiratory-system.json'):
+    a,b=[{n['id']:n['sounds'] for n in load(x)['nodes'] if 'sounds' in n} for x in (f,'de/'+f)]
+    check(f+': same sounds in both languages, with credit',a and a.keys()==b.keys() and all([x['url'] for x in a[i]]==[x['url'] for x in b[i]] and all(x['caption'] and x['credit'] for x in a[i]+b[i]) for i in a),len(a)); used|={x['url'][7:] for l in a.values() for x in l}
+cs=[(c['id'],e[2][7:]) for c in load('cases/cases.json')['cases'] for e in c['ex'] if len(e)>2]; used|={x for _,x in cs}; check('cases with something to hear',len(cs)>=8,len(cs)); check('no unused or missing file',used==files,used^files)
+class H(http.server.SimpleHTTPRequestHandler):
+    def log_message(s,*a): pass
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(APP))); threading.Thread(target=srv.serve_forever,daemon=True).start()
+with sync_playwright() as pw:
+    b=pw.chromium.launch(args=['--autoplay-policy=user-gesture-required']); ctx=b.new_context(viewport={'width':390,'height':800},service_workers='block'); pg=ctx.new_page(); je=[]; pg.on('pageerror',lambda e:je.append(str(e))); ev=pg.evaluate
+    pg.goto('http://127.0.0.1:%d/de.html'%srv.server_address[1]); pg.wait_for_selector('html[data-ready]'); pg.wait_for_function("catItems.length>0"); ev("extraQ=true;FUZZ=false")
+    ev("(async()=>{for(const t of ['Common Diseases','Human Cardiovascular System']){const e=catItems.find(x=>x.title===t),j=parseDataset(await fetchDataset(e));j.meta.title=t;await addDataset(j,e.sha1)}load(clone(lib['Common Diseases'].data),true);await loadCases();selectNode('septal_defect')})()")
+    B=pg.locator('#nsnd [data-snd]'); check('page shows the sound, a healthy one to compare, and who recorded it',B.count()==2 and 'Zum Vergleich' in B.nth(1).inner_text() and 'CC BY-SA' in pg.inner_text('#nsnd'))
+    pg.wait_for_function("sndBlob.size>=2"); B.nth(0).click(); pg.wait_for_function("sndEl&&!sndEl.paused&&sndEl.currentTime>0.1"); check('a tap plays it',B.nth(0).get_attribute('aria-pressed')=='true' and ev("sndEl.duration")>3)
+    B.nth(1).click(); pg.wait_for_function("!sndEl.paused&&sndEl.currentTime>0.05"); check('only one at a time',B.nth(0).get_attribute('aria-pressed')=='false' and B.nth(1).get_attribute('aria-pressed')=='true'); B.nth(1).click(); check('a second tap stops it',ev("sndEl.paused"))
+    B.nth(0).click(); pg.wait_for_function("!sndEl.paused"); ev("showToday()"); pg.wait_for_timeout(100); check('leaving the page stops it',ev("sndEl.paused"))
+    q=ev("""()=>{const o=[];for(const n of data.nodes.filter(n=>n.sounds)){const x=questions(n.id,true).filter(q=>q.t==='snd');o.push(x.length===1&&new Set([x[0].correct,...x[0].w]).size===4&&!x[0].q.includes(esc(n.sounds[0].caption))&&!x[0].q.includes('<small>'))}return o}"""); check('question by ear, without giving the answer away',len(q)>=5 and all(q),q)
+    ev("showCase('stairs',true)"); pg.click('[data-cex="0"]'); check('in a case the examination can be heard',pg.locator('#cex [data-snd]').count()==1); pg.click('#cex [data-snd]'); pg.wait_for_function("!sndEl.paused&&sndEl.currentTime>0.05"); pg.click('[data-cex="1"]'); check('it goes on while the next examination opens',ev("!sndEl.paused") and pg.locator('#cex [data-snd]').get_attribute('aria-pressed')=='true'); ev("sndStop()")
+    ev("sndKeep()"); n=len({x['url'] for t in ('common-diseases.json','cardiovascular-system.json') for d in load(t)['nodes'] for x in d.get('sounds',[])}); ok=ev("async()=>{const c=await dstore();return c?(await c.keys()).filter(r=>r.url.includes('/sounds/')).length:-1}"); check('recordings are kept on the device',ok>=n,(ok,n))
+    ctx.set_offline(True); ev("sndBlob.clear();sndStop();selectNode('croup')"); pg.wait_for_function("sndBlob.size>=2"); pg.locator('#nsnd [data-snd]').first.click(); pg.wait_for_function("!sndEl.paused&&sndEl.currentTime>0.05"); check('and play without internet',True); ctx.set_offline(False)
+    r=ev("()=>{const d={nodes:[{id:'a',name:'A',sounds:[{url:'javascript:x'},{url:'sounds/../x.mp3'},{url:'https://x.test/\"><img src=1>'},5]},{id:'b',name:'B',sounds:'x'}],edges:[]};validate(d);const n=d.nodes[0];return [n.sounds?n.sounds.length:0,(()=>{const e=document.createElement('div');e.innerHTML=n.sounds?n.sounds.map(x=>sndBtn(x)).join(''):'';return e.querySelectorAll('img').length})(),'sounds' in d.nodes[1]]}"); check('damaged entries of a foreign file do no harm',r[0]==0 and r[1]==0 and r[2] is False,r)
+    check('no page overflow',ev("document.documentElement.scrollWidth")<=390); check('no script errors',not je,je[:3]); b.close()
+print('FAILED:',', '.join(errs) if errs else 'none')
+raise SystemExit(1 if errs else 0)

@@ -136,6 +136,7 @@ dialog label{display:block;margin-top:12px;font-size:calc(12px*var(--fz,1));colo
 #err{color:var(--dng);margin-top:8px;white-space:pre-wrap}
 .cr{display:flex;align-items:stretch;gap:6px;margin:6px 0}
 .cgo{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:10px 12px;min-height:48px;background:var(--card)}
+.snd{margin:6px 0 0}.snd button{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-align:left}.snd button i{font-style:normal;width:1em}.snd small{display:block;color:var(--mut);font-size:calc(12px*var(--fz,1));margin-top:3px;overflow-wrap:anywhere}
 .stp{display:flex!important;align-items:center;gap:7px;font-size:calc(13px*var(--fz,1))!important;text-transform:none!important;letter-spacing:0!important;color:var(--mut);margin-bottom:6px}.stp i{font-style:normal;flex:none;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:50%;border:1px solid var(--bd,currentColor)}
 .fnp{margin-top:8px}.fnp b{display:inline!important}.fnp[data-warn]{border-left:3px solid #d9822b;padding-left:9px}
 .cgo small{color:var(--mut);font-size:calc(12px*var(--fz,1))}.cinfo{flex:none;width:48px;min-height:48px;padding:0}
@@ -486,6 +487,7 @@ function validate(d){
     m[n.id]=n;n.name=String(n.name);n.parent=n.parent?String(n.parent):null;
     n.etymology=String(n.etymology||'');n.function=String(n.function||'');n.note=String(n.note||'');n.images=normImgs(n.images??n.image);
     if(n.synonyms!=null){const s=[].concat(n.synonyms).map(x=>String(x).trim()).filter(Boolean);if(s.length)n.synonyms=s;else delete n.synonyms}
+    {const l=normSnds(n.sounds);if(l.length)n.sounds=l;else delete n.sounds}
     if(n.refs!=null&&!(Array.isArray(n.refs)&&n.refs.every(r=>Array.isArray(r)&&r.length>2&&r.every(x=>typeof x==='string'))))delete n.refs;
   });
   {const p=patRead(d.meta.pattern);if(p)d.meta.pattern=p;else delete d.meta.pattern}
@@ -635,6 +637,7 @@ function showNode(id){
 ${synOf(n).length?`<div class="hint" style="margin-top:4px">Auch genannt: ${esc(synOf(n).join(', '))}</div>`:''}${n.en?`<div class="hint" id="nen">Englisch: ${esc(n.en)}</div>`:''}
 <div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Das lernen</button><button data-act="study-toggle" aria-label="${studySet().has(id)?'Auf der Studienliste, entfernen':'Auf die Studienliste'}">${studySet().has(id)?'★ Auf der Studienliste':'☆ Studienliste'}</button>${hasOther(n)?`<button class="olang" data-act="othl" aria-expanded="false" aria-label="${LANG==='de'?'Diesen Text auf Englisch zeigen':'Diesen Text auf Deutsch zeigen'}">🌐 ${LANG==='de'?'EN':'DE'}</button>`:''}</div>${hasOther(n)?'<div id="oth"></div>':''}
 <div class="sec"><b>Funktion &amp; Beschreibung</b>${n.function?fnHtml(n):'<span class="hint">Noch nichts eingetragen.</span>'}</div>
+${sndHtml(n)}
 ${patRefs(n)}
 ${n.note?`<div class="sec note"><b>Meine Notiz</b>${esc(n.note)}</div>`:''}
 ${n.etymology?`<div class="sec"><b>Wortherkunft</b>${esc(n.etymology)}${rootChips(n)}</div>`:''}
@@ -989,6 +992,7 @@ function questions(id,forceExtra){
   const add=(q,correct,w,img,t)=>{if(w)qs.push({q,correct,w,img:!!img,t})};   /* t: img | name | desc | rel | tf | gap, used by the learning methods */
   if((n.images||[]).length){const u=n.images[0].url,pool=others.filter(x=>!nAnc.has(x.id)&&!(x.images||[]).some(i=>i.url===u));
     add(figHtml(n.images[0])+'Welche Struktur zeigt dieses Bild?',n.name,wrong(pool.filter(x=>!nKin(x)),n.name,undefined,n)||wrong(pool,n.name,undefined,n),true,'img')}
+  if(n.sounds)add('Was hörst du?'+sndBtn(n.sounds[0],'x'),n.name,wrong(others.filter(x=>x.sounds&&!nAnc.has(x.id)&&!nKin(x)),n.name,undefined,n),false,'snd');
   if(n.function)add(`Zu welcher Struktur passt diese Beschreibung?<blockquote>${esc(maskPhrase(n))}</blockquote>`,n.name,wrong(others.filter(x=>x.function&&!same(x.function,n.function)),n.name,undefined,n),false,'name');
   if(n.etymology)add(`Welcher Begriff hat diese Herkunft?<blockquote>${esc(n.etymology)}</blockquote>`,n.name,wrong(others.filter(x=>x.etymology&&!same(x.etymology,n.etymology)),n.name,undefined,n),false,'name');
   if(n.parent&&N[n.parent]){const p=N[n.parent];add(`Zu welcher größeren Struktur gehört <b>${esc(n.name)}</b>?`,p.name,wrong(others.filter(x=>!nAnc.has(x.id)&&!ancNames.has(x.name)),p.name,undefined,p),false,'rel')}
@@ -1229,7 +1233,7 @@ async function prefetchImages(manual){
   /* failures in the background are mentioned once per session; the menu entry keeps showing them (tap to retry) */
   if(manual||(imgLast.failed&&!imgWarned)){if(!manual)imgWarned=true;toast(imgLast.failed?imgLast.failed+' Bild(er) konnten nicht gespeichert werden (gesperrt oder offline). Mehr → Offline-Bilder versucht es noch einmal.':'Bilder für offline gespeichert.')}
 }
-window.addEventListener('online',()=>prefetchImages());
+window.addEventListener('online',()=>{prefetchImages();sndKeep()});
 
 
 /* ---------- Image storage dialog: place, moving, unused pictures ---------- */
@@ -1541,6 +1545,7 @@ function cardBack(c){
     if(n.function)out.push(csec('Funktion',esc(n.function)));
     if(synOf(n).length)out.push(csec('Auch genannt',esc(synOf(n).join(', '))));
     if(n.note)out.push(csec('Meine Notiz',esc(n.note)));
+    if(n.sounds)out.push(csec('So klingt es',n.sounds.map(sndBtn).join('')));
     if((n.images||[]).length&&!c.imgFront)out.push(figHtml(n.images[0]));
     if(n.etymology)out.push(csec('Wortherkunft',esc(n.etymology)));
     if(ks.length)out.push(csec('Besteht aus',ks.slice(0,12).map(k=>esc(N[k].name)).join(', ')+(ks.length>12?' …':'')));
@@ -3253,6 +3258,7 @@ async function lookForDataUpdates(){
   await markSeen(Object.keys(lib).filter(x=>catItems.some(e=>e.title===x)));
   updNote();
   await Promise.all([autoUpdate(),cases()]);
+  setTimeout(sndKeep,4000);
 }
 async function addFromCatalog(i,btn){
   const e=catItems[i];if(!e)return;
@@ -3509,6 +3515,47 @@ function showPractice(g,n){
   if(pg_.g==='speed')spdTimer=setInterval(speedTick,250);
   pushView({k:'g',g:pg_.g==='menu'?undefined:pg_.g});
 }
+/* ---------- Sounds: recordings of an entry (sounds [{url, caption, credit}]), like pictures for the ears ----------
+   url: a full address, or "sounds/name.mp3" next to the datasets. Those are kept on the device (store of the catalog files). */
+const SND_RX=/^(?:https:\/\/\S+|sounds\/[\w.-]+\.(?:mp3|m4a|wav|ogg))$/i;
+function normSnds(a){return (Array.isArray(a)?a:[]).filter(x=>x&&isStr(x.url)&&SND_RX.test(x.url)).map(x=>({url:x.url,caption:txtOr(x.caption,''),credit:txtOr(x.credit,'')}))}
+/* blind: '' = no caption, 'x' = nothing that gives the answer away */
+const sndBtn=(x,blind)=>`<div class="snd"><button data-snd="${esc(x.url)}" aria-pressed="false"><i aria-hidden="true">▶</i> ${blind==null&&x.caption?esc(x.caption):'Ton abspielen'}</button>${blind==null&&x.credit?`<small>${esc(x.credit)}</small>`:''}</div>`;
+const sndHtml=n=>n.sounds?`<div class="sec" id="nsnd"><b>So klingt es</b>${n.sounds.map(x=>sndBtn(x)).join('')}</div>`:'';
+const sndAbs=u=>/^https:/i.test(u)?u:new URL((webVersion()?'datasets/':GH_BASE)+u,location.href).href,sndBlob=new Map();
+/* the file as a local address; null when it is neither saved nor reachable */
+async function sndGet(u,save){
+  if(sndBlob.has(u))return sndBlob.get(u);
+  const a=sndAbs(u);let c=null;try{c=await dstore();const m=c&&await c.match(a);if(m){if(save)return a;const o=URL.createObjectURL(await m.blob());sndBlob.set(u,o);return o}}catch(e){}
+  const r=await fetch(a,{...netOpt(30000),cache:'default'});if(!r.ok)throw new Error('HTTP '+r.status);
+  const b=await r.blob();if(c&&u.startsWith('sounds/'))await c.put(a,new Response(b,{headers:{'Content-Type':b.type||'audio/mpeg'}})).catch(()=>{});
+  if(save)return a;const o=URL.createObjectURL(b);sndBlob.set(u,o);return o;
+}
+let sndEl=null,sndNow='';
+function sndMark(){document.querySelectorAll('[data-snd]').forEach(b=>{const on=!!sndNow&&b.dataset.snd===sndNow;if((b.getAttribute('aria-pressed')==='true')!==on){b.setAttribute('aria-pressed',on);b.querySelector('i').textContent=on?'■':'▶'}})}
+function sndStop(){if(sndEl)sndEl.pause();sndNow='';sndMark()}
+async function sndPlay(b){
+  const u=b.dataset.snd;if(sndNow===u)return sndStop();
+  sndStop();sndNow=u;sndMark();
+  if(!sndEl){sndEl=new Audio();sndEl.onended=()=>sndStop()}
+  try{
+    /* a file that is ready starts within the tap itself: phones allow sound only then */
+    sndEl.src=sndBlob.get(u)||await sndGet(u).catch(e=>{if(u.startsWith('https:'))return u;throw e});
+    if(sndNow===u)await sndEl.play();
+  }catch(e){if(sndNow===u){sndStop();toast(navigator.onLine===false?'Du bist offline, und dieser Ton ist noch nicht gespeichert.':'Der Ton konnte nicht abgespielt werden.')}}
+}
+/* sounds on the page are fetched as soon as they appear; leaving the page ends the sound */
+new MutationObserver(()=>{
+  const l=[...document.querySelectorAll('[data-snd]')];if(sndNow&&!l.some(b=>b.dataset.snd===sndNow))sndStop();else sndMark();
+  l.forEach(b=>{const u=b.dataset.snd;if(!sndBlob.has(u)&&u.startsWith('sounds/'))sndGet(u).catch(()=>{})});
+}).observe($('#detail'),{childList:true,subtree:true});
+/* all recordings of the datasets on the device, one after the other, so that they work offline */
+let sndBusy=false;
+async function sndKeep(){
+  if(sndBusy||!webVersion()||navigator.onLine===false||(navigator.connection&&navigator.connection.saveData))return;sndBusy=true;
+  try{const l=new Set(Object.keys(lib).flatMap(t=>lib[t].data.nodes.flatMap(n=>(n.sounds||[]).map(x=>x.url))).filter(u=>u.startsWith('sounds/')));for(const u of l)await sndGet(u,true)}catch(e){}
+  sndBusy=false;
+}
 /* ---------- Patterns and examples ----------
    The app knows four kinds of knowledge and no subject:
    1 thing (node with parent)   2 connection (edge)
@@ -3647,7 +3694,7 @@ function drawCase(){
   let h=`<h2>${esc(c.w.icon)} ${esc(c.title)}</h2><div class="hint" style="margin-bottom:8px">${esc(caseSys(c))}</div><div class="sec note" style="font-size:1.03em;line-height:1.5">${c.dx?step(0):''}${esc(c.story)}</div>`;
   /* first examine, then say what you suspect; whether that was right is told at the end. The suspicion does not count for the result */
   const sx=c.dx?[c.dx[0],...c.sus]:[],wait=c.dx&&cr.sus<0;
-  if(c.dx)h+=`<div class="fc" id="cex" style="min-height:0">${step(1)}${c.ex.map((x,i)=>cr.ex.includes(i)?`<div class="exr"><small>${esc(x[0])}</small>${esc(x[1])}</div>`:`<button class="qo" data-cex="${i}">${esc(x[0])}</button>`).join('')}`+
+  if(c.dx)h+=`<div class="fc" id="cex" style="min-height:0">${step(1)}${c.ex.map((x,i)=>cr.ex.includes(i)?`<div class="exr"><small>${esc(x[0])}</small>${esc(x[1])}${isStr(x[2])?normSnds([{url:x[2]}]).map(y=>sndBtn(y,'')).join(''):''}</div>`:`<button class="qo" data-cex="${i}">${esc(x[0])}</button>`).join('')}`+
     (wait?`<p style="margin:16px 0 0"><b>Was vermutest du?</b></p>${cr.so.map(i=>`<button class="qo" data-csus="${i}">${esc(sx[i])}</button>`).join('')}`:`<p style="margin:14px 0 0"><span class="hint">Dein Verdacht:</span> <b>${esc(sx[cr.sus])}</b>${cr.over?(cr.sus?' ✗':' ✓'):''}</p>`)+'</div>';
   for(let k=0;!wait&&k<=Math.min(cr.i,nq-1);k++){
     const q=c.qs[k],s=cr.qs[k],an=s.pick>=0;
@@ -4242,6 +4289,7 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-map]'))return showMap(x.dataset.map);
   if(x=t.closest('[data-mapmore]')){mapAll.add(x.dataset.mapmore);return drawMap()}
   if(x=t.closest('[data-mapedge]')){mapE=x.dataset.mapedge;return drawMap(true)}
+  if(x=t.closest('[data-snd]')){sndPlay(x);return}
   if(x=t.closest('[data-xgo]')){const id=x.dataset.xgo;if(switchTo(x.dataset.xt)){q.value='';list.style.display='none';selectNode(id)}return}
   if(x=t.closest('[data-go]')){
     /* from the map on the page to the next structure: the new map stands where the old one was */

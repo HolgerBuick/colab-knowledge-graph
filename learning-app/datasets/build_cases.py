@@ -44,12 +44,14 @@ def clues(cases,errs):
             else:
                 for k in ('en','de'): c[k]['dis']=['Common Diseases',p[0],DIS[k][p[0]]]; c[k]['act']=ACT[k,p[0]]
             continue
+        snd=[p.pop()] if t=='!' and len(p)==5 else []   # freiwillig fuenfter Teil: Aufnahme sounds/name.mp3
+        if snd and not (HERE/snd[0]).is_file(): errs.append(w+': no such sound '+snd[0])
         if len(p)!=(4 if t=='!' else 2) or not all(p): errs.append(w+': wrong number of parts'); continue
         for k,i in (('en',0),('de',1)):
             if t=='=': c[k]['dx'][0]=p[i]
             elif t==':': c[k]['dx'][1]=p[i]
             elif t=='>': c[k]['act']=p[i]
-            elif t=='!': c[k]['ex'].append(p[2*i:2*i+2])
+            elif t=='!': c[k]['ex'].append(p[2*i:2*i+2]+snd)
             elif t=='x': c[k]['sus'].append(p[i])
             else: errs.append(w+': unknown line')
     # cases/why.txt: warum die falschen Verdachte nicht passen (why: [[Text, Krankheit oder null], ...], Reihenfolge wie sus)

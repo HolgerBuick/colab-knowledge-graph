@@ -140,6 +140,16 @@ def parse_links(nodes):
             else: errs.append(f'links.txt:{ln} {i}: "{r.strip()}" not found')
     return errs
 
+def parse_sounds(nodes):
+    """sounds.txt: id | file in datasets/sounds | caption | Beschriftung; origin and licence of every file: sounds/sources.txt. Result {lang: {id: [...]}}"""
+    out={'en':{},'de':{}}; errs=[]; f=SRC/'sounds.txt'; ids={n['id'] for n in nodes}
+    if not f.exists(): return out,errs
+    rows=lambda p:[(no,[x.strip() for x in l.split('|')]) for no,l in enumerate(p.read_text(encoding='utf-8').splitlines(),1) if l.strip() and l[0]!='#']
+    SRCS={p[0]:p for _,p in rows(HERE/'sounds/sources.txt') if len(p)==6}
+    for no,p in rows(f):
+        if len(p)!=4 or p[0] not in ids or p[1] not in SRCS or not (HERE/'sounds'/p[1]).is_file(): errs.append(f'sounds.txt:{no} wrong line, unknown id, missing file or no source'); continue
+        for k,i,by in (('en',2,'Recording (edited)'),('de',3,'Aufnahme (bearbeitet)')): out[k].setdefault(p[0],[]).append({'url':'sounds/'+p[1],'caption':p[i],'credit':f'{by}: {SRCS[p[1]][2]}, {SRCS[p[1]][3]}, {SRCS[p[1]][4]}'})
+    return out,errs
 def extra_meta(name,lang):
     """homonyms, and pattern.json: the words of a dataset whose entries are patterns (name, about, affects, parts, warn, note)"""
     m={'homonyms':HOMONYMS[name]} if name in HOMONYMS else {}; f=SRC/'pattern.json'
@@ -154,7 +164,7 @@ def de_names(title):
         f=next(v[0] for v in DATASETS.values() if v[1]==title)
         _DE[title]={n['id']:re.sub(r' *\(.*?\)','',n['name']) for n in json.loads((HERE/'de'/f).read_text(encoding='utf-8'))['nodes']}
     return _DE[title]
-def run_de(name,data):
+def run_de(name,data,snd={}):
     """German text version of a dataset; stops when a structure, a connection or a word of an origin is missing"""
     from etym_de import etym
     f=SRC/'de.txt'
@@ -178,6 +188,7 @@ def run_de(name,data):
         names.setdefault(p[1].lower(),[]).append(x['id'])
         syn=[s.strip() for s in (p[3] if len(p)>3 else '').split(';') if s.strip() and s.strip().lower()!=p[1].lower()]
         if syn: n['synonyms']=syn
+        if x['id'] in snd: n['sounds']=snd[x['id']]
         if x.get('refs'): n['refs']=[[t,i,de_names(t)[i]] for t,i,_ in x['refs']]
     errs+=[f'de.txt:{v[0]} unknown structure {k}' for k,v in N.items()]+[f'de.txt: duplicate name "{k}": {v}' for k,v in names.items() if len(v)>1]
     if len(E)!=len(data['edges']): errs.append(f'de.txt: {len(E)} connections, {len(data["edges"])} expected')
@@ -191,7 +202,9 @@ def run_de(name,data):
     print(f'   German: {label} -> de/{out.name}')
 def run(name):
     nodes,errs=parse_tree()
-    errs+=parse_synonyms(nodes)+parse_links(nodes)
+    errs+=parse_synonyms(nodes)+parse_links(nodes); snd,e3=parse_sounds(nodes); errs+=e3
+    for n in nodes:
+        if n['id'] in snd['en']: n['sounds']=snd['en'][n['id']]; n['_de']=snd['de'][n['id']]
     ids={n['id'] for n in nodes}; par={n['id']:n['parent'] for n in nodes}
     for n in nodes:
         if n['parent'] and n['parent'] not in ids: errs.append(f"{n['id']}: unknown parent {n['parent']}")
@@ -207,11 +220,12 @@ def run(name):
         if len(v)>1: errs.append(f'duplicate name "{k}": {v}')
     if errs:
         print('\n'.join('ERROR '+e for e in errs)); sys.exit(1)
+    de_snd={n['id']:n.pop('_de') for n in nodes if '_de' in n}
     data={'meta':{'title':TITLE,'language':'English','description':DESC,**extra_meta(name,'en')},'nodes':nodes,'edges':edges}
     OUT.write_text(json.dumps(data,ensure_ascii=False,indent=1),encoding='utf-8')
     top=sum(1 for n in nodes if not n['parent'])
     print(f'ok: {len(nodes)} structures ({top} top level), {len(edges)} connections -> {OUT.name} ({OUT.stat().st_size//1024} KB)')
-    run_de(name,data)
+    run_de(name,data,de_snd)
     # hint only (does not stop the build): very short texts teach little and make weak quiz questions
     short=[n['name'] for n in nodes if len(n['function'])<40]+[e['from']+' > '+e['to'] for e in edges if len(e['function'])<40]
     if short: print(f'   hint: {len(short)} function texts under 40 characters, e.g. '+'; '.join(short[:3]))
