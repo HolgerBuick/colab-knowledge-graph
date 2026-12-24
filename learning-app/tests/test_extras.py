@@ -25,10 +25,10 @@ with sync_playwright() as pw:
     names=pg.locator('#tree .tl').all_inner_texts()
     check('text filter shows match and its path',any('Lungs' in n for n in names) and any('Body' in n for n in names) and not any('Liver' in n for n in names),names)
     check('count line shown','1 of' in pg.inner_text('#tcount'))
-    pg.fill('#tq',''); pg.select_option('#tf','nofn'); pg.wait_for_timeout(400)
+    pg.fill('#tq',''); pg.click('[data-tf=nofn]'); pg.wait_for_timeout(400)
     names=pg.locator('#tree .tl').all_inner_texts()
     check('"without function" finds Atrium',any('Atrium' in n for n in names) and not any('Lungs' in n for n in names),names)
-    pg.select_option('#tf',''); pg.wait_for_timeout(300)
+    pg.click('[data-tf=nofn]'); pg.wait_for_timeout(300)
     check('filter off: count line empty',pg.inner_text('#tcount').strip()=='')
     # details + notes
     pg.evaluate("go('a')") if False else None
@@ -38,7 +38,7 @@ with sync_playwright() as pw:
     pg.wait_for_timeout(500)
     check('note shown on the detail page','Heart = pump' in pg.inner_text('#detail'))
     check('note is on the card back',pg.evaluate("cardList('all').some(c=>/My note/i.test(cardBack(c)))"))
-    pg.click('[data-tab=o]'); pg.select_option('#tf','note'); pg.wait_for_timeout(300)
+    pg.click('[data-tab=o]'); pg.click('[data-tf=note]'); pg.wait_for_timeout(300)
     check('"with my note" filter',pg.locator('#tree .tl').count()>=1 and any('Heart' in n for n in pg.locator('#tree .tl').all_inner_texts()))
     # theme
     pg.evaluate("cycleTheme()"); check('theme -> dark',pg.evaluate("document.documentElement.dataset.theme")=='dark')
