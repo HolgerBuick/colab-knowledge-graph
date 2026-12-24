@@ -30,7 +30,7 @@ with sync_playwright() as pw:
     pg.click('.sbt [data-m=practice]'); check('🎮 leads to all ways',ev("curView.k")=='g')
     # structure page
     ev("selectNode('humerus')"); y=ev("(()=>{const s=[...document.querySelectorAll('#detail .sec')].find(x=>x.textContent.startsWith('Function'));return s.getBoundingClientRect().top})()"); check('description is near the top',y<330,y)
-    check('summary, map and compare are at their sections',all(pg.is_visible(x) for x in ('details [data-act=sum]','details [data-act=study-branch]','details [data-cmp]')))
+    check('summary, map and compare are at their sections',all(pg.is_visible(x) for x in ('details [data-act=sum]','details [data-act=study-branch]','#detail [data-cmp]')))
     pg.click('[data-act=study-branch]'); check('all substructures join the study list',ev("studySet().size")==ev("branchIds('humerus').length"))
     ev("showToday()"); check('title is not shown twice',not pg.is_visible('#crumbs')); ev("selectNode('humerus')"); check('path to a structure stays',pg.is_visible('#crumbs'))
     # questions on a structure page

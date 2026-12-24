@@ -28,6 +28,13 @@ with sync_playwright() as pw:
     pg.go_back(); pg.wait_for_timeout(300); check('back returns to the previous map',ev("mapId")=='renin' and pg.locator('.mb.mid').count()==1)
     n2=pg.locator('.mb').count(); pg.select_option('#mapst','1'); n1=pg.locator('.mb').count(); pg.select_option('#mapst','3'); n3=pg.locator('.mb').count(); check('number of steps can be chosen',n1<n2<=n3,(n1,n2,n3)); pg.select_option('#mapst','2')
     pg.click('.mb.mid'); check('the middle box opens the details',ev("curView.k")=='n' and ev("selId")=='renin')
+    # the map on the structure page
+    ev("selectNode('renin')"); n=ev("data.edges.filter(e=>e.from==='renin'||e.to==='renin').length"); check('structure page: map in place, list folded',pg.locator('#ncon .mb.mid').count()==1 and pg.locator('#ncon .mh1').count()==n and not pg.is_visible('#nlist .cr') and ev("$('#pDetail').scrollTop")==0,n)
+    check('the names of the connections are in the boxes',ev("[...document.querySelectorAll('#ncon .mb:not(.mid)')].every(b=>b.querySelector('.via').textContent)"))
+    y=ev("$('#pDetail').scrollTop=150,$('#pDetail').scrollTop"); pg.locator('#ncon .mh1').first.dispatch_event('click'); check('tapping a line explains it below the map, nothing jumps',ev("$('#pDetail').scrollTop")==y and len(pg.inner_text('#mapinf'))>30)
+    ev("goTab('d')"); pg.click('#nlist>summary'); pg.wait_for_timeout(150); check('the list has every connection',pg.locator('#nlist [data-edge]').count()==n); ev("selectNode('aldosterone')"); check('the choice for the list is kept',pg.is_visible('#nlist .cr')); pg.click('#nlist>summary'); pg.wait_for_timeout(150)
+    ev("selectNode('renin')"); pg.click('#ncon .mb[title="Angiotensinogen"]'); check('tapping a box opens that structure',ev("curView.k")=='n' and ev("selId")=='angiotensinogen'); pg.click('#ncon [data-map]'); check('larger map',ev("curView.k")=='m' and pg.locator('#mapst').count()==1)
+    bad=ev("data.nodes.filter(n=>{selectNode(n.id);const c=data.edges.filter(e=>(e.from===n.id||e.to===n.id)&&e.from!==e.to&&N[e.from]&&N[e.to]).length,r=[...document.querySelectorAll('#ncon .mb')].map(b=>b.getBoundingClientRect());return document.querySelectorAll('#ncon .mh1').length!==c||(c&&!document.querySelector('#ncon .mb.mid'))||r.some(a=>a.left<0||a.right>390)}).map(n=>n.id)"); check('every structure page: all its connections drawn',not bad,bad[:3])
     ev("showMap('volume_control')"); check('a feedback loop is dashed',pg.locator('.ml.back').count()>0)
     ev("showMap('renal_blood_supply')"); check('a structure without own connections offers its parts','no connections of its own' in pg.inner_text('#mapbox') and pg.locator('#mapbox [data-map]').count()>5)
     ev("showEdge(data.edges.find(e=>e.from==='renin').id)"); pg.click('[data-act=edgemap]'); check('a connection opens on the map',ev("mapId")=='renin' and pg.locator('.ml.on').count()==1)
@@ -37,7 +44,7 @@ with sync_playwright() as pw:
         k=pg.locator('.mb').count(); pg.locator('.mb.more').first.click(); check('"more" opens a full row',pg.locator('.mb').count()>k)
     ev("mapSteps=2")
     # ---- the same structure elsewhere
-    ev("selectNode('renin')"); a=pg.inner_text('#also'); check('the same structure in other datasets is listed','Human Urinary System' in a and 'Human Cardiovascular System' in a,a[:200])
+    ev("selectNode('renin')"); pg.click('#also>summary'); a=pg.inner_text('#also'); check('the same structure in other datasets is listed','Human Urinary System' in a and 'Human Cardiovascular System' in a,a[:200])
     pg.click('#also [data-xt="Human Urinary System"]'); check('and opens there',ev("curTitle")=='Human Urinary System' and ev("N[selId].name")=='Renin')
     ev("selectNode('bladder_trigone')"); check('no section when it is nowhere else',pg.locator('#also').count()==0)
     # ---- one session over all datasets

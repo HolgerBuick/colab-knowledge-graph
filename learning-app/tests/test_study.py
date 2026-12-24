@@ -35,9 +35,9 @@ with sync_playwright() as pw:
     pg.wait_for_timeout(800)
     # ---- connections: one tap to the structure at the other end
     pg.evaluate("selectNode('a1')")
-    txt=pg.inner_text('#detail')
+    pg.click('#nlist>summary'); txt=pg.inner_text('#detail')
     check('node page groups connections: Leads to / Comes from','leads to' in txt.lower() and 'comes from' in txt.lower(),txt[-260:])
-    check('a connection row names the target and the connection',pg.locator('.cgo[data-go="a2"]').inner_text().replace('\n',' ')=='Ventricle fills',pg.locator('.cgo[data-go="a2"]').inner_text())
+    check('a connection row names the target and the connection',pg.locator('#nlist .cgo[data-go="a2"]').inner_text().replace('\n',' ')=='Ventricle fills',pg.locator('.cgo[data-go="a2"]').inner_text())
     pg.click('.cgo[data-go="a2"]')
     check('one tap goes straight to the structure at the other end',ev(pg,"selId")=='a2' and 'Ventricle' in pg.inner_text('#detail h2'))
     pg.evaluate("selectNode('a1')"); pg.click('.cinfo[data-edge="e1"]')
