@@ -117,7 +117,7 @@ with sync_playwright() as pw:
     check('web: dataset added and opened',pg.evaluate("Object.keys(lib)")==['Human Nervous System'] and pg.evaluate("data.nodes.length")==488)
     check('web: catalog dialog closed after adding',not pg.evaluate("document.querySelector('#dCat').open"))
     # in library marker + get again leads to the same-title choice
-    pg.evaluate("openCatalog()"); pg.wait_for_selector('#catList .li .tag')
+    pg.evaluate("openCatalog()"); pg.wait_for_selector('#catList .li.have')
     check('web: catalog marks "in library"','in library' in pg.inner_text('#catList'))
     pg.click('[data-cadd="%d"]'%NS); pg.wait_for_selector('#dDup[open]')
     check('web: adding an existing title asks replace / keep both / skip',True)
@@ -137,7 +137,7 @@ with sync_playwright() as pw:
     pg.wait_for_timeout(500); pg.reload(); ready(pg)   # closing a dialog goes back in history; let that settle first
     check('offline: app starts and shows the saved dataset',pg.evaluate("document.querySelector('#title').textContent")=='Human Nervous System')
     pg.evaluate("openCatalog()"); pg.wait_for_selector('#catList .li')
-    check('offline: last seen catalog still listed','Human Nervous System' in pg.inner_text('#catList'))
+    check('offline: last seen catalog still listed','Nervous System' in pg.inner_text('#catList'))
     pg.click('#dCat [data-close]')
     ctx.set_offline(False)
 

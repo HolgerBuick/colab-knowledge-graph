@@ -28,6 +28,7 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-23: **Sprachwechsel beschleunigt** (Holger meldete: sehr lange nichts zu sehen). Dateien laden gleichzeitig, beide Sprachen bleiben auf dem Gerät (zurück ohne Internet), Fortschrittsbalken auf Today, läuft auch außerhalb von Today weiter, Fehler mit „Noch einmal versuchen“. Test `test_language_switch.py`. Auf dem Handy ungeprüft.
 - 2026-12-23: **Sprachwechsel an Ort und Stelle:** Struktur, Karte, Lernrunde usw. bleiben offen; Knopf **🌐 EN / DE** auf der Strukturseite zeigt einen Text in der anderen Sprache. Auf dem Handy ungeprüft.
 - 2026-12-23: **Aufgeräumt:** kurzes Menü mit zweiter Seite, neue Seite „Alle Lernwege“, Today mit einem großen Block und kurzen Zeilen, Auswahl über den Karten in einer Zeile, Strukturseite beginnt mit der Beschreibung. Test `test_tidy.py`. Auf dem Handy ungeprüft.
+- 2026-12-24: **Zweiter Durchgang:** Schriftgröße wirkt überall, Fragen auf der Strukturseite handeln von dieser Struktur, Katalog kurz, „Weg zu…“ schlägt Ziele vor, Erklärung der Karte unter der Zeichnung, Rückweg „‹ Alle Lernwege“, leerer Start ohne Werkzeugleiste. Prüfungen in `test_tidy.py`. Auf dem Handy ungeprüft.
 
 ## Offen / nächste Schritte
 

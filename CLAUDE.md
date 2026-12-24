@@ -2,7 +2,7 @@
 
 Claude Code liest diese Datei beim Start automatisch. Sie ist die **aktuelle Kurzfassung**. Gründe für Entscheidungen: `ENTSCHEIDUNGEN.md` (hier ergänzen). Lange Chronik: `docs/archiv/MASTERPLAN_*.md` — **nie ganz lesen, nur gezielt mit `grep`** (§ = Abschnittsnummer dort). Details: `learning-app/KONZEPT.md`, `learning-app/REVIEW.md`.
 
-Stand: 2026-12-23.
+Stand: 2026-12-24.
 
 ## 1. Mit wem du arbeitest
 

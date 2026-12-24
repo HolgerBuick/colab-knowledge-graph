@@ -99,7 +99,7 @@ with sync_playwright() as pw:
     # desktop layout
     pg2=b.new_context(viewport={'width':1200,'height':800}).new_page()
     pg2.on('pageerror',lambda e:logs.append('pageerror2: '+str(e)))
-    pg2.goto(URL); pg2.wait_for_selector('html[data-ready]'); pg2.click('#bCards'); pg2.screenshot(path='/tmp/desktop.png')
+    pg2.goto(URL); pg2.wait_for_selector('html[data-ready]'); check('desktop: empty start shows the welcome text, no tools',pg2.is_visible('[data-wel]') and not pg2.is_visible('#bCards'))
     logs=[l for l in logs if 'ERR_TUNNEL_CONNECTION_FAILED' not in l]
     check('no JS errors',not logs,logs)
     b.close()

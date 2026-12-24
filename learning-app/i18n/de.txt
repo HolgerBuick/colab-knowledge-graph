@@ -43,7 +43,6 @@
 == 'Backup restored: '+r.added+' dataset(s) added'+(r.same?', '+r.same+' already here':'')+(r.skipped?', '+r.skipped+' skipped':'')+', '+r.cards+' card(s) of progress updated.' ==> 'Sicherung wiederhergestellt: '+r.added+' Datensätze hinzugefügt'+(r.same?', '+r.same+' schon vorhanden':'')+(r.skipped?', '+r.skipped+' übersprungen':'')+', Lernstand von '+r.cards+' Karten aktualisiert.'
 == n+' dataset'+(n>1?'s':'')+' added. They now work without internet.' ==> n+' Datens'+(n>1?'ätze':'atz')+' hinzugefügt. Das geht jetzt auch ohne Internet.'
 == <b>${ups} update${ups>1?'s':''} available</b> ==> <b>${ups} Aktualisierung${ups>1?'en':''} verfügbar</b>
-== ${up?'update available':'in library'} ==> ${up?'Aktualisierung verfügbar':'in der Bibliothek'}
 == s.changed+' text'+(s.changed===1?'':'s')+' improved',s.added?s.added+' new':'',s.removed?s.removed+' removed':'',s.kept?s.kept+' own kept':'' ==> s.changed+' Text'+(s.changed===1?'':'e')+' verbessert',s.added?s.added+' neu':'',s.removed?s.removed+' entfernt':'',s.kept?s.kept+' eigene behalten':''
 == <b>${updCount} dataset update${updCount>1?'s':''}</b> ==> <b>${updCount} Datens${updCount>1?'ätze':'atz'}</b>
 == <b>${f.length} more dataset${f.length>1?'s':''}</b> ==> <b>${f.length} weitere${f.length>1?' Datensätze':'r Datensatz'}</b>
@@ -93,7 +92,6 @@
 == 'Loading '+(i+1)+' of '+l.length+'…' ==> 'Lade '+(i+1)+' von '+l.length+'…'
 == Question ${T.i+1} of ${T.qs.length} ==> Frage ${T.i+1} von ${T.qs.length}
 # ---- Bausteine
-Search structures &amp; connections… => Strukturen &amp; Verbindungen suchen…
 Menu => Menü
 A new version of the app is ready. => Eine neue Version der App ist bereit.
 Update => Aktualisieren
@@ -175,9 +173,7 @@ Order of new cards => Reihenfolge neuer Karten
 From the overview to the details => Vom Überblick zu den Einzelheiten
 Maximum reviews per day (for each dataset) => Höchstzahl Wiederholungen am Tag (je Datensatz)
 3 · Spacing of repetitions => 3 · Abstand der Wiederholungen
-Applies to => Gilt für
-both => beides
-flashcards and questions: every card has one schedule, whichever way you answer it. With a flashcard you rate yourself (Again, Hard, Good, Easy). With a question a wrong answer counts as Again, a right one you rate Hard, Good or Easy. => , Karteikarten und Fragen: Jede Karte hat einen Zeitplan, egal wie du sie beantwortest. Bei einer Karteikarte bewertest du dich selbst (Nochmal, Schwer, Gut, Leicht). Bei einer Frage zählt eine falsche Antwort als Nochmal, eine richtige bewertest du mit Schwer, Gut oder Leicht.
+Applies to flashcards and questions: every card has one schedule, whichever way you answer it. With a flashcard you rate yourself (Again, Hard, Good, Easy). With a question a wrong answer counts as Again, a right one you rate Hard, Good or Easy. => Gilt für Karteikarten und Fragen: Jede Karte hat einen Zeitplan, egal wie du sie beantwortest. Bei einer Karteikarte bewertest du dich selbst (Nochmal, Schwer, Gut, Leicht). Bei einer Frage zählt eine falsche Antwort als Nochmal, eine richtige bewertest du mit Schwer, Gut oder Leicht.
 🌿 Relaxed => 🌿 Entspannt
 ! ⚖️ Standard
 🔥 Exam soon => 🔥 Bald Prüfung
@@ -308,8 +304,6 @@ Way => Weg
 Summary: => Zusammenfassung:
 structures on one page. Cover the descriptions, say them yourself, then tap to check. => Strukturen auf einer Seite. Decke die Beschreibungen ab, sage sie selbst auf und tippe zum Prüfen.
 👁 Show all => 👁 Alles zeigen
-🙈 Cover the descriptions => 🙈 Beschreibungen abdecken
-🖨 Print or save as PDF => 🖨 Drucken oder als PDF speichern
 Also in other datasets ( => Auch in anderen Datensätzen (
 Follow the path => Dem Weg folgen
 Next, after => Weiter, nach
@@ -738,7 +732,6 @@ solved without a mistake => ohne Fehler gelöst
 · last => · zuletzt
 Made-up stories for learning, not medical advice. => Erfundene Geschichten zum Lernen, keine medizinische Beratung.
 ⬇ Get the cases => ⬇ Fälle holen
-Case => Fall
 ✓ Correct. => ✓ Richtig.
 Question => Frage
 Next question => Nächste Frage
@@ -1028,7 +1021,7 @@ Send this link. It opens the app in the browser; on Android tap ⋮ → “Insta
 Choose one or more JSON files (datasets, or a backup made with “Back up everything”) => Wähle eine oder mehrere JSON-Dateien (Datensätze oder eine Sicherung aus „Alles sichern“)
 Tip for the SD card: in the picker tap the menu at the top left, choose the SD card, create a new folder (for example “Images”) and confirm “Use this folder”. Pictures that are already saved are moved there. After a restart Android may ask for access again; then tap “Allow access”. => Tipp für die SD-Karte: Tippe in der Auswahl oben links auf das Menü, wähle die SD-Karte, lege einen neuen Ordner an (zum Beispiel „Bilder“) und bestätige mit „Diesen Ordner verwenden“. Schon gespeicherte Bilder ziehen dorthin um. Nach einem Neustart fragt Android vielleicht noch einmal nach dem Zugriff; tippe dann auf „Zugriff erlauben“.
 cards. Learn, flashcards and quiz can use this list (choose “My study list” in their scope menu). ✕ removes only that one structure. => Karten. Lernen, Karteikarten und Quiz können diese Liste verwenden (im Feld Umfang „Meine Studienliste“ wählen). ✕ entfernt nur diese eine Struktur.
-Your list is empty, so Learn, flashcards and quiz use the whole dataset. Choose structures to focus on exactly what you want to learn: tap ☑ in the outline, or “Add to study list” on a structure page. => Deine Liste ist leer, deshalb verwenden Lernen, Karteikarten und Quiz den ganzen Datensatz. Wähle Strukturen aus, um genau das zu lernen, was du willst: Tippe in der Gliederung auf ☑ oder auf einer Strukturseite auf „Auf die Studienliste“.
+Your list is empty, so Learn, flashcards and quiz use the whole dataset. Choose structures to focus on exactly what you want to learn: tap ☑ in the outline, or “☆ Study list” on a structure page. => Deine Liste ist leer, deshalb verwenden Lernen, Karteikarten und Quiz den ganzen Datensatz. Wähle Strukturen aus, um genau das zu lernen, was du willst: Tippe in der Gliederung auf ☑ oder auf einer Strukturseite auf „☆ Studienliste“.
 Sharing did not work here. Use “Copy link” instead. => Teilen hat hier nicht geklappt. Nimm stattdessen „Link kopieren“.
 Sharing did not work here. Use “Back up everything” instead. => Teilen hat hier nicht geklappt. Nimm stattdessen „Alles sichern“.
 == <span class="tag">open</span> ==> <span class="tag">geöffnet</span>
@@ -1092,3 +1085,13 @@ More => Mehr
 Files => Dateien
 Images and storage => Bilder und Speicher
 studying ahead => vorauslernen
+! sec note
+! have
+For example to => Zum Beispiel nach
+🙈 Cover => 🙈 Abdecken
+🖨 Print / PDF => 🖨 Drucken / PDF
+This structure and what is close to it => Diese Struktur und was dazugehört
+update available => Neuerung da
+Medium => Mittel
+Search everything… => Alles durchsuchen…
+in library · => in der Bibliothek ·

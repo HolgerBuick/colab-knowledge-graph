@@ -25,7 +25,7 @@ with sync_playwright() as pw:
     ev("openSrs()"); pg.wait_for_timeout(200)
     check('settings has three labelled groups',pg.locator('.sgrp').count()==3)
     check('advanced timing is collapsed',ev("!document.querySelector('.adv').open"))
-    check('text says spacing applies to both','both' in pg.inner_text('#dSrs'))
+    check('text says spacing applies to both','flashcards and questions' in pg.inner_text('#dSrs'))
     check('method list includes type',ev("[...document.querySelectorAll('#s_mode option')].map(o=>o.value)").count('type')==1)
     pg.click('[data-preset=exam]'); check('preset fills the fields',pg.input_value('#s_new')=='40' and pg.input_value('#s_ease')=='200')
     pg.select_option('#s_mode','type'); check('info text changes','type the name' in pg.inner_text('#s_modeinfo').lower() or 'typing' in pg.inner_text('#s_modeinfo').lower())

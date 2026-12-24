@@ -33,5 +33,17 @@ with sync_playwright() as pw:
     check('summary, map and compare are at their sections',all(pg.is_visible(x) for x in ('details [data-act=sum]','details [data-act=study-branch]','details [data-cmp]')))
     pg.click('[data-act=study-branch]'); check('all substructures join the study list',ev("studySet().size")==ev("branchIds('humerus').length"))
     ev("showToday()"); check('title is not shown twice',not pg.is_visible('#crumbs')); ev("selectNode('humerus')"); check('path to a structure stays',pg.is_visible('#crumbs'))
+    # questions on a structure page
+    first=set(); near=set(ev("(selectNode('humerus'),nearIds())"))
+    for _ in range(12): ev("selectNode('humerus')"); first.add(ev("curQ.id"))
+    check('first question is about the structure itself',first=={'humerus'},first); ids=set(ev("Array.from({length:40},()=>pickQ().id)")); check('then about its parts',ids<=near and len(ids)>3,len(ids))
+    leaf=ev("data.nodes.find(n=>!(kids[n.id]||[]).length&&(kids[n.parent]||[]).length>3).id"); ev("i=>selectNode(i)",leaf); check('without parts: the neighbours join in',ev("nearIds().length")>3)
+    pg.select_option('#qscope','all'); check('another choice counts only on structure pages',ev("nodeScope")=='all' and ev("quizScope")!='near'); ev("showQuiz()"); check('the quiz page has its own choice',ev("curScope()")!='near' and pg.locator('#qscope option[value=near]').count()==0); ev("nodeScope='near'")
+    # way: examples
+    a=ev("(()=>{const X=netAll();return Object.keys(X.N).find(i=>N[i]&&reachFrom(i,X).length>1)})()"); ev("i=>showRoute(i)",a); n=pg.locator('[data-rto]').count(); check('way: places to go to are offered',n>1,n); pg.click('[data-rto] >> nth=0'); check('and lead to a way along the arrows',pg.locator('#route .rst').count()>=3 and '↑' not in pg.inner_text('#route'))
+    # text size
+    size="s=>parseFloat(getComputedStyle(document.querySelector(s)).fontSize)"; sel=['.mg button','.mg .full','#dMenu .mh','.sbt button','.ways b','.ways small']; ev("showPractice()"); s0=[ev(size,x) for x in sel]
+    ev("fz='1.27';applyFz()"); s1=[ev(size,x) for x in sel]; check('larger text reaches menu, labels and lists',all(abs(y/x-1.27)<.02 for x,y in zip(s0,s1)),list(zip(s0,s1)))
+    for v in ("showToday()","showPractice()","showLearn()","selectNode('humerus')","showCases()","showRoots()"): ev(v); pg.wait_for_timeout(80); check('larger text fits: '+v,ev("document.documentElement.scrollWidth")<=390)
     check('no page overflow',ev("document.documentElement.scrollWidth")<=390); check('no JS errors',not je,je); b.close()
 print('FAILED:',errs or 'none'); raise SystemExit(1 if errs else 0)

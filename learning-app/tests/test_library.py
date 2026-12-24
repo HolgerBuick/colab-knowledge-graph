@@ -31,7 +31,7 @@ with sync_playwright() as pw:
     check('nothing saved yet',titles(pg)==[])
     pg.click('#bMenu'); pg.click('[data-m=practice]')
     check('learning without a dataset only explain what to do','Import a dataset first' in pg.inner_text('#toast'),pg.inner_text('#toast'))
-    pg.click('#bRand')
+    pg.evaluate("document.querySelector('#bRand').click()")
     check('quiz without a dataset only explains what to do','Import a dataset first' in pg.inner_text('#toast') and not pg.query_selector('#qbox'))
     pg.click('#bMenu'); pg.click('[data-m=lib]')
     check('empty library says so and offers import','No datasets yet' in pg.inner_text('#libList') and pg.is_visible('[data-limp]'))

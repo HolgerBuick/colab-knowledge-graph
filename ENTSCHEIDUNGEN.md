@@ -166,3 +166,5 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - **Knöpfe stehen dort, wo sie hingehören:** Zusammenfassung bei „Besteht aus“, Karte und Vergleich bei „Verbindungen“. Oben nur Lernen, Studienliste, Sprache.
 - **Erst die Frage, dann die Einstellungen:** Datensatz, Struktur, Umfang und Lernart stehen in einer Zeile und klappen auf Tippen auf.
 - **Today:** nur der geöffnete Datensatz ausführlich, die übrigen als Zeile (ab vier Datensätzen), nicht begonnene eingeklappt.
+- **Fragen auf der Strukturseite** beginnen mit dieser Struktur, dann kommen ihre Teile (ohne Teile: die Nachbarn). Diese Wahl ist von der Quiz-Seite getrennt.
+- **Schriftgrößen im CSS immer mit `calc(…px*var(--fz,1))`,** sonst wirkt „Schrift: Größer“ dort nicht (Ausnahme: Leiste unten, kein Platz).
