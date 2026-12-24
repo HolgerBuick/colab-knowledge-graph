@@ -141,15 +141,16 @@ def parse_links(nodes):
     return errs
 
 def parse_sounds(nodes):
-    """sounds.txt: id | file in datasets/sounds | caption | Beschriftung; origin and licence of every file: sounds/sources.txt. Result {lang: {id: [...]}}"""
+    """sounds.txt: id | file in datasets/sounds | caption | Beschriftung; origin and licence of every file: sounds/sources.txt. Result {lang: {id: [...]}}
+    grp (7th part in sources.txt): sounds of one group are too similar to be told apart in a question; cmp: the caption begins with 'For comparison:'"""
     out={'en':{},'de':{}}; errs=[]; f=SRC/'sounds.txt'; ids={n['id'] for n in nodes}
     if not f.exists(): return out,errs
     rows=lambda p:[(no,[x.strip() for x in l.split('|')]) for no,l in enumerate(p.read_text(encoding='utf-8').splitlines(),1) if l.strip() and l[0]!='#']
     PUP={'en':'Recorded on a training manikin (edited)','de':'An einer Übungspuppe aufgenommen (bearbeitet)'}   # collection HLS-CMDS
-    SRCS={p[0]:p for _,p in rows(HERE/'sounds/sources.txt') if len(p)==6}
+    SRCS={p[0]:p for _,p in rows(HERE/'sounds/sources.txt') if len(p) in (6,7)}
     for no,p in rows(f):
         if len(p)!=4 or p[0] not in ids or p[1] not in SRCS or not (HERE/'sounds'/p[1]).is_file(): errs.append(f'sounds.txt:{no} wrong line, unknown id, missing file or no source'); continue
-        for k,i,by in (('en',2,'Recording (edited)'),('de',3,'Aufnahme (bearbeitet)')): out[k].setdefault(p[0],[]).append({'url':'sounds/'+p[1],'caption':p[i],'credit':f'{PUP[k] if SRCS[p[1]][4].startswith("doi.org") else by}: {SRCS[p[1]][2]}, {SRCS[p[1]][3]}, {SRCS[p[1]][4]}'})
+        for k,i,by in (('en',2,'Recording (edited)'),('de',3,'Aufnahme (bearbeitet)')): out[k].setdefault(p[0],[]).append({**({'grp':SRCS[p[1]][6]} if len(SRCS[p[1]])>6 else {}),**({'cmp':1} if p[2].startswith('For comparison:') else {}),'url':'sounds/'+p[1],'caption':p[i],'credit':f'{PUP[k] if SRCS[p[1]][4].startswith("doi.org") else by}: {SRCS[p[1]][2]}, {SRCS[p[1]][3]}, {SRCS[p[1]][4]}'})
     return out,errs
 def extra_meta(name,lang):
     """homonyms, and pattern.json: the words of a dataset whose entries are patterns (name, about, affects, parts, warn, note)"""

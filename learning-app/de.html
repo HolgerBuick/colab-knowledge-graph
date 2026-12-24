@@ -93,7 +93,7 @@ button.tag{border:0;cursor:pointer;font:inherit;font-size:calc(12px*var(--fz,1))
 .mh1{fill:none;stroke:transparent;stroke-width:22;cursor:pointer;pointer-events:stroke}.mk0{fill:var(--mut)}.mk1{fill:var(--ac)}
 .cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px;margin-top:14px;overflow-wrap:anywhere;font-size:.95em}.cmp h3{margin:0;font-size:1.05em}.cmp .cl2{grid-column:1/-1;font-size:calc(11px*var(--fz,1));text-transform:uppercase;letter-spacing:.06em;color:var(--mut);border-top:1px solid var(--bd);padding-top:8px;margin-top:4px}.cmp .fg img{height:120px}.cmp .fg .ib{padding:12px 6px}
 mark{background:var(--acl);color:var(--ac);border-radius:3px}
-.tpr{margin:8px 0}.tpr>div:first-child{display:flex;justify-content:space-between;gap:10px}.tpr .bar{margin:2px 0}.tpr .bar .st{background:#9db4ff}
+.tpr{margin:8px 0}.tpr>div:first-child{display:flex;justify-content:space-between;gap:10px}.tpr .hint{white-space:nowrap}.tpr .bar{margin:2px 0}.tpr .bar .st{background:#9db4ff}
 #sv{padding:2px 8px;min-height:36px;font-size:calc(13px*var(--fz,1))}
 #dSug[open]{display:flex;flex-direction:column;height:90vh;height:90dvh}#dSug h3{outline:none}#sstat{min-height:1.5em;margin-top:8px}
 #sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));grid-auto-rows:max-content;gap:10px;margin-top:6px;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
@@ -136,7 +136,7 @@ dialog label{display:block;margin-top:12px;font-size:calc(12px*var(--fz,1));colo
 #err{color:var(--dng);margin-top:8px;white-space:pre-wrap}
 .cr{display:flex;align-items:stretch;gap:6px;margin:6px 0}
 .cgo{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:10px 12px;min-height:48px;background:var(--card)}
-.snd{margin:6px 0 0}.snd button{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-align:left}.snd button i{font-style:normal;width:1em}.snd small{display:block;color:var(--mut);font-size:calc(12px*var(--fz,1));margin-top:3px;overflow-wrap:anywhere}
+.snd{margin:6px 0 0}.snd button{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-align:left}.snd button i{font-style:normal;width:1em}.sndc{margin-top:8px;color:var(--mut);font-size:calc(12px*var(--fz,1))}.sndc summary{cursor:pointer;padding:4px 0}.sndc small{display:block;font-size:inherit;margin-top:3px;overflow-wrap:anywhere}.earw{margin-top:6px}
 .stp{display:flex!important;align-items:center;gap:7px;font-size:calc(13px*var(--fz,1))!important;text-transform:none!important;letter-spacing:0!important;color:var(--mut);margin-bottom:6px}.stp i{font-style:normal;flex:none;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:50%;border:1px solid var(--bd,currentColor)}
 .fnp{margin-top:8px}.fnp b{display:inline!important}.fnp[data-warn]{border-left:3px solid #d9822b;padding-left:9px}
 .cgo small{color:var(--mut);font-size:calc(12px*var(--fz,1))}.cinfo{flex:none;width:48px;min-height:48px;padding:0}
@@ -169,13 +169,13 @@ dialog label{display:block;margin-top:12px;font-size:calc(12px*var(--fz,1));colo
 .sbt{display:flex;gap:8px;margin:0 0 10px}.sbt button{min-height:40px;font-size:calc(14px*var(--fz,1));padding:4px 12px}#sbTog{flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}#sbTx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}
 input:disabled{opacity:.45}#sbTog[aria-expanded=true]{border-color:var(--ac)}#sbTog[aria-expanded=true] #sbTx{white-space:normal}
 html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{display:none}
-.ways{display:grid;gap:8px;margin:10px 0}.ways button{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 12px;min-height:56px;width:100%;background:var(--card)}.ways i{font-style:normal;font-size:calc(22px*var(--fz,1));flex:none;width:1.3em;text-align:center}.ways b{display:block;font-size:calc(15px*var(--fz,1))}.ways small{display:block;color:var(--mut);font-size:calc(13px*var(--fz,1));font-weight:400}
+.ways{display:grid;gap:8px;margin:10px 0}.ways button{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 12px;min-height:56px;width:100%;background:var(--card)}.ways span{min-width:0;flex:1}.ways b{hyphens:auto}.ways b,.ways small{overflow-wrap:break-word}.ways i{font-style:normal;font-size:calc(22px*var(--fz,1));flex:none;width:1.3em;text-align:center}.ways b{display:block;font-size:calc(15px*var(--fz,1))}.ways small{display:block;color:var(--mut);font-size:calc(13px*var(--fz,1));font-weight:400}
 #pOutline.empty .tools,#pOutline.empty .tfilter{display:none}.tag.big{font-size:calc(14px*var(--fz,1))!important;padding:7px 12px!important;border-radius:10px}.row.sm button{min-height:38px;padding:4px 12px;font-size:calc(14px*var(--fz,1))}.mg .p{text-align:center;font-weight:600}
 #crumbs:not(:has(*)){display:none}
 #crumbs{white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px}.tabs i{font-style:normal;font-size:20px;line-height:1.15}
-#more{display:none;max-width:820px;padding:16px}#more h2{margin:0 0 6px;font-size:calc(20px*var(--fz,1))}.tfilter[hidden]{display:none!important}#crumbs .root{position:sticky;left:-16px;margin-left:-16px;padding:0 6px 0 16px;background:var(--card)}#app.more #more{display:block}#app.more #crumbs,#app.more #detail{display:none}
-.ways.two{grid-template-columns:repeat(auto-fill,minmax(calc(150px*var(--fz,1)),1fr))}.ways.two button{align-items:flex-start;gap:8px;padding:10px}.ways.two i{font-size:calc(19px*var(--fz,1))}
+#more{display:none;max-width:820px;padding:16px}#more h2{margin:0 0 6px;font-size:calc(20px*var(--fz,1))}.tfilter[hidden]{display:none!important}#crumbs .root{position:sticky;left:-16px;margin-left:-16px;padding:0 6px 0 16px;background:var(--card)}#crumbs .root::after{content:'';position:absolute;left:100%;top:0;bottom:0;width:22px;background:linear-gradient(90deg,var(--card),transparent);pointer-events:none}#app.more #more{display:block}#app.more #crumbs,#app.more #detail{display:none}
+.ways.two{grid-template-columns:repeat(auto-fill,minmax(calc(150px*var(--fz,1)),1fr))}.ways.two button{align-items:flex-start;gap:7px;padding:10px 8px}.ways.two i{font-size:calc(18px*var(--fz,1));width:1.2em}.ways.two b{font-size:calc(14px*var(--fz,1))}
 #csys{margin:8px 0 0}.exr{padding:8px 0 2px}.exr small{display:block;color:var(--mut);font-size:calc(13px*var(--fz,1))}#help p{margin:6px 0}
 @media(min-width:801px){.top{order:-2}.tabs{order:-1;border-top:0;border-bottom:1px solid var(--bd)}.tabs button{flex:0 1 150px;flex-direction:row;gap:8px;font-size:14px;min-height:44px}}
 </style>
@@ -632,7 +632,7 @@ function showNode(id){
   const n=N[id];if(!n)return;
   selId=id;selE=null;ed=null;onNode=true;
   const chain=[];for(let c=n;c;c=c.parent?N[c.parent]:null)chain.unshift(c);
-  $('#crumbs').innerHTML=['<span class="lk root" data-act="outline" tabindex="0" role="link">‹ Nachschlagen</span>',...chain.slice(0,-1).map(c=>link(c.id,c.name))].join(' › ');
+  $('#crumbs').innerHTML=['<span class="lk root" data-act="outline" tabindex="0" role="link">‹ Nachschlagen</span>',...chain.slice(0,-1).map(c=>link(c.id,cutPat(patOf(curTitle),c.name)))].join(' › ');
   const ks=kids[id]||[],cons=data.edges.filter(e=>e.from===id||e.to===id);
   const sub=ks.length?`<details class="dsec" open><summary>Besteht aus (${ks.length})</summary><div class="chips">${ks.map(k=>link(k,N[k].name)).join('')}</div><div class="row sm"><button data-act="sum">📄 Zusammenfassung</button><button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'★ Alle auf der Studienliste · entfernen':'☆ Alle auf die Studienliste ('+branchIds(id).length+')'}</button></div></details>`:'';
   /* the connections as a small map; the list with the names of all of them is folded below it */
@@ -999,7 +999,7 @@ function questions(id,forceExtra){
   const add=(q,correct,w,img,t)=>{if(w)qs.push({q,correct,w,img:!!img,t})};   /* t: img | name | desc | rel | tf | gap, used by the learning methods */
   if((n.images||[]).length){const u=n.images[0].url,pool=others.filter(x=>!nAnc.has(x.id)&&!(x.images||[]).some(i=>i.url===u));
     add(figHtml(n.images[0])+'Welche Struktur zeigt dieses Bild?',n.name,wrong(pool.filter(x=>!nKin(x)),n.name,undefined,n)||wrong(pool,n.name,undefined,n),true,'img')}
-  if(n.sounds)add('Was hörst du?'+sndBtn(n.sounds[0],'x'),n.name,wrong(others.filter(x=>x.sounds&&!nAnc.has(x.id)&&!nKin(x)&&!hasSnd(n,x)&&!hasSnd(x,n)),n.name,undefined,n),false,'snd');
+  if(n.sounds)add('Was hörst du?'+sndBtn(n.sounds[0],true),n.name,wrong(others.filter(x=>x.sounds&&!nAnc.has(x.id)&&!nKin(x)&&!sndLike(n.sounds[0],x.sounds[0])),n.name,undefined,n),false,'snd');
   if(n.function)add(`Zu welcher Struktur passt diese Beschreibung?<blockquote>${esc(maskPhrase(n))}</blockquote>`,n.name,wrong(others.filter(x=>x.function&&!same(x.function,n.function)),n.name,undefined,n),false,'name');
   if(n.etymology)add(`Welcher Begriff hat diese Herkunft?<blockquote>${esc(n.etymology)}</blockquote>`,n.name,wrong(others.filter(x=>x.etymology&&!same(x.etymology,n.etymology)),n.name,undefined,n),false,'name');
   if(n.parent&&N[n.parent]){const p=N[n.parent];add(`Zu welcher größeren Struktur gehört <b>${esc(n.name)}</b>?`,p.name,wrong(others.filter(x=>!nAnc.has(x.id)&&!ancNames.has(x.name)),p.name,undefined,p),false,'rel')}
@@ -1552,7 +1552,7 @@ function cardBack(c){
     if(n.function)out.push(csec('Funktion',esc(n.function)));
     if(synOf(n).length)out.push(csec('Auch genannt',esc(synOf(n).join(', '))));
     if(n.note)out.push(csec('Meine Notiz',esc(n.note)));
-    if(n.sounds)out.push(csec('So klingt es',n.sounds.map(sndBtn).join('')));
+    if(n.sounds)out.push(csec('So klingt es',n.sounds.map(x=>sndBtn(x)).join('')));
     if((n.images||[]).length&&!c.imgFront)out.push(figHtml(n.images[0]));
     if(n.etymology)out.push(csec('Wortherkunft',esc(n.etymology)));
     if(ks.length)out.push(csec('Besteht aus',ks.slice(0,12).map(k=>esc(N[k].name)).join(', ')+(ks.length>12?' …':'')));
@@ -1635,7 +1635,7 @@ function topicProgress(all,pc){
   const by=new Map(),memo={};
   all.forEach(c=>{const id=c.kind==='n'?c.id:(E[c.id]||{}).from;if(!N[id])return;const k=memo[id]??=topicOf(id),v=by.get(k)||{n:0,s:0,m:0,l:0},x=normCard(pc[c.key]);v.n++;if(x.st!=='new')v.s++;if(x.st==='review'&&x.ivl>=21)v.m++;v.l+=x.lapses|0;by.set(k,v)});
   if(by.size<2||![...by.values()].some(v=>v.s))return '';
-  return `<div class="sec"><b>Nach Themen</b>${[...by].filter(([k])=>N[k].parent||![...by.keys()].some(x=>N[x].parent)).map(([k,v])=>`<div class="tpr"><div>${link(k,nm(k))}<span class="hint">${v.s} von ${v.n} begonnen${v.l?' · '+v.l+'× vergessen':''}</span></div><div class="bar" title="${v.m} sicher"><i class="st" style="width:${Math.round(v.s/v.n*100)}%"></i></div></div>`).join('')}<span class="hint">Tippe auf ein Thema und dann auf „Das lernen“, um nur diesen Teil zu üben.</span></div>`;
+  return `<div class="sec"><b>Nach Themen</b>${[...by].filter(([k])=>N[k].parent||![...by.keys()].some(x=>N[x].parent)).map(([k,v])=>`<div class="tpr"><div>${link(k,cutPat(patOf(curTitle),nm(k)))}<span class="hint">${v.s} von ${v.n} begonnen${v.l?' · '+v.l+'× vergessen':''}</span></div><div class="bar" title="${v.m} sicher"><i class="st" style="width:${Math.round(v.s/v.n*100)}%"></i></div></div>`).join('')}<span class="hint">Tippe auf ein Thema und dann auf „Das lernen“, um nur diesen Teil zu üben.</span></div>`;
 }
 function showProgress(){
   selE=null;ed=null;
@@ -1660,7 +1660,7 @@ function showProgress(){
     topicProgress(all,pc)+
     (fc.some(n=>n)?`<div class="sec"><b>Demnächst (nächste 7 Tage)</b>${fc.map((n,i)=>`<div class="pb"><span>${flab(i)}</span><i style="width:${Math.round(n/fmax*60)}%"></i><em>${n}</em></div>`).join('')}<span class="hint">Karten, die du schon begonnen hast; neue kommen dazu, höchstens ${newAmt()} am Tag.</span></div>`:'')+
     (hard.length?`<div class="sec"><b>Am häufigsten vergessen</b>${hard.map(x=>`<div class="trow">${x.c.kind==='n'?link(x.c.id,nm(x.c.id)):elink(x.c.id,E[x.c.id].name)}<span class="hint">${x.n.lapses}× vergessen</span></div>`).join('')}<div class="row"><button data-act="hardlist">★ Auf meine Studienliste</button></div></div>`:'')+
-    `<div class="sec"><b>Letzte 28 Tage</b><div class="cal">${Array.from({length:28},(_,i)=>{const k=dayKeyAgo(27-i),n=hist[k]|0,l=!n?'':n>=srs.goal?' l3':n>=srs.goal/2?' l2':' l1';return `<i class="${l.trim()}" title="${k}: ${n} Antworten"></i>`}).join('')}</div><span class="hint">${streakDays()} Tage in Folge · dunkler = mehr Antworten (Ziel ${srs.goal} am Tag)</span></div>`+
+    `<div class="sec"><b>Letzte 28 Tage</b><div class="cal">${Array.from({length:28},(_,i)=>{const k=dayKeyAgo(27-i),n=hist[k]|0,l=!n?'':n>=srs.goal?' l3':n>=srs.goal/2?' l2':' l1';return `<i class="${l.trim()}" title="${k}: ${n} Antworten"></i>`}).join('')}</div><span class="hint">Tage in Folge: ${streakDays()} · dunkler = mehr Antworten (Ziel ${srs.goal} am Tag)</span></div>`+
     `<div class="sec"><b>Quiz</b>${qz.total?`${qz.right} von ${qz.total} Antworten richtig (${Math.round(qz.right/qz.total*100)}%)`:'<span class="hint">Noch keine Quizantworten.</span>'}</div>`+
     `<div class="row"><button class="p" data-act="cstart">🃏 Karteikarten lernen</button><button data-m="srs">⚙ Lerneinstellungen</button><button class="d" data-act="preset">Lernstand zurücksetzen</button></div>`+
     `<div class="sec"><b>Sicherung</b><span class="hint">Damit nichts verloren geht und du auf einem anderen Gerät weiterlernen kannst.</span><div class="row"><button class="p" data-m="save">💾 Fortschritt sichern</button></div></div>`;
@@ -3515,6 +3515,7 @@ function showPractice(g,n){
   else if(g==='test')pg_=n?newTest(n)||{g:'menu',msg:'In diesem Umfang reicht es nicht für einen Test.'}:pg_&&pg_.g==='test'&&pg_.t===curTitle?pg_:{g:'menu'};
   else if(g==='pair')pg_=(n?newPair(n.a,n.b):pg_&&pg_.g==='pair'&&restoring?pg_:newPair())||{g:'menu',msg:'Keine Verwechslungen zum Üben.'};
   else if(g==='root')pg_=(pg_&&pg_.g==='root'&&restoring?pg_:newRoot())||{g:'menu',msg:'In deinen Datensätzen sind nicht genug Wortstämme.'};
+  else if(g==='ear')pg_=(pg_&&pg_.g==='ear'&&restoring?pg_:newEar())||{g:'menu',msg:'Zu wenige Aufnahmen in deinen Datensätzen.'};
   else if(g==='speed')pg_=newSpeed()||{g:'menu',msg:'In diesem Umfang reicht es nicht für Fragen.'};
   else pg_={g:'menu'};
   clearInterval(spdTimer);
@@ -3525,12 +3526,13 @@ function showPractice(g,n){
 /* ---------- Sounds: recordings of an entry (sounds [{url, caption, credit}]), like pictures for the ears ----------
    url: a full address, or "sounds/name.mp3" next to the datasets. Those are kept on the device (store of the catalog files). */
 const SND_RX=/^(?:https:\/\/\S+|sounds\/[\w.-]+\.(?:mp3|m4a|wav|ogg))$/i;
-function normSnds(a){return (Array.isArray(a)?a:[]).filter(x=>x&&isStr(x.url)&&SND_RX.test(x.url)).map(x=>({url:x.url,caption:txtOr(x.caption,''),credit:txtOr(x.credit,'')}))}
-/* blind: '' = no caption, 'x' = nothing that gives the answer away */
-/* a plays the main sound of b too (same or offered for comparison): too similar to tell apart in a question */
-const hasSnd=(a,b)=>a.sounds.some(x=>x.url===b.sounds[0].url);
-const sndBtn=(x,blind)=>`<div class="snd"><button data-snd="${esc(x.url)}" aria-pressed="false"><i aria-hidden="true">▶</i> ${blind==null&&x.caption?esc(x.caption):'Ton abspielen'}</button>${blind==null&&x.credit?`<small>${esc(x.credit)}</small>`:''}</div>`;
-const sndHtml=n=>n.sounds?`<div class="sec" id="nsnd"><b>So klingt es</b>${n.sounds.map(x=>sndBtn(x)).join('')}</div>`:'';
+function normSnds(a){return (Array.isArray(a)?a:[]).filter(x=>x&&isStr(x.url)&&SND_RX.test(x.url)).map(x=>({url:x.url,caption:txtOr(x.caption,''),credit:txtOr(x.credit,''),...(txtOr(x.grp,'')?{grp:x.grp}:{}),...(x.cmp?{cmp:1}:{})}))}
+/* grp: sounds of one group are too similar to be told apart in a question; cmp: only there to compare with */
+const sndLike=(a,b)=>a.url===b.url||!!a.grp&&a.grp===b.grp;
+/* blind: nothing that gives the answer away */
+const sndBtn=(x,blind)=>`<div class="snd"><button data-snd="${esc(x.url)}" aria-pressed="false"><i aria-hidden="true">▶</i> ${!blind&&x.caption?esc(x.caption):'Ton abspielen'}</button></div>`;
+const sndBy=l=>{l=[...new Set(l.map(x=>x.credit).filter(Boolean))];return l.length?`<details class="sndc"><summary>Quelle</summary>${l.map(x=>`<small>${esc(x)}</small>`).join('')}</details>`:''};
+const sndHtml=n=>n.sounds?`<div class="sec" id="nsnd"><b>So klingt es</b>${n.sounds.map(x=>sndBtn(x)).join('')}${sndBy(n.sounds)}</div>`:'';
 const sndAbs=u=>/^https:/i.test(u)?u:new URL((webVersion()?'datasets/':GH_BASE)+u,location.href).href,sndBlob=new Map();
 /* the file as a local address; null when it is neither saved nor reachable */
 async function sndGet(u,save){
@@ -3543,7 +3545,7 @@ async function sndGet(u,save){
 let sndEl=null,sndNow='';
 function sndMark(){document.querySelectorAll('[data-snd]').forEach(b=>{const on=!!sndNow&&b.dataset.snd===sndNow;if((b.getAttribute('aria-pressed')==='true')!==on){b.setAttribute('aria-pressed',on);b.querySelector('i').textContent=on?'■':'▶'}})}
 function sndStop(){if(sndEl)sndEl.pause();sndNow='';sndMark()}
-async function sndPlay(b){
+async function sndPlay(b,auto){
   const u=b.dataset.snd;if(sndNow===u)return sndStop();
   sndStop();sndNow=u;sndMark();
   if(!sndEl){sndEl=new Audio();sndEl.onended=()=>sndStop()}
@@ -3551,7 +3553,7 @@ async function sndPlay(b){
     /* a file that is ready starts within the tap itself: phones allow sound only then */
     sndEl.src=sndBlob.get(u)||await sndGet(u).catch(e=>{if(u.startsWith('https:'))return u;throw e});
     if(sndNow===u)await sndEl.play();
-  }catch(e){if(sndNow===u){sndStop();toast(navigator.onLine===false?'Du bist offline, und dieser Ton ist noch nicht gespeichert.':'Der Ton konnte nicht abgespielt werden.')}}
+  }catch(e){if(sndNow===u){sndStop();if(!auto)toast(navigator.onLine===false?'Du bist offline, und dieser Ton ist noch nicht gespeichert.':'Der Ton konnte nicht abgespielt werden.')}}
 }
 /* sounds on the page are fetched as soon as they appear; leaving the page ends the sound */
 new MutationObserver(()=>{
@@ -3562,9 +3564,34 @@ new MutationObserver(()=>{
 let sndBusy=false;
 async function sndKeep(){
   if(sndBusy||!webVersion()||navigator.onLine===false||(navigator.connection&&navigator.connection.saveData))return;sndBusy=true;
-  try{const l=new Set(Object.keys(lib).flatMap(t=>lib[t].data.nodes.flatMap(n=>(n.sounds||[]).map(x=>x.url))).filter(u=>u.startsWith('sounds/')));for(const u of l)await sndGet(u,true)}catch(e){}
+  try{
+    const l=new Set([...Object.keys(lib).flatMap(t=>lib[t].data.nodes.flatMap(n=>(n.sounds||[]).map(x=>x.url))),...allCases().flatMap(c=>(c.ex||[]).map(x=>x[2]))].filter(u=>isStr(u)&&u.startsWith('sounds/')&&SND_RX.test(u)));
+    for(const u of l)await sndGet(u,true).catch(()=>{});
+    /* recordings nothing refers to any more go */
+    const c=await dstore(),own=new Set([...l].map(sndAbs));if(c)for(const r of await c.keys())if(/\/datasets\/sounds\//.test(r.url)&&!own.has(r.url))await c.delete(r);
+  }catch(e){}
   sndBusy=false;
 }
+/* ---------- By ear: a round of recordings from all datasets on the device; the answer says what is heard and where it belongs ---------- */
+function earAll(){
+  const m=new Map();
+  Object.keys(lib).filter(t=>!isBackup(t)).forEach(t=>dsOwn(t).nodes.forEach(n=>(n.sounds||[]).forEach((s,i)=>{
+    if(s.cmp||!s.caption)return;const o=m.get(s.url),x={t,id:n.id,name:n.name,fn:n.function,s,w:(n.refs?0:10)+i};if(!o||x.w<o.w)m.set(s.url,x)})));
+  return [...m.values()];
+}
+const earOk=()=>earAll().length>=6;
+function newEar(){
+  const l=earAll(),qs=[];
+  for(const x of shuffle([...l])){
+    if(qs.length>=10)break;const w=[];
+    for(const y of shuffle([...l])){if(w.length>=3)break;if(![x,...w].some(z=>sndLike(z.s,y.s)||z.s.caption===y.s.caption))w.push(y)}
+    if(w.length===3)qs.push({x,q:'Was hörst du?'+sndBtn(x.s,true),opts:shuffle([x,...w]).map(y=>[y.s.url,y.s.caption]),ok:x.s.url});
+  }
+  qs.forEach(c=>{if(c.ok.startsWith('sounds/'))sndGet(c.ok).catch(()=>{})});
+  return l.length>=6&&qs.length>=3?{g:'ear',qs,i:0,picked:-1,right:0}:null;
+}
+/* the next recording starts by itself, still inside the tap */
+const earPlay=()=>{const b=pg_&&pg_.g==='ear'&&pg_.picked<0&&$('#rnd')&&$('#rnd').querySelector('[data-snd]');if(b&&sndNow!==b.dataset.snd)sndPlay(b,true)};
 /* ---------- Patterns and examples ----------
    The app knows four kinds of knowledge and no subject:
    1 thing (node with parent)   2 connection (edge)
@@ -3584,6 +3611,8 @@ function patRead(p){
 /* until a saved dataset is updated, the catalog lends it the words */
 const patOf=t=>{const d=dsOwn(t),e=catItems.find(x=>x.title===t);return d&&d.meta.pattern||patRead(e&&e.pattern)};
 const patSets=()=>Object.keys(lib).filter(t=>!isBackup(t)&&patOf(t));
+/* "Diseases: heart" -> "Heart", where the page already says that it is about diseases */
+const cutPat=(p,s)=>p&&s.startsWith(p.name+': ')?s.charAt(p.name.length+2).toUpperCase()+s.slice(p.name.length+3):s;
 /* the parts of a pattern text ("Typical: ...") become paragraphs of their own */
 function fnHtml(n){
   const p=n.refs&&patOf(curTitle),l=p?p.parts.map(esc):[];if(!l.length)return esc(n.function);
@@ -3609,8 +3638,8 @@ function patBox(){
   const box=(p,h)=>`<div class="sec patbox"><b>Nachschlagen: ${esc(p.name)}`+h+'</div>';
   return patSets().map(t=>{
     const p=patOf(t),N_=new Map(dsOwn(t).nodes.map(n=>[n.id,n])),l=[...N_.values()].filter(n=>n.refs),
-      g=[...new Set(l.map(n=>N_.get(n.parent)).filter(x=>x&&!x.refs))],pre=p.name+': ',short=s=>s.startsWith(pre)?s.charAt(pre.length).toUpperCase()+s.slice(pre.length+1):s;
-    return box(p,` (${l.length})</b><div class="chips">${(g.length>1?g:l).map(n=>pRef([t,n.id,short(n.name)])).join('')}</div>`);
+      g=[...new Set(l.map(n=>N_.get(n.parent)).filter(x=>x&&!x.refs))];
+    return box(p,` (${l.length})</b><div class="chips">${(g.length>1?g:l).map(n=>pRef([t,n.id,cutPat(p,n.name)])).join('')}</div>`);
   }).join('')+catItems.filter(e=>!lib[e.title]&&patRead(e.pattern)).map(e=>{
     const p=patRead(e.pattern);
     return box(p,`</b><p class="hint" style="margin:0">${+e.structures||0} Einträge${p.about?': '+esc(p.about):''}</p><div class="row"><button class="p" data-act="patget" data-t="${esc(e.title)}">⬇ Holen: ${esc(p.name)}</button> <span class="hint">${sizeOf([e])}</span></div><div id="patMsg" aria-live="polite"></div>`);
@@ -3684,10 +3713,10 @@ function showCases(){
   selE=null;ed=null;upLearn();
   const L=allCases(),aw=areaW(),notes=[...new Set(L.map(c=>c.w.note).filter(Boolean))],g=[['Zu wiederholen',caseDue],['Neu',c=>!caseProg[c.id]],['Erledigt',c=>caseProg[c.id]&&!caseDue(c)]],full=L.filter(c=>caseProg[c.id]&&caseProg[c.id].r===caseProg[c.id].of).length;
   const sys=[...new Set(L.flatMap(c=>c.systems))].sort((a,b)=>dsShort(a).localeCompare(dsShort(b)));if(!sys.includes(caseSysF))caseSysF='';const pick=caseSysF?L.filter(c=>c.systems.includes(caseSysF)):L,nx=nextCase();
-  $('#detail').innerHTML='<h2>'+esc(aw.icon+' '+aw.title)+'</h2>'+patBox()+'<h3>Einen Fall lösen</h3><p class="hint">Kurze Geschichten. Schau genauer hin, äußere einen Verdacht, finde heraus, was passiert ist, und bringe die Ereignisse in die richtige Reihenfolge.</p>'+
-    (L.length?`<div class="bar"><i style="width:${Math.round(full/L.length*100)}%"></i></div><p class="hint">${full} von ${L.length} ohne Fehler gelöst</p>${nx?`<div class="row"><button class="p" data-case="${esc(nx.id)}">Nächster Fall: ${esc(nx.title)}</button></div>`:''}<select id="csys" aria-label="Thema"><option value="">Alle Themen</option>${sys.map(t=>`<option value="${esc(t)}"${t===caseSysF?' selected':''}>${esc(dsShort(t))}</option>`).join('')}</select>`+g.map(([t,f])=>{const l=pick.filter(f).sort((a,b)=>(a.level|0)-(b.level|0));const one=c=>{const p=caseProg[c.id];return `<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>${esc(c.title)}${p&&c.dx?` <span class="hint">(${esc(c.dx[0])})</span>`:''}</b><small>${['Leicht','Mittel','Schwer'][Math.max(0,Math.min(2,(c.level|0)-1))]}${p?` · zuletzt ${p.r} von ${p.of}${p.r===p.of?' ✓':''}`:''} · ${esc(caseSys(c))}</small></button></div>`},n=l.length>10?8:l.length;
+  $('#detail').innerHTML='<h2>'+esc(aw.icon+' '+aw.title)+'</h2><p class="hint">Kurze Geschichten. Schau genauer hin, äußere einen Verdacht, finde heraus, was passiert ist, und bringe die Ereignisse in die richtige Reihenfolge.</p>'+
+    (L.length?`<div class="bar"><i style="width:${Math.round(full/L.length*100)}%"></i></div><p class="hint">${full} von ${L.length} ohne Fehler gelöst</p>${nx?`<div class="row"><button class="p" data-case="${esc(nx.id)}" style="flex:1;min-height:52px">Nächster Fall: ${esc(nx.title)}</button></div>`:''}${patBox()}<h3>Alle Fälle</h3><select id="csys" aria-label="Thema"><option value="">Alle Themen</option>${sys.map(t=>`<option value="${esc(t)}"${t===caseSysF?' selected':''}>${esc(dsShort(t))}</option>`).join('')}</select>`+g.map(([t,f])=>{const l=pick.filter(f).sort((a,b)=>(a.level|0)-(b.level|0));const one=c=>{const p=caseProg[c.id];return `<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>${esc(c.title)}${p&&c.dx?` <span class="hint">(${esc(c.dx[0])})</span>`:''}</b><small>${['Leicht','Mittel','Schwer'][Math.max(0,Math.min(2,(c.level|0)-1))]}${p?` · zuletzt ${p.r} von ${p.of}${p.r===p.of?' ✓':''}`:''} · ${esc(caseSys(c))}</small></button></div>`},n=l.length>10?8:l.length;
       return l.length?`<div class="sec"><b>${t} (${l.length})</b>${l.slice(0,n).map(one).join('')}${l.length>n?`<details class="dsec crest"><summary>Alle weiteren (${l.length-n})</summary>${l.slice(n).map(one).join('')}</details>`:''}</div>`:''}).join('')+notes.map(x=>`<p class="hint">${esc(x)}</p>`).join('')
-    :'<div class="row"><button class="p" data-act="caseget">⬇ Fälle holen</button></div><div id="caseMsg" aria-live="polite"></div>');
+    :'<div class="row"><button class="p" data-act="caseget">⬇ Fälle holen</button></div><div id="caseMsg" aria-live="polite"></div>'+patBox());
   goTab('l');$('#pDetail').scrollTop=0;pushView({k:'c'});
 }
 function showCase(id,again){
@@ -3760,7 +3789,7 @@ async function caseGet(b){
 function drawPractice(){
   const sc=cardScopeNow(),o=scopeOptions(!!(selId&&N[selId])),P_=pg_;
   if(pg_.g==='menu')$('#crumbs').textContent='Lernen';else upLearn();
-  const inTest=P_.g==='test',rnd={pair:'🔀 Unterscheiden',root:'🏛 Wortstämme'}[P_.g];
+  const inTest=P_.g==='test',rnd={pair:'🔀 Unterscheiden',root:'🏛 Wortstämme',ear:'👂 Nach Gehör'}[P_.g];
   const head=inTest?'<h2>📝 Test</h2>':rnd?`<h2>${rnd}</h2>`:(P_.g==='menu'?'<h2>Lernen</h2>':'<h2>🎮 Üben</h2>')+scopeBarHtml(P_.g==='menu'?'m':'')+'<div class="qh cfgx"><span class="hint">Umfang</span>'+scopeSel('pscope','Umfang beim Üben',sc,o)+'</div>';
   let h=head;
   if(P_.g==='menu'){
@@ -3770,7 +3799,7 @@ function drawPractice(){
       `<div class="row"><button class="p" data-pg="learn" style="flex:1;min-height:56px;font-weight:600">🎓 ${on?'Runde fortsetzen ('+ls.queue.length+' left)':'Lernrunde starten'}</button></div><p class="hint">${di&&di.due?di.due+' Karten sind heute in diesem Datensatz dran.':'Karten und Fragen, passend zu deinem Zeitplan.'}</p>`+
       group('Karten und Fragen',way('data-m="cards"','🃏','Karteikarten','Überlegen, umdrehen, selbst bewerten'),way('data-m="quiz"','🎲','Quiz','Fragen ohne Ende mit vier Antworten'),way('data-m="cases"',esc(aw.icon),esc(aw.title),esc(aw.lead)),way('data-m="hear"','🎧','Vorlesen','Zuhören, Hände frei'))+
       '<div class="sec"><b>Teste dich</b><p class="hint" style="margin:0">Wie eine Prüfung: erst alle Fragen, dann das Ergebnis mit deinen schwachen Themen.</p><div class="row r3">'+[10,20,40].map(n=>`<button data-pg="start-test" data-n="${n}">${n} Fragen</button>`).join('')+'</div>'+(ts.length?'<p class="hint">Deine letzten Ergebnisse: '+ts.map(x=>Math.round(x.r/x.n*100)+'%').join(' · ')+'</p>':'')+'</div>'+
-      group('Spiele und Fachwörter',way('data-pg="start-match"','🔗','Paare finden','Name und Beschreibung'),way('data-pg="start-path"','🧭','Weg ordnen','In welcher Reihenfolge fließt das Blut oder das Signal?'),way('data-pg="start-speed"','⏱','Schnellrunde','So viele du schaffst in '+Math.round(SPEED_MS/1000)+' Sekunden'+(sp?' · dein Rekord: '+sp:'')),way('data-m="conf"','🔀','Verwechslungen','Was du verwechselt hast, nebeneinander'),way('data-m="roots"','🏛','Wortstämme','Griechische und lateinische Namen verstehen'))+
+      group('Spiele und Fachwörter',way('data-pg="start-match"','🔗','Paare finden','Name und Beschreibung'),way('data-pg="start-path"','🧭','Weg ordnen','In welcher Reihenfolge fließt das Blut oder das Signal?'),way('data-pg="start-speed"','⏱','Schnellrunde','So viele du schaffst in '+Math.round(SPEED_MS/1000)+' Sekunden'+(sp?' · dein Rekord: '+sp:'')),way('data-m="conf"','🔀','Verwechslungen','Was du verwechselt hast, nebeneinander'),way('data-m="roots"','🏛','Wortstämme','Griechische und lateinische Namen verstehen'),...(earOk()?[way('data-pg0="ear"','👂','Nach Gehör','Geräusche erkennen: Herz, Lunge und mehr')]:[]))+
       group('Plan und Fortschritt',way('data-m="prog"','📈','Fortschritt','Was du kannst, was noch fehlt'),way('data-m="study"','★','Meine Studienliste','Nur lernen, was du auswählst'),way('data-m="plan"','📅','Lernplan bis zu einem Datum','Für eine Prüfung: wie viel am Tag'),way('data-m="srs"','⚙','Lerneinstellungen','Neue Karten am Tag, Tagesziel'))+
       '<p class="hint">Quiz und Spiele zählen für dein Tagesziel, ändern aber nicht den Zeitplan deiner Karten.</p>';
   }else if(inTest){h+=testHtml(P_);
@@ -3818,7 +3847,7 @@ document.addEventListener('click',e=>{
     if(a==='te'){const o=T.qs.filter(x=>x.picked<0).length;if(!o)return endTest();ask(o+' Frage'+(o>1?'n sind':' ist')+' noch offen. Trotzdem beenden?','Fertig').then(y=>{if(y&&pg_===T&&!T.over)endTest()});return}
     return;
   }
-  if(pg_.g==='pair'||pg_.g==='root'){if(a==='r')roundPick(+b.dataset.i);if(a==='rn'&&pg_.picked>=0){pg_.i++;pg_.picked=-1;drawPractice();$('#pDetail').scrollTop=0}return}
+  if(pg_.g==='pair'||pg_.g==='root'||pg_.g==='ear'){if(a==='r')roundPick(+b.dataset.i);if(a==='rn'&&pg_.picked>=0){pg_.i++;pg_.picked=-1;drawPractice();$('#pDetail').scrollTop=0;earPlay()}return}
   if(a==='s'&&pg_.g==='speed'){
     const P_=pg_,c=P_.cur;if(P_.over||c.picked>=0)return;
     c.picked=+b.dataset.i;const ok=c.picked===c.ok;ok?P_.right++:P_.wrong++;histBump(1);drawPractice();
@@ -4021,19 +4050,20 @@ function newRoot(){
 function rootGrade(k,ok){const v=rootProg[k];if(ok&&v&&v.due>Date.now())return;const b=ok?Math.min(5,(v?v.b:0)+1):0;rootProg[k]={b,due:ok?dayStart()+DAY*[1,3,10,30,90][b-1]:Date.now()};kvSet('roots',rootProg)}
 /* ---------- a round of questions with an answer after each one (mix-ups and word roots) ---------- */
 function roundHtml(P_){
-  const pair=P_.g==='pair',c=P_.qs[P_.i],again=`<button class="p" data-pg0="${P_.g}"${P_.a?` data-a="${esc(P_.a)}" data-b="${esc(P_.b)}"`:''}>${pair&&P_.a?'Nochmal':'Nächste Runde'}</button>`,home=pair?'<button data-act="conf">Alle Verwechslungen</button>':'<button data-act="roots">Alle Wortstämme</button>';
+  const pair=P_.g==='pair',ear=P_.g==='ear',c=P_.qs[P_.i],again=`<button class="p" data-pg0="${P_.g}"${P_.a?` data-a="${esc(P_.a)}" data-b="${esc(P_.b)}"`:''}>${pair&&P_.a?'Nochmal':'Nächste Runde'}</button>`,home=ear?'':pair?'<button data-act="conf">Alle Verwechslungen</button>':'<button data-act="roots">Alle Wortstämme</button>';
   if(!c){
-    const miss=[...new Map(P_.qs.filter(x=>x.wrong).map(x=>[pair?x.t+confKey(x.a,x.b):x.k,x])).values()];
-    return `<div class="fdb ${P_.right===P_.qs.length?'ok':'no'}"><b>${P_.right} von ${P_.qs.length} richtig</b></div>`+(miss.length?`<div class="sec"><b>Noch einmal ansehen</b>${miss.map(x=>pair?`<div class="cr"><button class="cgo" data-cmp="${esc(x.a)}" data-cmpb="${esc(x.b)}" data-xt="${esc(x.t)}"><b>${esc(x.opts[0][1])} ⇄ ${esc(x.opts[1][1])}</b><small>Vergleichen</small></button></div>`:`<div class="cr"><button class="cgo" data-root="${esc(x.k)}"><b>${esc(rootMap().get(x.k)?.w||x.k)}</b><small>${esc(x.opts.find(o=>o[0]===x.ok)[1])}</small></button></div>`).join('')}</div>`:'')+`<div class="row">${again}${home}</div>`;
+    const miss=[...new Map(P_.qs.filter(x=>x.wrong).map(x=>[ear?x.ok:pair?x.t+confKey(x.a,x.b):x.k,x])).values()];
+    return `<div class="fdb ${P_.right*2>=P_.qs.length?'ok':'no'}"><b>${P_.right} von ${P_.qs.length} richtig</b></div>`+(miss.length?`<div class="sec"><b>Noch einmal ansehen</b>${miss.map(x=>ear?`<div class="sec">${sndBtn(x.x.s)}${earWhat(x.x)}</div>`:pair?`<div class="cr"><button class="cgo" data-cmp="${esc(x.a)}" data-cmpb="${esc(x.b)}" data-xt="${esc(x.t)}"><b>${esc(x.opts[0][1])} ⇄ ${esc(x.opts[1][1])}</b><small>Vergleichen</small></button></div>`:`<div class="cr"><button class="cgo" data-root="${esc(x.k)}"><b>${esc(rootMap().get(x.k)?.w||x.k)}</b><small>${esc(x.opts.find(o=>o[0]===x.ok)[1])}</small></button></div>`).join('')}</div>`:'')+`<div class="row">${again}${home}</div>`;
   }
-  const an=P_.picked>=0,ok=an&&c.opts[P_.picked][0]===c.ok,nmO=i=>c.opts.find(o=>o[0]===i)[1],r=!pair&&an?rootMap().get(c.k):null;
+  const an=P_.picked>=0,ok=an&&c.opts[P_.picked][0]===c.ok,nmO=i=>c.opts.find(o=>o[0]===i)[1],r=!pair&&!ear&&an?rootMap().get(c.k):null;
   return `<div class="lp"><i style="width:${Math.round((P_.i+(an?1:0))/P_.qs.length*100)}%"></i></div><p class="hint" style="margin:0">${P_.i+1} von ${P_.qs.length}${pair&&manyDs()?' · '+esc(dsShort(c.t)):''}</p><div class="fc" id="rnd"><p style="margin-top:0">${c.q}</p>${c.opts.map((o,i)=>`<button class="qo${an?(o[0]===c.ok?' ok':i===P_.picked?' no':''):''}" data-pg="r" data-i="${i}"${an?' disabled':''}>${esc(o[1])}</button>`).join('')}`+
-    (an?`<div class="fdb ${ok?'ok':'no'}"><b>${ok?'✓ Richtig':'✗ Richtig ist: '+esc(nmO(c.ok))}</b>${r?`<br><span class="hint">${esc(r.w)}: ${esc(r.lang)} ‘${esc(rootMeans(r))}’, in ${r.terms.length} Begriffen</span>`:''}</div><div class="rt">${pair?`<button data-cmp="${esc(c.a)}" data-cmpb="${esc(c.b)}" data-xt="${esc(c.t)}">⚖ Vergleichen</button>`:`<button data-root="${esc(c.k)}">🏛 Alle Begriffe</button>`}<button class="p" data-pg="rn">Weiter ➔</button></div>`:'')+`</div><div class="row">${home}</div>`;
+    (an?`<div class="fdb ${ok?'ok':'no'}"><b>${ok?'✓ Richtig':'✗ Richtig ist: '+esc(nmO(c.ok))}</b>${r?`<br><span class="hint">${esc(r.w)}: ${esc(r.lang)} ‘${esc(rootMeans(r))}’, in ${r.terms.length} Begriffen</span>`:''}${ear?earWhat(c.x):''}</div><div class="rt">${ear?'':pair?`<button data-cmp="${esc(c.a)}" data-cmpb="${esc(c.b)}" data-xt="${esc(c.t)}">⚖ Vergleichen</button>`:`<button data-root="${esc(c.k)}">🏛 Alle Begriffe</button>`}<button class="p" data-pg="rn">Weiter ➔</button></div>`:'')+`</div><div class="row">${home}</div>`;
 }
+const earWhat=x=>`<div class="earw"><span class="lk" data-xgo="${esc(x.id)}" data-xt="${esc(x.t)}" tabindex="0" role="link">${esc(x.name)}</span><br><span class="hint">${esc(clip((x.fn||'').split(/(?<=\.) /)[0],180))}</span></div>`;
 function roundPick(i){
   const P_=pg_,c=P_.qs[P_.i];if(!c||P_.picked>=0||!c.opts[i])return;
   P_.picked=i;const ok=c.opts[i][0]===c.ok;ok?P_.right++:c.wrong=true;histBump(1);
-  P_.g==='pair'?pairDone(c,ok):rootGrade(c.k,ok);drawPractice();
+  P_.g==='pair'?pairDone(c,ok):P_.g==='root'&&rootGrade(c.k,ok);drawPractice();
 }
 /* ---------- Listen: the app reads names and descriptions aloud, for walks and housework ---------- */
 const HP_DEF={dir:'nf',gap:3,rate:.9,mix:true};
@@ -4287,7 +4317,7 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-cmp]')){const d=x.dataset;if(d.xt&&!switchTo(d.xt))return;return showCmp(d.cmp,d.cmpb||'')}
   if(x=t.closest('[data-root]'))return showRoots(x.dataset.root);
   if(x=t.closest('[data-hear]'))return hearAct(x.dataset.hear);
-  if(x=t.closest('[data-pg0]')){const d=x.dataset;return showPractice(d.pg0,d.a?{a:d.a,b:d.b}:undefined)}
+  if(x=t.closest('[data-pg0]')){const d=x.dataset;showPractice(d.pg0,d.a?{a:d.a,b:d.b}:undefined);return earPlay()}
   if(x=t.closest('[data-case]')){const c=x.dataset.case;showCase(c,!!(cr&&cr.id===c&&cr.over));return}
   if(x=t.closest('[data-cex]')){caseExam(+x.dataset.cex);return}
   if(x=t.closest('[data-csus]')){caseSus(+x.dataset.csus);return}
