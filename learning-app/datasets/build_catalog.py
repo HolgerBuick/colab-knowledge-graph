@@ -34,6 +34,12 @@ def main():
     if cp.exists() and 'cases' in out: out['cases']['de'] = {'file': 'de/cases.json', 'count': len(json.loads(cp.read_text(encoding='utf-8'))['cases']), 'sha1': hashlib.sha1(cp.read_bytes()).hexdigest()[:12]}
     for c, f in ((out.get('cases'), 'cases/cases.json'), (out.get('cases', {}).get('de'), 'de/cases.json')):   # Titel und Zeichen der Kachel, bevor die Faelle geladen sind
         if c: c['words'] = json.loads((HERE / f).read_text(encoding='utf-8'))['words']
+    for lang, f in (('en', 'pictures/en.json'), ('de', 'pictures/de.json')):   # Bildersammlung der App (build_pictures.py)
+        p = HERE / f
+        if p.exists():
+            x = {'file': f, 'count': sum(len(l) for o in json.loads(p.read_text(encoding='utf-8'))['pics'].values() for l in o.values()), 'sha1': hashlib.sha1(p.read_bytes()).hexdigest()[:12]}
+            if lang == 'en': out['pictures'] = x
+            elif 'pictures' in out: out['pictures']['de'] = x
     (HERE / 'index.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'ok: {len(entries)} Datensatz/Datensaetze -> index.json')
 if __name__ == '__main__': main()

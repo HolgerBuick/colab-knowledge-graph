@@ -52,9 +52,10 @@ Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Rep
 ## 6. Befehle
 
 ```
-for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 53 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
+for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 54 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
 python3 learning-app/datasets/build_dataset.py
 python3 learning-app/datasets/build_cases.py
+python3 learning-app/datasets/build_pictures.py   # Bildersammlung der App (datasets/pictures/*.txt), dann build_catalog.py
 python3 learning-app/datasets/build_catalog.py
 python3 learning-app/build_de.py        # deutsche Seite de.html, nach jeder Änderung an index.html oder i18n/de.txt
 python3 learning-app/stamp_sw.py        # danach; nach JEDER Änderung an index.html/Manifest/Symbolen

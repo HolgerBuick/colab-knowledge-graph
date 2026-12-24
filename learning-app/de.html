@@ -242,6 +242,8 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
   <div class="row"><button class="p" id="ist_dir">📁 Ordner / SD-Karte wählen</button><button id="ist_perm" hidden>🔓 Zugriff erlauben</button><button id="ist_db">Browser-Speicher verwenden</button></div>
   <p class="hint" id="ist_auto"></p>
   <p class="hint" id="ist_help"></p>
+  <div class="box"><label class="chk" style="display:flex;gap:10px;align-items:center;margin:0"><input type="checkbox" id="apOn" style="width:22px;height:22px;flex:none;margin:0"> <b style="font-size:calc(15px*var(--fz,1));color:var(--tx)">Bilder von der App zeigen</b></label>
+    <p class="hint" style="margin:8px 0 0">Eine kleine Sammlung freier Bilder. Sie springen ein, solange eine Struktur kein Bild von dir hat. Deine eigenen Bilder stehen immer zuerst und werden nie verändert.</p></div>
   <div class="box"><b>Unbenutzte Bilder</b>
     <p class="hint">Jedes Bild wird einmal unter seiner Internetadresse gespeichert. Löschst du einen Datensatz, bleiben seine Bilder da und sind bei einem neuen Import wieder verfügbar. Hier entfernst du die Bilder, die kein Datensatz deiner Bibliothek verwendet.</p>
     <button id="ist_clean">🧹 Unbenutzte Bilder entfernen</button></div>
@@ -454,6 +456,7 @@ async function initStore(){
   }
   lib={};
   for(const k of Object.keys(all))if(k.startsWith('g:')&&all[k]&&all[k].data&&Array.isArray(all[k].data.nodes))lib[k.slice(2)]=all[k];
+  if(all.appics&&all.appics.pics&&typeof all.appics.pics==='object'){apDoc=all.appics.pics;apSha=all.appics.sha||''}
   if(all.cases&&Array.isArray(all.cases.list)){caseList=all.cases.list;caseSha=all.cases.sha||'';caseW=all.cases.words||null}
   for(const [k,v] of Object.entries(all.caseProg||{})){const x=caseClean(v);if(x)caseProg[k]=x}
   for(const [k,v] of Object.entries(all.roots||{})){const x=rootClean(v);if(x)rootProg[k]=x}
@@ -568,14 +571,44 @@ const plink=id=>N[id]?link(id,N[id].name):`<span class="hint">${esc(id)} · nich
 const elink=(id,t)=>`<span class="lk" data-edge="${esc(id)}" tabindex="0" role="link">${esc(t)}</span>`;
 
 function gallery(o){
-  const im=o.images||[];if(!im.length)return `<div class="sec"><b>Bilder</b><span class="hint">Noch kein Bild.</span> <button data-act="sug" style="margin-left:6px">🖼 Bilder vorschlagen</button></div>`;
+  const im=o.images||[];if(!im.length&&apPics(o).length)return '';if(!im.length)return `<div class="sec"><b>Bilder</b><span class="hint">Noch kein Bild.</span> <button data-act="sug" style="margin-left:6px">🖼 Bilder vorschlagen</button></div>`;
   return `<div class="sec"><b>Bilder</b><div class="gal">`+im.map((i,k)=>`<figure class="fg"><button class="xd" data-delimg="${k}" aria-label="Bild entfernen" title="Bild entfernen">✕</button><img data-u="${esc(i.url)}" alt="${esc(i.caption||o.name)}" referrerpolicy="no-referrer" data-img="1"><div class="ib">Bild konnte nicht geladen werden<br><a class="lk" href="${esc(i.url)}" target="_blank" rel="noopener">Link öffnen ↗</a></div><figcaption>${esc(i.caption)}${i.credit?` <span class="hint">· ${esc(i.credit)}</span>`:''}</figcaption></figure>`).join('')+`</div></div>`;
 }
+/* ---------- Which picture counts ----------
+   Four sources, in this order: 1 own pictures (the only ones saved in an entry)  2 study group  3 the collection of the app
+   (datasets/pictures/, looked through one by one, never mixed into a dataset)  4 other users.
+   2 and 4 are offers: they count only after being taken over. 3 stands in while an entry has no own picture.
+   All pages, cards, questions and the offline store ask picsOf() (what is shown) and quizPic() (what may be asked). */
+let apSrc=null,apDoc=null,apSha='',apOn=true,apC=null;try{apOn=localStorage.getItem('wg_appics')!=='0'}catch(e){}
+const apRead=l=>(Array.isArray(l)?l:[]).filter(i=>i&&picOk(i.url)).map(i=>({url:i.url,caption:txtOr(i.caption,''),credit:txtOr(i.credit,''),app:1,...(i.many?{many:1}:{})}));
+/* the collection for an entry of the open dataset, also under its name in another one; without own and hidden pictures */
+function apPics(o){
+  if(!apOn||!apDoc||!o||o.from!==undefined)return [];
+  const k=Object.keys(lib).length;if(!apC||apC.d!==data||apC.p!==apDoc||apC.k!==k)apC={d:data,p:apDoc,k,m:new Map()};
+  let l=apC.m.get(o.id);
+  if(!l){const seen=new Set();l=[[curTitle,o.id],...(Object.keys(apDoc).some(t=>t!==curTitle&&lib[t])?alsoIn(o).map(x=>[x.t,x.n.id]):[])].flatMap(([t,i])=>Object.hasOwn(apDoc,t)&&Object.hasOwn(apDoc[t],'n:'+i)?apRead(apDoc[t]['n:'+i]):[]).filter(i=>!seen.has(i.url)&&seen.add(i.url));apC.m.set(o.id,l)}
+  if(!l.length)return l;
+  const own=new Set((o.images||[]).map(i=>i.url));return l.filter(i=>!own.has(i.url)&&!shHid.includes(i.url));
+}
+const picsOf=o=>o.images&&o.images.length?o.images:apPics(o);
+/* many: labelled, or several structures in one picture: good to look at, but no question */
+const quizPic=o=>picsOf(o).find(i=>!i.many)||null;
+async function loadPics(){
+  if(!apSrc||apSrc.sha1===apSha)return false;
+  const j=JSON.parse(await fetchDataset(apSrc));if(!j||j.type!=='wg-pics'||!j.pics||typeof j.pics!=='object')throw new Error('unerwartetes Format');
+  apDoc=j.pics;apSha=apSrc.sha1||'';await kvSet('appics',{sha:apSha,pics:apDoc});apSeen();return true;
+}
+function apSeen(){if(curView&&curView.k==='n'&&!ed&&N[selId]&&$('#shp')){const y=$('#pDetail').scrollTop;showNode(selId);$('#pDetail').scrollTop=y}prefetchImages()}
+function apSet(on){apOn=on;try{localStorage.setItem('wg_appics',on?'1':'0')}catch(e){}apSeen();renderTree()}
+const apHtml=n=>{
+  const l=apPics(n);if(!l.length)return '';
+  return `<div class="sec" id="apics"><b>Von der App</b><div class="gal">${l.map(i=>`<figure class="fg"><img data-u="${esc(i.url)}" alt="${esc(i.caption||n.name)}" loading="lazy" referrerpolicy="no-referrer" data-img="1"><div class="ib">Bild konnte nicht geladen werden</div><figcaption>${esc(i.caption)}${i.credit?` <span class="hint">· ${esc(i.credit)}</span>`:''}<div class="row" style="margin:8px 0 0"><button data-shp="${esc(i.url)}">＋ Übernehmen</button><button data-grx="${esc(i.url)}">Passt nicht</button></div></figcaption></figure>`).join('')}</div>${n.images&&n.images.length?'':'<button data-act="sug">🖼 Eigenes Bild suchen</button>'}</div>`;
+};
 const descMemo=new Map();
 const descN=id=>{let v=descMemo.get(id);if(v===undefined){v=0;(kids[id]||[]).forEach(k=>{v+=1+descN(k)});descMemo.set(id,v)}return v};
 let rowSet=new Set(),treeVis=null,treeQ='';const treeF=new Set();
 /* filter buttons above the outline: [key, label, test, the opposite one]; several together narrow it down */
-const FILTERS=[['img','🖼 Mit Bild',n=>(n.images||[]).length>0,'noimg'],['snd','🔊 Mit Ton',n=>!!n.sounds],['note','✎ Mit Notiz',n=>!!n.note],['noimg','Ohne Bild',n=>!(n.images||[]).length,'img'],['nofn','Ohne Beschreibung',n=>!n.function],['noety','Ohne Wortherkunft',n=>!n.etymology]];
+const FILTERS=[['img','🖼 Mit Bild',n=>picsOf(n).length>0,'noimg'],['snd','🔊 Mit Ton',n=>!!n.sounds],['note','✎ Mit Notiz',n=>!!n.note],['noimg','Ohne Bild',n=>!picsOf(n).length,'img'],['nofn','Ohne Beschreibung',n=>!n.function],['noety','Ohne Wortherkunft',n=>!n.etymology]];
 /* only filters that find something are offered; one that is switched on stays, so that it can be switched off */
 function drawFilters(){
   $('#tfs').innerHTML=FILTERS.map(([k,l,f])=>{const c=data.nodes.filter(f).length,on=treeF.has(k);return c||on?`<button data-tf="${k}" aria-pressed="${on}">${l} <small>${c}</small></button>`:''}).join('');
@@ -636,7 +669,7 @@ function showNode(id){
   const ks=kids[id]||[],cons=data.edges.filter(e=>e.from===id||e.to===id);
   const sub=ks.length?`<details class="dsec" open><summary>Besteht aus (${ks.length})</summary><div class="chips">${ks.map(k=>link(k,N[k].name)).join('')}</div><div class="row sm"><button data-act="sum">📄 Zusammenfassung</button><button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'★ Alle auf der Studienliste · entfernen':'☆ Alle auf die Studienliste ('+branchIds(id).length+')'}</button></div></details>`:'';
   /* the connections as a small map; the list with the names of all of them is folded below it */
-  const drawn=cons.some(e=>N[e.from]&&N[e.to]&&e.from!==e.to),inside=drawn||branchIds(id).some(i=>i!==id&&data.edges.some(e=>e.from===i||e.to===i)),pics=normImgs(n.images).length>0;
+  const drawn=cons.some(e=>N[e.from]&&N[e.to]&&e.from!==e.to),inside=drawn||branchIds(id).some(i=>i!==id&&data.edges.some(e=>e.from===i||e.to===i)),pics=picsOf(n).length>0;
   const tools=`<div class="row sm">${inside?`<button data-map="${esc(id)}">🗺 ${drawn?'Größere Karte':'Karte der Teile'}</button>`:''}<button data-cmp="${esc(id)}">⚖ Vergleichen</button></div>`;
   const links=cons.length?`<details class="dsec" id="ncon" open><summary>Verbindungen &amp; Wege (${cons.length})</summary>${drawn?'<div id="mapbox" data-in="1"></div>':''}<details class="dsec" id="nlist"${conList||cons.some(e=>!N[e.from]||!N[e.to]||e.from===e.to)?' open':''}><summary>Als Liste</summary>${connRows(cons.filter(e=>e.from===id),'out','Führt zu')+connRows(cons.filter(e=>e.to===id&&e.from!==id),'in','Kommt von')}<div class="hint" style="margin-top:6px">Tippe auf einen Namen, um dorthin zu gehen. ⓘ zeigt die Verbindung selbst.</div></details>${tools}</details>`:tools;
   mapId=id;mapE='';mapAll=new Set();
@@ -997,8 +1030,9 @@ function questions(id,forceExtra){
     return v.length>=3?v.slice(0,3):null;
   };
   const add=(q,correct,w,img,t)=>{if(w)qs.push({q,correct,w,img:!!img,t})};   /* t: img | name | desc | rel | tf | gap, used by the learning methods */
-  if((n.images||[]).length){const u=n.images[0].url,pool=others.filter(x=>!nAnc.has(x.id)&&!(x.images||[]).some(i=>i.url===u));
-    add(figHtml(n.images[0])+'Welche Struktur zeigt dieses Bild?',n.name,wrong(pool.filter(x=>!nKin(x)),n.name,undefined,n)||wrong(pool,n.name,undefined,n),true,'img')}
+  const qp=quizPic(n);
+  if(qp){const u=qp.url,pool=others.filter(x=>!nAnc.has(x.id)&&!picsOf(x).some(i=>i.url===u));
+    add(figHtml(qp)+'Welche Struktur zeigt dieses Bild?',n.name,wrong(pool.filter(x=>!nKin(x)),n.name,undefined,n)||wrong(pool,n.name,undefined,n),true,'img')}
   if(n.sounds)add('Was hörst du?'+sndBtn(n.sounds[0],true),n.name,wrong(others.filter(x=>x.sounds&&!nAnc.has(x.id)&&!nKin(x)&&!sndLike(n.sounds[0],x.sounds[0])),n.name,undefined,n),false,'snd');
   if(n.function)add(`Zu welcher Struktur passt diese Beschreibung?<blockquote>${esc(maskPhrase(n))}</blockquote>`,n.name,wrong(others.filter(x=>x.function&&!same(x.function,n.function)),n.name,undefined,n),false,'name');
   if(n.etymology)add(`Welcher Begriff hat diese Herkunft?<blockquote>${esc(n.etymology)}</blockquote>`,n.name,wrong(others.filter(x=>x.etymology&&!same(x.etymology,n.etymology)),n.name,undefined,n),false,'name');
@@ -1189,7 +1223,7 @@ const imgPut=async(u,v)=>{try{await (await imgBack()).put(u,v);return true}catch
 const imgClear=async()=>{try{await (await imgBack()).clear();return true}catch(e){return false}};
 const objUrls=new Map();
 const objUrl=(u,blob)=>{let o=objUrls.get(u);if(!o){o=URL.createObjectURL(blob);objUrls.set(u,o)}return o};
-const imgUrls=()=>{const set=new Set();[...data.nodes,...data.edges].forEach(o=>(o.images||[]).forEach(i=>{if(/^https?:\/\//i.test(i.url))set.add(i.url)}));return [...set]};
+const imgUrls=()=>{const set=new Set();[...data.nodes,...data.edges].forEach(o=>[...(o.images||[]),...apPics(o)].forEach(i=>{if(/^https?:\/\//i.test(i.url))set.add(i.url)}));return [...set]};
 async function hydrateImgs(){
   for(const im of document.querySelectorAll('img[data-img][data-u]')){
     if(im.getAttribute('src'))continue;
@@ -1231,14 +1265,16 @@ async function prefetchImages(manual){
   for(const u of urls)if(!(await imgHas(u)))todo.push(u);
   if(!todo.length){imgLast={total:urls.length,saved:urls.length,failed:0};setImgStat();if(manual)toast('Alle '+urls.length+' Bilder sind offline gespeichert.');return}
   imgJob={total:urls.length,done:urls.length-todo.length,failed:0,saved:0};setImgStat();
-  let i=0;
-  const worker=async()=>{while(i<todo.length){const u=todo[i++];try{await cacheImage(u)}catch(e){imgJob.failed++}imgJob.done++;setImgStat()}};
+  /* own pictures first; the app's own collection fails quietly and gives up for now after three failures (the source may be throttling), the next start goes on */
+  const own=new Set([...data.nodes,...data.edges].flatMap(o=>(o.images||[]).map(x=>x.url)));todo.sort((a,b)=>own.has(b)-own.has(a));
+  let i=0,apFail=0,ownFail=0;
+  const worker=async()=>{while(i<todo.length){const u=todo[i++],o=own.has(u);if(!o&&!manual&&apFail>2)imgJob.failed++;else try{await cacheImage(u)}catch(e){imgJob.failed++;if(o)ownFail++;else apFail++}imgJob.done++;setImgStat()}};
   await Promise.all([worker(),worker(),worker()]);
   imgLast={total:urls.length,saved:urls.length-imgJob.failed,failed:imgJob.failed};imgJob=null;setImgStat();
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   hydrateImgs();
   /* failures in the background are mentioned once per session; the menu entry keeps showing them (tap to retry) */
-  if(manual||(imgLast.failed&&!imgWarned)){if(!manual)imgWarned=true;toast(imgLast.failed?imgLast.failed+' Bild(er) konnten nicht gespeichert werden (gesperrt oder offline). Mehr → Offline-Bilder versucht es noch einmal.':'Bilder für offline gespeichert.')}
+  if(manual||(ownFail&&!imgWarned)){if(!manual)imgWarned=true;toast(imgLast.failed?imgLast.failed+' Bild(er) konnten nicht gespeichert werden (gesperrt oder offline). Mehr → Offline-Bilder versucht es noch einmal.':'Bilder für offline gespeichert.')}
 }
 window.addEventListener('online',()=>{prefetchImages();sndKeep()});
 
@@ -1246,7 +1282,8 @@ window.addEventListener('online',()=>{prefetchImages();sndKeep()});
 /* ---------- Image storage dialog: place, moving, unused pictures ---------- */
 function libImgUrls(){
   const set=new Set();
-  for(const t of Object.keys(lib)){const g=lib[t].data;if(!g)continue;[...(g.nodes||[]),...(g.edges||[])].forEach(o=>(o.images||[]).forEach(i=>{if(/^https?:\/\//i.test(i.url))set.add(i.url)}))}
+  for(const t of Object.keys(lib)){const g=lib[t].data;if(!g)continue;[...(g.nodes||[]),...(g.edges||[])].forEach(o=>(o.images||[]).forEach(i=>{if(/^https?:\/\//i.test(i.url))set.add(i.url)}));
+    if(apOn&&apDoc&&Object.hasOwn(apDoc,t))Object.values(apDoc[t]).forEach(l=>apRead(l).forEach(i=>{if(!shHid.includes(i.url))set.add(i.url)}))}
   return set;
 }
 const fmtMB=b=>b>=1e9?(b/1e9).toLocaleString(LANG,{maximumFractionDigits:1})+' GB':b>=1e6?(b/1e6).toLocaleString(LANG,{maximumFractionDigits:1})+' MB':Math.max(1,Math.round(b/1e3))+' KB';
@@ -1277,7 +1314,7 @@ async function renderImgSt(){
   $('#ist_stat').textContent='Zähle…';
   try{const {all,unused}=await imgUnused();$('#ist_stat').textContent=all.length+' Bilder ('+fmtMB(all.reduce((a,e)=>a+e.size,0))+'), '+unused.length+' davon verwendet kein Datensatz deiner Bibliothek.'}catch(e){$('#ist_stat').textContent='Der Speicher konnte nicht gelesen werden.'}
 }
-function openImgSt(){$('#dImgSt').showModal();renderImgSt()}
+function openImgSt(){$('#apOn').checked=apOn;$('#dImgSt').showModal();renderImgSt()}
 /* copy every picture from one place to the other, delete the source copy only after the new copy is safe */
 async function imgMove(from,to){
   const urlOf=new Map([...libImgUrls()].map(u=>[hashUrl(u),u]));
@@ -1537,10 +1574,10 @@ function cardList(scope){
   return out.filter(c=>cardBack(c));
 }
 /* a structure with a picture is shown picture-first in about every other round ("Which structure is this?") */
-const markImgFront=c=>{c.imgFront=c.kind==='n'&&!!(N[c.id]&&(N[c.id].images||[]).length)&&Math.random()<.5;return c};
+const markImgFront=c=>{c.imgFront=c.kind==='n'&&!!(N[c.id]&&quizPic(N[c.id]))&&Math.random()<.5;return c};
 const backOf=c=>(c.imgFront?hrow(nm(c.id)):'')+cardBack(c);
 function cardFront(c){
-  if(c.imgFront)return figHtml(N[c.id].images[0])+'<h2 style="margin-top:4px">Welche Struktur ist das?</h2><span class="tag">Nenne sie, dann zeige die Antwort</span>';
+  if(c.imgFront)return figHtml(quizPic(N[c.id])||picsOf(N[c.id])[0])+'<h2 style="margin-top:4px">Welche Struktur ist das?</h2><span class="tag">Nenne sie, dann zeige die Antwort</span>';
   if(c.kind==='n'){const n=N[c.id];return `${hrow(n.name)}<span class="tag">${n.parent?'Teil von '+esc(nm(n.parent)):'Oberste Ebene'}</span>`}
   const e=E[c.id];return `<h2>${esc(e.name)}</h2><span class="tag">Verbindung / Weg</span><div class="hint" style="margin-top:12px">Wo beginnt sie, wohin führt sie, und was bewirkt sie?</div>`;
 }
@@ -1553,7 +1590,7 @@ function cardBack(c){
     if(synOf(n).length)out.push(csec('Auch genannt',esc(synOf(n).join(', '))));
     if(n.note)out.push(csec('Meine Notiz',esc(n.note)));
     if(n.sounds)out.push(csec('So klingt es',n.sounds.map(x=>sndBtn(x)).join('')));
-    if((n.images||[]).length&&!c.imgFront)out.push(figHtml(n.images[0]));
+    {const p=picsOf(n)[0];if(p&&!c.imgFront)out.push(figHtml(p))}
     if(n.etymology)out.push(csec('Wortherkunft',esc(n.etymology)));
     if(ks.length)out.push(csec('Besteht aus',ks.slice(0,12).map(k=>esc(N[k].name)).join(', ')+(ks.length>12?' …':'')));
     if(cons.length)out.push(csec('Verbindungen',cons.slice(0,8).map(e=>esc(e.name)+' ('+(e.from===c.id?'→ '+esc(nm(e.to)):'← '+esc(nm(e.from)))+')').join('; ')));
@@ -1784,9 +1821,9 @@ const modeCardOk=c=>{
   const n=c.kind==='n'?N[c.id]:null;
   if(learnMode==='rel')return c.kind==='e'||!!(n&&(n.parent||data.edges.some(e=>e.from===n.id||e.to===n.id)));
   if(!n)return false;
-  if(learnMode==='pic')return (n.images||[]).length>0;
+  if(learnMode==='pic')return !!quizPic(n);
   if(learnMode==='desc')return !!n.function;
-  return !!(n.function||n.etymology||(n.images||[]).length);
+  return !!(n.function||n.etymology||picsOf(n).length);
 };
 const LMODE_INFO={mix:'Neue Karten kommen als Karteikarten; hast du sie einmal gesehen, kommen sie als Fragen wieder (Auswahl, richtig oder falsch, Lückentext).',cards:'Jede Karte ist eine Karteikarte: Du überlegst dir die Antwort, drehst um und bewertest dich selbst.',quiz:'Jede Karte ist eine Frage (Auswahl, richtig oder falsch, Lückentext), auch die neuen.',name:'Auswahl: Welche Struktur ist das? Du siehst Bild, Beschreibung oder Wortherkunft und wählst den richtigen Namen.',desc:'Auswahl andersherum: Du siehst einen Namen und wählst die richtige Beschreibung.',rel:'Auswahl zum Zusammenhang: wozu etwas gehört, wohin eine Verbindung führt, wie sie heißt.',pic:'Nur Strukturen mit Bild: Welche Struktur ist zu sehen? Bilder fügst du mit „Bilder vorschlagen“ hinzu.',type:'Du siehst die Beschreibung (und das Bild) und tippst den Namen ein. Kleine Tippfehler sind erlaubt. Verbindungen kommen als Fragen.'};
 const normTxt=s=>s.toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
@@ -1922,7 +1959,7 @@ function drawLearn(){
     const after=ans?`<div class="fdb ${right?'ok':'no'}"><b>${right?'✓ Richtig':'✗ Nicht ganz'}</b> <span class="hint">${st.typed?'Du hast getippt: '+esc(st.typed):'Keine Antwort'}</span><h2 style="margin:6px 0">${esc(n.name)}</h2>${cardBack({...c,imgFront:false})}</div>`+
       (right?`<div class="rt4"><button data-lrate="2"><span>Schwer</span><small>${pv[1]}</small></button><button class="yes" data-lrate="3"><span>Gut</span><small>${pv[2]}</small></button><button data-lrate="4"><span>Leicht</span><small>${pv[3]}</small></button></div><div class="rt"><button data-act="lshow">📍 In der Gliederung</button></div>`
         :`<div class="rt"><button data-act="lshow">📍 In der Gliederung</button><button class="p" data-act="lnext">Weiter ➔</button></div>`):'';
-    box.innerHTML=head+bar+`<div class="fc">${n.images&&n.images[0]?figHtml(n.images[0]):''}<p style="margin-top:0"><b>Tippe den Namen dieser Struktur</b></p><p>${esc(maskName(n))}</p>${n.parent?`<span class="tag">Teil von ${esc(nm(n.parent))}</span>`:''}`+
+    box.innerHTML=head+bar+`<div class="fc">${quizPic(n)?figHtml(quizPic(n)):''}<p style="margin-top:0"><b>Tippe den Namen dieser Struktur</b></p><p>${esc(maskName(n))}</p>${n.parent?`<span class="tag">Teil von ${esc(nm(n.parent))}</span>`:''}`+
       (ans?'':`<input id="ltype" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Deine Antwort" style="margin-top:10px"><div class="rt"><button class="p" data-act="ltcheck">Prüfen</button><button data-act="ltskip">Weiß ich nicht</button></div>`)+after+`</div>`+(ans?'':undoBtn(ls.undo));
     if(!ans){const inp=$('#ltype');if(inp){inp.onkeydown=e=>{if(e.key==='Enter')ACT.ltcheck()}}}
   }else if(st.mode==='q'){
@@ -2725,7 +2762,7 @@ function grInner(n,l){
   const notes=[],o=grOthers();if(o.length)grKeys(n).forEach(([t,k])=>o.forEach(m=>{const x=grAt(m.o,t,k);if(typeof x==='string'&&x.trim())notes.push([m.n,x.slice(0,3000)])}));
   return l.length||notes.length?`<div class="sec"><b>👥 Aus deiner Lerngruppe</b>${notes.map(([m,x])=>`<p style="white-space:pre-wrap;margin:8px 0"><b>${esc(m)}:</b> ${esc(x)}</p>`).join('')}${l.length?`<div class="gal">${l.map(i=>`<figure class="fg"><img data-u="${esc(i.url)}" src="${esc(i.url)}" alt="${esc(i.caption||n.name)}" loading="lazy" referrerpolicy="no-referrer" data-img="1"><div class="ib">Bild konnte nicht geladen werden</div><figcaption>${esc(i.caption)} <span class="hint">· ${i.credit?esc(i.credit)+' · ':''}von ${esc(i.by)}</span><div class="row" style="margin:8px 0 0"><button class="p" data-shp="${esc(i.url)}">＋ Übernehmen</button><button data-grx="${esc(i.url)}">Ausblenden</button></div></figcaption></figure>`).join('')}</div>`:''}</div>`:'';
 }
-function grHide(u){shHid=[...shHid.filter(x=>x!==u),u].slice(-500);shSave();if(N[selId])$('#shp').innerHTML=shInner(N[selId]);toast('Dieses Bild siehst du nicht mehr.')}
+function grHide(u){shHid=[...shHid.filter(x=>x!==u),u].slice(-500);shSave();if(N[selId]){const y=$('#pDetail').scrollTop;showNode(selId);$('#pDetail').scrollTop=y}toast('Dieses Bild siehst du nicht mehr.')}
 /* all pictures of the others in the form shGaps() reads */
 function grAllPics(){
   const out={};grOthers().forEach(m=>{for(const[t,o]of Object.entries(m.p&&typeof m.p==='object'?m.p:{}))for(const[k,l]of Object.entries(o||{}))if(Array.isArray(l))((out[t]??={})[k]??=[]).push(...l)});return out;
@@ -2845,12 +2882,12 @@ function shFor(o,key,also){
 }
 const shList=n=>shFor(n,nkey(n),alsoIn(n).map(x=>[x.t,nkey(x.n)]));
 function shInner(n){
-  const own=grPics(n),l=shList(n).filter(i=>!own.some(x=>x.url===i.url));return grInner(n,own)+(l.length?`<div class="sec"><b>Bilder von anderen</b><div class="gal">${l.map(i=>`<figure class="fg"><img data-u="${esc(i.url)}" src="${esc(i.url)}" alt="${esc(i.caption||n.name)}" loading="lazy" referrerpolicy="no-referrer" data-img="1"><div class="ib">Bild konnte nicht geladen werden</div><figcaption>${esc(i.caption)}${i.credit?` <span class="hint">· ${esc(i.credit)}</span>`:''}<div class="row" style="margin:8px 0 0"><button class="p" data-shp="${esc(i.url)}">＋ Übernehmen</button><button data-shx="${esc(i.url)}">Passt nicht</button></div></figcaption></figure>`).join('')}</div></div>`:'');
+  const own=grPics(n),ap=apPics(n),l=shList(n).filter(i=>![...own,...ap].some(x=>x.url===i.url));return grInner(n,own)+apHtml(n)+(l.length?`<div class="sec"><b>Bilder von anderen</b><div class="gal">${l.map(i=>`<figure class="fg"><img data-u="${esc(i.url)}" src="${esc(i.url)}" alt="${esc(i.caption||n.name)}" loading="lazy" referrerpolicy="no-referrer" data-img="1"><div class="ib">Bild konnte nicht geladen werden</div><figcaption>${esc(i.caption)}${i.credit?` <span class="hint">· ${esc(i.credit)}</span>`:''}<div class="row" style="margin:8px 0 0"><button class="p" data-shp="${esc(i.url)}">＋ Übernehmen</button><button data-shx="${esc(i.url)}">Passt nicht</button></div></figcaption></figure>`).join('')}</div></div>`:'');
 }
 /* what comes from the study group stands first; the same picture is not shown twice */
 const shHtml=n=>`<div id="shp">${shInner(n)}</div>`;
 function shAdopt(u){
-  const n=N[selId],i=n&&[...grPics(n),...shList(n)].find(x=>x.url===u);if(!i)return;
+  const n=N[selId],i=n&&[...grPics(n),...apPics(n),...shList(n)].find(x=>x.url===u);if(!i)return;
   (n.images??=[]).push({url:i.url,caption:i.caption,credit:i.credit});persist();const y=$('#pDetail').scrollTop;showNode(selId);$('#pDetail').scrollTop=y;toast('Übernommen. Es erscheint jetzt auch auf Karten und im Quiz.');
 }
 async function shHide(u){
@@ -3101,6 +3138,7 @@ async function loadIndex(saved){
   caseSrc=c.cases&&typeof c.cases.file==='string'&&/^[\w.-]+\/[\w.-]+\.json$/.test(c.cases.file)?c.cases:null;
   const f=x=>x&&typeof x.file==='string'&&/^(?:de\/)?[\w.-]+\.json$/.test(x.file);
   if(LANG==='de'&&c.cases&&f(c.cases.de))caseSrc=c.cases.de;
+  {const p=LANG==='de'&&c.pictures&&c.pictures.de||c.pictures;apSrc=p&&isStr(p.file)&&/^pictures\/[\w-]+\.json$/.test(p.file)?p:null}
   catOther={};c.datasets.forEach(e=>{if(e&&f(e)&&f(e.de))catOther[e.title]=LANG==='de'?e:{...e,...e.de}});
   catItems=c.datasets.filter(e=>e&&typeof e.title==='string'&&f(e)).map(e=>LANG==='de'&&f(e.de)?{...e,...e.de}:e);
 }
@@ -3155,6 +3193,7 @@ async function getAll(btn){
     }
     await markSeen(catItems.map(e=>e.title));
     try{await loadCases()}catch(e){}
+    try{await loadPics()}catch(e){}
   }catch(e){bad.push('Der Katalog konnte nicht geladen werden'+(navigator.onLine===false?' (du bist offline)':'')+': '+e.message)}
   getting=false;
   if(n&&!curTitle){const e=catItems.find(e=>lib[e.title]);load(clone(lib[e.title].data),true);showToday()}
@@ -3256,7 +3295,7 @@ async function lookForDataUpdates(){
   if(!webVersion())return;
   const other=Object.values(lib).filter(x=>x.src&&((x.data.meta||{}).language||'English')!==(LANG==='de'?'Deutsch':'English')).length,
     stop=()=>{if(other&&(!catItems.length||catItems.some(e=>langOff(e)&&turnable(e)))){langSt={fail:1};updNote()}},
-    cases=async()=>{try{if(await loadCases()&&atHome())showToday()}catch(e){}};
+    cases=async()=>{try{if(await loadCases()&&atHome())showToday()}catch(e){}try{await loadPics()}catch(e){}};
   /* the language was changed: first with the files already on the device */
   if(other){langSt={n:0,of:other};updNote();try{await loadIndex(true);await Promise.all([autoUpdate(),cases()])}catch(e){}}
   if(navigator.onLine===false){stop();return}
@@ -3708,6 +3747,7 @@ function casesWith(n){
 }
 const casesHtml=n=>{const l=casesWith(n);return l.length?`<details class="dsec" id="ncases"><summary>In Fällen (${l.length})</summary>${l.map(c=>`<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>${esc(c.w.icon)} ${esc(c.title)}</b><small>${esc(caseSys(c))}</small></button></div>`).join('')}</details>`:''};
 let cr=null,caseSysF='';
+document.addEventListener('change',e=>{if(e.target.id==='apOn')apSet(e.target.checked)});
 document.addEventListener('change',e=>{if(e.target.id==='csys'){caseSysF=e.target.value;showCases()}});
 function showCases(){
   selE=null;ed=null;upLearn();
@@ -3923,7 +3963,7 @@ function cmpHtml(a,b){
   if(so.length)com.push('Beide führen zu: '+so.slice(0,4).map(i=>link(i,nm(i))).join(', ')+'.');
   if(si.length)com.push('Beide kommen von: '+si.slice(0,4).map(i=>link(i,nm(i))).join(', ')+'.');
   const rb=new Set(rootsOf(B.etymology).map(r=>r.k));rootsOf(A.etymology).filter(r=>rb.has(r.k)).forEach(r=>com.push('Gleicher Wortstamm: '+rootLink(r)+'.'));
-  const pic=n=>n.images&&n.images[0]?figHtml(n.images[0]):'';
+  const pic=n=>picsOf(n)[0]?figHtml(picsOf(n)[0]):'';
   return (com.length?`<div class="sec note"><b>Gemeinsam</b>${com.join('<br>')}</div>`:'')+
     `<div class="cmp"><h3>${link(a,A.name)}</h3><h3>${link(b,B.name)}</h3>`+row('Bild',pic)+row('Was es tut',n=>n.function?esc(n.function):'')+row('Teil von',n=>n.parent&&N[n.parent]?link(n.parent,nm(n.parent)):'')+
     row('Herkunft des Namens',n=>esc(n.etymology||''))+row('Auch genannt',n=>esc(synOf(n).join(', ')))+row('Meine Notiz',n=>esc(n.note||''))+row('Besteht aus',n=>few(kids[n.id]||[],i=>link(i,nm(i))))+
