@@ -136,6 +136,7 @@ dialog label{display:block;margin-top:12px;font-size:calc(12px*var(--fz,1));colo
 #err{color:var(--dng);margin-top:8px;white-space:pre-wrap}
 .cr{display:flex;align-items:stretch;gap:6px;margin:6px 0}
 .cgo{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:10px 12px;min-height:48px;background:var(--card)}
+.stp{display:flex!important;align-items:center;gap:7px;font-size:calc(13px*var(--fz,1))!important;text-transform:none!important;letter-spacing:0!important;color:var(--mut);margin-bottom:6px}.stp i{font-style:normal;flex:none;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:50%;border:1px solid var(--bd,currentColor)}
 .fnp{margin-top:8px}.fnp b{display:inline!important}.fnp[data-warn]{border-left:3px solid #d9822b;padding-left:9px}
 .cgo small{color:var(--mut);font-size:calc(12px*var(--fz,1))}.cinfo{flex:none;width:48px;min-height:48px;padding:0}
 .cl{margin:10px 0 2px;font-size:calc(12px*var(--fz,1));color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
@@ -379,7 +380,7 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 
 const CL_KEYS=/^(g:.*|prog|srs|hist|caseProg|roots)$/;   /* a change of these goes online at once */
 let cloud=null;   /* online saving: {code,ver,base,own,at,skip} */
-let caseList=[],caseSha='',caseProg={},caseIdx=null;   /* cases: stories across datasets */
+let caseList=[],caseSha='',caseW=null,caseProg={};   /* cases of the catalog with their words; allCases() adds those inside datasets */
 let data,N={},E={},kids={},collapsed=new Set(),selId=null,selE=null,curTitle='',lib={},ed=null,curQ=null,score={right:0,total:0},loadNotes=[];
 
 /* ---------- Storage: IndexedDB (localStorage only as a fallback) ---------- */
@@ -452,7 +453,7 @@ async function initStore(){
   }
   lib={};
   for(const k of Object.keys(all))if(k.startsWith('g:')&&all[k]&&all[k].data&&Array.isArray(all[k].data.nodes))lib[k.slice(2)]=all[k];
-  if(all.cases&&Array.isArray(all.cases.list)){caseList=all.cases.list;caseSha=all.cases.sha||''}
+  if(all.cases&&Array.isArray(all.cases.list)){caseList=all.cases.list;caseSha=all.cases.sha||'';caseW=all.cases.words||null}
   for(const [k,v] of Object.entries(all.caseProg||{})){const x=caseClean(v);if(x)caseProg[k]=x}
   for(const [k,v] of Object.entries(all.roots||{})){const x=rootClean(v);if(x)rootProg[k]=x}
   prog=all.prog||{};last=all.last||'';lastExport=all.lastExport||0;
@@ -487,6 +488,8 @@ function validate(d){
     if(n.synonyms!=null){const s=[].concat(n.synonyms).map(x=>String(x).trim()).filter(Boolean);if(s.length)n.synonyms=s;else delete n.synonyms}
     if(n.refs!=null&&!(Array.isArray(n.refs)&&n.refs.every(r=>Array.isArray(r)&&r.length>2&&r.every(x=>typeof x==='string'))))delete n.refs;
   });
+  {const p=patRead(d.meta.pattern);if(p)d.meta.pattern=p;else delete d.meta.pattern}
+  {const l=d.cases&&Array.isArray(d.cases.list)?d.cases.list.map(caseRead).filter(Boolean):[];if(l.length)d.cases={words:d.cases.words,list:l};else delete d.cases}
   /* Parents and connection ends that name structures not in this file are KEPT (they may live in another dataset). */
   d.nodes.forEach(n=>{if(n.parent===n.id){notes.push('"'+n.name+'" was its own parent and was moved to the top level.');n.parent=null}});
   d.nodes.forEach(n=>{let p=n.parent,k=0;while(p&&m[p]&&k++<10000){if(p===n.id){notes.push('Circular nesting at "'+n.name+'" was broken; it was moved to the top level.');n.parent=null;break}p=m[p].parent}});
@@ -632,7 +635,7 @@ function showNode(id){
 ${synOf(n).length?`<div class="hint" style="margin-top:4px">Also called: ${esc(synOf(n).join(', '))}</div>`:''}${n.en?`<div class="hint" id="nen">Englisch: ${esc(n.en)}</div>`:''}
 <div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Learn this</button><button data-act="study-toggle" aria-label="${studySet().has(id)?'In study list, remove':'Add to study list'}">${studySet().has(id)?'★ In study list':'☆ Study list'}</button>${hasOther(n)?`<button class="olang" data-act="othl" aria-expanded="false" aria-label="${LANG==='de'?'Show this text in English':'Show this text in German'}">🌐 ${LANG==='de'?'EN':'DE'}</button>`:''}</div>${hasOther(n)?'<div id="oth"></div>':''}
 <div class="sec"><b>Function &amp; description</b>${n.function?fnHtml(n):'<span class="hint">Nothing written yet.</span>'}</div>
-${refsHtml(n)}
+${patRefs(n)}
 ${n.note?`<div class="sec note"><b>My note</b>${esc(n.note)}</div>`:''}
 ${n.etymology?`<div class="sec"><b>Etymology</b>${esc(n.etymology)}${rootChips(n)}</div>`:''}
 ${pics?gallery(n)+shHtml(n):''}
@@ -640,7 +643,7 @@ ${links}
 ${sub}
 ${pics?'':gallery(n)+shHtml(n)}
 ${alsoHtml(n)}
-${disHtml(n)}
+${patHtml(n)}
 ${casesHtml(n)}
 <details class="dsec ed"><summary>Edit</summary><div class="row" style="margin-top:0"><button data-act="edit-n">✎ Edit</button><button data-act="add-sub">＋ Substructure</button><button data-act="add-edge">＋ Connection</button></div></details>
 ${qboxHtml()}`;
@@ -791,13 +794,12 @@ function showSummary(id){
 }
 /* ---------- The same structure in other datasets of the library ---------- */
 const isBackup=t=>/ \(backup \d{4}-/.test(t);
-/* same name, different thing: these entries are never joined with others under that name [name, dataset] */
-const HOMONYM=new Set(['tetanus|Common Diseases','foramen ovale|Human Skeletal System','central canal|Human Skeletal System','chief cells|Human Digestive System','corona radiata|Human Reproductive System','granular layer|Human Skin and Senses','infundibulum|Human Cardiovascular System',
-  /* German names */ 'epiphyse|Human Skeletal System','hauptzellen|Human Digestive System','hauptzellen|Human Urinary System','wechseljahre|Human Reproductive System','unterkieferast|Human Skeletal System','vasodilatation|Human Skin and Senses','dehnbarkeit|Human Cardiovascular System']);
+/* same name, different thing: such names (meta.homonyms of a dataset) are never joined with other datasets */
+const homonyms=t=>{const d=t===curTitle?data:lib[t]&&lib[t].data;return d&&Array.isArray(d.meta.homonyms)?d.meta.homonyms:[]};
 /* the names under which a structure can be recognised in another dataset (abbreviations of up to three letters mean too many things) */
 function nameKeys(n,title){
-  const f=s=>usTxt(normTxt(s));
-  return [...new Set([...[n.name,n.name.replace(/\(.*?\)/g,' ')].map(f).filter(s=>s.length>2),...synOf(n).map(f).filter(s=>s.length>3)])].filter(k=>!HOMONYM.has(k+'|'+title));
+  const f=s=>usTxt(normTxt(s)),no=homonyms(title);
+  return [...new Set([...[n.name,n.name.replace(/\(.*?\)/g,' ')].map(f).filter(s=>s.length>2),...synOf(n).map(f).filter(s=>s.length>3)])].filter(k=>!no.includes(k));
 }
 /* one network of all datasets in the library: equal structures become one point, connections of all datasets are put together.
    Points that exist in the open dataset keep their id; others are called "dataset|id". */
@@ -2075,7 +2077,7 @@ const ACT={
   'save-n':saveNode,'save-e':saveEdge,'del-n':delNode,'del-e':delEdge,
   cancel:()=>{ed=null;draft=null;selE?showEdge(selE):selId?showNode(selId):clearDetail()},
   hear:showHear,roots:()=>showRoots(),conf:showConf,
-  cases:showCases,casenext:caseNext,casestudy:caseStudy,caseagain:()=>showCase(cr.id,true),caseget:()=>caseGet($('[data-act=caseget]')),disget:()=>disGet($('[data-act=disget]')),
+  cases:showCases,casenext:caseNext,casestudy:caseStudy,caseagain:()=>showCase(cr.id,true),caseget:()=>caseGet($('[data-act=caseget]')),patget:()=>patGet($('[data-act=patget]')),
   mapx:()=>{mapX=!mapX;try{localStorage.setItem('wg_mapx',mapX?'1':'0')}catch(e){}mapAll=new Set();showMap(mapId)},
   corescope:()=>{cardScope=cardScope==='core'?'all':'core';try{localStorage.setItem('wg_cscope',cardScope)}catch(e){}showToday()},
   outline:browse,helpok:()=>{try{localStorage.setItem('wg_help','1')}catch(e){}$('#helpBox')?.remove()},
@@ -2176,7 +2178,7 @@ function genPrompt(){
   document.querySelectorAll('[data-pk]').forEach(b=>{const on=b.dataset.pk===pKind;b.setAttribute('aria-pressed',on);b.classList.toggle('p',on)});
   $('#pkT').hidden=doc;$('#pkD').hidden=!doc;
   $('#pNext').textContent=doc&&!txt?'Then open the AI, attach your document, paste the request and send both together.':'Then open the AI, paste the request and send it.';
-  $('#pout').value=!pReady()?'':`Turn ${doc?(txt?'the document at the end of this message':'the attached document'):'the topic "'+topic+'"'} into study material for a flashcard app. The learner is a student of medicine or a health profession.
+  $('#pout').value=!pReady()?'':`Turn ${doc?(txt?'the document at the end of this message':'the attached document'):'the topic "'+topic+'"'} into study material for a flashcard app. The learner wants to understand the subject thoroughly.
 
 Answer with ONE JSON code block and nothing else. Write all names and texts in ${lang}.
 
@@ -2187,7 +2189,7 @@ Answer with ONE JSON code block and nothing else. Write all names and texts in $
 Rules:
 1. Size: ${n} nodes, ${deep}. Better fewer entries than an answer that breaks off: the JSON must be complete.
 2. ${doc?'Use only what the document says, in its own terms. Do not add facts. You may only add the origin of terms ("etymology"). Leave out organisational things such as dates, names of lecturers and literature lists. If you cannot read the document, say so instead of answering with JSON.':'Only well-established textbook knowledge. Leave out what you are not sure about.'}
-3. A node is anything worth asking about: a structure, substance, cell, process, disease or term. Every name occurs only once. Every "function" must be understandable by itself, because it becomes a quiz question; do not repeat the name in it.
+3. A node is anything worth asking about: a structure, part, substance, person, event, process or term. Every name occurs only once. Every "function" must be understandable by itself, because it becomes a quiz question; do not repeat the name in it.
 4. "parent" builds the outline: a few main entries with parent null, everything else below them, 2 to 4 levels.
 5. "edges" are real relations between two separate nodes: A flows to, supplies, triggers, inhibits or causes B. Never use an edge for "is part of" or "contains", that belongs in "parent".
 6. "id": small letters a-z, digits and _ only, each used once. Every "parent", "from" and "to" must be an id from this list.
@@ -3507,101 +3509,162 @@ function showPractice(g,n){
   if(pg_.g==='speed')spdTimer=setInterval(speedTick,250);
   pushView({k:'g',g:pg_.g==='menu'?undefined:pg_.g});
 }
-/* ---------- Cases: short patient stories that connect several datasets ----------
-   Content: datasets/cases/cases.json, listed in the catalog index, kept on the device (kv "cases"). Results: kv "caseProg"
-   {id:{n attempts, r right, of, ivl days, due}}. A solved case returns after 14, 45 and 120 days, a weak one after 3. */
+/* ---------- Patterns and examples ----------
+   The app knows four kinds of knowledge and no subject:
+   1 thing (node with parent)   2 connection (edge)
+   3 pattern: what typically happens to things (a node with refs [[dataset,id,name],...]); its words are in meta.pattern of the dataset
+     {name, about, affects, note, parts: labels inside the text, warn: those of them that are warnings}
+   4 example: one concrete story to solve (a case); its words come with the collection {icon, title, lead, note, steps: observe, examine, explain, act}
+   Collections: datasets/cases/cases.json (kv "cases") and "cases" {words, list} inside any dataset. Dataset '' in a reference = the same file. */
+const isStr=x=>typeof x==='string',txtOr=(x,d)=>isStr(x)&&x.trim()?x.trim():d,strList=x=>Array.isArray(x)?x.filter(y=>txtOr(y,'')):[];
+const isRef=x=>Array.isArray(x)&&x.length>2&&x.every(isStr);
+const dsOwn=t=>t===curTitle?data:lib[t]&&lib[t].data;
+const pRef=r=>{const d=dsOwn(r[0]);return d&&d.nodes.some(n=>n.id===r[1])?`<span class="lk" data-xgo="${esc(r[1])}" data-xt="${esc(r[0])}" tabindex="0" role="link">${esc(r[2])}</span>`:`<span class="tag off">${esc(r[2])}</span>`};   /* plain text while that dataset is not on the device */
+/* --- level 3: patterns --- */
+function patRead(p){
+  if(!p||typeof p!=='object'||!txtOr(p.name,''))return null;
+  return {name:p.name.trim(),about:txtOr(p.about,''),affects:txtOr(p.affects,'Affected'),note:txtOr(p.note,''),parts:strList(p.parts),warn:strList(p.warn)};
+}
+/* until a saved dataset is updated, the catalog lends it the words */
+const patOf=t=>{const d=dsOwn(t),e=catItems.find(x=>x.title===t);return d&&d.meta.pattern||patRead(e&&e.pattern)};
+const patSets=()=>Object.keys(lib).filter(t=>!isBackup(t)&&patOf(t));
+/* the parts of a pattern text ("Typical: ...") become paragraphs of their own */
+function fnHtml(n){
+  const p=n.refs&&patOf(curTitle),l=p?p.parts.map(esc):[];if(!l.length)return esc(n.function);
+  const rx=new RegExp(' ('+l.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+'): '),warn=p.warn.map(esc),s=esc(n.function).split(rx);let h=s[0];
+  for(let i=1;i<s.length;i+=2)h+=`<div class="fnp"${warn.includes(s[i])?' data-warn':''}><b>${s[i]}:</b> ${s[i+1]}</div>`;
+  return h;
+}
+const patRefs=n=>{const p=n.refs&&n.refs.length&&patOf(curTitle);return p?`<div class="sec" id="nrefs"><b>${esc(p.affects)}</b><div class="chips">${n.refs.map(r=>pRef([r[0]||curTitle,r[1],r[2]])).join('')}</div>${p.note?`<p class="hint">${esc(p.note)}</p>`:''}</div>`:''};
+let patC=null;
+/* the patterns that affect a thing: [[dataset, patterns], ...] */
+function patWith(n){
+  if(n.refs)return [];
+  const ts=patSets(),ds=ts.map(dsOwn);
+  if(!patC||patC.ds.length!==ds.length||patC.ds.some((d,i)=>d!==ds[i])){
+    patC={ds,m:ts.map((t,i)=>{const m=new Map();ds[i].nodes.forEach(x=>(x.refs||[]).forEach(r=>{const k=(r[0]||t)+'|'+r[1];m.has(k)||m.set(k,[]);m.get(k).push(x)}));return m})};
+  }
+  const me=[{t:curTitle,n},...alsoIn(n)];
+  return ts.map((t,i)=>[t,[...new Set(me.flatMap(x=>patC.m[i].get(x.t+'|'+x.n.id)||[]))]]).filter(x=>x[1].length);
+}
+const patHtml=n=>patWith(n).map(([t,l])=>`<details class="dsec npat"><summary>${esc(patOf(t).name)} (${l.length})</summary>${l.map(x=>`<div class="cr"><button class="cgo" data-xgo="${esc(x.id)}" data-xt="${esc(t)}"><b>${esc(x.name)}</b><small>${esc(clip(x.function,110))}</small></button></div>`).join('')}</details>`).join('');
+/* top of the page of cases: per dataset with patterns its groups, or the button that fetches it */
+function patBox(){
+  const box=(p,h)=>`<div class="sec patbox"><b>Look up: ${esc(p.name)}`+h+'</div>';
+  return patSets().map(t=>{
+    const p=patOf(t),N_=new Map(dsOwn(t).nodes.map(n=>[n.id,n])),l=[...N_.values()].filter(n=>n.refs),
+      g=[...new Set(l.map(n=>N_.get(n.parent)).filter(x=>x&&!x.refs))],pre=p.name+': ',short=s=>s.startsWith(pre)?s.charAt(pre.length).toUpperCase()+s.slice(pre.length+1):s;
+    return box(p,` (${l.length})</b><div class="chips">${(g.length>1?g:l).map(n=>pRef([t,n.id,short(n.name)])).join('')}</div>`);
+  }).join('')+catItems.filter(e=>!lib[e.title]&&patRead(e.pattern)).map(e=>{
+    const p=patRead(e.pattern);
+    return box(p,`</b><p class="hint" style="margin:0">${+e.structures||0} entries${p.about?': '+esc(p.about):''}</p><div class="row"><button class="p" data-act="patget" data-t="${esc(e.title)}">⬇ Get: ${esc(p.name)}</button> <span class="hint">${sizeOf([e])}</span></div><div id="patMsg" aria-live="polite"></div>`);
+  }).join('');
+}
+async function patGet(b){
+  const e=catItems.find(x=>x.title===b.dataset.t);if(!e)return;const was=b.textContent;b.disabled=true;b.textContent='Loading…';
+  try{const j=parseDataset(await fetchDataset(e));j.meta.title=e.title;if(!lib[e.title])await addDataset(j,e.sha1);await markSeen([e.title]);if($('.patbox'))showCases()}
+  catch(err){b.disabled=false;b.textContent=was;if($('#patMsg'))$('#patMsg').innerHTML='<p style="color:var(--dng)">Could not load it'+(navigator.onLine===false?' (you are offline)':'')+': '+esc(err.message)+'</p>'}
+}
+/* --- level 4: examples (cases). Results: kv "caseProg" {id:{n attempts, r right, of, ivl days, due}}.
+   A solved case returns after 14, 45 and 120 days, a weak one after 3. --- */
 const caseClean=v=>v&&Number.isFinite(v.due)&&v.n>0&&v.of>0?{n:v.n|0,r:Math.min(v.r|0,v.of|0),of:v.of|0,ivl:v.ivl|0,due:v.due}:null;
+/* one case from a file, checked; the step "examine and suspect" is dropped when it is not complete */
+function caseRead(c){
+  const two=x=>Array.isArray(x)&&isStr(x[0])&&isStr(x[1]);
+  if(!c||!isStr(c.id)||!/^[\w-]+$/.test(c.id)||!isStr(c.title)||!isStr(c.story)||!Array.isArray(c.qs)||!c.qs.length||!Array.isArray(c.chain)||c.chain.length<2)return null;
+  if(!c.qs.every(q=>q&&isStr(q.q)&&Array.isArray(q.o)&&q.o.length>1&&q.o.every(two)&&Array.isArray(q.refs)&&q.refs.every(isRef))||!c.chain.every(s=>Array.isArray(s)&&isRef(s[0])&&isStr(s[1])))return null;
+  const r={id:c.id,title:c.title,level:c.level|0,story:c.story,qs:c.qs,chain:c.chain,systems:strList(c.systems)};
+  if(two(c.dx)&&Array.isArray(c.ex)&&c.ex.every(two)&&strList(c.sus).length===3){
+    Object.assign(r,{dx:c.dx,ex:c.ex,sus:c.sus});
+    if(Array.isArray(c.why)&&c.why.length===3&&c.why.every(w=>Array.isArray(w)&&isStr(w[0])&&(w[1]==null||isRef(w[1]))))r.why=c.why;
+  }
+  if(isRef(c.dis))r.dis=c.dis;if(txtOr(c.act,''))r.act=c.act;
+  return r;
+}
 async function loadCases(){
   if(!caseSrc||caseSrc.sha1===caseSha)return false;
-  const j=JSON.parse(await fetchDataset(caseSrc)),str=x=>typeof x==='string',ref=x=>Array.isArray(x)&&x.length>2&&x.every(str);
+  const j=JSON.parse(await fetchDataset(caseSrc));
   if(!j||j.type!=='wg-cases'||!Array.isArray(j.cases))throw new Error('unexpected format');
-  const l=j.cases.filter(c=>c&&str(c.id)&&/^[\w-]+$/.test(c.id)&&str(c.title)&&str(c.story)&&Array.isArray(c.systems)&&c.systems.every(str)&&Array.isArray(c.qs)&&c.qs.length&&c.qs.every(q=>str(q.q)&&Array.isArray(q.o)&&q.o.length>1&&q.o.every(o=>Array.isArray(o)&&str(o[0])&&str(o[1]))&&Array.isArray(q.refs)&&q.refs.every(ref))&&Array.isArray(c.chain)&&c.chain.every(s=>ref(s[0])&&str(s[1]))&&(c.dis==null||ref(c.dis)));
-  caseList=l;caseSha=caseSrc.sha1||'';caseIdx=null;return await kvSet('cases',{sha:caseSha,list:l});
+  caseList=j.cases.map(caseRead).filter(Boolean);caseW=j.words||null;caseSha=caseSrc.sha1||'';return await kvSet('cases',{sha:caseSha,list:caseList,words:caseW});
 }
-const caseOf=id=>caseList.find(c=>c.id===id);
+function caseWords(w){
+  w=w&&typeof w==='object'?w:{};const st=strList(w.steps);
+  return {icon:txtOr(w.icon,'🧩'),title:txtOr(w.title,'Cases'),lead:txtOr(w.lead,'Short stories to solve'),note:txtOr(w.note,''),steps:st.length===4?st:['What you see','Look closer','What is behind it','What helps']};
+}
+/* all cases on the device, those inside datasets included; w = the words of their collection */
+let csC=null;
+function caseAll(){
+  const own=Object.keys(lib).filter(t=>!isBackup(t)&&lib[t].data.cases),cw=caseW||(caseSrc&&caseSrc.words)||null,k=[caseList,cw,...own.map(t=>lib[t].data.cases)];
+  if(csC&&csC.k.length===k.length&&csC.k.every((x,i)=>x===k[i]))return csC;
+  const l=[],areas=new Map(),add=w=>{areas.has(w.title)||areas.set(w.title,w);return areas.get(w.title)},idx=new Map();
+  if(caseList.length||cw){const w=add(caseWords(cw));caseList.forEach(c=>l.push({...c,w}))}
+  own.forEach(t=>{
+    const x=lib[t].data.cases,w=add(caseWords(x.words)),R=r=>r&&[r[0]||t,r[1],r[2]];
+    x.list.forEach(c=>l.push({...c,w,id:fpOf(t)+'-'+c.id,systems:[t],qs:c.qs.map(q=>({...q,refs:q.refs.map(R)})),chain:c.chain.map(s=>[R(s[0]),s[1]]),...(c.dis?{dis:R(c.dis)}:{}),...(c.why?{why:c.why.map(y=>[y[0],R(y[1])])}:{})}));
+  });
+  l.forEach(c=>[...c.qs.flatMap(q=>q.refs),...c.chain.map(s=>s[0]),...(c.dis?[c.dis]:[])].forEach(r=>{const q=r[0]+'|'+r[1];idx.has(q)||idx.set(q,new Set());idx.get(q).add(c)}));
+  return csC={k,l,areas:[...areas.values()],idx};
+}
+const allCases=()=>caseAll().l;
+/* the words for the page of all cases: those of the only subject, or neutral ones */
+const areaW=()=>{const a=caseAll().areas;return a.length===1?a[0]:caseWords()};
+const caseOf=id=>allCases().find(c=>c.id===id);
 const caseDue=c=>{const p=caseProg[c.id];return !!p&&p.due<=Date.now()};
 /* the next useful case: one to repeat, otherwise a new one, easy ones and those about started datasets first */
 function nextCase(not){
-  const l=caseList.filter(c=>c.id!==not),d=l.filter(caseDue).sort((a,b)=>caseProg[a.id].due-caseProg[b.id].due);if(d.length)return d[0];
-  const st=t=>t===curTitle||!!(prog[t]&&prog[t].cards&&Object.keys(prog[t].cards).length),w=c=>c.systems.filter(st).length/c.systems.length-(c.level|0)*.5;
+  const l=allCases().filter(c=>c.id!==not),d=l.filter(caseDue).sort((a,b)=>caseProg[a.id].due-caseProg[b.id].due);if(d.length)return d[0];
+  const st=t=>t===curTitle||!!(prog[t]&&prog[t].cards&&Object.keys(prog[t].cards).length),w=c=>c.systems.filter(st).length/(c.systems.length||1)-(c.level|0)*.5;
   return l.filter(c=>!caseProg[c.id]).sort((a,b)=>w(b)-w(a))[0]||null;
 }
 const caseSys=c=>c.systems.map(dsShort).join(' · ');
-function caseBox(){const c=nextCase();return c?`<div class="box" id="caseBox">🩺 <b>Case: ${esc(c.title)}</b><br><span class="hint">${caseDue(c)?'Time to repeat · ':''}connects ${esc(caseSys(c))}</span><div class="row" style="margin:8px 0 0"><button class="p" data-case="${esc(c.id)}">Solve it</button><button data-act="cases">All cases</button></div></div>`:''}
-/* a structure named in a case: opens in its dataset; plain text while that dataset is not on the device */
-const caseRef=r=>lib[r[0]]&&lib[r[0]].data.nodes.some(n=>n.id===r[1])?`<span class="lk" data-xgo="${esc(r[1])}" data-xt="${esc(r[0])}" tabindex="0" role="link">${esc(r[2])}</span>`:`<span class="tag off">${esc(r[2])}</span>`;
+function caseBox(){const c=nextCase();return c?`<div class="box" id="caseBox">${esc(c.w.icon)} <b>Case: ${esc(c.title)}</b><br><span class="hint">${caseDue(c)?'Time to repeat · ':''}connects ${esc(caseSys(c))}</span><div class="row" style="margin:8px 0 0"><button class="p" data-case="${esc(c.id)}">Solve it</button><button data-act="cases">All cases</button></div></div>`:''}
 function casesWith(n){
-  if(!caseList.length)return [];
-  if(!caseIdx){caseIdx=new Map();caseList.forEach(c=>[...c.qs.flatMap(q=>q.refs),...c.chain.map(s=>s[0]),...(c.dis?[c.dis]:[])].forEach(r=>{const k=r[0]+'|'+r[1];caseIdx.has(k)||caseIdx.set(k,new Set());caseIdx.get(k).add(c)}))}
-  const out=new Set();[{t:curTitle,n},...alsoIn(n)].forEach(x=>(caseIdx.get(x.t+'|'+x.n.id)||[]).forEach(c=>out.add(c)));return [...out];
+  const idx=caseAll().idx,out=new Set();if(idx.size)[{t:curTitle,n},...alsoIn(n)].forEach(x=>(idx.get(x.t+'|'+x.n.id)||[]).forEach(c=>out.add(c)));return [...out];
 }
-const casesHtml=n=>{const l=casesWith(n);return l.length?`<details class="dsec" id="ncases"><summary>In cases (${l.length})</summary>${l.map(c=>`<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>🩺 ${esc(c.title)}</b><small>${esc(caseSys(c))}</small></button></div>`).join('')}</details>`:''};
-/* ---------- Diseases: the dataset DIS names for every disease the affected structures of the other datasets (refs [[title,id,name],...]) ---------- */
-const DIS='Common Diseases';
-/* a disease text has three parts: what happens, typical signs, treatment */
-const fnHtml=n=>n.refs?esc(n.function).replace(/ (Typical|Treatment|Danger signs|Typisch|Behandlung|Warnzeichen): /g,(_,w)=>`<div class="fnp"${/^[DW]/.test(w)?' data-warn':''}><b>${w}:</b> `).replace(/<div class="fnp"[^]*?(?=<div class="fnp"|$)/g,'$&</div>'):esc(n.function);
-const refsHtml=n=>n.refs&&n.refs.length?`<div class="sec" id="nrefs"><b>Affected structures</b><div class="chips">${n.refs.map(caseRef).join('')}</div><p class="hint">For learning, not medical advice. In an emergency call 112 (Europe).</p></div>`:'';
-let disC=null;
-function disWith(n){
-  const d=lib[DIS]&&lib[DIS].data;if(!d||curTitle===DIS)return [];
-  if(!disC||disC.d!==d){disC={d,m:new Map()};d.nodes.forEach(x=>(x.refs||[]).forEach(r=>{const k=r[0]+'|'+r[1];disC.m.has(k)||disC.m.set(k,[]);disC.m.get(k).push(x)}))}
-  return [...new Set([{t:curTitle,n},...alsoIn(n)].flatMap(x=>disC.m.get(x.t+'|'+x.n.id)||[]))];
-}
-const disHtml=n=>{const l=disWith(n);return l.length?`<details class="dsec" id="ndis"><summary>Diseases (${l.length})</summary>${l.map(x=>`<div class="cr"><button class="cgo" data-xgo="${esc(x.id)}" data-xt="${DIS}"><b>${esc(x.name)}</b><small>${esc(clip(x.function,110))}</small></button></div>`).join('')}</details>`:''};
-/* top of the page "Diseases & cases": the parts of the body, or the button that fetches the dataset */
-function disBox(){
-  const d=lib[DIS]&&lib[DIS].data,e=catItems.find(x=>x.title===DIS);if(!d&&!e)return '';
-  if(!d)return `<div class="sec" id="disBox"><b>Look up diseases</b><p class="hint" style="margin:0">${+e.structures||0} entries: how a disease arises, typical signs, treatment and what it can lead to.</p><div class="row"><button class="p" data-act="disget">⬇ Get the diseases</button> <span class="hint">${sizeOf([e])}</span></div><div id="disMsg" aria-live="polite"></div></div>`;
-  const top=d.nodes.filter(n=>!n.parent).map(n=>n.id),g=d.nodes.filter(n=>top.includes(n.parent));
-  const short=t=>t.replace(/^(?:Diseases|Krankheiten): (.)/,(_,x)=>x.toUpperCase());
-  return `<div class="sec" id="disBox"><b>Look up diseases (${d.nodes.filter(n=>n.refs).length})</b><div class="chips">${g.map(n=>`<span class="lk" data-xgo="${esc(n.id)}" data-xt="${DIS}" tabindex="0" role="link">${esc(short(n.name))}</span>`).join('')}</div></div>`;
-}
-async function disGet(b){
-  const e=catItems.find(x=>x.title===DIS);if(!e)return;b.disabled=true;b.textContent='Loading…';
-  try{const j=parseDataset(await fetchDataset(e));j.meta.title=e.title;if(!lib[DIS])await addDataset(j,e.sha1);await markSeen([DIS]);if($('#disBox'))showCases()}
-  catch(err){b.disabled=false;b.textContent='⬇ Get the diseases';if($('#disMsg'))$('#disMsg').innerHTML='<p style="color:var(--dng)">Could not load the diseases'+(navigator.onLine===false?' (you are offline)':'')+': '+esc(err.message)+'</p>'}
-}
+const casesHtml=n=>{const l=casesWith(n);return l.length?`<details class="dsec" id="ncases"><summary>In cases (${l.length})</summary>${l.map(c=>`<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>${esc(c.w.icon)} ${esc(c.title)}</b><small>${esc(caseSys(c))}</small></button></div>`).join('')}</details>`:''};
 let cr=null,caseSysF='';
 document.addEventListener('change',e=>{if(e.target.id==='csys'){caseSysF=e.target.value;showCases()}});
 function showCases(){
   selE=null;ed=null;upLearn();
-  const g=[['To repeat',caseDue],['New',c=>!caseProg[c.id]],['Done',c=>caseProg[c.id]&&!caseDue(c)]],full=caseList.filter(c=>caseProg[c.id]&&caseProg[c.id].r===caseProg[c.id].of).length;
-  const sys=[...new Set(caseList.flatMap(c=>c.systems))].sort((a,b)=>dsShort(a).localeCompare(dsShort(b)));if(!sys.includes(caseSysF))caseSysF='';const pick=caseSysF?caseList.filter(c=>c.systems.includes(caseSysF)):caseList,nx=nextCase();
-  $('#detail').innerHTML='<h2>🩺 Diseases &amp; cases</h2>'+disBox()+'<h3>Solve a case</h3><p class="hint">Short stories in which several systems work together. Examine, say what you suspect, find out what happened and put the events in order.</p>'+
-    (caseList.length?`<div class="bar"><i style="width:${Math.round(full/caseList.length*100)}%"></i></div><p class="hint">${full} of ${caseList.length} solved without a mistake</p>${nx?`<div class="row"><button class="p" data-case="${esc(nx.id)}">Next case: ${esc(nx.title)}</button></div>`:''}<select id="csys" aria-label="System"><option value="">All systems</option>${sys.map(t=>`<option value="${esc(t)}"${t===caseSysF?' selected':''}>${esc(dsShort(t))}</option>`).join('')}</select>`+g.map(([t,f])=>{const l=pick.filter(f).sort((a,b)=>(a.level|0)-(b.level|0));const one=c=>{const p=caseProg[c.id];return `<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>${esc(c.title)}${p&&c.dx?` <span class="hint">(${esc(c.dx[0])})</span>`:''}</b><small>${['Easy','Medium','Hard'][Math.max(0,Math.min(2,(c.level|0)-1))]}${p?` · last ${p.r} of ${p.of}${p.r===p.of?' ✓':''}`:''} · ${esc(caseSys(c))}</small></button></div>`},n=l.length>10?8:l.length;
-      return l.length?`<div class="sec"><b>${t} (${l.length})</b>${l.slice(0,n).map(one).join('')}${l.length>n?`<details class="dsec crest"><summary>All the others (${l.length-n})</summary>${l.slice(n).map(one).join('')}</details>`:''}</div>`:''}).join('')+'<p class="hint">Made-up stories for learning, not medical advice.</p>'
+  const L=allCases(),aw=areaW(),notes=[...new Set(L.map(c=>c.w.note).filter(Boolean))],g=[['To repeat',caseDue],['New',c=>!caseProg[c.id]],['Done',c=>caseProg[c.id]&&!caseDue(c)]],full=L.filter(c=>caseProg[c.id]&&caseProg[c.id].r===caseProg[c.id].of).length;
+  const sys=[...new Set(L.flatMap(c=>c.systems))].sort((a,b)=>dsShort(a).localeCompare(dsShort(b)));if(!sys.includes(caseSysF))caseSysF='';const pick=caseSysF?L.filter(c=>c.systems.includes(caseSysF)):L,nx=nextCase();
+  $('#detail').innerHTML='<h2>'+esc(aw.icon+' '+aw.title)+'</h2>'+patBox()+'<h3>Solve a case</h3><p class="hint">Short stories. Look closer, say what you suspect, find out what happened and put the events in order.</p>'+
+    (L.length?`<div class="bar"><i style="width:${Math.round(full/L.length*100)}%"></i></div><p class="hint">${full} of ${L.length} solved without a mistake</p>${nx?`<div class="row"><button class="p" data-case="${esc(nx.id)}">Next case: ${esc(nx.title)}</button></div>`:''}<select id="csys" aria-label="Topic"><option value="">All topics</option>${sys.map(t=>`<option value="${esc(t)}"${t===caseSysF?' selected':''}>${esc(dsShort(t))}</option>`).join('')}</select>`+g.map(([t,f])=>{const l=pick.filter(f).sort((a,b)=>(a.level|0)-(b.level|0));const one=c=>{const p=caseProg[c.id];return `<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>${esc(c.title)}${p&&c.dx?` <span class="hint">(${esc(c.dx[0])})</span>`:''}</b><small>${['Easy','Medium','Hard'][Math.max(0,Math.min(2,(c.level|0)-1))]}${p?` · last ${p.r} of ${p.of}${p.r===p.of?' ✓':''}`:''} · ${esc(caseSys(c))}</small></button></div>`},n=l.length>10?8:l.length;
+      return l.length?`<div class="sec"><b>${t} (${l.length})</b>${l.slice(0,n).map(one).join('')}${l.length>n?`<details class="dsec crest"><summary>All the others (${l.length-n})</summary>${l.slice(n).map(one).join('')}</details>`:''}</div>`:''}).join('')+notes.map(x=>`<p class="hint">${esc(x)}</p>`).join('')
     :'<div class="row"><button class="p" data-act="caseget">⬇ Get the cases</button></div><div id="caseMsg" aria-live="polite"></div>');
   goTab('l');$('#pDetail').scrollTop=0;pushView({k:'c'});
 }
 function showCase(id,again){
   const c=caseOf(id);if(!c)return showCases();
   selE=null;ed=null;
-  if(again||!cr||cr.id!==id||cr.sha!==caseSha)cr={id,sha:caseSha,i:0,qs:c.qs.map(q=>({ord:shuffle(q.o.map((_,i)=>i)),pick:-1})),ord:shuffle(c.chain.map((_,i)=>i)),k:0,miss:0,bad:-1,over:false,ex:[],sus:-1,so:shuffle([0,1,2,3])};
+  const sig=fpOf(JSON.stringify(c));   /* a new version of the case starts again */
+  if(again||!cr||cr.id!==id||cr.sig!==sig)cr={id,sig,i:0,qs:c.qs.map(q=>({ord:shuffle(q.o.map((_,i)=>i)),pick:-1})),ord:shuffle(c.chain.map((_,i)=>i)),k:0,miss:0,bad:-1,over:false,ex:[],sus:-1,so:shuffle([0,1,2,3])};
   if(cr.k===0&&cr.ord.every((x,i)=>x===i))cr.ord.reverse();
   drawCase();goTab('l');$('#pDetail').scrollTop=0;pushView({k:'c',id});
 }
 function drawCase(){
-  const c=caseOf(cr.id),nq=c.qs.length;upTo('data-act="cases"','Diseases &amp; cases');
-  let h=`<h2>🩺 ${esc(c.title)}</h2><div class="hint" style="margin-bottom:8px">${esc(caseSys(c))}</div><div class="sec note" style="font-size:1.03em;line-height:1.5">${esc(c.story)}</div>`;
+  const c=caseOf(cr.id),nq=c.qs.length,aw=areaW(),step=i=>`<b class="stp"><i>${i+1}</i>${esc(c.w.steps[i])}</b>`;upTo('data-act="cases"',esc(aw.title));
+  let h=`<h2>${esc(c.w.icon)} ${esc(c.title)}</h2><div class="hint" style="margin-bottom:8px">${esc(caseSys(c))}</div><div class="sec note" style="font-size:1.03em;line-height:1.5">${c.dx?step(0):''}${esc(c.story)}</div>`;
   /* first examine, then say what you suspect; whether that was right is told at the end. The suspicion does not count for the result */
   const sx=c.dx?[c.dx[0],...c.sus]:[],wait=c.dx&&cr.sus<0;
-  if(c.dx)h+=`<div class="fc" id="cex" style="min-height:0"><b>🔎 Examine</b>${c.ex.map((x,i)=>cr.ex.includes(i)?`<div class="exr"><small>${esc(x[0])}</small>${esc(x[1])}</div>`:`<button class="qo" data-cex="${i}">${esc(x[0])}</button>`).join('')}`+
+  if(c.dx)h+=`<div class="fc" id="cex" style="min-height:0">${step(1)}${c.ex.map((x,i)=>cr.ex.includes(i)?`<div class="exr"><small>${esc(x[0])}</small>${esc(x[1])}</div>`:`<button class="qo" data-cex="${i}">${esc(x[0])}</button>`).join('')}`+
     (wait?`<p style="margin:16px 0 0"><b>What do you suspect?</b></p>${cr.so.map(i=>`<button class="qo" data-csus="${i}">${esc(sx[i])}</button>`).join('')}`:`<p style="margin:14px 0 0"><span class="hint">Your suspicion:</span> <b>${esc(sx[cr.sus])}</b>${cr.over?(cr.sus?' ✗':' ✓'):''}</p>`)+'</div>';
   for(let k=0;!wait&&k<=Math.min(cr.i,nq-1);k++){
     const q=c.qs[k],s=cr.qs[k],an=s.pick>=0;
     h+=`<div class="fc" id="cq${k}" style="min-height:0"><span class="hint">Question ${k+1} of ${nq}</span><p style="margin-top:4px"><b>${esc(q.q)}</b></p>${s.ord.map(o=>`<button class="qo${an?(o===0?' ok':o===s.pick?' no':''):''}" data-cpick="${o}"${an?' disabled':''}>${esc(q.o[o][0])}</button>`).join('')}`+
-      (an?`<div class="fdb ${s.pick===0?'ok':'no'}">${s.pick===0?'<b>✓ Correct.</b> ':`<b>✗ Not quite.</b> ${esc(q.o[s.pick][1])}<br><b>${esc(q.o[0][0])}:</b> `}${esc(q.o[0][1])}</div><div class="chips">${q.refs.map(caseRef).join('')}</div>`:'')+
+      (an?`<div class="fdb ${s.pick===0?'ok':'no'}">${s.pick===0?'<b>✓ Correct.</b> ':`<b>✗ Not quite.</b> ${esc(q.o[s.pick][1])}<br><b>${esc(q.o[0][0])}:</b> `}${esc(q.o[0][1])}</div><div class="chips">${q.refs.map(pRef).join('')}</div>`:'')+
       (an&&k===cr.i?`<div class="row"><button class="p" data-act="casenext" style="flex:1;min-height:48px">${k<nq-1?'Next question':'Put the events in order'}</button></div>`:'')+'</div>';
   }
   if(cr.i>=nq){
     h+=`<div class="fc" id="cq${nq}" style="min-height:0"><p style="margin-top:0"><b>${cr.over?'How it hangs together':'What came first? Tap the events in order.'}</b></p>`+
-      c.chain.slice(0,cr.k).map((s,i)=>`<div class="rst"><i>${i+1}</i><div>${esc(s[1])}${cr.over?`<div style="margin-top:2px">${caseRef(s[0])}</div>`:''}</div></div>`).join('')+
+      c.chain.slice(0,cr.k).map((s,i)=>`<div class="rst"><i>${i+1}</i><div>${esc(s[1])}${cr.over?`<div style="margin-top:2px">${pRef(s[0])}</div>`:''}</div></div>`).join('')+
       cr.ord.filter(o=>o>=cr.k).map(o=>`<button class="pgb${cr.bad===o?' no':''}" data-cord="${o}">${esc(c.chain[o][1])}</button>`).join('')+(cr.bad>=0?'<p class="hint">Not yet, something else happens before that.</p>':'')+'</div>';
     if(cr.over){
       const p=caseProg[c.id],n=caseMissed(c).length,nx=nextCase(c.id);
-      if(c.dx)h+=`<div class="sec note" id="cdx"><b>Diagnosis</b><strong>${esc(c.dx[0])}</strong><br>${esc(c.dx[1])}<br><span class="hint">${cr.sus?'You suspected: '+esc(sx[cr.sus])+'.':'✓ Your suspicion was right.'}</span>${c.dis&&lib[c.dis[0]]?`<div style="margin-top:8px"><span class="hint">Read more:</span> ${caseRef(c.dis)}</div>`:''}</div>`;
+      if(c.dx)h+=`<div class="sec note" id="cdx">${step(2)}<strong>${esc(c.dx[0])}</strong><br>${esc(c.dx[1])}<br><span class="hint">${cr.sus?'You suspected: '+esc(sx[cr.sus])+'.':'✓ Your suspicion was right.'}</span>${c.dis&&lib[c.dis[0]]?`<div style="margin-top:8px"><span class="hint">Read more:</span> ${pRef(c.dis)}</div>`:''}</div>`;
+      if(c.act)h+=`<div class="sec note" id="cact">${step(3)}${esc(c.act)}</div>`;
       /* why the other suspicions do not fit; the own wrong one stands first */
-      if(c.why)h+=`<div class="sec" id="cwhy"><b>Why not something else?</b>${[1,2,3].sort((a,b)=>(b===cr.sus)-(a===cr.sus)).map(i=>{const w=c.why[i-1];return `<div class="exr"><small>${w[1]&&lib[w[1][0]]?caseRef([w[1][0],w[1][1],sx[i]]):esc(sx[i])}${i===cr.sus?' (your suspicion)':''}</small>${esc(w[0])}</div>`}).join('')}</div>`;
+      if(c.why)h+=`<div class="sec" id="cwhy"><b>Why not something else?</b>${[1,2,3].sort((a,b)=>(b===cr.sus)-(a===cr.sus)).map(i=>{const w=c.why[i-1];return `<div class="exr"><small>${w[1]&&lib[w[1][0]]?pRef([w[1][0],w[1][1],sx[i]]):esc(sx[i])}${i===cr.sus?' (your suspicion)':''}</small>${esc(w[0])}</div>`}).join('')}</div>`;
       h+=`<div class="fdb ${cr.r===cr.of?'ok':'no'}"><b>${cr.r===cr.of?'✓ Case solved without a mistake':cr.r+' of '+cr.of+' right'}</b><br><span class="hint">${cr.r===cr.of?'':(cr.miss>1?cr.miss+' wrong taps in the order. ':'')}Comes back in ${p.ivl} days.</span></div>`+
         `<div class="row">${n?`<button data-act="casestudy">★ Add ${n} structure${n>1?'s':''} to my study list</button>`:''}<button data-act="caseagain">↻ Again</button></div><div class="row">${nx?`<button class="p" data-case="${esc(nx.id)}">Next case: ${esc(nx.title)}</button>`:''}<button data-act="cases">All cases</button></div>`;
     }
@@ -3645,11 +3708,11 @@ function drawPractice(){
   const head=inTest?'<h2>📝 Test</h2>':rnd?`<h2>${rnd}</h2>`:(P_.g==='menu'?'<h2>Learn</h2>':'<h2>🎮 Practice</h2>')+scopeBarHtml(P_.g==='menu'?'m':'')+'<div class="qh cfgx"><span class="hint">Scope</span>'+scopeSel('pscope','Practice scope',sc,o)+'</div>';
   let h=head;
   if(P_.g==='menu'){
-    const ts=(P().tests||[]).slice(-5),sp=P().speed|0,way=(at,ic,t,d)=>`<button ${at}><i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${d}</small></span></button>`,
+    const aw=areaW(),ts=(P().tests||[]).slice(-5),sp=P().speed|0,way=(at,ic,t,d)=>`<button ${at}><i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${d}</small></span></button>`,
       on=ls&&ls.queue.length&&ls.done&&(canResumeMix()||canResume()),di=deckInfo(curTitle),group=(t,...w)=>`<div class="sec"><b>${t}</b><div class="ways two">${w.join('')}</div></div>`;
     h+=(P_.msg?`<p class="hint">${esc(P_.msg)}</p>`:'')+
       `<div class="row"><button class="p" data-pg="learn" style="flex:1;min-height:56px;font-weight:600">🎓 ${on?'Go on with your round ('+ls.queue.length+' left)':'Start a study round'}</button></div><p class="hint">${di&&di.due?di.due+' cards are due today in this dataset.':'Cards and questions, chosen by your schedule.'}</p>`+
-      group('Cards and questions',way('data-m="cards"','🃏','Flashcards','Think, turn over, rate yourself'),way('data-m="quiz"','🎲','Quiz','Endless questions with four answers'),way('data-m="cases"','🩺','Diseases &amp; cases','Look them up or find out what a patient has'),way('data-m="hear"','🎧','Listen','Hear it read aloud, hands free'))+
+      group('Cards and questions',way('data-m="cards"','🃏','Flashcards','Think, turn over, rate yourself'),way('data-m="quiz"','🎲','Quiz','Endless questions with four answers'),way('data-m="cases"',esc(aw.icon),esc(aw.title),esc(aw.lead)),way('data-m="hear"','🎧','Listen','Hear it read aloud, hands free'))+
       '<div class="sec"><b>Test yourself</b><p class="hint" style="margin:0">Like an exam: all questions first, then the result with your weak topics.</p><div class="row r3">'+[10,20,40].map(n=>`<button data-pg="start-test" data-n="${n}">${n} questions</button>`).join('')+'</div>'+(ts.length?'<p class="hint">Your last results: '+ts.map(x=>Math.round(x.r/x.n*100)+'%').join(' · ')+'</p>':'')+'</div>'+
       group('Games and names',way('data-pg="start-match"','🔗','Match pairs','Name and description'),way('data-pg="start-path"','🧭','Order the path','In which order does the blood or the signal flow?'),way('data-pg="start-speed"','⏱','Speed round','As many as you can in '+Math.round(SPEED_MS/1000)+' seconds'+(sp?' · your best: '+sp:'')),way('data-m="conf"','🔀','Mix-ups','What you have confused, side by side'),way('data-m="roots"','🏛','Word roots','Understand Greek and Latin names'))+
       group('Plan and progress',way('data-m="prog"','📈','Progress','What you know, what is still weak'),way('data-m="study"','★','My study list','Learn only what you choose'),way('data-m="plan"','📅','Learn up to a date','For an exam: how much per day'),way('data-m="srs"','⚙','Study settings','New cards per day, daily goal'))+

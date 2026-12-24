@@ -4,6 +4,8 @@ Aufruf: python3 learning-app/datasets/build_cases.py
 Format:  # id | Titel | Schwierigkeit 1-3     > Geschichte     ? Frage     + richtig | Erklaerung     - falsch | warum nicht
          @ sys:Name; sys:Name (Strukturen zur Frage)     ~ sys:Name | Schritt (Ablauf in der richtigen Reihenfolge, 4-6 Schritte)
 Dazu cases/clues.txt: Untersuchungen, Verdacht und Diagnose, cases/why.txt: warum die anderen Verdachte nicht passen (Format im Kopf der Dateien).
+Dazu cases/words.json: Name, Zeichen und die vier Schritte (beobachten, untersuchen, erklaeren, eingreifen) der Sammlung in beiden Sprachen.
+Der Schritt 4 (Feld act) kommt aus dem Teil Treatment/Behandlung der Krankheit; ohne Krankheit aus der Zeile > in clues.txt.
 Namen werden ueber Name oder Zweitnamen im Datensatz gefunden; unbekannte Namen brechen den Bau ab.
 Deutsch: cases/de.txt (gleiche Reihenfolge, ohne @ und Schwierigkeit) -> datasets/de/cases.json; Strukturen und Zahl der Zeilen kommen aus dem Englischen."""
 import json, re, sys, difflib
@@ -27,6 +29,9 @@ def index():
 def clues(cases,errs):
     """cases/clues.txt: Untersuchen (ex), falsche Verdachte (sus) und Diagnose (dx) in beiden Sprachen; Ergebnis {id: {'en':…, 'de':…}}"""
     out={}; c=None; ids={c['id'] for c in cases}
+    ACT={}; PART={'en':(' Treatment: ',' Danger signs: '),'de':(' Behandlung: ',' Warnzeichen: ')}
+    for k,f in (('en','common-diseases.json'),('de','de/common-diseases.json')):
+        for n in json.loads((HERE/f).read_text(encoding='utf-8'))['nodes']: ACT[k,n['id']]=n['function'].partition(PART[k][0])[2].partition(PART[k][1])[0]
     DIS={k:{n['id']:n['name'] for n in json.loads((HERE/f).read_text(encoding='utf-8'))['nodes']} for k,f in (('en','common-diseases.json'),('de','de/common-diseases.json'))}
     for no,l in enumerate((HERE/'cases/clues.txt').read_text(encoding='utf-8').splitlines(),1):
         if not l.strip() or l[0]=='%': continue
@@ -37,12 +42,13 @@ def clues(cases,errs):
         if t=='&':
             if p[0] not in DIS['en']: errs.append(w+': unknown disease '+p[0])
             else:
-                for k in ('en','de'): c[k]['dis']=['Common Diseases',p[0],DIS[k][p[0]]]
+                for k in ('en','de'): c[k]['dis']=['Common Diseases',p[0],DIS[k][p[0]]]; c[k]['act']=ACT[k,p[0]]
             continue
         if len(p)!=(4 if t=='!' else 2) or not all(p): errs.append(w+': wrong number of parts'); continue
         for k,i in (('en',0),('de',1)):
             if t=='=': c[k]['dx'][0]=p[i]
             elif t==':': c[k]['dx'][1]=p[i]
+            elif t=='>': c[k]['act']=p[i]
             elif t=='!': c[k]['ex'].append(p[2*i:2*i+2])
             elif t=='x': c[k]['sus'].append(p[i])
             else: errs.append(w+': unknown line')
@@ -58,7 +64,7 @@ def clues(cases,errs):
     for i in ids:
         for k in ('en','de'):
             x=out.get(i,{}).get(k)
-            if not x or not all(x['dx']) or len(x['ex'])!=3 or len(set(x['sus'])|{x['dx'][0]})!=4 or len(x.get('why',[]))!=3: errs.append(f'clues.txt: {i} incomplete')
+            if not x or not all(x['dx']) or len(x['ex'])!=3 or len(set(x['sus'])|{x['dx'][0]})!=4 or len(x.get('why',[]))!=3 or not x.get('act'): errs.append(f'clues.txt: {i} incomplete')
     return out
 def german(cases,CL):
     """deutsche Fassung: Texte aus cases/de.txt, alles andere aus den englischen Faellen"""
@@ -87,8 +93,9 @@ def german(cases,CL):
         out.append({**e,**CL[e['id']]['de'],'title':g['title'],'story':g['story'],'qs':[{'q':b['q'],'o':b['o'],'refs':[R(r) for r in a['refs']]} for a,b in zip(e['qs'],g['qs'])],'chain':[[R(a[0]),b] for a,b in zip(e['chain'],g['chain'])]})
     if errs: print('\n'.join('ERROR '+e for e in errs)); sys.exit(1)
     long=sum(len(q['o'][0][0])==max(len(o[0]) for o in q['o']) for c in out for q in c['qs']); tot=sum(len(c['qs']) for c in out)
-    (HERE/'de/cases.json').write_text(json.dumps({'type':'wg-cases','version':1,'cases':out},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    (HERE/'de/cases.json').write_text(json.dumps({'type':'wg-cases','version':1,'words':WORDS['de'],'cases':out},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     print(f'   German: {len(out)} cases (right answer is the longest one in {long} of {tot})')
+WORDS=json.loads((HERE/'cases/words.json').read_text(encoding='utf-8'))
 def main():
     IDX,errs,cases,c=index(),[],[],None
     def ref(s,where):
@@ -128,6 +135,6 @@ def main():
     if errs: print('\n'.join('ERROR '+e for e in errs)); sys.exit(1)
     for c in cases: c.update(CL[c['id']]['en'])
     if longest>tot*.4: print(f'   hint: the right answer is the longest one in {longest} of {tot} questions')
-    (HERE/'cases/cases.json').write_text(json.dumps({'type':'wg-cases','version':1,'cases':cases},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    (HERE/'cases/cases.json').write_text(json.dumps({'type':'wg-cases','version':1,'words':WORDS['en'],'cases':cases},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     print(f'ok: {len(cases)} cases, {tot} questions'); german(cases,CL)
 if __name__=='__main__': main()

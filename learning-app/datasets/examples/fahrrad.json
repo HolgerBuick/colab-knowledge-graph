@@ -1,0 +1,900 @@
+{
+ "meta": {
+  "title": "Fahrrad",
+  "language": "Deutsch",
+  "description": "Beispiel für ein Wissensgebiet ohne Medizin: Teile, Kraftfluss, Pannen und drei Fälle.",
+  "pattern": {
+   "name": "Pannen",
+   "about": "woran man sie erkennt und was hilft",
+   "affects": "Betroffene Teile",
+   "parts": [
+    "Typisch",
+    "Abhilfe",
+    "Achtung"
+   ],
+   "warn": [
+    "Achtung"
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "id": "fahrrad",
+   "name": "Fahrrad",
+   "parent": null,
+   "etymology": "Seit 1885 im Deutschen für „Veloziped“ eingeführt",
+   "function": "Fahrzeug mit zwei Rädern, das man mit den Beinen antreibt und durch Lenken im Gleichgewicht hält."
+  },
+  {
+   "id": "antrieb",
+   "name": "Antrieb",
+   "parent": "fahrrad",
+   "etymology": "",
+   "function": "Bringt die Kraft der Beine zum Hinterrad."
+  },
+  {
+   "id": "pedal",
+   "name": "Pedal",
+   "parent": "antrieb",
+   "etymology": "Lateinisch pes, pedis: Fuß",
+   "function": "Trittfläche für den Fuß, dreht sich frei um ihre Achse. Das linke hat ein Linksgewinde, damit es sich beim Treten nicht löst."
+  },
+  {
+   "id": "kurbel",
+   "name": "Kurbel",
+   "parent": "antrieb",
+   "etymology": "",
+   "function": "Hebelarm, der aus dem Tritt nach unten eine Drehung macht."
+  },
+  {
+   "id": "tretlager",
+   "name": "Tretlager",
+   "parent": "antrieb",
+   "etymology": "",
+   "function": "Lagert die Welle zwischen den beiden Kurbeln im Rahmen, sodass sie sich leicht dreht."
+  },
+  {
+   "id": "kettenblatt",
+   "name": "Kettenblatt",
+   "parent": "antrieb",
+   "etymology": "",
+   "function": "Zahnrad an der Kurbel, das die Kette zieht."
+  },
+  {
+   "id": "kette",
+   "name": "Kette",
+   "parent": "antrieb",
+   "etymology": "",
+   "function": "Bewegliche Glieder aus Laschen, Bolzen und Rollen, die den Zug vom vorderen zum hinteren Zahnrad übertragen."
+  },
+  {
+   "id": "ritzel",
+   "name": "Ritzel",
+   "parent": "antrieb",
+   "etymology": "Verwandt mit ritzen",
+   "function": "Kleines Zahnrad am Hinterrad. Je kleiner es ist, desto weiter rollt man pro Tritt und desto schwerer geht es."
+  },
+  {
+   "id": "schaltwerk",
+   "name": "Schaltwerk",
+   "parent": "antrieb",
+   "etymology": "",
+   "function": "Schiebt die Kette hinten von einem Zahnrad auf das nächste und hält sie gespannt."
+  },
+  {
+   "id": "freilauf",
+   "name": "Freilauf",
+   "parent": "antrieb",
+   "etymology": "",
+   "function": "Sperrklinken nehmen das Rad nur in einer Richtung mit, deshalb kann es rollen, während die Füße ruhen."
+  },
+  {
+   "id": "raeder",
+   "name": "Laufräder",
+   "parent": "fahrrad",
+   "etymology": "",
+   "function": "Tragen das Gewicht und rollen auf der Straße."
+  },
+  {
+   "id": "nabe",
+   "name": "Nabe",
+   "parent": "raeder",
+   "etymology": "",
+   "function": "Mitte des Rades, dreht sich auf Kugeln um die Achse."
+  },
+  {
+   "id": "speichen",
+   "name": "Speichen",
+   "parent": "raeder",
+   "etymology": "",
+   "function": "Dünne Drähte unter Zug, die Felge und Nabe verbinden und das Gewicht verteilen."
+  },
+  {
+   "id": "felge",
+   "name": "Felge",
+   "parent": "raeder",
+   "etymology": "",
+   "function": "Ring aus Metall oder Carbon, der den Reifen hält."
+  },
+  {
+   "id": "schlauch",
+   "name": "Schlauch",
+   "parent": "raeder",
+   "etymology": "",
+   "function": "Hält die Luft im Reifen und macht das Rollen weich."
+  },
+  {
+   "id": "mantel",
+   "name": "Mantel",
+   "parent": "raeder",
+   "etymology": "",
+   "function": "Äußere Hülle aus Gummi und Gewebe, die auf der Straße haftet und das Innere schützt."
+  },
+  {
+   "id": "ventil",
+   "name": "Ventil",
+   "parent": "raeder",
+   "etymology": "Lateinisch ventus: Wind",
+   "function": "Lässt Luft hinein, aber nicht von selbst wieder hinaus."
+  },
+  {
+   "id": "bremsen",
+   "name": "Bremsen",
+   "parent": "fahrrad",
+   "etymology": "",
+   "function": "Machen aus Bewegung Wärme und bringen das Rad so zum Stehen."
+  },
+  {
+   "id": "bremshebel",
+   "name": "Bremshebel",
+   "parent": "bremsen",
+   "etymology": "",
+   "function": "Verstärkt die Kraft der Finger und zieht am Seil."
+  },
+  {
+   "id": "bremszug",
+   "name": "Bremszug",
+   "parent": "bremsen",
+   "etymology": "",
+   "function": "Stahlseil in einer Hülle, das den Zug der Hand zur Bremse leitet."
+  },
+  {
+   "id": "bremsbelag",
+   "name": "Bremsbelag",
+   "parent": "bremsen",
+   "etymology": "",
+   "function": "Reibt an der Felge oder Scheibe und nutzt sich dabei ab."
+  },
+  {
+   "id": "licht",
+   "name": "Lichtanlage",
+   "parent": "fahrrad",
+   "etymology": "",
+   "function": "Macht das Rad im Dunkeln sichtbar und beleuchtet den Weg."
+  },
+  {
+   "id": "dynamo",
+   "name": "Nabendynamo",
+   "parent": "licht",
+   "etymology": "Griechisch dynamis: Kraft",
+   "function": "Magnete drehen sich an einer Spule vorbei und erzeugen so Strom."
+  },
+  {
+   "id": "scheinwerfer",
+   "name": "Scheinwerfer",
+   "parent": "licht",
+   "etymology": "",
+   "function": "Bündelt das Licht nach vorn."
+  },
+  {
+   "id": "ruecklicht",
+   "name": "Rücklicht",
+   "parent": "licht",
+   "etymology": "",
+   "function": "Zeigt nach hinten rot an, dass dort jemand fährt."
+  },
+  {
+   "id": "pannen",
+   "name": "Pannen",
+   "parent": "fahrrad",
+   "etymology": "",
+   "function": "Typische Störungen: woran man sie erkennt, was dahintersteckt und wie man sie behebt."
+  },
+  {
+   "id": "plattfuss",
+   "name": "Platter Reifen",
+   "parent": "pannen",
+   "etymology": "",
+   "function": "Ein spitzer Gegenstand oder eine harte Kante beschädigt den Schlauch, und die Luft entweicht. Typisch: Das Rad rollt schwer und schwammig, die Felge schlägt am Bordstein durch. Abhilfe: Loch suchen, flicken oder Schlauch tauschen, vorher den Mantel innen nach dem Übeltäter abtasten. Achtung: Nicht weiterfahren, sonst leidet auch die Felge.",
+   "refs": [
+    [
+     "",
+     "schlauch",
+     "Schlauch"
+    ],
+    [
+     "",
+     "mantel",
+     "Mantel"
+    ],
+    [
+     "",
+     "felge",
+     "Felge"
+    ]
+   ]
+  },
+  {
+   "id": "kettenverschleiss",
+   "name": "Verschlissene Kette",
+   "parent": "pannen",
+   "etymology": "",
+   "function": "Schmutz und Abrieb nutzen die Bolzen ab, dadurch wird die Kette länger und passt nicht mehr in die Zähne. Typisch: Sie springt beim kräftigen Treten, vor allem auf viel benutzten Zahnrädern. Abhilfe: Kette tauschen, bei langem Warten auch die Zahnräder. Achtung: Ein Sprung im Stehen kann zum Sturz führen.",
+   "refs": [
+    [
+     "",
+     "kette",
+     "Kette"
+    ],
+    [
+     "",
+     "ritzel",
+     "Ritzel"
+    ],
+    [
+     "",
+     "kettenblatt",
+     "Kettenblatt"
+    ]
+   ]
+  },
+  {
+   "id": "zug_verstellt",
+   "name": "Verstellte Schaltung",
+   "parent": "pannen",
+   "etymology": "",
+   "function": "Das Schaltseil längt sich oder das Schaltwerk ist verbogen, und die Kette steht nicht mehr genau unter dem Zahnrad. Typisch: Es rattert, Gänge wechseln von selbst oder erst verspätet. Abhilfe: Zugspannung an der Stellschraube nachstellen, ein verbogenes Schaltauge richten.",
+   "refs": [
+    [
+     "",
+     "schaltwerk",
+     "Schaltwerk"
+    ],
+    [
+     "",
+     "kette",
+     "Kette"
+    ],
+    [
+     "",
+     "ritzel",
+     "Ritzel"
+    ]
+   ]
+  },
+  {
+   "id": "belag_runter",
+   "name": "Abgefahrene Bremsbeläge",
+   "parent": "pannen",
+   "etymology": "",
+   "function": "Jede Bremsung reibt etwas Gummi ab, bis das Metall darunter frei liegt. Typisch: Der Hebel lässt sich weit ziehen, es kratzt und schleift. Abhilfe: Beläge auf beiden Seiten erneuern und das Seil nachstellen. Achtung: Kratzt Metall auf Metall, nicht mehr fahren.",
+   "refs": [
+    [
+     "",
+     "bremsbelag",
+     "Bremsbelag"
+    ],
+    [
+     "",
+     "felge",
+     "Felge"
+    ],
+    [
+     "",
+     "bremshebel",
+     "Bremshebel"
+    ]
+   ]
+  },
+  {
+   "id": "speichenbruch",
+   "name": "Speichenbruch",
+   "parent": "pannen",
+   "etymology": "",
+   "function": "Eine Speiche ermüdet durch das ständige Be- und Entlasten und reißt, meist am Bogen neben der Nabe. Typisch: Es knackt, danach eiert das Rad und schleift an der Bremse. Abhilfe: Speiche ersetzen und das Rad zentrieren.",
+   "refs": [
+    [
+     "",
+     "speichen",
+     "Speichen"
+    ],
+    [
+     "",
+     "nabe",
+     "Nabe"
+    ],
+    [
+     "",
+     "felge",
+     "Felge"
+    ]
+   ]
+  },
+  {
+   "id": "kabelbruch",
+   "name": "Kabelbruch am Licht",
+   "parent": "pannen",
+   "etymology": "",
+   "function": "Eine Ader bricht in der Hülle oder ein Stecker rostet, und der Stromkreis ist unterbrochen. Typisch: Das Licht flackert beim Rütteln oder bleibt auf einer Seite aus. Abhilfe: Stecker reinigen, Kabel prüfen und ersetzen. Achtung: Ohne Rücklicht wird man nachts leicht übersehen.",
+   "refs": [
+    [
+     "",
+     "dynamo",
+     "Nabendynamo"
+    ],
+    [
+     "",
+     "ruecklicht",
+     "Rücklicht"
+    ],
+    [
+     "",
+     "scheinwerfer",
+     "Scheinwerfer"
+    ]
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "pedal",
+   "to": "kurbel",
+   "name": "Tretkraft",
+   "function": "Der Fuß drückt auf das Pedal und zieht die Kurbel nach unten."
+  },
+  {
+   "id": "e2",
+   "from": "kurbel",
+   "to": "kettenblatt",
+   "name": "Drehung",
+   "function": "Die Kurbel ist fest mit dem Kettenblatt verbunden und dreht es mit."
+  },
+  {
+   "id": "e3",
+   "from": "kettenblatt",
+   "to": "kette",
+   "name": "Zug",
+   "function": "Die Zähne greifen in die Kette und ziehen ihren oberen Teil nach vorn."
+  },
+  {
+   "id": "e4",
+   "from": "kette",
+   "to": "ritzel",
+   "name": "Zug nach hinten",
+   "function": "Die Kette dreht das Ritzel am Hinterrad."
+  },
+  {
+   "id": "e5",
+   "from": "ritzel",
+   "to": "freilauf",
+   "name": "Mitnahme",
+   "function": "Die Drehung des Ritzels geht auf die Sperrklinken über."
+  },
+  {
+   "id": "e6",
+   "from": "freilauf",
+   "to": "nabe",
+   "name": "Antrieb des Rades",
+   "function": "Die Klinken rasten ein und nehmen die Nabe mit."
+  },
+  {
+   "id": "e7",
+   "from": "nabe",
+   "to": "speichen",
+   "name": "Zug an den Drähten",
+   "function": "Die Nabe zieht über die Speichen am Rand des Rades."
+  },
+  {
+   "id": "e8",
+   "from": "speichen",
+   "to": "felge",
+   "name": "Kraft nach außen",
+   "function": "Die Speichen geben die Drehung an die Felge weiter."
+  },
+  {
+   "id": "e9",
+   "from": "felge",
+   "to": "mantel",
+   "name": "Vortrieb",
+   "function": "Die Felge dreht den Mantel, der sich von der Straße abstößt."
+  },
+  {
+   "id": "e10",
+   "from": "schaltwerk",
+   "to": "kette",
+   "name": "Gangwechsel",
+   "function": "Das Schaltwerk führt die Kette seitlich auf ein anderes Zahnrad."
+  },
+  {
+   "id": "e11",
+   "from": "bremshebel",
+   "to": "bremszug",
+   "name": "Zug der Hand",
+   "function": "Der Hebel zieht das Seil in seiner Hülle."
+  },
+  {
+   "id": "e12",
+   "from": "bremszug",
+   "to": "bremsbelag",
+   "name": "Anpressen",
+   "function": "Das Seil drückt die Beläge gegen die Felge."
+  },
+  {
+   "id": "e13",
+   "from": "bremsbelag",
+   "to": "felge",
+   "name": "Reibung",
+   "function": "Der Belag reibt an der Felge und bremst sie."
+  },
+  {
+   "id": "e14",
+   "from": "ventil",
+   "to": "schlauch",
+   "name": "Luft",
+   "function": "Beim Pumpen strömt Luft durch das Ventil in den Schlauch."
+  },
+  {
+   "id": "e15",
+   "from": "dynamo",
+   "to": "scheinwerfer",
+   "name": "Strom nach vorn",
+   "function": "Der Dynamo versorgt den Scheinwerfer."
+  },
+  {
+   "id": "e16",
+   "from": "scheinwerfer",
+   "to": "ruecklicht",
+   "name": "Strom nach hinten",
+   "function": "Vom Scheinwerfer führt ein Kabel weiter zum Rücklicht."
+  },
+  {
+   "id": "e17",
+   "from": "kettenverschleiss",
+   "to": "zug_verstellt",
+   "name": "Ähnliche Zeichen",
+   "function": "Eine gelängte Kette schaltet auch schlechter, deshalb zuerst die Kette messen."
+  }
+ ],
+ "cases": {
+  "words": {
+   "icon": "🔧",
+   "title": "Pannen & Fälle",
+   "lead": "Nachschlagen oder herausfinden, was kaputt ist",
+   "steps": [
+    "Beobachten",
+    "Prüfen",
+    "Ursache",
+    "Reparatur"
+   ]
+  },
+  "list": [
+   {
+    "id": "kettensprung",
+    "title": "Der Sprung am Berg",
+    "level": 1,
+    "story": "Jonas tritt am Anstieg kräftig in die Pedale. Plötzlich rutscht der Fuß ins Leere, dann greift es wieder. Auf der Ebene läuft das Rad ruhig. Seit vier Jahren hat er nur Öl nachgegeben.",
+    "dx": [
+     "Verschlissene Kette",
+     "Sie ist länger geworden und springt unter Last über die Zähne."
+    ],
+    "sus": [
+     "Verstellte Schaltung",
+     "Defekter Freilauf",
+     "Lockeres Pedal"
+    ],
+    "ex": [
+     [
+      "Kette messen",
+      "24 Glieder sind deutlich länger als 30,5 cm"
+     ],
+     [
+      "Andere Gänge probieren",
+      "Auf dem selten benutzten Zahnrad springt nichts"
+     ],
+     [
+      "Hinterrad von Hand rückwärts und vorwärts drehen",
+      "Greift jedes Mal sofort"
+     ]
+    ],
+    "why": [
+     [
+      "Dann würde es auch ohne Last rattern und von selbst schalten.",
+      [
+       "",
+       "zug_verstellt",
+       "Verstellte Schaltung"
+      ]
+     ],
+     [
+      "Er würde in jedem Gang durchrutschen, nicht nur auf den viel benutzten Zahnrädern.",
+      null
+     ],
+     [
+      "Es würde bei jeder Umdrehung wackeln, auch auf der Ebene.",
+      null
+     ]
+    ],
+    "dis": [
+     "",
+     "kettenverschleiss",
+     "Verschlissene Kette"
+    ],
+    "act": "Eine neue Kette, und dazu die abgenutzten Zahnräder, denn eine neue Kette passt nicht mehr zu ihnen. Wer rechtzeitig wechselt, spart sich die Zahnräder.",
+    "qs": [
+     {
+      "q": "Warum wird eine Kette mit der Zeit länger?",
+      "o": [
+       [
+        "Die Bolzen in den Gelenken nutzen sich ab",
+        "Jedes Gelenk bekommt etwas Spiel, zusammen macht das mehrere Millimeter aus."
+       ],
+       [
+        "Der Stahl der Laschen dehnt sich durch Wärme aus",
+        "Die Wärme beim Fahren ist viel zu gering dafür."
+       ],
+       [
+        "Öl lässt das Metall langsam aufquellen",
+        "Stahl nimmt kein Öl auf. Fehlendes Öl schadet, nicht vorhandenes."
+       ],
+       [
+        "Das Schaltwerk zieht sie mit seiner Feder in die Länge",
+        "Die Feder ist schwach, sie hält die Kette nur straff."
+       ]
+      ],
+      "refs": [
+       [
+        "",
+        "kette",
+        "Kette"
+       ],
+       [
+        "",
+        "schaltwerk",
+        "Schaltwerk"
+       ]
+      ]
+     },
+     {
+      "q": "Warum springt sie gerade am Berg?",
+      "o": [
+       [
+        "Dort ist der Zug an der Kette am größten",
+        "Unter starkem Zug klettern die zu langen Glieder über die Zahnspitzen."
+       ],
+       [
+        "Bergauf hängt die Kette stärker durch",
+        "Der obere Teil ist beim Treten immer straff."
+       ],
+       [
+        "Die Luft im Reifen wird bergauf knapper",
+        "Der Reifendruck hat mit der Kette nichts zu tun."
+       ],
+       [
+        "Bergauf dreht der Freilauf rückwärts",
+        "Er dreht wie immer, nur langsamer."
+       ]
+      ],
+      "refs": [
+       [
+        "",
+        "ritzel",
+        "Ritzel"
+       ],
+       [
+        "",
+        "kettenblatt",
+        "Kettenblatt"
+       ]
+      ]
+     }
+    ],
+    "chain": [
+     [
+      [
+       "",
+       "kette",
+       "Kette"
+      ],
+      "Schmutz reibt in den Gelenken der Kette."
+     ],
+     [
+      [
+       "",
+       "kettenverschleiss",
+       "Verschlissene Kette"
+      ],
+      "Die Kette wird Jahr für Jahr länger."
+     ],
+     [
+      [
+       "",
+       "ritzel",
+       "Ritzel"
+      ],
+      "Die Zähne nutzen sich passend dazu ab."
+     ],
+     [
+      [
+       "",
+       "pedal",
+       "Pedal"
+      ],
+      "Am Berg tritt Jonas mit voller Kraft."
+     ],
+     [
+      [
+       "",
+       "kettenverschleiss",
+       "Verschlissene Kette"
+      ],
+      "Die Kette springt über die Zähne."
+     ]
+    ]
+   },
+   {
+    "id": "dunkel",
+    "title": "Das launische Rücklicht",
+    "level": 2,
+    "story": "Auf dem Heimweg winkt jemand: „Dein Rücklicht ist aus!“ Als Aylin anhält und nachsieht, brennt es. Auf dem Kopfsteinpflaster geht es wieder aus. Vorn leuchtet es die ganze Zeit.",
+    "dx": [
+     "Kabelbruch am Licht",
+     "Die Leitung nach hinten hat nur noch zeitweise Kontakt."
+    ],
+    "sus": [
+     "Defekter Dynamo",
+     "Durchgebrannte Lampe",
+     "Lichtschalter steht auf „Aus“"
+    ],
+    "ex": [
+     [
+      "Kabel am Hinterrad bewegen",
+      "Das Licht geht an und aus"
+     ],
+     [
+      "Scheinwerfer ansehen",
+      "Leuchtet gleichmäßig"
+     ],
+     [
+      "Rücklicht direkt anschließen",
+      "Leuchtet einwandfrei"
+     ]
+    ],
+    "why": [
+     [
+      "Dann wäre es auch vorn dunkel, denn beide Lampen hängen am selben Dynamo.",
+      [
+       "",
+       "dynamo",
+       "Nabendynamo"
+      ]
+     ],
+     [
+      "Eine durchgebrannte Lampe geht nicht von selbst wieder an.",
+      null
+     ],
+     [
+      "Dann bliebe auch der Scheinwerfer aus.",
+      null
+     ]
+    ],
+    "dis": [
+     "",
+     "kabelbruch",
+     "Kabelbruch am Licht"
+    ],
+    "act": "Das Kabel ersetzen und mit etwas Spielraum verlegen, damit es nicht wieder knickt. Bis dahin hilft ein Ansteck-Rücklicht.",
+    "qs": [
+     {
+      "q": "Was verrät, dass der Dynamo in Ordnung ist?",
+      "o": [
+       [
+        "Der Scheinwerfer leuchtet weiter",
+        "Vorn und hinten kommt der Strom aus derselben Quelle. Der Fehler liegt also dahinter."
+       ],
+       [
+        "Das Rad rollt leicht",
+        "Auch ein defekter Dynamo kann leicht laufen."
+       ],
+       [
+        "Das Rücklicht ist rot",
+        "Die Farbe kommt von der Abdeckung."
+       ],
+       [
+        "Es passiert nur nachts",
+        "Tagsüber fällt es nur niemandem auf."
+       ]
+      ],
+      "refs": [
+       [
+        "",
+        "dynamo",
+        "Nabendynamo"
+       ],
+       [
+        "",
+        "scheinwerfer",
+        "Scheinwerfer"
+       ]
+      ]
+     }
+    ],
+    "chain": [
+     [
+      [
+       "",
+       "ruecklicht",
+       "Rücklicht"
+      ],
+      "Das Kabel reibt lange an einer Kante."
+     ],
+     [
+      [
+       "",
+       "kabelbruch",
+       "Kabelbruch am Licht"
+      ],
+      "Im Inneren bricht eine Ader."
+     ],
+     [
+      [
+       "",
+       "ruecklicht",
+       "Rücklicht"
+      ],
+      "Beim Rütteln verlieren die Enden den Kontakt."
+     ],
+     [
+      [
+       "",
+       "ruecklicht",
+       "Rücklicht"
+      ],
+      "Das Rücklicht geht aus."
+     ]
+    ]
+   },
+   {
+    "id": "schleifen",
+    "title": "Es kratzt beim Bremsen",
+    "level": 1,
+    "story": "Mehmet zieht den Bremshebel fast bis zum Lenker. Es kratzt laut, und das Rad wird kaum langsamer. Im Herbst ging es noch gut.",
+    "dx": [
+     "Abgefahrene Bremsbeläge",
+     "Der Gummi ist verbraucht, Metall reibt auf Metall."
+    ],
+    "sus": [
+     "Nasse Felge",
+     "Speichenbruch",
+     "Gerissenes Bremsseil"
+    ],
+    "ex": [
+     [
+      "Beläge ansehen",
+      "Die Rillen sind weg, eine Metallkante schaut heraus"
+     ],
+     [
+      "Felge mit dem Finger prüfen",
+      "Trocken, mit frischen Kratzern"
+     ],
+     [
+      "Rad drehen und von hinten ansehen",
+      "Läuft gerade"
+     ]
+    ],
+    "why": [
+     [
+      "Nässe bremst schlechter, kratzt aber nicht, und die Felge war trocken.",
+      null
+     ],
+     [
+      "Dann würde das Rad eiern.",
+      [
+       "",
+       "speichenbruch",
+       "Speichenbruch"
+      ]
+     ],
+     [
+      "Dann ginge der Hebel ohne Widerstand durch und nichts würde reiben.",
+      [
+       "",
+       "bremszug",
+       "Bremszug"
+      ]
+     ]
+    ],
+    "dis": [
+     "",
+     "belag_runter",
+     "Abgefahrene Bremsbeläge"
+    ],
+    "act": "Beläge auf beiden Seiten tauschen und das Seil nachstellen. Bis dahin schieben, denn die zerkratzte Felge wird mit jeder Bremsung dünner.",
+    "qs": [
+     {
+      "q": "Warum lässt sich der Hebel so weit ziehen?",
+      "o": [
+       [
+        "Der dünne Belag hat einen längeren Weg bis zur Felge",
+        "Das Seil muss die Bremse weiter bewegen, bevor sie greift."
+       ],
+       [
+        "Der Hebel ist durch die Kälte weich geworden",
+        "Metall wird im Winter nicht weich."
+       ],
+       [
+        "Im Reifen fehlt Luft",
+        "Der Reifendruck ändert den Weg der Bremse nicht."
+       ],
+       [
+        "Die Kette ist zu lang",
+        "Kette und Bremse haben nichts miteinander zu tun."
+       ]
+      ],
+      "refs": [
+       [
+        "",
+        "bremsbelag",
+        "Bremsbelag"
+       ],
+       [
+        "",
+        "bremshebel",
+        "Bremshebel"
+       ],
+       [
+        "",
+        "bremszug",
+        "Bremszug"
+       ]
+      ]
+     }
+    ],
+    "chain": [
+     [
+      [
+       "",
+       "bremsbelag",
+       "Bremsbelag"
+      ],
+      "Jede Bremsung reibt etwas Gummi ab."
+     ],
+     [
+      [
+       "",
+       "bremshebel",
+       "Bremshebel"
+      ],
+      "Der Hebel muss immer weiter gezogen werden."
+     ],
+     [
+      [
+       "",
+       "belag_runter",
+       "Abgefahrene Bremsbeläge"
+      ],
+      "Das Metall im Belag liegt frei."
+     ],
+     [
+      [
+       "",
+       "felge",
+       "Felge"
+      ],
+      "Die Felge bekommt Kratzer."
+     ]
+    ]
+   }
+  ]
+ }
+}

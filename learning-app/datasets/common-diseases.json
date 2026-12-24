@@ -2,7 +2,24 @@
  "meta": {
   "title": "Common Diseases",
   "language": "English",
-  "description": "Frequent and important diseases of all organ systems: how they arise, typical signs and treatment, what leads to what, linked to the affected structures in the other datasets."
+  "description": "Frequent and important diseases of all organ systems: how they arise, typical signs and treatment, what leads to what, linked to the affected structures in the other datasets.",
+  "homonyms": [
+   "tetanus"
+  ],
+  "pattern": {
+   "name": "Diseases",
+   "about": "how a disease arises, typical signs, treatment and what it can lead to.",
+   "affects": "Affected structures",
+   "parts": [
+    "Typical",
+    "Treatment",
+    "Danger signs"
+   ],
+   "warn": [
+    "Danger signs"
+   ],
+   "note": "For learning, not medical advice. In an emergency call 112 (Europe)."
+  }
  },
  "nodes": [
   {

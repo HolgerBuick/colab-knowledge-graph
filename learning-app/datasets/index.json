@@ -8,15 +8,15 @@
    "description": "Heart, blood vessels, blood and their regulation: anatomy, blood flow, electrical conduction, cardiac cycle, haemodynamics, clotting and control of blood pressure, with etymology and function.",
    "structures": 445,
    "connections": 246,
-   "bytes": 196076,
-   "sha1": "ed2c92039b52",
+   "bytes": 196133,
+   "sha1": "a8d3774db5b9",
    "de": {
     "file": "de/cardiovascular-system.json",
     "label": "Herz-Kreislauf-System des Menschen",
     "language": "Deutsch",
     "description": "Herz, Blutgefäße, Blut und ihre Steuerung: Anatomie, Blutfluss, Erregungsleitung, Herzzyklus, Hämodynamik, Gerinnung und Blutdruckregelung, mit Wortherkunft und Funktion.",
-    "bytes": 233635,
-    "sha1": "16de6341fc0a"
+    "bytes": 233698,
+    "sha1": "6465e228c53b"
    }
   },
   {
@@ -44,15 +44,43 @@
    "description": "Frequent and important diseases of all organ systems: how they arise, typical signs and treatment, what leads to what, linked to the affected structures in the other datasets.",
    "structures": 288,
    "connections": 180,
-   "bytes": 239413,
-   "sha1": "3c3daca893f0",
+   "bytes": 239805,
+   "sha1": "d28a654ad644",
+   "pattern": {
+    "name": "Diseases",
+    "about": "how a disease arises, typical signs, treatment and what it can lead to.",
+    "affects": "Affected structures",
+    "parts": [
+     "Typical",
+     "Treatment",
+     "Danger signs"
+    ],
+    "warn": [
+     "Danger signs"
+    ],
+    "note": "For learning, not medical advice. In an emergency call 112 (Europe)."
+   },
    "de": {
     "file": "de/common-diseases.json",
     "label": "Häufige Krankheiten",
     "language": "Deutsch",
     "description": "Häufige und wichtige Krankheiten aller Organsysteme: wie sie entstehen, typische Zeichen und Behandlung, was wozu führt, verknüpft mit den betroffenen Strukturen der anderen Bibliotheken.",
-    "bytes": 271132,
-    "sha1": "56276528c5f9"
+    "bytes": 271547,
+    "sha1": "31b7eabd086c",
+    "pattern": {
+     "name": "Krankheiten",
+     "about": "wie eine Krankheit entsteht, typische Zeichen, Behandlung und was daraus folgen kann.",
+     "affects": "Betroffene Strukturen",
+     "parts": [
+      "Typisch",
+      "Behandlung",
+      "Warnzeichen"
+     ],
+     "warn": [
+      "Warnzeichen"
+     ],
+     "note": "Zum Lernen, keine medizinische Beratung. Im Notfall 112 anrufen (Europa)."
+    }
    }
   },
   {
@@ -62,15 +90,15 @@
    "description": "Mouth, oesophagus, stomach, intestines, liver, bile and pancreas, gut wall, enzymes, absorption, hormones and movement, blood supply and common disorders, with etymology and function.",
    "structures": 286,
    "connections": 105,
-   "bytes": 108073,
-   "sha1": "a06ccf24414a",
+   "bytes": 108129,
+   "sha1": "f130b801e9e8",
    "de": {
     "file": "de/digestive-system.json",
     "label": "Verdauungssystem des Menschen",
     "language": "Deutsch",
     "description": "Mund, Speiseröhre, Magen, Darm, Leber, Galle und Bauchspeicheldrüse, Darmwand, Enzyme, Aufnahme, Hormone und Bewegung, Blutversorgung und häufige Krankheiten, mit Wortherkunft und Funktion.",
-    "bytes": 129060,
-    "sha1": "f98272f685c8"
+    "bytes": 129116,
+    "sha1": "3888315f75ea"
    }
   },
   {
@@ -152,15 +180,15 @@
    "description": "Male and female organs, egg and sperm cells, hormones and cycle, fertilisation, early development, placenta, fetal circulation, pregnancy, birth, breastfeeding, life stages, contraception and disorders, with etymology and function.",
    "structures": 426,
    "connections": 206,
-   "bytes": 164198,
-   "sha1": "a2f0273cb57e",
+   "bytes": 164258,
+   "sha1": "0dfe0fe12af5",
    "de": {
     "file": "de/reproductive-system.json",
     "label": "Fortpflanzungssystem des Menschen",
     "language": "Deutsch",
     "description": "Männliche und weibliche Organe, Ei- und Samenzellen, Hormone und Zyklus, Befruchtung, frühe Entwicklung, Plazenta, Kreislauf vor der Geburt, Schwangerschaft, Geburt, Stillen, Lebensphasen, Verhütung und Krankheiten, mit Wortherkunft und Funktion.",
-    "bytes": 199600,
-    "sha1": "443f3c8cb6c4"
+    "bytes": 199660,
+    "sha1": "6cd50e13f601"
    }
   },
   {
@@ -188,15 +216,15 @@
    "description": "Bones, joints and bone tissue: skull, spine, thorax, limbs and pelvis, joint types and ligaments, bone structure, development, repair and calcium balance, with etymology and function.",
    "structures": 337,
    "connections": 54,
-   "bytes": 110532,
-   "sha1": "944ac9017ab8",
+   "bytes": 110628,
+   "sha1": "1b784c14e1d5",
    "de": {
     "file": "de/skeletal-system.json",
     "label": "Skelettsystem des Menschen",
     "language": "Deutsch",
     "description": "Knochen, Gelenke und Knochengewebe: Schädel, Wirbelsäule, Brustkorb, Gliedmaßen und Becken, Gelenktypen und Bänder, Knochenaufbau, Entwicklung, Heilung und Kalziumhaushalt, mit Wortherkunft und Funktion.",
-    "bytes": 135430,
-    "sha1": "a98bd7054ab6"
+    "bytes": 135526,
+    "sha1": "9fb34402e049"
    }
   },
   {
@@ -206,15 +234,15 @@
    "description": "Skin with hair, nails and glands, touch and pain, eye and vision, ear, hearing and balance, smell, taste and their common disorders, with etymology and function.",
    "structures": 388,
    "connections": 170,
-   "bytes": 140169,
-   "sha1": "351e414aedb5",
+   "bytes": 140231,
+   "sha1": "d0c701db7467",
    "de": {
     "file": "de/skin-and-senses.json",
     "label": "Haut und Sinne des Menschen",
     "language": "Deutsch",
     "description": "Haut mit Haaren, Nägeln und Drüsen, Berührung und Schmerz, Auge und Sehen, Ohr, Hören und Gleichgewicht, Riechen, Schmecken und häufige Krankheiten, mit Wortherkunft und Funktion.",
-    "bytes": 170211,
-    "sha1": "b31af7009092"
+    "bytes": 170273,
+    "sha1": "9572415c883d"
    }
   },
   {
@@ -224,26 +252,50 @@
    "description": "Kidneys, nephron and urinary tract: filtration, tubular transport, water, salt and blood pressure control, acid-base balance, hormones, bladder control, development and common disorders, with etymology and function.",
    "structures": 335,
    "connections": 125,
-   "bytes": 125363,
-   "sha1": "635badd55c30",
+   "bytes": 125401,
+   "sha1": "cd2b869f7be3",
    "de": {
     "file": "de/urinary-system.json",
     "label": "Harnsystem des Menschen",
     "language": "Deutsch",
     "description": "Nieren, Nephron und Harnwege: Filtration, Transport im Tubulus, Regelung von Wasser, Salz und Blutdruck, Säure-Basen-Haushalt, Hormone, Blasensteuerung, Entwicklung und häufige Krankheiten, mit Wortherkunft und Funktion.",
-    "bytes": 149596,
-    "sha1": "9aa2844145e9"
+    "bytes": 149634,
+    "sha1": "83347b3388ee"
    }
   }
  ],
  "cases": {
   "file": "cases/cases.json",
   "count": 70,
-  "sha1": "a677bb0beea9",
+  "sha1": "6e1ed10eb8b5",
   "de": {
    "file": "de/cases.json",
    "count": 70,
-   "sha1": "660ea20bdfa1"
+   "sha1": "f36553e831cd",
+   "words": {
+    "icon": "🩺",
+    "title": "Krankheiten & Fälle",
+    "lead": "Nachschlagen oder herausfinden, was ein Patient hat",
+    "steps": [
+     "Anamnese",
+     "Untersuchung",
+     "Diagnose",
+     "Therapie"
+    ],
+    "note": "Erfundene Geschichten zum Lernen, keine medizinische Beratung."
+   }
+  },
+  "words": {
+   "icon": "🩺",
+   "title": "Diseases & cases",
+   "lead": "Look them up or find out what a patient has",
+   "steps": [
+    "History",
+    "Examination",
+    "Diagnosis",
+    "Treatment"
+   ],
+   "note": "Made-up stories for learning, not medical advice."
   }
  }
 }

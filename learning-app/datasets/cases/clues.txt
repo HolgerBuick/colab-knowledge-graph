@@ -1,5 +1,6 @@
 % Untersuchen, Verdacht und Diagnose zu jedem Fall, beide Sprachen in einer Zeile.
 % # id   = Diagnose | deutsch   : ein Satz dazu | deutsch   ! Untersuchung | Befund | deutsch | deutsch (3 Zeilen)   x falscher Verdacht | deutsch (3 Zeilen)
+% > Therapie | deutsch   nur bei Fällen ohne Krankheit (&); sonst kommt sie aus dem Text der Krankheit
 % & id der Krankheit in datasets/diseases (freiwillig): verbindet den gelösten Fall mit seinem Eintrag in den Häufigen Krankheiten
 # asthma
 & asthma
@@ -204,6 +205,7 @@ x Muscle weakness from birth | Angeborene Muskelschwäche
 # spinalinjury
 = Injury to one half of the spinal cord | Verletzung einer Rückenmarkshälfte
 : Pathways that cross at different levels explain the split loss (Brown-Séquard syndrome). | Bahnen, die auf verschiedenen Höhen kreuzen, erklären den geteilten Ausfall (Brown-Séquard-Syndrom).
+> Emergency: lie still, leave the knife in place if it is still there, call for help. In hospital the wound is cleaned and closed. Then training starts early, because fibres that were only squeezed can recover. | Notfall: still liegen bleiben, ein noch steckendes Messer nicht herausziehen, Hilfe rufen. In der Klinik wird die Wunde gereinigt und verschlossen. Danach beginnt früh das Training, denn nur gequetschte Fasern können sich erholen.
 ! Test the reflexes after some weeks | Too brisk in the right leg | Reflexe nach einigen Wochen prüfen | Am rechten Bein zu lebhaft
 ! Tuning fork on the ankle | Not felt on the right, felt on the left | Stimmgabel am Knöchel | Rechts nicht gespürt, links schon
 ! Test arms and face | Normal | Arme und Gesicht prüfen | Normal
@@ -253,6 +255,7 @@ x Frostbite | Erfrierung
 # pregnancytest
 = Early pregnancy | Frühe Schwangerschaft
 : The embryo announces itself with hCG and keeps the corpus luteum alive. | Der Embryo meldet sich mit hCG und hält den Gelbkörper am Leben.
+> Nothing to cure: a pregnancy is no illness. Folic acid lowers the risk of an open spine in the child, no alcohol, no smoking, and regular check-ups. Small meals often ease the sickness. | Nichts zu heilen: Eine Schwangerschaft ist keine Krankheit. Folsäure senkt das Risiko für einen offenen Rücken beim Kind, dazu kein Alkohol, kein Rauchen und regelmäßige Vorsorge. Kleine Mahlzeiten lindern oft die Übelkeit.
 ! Ultrasound | A small sac in the uterus | Ultraschall | Eine kleine Fruchthöhle in der Gebärmutter
 ! Repeat the blood test | hCG has doubled in two days | Bluttest wiederholen | hCG hat sich in zwei Tagen verdoppelt
 ! Take the temperature | 37.1 °C, slightly higher than before ovulation | Temperatur messen | 37,1 °C, etwas höher als vor dem Eisprung

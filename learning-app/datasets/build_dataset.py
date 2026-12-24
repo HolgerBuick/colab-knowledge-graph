@@ -11,6 +11,7 @@ Other names (synonyms.txt, optional):  id | name; name
 German version (de.txt):  id | Name | Funktion | Zweitname; Zweitname   and   from > to | Name | Funktion   (connections in the order of edges.txt).
   Same ids and same title as the English dataset, so progress, notes and pictures stay when the user switches the language. Written to de/<file>.json;
   the origins of the names are translated by etym_de.py (words: de_words.txt). Change an English text -> change its line in de.txt too.
+Pattern words (pattern.json, optional): makes the entries with links patterns (see ARCHITEKTUR.md, four levels)
 Links to other datasets (links.txt, optional; used by 'diseases'):  id | sys:Name; sys:Name   (sys = SYS in build_cases.py) -> field refs [[title, id, name], ...]
 Containment ("is part of") belongs in the tree, never in edges.
 """
@@ -47,6 +48,16 @@ GERMAN={   # name shown in the app, description
  'skin_senses':('Haut und Sinne des Menschen','Haut mit Haaren, Nägeln und Drüsen, Berührung und Schmerz, Auge und Sehen, Ohr, Hören und Gleichgewicht, Riechen, Schmecken und häufige Krankheiten, mit Wortherkunft und Funktion.'),
  'cell_biology':('Zellbiologie','Aufbau und Funktion der Zelle: Membran und Transport, Organellen, Zytoskelett, Zellkontakte, Biomoleküle, Genexpression, Signalübertragung, Zellzyklus, Zelltod und Zelltypen, mit Wortherkunft und Funktion.'),
  'diseases':('Häufige Krankheiten','Häufige und wichtige Krankheiten aller Organsysteme: wie sie entstehen, typische Zeichen und Behandlung, was wozu führt, verknüpft mit den betroffenen Strukturen der anderen Bibliotheken.'),
+}
+# same name, different thing: in this dataset these names (small letters, English and German) are never joined with entries of other datasets -> meta.homonyms
+HOMONYMS={
+ 'diseases':['tetanus'],
+ 'skeletal':['foramen ovale','central canal','epiphyse','unterkieferast'],
+ 'digestive':['chief cells','hauptzellen'],
+ 'urinary':['hauptzellen'],
+ 'reproductive':['corona radiata','wechseljahre'],
+ 'skin_senses':['granular layer','vasodilatation'],
+ 'cardiovascular':['infundibulum','dehnbarkeit'],
 }
 SRC=OUT=TITLE=DESC=None
 def select(name):
@@ -129,6 +140,11 @@ def parse_links(nodes):
             else: errs.append(f'links.txt:{ln} {i}: "{r.strip()}" not found')
     return errs
 
+def extra_meta(name,lang):
+    """homonyms, and pattern.json: the words of a dataset whose entries are patterns (name, about, affects, parts, warn, note)"""
+    m={'homonyms':HOMONYMS[name]} if name in HOMONYMS else {}; f=SRC/'pattern.json'
+    if f.exists(): m['pattern']=json.loads(f.read_text(encoding='utf-8'))[lang]
+    return m
 def nums(s):
     """numbers of a text, written the same way for both languages (1,500 = 1.500, 2.5 = 2,5)"""
     s=re.sub(r'(?<=\d)[.,](?=\d{3}(?!\d))','',s); return Counter(re.findall(r'\d+(?:\.\d+)?',re.sub(r'(?<=\d),(?=\d)','.',s)))
@@ -171,7 +187,7 @@ def run_de(name,data):
         edges.append(text(x,p,ln,{'id':x['id'],'from':x['from'],'to':x['to'],'name':''}))
     if errs: print('\n'.join('ERROR '+e for e in errs)); sys.exit(1)
     label,desc=GERMAN[name]; out=HERE/'de'/OUT.name; out.parent.mkdir(exist_ok=True)
-    out.write_text(json.dumps({'meta':{'title':TITLE,'label':label,'language':'Deutsch','description':desc},'nodes':nodes,'edges':edges},ensure_ascii=False,indent=1),encoding='utf-8')
+    out.write_text(json.dumps({'meta':{'title':TITLE,'label':label,'language':'Deutsch','description':desc,**extra_meta(name,'de')},'nodes':nodes,'edges':edges},ensure_ascii=False,indent=1),encoding='utf-8')
     print(f'   German: {label} -> de/{out.name}')
 def run(name):
     nodes,errs=parse_tree()
@@ -191,7 +207,7 @@ def run(name):
         if len(v)>1: errs.append(f'duplicate name "{k}": {v}')
     if errs:
         print('\n'.join('ERROR '+e for e in errs)); sys.exit(1)
-    data={'meta':{'title':TITLE,'language':'English','description':DESC},'nodes':nodes,'edges':edges}
+    data={'meta':{'title':TITLE,'language':'English','description':DESC,**extra_meta(name,'en')},'nodes':nodes,'edges':edges}
     OUT.write_text(json.dumps(data,ensure_ascii=False,indent=1),encoding='utf-8')
     top=sum(1 for n in nodes if not n['parent'])
     print(f'ok: {len(nodes)} structures ({top} top level), {len(edges)} connections -> {OUT.name} ({OUT.stat().st_size//1024} KB)')

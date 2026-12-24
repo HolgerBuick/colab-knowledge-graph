@@ -31,6 +31,7 @@ Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Rep
 
 - Knoten: `id, name, parent, etymology, function, images[], note`. Kanten: `id, from, to, name, etymology, function, images[], note`.
 - **„Enthält / Teil von“ gehört nur in `parent` (Baum), niemals in eine Kante.** Kanten sind echte Verbindungen (Bahnen, Flüsse) zwischen getrennten Strukturen. Datencheck der App und `build_dataset.py` melden Verstöße.
+- **Vier Ebenen: Ding (Baum), Verbindung, Muster (z. B. Krankheit), Beispiel (z. B. Fall).** Die App kennt nur diese vier und kein Fachgebiet; Fachwörter stehen im Inhalt (`pattern.json`, `cases/words.json`). Was in keine Ebene passt, wird nicht eingebaut. Details: `learning-app/ARCHITEKTUR.md`, „Vier Ebenen“.
 - Verweise auf Strukturen außerhalb der geladenen Datei bleiben erhalten („not loaded“).
 - Optional an Knoten: `synonyms` (Liste echter Zweitnamen; Suche und getippte Antworten). Offen: `type` an Kanten. Brücke zur Wissensdatenbank: `parent` ↔ `part_of`.
 
@@ -46,12 +47,12 @@ Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Rep
 - **Oberfläche:** `de.html` wird erzeugt, nie von Hand ändern: Texte in `i18n/de.txt`, dann `build_de.py` (bricht ab, wenn ein Text fehlt), dann `stamp_sw.py`. Nach jeder Änderung an `index.html` nötig.
 - **Datensätze:** `datasets/<name>/de.txt` (gleiche ids, `id | Name | Funktion | Zweitnamen`, Verbindungen in der Reihenfolge von `edges.txt`). Herkunftsangaben übersetzt `etym_de.py` mit `datasets/de_words.txt`; ein neues Wort dort ergänzen. Ergebnis: `datasets/de/*.json`. Der Schlüssel bleibt der englische Titel (`meta.title`), angezeigt wird `meta.label`.
 - **Fallbeispiele:** `datasets/cases/de.txt`, gleiche Reihenfolge wie die englischen.
-- Beide Seiten teilen einen Speicher; beim Umschalten (⚙ Mehr → „App auf Deutsch“ / „App in English“) bleiben Lernstand, Notizen und eigene Texte. Gleicher deutscher Name, andere Sache: `HOMONYM` in `index.html`. Tests: `test_german.py`, `test_language_switch.py`.
+- Beide Seiten teilen einen Speicher; beim Umschalten (⚙ Mehr → „App auf Deutsch“ / „App in English“) bleiben Lernstand, Notizen und eigene Texte. Gleicher Name, andere Sache: `HOMONYMS` in `build_dataset.py`. Tests: `test_german.py`, `test_language_switch.py`.
 
 ## 6. Befehle
 
 ```
-for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 51 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
+for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 52 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
 python3 learning-app/datasets/build_dataset.py
 python3 learning-app/datasets/build_cases.py
 python3 learning-app/datasets/build_catalog.py
