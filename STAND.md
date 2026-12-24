@@ -29,6 +29,7 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-23: **Sprachwechsel an Ort und Stelle:** Struktur, Karte, Lernrunde usw. bleiben offen; Knopf **🌐 EN / DE** auf der Strukturseite zeigt einen Text in der anderen Sprache. Auf dem Handy ungeprüft.
 - 2026-12-23: **Aufgeräumt:** kurzes Menü mit zweiter Seite, neue Seite „Alle Lernwege“, Today mit einem großen Block und kurzen Zeilen, Auswahl über den Karten in einer Zeile, Strukturseite beginnt mit der Beschreibung. Test `test_tidy.py`. Auf dem Handy ungeprüft.
 - 2026-12-24: **Zweiter Durchgang:** Schriftgröße wirkt überall, Fragen auf der Strukturseite handeln von dieser Struktur, Katalog kurz, „Weg zu…“ schlägt Ziele vor, Erklärung der Karte unter der Zeichnung, Rückweg „‹ Alle Lernwege“, leerer Start ohne Werkzeugleiste. Prüfungen in `test_tidy.py`. Auf dem Handy ungeprüft.
+- 2026-12-24: **Lernplan bis zu einem Datum** (Heute → 📅): Datum, Datensätze, auf Wunsch nur das Wichtigste; die App rechnet täglich die Zahl neuer Karten aus und hält die letzten Tage zum Wiederholen frei. Test `test_plan.py`. Dazu: Schließen eines Fensters gleich nach dem Start bleibt auf „Heute“ (führte in die Gliederung), Bibliothek mit kurzen Namen, Fortschritt kürzer. Auf dem Handy ungeprüft.
 
 ## Offen / nächste Schritte
 

@@ -67,7 +67,7 @@ with sync_playwright() as pw:
     pg.evaluate("data.nodes[0].function='My own edit';persist()"); kv(pg,'last')
     pg.click('#bMenu'); pg.click('[data-m=lib]')
     txt=pg.inner_text('#libList')
-    check('library shows the dataset exactly once, without a built-in entry',txt.count('Human Nervous System')==1 and 'built in' not in txt and 'Restore' not in txt,txt.replace('\n',' | ')[:200])
+    check('library shows the dataset exactly once, without a built-in entry',txt.count('Nervous System')==1 and 'built in' not in txt and 'Restore' not in txt,txt.replace('\n',' | ')[:200])
     pg.click('[data-close]:visible')
 
     # a persisted copy survives a restart and wins over the built-in one

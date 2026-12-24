@@ -18,9 +18,9 @@
 == c+' only' ==> 'nur '+c
 == You reviewed ${cs.total} card${cs.total>1?'s':''}. ==> Du hast ${cs.total} Karte${cs.total>1?'n':''} wiederholt.
 == ${lapses} lapse${lapses===1?'':'s'} ==> ${lapses}× vergessen
-== At ${srs.newPerDay} new cards a day you will have seen everything in ${daysFor(cnt[0])} ==> Bei ${srs.newPerDay} neuen Karten am Tag hast du alles einmal gesehen in ${daysFor(cnt[0])}
+== At ${newAmt()} new cards a day you will have seen everything in ${daysFor(cnt[0])} ==> Bei ${newAmt()} neuen Karten am Tag hast du alles einmal gesehen in ${daysFor(cnt[0])}
 == d<14?d+' day'+(d===1?'':'s'):d<70?'about '+Math.round(d/7)+' weeks':'about '+Math.round(d/30)+' months' ==> d<14?d+' Tag'+(d===1?'':'en'):d<70?'etwa '+Math.round(d/7)+' Wochen':'etwa '+Math.round(d/30)+' Monaten'
-== left+' cards left in your started datasets: '+daysFor(left)+' at '+srs.newPerDay+' new a day.' ==> 'In deinen begonnenen Datensätzen sind noch '+left+' Karten übrig, bei '+srs.newPerDay+' neuen am Tag zu schaffen in '+daysFor(left)+'.'
+== left+' cards left in your started datasets: '+daysFor(left)+' at '+newAmt()+' new a day.' ==> 'In deinen begonnenen Datensätzen sind noch '+left+' Karten übrig, bei '+newAmt()+' neuen am Tag zu schaffen in '+daysFor(left)+'.'
 == h<1?'less than an hour':h<24?'about '+h+' hour'+(h>1?'s':''):'about '+Math.round(h/24)+' day'+(h>=36?'s':'') ==> h<1?'weniger als einer Stunde':h<24?'etwa '+h+' Stunde'+(h>1?'n':''):'etwa '+Math.round(h/24)+' Tag'+(h>=36?'en':'')
 == aria-label="Browse ${esc(dsN(i.title))}" ==> aria-label="${esc(dsN(i.title))} ansehen"
 == aria-label="Learn ${esc(dsN(i.title))}" ==> aria-label="${esc(dsN(i.title))} lernen"
@@ -429,7 +429,6 @@ due today ( => heute fällig (
 new, => neu,
 learning, => im Lernen,
 to review). => zu wiederholen).
-· average ease => · mittlere Leichtigkeit
 , the ⭐ essentials in => , ⭐ das Wichtigste in
 Coming up (next 7 days) => Demnächst (nächste 7 Tage)
 Cards you have already started; new cards come on top, up to => Karten, die du schon begonnen hast; neue kommen dazu, höchstens
@@ -1095,3 +1094,31 @@ update available => Neuerung da
 Medium => Mittel
 Search everything… => Alles durchsuchen…
 in library · => in der Bibliothek ·
+📅 Learn up to a date => 📅 Lernplan bis zu einem Datum
+Your date has passed. Set a new one or end the plan => Dein Datum ist vorbei. Setze ein neues oder beende den Plan
+Today is the day. Good luck! => Heute ist es so weit. Viel Erfolg!
+1 day left => Noch 1 Tag
+== d+' days left' ==> 'Noch '+d+' Tage'
+== 'still new: '+p.left+' cards' ==> p.left+' Karten noch neu'
+all cards started ✓, now repeat => alle Karten begonnen ✓, jetzt wiederholen
+Datasets: => Datensätze:
+chosen => ausgewählt
+Choose at least one dataset. => Wähle mindestens einen Datensatz.
+Choose a date. => Wähle ein Datum.
+Please choose a date from tomorrow on. => Bitte wähle ein Datum ab morgen.
+You have started all of these cards. Now it is about repeating. => Du hast alle diese Karten begonnen. Jetzt geht es ums Wiederholen.
+New cards a day: => Neue Karten am Tag:
+, plus what is to be repeated. Cards still new: => , dazu die Wiederholungen. Noch neu:
+The last => Die letzten
+days are free for repeating. => Tage bleiben frei zum Wiederholen.
+That is a lot. => Das ist viel.
+Fewer datasets or a later date would help. => Weniger Datensätze oder ein späteres Datum würden helfen.
+With only the ⭐ essentials it would be => Nur mit dem ⭐ Wichtigsten wären es
+Plan saved. Today shows what is due. => Plan gespeichert. „Heute“ zeigt, was dran ist.
+Plan ended. => Plan beendet.
+At the moment your plan 📅 decides. New cards a day: => Gerade bestimmt dein Lernplan 📅. Neue Karten am Tag:
+For an exam, for example. The app works out how many new cards you need each day and keeps the last days free for repeating. => Zum Beispiel für eine Prüfung. Die App rechnet aus, wie viele neue Karten pro Tag nötig sind, und hält die letzten Tage zum Wiederholen frei.
+Only the ⭐ essentials => Nur das ⭐ Wichtigste
+End the plan => Plan beenden
+== >Date</label> ==> >Datum</label>
+! #p_ds :checked

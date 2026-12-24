@@ -168,3 +168,4 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - **Today:** nur der geöffnete Datensatz ausführlich, die übrigen als Zeile (ab vier Datensätzen), nicht begonnene eingeklappt.
 - **Fragen auf der Strukturseite** beginnen mit dieser Struktur, dann kommen ihre Teile (ohne Teile: die Nachbarn). Diese Wahl ist von der Quiz-Seite getrennt.
 - **Schriftgrößen im CSS immer mit `calc(…px*var(--fz,1))`,** sonst wirkt „Schrift: Größer“ dort nicht (Ausnahme: Leiste unten, kein Platz).
+- **Lernplan (2026-12-24, von Holger gewünscht, „nicht unübersichtlich“):** kein neuer Menüpunkt, sondern ein Knopf unten auf Today, der mit laufendem Plan zu einer Zeile oben wird; dafür entfiel dort „Library“ (steht im Menü). Der Plan ändert nur die Tagesmenge neuer Karten, nicht die Abstände der Wiederholungen. Reserve zum Wiederholen: 15 % der Zeit, höchstens 10 Tage.

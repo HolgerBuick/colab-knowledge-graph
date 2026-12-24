@@ -100,7 +100,9 @@ with sync_playwright() as pw:
     pg2=b.new_context(viewport={'width':1200,'height':800}).new_page()
     pg2.on('pageerror',lambda e:logs.append('pageerror2: '+str(e)))
     pg2.goto(URL); pg2.wait_for_selector('html[data-ready]'); check('desktop: empty start shows the welcome text, no tools',pg2.is_visible('[data-wel]') and not pg2.is_visible('#bCards'))
-    logs=[l for l in logs if 'ERR_TUNNEL_CONNECTION_FAILED' not in l]
+    # the picture site is not reachable here; the browser words that in different ways
+    blocked=lambda l:l.startswith('console.error') and ('ERR_TUNNEL_CONNECTION_FAILED' in l or 'net::ERR_FAILED' in l or ('commons.wikimedia.org' in l and 'CORS policy' in l))
+    logs=[l for l in logs if not blocked(l)]
     check('no JS errors',not logs,logs)
     b.close()
 print('FAILED:',errs if errs else 'none')
