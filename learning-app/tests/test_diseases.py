@@ -14,7 +14,7 @@ ids={}
 for f in (APP/'datasets').glob('*.json'):
     d=load(f.name)
     if 'nodes' in d: ids[d['meta']['title']]={n['id'] for n in d['nodes']}
-check('size, single root',len(ill)>=250 and len(EN['edges'])>=160 and sum(not n['parent'] for n in EN['nodes'])==1,(len(ill),len(EN['edges'])))
+check('size, single root',len(ill)>=275 and len(EN['edges'])>=180 and sum(not n['parent'] for n in EN['nodes'])==1,(len(ill),len(EN['edges'])))
 check('every disease: what happens, signs, treatment (both languages)',all(re.fullmatch(r'.{40,} Typical: .+ Treatment: .+\.',n['function']) for n in ill) and all(re.fullmatch(r'.{40,} Typisch: .+ Behandlung: .+\.',n['function']) for n in DE['nodes'] if 'refs' in n))
 check('every disease names existing structures of other datasets',all(n['refs'] and all(r[1] in ids[r[0]] for r in n['refs']) for n in ill)); check('all 12 other datasets are used',len({r[0] for n in ill for r in n['refs']})==12)
 D2={n['id']:n for n in DE['nodes']}; wa=[n['id'] for n in ill if ' Danger signs: ' in n['function']]
@@ -31,7 +31,7 @@ with sync_playwright() as pw:
         pg=b.new_context(viewport={'width':390,'height':800},service_workers='block').new_page(); je=[]; pg.on('pageerror',lambda e:je.append(str(e))); ev=pg.evaluate; txt=lambda:pg.inner_text('#detail')
         pg.goto(BASE+page); pg.wait_for_selector('html[data-ready]'); ev("extraQ=true"); pg.wait_for_function("catItems.length>0")
         ev("(async()=>{const e=catItems.find(x=>x.title==='Human Cardiovascular System'),j=parseDataset(await fetchDataset(e));j.meta.title=e.title;await addDataset(j,e.sha1);load(clone(lib[e.title].data),true);await loadCases()})()")
-        pg.click('[data-tab=l]'); pg.click('#detail [data-m=cases]'); check(page+': page with both parts',w[0] in txt() and pg.locator('[data-act=disget]').count()==1 and pg.locator('[data-case]').count()==46)
+        pg.click('[data-tab=l]'); pg.click('#detail [data-m=cases]'); check(page+': page with both parts',w[0] in txt() and pg.locator('[data-act=disget]').count()==1 and pg.locator('.cgo[data-case]').count()==len(load('cases/cases.json')['cases']))
         ev("selectNode('left_ventricle')"); check('no list of diseases without the dataset',pg.locator('#ndis').count()==0); ev("showCases()")
         pg.click('[data-act=disget]'); pg.wait_for_selector('#disBox .chips'); check('one tap fetches the dataset, then the parts of the body',pg.locator('#disBox [data-xgo]').count()==12)
         pg.locator('#disBox [data-xgo]').first.click(); pg.locator('#detail [data-go=heart_attack]').first.click(); check('disease with signs and affected structures',w[1] in txt() and pg.locator('.fnp').count()==2 and pg.locator('#nrefs [data-xgo]').count()>=2)

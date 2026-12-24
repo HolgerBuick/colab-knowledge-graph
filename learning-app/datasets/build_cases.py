@@ -3,7 +3,7 @@
 Aufruf: python3 learning-app/datasets/build_cases.py
 Format:  # id | Titel | Schwierigkeit 1-3     > Geschichte     ? Frage     + richtig | Erklaerung     - falsch | warum nicht
          @ sys:Name; sys:Name (Strukturen zur Frage)     ~ sys:Name | Schritt (Ablauf in der richtigen Reihenfolge, 4-6 Schritte)
-Dazu cases/clues.txt: Untersuchungen, Verdacht und Diagnose (Format im Kopf der Datei).
+Dazu cases/clues.txt: Untersuchungen, Verdacht und Diagnose, cases/why.txt: warum die anderen Verdachte nicht passen (Format im Kopf der Dateien).
 Namen werden ueber Name oder Zweitnamen im Datensatz gefunden; unbekannte Namen brechen den Bau ab.
 Deutsch: cases/de.txt (gleiche Reihenfolge, ohne @ und Schwierigkeit) -> datasets/de/cases.json; Strukturen und Zahl der Zeilen kommen aus dem Englischen."""
 import json, re, sys, difflib
@@ -46,10 +46,19 @@ def clues(cases,errs):
             elif t=='!': c[k]['ex'].append(p[2*i:2*i+2])
             elif t=='x': c[k]['sus'].append(p[i])
             else: errs.append(w+': unknown line')
+    # cases/why.txt: warum die falschen Verdachte nicht passen (why: [[Text, Krankheit oder null], ...], Reihenfolge wie sus)
+    c=None
+    for no,l in enumerate((HERE/'cases/why.txt').read_text(encoding='utf-8').splitlines(),1):
+        if not l.strip() or l[0]=='%': continue
+        p=[x.strip() for x in l[2:].split(' | ')]; w=f'why.txt:{no}'
+        if l[0]=='#': c=out.get(p[0]); c or errs.append(w+': unknown case '+p[0]); [c[k].update(why=[]) for k in ('en','de') if c]; continue
+        if len(p)!=3 or not c or p[2]!='-' and p[2] not in DIS['en']: errs.append(w+': wrong line or unknown disease'); continue
+        if re.findall(r'\d+',p[0])!=re.findall(r'\d+',p[1]): errs.append(w+': numbers differ')
+        for k,i in (('en',0),('de',1)): c[k]['why'].append([p[i],None if p[2]=='-' else ['Common Diseases',p[2],DIS[k][p[2]]]])
     for i in ids:
         for k in ('en','de'):
             x=out.get(i,{}).get(k)
-            if not x or not all(x['dx']) or len(x['ex'])!=3 or len(set(x['sus'])|{x['dx'][0]})!=4: errs.append(f'clues.txt: {i} incomplete')
+            if not x or not all(x['dx']) or len(x['ex'])!=3 or len(set(x['sus'])|{x['dx'][0]})!=4 or len(x.get('why',[]))!=3: errs.append(f'clues.txt: {i} incomplete')
     return out
 def german(cases,CL):
     """deutsche Fassung: Texte aus cases/de.txt, alles andere aus den englischen Faellen"""

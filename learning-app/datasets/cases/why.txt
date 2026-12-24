@@ -1,0 +1,282 @@
+% Warum die drei falschen Verdachte nicht passen, gleiche Reihenfolge wie die x-Zeilen in clues.txt
+%   # id     - Englisch | Deutsch | Krankheit (id in datasets/diseases) oder -
+# asthma
+- The whistling is on both sides and gone after the inhaler; and she has no fever. | Das Pfeifen ist auf beiden Seiten und nach dem Spray weg; und sie hat kein Fieber. | pneumonia
+- Something stuck would whistle on one side only, and no spray would help. | Ein Fremdkörper würde nur auf einer Seite pfeifen, und kein Spray würde helfen. | -
+- One side would be silent, and the spray would change nothing. | Eine Seite wäre stumm, und das Spray würde nichts ändern. | pneumothorax
+# infarct
+- It burns and eases with an acid blocker, but does not raise troponin. | Es brennt und bessert sich mit einem Säureblocker, erhöht aber kein Troponin. | reflux
+- A broken rib would hurt when the chest is pressed. | Eine gebrochene Rippe täte beim Druck auf die Brust weh. | fracture
+- It can feel just like this, but ECG and troponin stay normal. | Sie kann sich genauso anfühlen, aber EKG und Troponin bleiben normal. | anxiety_disorder
+# heartfailure
+- It whistles rather than crackles and does not make the legs swell. | Es pfeift eher, als dass es knistert, und lässt die Beine nicht schwellen. | asthma
+- They explain swollen ankles, but not the lack of air lying down. | Sie erklären dicke Knöchel, aber nicht die Atemnot im Liegen. | varicose_veins
+- It hurts in waves and has nothing to do with pillows. | Er schmerzt in Wellen und hat nichts mit Kissen zu tun. | kidney_stones
+# shock
+- It makes dizzy and sick, but not cold and sweaty with a racing pulse. | Sie macht schwindlig und übel, aber nicht kalt und schweißig mit rasendem Puls. | concussion
+- It looks similar, but his sugar is normal. | Er sieht ähnlich aus, aber sein Zucker ist normal. | hypoglycaemia
+- It hurts, but does not explain blood in the belly. | Sie schmerzt, erklärt aber kein Blut im Bauch. | -
+# stroke
+- The forehead would be paralysed too, and arm and speech would be unharmed. | Auch die Stirn wäre gelähmt, und Arm und Sprache blieben verschont. | facial_palsy
+- It can disturb speech too, but creeps up over minutes, mostly in people who know it. | Auch sie kann die Sprache stören, schleicht sich aber über Minuten an, meist bei Menschen, die sie kennen. | migraine
+- It can imitate a stroke and is always measured first, but it causes no irregular pulse. | Er kann einen Schlaganfall nachahmen und wird immer zuerst gemessen, macht aber keinen unregelmäßigen Puls. | hypoglycaemia
+# disc
+- It stays in the back and does not take away a reflex. | Sie bleibt im Rücken und löscht keinen Reflex. | muscle_strain
+- The foot would be cold and the pulse weak; it is strong. | Der Fuß wäre kalt und der Puls schwach; er ist kräftig. | peripheral_artery
+- It hurts in the groin on the first steps and does not shoot into the foot. | Sie schmerzt bei den ersten Schritten in der Leiste und schießt nicht in den Fuß. | osteoarthritis
+# carpal
+- It strikes suddenly and does not get better by shaking the hand. | Er trifft plötzlich und bessert sich nicht durch Schütteln der Hand. | stroke
+- Moving the neck would set off the tingling. | Bewegungen des Halses würden das Kribbeln auslösen. | slipped_disc
+- All fingers would be cold and pale, the little one included. | Alle Finger wären kalt und blass, auch der kleine. | raynaud
+# dka
+- Vomiting is common in both, but it does not explain three weeks of thirst. | Erbrechen gibt es bei beidem, aber er erklärt keine drei Wochen Durst. | gastroenteritis
+- He breathes deeply, but his lungs sound free. | Er atmet tief, aber seine Lunge klingt frei. | pneumonia
+- It burns and brings small amounts, not litres; and there is sugar in the urine. | Sie brennt und bringt kleine Mengen, nicht Liter; und im Urin ist Zucker. | cystitis
+# graves
+- It makes the hands tremble, but does not enlarge the thyroid. | Er lässt die Hände zittern, vergrößert aber nicht die Schilddrüse. | -
+- Restlessness and racing heart fit, but not the blood values and the eyes. | Unruhe und Herzrasen passen, aber nicht die Blutwerte und die Augen. | anxiety_disorder
+- It would be the other way round: cold, slow and heavier. | Es wäre umgekehrt: kalt, langsam und schwerer. | hypothyroidism
+# anaphylaxis
+- It makes one pale and slow-pulsed, but not covered in wheals. | Sie macht blass und den Puls langsam, aber keine Quaddeln am ganzen Körper. | fainting
+- It stays around the sting and does not close the throat. | Sie bleibt um den Stich herum und verschließt nicht den Hals. | hives
+- At 24 and with wheals it is very unlikely. | Mit 24 und mit Quaddeln ist er sehr unwahrscheinlich. | heart_attack
+# measles
+- Measles infects nine out of ten unprotected people in the same room; luck is hardly enough. | Masern stecken neun von zehn Ungeschützten im selben Raum an; Glück reicht kaum. | -
+- Adults fall ill as well, often more severely. | Auch Erwachsene erkranken, oft schwerer. | measles
+- Then there would be no ready IgG against measles in her blood. | Dann wäre kein fertiges IgG gegen Masern in ihrem Blut. | -
+# coeliac
+- It bloats too, but milk does her no harm, and the villi would be normal. | Auch sie bläht, aber Milch schadet ihr nicht, und die Zotten wären normal. | lactose_intolerance
+- It makes tired, but does not empty the iron stores. | Er macht müde, leert aber keine Eisenspeicher. | insomnia
+- It can cause loose stools, but no antibodies against transglutaminase. | Sie kann weichen Stuhl machen, aber keine Antikörper gegen Transglutaminase. | hyperthyroidism
+# gallstone
+- It hurts in the middle and does not make the eyes yellow. | Es schmerzt in der Mitte und färbt die Augen nicht gelb. | peptic_ulcer
+- It can hurt in the upper belly, so the ECG was right; it is normal. | Er kann im Oberbauch schmerzen, deshalb war das EKG richtig; es ist normal. | heart_attack
+- It moves towards the groin and does not change the stool. | Er zieht zur Leiste und verändert den Stuhl nicht. | kidney_stones
+# cirrhosis
+- It swells belly and legs too, but causes neither spider vessels nor slow clotting. | Auch sie lässt Bauch und Beine schwellen, macht aber weder Gefäßspinnen noch langsame Gerinnung. | heart_failure
+- Fat does not move when he turns, and his arms are thin. | Fett wandert nicht beim Umdrehen, und seine Arme sind dünn. | obesity
+- It does not bring bright red blood and is over in days. | Er bringt kein hellrotes Blut und ist in Tagen vorbei. | gastroenteritis
+# kidneystone
+- With it people lie still, because every movement hurts. | Dabei liegt man still, weil jede Bewegung schmerzt. | appendicitis
+- It hurts on moving and does not colour the urine. | Sie schmerzt bei Bewegung und färbt den Urin nicht. | muscle_strain
+- There would be bacteria in the urine, and it would burn. | Im Urin wären Bakterien, und es würde brennen. | cystitis
+# copd
+- With asthma the inhaler would open the airways well. | Bei Asthma würde das Spray die Atemwege gut öffnen. | asthma
+- He has no fever, and the X-ray shows no shadow. | Er hat kein Fieber, und das Röntgenbild zeigt keinen Schatten. | pneumonia
+- It is the opposite: he has too many red cells. | Es ist das Gegenteil: Er hat zu viele rote Blutkörperchen. | iron_deficiency
+# embolism
+- There would be fever and crackling, but her lungs sound normal. | Es gäbe Fieber und Knistern, aber ihre Lunge klingt normal. | pneumonia
+- It would whistle, and no calf would swell. | Es würde pfeifen, und keine Wade würde schwellen. | asthma
+- It ends with the landing and does not lower the oxygen. | Sie endet mit der Landung und senkt den Sauerstoff nicht. | anxiety_disorder
+# altitude
+- She has no fever, and it began with the height. | Sie hat kein Fieber, und es begann mit der Höhe. | influenza
+- It would bring diarrhoea and would not lower the oxygen. | Sie brächte Durchfall und würde den Sauerstoff nicht senken. | food_poisoning
+- It can be set off by height, but would not disappear for good after a week. | Sie kann durch Höhe ausgelöst werden, verschwände aber nicht nach einer Woche ganz. | migraine
+# osteoporosis
+- It would show as a hole in one place, and calcium would often be raised. | Er zeigte sich als Loch an einer Stelle, und das Kalzium wäre oft erhöht. | multiple_myeloma
+- It wears out cartilage but does not make vertebrae collapse. | Sie nutzt Knorpel ab, lässt aber keine Wirbel einbrechen. | osteoarthritis
+- A healthy wrist mostly survives such a fall, and she has lost 4 cm. | Ein gesundes Handgelenk übersteht so einen Sturz meist, und sie ist 4 cm kleiner geworden. | fracture
+# rickets
+- They exist up to about two years, but without thickened wrists and with normal vitamin D. | Es gibt sie bis etwa zwei Jahre, aber ohne verdickte Handgelenke und mit normalem Vitamin D. | -
+- He would cry and not walk at all. | Er würde weinen und gar nicht laufen. | fracture
+- It makes limp and does not fray the growth plate. | Sie macht schlaff und franst die Wachstumsfuge nicht aus. | muscular_dystrophy
+# spinalinjury
+- Face and arm would be affected as well, and there is a wound in the back. | Auch Gesicht und Arm wären betroffen, und die Wunde ist am Rücken. | stroke
+- It would affect one leg only and weaken the reflex. | Sie beträfe nur ein Bein und würde den Reflex schwächen. | -
+- Then both legs would have lost everything. | Dann hätten beide Beine alles verloren. | -
+# parkinson
+- Age makes slower, but not on one side first and without trembling at rest. | Alter macht langsamer, aber nicht zuerst auf einer Seite und ohne Zittern in Ruhe. | -
+- It trembles when reaching for the glass, not at rest. | Er zittert beim Griff zum Glas, nicht in Ruhe. | -
+- It comes suddenly and not over months. | Er kommt plötzlich und nicht über Monate. | stroke
+# myasthenia
+- It does not make one see double or the lids sink within a minute. | Sie lässt nicht doppelt sehen und die Lider nicht in einer Minute sinken. | insomnia
+- It does not come and go with the time of day. | Er kommt und geht nicht mit der Tageszeit. | stroke
+- Glasses do not lift a lid, and in the morning she sees well. | Eine Brille hebt kein Lid, und morgens sieht sie gut. | myopia
+# glaucoma
+- The eye would be sticky, but not rock-hard, and the pupil would react. | Das Auge wäre verklebt, aber nicht steinhart, und die Pupille würde reagieren. | conjunctivitis
+- Vomiting and light patterns fit, but the pressure in the eye would be normal. | Erbrechen und Lichterscheinungen passen, aber der Augendruck wäre normal. | migraine
+- It does not turn one eye red. | Er macht kein einzelnes Auge rot. | gastroenteritis
+# burn
+- It reddens the whole uncovered skin and not a splash with a white centre. | Er rötet die ganze freie Haut und keinen Spritzer mit weißer Mitte. | burn
+- It itches, and it does not come from boiling water. | Er juckt, und er kommt nicht von kochendem Wasser. | contact_dermatitis
+- It looks similar, white and numb, but comes from cold. | Sie sieht ähnlich aus, weiß und taub, kommt aber von Kälte. | hypothermia
+# pregnancytest
+- It does not last for weeks and makes no second line. | Er dauert keine Wochen und macht keinen zweiten Strich. | gastroenteritis
+- Stress can delay a period, but produces no hCG. | Stress kann die Regel verzögern, bildet aber kein hCG. | -
+- The period would stay away, but the test would be negative. | Die Regel bliebe aus, aber der Test wäre negativ. | menopause_symptoms
+# appendicitis
+- It begins with vomiting and diarrhoea, and the pain does not move to the lower right. | Er beginnt mit Erbrechen und Durchfall, und der Schmerz wandert nicht nach rechts unten. | gastroenteritis
+- He would toss about, and there would be blood in the urine. | Er würde sich krümmen und umherlaufen, und im Urin wäre Blut. | kidney_stones
+- It pinches, but causes neither fever nor pain on letting go. | Sie kneift, macht aber weder Fieber noch Loslassschmerz. | constipation
+# pneumonia
+- It stings too, but her calves are slim and the fever is very high. | Auch sie sticht, aber ihre Waden sind schlank, und das Fieber ist sehr hoch. | pulmonary_embolism
+- It crackles on both sides and causes no fever. | Sie knistert auf beiden Seiten und macht kein Fieber. | heart_failure
+- It whistles instead of crackling and has no shadow in the X-ray. | Er pfeift, statt zu knistern, und hat keinen Schatten im Röntgenbild. | asthma
+# hypoglycaemia
+- It creeps up over hours to days, with thirst and a fruity smell. | Er schleicht sich über Stunden bis Tage an, mit Durst und fruchtigem Geruch. | ketoacidosis
+- Many wrongly think of it; juice would not sober anyone up in ten minutes. | Viele denken fälschlich daran; Saft würde niemanden in zehn Minuten nüchtern machen. | alcohol
+- Her skin is cold and wet, not hot. | Ihre Haut ist kalt und nass, nicht heiß. | heat_stroke
+# gout
+- He has not bumped it, and the X-ray shows no break. | Er hat sich nicht gestoßen, und das Röntgenbild zeigt keinen Bruch. | fracture
+- It hurts at the edge of the nail, not at the base joint. | Er schmerzt am Nagelrand, nicht am Grundgelenk. | -
+- It hurts on walking for years and does not strike in one night. | Sie schmerzt jahrelang beim Gehen und schlägt nicht in einer Nacht zu. | osteoarthritis
+# otitis
+- It muffles sound, but causes neither fever nor a hole in the eardrum. | Es dämpft den Ton, macht aber weder Fieber noch ein Loch im Trommelfell. | -
+- Then pulling on the ear would hurt. | Dann täte das Ziehen am Ohr weh. | otitis_externa
+- It can radiate into the ear, but no fluid runs out. | Sie können ins Ohr ausstrahlen, aber es läuft keine Flüssigkeit heraus. | caries
+# ectopic
+- It sits on the right and does not explain the pain in the shoulder. | Sie sitzt rechts und erklärt den Schmerz in der Schulter nicht. | appendicitis
+- It is mild and does not make one faint. | Es ist leicht und macht nicht ohnmächtig. | -
+- It burns but does not lower the blood pressure. | Sie brennt, senkt aber nicht den Blutdruck. | cystitis
+# delirium
+- It creeps up over years; she was clear yesterday. | Sie schleicht sich über Jahre an; gestern war sie noch klar. | alzheimer
+- One arm would sink or speech would be lost; both arms stay up. | Ein Arm würde sinken oder die Sprache fehlen; beide Arme bleiben oben. | stroke
+- It hardly ever begins at 84 and not overnight. | Sie beginnt fast nie mit 84 und nicht über Nacht. | schizophrenia
+# heatstroke
+- It confuses too, but his sugar is normal and his skin burning hot. | Auch er verwirrt, aber sein Zucker ist normal und seine Haut glühend heiß. | hypoglycaemia
+- After lying down one would be clear at once. | Nach dem Hinlegen wäre man gleich wieder klar. | fainting
+- There were no jerks, and 41.2 °C explains everything. | Es gab keine Zuckungen, und 41,2 °C erklären alles. | epilepsy
+# bronchiolitis
+- It comes in coughing fits, and the test shows RSV. | Er kommt in Hustenanfällen, und der Test zeigt RSV. | whooping_cough
+- It begins suddenly without a cold, and one hears it on one side only. | Es beginnt plötzlich ohne Schnupfen, und man hört es nur auf einer Seite. | -
+- It is worth looking for, but does not begin with a cold and crackling lungs. | Man sollte danach suchen, aber er beginnt nicht mit Schnupfen und knisternder Lunge. | septal_defect
+# panic
+- Right to think of it once; ECG and troponin are normal. | Einmal daran zu denken ist richtig; EKG und Troponin sind normal. | heart_attack
+- Her thyroid values are normal. | Ihre Schilddrüsenwerte sind normal. | hyperthyroidism
+- It would whistle, and breathing out would be hard. | Es würde pfeifen, und das Ausatmen fiele schwer. | asthma
+# retina
+- Its zigzag appears in both eyes and is gone after half an hour. | Ihr Zickzack erscheint in beiden Augen und ist nach einer halben Stunde weg. | migraine
+- It makes the sight dim over years, without flashes. | Er macht das Sehen über Jahre trüb, ohne Blitze. | cataract
+- It hurts badly, and the eye would be hard. | Es schmerzt stark, und das Auge wäre hart. | glaucoma
+# urosepsis
+- It stays in the bladder and brings no chills. | Sie bleibt in der Blase und bringt keinen Schüttelfrost. | cystitis
+- It brings fever and aching limbs, but no pain in the flank and no bacteria in the urine. | Sie bringt Fieber und Gliederschmerzen, aber keinen Flankenschmerz und keine Bakterien im Urin. | influenza
+- It hurts in front at the lower right and not on tapping the flank. | Sie schmerzt vorn rechts unten und nicht beim Klopfen auf die Flanke. | appendicitis
+# hiddenbleeding
+- The red cells would be too large, not small and pale. | Die roten Blutkörperchen wären zu groß, nicht klein und blass. | b12_deficiency
+- It makes tired too, but does not empty the iron stores. | Auch sie macht müde, leert aber die Eisenspeicher nicht. | hypothyroidism
+- He is short of breath because blood is missing; heart and lungs sound normal. | Ihm fehlt die Luft, weil Blut fehlt; Herz und Lunge klingen normal. | heart_failure
+# addison
+- The infection was only the trigger; it does not explain half a year and the brown skin. | Der Infekt war nur der Auslöser; er erklärt kein halbes Jahr und keine braune Haut. | food_poisoning
+- Weight loss fits, but the skin does not turn brown, and potassium is mostly low. | Der Gewichtsverlust passt, aber die Haut wird nicht braun, und das Kalium ist meist niedrig. | anorexia_nervosa
+- The sugar would be high, hers is low. | Der Zucker wäre hoch, ihrer ist niedrig. | diabetes_1
+# preeclampsia
+- Flickering fits, but not the blood pressure and the protein. | Flimmern passt, aber nicht der Blutdruck und das Eiweiß. | migraine
+- They hurt in the same place, but do not raise the blood pressure like this. | Sie schmerzen an derselben Stelle, erhöhen aber den Blutdruck nicht so. | gallstones
+- Swollen feet are normal, a headache with 165 over 110 is not. | Dicke Füße sind normal, Kopfschmerz mit 165 zu 110 nicht. | -
+# lyme
+- The forehead would still move, and the arms are equally strong. | Die Stirn würde sich noch bewegen, und die Arme sind gleich kräftig. | stroke
+- There would be blisters in the ear and strong pain. | Im Ohr wären Bläschen, und es täte stark weh. | shingles
+- It can harm the same nerve, but the eardrum is normal. | Sie kann demselben Nerv schaden, aber das Trommelfell ist normal. | otitis_media
+# carbonmonoxide
+- It brings vomiting and diarrhoea and rarely starts with a headache in everyone. | Sie bringt Erbrechen und Durchfall und beginnt selten bei allen mit Kopfschmerz. | food_poisoning
+- Nobody has a fever, and it does not strike everyone in the same hour. | Niemand hat Fieber, und sie trifft nicht alle in derselben Stunde. | influenza
+- It does not strike a whole family and a dog together. | Sie trifft nicht eine ganze Familie und einen Hund zugleich. | migraine
+# torsion
+- It develops over days, often with fever and burning on passing urine. | Sie entwickelt sich über Tage, oft mit Fieber und Brennen beim Wasserlassen. | -
+- It bulges in the groin and does not cut off the blood flow in the testis like this. | Er wölbt sich in der Leiste vor und schneidet dem Hoden nicht so das Blut ab. | inguinal_hernia
+- He would remember a blow, and blood would still flow. | An einen Stoß würde er sich erinnern, und das Blut würde noch fließen. | -
+# ms
+- It hurts and dims the sight too, but her eye pressure is normal. | Auch es schmerzt und trübt das Sehen, aber ihr Augendruck ist normal. | glaucoma
+- It comes within seconds, not over two days, and rarely at 29. | Er kommt in Sekunden, nicht über zwei Tage, und selten mit 29. | stroke
+- It damages nerve sheaths too, but creeps up on both sides. | Auch er schädigt Nervenhüllen, schleicht sich aber auf beiden Seiten an. | b12_deficiency
+# vertigo
+- Its attacks last for hours and bring ringing and poor hearing. | Ihre Anfälle dauern Stunden und bringen Ohrgeräusch und Schwerhörigkeit. | meniere
+- The dizziness would stay, and she could not walk safely in between. | Der Schwindel bliebe, und sie könnte dazwischen nicht sicher gehen. | stroke
+- It makes black before the eyes on standing up, not spinning on lying down. | Er macht beim Aufstehen schwarz vor Augen, aber kein Drehen im Liegen. | fainting
+# giantcell
+- It hardly ever begins at this age and does not hurt on chewing. | Sie beginnt in diesem Alter fast nie und schmerzt nicht beim Kauen. | migraine
+- The eye would be red and rock-hard, but its pressure is normal. | Das Auge wäre rot und steinhart, sein Druck ist aber normal. | glaucoma
+- It strikes like lightning for seconds, and the blood shows no inflammation. | Sie schießt für Sekunden wie ein Blitz ein, und das Blut zeigt keine Entzündung. | trigeminal_neuralgia
+# legionella
+- Flu comes with aching limbs in winter waves; the finding in the lung and the urine test show something else. | Grippe kommt mit Gliederschmerzen und in Winterwellen; der Lungenbefund und der Urintest zeigen etwas anderes. | influenza
+- Diarrhoea is there, but six days later with a cough it does not fit. | Durchfall ist da, aber sechs Tage später und mit Husten passt es nicht. | food_poisoning
+- It confuses as well, but the neck is not stiff. | Auch sie verwirrt, aber der Nacken ist nicht steif. | meningitis
+# haemochromatosis
+- It attacks many small joints with swelling, and its test is negative. | Sie befällt viele kleine Gelenke mit Schwellung, und ihr Test ist negativ. | rheumatoid_arthritis
+- It explains the sugar, but neither tan nor knuckles. | Er erklärt den Zucker, aber weder Bräune noch Knöchel. | diabetes_2
+- It browns the skin too, but the sugar would be low and the iron normal. | Auch sie bräunt die Haut, aber der Zucker wäre niedrig und das Eisen normal. | addison
+# phaeo
+- They feel similar, but the pressure does not reach 220, and bending does not set them off. | Sie fühlen sich ähnlich an, aber der Druck erreicht keine 220, und Bücken löst sie nicht aus. | anxiety_disorder
+- They make the face red and warm, not white. | Sie machen das Gesicht rot und warm, nicht weiß. | menopause_symptoms
+- It makes one pale and sweaty too, but her sugar is even raised. | Auch er macht blass und schwitzig, aber ihr Zucker ist sogar erhöht. | hypoglycaemia
+# deathcap
+- It begins just like this, but the liver values would stay normal. | Er beginnt genauso, aber die Leberwerte blieben normal. | gastroenteritis
+- It shows within minutes up to two hours and hardly ever in both at once. | Sie zeigt sich in Minuten bis zwei Stunden und fast nie bei beiden zugleich. | food_allergy
+- They hurt in attacks in the right upper belly and do not strike a couple on the same evening. | Sie schmerzen in Anfällen im rechten Oberbauch und treffen kein Paar am selben Abend. | gallstones
+# scurvy
+- It causes the same bleeding, but the platelets would be low. | Sie macht dieselben Blutungen, aber die Blutplättchen wären niedrig. | leukaemia
+- It would not explain bruises and an opening scar. | Sie erklärt weder blaue Flecken noch die aufgehende Narbe. | periodontitis
+- It shows from childhood on and bleeds into joints; his clotting is normal. | Sie zeigt sich ab der Kindheit und blutet in Gelenke; seine Gerinnung ist normal. | haemophilia
+# narcolepsy
+- She stays fully awake during the falls, and the brain waves are normal. | Sie bleibt bei den Stürzen hellwach, und die Hirnströme sind normal. | epilepsy
+- It makes tired but does not cause limp knees on laughing. | Er macht müde, aber keine weichen Knie beim Lachen. | insomnia
+- In fainting everything goes black; she hears every word. | Bei einer Ohnmacht wird alles schwarz; sie hört jedes Wort. | fainting
+# hus
+- Pallor and dots fit, but not the diarrhoea before and the torn cells. | Blässe und Punkte passen, aber nicht der Durchfall vorher und die zerrissenen Zellen. | leukaemia
+- This is why she would pass little urine, but her platelets would be normal. | Deshalb hätte sie wenig Urin, aber die Blutplättchen wären normal. | dehydration
+- Red dots are a warning sign there too, but she has neither fever nor a stiff neck. | Rote Punkte sind auch dort ein Warnzeichen, aber sie hat weder Fieber noch einen steifen Nacken. | meningitis
+# diver
+- It explains the shoulder, but not skin and legs. | Sie erklärt die Schulter, aber nicht Haut und Beine. | muscle_strain
+- It burns in stripes at once, still in the water. | Er brennt sofort und streifenförmig, noch im Wasser. | -
+- It happens on fast ascents too, but both lungs sound the same. | Auch er kommt bei schnellem Auftauchen vor, aber beide Lungen klingen gleich. | pneumothorax
+# caudaequina
+- It hurts in one leg and leaves the bladder alone. | Er schmerzt in einem Bein und lässt die Blase in Ruhe. | slipped_disc
+- It blocks the urine too, but does not numb the skin. | Auch sie staut den Urin, macht aber die Haut nicht taub. | prostate_enlargement
+- It hurts in waves in the flank, and the skin keeps its feeling. | Er schmerzt wellenartig in der Flanke, und die Haut behält ihr Gefühl. | kidney_stones
+# intussusception
+- They end by about four months and do not make a child limp and pale. | Sie enden mit etwa vier Monaten und machen kein Kind schlaff und blass. | -
+- Vomiting fits, but he has no diarrhoea, and the ultrasound shows rings. | Erbrechen passt, aber er hat keinen Durchfall, und der Ultraschall zeigt Ringe. | gastroenteritis
+- It makes babies scream too, but his eardrums are normal. | Auch sie lässt Babys schreien, aber seine Trommelfelle sind normal. | otitis_media
+# favism
+- It makes yellow too, but the liver values would be high and the blood pigment normal. | Auch sie macht gelb, aber die Leberwerte wären hoch und der Blutfarbstoff normal. | hepatitis
+- It burns on passing urine and does not turn the eyes yellow. | Sie brennt beim Wasserlassen und färbt die Augen nicht gelb. | cystitis
+- It destroys red cells as well, but with high fever, and Sardinia has long been free of it. | Auch sie zerstört rote Blutkörperchen, aber mit hohem Fieber, und Sardinien ist längst frei davon. | malaria
+# takotsubo
+- Everything points to it at first, but the catheter shows open vessels. | Zuerst spricht alles dafür, aber der Katheter zeigt offene Gefäße. | heart_attack
+- It would strain the right half of the heart, not the tip of the left. | Sie würde die rechte Herzhälfte belasten, nicht die Spitze der linken. | pulmonary_embolism
+- It does not raise the heart value in the blood. | Sie erhöht den Herzwert im Blut nicht. | anxiety_disorder
+# longqt
+- It announces itself with nausea and comes on standing, not lying in bed. | Sie kündigt sich mit Übelkeit an und kommt im Stehen, nicht im Bett. | fainting
+- Often confused with it, but the brain waves are normal and she is clear again quickly. | Oft damit verwechselt, aber die Hirnströme sind normal, und sie ist schnell wieder klar. | epilepsy
+- It creeps up with trembling and does not come with a bang. | Er schleicht sich mit Zittern an und kommt nicht mit einem Knall. | hypoglycaemia
+# dissection
+- It presses rather than tears, does not move, and the ECG shows nothing. | Er drückt eher, als dass er reißt, wandert nicht, und das EKG zeigt nichts. | heart_attack
+- It does not cause different pressures in the arms. | Sie macht keinen unterschiedlichen Druck in den Armen. | muscle_strain
+- It could weaken the arm but not lower its blood pressure. | Er könnte den Arm schwächen, aber nicht seinen Blutdruck senken. | slipped_disc
+# meningitis
+- It begins the same way but brings neither a stiff neck nor bleeding spots. | Sie beginnt genauso, bringt aber weder steifen Nacken noch blutige Flecken. | influenza
+- Light hurts there too, but there is no fever. | Auch dort schmerzt Licht, aber es gibt kein Fieber. | migraine
+- The rash starts on the face and fades under the glass. | Der Ausschlag beginnt im Gesicht und verblasst unter dem Glas. | measles
+# guillain
+- It strikes suddenly and on one side, not step by step from below. | Er trifft plötzlich und eine Seite, nicht Schritt für Schritt von unten. | stroke
+- It would not weaken the hands, and the MRI is clear. | Er würde die Hände nicht schwächen, und das MRT ist frei. | slipped_disc
+- It attacks brain and spinal cord; the reflexes would be too brisk instead of gone. | Sie greift Gehirn und Rückenmark an; die Reflexe wären zu lebhaft statt erloschen. | multiple_sclerosis
+# malaria
+- It feels the same; only the journey and the look at the blood tell the truth. | Sie fühlt sich genauso an; nur die Reise und der Blick ins Blut verraten die Wahrheit. | influenza
+- It breaks out within two weeks after the bite, so three weeks are too long. | Es bricht innerhalb von zwei Wochen nach dem Stich aus, drei Wochen sind also zu lang. | dengue
+- He has neither vomiting nor diarrhoea. | Er hat weder Erbrechen noch Durchfall. | gastroenteritis
+# sleepapnoea
+- It makes tired too, but his values are normal. | Auch sie macht müde, aber seine Werte sind normal. | hypothyroidism
+- His blood is in order. | Sein Blut ist in Ordnung. | iron_deficiency
+- It makes tired, but causes no pauses in breathing. | Sie macht müde, verursacht aber keine Atempausen. | depression
+# water
+- It confuses as well, but she would be over 40 °C. | Auch er verwirrt, aber sie hätte über 40 °C. | heat_stroke
+- She would be lighter, not heavier. | Sie wäre leichter, nicht schwerer. | dehydration
+- It is quickly measured, but it does not explain the tight ring and the weight. | Er ist schnell gemessen, erklärt aber nicht den engen Ring und das Gewicht. | hypoglycaemia
+# kissing
+- It looks similar, but the swab is negative and the spleen would stay small. | Sie sieht ähnlich aus, aber der Abstrich ist negativ, und die Milz bliebe klein. | tonsillitis
+- The rash there belongs to the disease and does not begin only after a tablet. | Dort gehört der Ausschlag zur Krankheit und beginnt nicht erst nach einer Tablette. | scarlet_fever
+- It swells painlessly over weeks; the cells in the blood speak for the virus. | Er schwillt schmerzlos über Wochen; die Zellen im Blut sprechen für das Virus. | lymphoma
+# cottonwool
+- It numbs the feet too, but his sugar is normal. | Auch er macht die Füße taub, aber sein Zucker ist normal. | polyneuropathy
+- It explains the forgetfulness, but not feet, tongue and pallor. | Sie erklärt die Vergesslichkeit, aber nicht Füße, Zunge und Blässe. | alzheimer
+- It makes pale too, but the red cells would be small and not large. | Auch er macht blass, aber die roten Blutkörperchen wären klein und nicht groß. | iron_deficiency
+# cold
+- It darkens the mood, but does not slow the pulse or deepen the voice. | Sie drückt die Stimmung, verlangsamt aber nicht den Puls und macht die Stimme nicht tiefer. | depression
+- Hair loss and tiredness fit, but iron is normal. | Haarausfall und Müdigkeit passen, aber das Eisen ist normal. | iron_deficiency
+- They make one hot rather than cold. | Sie machen eher heiß als kalt. | menopause_symptoms
+# blackstool
+- It mostly bleeds invisibly or red, and the pain in the upper belly points to the stomach. | Er blutet meist unsichtbar oder rot, und der Schmerz im Oberbauch weist auf den Magen. | colorectal_cancer
+- Their blood is bright red and lies on top. | Ihr Blut ist hellrot und liegt obenauf. | haemorrhoids
+- It burns behind the breastbone but does not make the stool black. | Es brennt hinter dem Brustbein, macht aber den Stuhl nicht schwarz. | reflux
