@@ -120,17 +120,17 @@ with sync_playwright() as pw:
     ev(pg,"showPractice('speed')"); pg.wait_for_selector('#spdT'); ev(pg,"showToday()"); pg.wait_for_timeout(400)
     check('leaving the page stops the round',ev(pg,"pg_.over")==True)
     # ---- text size, status-bar colour
-    pg.click('#bMenu'); pg.click('[data-m=fz]'); fs=ev(pg,"parseFloat(getComputedStyle(document.body).fontSize)")
+    pg.click('[data-tab=m]'); pg.click('#more [data-m=fz]'); fs=ev(pg,"parseFloat(getComputedStyle(document.body).fontSize)")
     check('text size: Large makes the text bigger',fs>16 and ev(pg,"localStorage.getItem('wg_fz')")=='1.13',fs)
     ev(pg,"theme='auto';cycleTheme()"); check('dark theme colours the phone\'s status bar',ev(pg,"[...document.querySelectorAll('meta[name=theme-color]')].every(m=>m.content==='#1b1e26')"))
-    ev(pg,"cycleTheme();cycleTheme()"); check('auto theme: one colour per mode',ev(pg,"[...document.querySelectorAll('meta[name=theme-color]')].map(m=>m.content).join()")=='#4f6bed,#1b1e26')
+    ev(pg,"cycleTheme();cycleTheme()"); check('auto theme: one colour per mode',ev(pg,"[...document.querySelectorAll('meta[name=theme-color]')].map(m=>m.content).join()")=='#ffffff,#1b1e26')
     # ---- storage line
     ev(pg,"openImgSt()"); pg.wait_for_function("document.querySelector('#ist_quota').textContent.length>10",timeout=5000)
     check('storage dialog says how much the app uses','This app uses' in pg.inner_text('#ist_quota'),pg.inner_text('#ist_quota'))
     ev(pg,"document.querySelectorAll('dialog[open]').forEach(d=>d.close())"); pg.wait_for_timeout(500)
     # ---- full backup: download, then restore on a fresh device
     ev(pg,"hist[dayKeyAgo(3)]=11;kvSet('hist',hist);P().speed=7;saveProg()"); ev(pg,"kvGet('last')")
-    with pg.expect_download() as dl: pg.click('#bMenu'); pg.click('[data-m=save]'); pg.click('#dSave [data-m=backup]')
+    with pg.expect_download() as dl: pg.click('[data-tab=m]'); pg.click('#more [data-m=save]'); pg.click('#dSave [data-m=backup]')
     bf=tmp/'backup.json'; dl.value.save_as(str(bf)); j=json.loads(bf.read_text())
     check('backup file: type, every dataset, progress, history, settings',j['type']=='wg-backup' and [d['title'] for d in j['datasets']]==[TITLE] and TITLE in j['progress'] and j['history'].get(ev(pg,"dayKeyAgo(3)"))==11 and 'srs' in j['settings'])
     check('backup file name has the date',dl.value.suggested_filename.startswith('study-backup-20') and dl.value.suggested_filename.endswith('.json'),dl.value.suggested_filename)
@@ -218,7 +218,7 @@ with sync_playwright() as pw:
     check('match pairs never shows two identical descriptions',pairs_ok)
     # ---- share the app: link dialog, share sheet, copy
     pg3.evaluate("window.__sh=null;navigator.share=d=>{window.__sh=d;return Promise.resolve()};window.__cp=null;Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>{window.__cp=t;return Promise.resolve()}},configurable:true})")
-    pg3.evaluate("dlg.menu.showModal()"); pg3.click('[data-m=shareapp]'); pg3.wait_for_selector('#dShareApp[open]')
+    pg3.evaluate("showMore()"); pg3.click('[data-m=shareapp]'); pg3.wait_for_selector('#dShareApp[open]')
     url=pg3.input_value('#saUrl')
     check('share: the dialog shows the app address (Pages address when opened from a file)',url=='https://holgerbuick.github.io/colab-knowledge-graph/learning-app/',url)
     pg3.click('#saShare'); pg3.wait_for_timeout(200)

@@ -92,7 +92,7 @@ with sync_playwright() as pw:
     pg.click('#instX'); pg.wait_for_function("document.querySelector('#inst').hidden")
     pg.evaluate("kvGet('instHint')"); pg.wait_for_timeout(500); pg.reload(); ready(pg)   # closing a dialog goes back in history; let that settle first; pg.wait_for_timeout(300)
     check('install: dismissed banner stays hidden',pg.evaluate("document.querySelector('#inst').hidden"))
-    pg.click('#bMenu'); pg.click('#dMenu [data-m="inst"]')
+    pg.click('[data-tab=m]'); pg.click('#more [data-m="inst"]')
     pg.wait_for_selector('#dInst[open]'); check('install: help reachable from the menu any time',True)
     check('install: no JS errors',not je,je); ctx.close()
     ctx=b.new_context(viewport={'width':390,'height':800},user_agent=IOS); pg=ctx.new_page(); pg.goto(URL); ready(pg)
@@ -142,13 +142,13 @@ with sync_playwright() as pw:
     ctx.set_offline(False)
 
     # manual update check from the menu
-    pg.click('#bMenu'); pg.click('[data-m=upd]'); pg.wait_for_function("document.querySelector('#toast').textContent.includes('latest version')",timeout=15000)
+    pg.click('[data-tab=m]'); pg.click('#more [data-m=upd]'); pg.wait_for_function("document.querySelector('#toast').textContent.includes('latest version')",timeout=15000)
     check('menu: "Check for updates" says the app is current',True)
     # new version notice
     check('update: no notice while nothing changed',pg.evaluate("document.querySelector('#upd').hidden"))
     new_src=re.sub(r"const VERSION='[^']*'","const VERSION='stamp:testtesttest'",(APP/'sw.js').read_text(encoding='utf-8'))
     state['sw_body']=new_src
-    pg.click('#bMenu'); pg.click('[data-m=upd]')
+    pg.click('[data-tab=m]'); pg.click('#more [data-m=upd]')
     pg.wait_for_function("!document.querySelector('#upd').hidden",timeout=15000)
     check('update: "new version" notice appears',True)
     with pg.expect_navigation(timeout=15000): pg.click('#updGo')   # the page reloads itself

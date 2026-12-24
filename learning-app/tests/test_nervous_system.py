@@ -52,9 +52,9 @@ with sync_playwright() as pw:
     check('flashcards cover structures and connections',cards>=600,cards)
 
     # opening the quiz and the flashcard session on the full dataset
-    pg.click('[data-tab=o]'); pg.click('#bRand')
+    pg.evaluate('MENU.quiz()')
     check('quiz opens on the real dataset',pg.is_visible('#qbox') or pg.query_selector('.qo') is not None)
-    pg.click('[data-tab=o]'); pg.click('#bCards')
+    pg.evaluate('showCards()')
     check('flashcard session is limited to 20 cards',int(pg.inner_text('#fbox .qh .hint').split()[0])>=600 and pg.evaluate("cs&&cs.queue.length")<=20,pg.evaluate("cs&&cs.queue.length"))
 
     # search finds structures and connections
@@ -62,10 +62,10 @@ with sync_playwright() as pw:
     check('search finds the vagus nerve',any('Vagus' in t for t in pg.eval_on_selector_all('#list div','e=>e.map(x=>x.textContent)')))
 
     # library lists the dataset once; edits stay in the saved copy
-    check('menu has no "Load example"','Load example' not in pg.evaluate("document.querySelector('#dMenu').innerText"))
+    check('menu has no "Load example"','Load example' not in pg.evaluate("document.querySelector('#more').innerText"))
     pg.fill('#q',''); pg.keyboard.press('Escape')
     pg.evaluate("data.nodes[0].function='My own edit';persist()"); kv(pg,'last')
-    pg.click('#bMenu'); pg.click('[data-m=lib]')
+    pg.click('[data-tab=m]'); pg.click('#more [data-m=lib]')
     txt=pg.inner_text('#libList')
     check('library shows the dataset exactly once, without a built-in entry',txt.count('Nervous System')==1 and 'built in' not in txt and 'Restore' not in txt,txt.replace('\n',' | ')[:200])
     pg.click('[data-close]:visible')

@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     check('a structure without a picture gets none',not any(q['img'] for q in pg.evaluate("questions('n5')")))
     check('card back shows the picture',pg.evaluate("cardBack({kind:'n',id:'n0',key:'n:n0'})").count('data-img')==1 and pg.evaluate("cardBack({kind:'e',id:'e0',key:'e:e0'})").count('data-img')==1)
     # learn session: new card shows picture on the back
-    pg.click('[data-tab=l]'); pg.wait_for_selector('#lbox .fc')
+    pg.click('[data-tab=l]'); pg.click('[data-pg=learn]'); pg.wait_for_selector('#lbox .fc')
     for _ in range(30):
         if pg.evaluate("ls.queue[0].id")=='n0' or pg.evaluate("ls.queue.length")==0: break
         pg.click('[data-act=lflip]'); pg.click('[data-lrate="4"]')

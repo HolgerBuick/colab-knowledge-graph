@@ -26,7 +26,7 @@ with sync_playwright() as pw:
     pg.add_init_script("document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.add('cfg'))")   # choices above the card are open
     pg.on('pageerror',lambda e:je.append(str(e)))
     pg.goto(URL); ready(pg)
-    check('empty start: bottom bar has Today, Outline, Details, Learn',pg.locator('.tabs button').all_inner_texts()==['🏠 Today','☰ Outline','📖 Details','🎓 Learn'])
+    check('four places: Today, Learn, Browse, More',pg.locator('.tabs button span').all_inner_texts()==['Today','Learn','Browse','More'])
     pg.click('[data-tab=l]'); check('empty start: Learn asks for a dataset first',pg.is_visible('#toast') and 'Import a dataset' in pg.inner_text('#toast'))
     pg.click('[data-wel]'); pg.set_input_files('#file',[str(fa),str(fb)]); pg.wait_for_function("document.querySelector('#title').textContent==='Alpha set'")
     pg.wait_for_function("Object.keys(lib).length===2")
@@ -106,7 +106,7 @@ with sync_playwright() as pw:
     check('restart: progress persisted',pg.evaluate("deckInfo('Alpha set').mastered")>0)
 
     # ---- scope select in Learn
-    pg.click('[data-tab=o]'); pg.click('#tree .tr >> nth=0'); pg.click('[data-tab=l]'); pg.wait_for_selector('#lscope')
+    pg.click('[data-tab=o]'); pg.click('#tree .tr >> nth=0'); pg.click('[data-tab=l]'); pg.click('[data-pg=learn]'); pg.wait_for_selector('#lscope')
     check('Learn offers a scope when an item is selected',pg.locator('#lscope option').count()==3)
     pg.select_option('#lscope','node'); pg.wait_for_selector('#lbox')
     check('scope "this item only" limits the session',pg.evaluate("ls.all")<=2,pg.evaluate("ls.all"))
@@ -117,9 +117,10 @@ with sync_playwright() as pw:
     ctx=b.new_context(viewport={'width':1100,'height':800}); pg=ctx.new_page(); je=[]
     pg.on('pageerror',lambda e:je.append(str(e)))
     pg.goto(URL); ready(pg); pg.click('[data-wel]'); pg.set_input_files('#file',str(BRAIN)); pg.wait_for_function("document.querySelector('#title').textContent.length>0&&document.querySelector('#title').textContent!=='Study app'")
-    check('desktop: bottom bar hidden, header has Today and Learn',not pg.is_visible('.tabs') and pg.is_visible('#bToday') and pg.is_visible('#bLearn'))
-    pg.click('#bToday'); check('desktop: Today opens next to the outline',pg.inner_text('#crumbs')=='Today' and pg.is_visible('#tree'))
-    pg.click('#bLearn'); pg.wait_for_selector('#lbox'); check('desktop: Learn opens',pg.inner_text('#crumbs')=='Learn')
+    check('desktop: the four places are at the top',pg.is_visible('.tabs') and pg.evaluate("document.querySelector('.tabs').getBoundingClientRect().bottom<=document.querySelector('#panes').getBoundingClientRect().top"))
+    pg.click('[data-tab=t]'); check('desktop: Today opens next to the outline',pg.inner_text('#crumbs')=='Today' and pg.is_visible('#tree'))
+    pg.click('[data-tab=l]'); pg.click('[data-pg=learn]'); pg.wait_for_selector('#lbox'); check('desktop: Learn opens',pg.inner_text('#detail h2')=='Study round')
+    pg.click('[data-tab=o]'); check('desktop: Browse leaves the learning page',pg.locator('#lbox').count()==0 and pg.is_visible('#tree'))
     check('desktop: no JS errors',not je,je)
     ctx.close(); b.close()
 print('FAILED:',', '.join(errs) if errs else 'none')

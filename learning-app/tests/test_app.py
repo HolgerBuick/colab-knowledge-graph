@@ -26,8 +26,8 @@ with sync_playwright() as pw:
     check('no sample-loading button in the menu',pg.evaluate("!document.querySelector('[data-m=reset]')"))
     fixture(pg)
     check('test graph loaded',pg.inner_text('#title')=='Brain – Example',pg.inner_text('#title'))
-    pg.click('#bCards')
-    check('cards view shows header',pg.inner_text('#crumbs')=='Flashcards')
+    pg.evaluate('showCards()')
+    check('cards view shows header',pg.inner_text('#detail h2')=='Flashcards' and pg.inner_text('#crumbs')=='‹ Learn')
     txt=pg.inner_text('#fbox')
     check('11 cards counted',('11 cards' in txt),txt[:60])
     check('answer hidden first','function' not in pg.inner_text('.fc').lower())
@@ -52,7 +52,7 @@ with sync_playwright() as pw:
     # reload: nothing due
     kv(pg,'last'); pg.reload(); pg.wait_for_selector('html[data-ready]'); pg.evaluate('extraQ=false')
     check('after reload the app starts on Today',pg.inner_text('#crumbs')=='Today')
-    pg.click('[data-tab=o]'); pg.click('#bCards')
+    pg.evaluate('showCards()')
     check('after reload nothing due','Nothing due' in pg.inner_text('#fbox'),pg.inner_text('#fbox')[:80])
     # quiz answer persisted
     pg.click('[data-tab=o]'); pg.click('#tree .tr >> nth=0')
@@ -60,18 +60,18 @@ with sync_playwright() as pw:
     q=kv(pg,'prog')['Brain – Example']['quiz']
     check('quiz answer persisted',q['total']==1,q)
     # progress view
-    pg.click('#bMenu'); pg.click('[data-m=prog]')
+    pg.click('[data-tab=l]'); pg.click('#detail [data-m=prog]')
     pt=pg.inner_text('#detail')
     check('progress view shows boxes and quiz','learning' in pt.lower() and 'mature' in pt.lower() and 'answers correct' in pt,pt.replace('\n',' | ')[:160])
     pg.screenshot(path='/tmp/progress.png')
     # scope select with selected node: branch
-    pg.click('[data-tab=o]'); pg.click('#tree .tr >> nth=0'); pg.click('[data-tab=o]'); pg.click('#bCards')
+    pg.click('[data-tab=o]'); pg.click('#tree .tr >> nth=0'); pg.evaluate('showCards()')
     opts=pg.eval_on_selector_all('#cscope option','o=>o.map(x=>x.value)')
     check('scope options include branch/node',opts==['all','branch','node'],opts)
     pg.select_option('#cscope','branch')
     check('branch has fewer cards than 11',int(pg.inner_text('#fbox .qh .hint').split()[0])<11,pg.inner_text('#fbox .qh .hint'))
     # reset progress
-    pg.click('#bMenu'); pg.click('[data-m=prog]'); pg.click('[data-act=preset]')
+    pg.click('[data-tab=l]'); pg.click('#detail [data-m=prog]'); pg.click('[data-act=preset]')
     check('reset asks in-page',pg.is_visible('#dAsk'))
     pg.click('#askYes')
     check('reset clears',not (kv(pg,'prog').get('Brain – Example') or {}).get('cards') and not (kv(pg,'prog').get('Brain – Example') or {}).get('quiz'))
@@ -85,7 +85,7 @@ with sync_playwright() as pw:
     check('confirm deletes node and its edge',pg.evaluate("!data.nodes.some(n=>n.id==='lgn') && !data.edges.some(e=>e.id==='e1')"))
     # importing a dataset with an existing title asks what to do (details: test_library.py)
     ds=pg.evaluate("JSON.stringify(data)"); nn=pg.evaluate("data.nodes.length")
-    pg.click('#bMenu'); pg.click('[data-m=data]'); pg.fill('#paste',ds); pg.click('#bLoad')
+    pg.click('[data-tab=m]'); pg.click('#more [data-m=data]'); pg.fill('#paste',ds); pg.click('#bLoad')
     check('same title asks',pg.is_visible('#dDup'))
     pg.click('[data-dup=skip]')
     check('skipping leaves the dialog and the graph as they were',pg.is_visible('#dData') and pg.evaluate("data.nodes.length")==nn)
@@ -93,7 +93,7 @@ with sync_playwright() as pw:
     check('replacing imports and closes the dialog',not pg.is_visible('#dData'))
     # copy JSON
     ctx.grant_permissions(['clipboard-read','clipboard-write'])
-    pg.click('#bMenu'); pg.click('[data-mp="2"]'); pg.click('[data-m=copy]')
+    pg.click('[data-tab=m]'); pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); pg.click('#more [data-m=copy]')
     clip=pg.evaluate("navigator.clipboard.readText()")
     check('copy JSON puts the graph on the clipboard','"nodes"' in clip,clip[:40])
     # desktop layout

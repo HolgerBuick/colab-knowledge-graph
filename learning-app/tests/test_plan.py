@@ -17,8 +17,8 @@ with sync_playwright() as pw:
     for d in DS: ev("d=>addDataset(d)",d)
     ev("t=>load(clone(lib[t].data),true)",SK); ev("showToday()")
     check('no plan: nothing changes',ev("newAmt()")==20 and pg.locator('#planLn').count()==0)
-    # the first tap of a visit opens the menu: closing it leaves Today on screen
-    pg.click('#bMenu'); pg.click('#dMenu [data-close]'); pg.wait_for_timeout(600); check('closing the menu stays on Today',ev('curView.k')=='t' and pg.is_visible('#detail h2') and pg.inner_text('#detail h2')=='Today')
+    # the first tap of a visit opens a window: closing it leaves Today on screen
+    pg.click('[data-m=plan]'); pg.click('#dPlan [data-close]'); pg.wait_for_timeout(600); check('closing a window stays on Today',ev('curView.k')=='t' and pg.is_visible('#detail h2') and pg.inner_text('#detail h2')=='Today')
     # dialog
     pg.click('[data-m=plan]'); pg.wait_for_selector('#dPlan[open]')
     check('without a date nothing can be saved',pg.is_disabled('#p_ok') and 'Choose a date' in pg.inner_text('#p_info')); check('the open dataset is chosen',ev("planForm()")is None and pg.inner_text('#p_sum')=='Datasets: Skeletal System',pg.inner_text('#p_sum'))

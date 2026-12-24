@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4f6bed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1e26" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
@@ -12,10 +12,10 @@
 <script>/* the language chosen last */try{var l=localStorage.getItem('wg_lang'),h=document.documentElement.lang;if(l&&l!==h&&/^(de|en)$/.test(l)&&/^http/.test(location.protocol))location.replace(l==='de'?'de.html':'index.html');else if(!l&&h==='de')localStorage.setItem('wg_lang','de')}catch(e){}</script>
 <meta name="claude:search" content="A study app for anatomy and physiology. Browse an outline tree of structures, read details such as function and etymology, practise with multiple-choice quizzes and spaced-repetition flashcards, and track your progress. Works on phones. Loads and exports JSON datasets. Similar to a flashcard and mind-map study tool.">
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--ac:#4f6bed;--acx:#fff;--acl:#eef2ff;--bd:#e5e7eb;--ok:#dcfce7;--okb:#22c55e;--bad:#fee2e2;--badb:#ef4444;--dng:#b91c1c}
-@media(prefers-color-scheme:dark){:root{--bg:#111318;--card:#1b1e26;--tx:#e5e7eb;--mut:#9ca3af;--ac:#8097ff;--acx:#0b1020;--acl:#262c48;--bd:#2d323d;--ok:#12351f;--bad:#401a1a;--dng:#f87171}}
-html[data-theme=dark]{--bg:#111318;--card:#1b1e26;--tx:#e5e7eb;--mut:#9ca3af;--ac:#8097ff;--acx:#0b1020;--acl:#262c48;--bd:#2d323d;--ok:#12351f;--bad:#401a1a;--dng:#f87171}
-html[data-theme=light]{--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--ac:#4f6bed;--acx:#fff;--acl:#eef2ff;--bd:#e5e7eb;--ok:#dcfce7;--bad:#fee2e2;--dng:#b91c1c}
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--ac:#45608f;--pb:#dce5f3;--pbb:#c3d1e8;--pt:#27426d;--acl:#edf1f8;--bd:#e5e7eb;--ok:#dcfce7;--okb:#22c55e;--bad:#fee2e2;--badb:#ef4444;--dng:#b91c1c}
+@media(prefers-color-scheme:dark){:root{--bg:#111318;--card:#1b1e26;--tx:#e5e7eb;--mut:#9ca3af;--ac:#9fb4dc;--pb:#2d3b58;--pbb:#3d4e72;--pt:#dce7fb;--acl:#242b3b;--bd:#2d323d;--ok:#12351f;--bad:#401a1a;--dng:#f87171}}
+html[data-theme=dark]{--bg:#111318;--card:#1b1e26;--tx:#e5e7eb;--mut:#9ca3af;--ac:#9fb4dc;--pb:#2d3b58;--pbb:#3d4e72;--pt:#dce7fb;--acl:#242b3b;--bd:#2d323d;--ok:#12351f;--bad:#401a1a;--dng:#f87171}
+html[data-theme=light]{--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--ac:#45608f;--pb:#dce5f3;--pbb:#c3d1e8;--pt:#27426d;--acl:#edf1f8;--bd:#e5e7eb;--ok:#dcfce7;--bad:#fee2e2;--dng:#b91c1c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
 body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:calc(15px * var(--fz,1));color:var(--tx);background:var(--bg)}
@@ -24,12 +24,12 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--bd);bo
 textarea{min-height:110px;resize:vertical;font:13px/1.4 ui-monospace,Consolas,monospace}
 button{padding:9px 14px;min-height:40px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);cursor:pointer;font:inherit}
 button:hover{border-color:var(--ac);color:var(--ac)}
-button.p{background:var(--ac);border-color:var(--ac);color:var(--acx)}
+button.p{background:var(--pb);border-color:var(--pbb);color:var(--pt);font-weight:600}
 /* picker */.pk .pkl{border:1px solid var(--bd);border-radius:10px;background:var(--card);margin-top:4px;max-height:280px;overflow:auto}.pk .pkl button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bd);border-radius:0;min-height:44px}.pk .pkl button span{display:block;font-size:calc(12px*var(--fz,1))}
 #title{cursor:pointer}#title::after{content:' ▾';color:var(--mut)}
 .sbar{margin:6px 0 10px}.sbar select{margin-bottom:6px}.sbrow{display:flex;gap:6px}.sbrow input{flex:1;min-width:0}.sbar .pkl{border:1px solid var(--bd);border-radius:10px;background:var(--card);margin-top:4px;max-height:280px;overflow:auto}.sbar .pkl button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bd);border-radius:0;min-height:44px}.sbar .pkl button span{display:block;font-size:calc(12px*var(--fz,1))}
 button.pgb{display:block;width:100%;text-align:left;margin:4px 0;white-space:normal}button.pgb.sel{border-color:var(--ac);background:var(--acl)}button.pgb.ok{background:var(--ok);border-color:var(--okb)}button.pgb.no{background:var(--bad);border-color:var(--badb)}
-button.p:hover{color:var(--acx);opacity:.9}
+button.p:hover{color:var(--pt);border-color:var(--ac)}
 button.d{color:var(--dng)}
 .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .hint{color:var(--mut)}.pad{padding:14px}
@@ -67,7 +67,7 @@ button.tag{border:0;cursor:pointer;font:inherit;font-size:calc(12px*var(--fz,1))
 .tfilter{display:flex;gap:6px;padding:6px 12px;border-bottom:1px solid var(--bd)}.tfilter input{flex:1;min-width:0;padding:6px 10px;font-size:calc(14px*var(--fz,1))}.tfilter select{width:auto;max-width:48%;padding:6px 8px;font-size:calc(14px*var(--fz,1))}
 #tcount{padding:2px 14px;font-size:calc(12px*var(--fz,1))}#tcount:empty{display:none}
 .goal{margin:6px 0 10px}.goal .bar{margin-bottom:4px}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:210px}.cal i{aspect-ratio:1;border-radius:5px;background:var(--bd);display:block}.cal i.l1{background:#9db4ff}.cal i.l2{background:#6b87f5}.cal i.l3{background:var(--ac)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:210px}.cal i{aspect-ratio:1;border-radius:5px;background:var(--bd);display:block}.cal i.l1{background:#b9c8e2}.cal i.l2{background:#7d97c4}.cal i.l3{background:var(--ac)}
 .dsec{margin-top:16px}.dsec>summary{cursor:pointer;font-size:calc(11px*var(--fz,1));text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:6px;padding:4px 0}
 .sec.note{background:var(--acl);border-radius:10px;padding:8px 12px}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
@@ -86,7 +86,7 @@ button.tag{border:0;cursor:pointer;font:inherit;font-size:calc(12px*var(--fz,1))
 @media print{body>*:not(#app),.top,#warn,#upd,.tabs,#pOutline,#crumbs,.noprint{display:none!important}html,body,#app,#panes,#pDetail{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;position:static!important;background:#fff!important;color:#000!important}.su{break-inside:avoid;border-color:#ccc}.lk{color:#000!important}.cov .st:not(.open){background:none;border-bottom:1px dotted #999}}
 .mapc{position:relative;margin-top:8px}.mapc svg{position:absolute;inset:0;overflow:visible}
 .mb{position:absolute;padding:3px 6px;min-height:0;font-size:12.5px;font-size:calc(12.5px * var(--fz,1));line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 1px 3px #0002}.mb span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.mb.mid{background:var(--ac);border-color:var(--ac);color:var(--acx);font-weight:600}.mb.more{border-style:dashed;color:var(--mut)}
+.mb:has(.via){flex-direction:column;gap:2px}.mb:has(.via) span{-webkit-line-clamp:2;font-weight:600}.mb small.via{font-size:calc(10.5px*var(--fz,1));white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#nlist{margin-top:4px}#mapbox[data-in] .mapc{margin-bottom:-8px}.mb.mid{background:var(--pb);border-color:var(--ac);color:var(--pt);font-weight:600}.mb.more{border-style:dashed;color:var(--mut)}
 .mb.far,.rt0.far{border-color:var(--ac);border-style:dashed;background:var(--acl)}.mb.far{flex-direction:column}.mb.far span{-webkit-line-clamp:2}.mb small{font-size:calc(9.5px*var(--fz,1));color:var(--mut);line-height:1.1;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .box{border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:12px 14px;margin:0 0 12px}.deck.slim{display:flex;gap:8px;align-items:center;padding:8px 12px;margin-bottom:8px}.deck.slim>div{flex:1;min-width:0}.deck.slim h3{margin:0;font-size:calc(15px*var(--fz,1))}
 .ml{fill:none;stroke:var(--mut);stroke-width:1.3;opacity:.55}.ml.own{stroke:var(--ac);stroke-width:2;opacity:.9}.ml.on{stroke:var(--badb);stroke-width:3.5;opacity:1}.ml.back{stroke-dasharray:5 4}
@@ -117,18 +117,16 @@ blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--ac);backgro
 .qo{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;line-height:1.35}
 .qo:disabled{color:var(--tx);opacity:1}.qo.ok{background:var(--ok);border-color:var(--okb)}.qo.no{background:var(--bad);border-color:var(--badb)}
 .qf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
-.tabs{display:none;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{flex:1;border:0;border-radius:0;min-height:52px;background:transparent;font-size:13px;padding:6px 2px;white-space:nowrap}
 .tabs button.on{color:var(--ac);font-weight:600;box-shadow:inset 0 3px 0 var(--ac)}
 dialog{border:1px solid var(--bd);border-radius:16px;padding:18px;width:min(720px,calc(100vw - 20px));max-height:90vh;max-height:90dvh;overflow:auto;background:var(--card);color:var(--tx);box-shadow:0 20px 60px #0005}
 dialog::backdrop{background:#0007}
 dialog h3{margin:0 0 10px}
 .r3{flex-wrap:nowrap}.r3 button{flex:1 1 auto;padding-left:6px;padding-right:6px;white-space:nowrap}
-.olang{min-height:36px;padding:4px 12px;font-size:calc(13px*var(--fz,1))}#updn .box,#welLang .box{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:12px}#updn button{margin-left:6px}
+.olang{min-height:36px;padding:4px 12px;font-size:calc(13px*var(--fz,1))}#updn .box,#welLang .box,#helpBox{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:12px}#updn button{margin-left:6px}
 dialog .sgrp,dialog .box{border:1px solid var(--bd);border-radius:12px;padding:6px 12px 12px;margin-top:10px}.sgrp>b,dialog .box>b{font-size:calc(13px*var(--fz,1))}.adv{margin-top:10px}.adv summary{cursor:pointer;color:var(--ac)}
 dialog label{display:block;margin-top:12px;font-size:calc(12px*var(--fz,1));color:var(--mut)}
-.menu .mh{margin:14px 0 6px;font-size:calc(11px*var(--fz,1));text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.menu .mh:first-child{margin-top:0}
-.mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mg button{width:100%;min-height:46px;text-align:left;font-size:calc(14px*var(--fz,1));padding:6px 10px}.mg .full{grid-column:1/-1}
 #catList .li:not(.have){display:block}#catList .li:not(.have)>.row{margin-top:8px!important}
 .li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
 .li>div:first-child{min-width:0;overflow-wrap:anywhere}.li .row{flex-wrap:nowrap;flex:none}
@@ -146,9 +144,9 @@ dialog label{display:block;margin-top:12px;font-size:calc(12px*var(--fz,1));colo
 .cnt{margin-left:6px;font-size:calc(11px*var(--fz,1));color:var(--mut);background:var(--bd);border-radius:99px;padding:1px 7px;font-weight:400;vertical-align:1px}
 .inc{flex:none;margin:0 6px 0 auto;min-width:44px;text-align:center;font-size:calc(12px*var(--fz,1));padding:6px 8px;border-radius:99px;border:1px solid var(--ac);color:var(--ac)}.inc.all{background:var(--acl)}
 #pOutline.selmode .cnt{display:none}
-#bStar.on{background:var(--ac);color:var(--acx)}
+#bStar.on{background:var(--pb);border-color:var(--pbb);color:var(--pt)}
 .srow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}.srow .lk{flex:1;min-width:0}.srow button{min-height:36px;padding:2px 12px;flex:none}
-#bSel.on{background:var(--ac);color:var(--acx)}
+#bSel.on{background:var(--pb);border-color:var(--pbb);color:var(--pt)}
 .rt4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.rt4 button{min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;padding:4px 2px}
 .rt4 small{font-weight:400;color:var(--mut);font-size:calc(12px*var(--fz,1))}.rt4 .no{background:var(--bad);border-color:var(--badb)}.rt4 .yes{background:var(--ok);border-color:var(--okb)}
 .deck{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}.deck.cur{border-color:var(--ac)}
@@ -157,25 +155,29 @@ dialog label{display:block;margin-top:12px;font-size:calc(12px*var(--fz,1));colo
 .lp{height:6px;border-radius:3px;background:var(--acl);overflow:hidden;margin:4px 0 10px}.lp i{display:block;height:100%;background:var(--ac)}
 .fdb{margin-top:12px}.fdb.ok{border-left:4px solid var(--okb);padding-left:10px}.fdb.no{border-left:4px solid var(--badb);padding-left:10px}
 @media(max-width:800px){
- .wide-only{display:none}
  #pOutline{width:100%;border-right:0}#pDetail{display:none}
  #app.detail #pOutline{display:none}#app.detail #pDetail{display:block}
- .tabs{display:flex}.tr{min-height:46px}.ta{height:46px;width:44px}
+ .tr{min-height:46px}.ta{height:46px;width:44px}
  #detail h2{font-size:calc(20px * var(--fz,1))}
 }
 .sbt{display:flex;gap:8px;margin:0 0 10px}.sbt button{min-height:40px;font-size:calc(14px*var(--fz,1));padding:4px 12px}#sbTog{flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}#sbTx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}
 input:disabled{opacity:.45}#sbTog[aria-expanded=true]{border-color:var(--ac)}#sbTog[aria-expanded=true] #sbTx{white-space:normal}
 html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{display:none}
 .ways{display:grid;gap:8px;margin:10px 0}.ways button{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 12px;min-height:56px;width:100%;background:var(--card)}.ways i{font-style:normal;font-size:calc(22px*var(--fz,1));flex:none;width:1.3em;text-align:center}.ways b{display:block;font-size:calc(15px*var(--fz,1))}.ways small{display:block;color:var(--mut);font-size:calc(13px*var(--fz,1));font-weight:400}
-#pOutline.empty .tools,#pOutline.empty .tfilter{display:none}.menu h3{margin-top:0}.tag.big{font-size:calc(14px*var(--fz,1))!important;padding:7px 12px!important;border-radius:10px}.row.sm button{min-height:38px;padding:4px 12px;font-size:calc(14px*var(--fz,1))}.mg .p{text-align:center;font-weight:600}
-@media(max-width:800px){#crumbs:not(:has(*)){display:none}}
+#pOutline.empty .tools,#pOutline.empty .tfilter{display:none}.tag.big{font-size:calc(14px*var(--fz,1))!important;padding:7px 12px!important;border-radius:10px}.row.sm button{min-height:38px;padding:4px 12px;font-size:calc(14px*var(--fz,1))}.mg .p{text-align:center;font-weight:600}
+#crumbs:not(:has(*)){display:none}
+#crumbs{white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px}.tabs i{font-style:normal;font-size:20px;line-height:1.15}
+#more{display:none;max-width:820px;padding:16px}#more h2{margin:0 0 6px;font-size:calc(20px*var(--fz,1))}.tfilter[hidden]{display:none!important}#crumbs .root{position:sticky;left:-16px;margin-left:-16px;padding:0 6px 0 16px;background:var(--card)}#app.more #more{display:block}#app.more #crumbs,#app.more #detail{display:none}
+.ways.two{grid-template-columns:repeat(auto-fill,minmax(calc(150px*var(--fz,1)),1fr))}.ways.two button{align-items:flex-start;gap:8px;padding:10px}.ways.two i{font-size:calc(19px*var(--fz,1))}
+#csys{margin:8px 0 0}.exr{padding:8px 0 2px}.exr small{display:block;color:var(--mut);font-size:calc(13px*var(--fz,1))}#help p{margin:6px 0}
+@media(min-width:801px){.top{order:-2}.tabs{order:-1;border-top:0;border-bottom:1px solid var(--bd)}.tabs button{flex:0 1 150px;flex-direction:row;gap:8px;font-size:14px;min-height:44px}}
 </style>
 </head>
 <body>
 <div id="app">
 <header class="top">
   <div id="sugg"><input id="q" type="search" placeholder="Search everything…" autocomplete="off"><div id="list"></div></div>
-  <button id="bMenu" aria-label="Menu">☰</button>
 </header>
 <div id="warn" role="alert" hidden><span id="warnTx"></span><button id="warnGo" class="p" hidden></button><button id="warnX" aria-label="Dismiss">✕</button></div>
 <div id="upd" role="status" hidden><span>A new version of the app is ready.</span><button class="p" id="updGo">Update</button><button id="updX" aria-label="Later">✕</button></div>
@@ -183,49 +185,51 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 <div id="panes">
   <section id="pOutline">
     <div class="ph"><h1 id="title">Knowledge graph</h1><div class="b">
-      <button id="sv" style="display:none" aria-label="Auto-save status"></button><button id="bToday" class="wide-only" title="Today" aria-label="Today">🏠</button><button id="bLearn" class="wide-only" title="Learn" aria-label="Learn">🎓</button>
+      <button id="sv" style="display:none" aria-label="Auto-save status"></button>
     </div></div>
     <div class="tools" role="toolbar" aria-label="Outline tools">
-      <button id="bSel" title="Choose what to learn" aria-label="Choose what to learn">☑ Choose</button><button id="bStar" title="Show only my study list" aria-label="Show only my study list">★ List</button><button id="bCards" title="Flashcards" aria-label="Flashcards">🃏</button><button id="bRand" title="Quiz (whole graph)" aria-label="Quiz (whole graph)">🎲</button><span class="sp"></span><button id="bOpen" title="Expand all" aria-label="Expand all">⊞</button><button id="bShut" title="Collapse all" aria-label="Collapse all">⊟</button>
+      <button id="bSel" title="Choose what to learn" aria-label="Choose what to learn">☑ Choose</button><button id="bStar" title="Show only my study list" aria-label="Show only my study list">★ List</button><button id="bFlt" aria-expanded="false">▽ Filter</button><span class="sp"></span><button id="bOpen" title="Expand all" aria-label="Expand all">⊞</button><button id="bShut" title="Collapse all" aria-label="Collapse all">⊟</button>
     </div>
-    <div class="tfilter"><input id="tq" type="search" placeholder="Filter the outline…" autocomplete="off" aria-label="Filter the outline"><select id="tf" aria-label="Show only"><option value="">All structures</option><option value="nofn">Without function text</option><option value="noety">Without etymology</option><option value="noimg">Without image</option><option value="img">With image</option><option value="note">With my note</option></select></div>
+    <div class="tfilter" hidden><input id="tq" type="search" placeholder="Filter the outline…" autocomplete="off" aria-label="Filter the outline"><select id="tf" aria-label="Show only"><option value="">All structures</option><option value="nofn">Without function text</option><option value="noety">Without etymology</option><option value="noimg">Without image</option><option value="img">With image</option><option value="note">With my note</option></select></div>
     <div id="tcount" class="hint"></div>
     <div id="tree"></div>
     <div id="selbar"><span id="selTx"></span><button data-act="studymgr">List</button><button data-act="selall">All</button><button data-act="selnone">None</button><button class="p" data-act="seldone">Done</button></div>
   </section>
-  <section id="pDetail"><div id="crumbs">Overview</div><div id="detail"></div></section>
+  <section id="pDetail"><div id="crumbs">Overview</div><div id="detail"></div><div id="more"><h2>More</h2>
+<details class="dsec" id="help"><summary>How to find your way around</summary><div id="helpTx"></div></details>
+<div class="sec"><b>Datasets</b><div class="ways two">
+<button data-m="lib"><i aria-hidden="true">📚</i><span><b>My datasets</b><small>Open, export, delete</small></span></button>
+<button data-m="cat"><i aria-hidden="true">🌐</i><span><b>Catalog</b><small>Get more topics and new versions</small></span></button>
+<button data-m="data"><i aria-hidden="true">📂</i><span><b>Import dataset</b><small>From a file or pasted text</small></span></button></div></div>
+<div class="sec"><b>App</b><div class="ways two">
+<button data-m="lang"><i aria-hidden="true">🌍</i><span><b lang="de">App auf Deutsch</b><small>Progress and notes stay</small></span></button>
+<button data-m="fz"><i aria-hidden="true">🔠</i><span><b id="mFz">Text size: Normal</b><small>Tap to change</small></span></button>
+<button data-m="theme"><i aria-hidden="true">🌓</i><span><b id="mTheme">Theme: Auto</b><small>Tap to change</small></span></button>
+<button data-m="upd"><i aria-hidden="true">🔄</i><span><b>Check for updates</b><small>App and datasets</small></span></button>
+<button data-m="save"><i aria-hidden="true">💾</i><span><b>Save progress</b><small>Online with a code, or as a file</small></span></button>
+<button data-m="share" id="mShare" style="display:none"><i aria-hidden="true">📤</i><span><b>Share a backup</b><small>Drive, mail, …</small></span></button>
+<button data-m="shareapp"><i aria-hidden="true">🔗</i><span><b>Share this app</b><small>Send the link</small></span></button>
+<button data-m="inst" id="mInst" style="display:none"><i aria-hidden="true">📲</i><span><b>Install app</b><small>Like a normal app, works offline</small></span></button></div></div>
+<details class="dsec"><summary>Images and storage</summary><div class="ways two">
+<button data-m="img"><i aria-hidden="true">🖼</i><span><b id="mImg">Offline images</b><small>Save all pictures for use without internet</small></span></button>
+<button data-m="imgst"><i aria-hidden="true">📁</i><span><b>Storage &amp; SD card</b><small>Where pictures are kept</small></span></button>
+<button data-m="imgclear"><i aria-hidden="true">🗑</i><span><b>Clear all images</b><small>Frees space on the device</small></span></button>
+<button data-m="fresh"><i aria-hidden="true">♻</i><span><b>Reload app files</b><small>If something looks broken</small></span></button></div></details>
+<details class="dsec"><summary>Write and edit datasets</summary><div class="ways two">
+<button data-m="addN"><i aria-hidden="true">＋</i><span><b>Structure</b><small>Add your own entry</small></span></button>
+<button data-m="addE"><i aria-hidden="true">＋</i><span><b>Connection</b><small>Link two structures</small></span></button>
+<button data-m="prompt"><i aria-hidden="true">✨</i><span><b>AI prompt generator</b><small>Let an AI write a new dataset</small></span></button>
+<button data-m="chk"><i aria-hidden="true">🩺</i><span><b>Data check</b><small>Finds mistakes in this dataset</small></span></button>
+<button data-m="exp"><i aria-hidden="true">⬇</i><span><b>Export this dataset</b><small>As a file</small></span></button>
+<button data-m="copy"><i aria-hidden="true">📋</i><span><b>Copy JSON</b><small>To the clipboard</small></span></button>
+<button data-m="link"><i aria-hidden="true">🔗</i><span><b id="mLink">Link file (auto-save)</b><small>Every change is saved there</small></span></button>
+<button data-m="unlink" id="mUnlink" style="display:none"><i aria-hidden="true">✖</i><span><b>Unlink file</b><small>Stop saving there</small></span></button></div></details>
+</div></section>
 </div>
-<nav class="tabs"><button data-tab="t">🏠 Today</button><button data-tab="o" class="on">☰ Outline</button><button data-tab="d">📖 Details</button><button data-tab="l">🎓 Learn</button></nav>
+<nav class="tabs"><button data-tab="t"><i aria-hidden="true">🏠</i><span>Today</span></button><button data-tab="l"><i aria-hidden="true">🎓</i><span>Learn</span></button><button data-tab="o"><i aria-hidden="true">📖</i><span>Browse</span></button><button data-tab="m"><i aria-hidden="true">⚙</i><span>More</span></button></nav>
 </div>
 
 <div id="toast" role="status"></div>
-<dialog id="dMenu"><div class="menu" data-page="1"><h3>Menu</h3>
-  <div class="mg">
-    <button data-m="practice" class="full p">🎮 All ways to learn</button>
-    <button data-m="prog">📈 Progress</button><button data-m="study">★ My study list</button>
-    <button data-m="srs" class="full">⚙ Study settings (daily limits, steps)</button></div>
-  <div class="mh">Datasets</div><div class="mg">
-    <button data-m="lib">📚 Library</button><button data-m="cat">🌐 Catalog</button>
-    <button data-m="data" class="full">📂 Import dataset (file or paste)</button></div>
-  <div class="mh">App</div><div class="mg">
-    <button data-m="lang" lang="de">🇩🇪 App auf Deutsch</button><button data-m="upd">🔄 Check for updates</button>
-    <button data-m="fz" id="mFz">🔠 Text size: Normal</button><button data-m="theme" id="mTheme">🌓 Theme: Auto</button>
-    <button data-m="save">💾 Save progress</button><button data-m="shareapp">🔗 Share this app</button>
-    <button data-m="inst" id="mInst" class="full" style="display:none">📲 Install app</button></div>
-  <div class="row"><button data-mp="2" style="flex:1">🛠 More: edit, files, images</button><button data-close>Close</button></div></div>
-<div class="menu" data-page="2" hidden><h3>More</h3>
-  <div class="mg">
-    <button data-m="addN">＋ Structure</button><button data-m="addE">＋ Connection</button>
-    <button data-m="prompt">✨ AI prompt generator</button><button data-m="chk">🩺 Data check</button></div>
-  <div class="mh">Files</div><div class="mg">
-    <button data-m="exp">⬇ Export this dataset</button><button data-m="copy">📋 Copy JSON</button>
-    <button data-m="link" id="mLink" class="full">🔗 Link file (auto-save)</button><button data-m="unlink" id="mUnlink" class="full" style="display:none">✖ Unlink file</button>
-    <button data-m="share" id="mShare" class="full" style="display:none">📤 Share a backup (Drive, mail, …)</button></div>
-  <div class="mh">Images and storage</div><div class="mg">
-    <button data-m="img" id="mImg">🖼 Offline images</button><button data-m="imgst">📁 Storage &amp; SD card</button>
-    <button data-m="imgclear">🗑 Clear all images</button><button data-m="fresh">♻ Reload app files</button></div>
-  <div class="row"><button data-mp="1" style="flex:1">← Back</button><button data-close>Close</button></div></div></dialog>
-
 <dialog id="dImgSt"><h3>Storage and images</h3>
   <p class="hint" id="ist_quota" style="margin-top:0"></p>
   <p id="ist_now"></p><p class="hint" id="ist_stat"></p>
@@ -374,7 +378,7 @@ function warn(msg,key,act){
   $('#warnTx').textContent=msg;$('#warn').hidden=false;
   const g=$('#warnGo');g.hidden=!act;if(act){g.textContent=act.label;g.onclick=()=>{$('#warn').hidden=true;act.fn()}}
 }
-function saveFail(e){warn('⚠ Your changes could not be saved on this device ('+((e&&e.name)||'error')+'). Open ☰ and use "Copy JSON" or "Export JSON" now so nothing is lost.')}
+function saveFail(e){warn('⚠ Your changes could not be saved on this device ('+((e&&e.name)||'error')+'). Open “More” and use "Copy JSON" or "Export JSON" now so nothing is lost.')}
 function lsSaveAll(){try{localStorage.setItem('wg_lib',JSON.stringify(lib));localStorage.setItem('wg_prog',JSON.stringify(prog));localStorage.setItem('wg_last',curTitle);return true}catch(e){saveFail(e);return false}}
 async function kvSet(k,v){
   if(kvMode==='ls')return lsSaveAll();
@@ -514,12 +518,22 @@ function load(d,noSave,keep){
   if(selMode){selMode=false;$('#pOutline').classList.remove('selmode');$('#bSel').classList.remove('on')}
   $('#title').textContent=dsN(curTitle);renderTree();if(keep){selId=selE=null;ed=null}else clearDetail();
   clearTimeout(pfT);pfT=setTimeout(prefetchImages,800);
-  {const n=dataIssues(false).length;if(n)toast('Loaded with '+n+' note'+(n>1?'s':'')+'. See ☰ → More → Data check.')}
+  {const n=dataIssues(false).length;if(n)toast('Loaded with '+n+' note'+(n>1?'s':'')+'. See More → Data check.')}
   return true;
 }
 
 /* ---------- Navigation ---------- */
-const goTab=t=>{$('#app').classList.toggle('detail',t!=='o');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t))};
+/* four places, each with a start page: t Today, l Learn, o Browse (outline; 'd' = a page inside it), m More.
+   Every page below a start page has a line on top that leads one step up (upTo) */
+const goTab=t=>{const on=t==='d'?'o':t==='o'&&!curTitle?'t':t;$('#app').classList.toggle('detail',t!=='o');$('#app').classList.toggle('more',t==='m');document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===on);b.dataset.tab===on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})};
+const upTo=(at,l)=>{$('#crumbs').innerHTML=`<span class="lk" ${at} tabindex="0" role="link">‹ ${l}</span>`},upLearn=()=>upTo('data-m="practice"','Learn'),upNode=id=>N[id]?upTo(`data-go="${esc(id)}"`,esc(N[id].name)):upTo('data-act="outline"','Browse');
+const HELP=()=>'<p>🏠 <b>Today</b>: what is due today, and how far you are.</p><p>🎓 <b>Learn</b>: cards, quiz, cases, games, your progress.</p><p>📖 <b>Browse</b>: all structures in their order. Tap one to read about it.</p><p>⚙ <b>More</b>: datasets, language, text size, backup.</p><p class="hint">The blue line at the top of a page (‹) leads one step up.</p>';
+function showMore(){selE=null;ed=null;$('#helpTx').innerHTML=HELP();goTab('m');$('#pDetail').scrollTop=0;pushView({k:'a'})}
+/* Browse: the outline; on a wide screen it is always there, so the last structure comes back next to it */
+function browse(){
+  if(matchMedia('(min-width:801px)').matches&&curTitle&&!'onemruv'.includes((curView||{}).k))return selId&&N[selId]?selectNode(selId):clearDetail();
+  goTab('o');pushView({k:'o'});$('#tree').querySelector('.tr.sel')?.scrollIntoView({block:'nearest'});
+}
 const link=(id,t)=>`<span class="lk" data-go="${esc(id)}" tabindex="0" role="link">${esc(t||id)}</span>`;
 const nm=id=>N[id]?N[id].name:String(id);
 const plink=id=>N[id]?link(id,N[id].name):`<span class="hint">${esc(id)} · not loaded</span>`;
@@ -554,14 +568,14 @@ function renderTree(){
     $('#tcount').textContent=hit.length+' of '+data.nodes.length+' structures shown';
   }else $('#tcount').textContent='';
   $('#bStar').classList.toggle('on',!!treeVis);
-  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Welcome 👋</h2><p>Learn anatomy and physiology with flashcards, quizzes and maps.</p><p class="hint" id="welInfo">'+welInfo()+'</p><div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600">⬇ Get all datasets</button><button data-wcat>🌐 Choose from the catalog</button><button data-wel>📂 Import file(s)</button></div><p id="welCloud" hidden><span class="lk" data-m="save" tabindex="0" role="button">☁ I have a code from another device</span></p><div id="welMsg" aria-live="polite"></div></div>':data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">No structures yet. Use ☰ → More → ＋ Structure.</p>';
+  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Welcome 👋</h2><p>Learn anatomy and physiology with flashcards, quizzes and maps.</p><p class="hint" id="welInfo">'+welInfo()+'</p><div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600">⬇ Get all datasets</button><button data-wcat>🌐 Choose from the catalog</button><button data-wel>📂 Import file(s)</button></div><p id="welCloud" hidden><span class="lk" data-m="save" tabindex="0" role="button">☁ I have a code from another device</span></p><div id="welMsg" aria-live="polite"></div></div>':data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||'<p class="hint pad">No structures yet. Use More → ＋ Structure.</p>';
   t.scrollTop=st;
 }
 function clearDetail(){
   selId=selE=null;ed=null;
   $('#detail').innerHTML=curTitle?'<p class="hint">Select a structure from the outline to see its details and quiz questions.</p>':'<p class="hint">Import a dataset to see its structures here.</p>';
   $('#crumbs').textContent='Overview';goTab('o');
-  lastDetail=null;pushView({k:'o'});
+  pushView({k:'o'});
 }
 function selectNode(id){
   if(!N[id])return;
@@ -577,28 +591,36 @@ function connRows(list,dir,title){
     const o=dir==='out'?e.to:e.from;
     return `<div class="cr">${N[o]?`<button class="cgo" data-go="${esc(o)}"><b>${esc(N[o].name)}</b><small>${esc(e.name)}</small></button>`:`<div class="cgo hint"><b>${esc(o)}</b><small>not loaded · ${esc(e.name)}</small></div>`}<button class="cinfo" data-edge="${esc(e.id)}" aria-label="Connection details: ${esc(e.name)}">ⓘ</button></div>`}).join('');
 }
+let conList=false;try{conList=localStorage.getItem('wg_clist')==='1'}catch(e){}
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('#nlist>summary');if(!x)return;conList=!x.parentNode.open;try{localStorage.setItem('wg_clist',conList?'1':'0')}catch(err){}},true);
 function showNode(id){
   const n=N[id];if(!n)return;
   selId=id;selE=null;ed=null;onNode=true;
   const chain=[];for(let c=n;c;c=c.parent?N[c.parent]:null)chain.unshift(c);
-  $('#crumbs').innerHTML=chain.map(c=>link(c.id,c.name)).join(' › ');
+  $('#crumbs').innerHTML=['<span class="lk root" data-act="outline" tabindex="0" role="link">‹ Browse</span>',...chain.slice(0,-1).map(c=>link(c.id,c.name))].join(' › ');
   const ks=kids[id]||[],cons=data.edges.filter(e=>e.from===id||e.to===id);
   const sub=ks.length?`<details class="dsec" open><summary>Consists of (${ks.length})</summary><div class="chips">${ks.map(k=>link(k,N[k].name)).join('')}</div><div class="row sm"><button data-act="sum">📄 Summary</button><button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'★ All in study list · remove':'☆ All to study list ('+branchIds(id).length+')'}</button></div></details>`:'';
+  /* the connections as a small map; the list with the names of all of them is folded below it */
+  const drawn=cons.some(e=>N[e.from]&&N[e.to]&&e.from!==e.to),inside=drawn||branchIds(id).some(i=>i!==id&&data.edges.some(e=>e.from===i||e.to===i)),pics=normImgs(n.images).length>0;
+  const tools=`<div class="row sm">${inside?`<button data-map="${esc(id)}">🗺 ${drawn?'Larger map':'Map of the parts'}</button>`:''}<button data-cmp="${esc(id)}">⚖ Compare</button></div>`;
+  const links=cons.length?`<details class="dsec" id="ncon" open><summary>Connections &amp; pathways (${cons.length})</summary>${drawn?'<div id="mapbox" data-in="1"></div>':''}<details class="dsec" id="nlist"${conList||cons.some(e=>!N[e.from]||!N[e.to]||e.from===e.to)?' open':''}><summary>As a list</summary>${connRows(cons.filter(e=>e.from===id),'out','Leads to')+connRows(cons.filter(e=>e.to===id&&e.from!==id),'in','Comes from')}<div class="hint" style="margin-top:6px">Tap a name to go there. ⓘ shows the connection itself.</div></details>${tools}</details>`:tools;
+  mapId=id;mapE='';mapAll=new Set();
   $('#detail').innerHTML=`${hrow(n.name)}${n.parent&&N[n.parent]?`<span class="hint">Part of</span> ${plink(n.parent)}`:'<span class="tag">Top-level structure</span>'}
 ${synOf(n).length?`<div class="hint" style="margin-top:4px">Also called: ${esc(synOf(n).join(', '))}</div>`:''}${n.en?`<div class="hint" id="nen">Englisch: ${esc(n.en)}</div>`:''}
 <div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Learn this</button><button data-act="study-toggle" aria-label="${studySet().has(id)?'In study list, remove':'Add to study list'}">${studySet().has(id)?'★ In study list':'☆ Study list'}</button>${hasOther(n)?`<button class="olang" data-act="othl" aria-expanded="false" aria-label="${LANG==='de'?'Show this text in English':'Show this text in German'}">🌐 ${LANG==='de'?'EN':'DE'}</button>`:''}</div>${hasOther(n)?'<div id="oth"></div>':''}
 <div class="sec"><b>Function &amp; description</b>${n.function?esc(n.function):'<span class="hint">Nothing written yet.</span>'}</div>
 ${n.note?`<div class="sec note"><b>My note</b>${esc(n.note)}</div>`:''}
 ${n.etymology?`<div class="sec"><b>Etymology</b>${esc(n.etymology)}${rootChips(n)}</div>`:''}
-${gallery(n)}
+${pics?gallery(n):''}
+${links}
 ${sub}
-<details class="dsec" open><summary>Connections &amp; pathways (${cons.length})</summary>${cons.length?connRows(cons.filter(e=>e.from===id),'out','Leads to')+connRows(cons.filter(e=>e.to===id&&e.from!==id),'in','Comes from')+'<div class="hint" style="margin-top:6px">Tap a name to go there. ⓘ shows the connection itself.</div>':''}<div class="row sm">${cons.length||branchIds(id).some(i=>i!==id&&data.edges.some(e=>e.from===i||e.to===i))?`<button data-map="${esc(id)}">🗺 Map</button>`:''}<button data-cmp="${esc(id)}">⚖ Compare</button></div></details>
+${pics?'':gallery(n)}
 ${alsoHtml(n)}
 ${casesHtml(n)}
 <details class="dsec ed"><summary>Edit</summary><div class="row" style="margin-top:0"><button data-act="edit-n">✎ Edit</button><button data-act="add-sub">＋ Substructure</button><button data-act="add-edge">＋ Connection</button></div></details>
 ${qboxHtml()}`;
-  nextQ();goTab('d');$('#pDetail').scrollTop=0;hydrateImgs();
-  lastDetail={k:'n',id};pushView(lastDetail);
+  nextQ();goTab('d');drawMap();$('#pDetail').scrollTop=0;$('#crumbs').scrollLeft=1e5;hydrateImgs();
+  pushView({k:'n',id});
 }
 /* ---------- Map: the pathways around one structure, drawn from top (what comes before) to bottom (what follows) ---------- */
 let mapId=null,mapE='',mapAll=new Set(),mapSteps=2;try{mapSteps=Math.min(3,Math.max(1,+localStorage.getItem('wg_map')||2))}catch(e){}
@@ -620,15 +642,16 @@ function showMap(id,edge){
   if(!N[id])return;
   if(id!==mapId)mapAll=new Set();
   mapId=id;mapE=edge||'';selId=id;selE=null;ed=null;
-  $('#crumbs').innerHTML='Map: '+esc(N[id].name);
-  $('#detail').innerHTML=`<h2>🗺 Map</h2><div class="qh"><button data-go="${esc(id)}">📖 Details</button><button data-act="route">🧭 Way to…</button>${manyDs()?`<button data-act="mapx" aria-pressed="${mapX}">${mapX?'🌐 All datasets':'🌐 This dataset only'}</button>`:''}<select id="mapst" aria-label="Steps shown">${[1,2,3].map(k=>`<option value="${k}"${k===mapSteps?' selected':''}>${k} step${k>1?'s':''} each way</option>`).join('')}</select></div><div id="mapbox"></div>`;
+  upNode(id);
+  $('#detail').innerHTML=`<h2>🗺 Map</h2><div class="qh"><button data-act="route">🧭 Way to…</button>${manyDs()?`<button data-act="mapx" aria-pressed="${mapX}">${mapX?'🌐 All datasets':'🌐 This dataset only'}</button>`:''}<select id="mapst" aria-label="Steps shown">${[1,2,3].map(k=>`<option value="${k}"${k===mapSteps?' selected':''}>${k} step${k>1?'s':''} each way</option>`).join('')}</select></div><div id="mapbox"></div>`;
   goTab('d');drawMap();
-  lastDetail={k:'m',id};pushView(lastDetail);
+  pushView({k:'m',id});
 }
 function drawMap(keep){
   const box=$('#mapbox');if(!box||!N[mapId])return;
-  const G=mapG(),GE=G.edges,GN=G.N;
-  const pane=$('#pDetail'),L=mapLayers(mapId,mapSteps,G),W=Math.max(260,box.clientWidth),cols=Math.max(2,Math.min(6,Math.floor(W/112))),gap=8,bw=Math.floor((W-gap*(cols-1))/cols),bh=Math.round(58*(+fz||1)),cap=cols*2;
+  const inn=!!box.dataset.in,G=inn?netOne():mapG(),GE=inn?G.edges.filter(e=>e.from===mapId||e.to===mapId):G.edges,GN=G.N;
+  const pane=$('#pDetail'),L=mapLayers(mapId,inn?1:mapSteps,G),W=Math.max(260,box.clientWidth),/* on the structure page few boxes may be wide, so that long names fit */
+    cols=Math.max(2,Math.min(6,Math.floor(W/112),inn?Math.max(...L.map(l=>l.ids.length)):6)),gap=8,bw=Math.min(inn?190:999,Math.floor((W-gap*(cols-1))/cols)),bh=Math.round((inn?72:58)*(+fz||1)),cap=inn?99:cols*2;
   if(L.length<2){
     /* nothing attached to the structure itself: offer the parts inside it that have connections */
     const cn={};data.edges.forEach(e=>{cn[e.from]=(cn[e.from]|0)+1;cn[e.to]=(cn[e.to]|0)+1});
@@ -637,8 +660,9 @@ function drawMap(keep){
     pane.scrollTop=0;return;
   }
   /* a long single word gets smaller letters instead of being cut in two */
-  const fit=s=>{const w=Math.max(...s.split(/[\s-]+/).map(x=>x.length)),f=(bw-16)/(w*6.8*(+fz||1));return f<1?` style="font-size:${Math.max(.72,f).toFixed(2)}em"`:''};
+  const fit=s=>{const w=Math.max(...s.split(/[\s-]+/).map(x=>x.length)),f=(bw-16)/(w*(inn?7.6:6.8)*(+fz||1));return f<1?` style="font-size:${Math.max(.72,f).toFixed(2)}em"`:''};
   const far=i=>{const s=GN[i].src;return s&&s[0].t!==curTitle?s[0].t:''};
+  const via=i=>{const l=GE.filter(e=>e.from===i||e.to===i);return i===mapId||!inn?'':`<small class="via">${esc(l[0].name)}${l.length>1?' +'+(l.length-1):''}</small>`};
   const pos={},seen=new Map(),btn=[];let y=18,mid=0;
   /* place the layers from the middle outwards, so that each row can be ordered by the partners it already has */
   const order=[...L].sort((a,b)=>Math.abs(a.d)-Math.abs(b.d)),ord={};
@@ -657,7 +681,7 @@ function drawMap(keep){
         const x=Math.round(x0+k*(bw+gap)),st=`left:${x}px;top:${y}px;width:${bw}px;height:${bh}px`;
         if(!i&&l.more){btn.push(`<button class="mb more" style="${st}" data-mapmore="${l.d}">＋ ${l.more} more</button>`);return}
         pos[i]={x:x+bw/2,y,lt:y0,lb:y0+rows.length*(bh+16)-16};
-        btn.push(`<button class="mb${i===mapId?' mid':''}${far(i)?' far':''}" style="${st}" ${netGo(G,i,i===mapId?'go':'map')} title="${esc(GN[i].name)}"><span${fit(GN[i].name)}>${esc(GN[i].name)}</span>${far(i)?`<small>${esc(dsShort(far(i)))}</small>`:''}</button>`);
+        btn.push(`<button class="mb${i===mapId?' mid':''}${far(i)?' far':''}" style="${st}" ${netGo(G,i,(i===mapId)!==inn?'go':'map')} title="${esc(GN[i].name)}"><span${fit(GN[i].name)}>${esc(GN[i].name)}</span>${far(i)?`<small>${esc(dsShort(far(i)))}</small>`:''}${via(i)}</button>`);
       });
       y+=bh+(ri<rows.length-1?16:0);
     });
@@ -673,13 +697,14 @@ function drawMap(keep){
     return{z:on?2:own?1:0,h:`<path class="ml${on?' on':own?' own':''}${back?' back':''}" d="${d}" marker-end="url(#ma${on||own?'1':'0'})"/><path class="mh1" d="${d}" data-mapedge="${esc(e.id)}"><title>${esc(e.name)}</title></path>`};
   }).sort((a,b)=>a.z-b.z).map(x=>x.h).join('');
   const s=GE.find(e=>e.id===mapE),keepTop=pane.scrollTop;
-  box.innerHTML=`<div id="mapinf" class="${s?'sec note':''}" aria-live="polite">${s?`<b>Connection</b><strong>${esc(s.name)}</strong><br><span class="hint">${esc(GN[s.from].name)} → ${esc(GN[s.to].name)}${s.t&&s.t!==curTitle?' · '+esc(dsN(s.t)):''}</span><br>${esc(s.function||'')}<br>${netEdge(s,'Open connection')}`:''}</div>`+
-    `<div class="mapc" style="height:${H}px"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${['0','1'].map(k=>`<marker id="ma${k}" class="mk${k}" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>`).join('')}</defs>${lines}</svg>${btn.join('')}</div><p class="hint">Arrows show the direction. Tap a box to put it in the middle, tap a line to read about the connection. Dashed lines lead back (feedback).${GE!==data.edges?' Coloured boxes come from your other datasets.':''}</p>`;
+  const info=`<div id="mapinf" class="${s?'sec note':''}" aria-live="polite">${s?`<b>Connection</b><strong>${esc(s.name)}</strong><br><span class="hint">${esc(GN[s.from].name)} → ${esc(GN[s.to].name)}${s.t&&s.t!==curTitle?' · '+esc(dsN(s.t)):''}</span><br>${esc(s.function||'')}<br>${netEdge(s,'Open connection')}`:''}</div>`;
+  box.innerHTML=(inn?'':info)+`<div class="mapc" style="height:${H}px"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${['0','1'].map(k=>`<marker id="ma${k}" class="mk${k}" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>`).join('')}</defs>${lines}</svg>${btn.join('')}</div>`+(inn?info+'<p class="hint">Tap a box to go there, a line for the details.</p>':`<p class="hint">Arrows show the direction. Tap a box to put it in the middle, tap a line to read about the connection. Dashed lines lead back (feedback).${GE!==data.edges?' Coloured boxes come from your other datasets.':''}</p>`);
+  if(inn)return;
   if(keep)pane.scrollTop=keepTop;
-  else{const c=box.querySelector('.mapc'),top=c.getBoundingClientRect().top-pane.getBoundingClientRect().top+pane.scrollTop+mid-(pane.clientHeight-bh)/2;pane.scrollTop=Math.max(0,top)}
+  else{const c=box.querySelector('.mapc');pane.scrollTop=0;const top=c.getBoundingClientRect().top-pane.getBoundingClientRect().top+pane.scrollTop+mid-(pane.clientHeight-bh)/2;pane.scrollTop=top>(pane.clientHeight-bh)/2-12?top:0}
 }
 document.addEventListener('change',e=>{if(e.target.id!=='mapst')return;mapSteps=+e.target.value;mapAll=new Set();try{localStorage.setItem('wg_map',mapSteps)}catch(err){}drawMap()});
-let mapRs=0;window.addEventListener('resize',()=>{clearTimeout(mapRs);mapRs=setTimeout(()=>{if(curView&&curView.k==='m')drawMap(true)},150)});
+let mapRs=0;window.addEventListener('resize',()=>{clearTimeout(mapRs);mapRs=setTimeout(()=>{if(curView&&'mn'.includes(curView.k))drawMap(true)},150)});
 /* ---------- Route: how one structure leads to another, step by step ---------- */
 /* shortest way along the arrows; when there is none, the shortest way in any direction */
 function routeOf(a,b,any,G=netOne()){
@@ -722,10 +747,10 @@ function showRoute(a,b){
     const ex=reachFrom(a,X);
     if(ex.length)h+=`<div class="sec"><b>For example to</b><div class="chips">${ex.map(i=>`<button class="tag big" data-rto="${esc(i)}">${esc(it(i).name)}</button>`).join('')}</div></div>`;
   }
-  $('#crumbs').textContent='Way';$('#detail').innerHTML=h;
+  upNode(a);$('#detail').innerHTML=h;
   const go=()=>{const x=$('#r_a').value,y=$('#r_b').value;if(x)showRoute(x,y)};
   wirePick('r_a',items,null,go);wirePick('r_b',items,null,go);
-  goTab('d');$('#pDetail').scrollTop=0;lastDetail={k:'r',id:a,to:b||''};pushView(lastDetail);
+  goTab('d');$('#pDetail').scrollTop=0;pushView({k:'r',id:a,to:b||''});
 }
 /* ---------- Summary: a whole topic on one page, to read, to test yourself with covered descriptions, or to print ---------- */
 let sumHide=false,sumId=null;
@@ -733,11 +758,11 @@ function showSummary(id){
   if(!N[id])return;
   sumId=selId=id;selE=null;ed=null;
   const lvl={[id]:0},all=[];(function walk(i){all.push(i);(kids[i]||[]).forEach(k=>{if(!(k in lvl)){lvl[k]=lvl[i]+1;walk(k)}})})(id);
-  $('#crumbs').textContent='Summary: '+N[id].name;
+  upNode(id);
   $('#detail').innerHTML=`<h2>📄 ${esc(N[id].name)}</h2><p class="hint noprint">${all.length} structures on one page. Cover the descriptions, say them yourself, then tap to check.</p><div class="row noprint"><button data-act="sumhide" aria-pressed="${sumHide}">${sumHide?'👁 Show all':'🙈 Cover'}</button><button data-act="sumprint">🖨 Print / PDF</button><button data-go="${esc(id)}">📖 Details</button></div>`+
     `<div id="sum" class="${sumHide?'cov':''}">`+all.map(i=>{const n=N[i],l=Math.min(lvl[i],5),out=data.edges.filter(e=>e.from===i&&N[e.to]);
       return `<div class="su su${l}" style="margin-left:${Math.min(l,4)*10}px"><b class="lk" data-go="${esc(i)}" tabindex="0" role="link">${esc(n.name)}</b>${n.function||n.etymology?`<div class="st" data-uncov tabindex="0">${esc(n.function||'')}${n.etymology?` <span class="hint">(${esc(n.etymology)})</span>`:''}${n.note?`<div class="hint">✎ ${esc(n.note)}</div>`:''}${out.length?`<div class="hint">→ ${out.map(e=>esc(nm(e.to))).join(', ')}</div>`:''}</div>`:''}</div>`}).join('')+'</div>';
-  goTab('d');$('#pDetail').scrollTop=0;lastDetail={k:'u',id};pushView(lastDetail);
+  goTab('d');$('#pDetail').scrollTop=0;pushView({k:'u',id});
 }
 /* ---------- The same structure in other datasets of the library ---------- */
 const isBackup=t=>/ \(backup \d{4}-/.test(t);
@@ -787,7 +812,7 @@ function alsoIn(n){
   if(!manyDs())return [];
   const c=netAll().N[n.id];return c?c.src.filter(s=>s.t!==curTitle).map(s=>({t:s.t,n:lib[s.t].data.nodes.find(x=>x.id===s.id)})):[];
 }
-const alsoHtml=n=>{const a=alsoIn(n);return a.length?`<details class="dsec" id="also" open><summary>Also in other datasets (${a.length})</summary>${a.map(x=>`<div class="cr"><button class="cgo" data-xgo="${esc(x.n.id)}" data-xt="${esc(x.t)}"><b>${esc(dsN(x.t))}</b><small>${esc(clip(x.n.function||x.n.name,110))}</small></button></div>`).join('')}</details>`:''};
+const alsoHtml=n=>{const a=alsoIn(n);return a.length?`<details class="dsec" id="also"><summary>Also in other datasets (${a.length})</summary>${a.map(x=>`<div class="cr"><button class="cgo" data-xgo="${esc(x.n.id)}" data-xt="${esc(x.t)}"><b>${esc(dsN(x.t))}</b><small>${esc(clip(x.n.function||x.n.name,110))}</small></button></div>`).join('')}</details>`:''};
 const pbtn=(id,lab)=>N[id]?`<button class="cgo" data-go="${esc(id)}"><small>${lab}</small><b>${esc(N[id].name)}</b></button>`:`<div class="cgo hint"><small>${lab}</small><b>${esc(id)}</b> · not loaded</div>`;
 /* follow a pathway step by step: what comes next after the end of this connection, and what came before its start */
 function pathRows(e){
@@ -799,7 +824,7 @@ function pathRows(e){
 function showEdge(id){
   const e=E[id];if(!e)return;
   selE=id;selId=null;ed=null;q.value='';list.style.display='none';q.blur();
-  $('#crumbs').textContent='Connection: '+e.name;
+  upNode(N[e.from]?e.from:e.to);
   $('#detail').innerHTML=`<h2>${esc(e.name)}</h2><span class="tag">Connection / pathway</span>
 <div class="sec"><b>Connects</b><div class="cr">${pbtn(e.from,'From')}</div><div class="cr">${pbtn(e.to,'To')}</div>${N[e.from]&&N[e.to]?'<div class="row"><button data-act="edgemap">🗺 Show on the map</button></div>':''}</div>
 <div class="sec"><b>Function</b>${e.function?esc(e.function):'<span class="hint">Nothing written yet.</span>'}</div>
@@ -809,7 +834,7 @@ ${gallery(e)}
 ${pathRows(e)}
 <details class="dsec ed"><summary>Edit</summary><div class="row" style="margin-top:0"><button data-act="edit-e">✎ Edit</button></div></details>`;
   goTab('d');$('#pDetail').scrollTop=0;hydrateImgs();
-  lastDetail={k:'e',id};pushView(lastDetail);
+  pushView({k:'e',id});
 }
 
 /* ---------- Image suggestions (Wikimedia Commons) ---------- */
@@ -895,7 +920,7 @@ $('#sq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();c
 
 /* ---------- Quiz ---------- */
 /* a picture for a question or card: the same figure as in the gallery, without a caption (the caption could give the answer away) */
-const figHtml=(im,cls='')=>`<figure class="fg qfig ${cls}"><img data-u="${esc(im.url)}" alt="Image" referrerpolicy="no-referrer" data-img="1"><div class="ib">Image could not be loaded<br>(it needs the internet once, or save it with ☰ → More → Offline images)</div></figure>`;
+const figHtml=(im,cls='')=>`<figure class="fg qfig ${cls}"><img data-u="${esc(im.url)}" alt="Image" referrerpolicy="no-referrer" data-img="1"><div class="ib">Image could not be loaded<br>(it needs the internet once, or save it with More → Offline images)</div></figure>`;
 function questions(id,forceExtra){
   const n=N[id],qs=[],others=data.nodes.filter(x=>x.id!==id);
   /* never offer a second right answer: no wrong option may contain the structure or share its text or picture;
@@ -1026,10 +1051,10 @@ function nextQ(){
 function showQuiz(){
   onNode=false;
   selE=null;ed=null;
-  $('#crumbs').textContent='Quiz';
+  upLearn();
   $('#detail').innerHTML='<h2>Quiz</h2>'+scopeBarHtml('q')+qboxHtml();
   nextQ();goTab('l');$('#pDetail').scrollTop=0;
-  lastDetail={k:'q'};pushView(lastDetail);
+  pushView({k:'q'});
 }
 document.addEventListener('change',e=>{
   if(e.target.id!=='qscope')return;
@@ -1142,12 +1167,12 @@ let imgJob=null,imgLast=null,imgWarned=false;
 function setImgStat(){
   const b=$('#mImg');if(!b)return;
   const j=imgJob||imgLast;
-  b.textContent=!j?'🖼 Offline images':imgJob?`🖼 Saving images… ${j.done}/${j.total}`:`🖼 Offline images: ${j.saved}/${j.total} saved${j.failed?' · '+j.failed+' failed (tap to retry)':''}`;
+  b.textContent=!j?'Offline images':imgJob?`Saving images… ${j.done}/${j.total}`:`Offline images: ${j.saved}/${j.total} saved${j.failed?' · '+j.failed+' failed (tap to retry)':''}`;
 }
 async function prefetchImages(manual){
   if(imgJob||!data)return;
   if(navigator.onLine===false){if(manual)toast('You are offline. Images will be saved the next time you open the app online.');return}
-  await imgReady;if(IMG.mode==='dir'&&IMG.need){if(manual)toast('The image folder needs your permission first (☰ → More → Storage → Allow access).');return}
+  await imgReady;if(IMG.mode==='dir'&&IMG.need){if(manual)toast('The image folder needs your permission first (More → Storage → Allow access).');return}
   const urls=imgUrls(),todo=[];
   for(const u of urls)if(!(await imgHas(u)))todo.push(u);
   if(!todo.length){imgLast={total:urls.length,saved:urls.length,failed:0};setImgStat();if(manual)toast('All '+urls.length+' images are saved offline.');return}
@@ -1159,7 +1184,7 @@ async function prefetchImages(manual){
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   hydrateImgs();
   /* failures in the background are mentioned once per session; the menu entry keeps showing them (tap to retry) */
-  if(manual||(imgLast.failed&&!imgWarned)){if(!manual)imgWarned=true;toast(imgLast.failed?imgLast.failed+' image(s) could not be saved (blocked or offline). ☰ → More → Offline images tries again.':'Images saved for offline use.')}
+  if(manual||(imgLast.failed&&!imgWarned)){if(!manual)imgWarned=true;toast(imgLast.failed?imgLast.failed+' image(s) could not be saved (blocked or offline). More → Offline images tries again.':'Images saved for offline use.')}
 }
 window.addEventListener('online',()=>prefetchImages());
 
@@ -1181,7 +1206,7 @@ async function storageLine(){
     const est=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null;
     const per=navigator.storage&&navigator.storage.persisted?await navigator.storage.persisted():null;
     el.textContent=(est?'This app uses '+fmtMB(est.usage||0)+' on this device'+(est.quota?' (the browser allows up to '+fmtMB(est.quota)+')':'')+'. ':'')+
-      (per===true?'Protected from automatic clean-up ✓':per===false?'The browser may clear this data when the phone runs out of space. Installing the app (☰ → Install app) and keeping a backup protect it.':'');
+      (per===true?'Protected from automatic clean-up ✓':per===false?'The browser may clear this data when the phone runs out of space. Installing the app (More → Install app) and keeping a backup protect it.':'');
   }catch(e){el.textContent=''}
 }
 async function renderImgSt(){
@@ -1191,8 +1216,8 @@ async function renderImgSt(){
   $('#ist_now').textContent=dirM?'📁 Folder “'+IMG.dir.name+'”':'🌐 Browser storage (inside this app)';
   $('#ist_perm').hidden=!(dirM&&IMG.need);$('#ist_db').hidden=!dirM;$('#ist_dir').hidden=!sup;
   $('#ist_dir').textContent=dirM?'📁 Choose another folder':'📁 Choose folder / SD card';
-  $('#ist_help').textContent=sup?'Tip for the SD card: in the picker tap the menu at the top left, choose the SD card, create a new folder (for example “Images”) and confirm “Use this folder”. Pictures that are already saved are moved there. After a restart Android may ask for access again; then tap “Allow access”.':'This browser cannot choose a folder. On Android it works in Chrome or Edge with the installed app (☰ → Install app).';
-  $('#ist_auto').textContent=!sup?'':!dirM?'With a folder the app also saves a backup of everything there once a day.':IMG.need?'':autoLast?'💾 Automatic backup: once a day into this folder. Latest: '+autoLast+'. To restore it: ☰ → Import dataset.':'💾 Automatic backup: once a day into this folder.';
+  $('#ist_help').textContent=sup?'Tip for the SD card: in the picker tap the menu at the top left, choose the SD card, create a new folder (for example “Images”) and confirm “Use this folder”. Pictures that are already saved are moved there. After a restart Android may ask for access again; then tap “Allow access”.':'This browser cannot choose a folder. On Android it works in Chrome or Edge with the installed app (More → Install app).';
+  $('#ist_auto').textContent=!sup?'':!dirM?'With a folder the app also saves a backup of everything there once a day.':IMG.need?'':autoLast?'💾 Automatic backup: once a day into this folder. Latest: '+autoLast+'. To restore it: More → Import dataset.':'💾 Automatic backup: once a day into this folder.';
   if(dirM&&IMG.need){$('#ist_stat').textContent='The folder needs your permission. Tap “Allow access”. Until then pictures are loaded from the web.';$('#ist_clean').disabled=true;return}
   $('#ist_clean').disabled=false;
   $('#ist_stat').textContent='Counting…';
@@ -1402,14 +1427,14 @@ function showStudy(){
   const s=studySet(),rows=[];
   const walk=(id,d)=>{if(s.has(id))rows.push([id,d]);(kids[id]||[]).forEach(k=>walk(k,s.has(id)?d+1:d))};
   data.nodes.filter(n=>!n.parent||!N[n.parent]).forEach(n=>walk(n.id,0));
-  $('#crumbs').textContent='Study list';
+  upLearn();
   $('#detail').innerHTML=`<h2>★ My study list</h2>`+(s.size
     ?`<p class="hint">${s.size} structure${s.size>1?'s':''} · ${cardList('list').length} cards. Learn, flashcards and quiz can use this list (choose “My study list” in their scope menu). ✕ removes only that one structure.</p>`
      +`<div class="row"><button class="p" data-act="studylearn">🎓 Learn this list</button><button data-act="studyedit">☑ Choose in outline</button><button data-act="studytree">${treeOnly?'☰ Show whole outline':'★ Outline: only my list'}</button><button class="d" data-act="studyclear">Clear list</button></div>`
      +`<div class="sec"><b>Chosen structures</b>${rows.map(([id,d])=>`<div class="srow" style="padding-left:${Math.min(d,6)*14}px">${link(id,nm(id))}<button data-unstudy="${esc(id)}" aria-label="Remove ${esc(nm(id))} from the list">✕</button></div>`).join('')}</div>`
     :`<p class="hint">Your list is empty, so Learn, flashcards and quiz use the whole dataset. Choose structures to focus on exactly what you want to learn: tap ☑ in the outline, or “☆ Study list” on a structure page.</p><div class="row"><button class="p" data-act="studyedit">☑ Choose in outline</button></div>`);
   goTab('l');$('#pDetail').scrollTop=0;
-  lastDetail={k:'s'};pushView(lastDetail);
+  pushView({k:'s'});
 }
 function selUpdate(){
   const el=$('#selTx');if(!el)return;
@@ -1490,10 +1515,10 @@ function cardBack(c){
 }
 function showCards(){
   selE=null;ed=null;
-  $('#crumbs').textContent='Flashcards';
+  upLearn();
   $('#detail').innerHTML='<h2>Flashcards</h2>'+scopeBarHtml()+'<div id="fbox"></div>';
   startCards();goTab('l');$('#pDetail').scrollTop=0;
-  lastDetail={k:'f'};pushView(lastDetail);
+  pushView({k:'f'});
 }
 function startCards(){
   const all=cardList(cardScopeNow()),b=buildQueue(all);
@@ -1573,7 +1598,7 @@ function showProgress(){
   const fmax=Math.max(1,...fc),flab=i=>i===0?'Today':i===1?'Tomorrow':new Date(t0+i*DAY+8*36e5).toLocaleDateString(LANG==='de'?'de-DE':'en-GB',{weekday:'long'});
   /* the cards forgotten most often after they had been learned */
   const hard=all.map(c=>({c,n:normCard(pc[c.key])})).filter(x=>(x.n.lapses|0)>0&&(x.c.kind==='n'?N[x.c.id]:E[x.c.id])).sort((a,b)=>b.n.lapses-a.n.lapses).slice(0,10);
-  $('#crumbs').textContent='Progress';
+  upLearn();
   $('#detail').innerHTML=`<h2>Progress</h2><p class="hint">${esc(dsN(curTitle))}: ${all.length} flashcards, ${di.due} due today (${di.fresh} new, ${di.learning} learning, ${di.review} to review).</p>`+
     `<div class="sec"><b>Flashcards</b>${cnt.map((n,i)=>`<div class="pb"><span>${lbl[i]}</span><i style="width:${Math.round(n/max*60)}%"></i><em>${n}</em></div>`).join('')}`+
     `<span class="hint">${lapses} lapse${lapses===1?'':'s'}</span>${cnt[0]&&newAmt()?`<br><span class="hint">At ${newAmt()} new cards a day you will have seen everything in ${daysFor(cnt[0])}${(k=>k?`, the ⭐ essentials in ${daysFor(k)}`:'')(cardList('core').filter(c=>normCard(pc[c.key]).st==='new').length)}.</span>`:''}</div>`+
@@ -1584,8 +1609,8 @@ function showProgress(){
     `<div class="sec"><b>Quiz</b>${qz.total?`${qz.right} of ${qz.total} answers correct (${Math.round(qz.right/qz.total*100)}%)`:'<span class="hint">No quiz answers yet.</span>'}</div>`+
     `<div class="row"><button class="p" data-act="cstart">🃏 Study flashcards</button><button data-m="srs">⚙ Study settings</button><button class="d" data-act="preset">Reset progress</button></div>`+
     `<div class="sec"><b>Backup</b><span class="hint">A backup keeps your progress safe and moves it to another device.</span><div class="row"><button class="p" data-m="save">💾 Save progress</button><button data-act="pexp">⬇ Export progress</button><button data-act="pcopy">📋 Copy</button><button data-act="pimp">⬆ Import</button></div></div>`;
-  goTab('t');$('#pDetail').scrollTop=0;
-  lastDetail={k:'p'};pushView(lastDetail);
+  goTab('l');$('#pDetail').scrollTop=0;
+  pushView({k:'p'});
 }
 document.addEventListener('change',e=>{
   if(e.target.id!=='cscope')return;
@@ -1629,6 +1654,7 @@ const inWords=ms=>{const h=Math.round(ms/36e5);return h<1?'less than an hour':h<
 /* datasets without any answer yet take one line each, so that Today stays short */
 const slim=i=>Object.keys(lib).length>3&&i.title!==curTitle;
 const slimDeck=i=>`<div class="deck slim"><div><h3>${esc(dsHead(i.title))}${i.core?' ⭐':''}${i.listed?` <button class="tag" data-slist="${esc(i.title)}">★ study list</button>`:''}</h3><span class="hint">${i.learned?(i.learning+i.review?`<button class="tag" data-lonly="${esc(i.title)}|${i.review?'review':'learning'}">${i.learning+i.review} to repeat</button>`:i.learned+' / '+i.total):i.total+' cards'}${i.capped&&!i.due?' · Daily limit reached ✓':''}</span></div><button data-open="${esc(i.title)}" aria-label="Browse ${esc(dsN(i.title))}">☰</button>${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 new</button>`:!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Ahead</button>`:`<button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'} aria-label="Learn ${esc(dsN(i.title))}">🎓 Learn</button>`}</div>`;
+const helpSeen=()=>{try{return !!localStorage.getItem('wg_help')}catch(e){return true}};
 function showToday(){
   if(!autoBusy&&!(langSt&&langSt.fail)&&catItems.some(e=>langOff(e)&&turnable(e)))setTimeout(autoUpdate,300);   /* the change of language was interrupted: go on */
   selE=null;ed=null;
@@ -1643,17 +1669,17 @@ function showToday(){
       `<div class="stats">${i.due?`${[['new',i.fresh,'new'],['learning',i.learning,'learning'],['review',i.review,'to review']].map(([k,n,l])=>n?`<button class="tag" data-lonly="${esc(i.title)}|${k}">${n} ${l}</button>`:'').join('')}`:`<span class="tag">${i.capped?'Daily limit reached ✓':'All caught up ✓'}</span>`}</div>`+
       `<div class="bar" title="${i.mastered} of ${i.total} cards mature"><i style="width:${i.total?Math.round(i.mastered/i.total*100):0}%"></i></div>`+
       `<span class="hint">${i.learned} of ${i.total} cards started · ${i.mastered} mature${!i.due&&i.next<Infinity?' · next card in '+inWords(i.next-Date.now()):''}</span>`+
-      `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Learn${i.due?' ('+Math.min(i.due,20)+')':''}</button>${!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Study ahead (${Math.min(i.ahead,20)})</button>`:''}${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 more new</button>`:''}<button data-open="${esc(i.title)}">☰ Browse</button><button data-deckact="${esc(i.title)}|practice" aria-label="All ways to learn">🎮</button></div></div>`;
+      `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Learn${i.due?' ('+Math.min(i.due,20)+')':''}</button>${!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Study ahead (${Math.min(i.ahead,20)})</button>`:''}${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 more new</button>`:''}<button data-open="${esc(i.title)}">📖 Browse</button></div></div>`;
   const mix=infos.length>1?mixPlan():null,pl=planOn(),rest=infos.filter(i=>slim(i)&&!i.learned&&!i.listed&&!(pl&&pl.titles.includes(i.title))),first=infos.filter(i=>!rest.includes(i));
-  $('#detail').innerHTML='<h2>Today</h2><div class="goal"><div class="bar" title="Daily goal"><i style="width:'+goalPct+'%"></i></div><span class="hint">'+(dn>=srs.goal?'✓ Goal reached: ':'')+dn+' of '+srs.goal+' answers today'+(sk?' · 🔥 '+sk+' day'+(sk>1?'s':'')+' in a row':'')+'</span></div>'+planLine()+
+  $('#detail').innerHTML='<h2>Today</h2>'+(helpSeen()?'':'<div class="box" id="helpBox"><b>How to find your way around</b>'+HELP()+'<div class="row"><button class="p" data-act="helpok">Got it</button></div></div>')+'<div class="goal"><div class="bar" title="Daily goal"><i style="width:'+goalPct+'%"></i></div><span class="hint">'+(dn>=srs.goal?'✓ Goal reached: ':'')+dn+' of '+srs.goal+' answers today'+(sk?' · 🔥 '+sk+' day'+(sk>1?'s':'')+' in a row':'')+'</span></div>'+planLine()+
     '<p class="hint" style="margin-top:4px">'+(totalDue?(repeat?repeat+' to repeat · ':'')+newLeft+' new today':'Nothing due. Come back later, or browse and explore.')+'</p>'+
     (mix&&mix.due&&mix.decks>1?'<div class="row" style="margin:0 0 12px"><button class="p" data-act="learnall" style="flex:1;min-height:50px;font-weight:600">🎓 Learn all together ('+Math.min(mix.due,20)+')</button></div>':'')+
     '<div id="updn">'+updHtml()+'</div>'+first.map(deck).join('')+caseBox()+confBox()+
     (rest.length?`<details class="dsec" id="unstarted"${first.some(i=>i.learned)?'':' open'}><summary>Not started yet (${rest.length})</summary>${rest.map(deck).join('')}</details>`:'')+
     (infos.length?`<div class="row" style="align-items:center"><button data-act="corescope" aria-pressed="${cardScope==='core'}">${cardScope==='core'?'⭐ Essentials only · switch to everything':'⭐ Start with the essentials'}</button>${srs.plan?'':'<button data-m="plan">📅 Learn up to a date</button>'}</div>${cardScope==='core'?'<p class="hint">'+coreNote(infos)+'</p>':''}`:'<p class="hint">No datasets yet.</p>')+
-    `<div class="row"><button data-m="practice">🎮 All ways to learn</button><button data-act="cprog">📈 Progress</button></div>`;
+    '';
   goTab('t');$('#pDetail').scrollTop=0;
-  lastDetail={k:'t'};pushView(lastDetail);
+  pushView({k:'t'});
 }
 /* open another dataset without touching the screen the user is on; the caller then shows what they asked for */
 function switchTo(title){
@@ -1669,7 +1695,6 @@ function openDeck(title,thenLearn,only){
   if(!switchTo(title))return;
   if(thenLearn)showLearn(false,only);else{goTab('o');pushView({k:'o'})}
 }
-const DECK_ACT={cards:()=>showCards(),quiz:()=>{quizScope='all';showQuiz()},practice:()=>showPractice()};
 let ls=null;
 /* question for one card, so a due card can be answered as a multiple-choice question; null when none can be made */
 function questionFor(c){
@@ -1688,10 +1713,10 @@ function showLearn(ahead,only,fresh){
   learnAhead=ahead===true;learnOnly=only||'';
   selE=null;ed=null;
   const go=fresh!==true&&canResume();
-  $('#crumbs').textContent='Learn';
-  $('#detail').innerHTML='<h2>Learn</h2>'+scopeBarHtml()+'<div id="lbox"></div>';
+  upLearn();
+  $('#detail').innerHTML='<h2>Study round</h2>'+scopeBarHtml()+'<div id="lbox"></div>';
   go?drawLearn():startLearn();goTab('l');$('#pDetail').scrollTop=0;
-  lastDetail={k:'l'};pushView(lastDetail);
+  pushView({k:'l'});
 }
 /* One session: up to 20 due cards. Cards in review come as a question; new and learning cards as a flashcard. */
 /* what a learn session asks: 'mix' = new cards as flashcards, then questions; 'cards' = flashcards only; 'quiz' = multiple-choice questions only */
@@ -1792,10 +1817,10 @@ const ckey=c=>(c.t?c.t+'|':'')+c.key;
 function showMix(fresh){
   selE=null;ed=null;
   const go=fresh!==true&&canResumeMix();
-  $('#crumbs').textContent='Learn';
-  $('#detail').innerHTML='<h2>Learn: all datasets</h2>'+cfgBar()+'<div id="lbox"></div>';
+  upLearn();
+  $('#detail').innerHTML='<h2>Study round: all datasets</h2>'+cfgBar()+'<div id="lbox"></div>';
   go?drawLearn():startMix();goTab('l');$('#pDetail').scrollTop=0;
-  lastDetail={k:'l',mix:1};pushView(lastDetail);
+  pushView({k:'l',mix:1});
 }
 /* the Learn tab goes back to a session over all datasets while one is running */
 const learnTab=()=>canResumeMix()?showMix():showLearn();
@@ -2012,6 +2037,7 @@ const ACT={
   cases:showCases,casenext:caseNext,casestudy:caseStudy,caseagain:()=>showCase(cr.id,true),caseget:()=>caseGet($('[data-act=caseget]')),
   mapx:()=>{mapX=!mapX;try{localStorage.setItem('wg_mapx',mapX?'1':'0')}catch(e){}mapAll=new Set();showMap(mapId)},
   corescope:()=>{cardScope=cardScope==='core'?'all':'core';try{localStorage.setItem('wg_cscope',cardScope)}catch(e){}showToday()},
+  outline:browse,helpok:()=>{try{localStorage.setItem('wg_help','1')}catch(e){}$('#helpBox')?.remove()},
   rswap:()=>{const v=curView;if(v&&v.k==='r'&&v.to)showRoute(v.to,v.id)},route:()=>showRoute(mapId),
   sum:()=>{if(selId)showSummary(selId)},sumhide:()=>{sumHide=!sumHide;const y=$('#pDetail').scrollTop;showSummary(sumId);$('#pDetail').scrollTop=y},sumprint:()=>{try{window.print()}catch(e){toast('Printing is not available here.')}},
   othl:showOther,next:nextQ,sug:openSug,edgemap:()=>{const e=E[selE];if(e)showMap(e.from,e.id)},
@@ -2138,7 +2164,7 @@ function setSv(s){
   const b=$('#sv');b.style.display=fh?'':'none';
   b.textContent=s==='ok'?'💾':s==='perm'?'💾 ⚠':s==='err'?'💾 ✖':'💾 …';
   b.title=!fh?'':s==='ok'?'Auto-saved to '+fh.name+' (tap to save now)':s==='perm'?'Tap to allow writing to '+fh.name:s==='err'?'Saving failed: '+lastErr+' (tap to retry)':'Checking file access…';
-  $('#mLink').textContent=fh?'🔗 Linked: '+fh.name+' (change file)':'🔗 Link file (auto-save)';
+  $('#mLink').textContent=fh?'Linked: '+fh.name+' (change file)':'Link file (auto-save)';
   $('#mUnlink').style.display=fh?'':'none';
 }
 async function checkPerm(writeNow){
@@ -2177,7 +2203,7 @@ async function linkFile(){
 function unlinkFile(){fh=null;permWait=false;clearTimeout(wt);idbSet(curTitle,null);setSv()}
 
 /* ---------- Library, load, export ---------- */
-const dlg={share:$('#dShareApp'),inst:$('#dInst'),menu:$('#dMenu'),lib:$('#dLib'),cat:$('#dCat'),data:$('#dData'),prompt:$('#dPrompt')};
+const dlg={share:$('#dShareApp'),inst:$('#dInst'),lib:$('#dLib'),cat:$('#dCat'),data:$('#dData'),prompt:$('#dPrompt')};
 function openLib(){
   const k=Object.keys(lib);
   $('#libList').innerHTML=(k.length?k.map(t=>{const g=lib[t].data;
@@ -2199,7 +2225,7 @@ async function saveText(name,text){
   return true;
 }
 async function exportJSON(){
-  if(await saveText((curTitle||'knowledge-graph').replace(/[^\w\-]+/g,'_')+'.json',JSON.stringify(data,null,2)))toast('Dataset exported. For everything including your progress use ☰ → Back up everything.');
+  if(await saveText((curTitle||'knowledge-graph').replace(/[^\w\-]+/g,'_')+'.json',JSON.stringify(data,null,2)))toast('Dataset exported. For everything including your progress use More → Back up everything.');
 }
 async function copyText(t,okMsg){
   try{await navigator.clipboard.writeText(t);toast(okMsg);return true}
@@ -2208,7 +2234,7 @@ async function copyText(t,okMsg){
 async function copyJSON(){await copyText(JSON.stringify(data,null,2),'JSON copied to the clipboard')}
 const progressText=()=>JSON.stringify({type:'wg-progress',version:1,exported:new Date().toISOString(),progress:prog,history:hist,cases:caseProg,roots:rootProg,settings:{srs,learnMode,extraQ}},null,2);
 async function exportProgress(){if(await saveText('flashcard-progress-'+todayStr()+'.json',progressText()))markExport()}
-/* everything in one file; restore it with ☰ → Import dataset (same file picker) */
+/* everything in one file; restore it with More → Import dataset (same file picker) */
 const backupText=()=>JSON.stringify({type:'wg-backup',version:1,exported:new Date().toISOString(),datasets:Object.keys(lib).map(t=>({title:t,saved:lib[t].saved||0,data:lib[t].data,...(lib[t].src?{src:lib[t].src}:{})})),progress:prog,history:hist,cases:caseProg,roots:rootProg,settings:{srs,learnMode,extraQ}});
 const backupName=()=>'study-backup-'+todayStr()+'.json';
 async function backupAll(){
@@ -2321,7 +2347,7 @@ async function clMerge(R){
     }
     if(kind==='d'&&v===undefined&&l!==undefined){skip[k]=l;continue}   /* deleted elsewhere: the copy here stays, but is no longer sent */
     /* the open dataset is not exchanged under a running session or map: next time */
-    if(v!==l&&v===r&&(kind==='x'||kind==='d')&&t===curTitle&&!(curView&&'tones'.includes(curView.k))){if(r!==undefined)out[k]=r;if(s!==undefined)base[k]=s;continue}
+    if(v!==l&&v===r&&(kind==='x'||kind==='d')&&t===curTitle&&!(curView&&'tonesa'.includes(curView.k))){if(r!==undefined)out[k]=r;if(s!==undefined)base[k]=s;continue}
     if(v!==l)take[k]=v;
     if(v!==undefined){out[k]=v;base[k]=v}
   }
@@ -2551,7 +2577,7 @@ function mergeUpdate(old,base,neu){
 async function saveEntry(title,entry){
   const prev=lib[title];lib[title]=entry;
   if(!(await kvSet('g:'+title,entry))){lib[title]=prev;throw new Error('Could not save on this device, nothing was changed.')}
-  if(title===curTitle){const home=curView&&curView.k==='t';const v=curView,c=collapsed;load(clone(entry.data),true);if(home)showToday();else if(v&&'one'.includes(v.k)){collapsed=c;renderTree();restoreView(v)}}
+  if(title===curTitle){const home=curView&&curView.k==='t';const v=curView,c=collapsed;load(clone(entry.data),true);if(home)showToday();else if(v&&'onea'.includes(v.k)){collapsed=c;renderTree();restoreView(v)}}
 }
 async function updateDataset(title,neu,sha){
   validate(neu);const cur=lib[title],r=mergeUpdate(clone(cur.data),cur.src&&cur.src.base,neu);
@@ -2718,12 +2744,12 @@ async function openCatalog(){
     await loadIndex();
     renderCatalog();
   }catch(e){
-    box.innerHTML='<p>Could not load the catalog'+(navigator.onLine===false?' (you are offline)':'')+'.</p><p class="hint">'+esc(e.message)+'. Datasets you already saved stay available in ☰ → Library.</p>';
+    box.innerHTML='<p>Could not load the catalog'+(navigator.onLine===false?' (you are offline)':'')+'.</p><p class="hint">'+esc(e.message)+'. Datasets you already saved stay available in More → My datasets.</p>';
   }
 }
 function renderCatalog(){
   const ups=catItems.filter(needsUpdate).length,mis=missing();
-  $('#catList').innerHTML=(mis.length>1?`<div class="box"><b>${mis.length} datasets are not on this device yet</b> <span class="hint">(${sizeOf(mis)})</span><br><button class="p" data-getall style="margin-top:8px">⬇ Get all</button></div>`:'')+`<label class="chk" style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" id="autoUpd" style="width:20px;height:20px;flex:none;margin:0"${autoUpd?' checked':''}> Update datasets automatically</label>`+(ups?`<div class="box"><b>${ups} update${ups>1?'s':''} available</b><p class="hint">Corrected and improved texts. Your learning progress, notes, pictures and own entries stay. You can go back in ☰ → Library.</p>${ups>1?'<button class="p" data-cupall>🔄 Update all</button>':''}</div>`:'')+(catItems.length?catItems.map((e,i)=>({e,i,o:needsUpdate(e)?0:lib[e.title]?2:1})).sort((a,b)=>a.o-b.o||a.i-b.i).map(({e,i})=>{
+  $('#catList').innerHTML=(mis.length>1?`<div class="box"><b>${mis.length} datasets are not on this device yet</b> <span class="hint">(${sizeOf(mis)})</span><br><button class="p" data-getall style="margin-top:8px">⬇ Get all</button></div>`:'')+`<label class="chk" style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" id="autoUpd" style="width:20px;height:20px;flex:none;margin:0"${autoUpd?' checked':''}> Update datasets automatically</label>`+(ups?`<div class="box"><b>${ups} update${ups>1?'s':''} available</b><p class="hint">Corrected and improved texts. Your learning progress, notes, pictures and own entries stay. You can go back in More → My datasets.</p>${ups>1?'<button class="p" data-cupall>🔄 Update all</button>':''}</div>`:'')+(catItems.length?catItems.map((e,i)=>({e,i,o:needsUpdate(e)?0:lib[e.title]?2:1})).sort((a,b)=>a.o-b.o||a.i-b.i).map(({e,i})=>{
     const inLib=!!lib[e.title],up=needsUpdate(e),have=inLib&&!up;
     return `<div class="li${have?' have':''}"><div><b>${have?'✓ ':''}${esc(have?dsHead(e.title):dsN(e.title))}</b>${up&&inLib?' <span class="tag">update available</span>':''}<br><span class="hint">${have?'in library · ':''}${+e.structures||0} structures · ${+e.connections||0} connections${!have&&e.bytes?' · '+Math.round(e.bytes/1024)+' KB':''}</span>${e.description&&!have?'<div class="hint" style="margin-top:4px">'+esc(e.description)+'</div>':''}</div><div class="row" style="margin:0">${up?`<button class="p" data-cupd="${i}">🔄 Update</button>`:`<button${inLib?'':' class="p"'} data-cadd="${i}">${inLib?'Get again':'Add'}</button>`}</div></div>`}).join(''):'<p class="hint">The catalog is empty.</p>');
 }
@@ -2767,7 +2793,7 @@ function langBox(){
 async function turnLang(l){
   let i=0,fail=0,wait=0;langSt={n:0,of:l.length};
   if(atHome())showToday();else toast('The datasets are changing to English');
-  const free=e=>e.title!==curTitle||!!(curView&&'tone'.includes(curView.k)&&!ed&&!document.querySelector('dialog[open]'));
+  const free=e=>e.title!==curTitle||!!(curView&&'tonea'.includes(curView.k)&&!ed&&!document.querySelector('dialog[open]'));
   await Promise.all([1,2,3,4,5,6].map(async()=>{
     while(i<l.length){
       const e=l[i++];
@@ -2852,15 +2878,15 @@ async function reloadFresh(){
 let theme='auto';try{theme=localStorage.getItem('wg_theme')||'auto'}catch(e){}
 function applyTheme(){
   if(theme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',theme);
-  const b=document.querySelector('#mTheme');if(b)b.textContent='🌓 Theme: '+({auto:'Auto',light:'Light',dark:'Dark'})[theme];
-  document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.content=theme==='dark'||(theme==='auto'&&/dark/.test(m.media))?'#1b1e26':'#4f6bed'});
+  const b=document.querySelector('#mTheme');if(b)b.textContent='Theme: '+({auto:'Auto',light:'Light',dark:'Dark'})[theme];
+  document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.content=theme==='dark'||(theme==='auto'&&/dark/.test(m.media))?'#1b1e26':'#ffffff'});
 }
 function cycleTheme(){theme=theme==='auto'?'dark':theme==='dark'?'light':'auto';try{localStorage.setItem('wg_theme',theme)}catch(e){}applyTheme()}
 applyTheme();
 /* text size for reading on the phone: Normal, Large, Larger */
 const FZ={'1':'Normal','1.13':'Large','1.27':'Larger'};
 let fz='1';try{fz=localStorage.getItem('wg_fz')||'1'}catch(e){}
-function applyFz(){if(!FZ[fz])fz='1';document.documentElement.style.setProperty('--fz',fz);const b=$('#mFz');if(b)b.textContent='🔠 Text size: '+FZ[fz]}
+function applyFz(){if(!FZ[fz])fz='1';document.documentElement.style.setProperty('--fz',fz);const b=$('#mFz');if(b)b.textContent='Text size: '+FZ[fz]}
 function cycleFz(){const k=Object.keys(FZ);fz=k[(k.indexOf(fz)+1)%k.length];try{localStorage.setItem('wg_fz',fz)}catch(e){}applyFz();toast('Text size: '+FZ[fz])}
 applyFz();
 function setupSW(){
@@ -2971,7 +2997,7 @@ async function planSet(p,msg){
 $('#p_ok').onclick=()=>planSet(planForm(),'Plan saved. Today shows what is due.');
 $('#p_end').onclick=()=>planSet(null,'Plan ended.');
 /* nothing to work on until a dataset is open */
-const need=fn=>(...a)=>{if(!curTitle){toast('Import a dataset first (☰ → Import dataset).');return}return fn(...a)};
+const need=fn=>(...a)=>{if(!curTitle){toast('Import a dataset first (More → Import dataset).');return}return fn(...a)};
 /* ---------- Practice games (no scheduling; just for fun and revision) ---------- */
 let pg_=null;   /* {g:'menu'|'match'|'path'|'speed', ...} */
 let SPEED_MS=60000,spdTimer=0;
@@ -3048,6 +3074,12 @@ function testHtml(T){
     (bad.length?`<div class="sec"><b>To look at again (${bad.length})</b>${bad.map(x=>`<div class="fc" style="min-height:0;padding:12px"><div>${x.q.q}</div><div style="margin-top:6px">✓ <b>${esc(x.q.correct)}</b></div><div class="hint">${x.picked<0?'Not answered':'Your answer: '+esc(x.opts[x.picked])}</div>${x.picked<0?'':whyNot(x.q,x.opts[x.picked],x.id)}<div>${N[x.id]?link(x.id,'📖 '+nm(x.id)):''}</div></div>`).join('')}<div class="row"><button data-pg="tl">★ Add these to my study list</button></div></div>`:'')+
     `<div class="row"><button class="p" data-pg="start-test" data-n="${T.n}">New test</button><button data-pg="menu">Back</button></div>`;
 }
+/* the start page of Learn; a test that is running is not dropped without asking */
+function goHub(){
+  const T=pg_;
+  if(T&&T.g==='test'&&!T.over&&T.qs.some(x=>x.picked>=0)&&curView.k==='g'&&curView.g==='test')return ask('Stop this test? Your answers are not counted.','Stop').then(y=>{if(y&&pg_===T)showPractice()});
+  showPractice();
+}
 function showPractice(g,n){
   selE=null;ed=null;
   if(g==='match')pg_=newMatch()||{g:'menu',msg:'Not enough structures with a description in this scope.'};
@@ -3060,7 +3092,7 @@ function showPractice(g,n){
   clearInterval(spdTimer);
   drawPractice();goTab('l');$('#pDetail').scrollTop=0;
   if(pg_.g==='speed')spdTimer=setInterval(speedTick,250);
-  lastDetail={k:'g',g:pg_.g==='menu'?undefined:pg_.g};pushView(lastDetail);
+  pushView({k:'g',g:pg_.g==='menu'?undefined:pg_.g});
 }
 /* ---------- Cases: short patient stories that connect several datasets ----------
    Content: datasets/cases/cases.json, listed in the catalog index, kept on the device (kv "cases"). Results: kv "caseProg"
@@ -3090,27 +3122,33 @@ function casesWith(n){
   if(!caseIdx){caseIdx=new Map();caseList.forEach(c=>[...c.qs.flatMap(q=>q.refs),...c.chain.map(s=>s[0])].forEach(r=>{const k=r[0]+'|'+r[1];caseIdx.has(k)||caseIdx.set(k,new Set());caseIdx.get(k).add(c)}))}
   const out=new Set();[{t:curTitle,n},...alsoIn(n)].forEach(x=>(caseIdx.get(x.t+'|'+x.n.id)||[]).forEach(c=>out.add(c)));return [...out];
 }
-const casesHtml=n=>{const l=casesWith(n);return l.length?`<details class="dsec" id="ncases" open><summary>In cases (${l.length})</summary>${l.map(c=>`<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>🩺 ${esc(c.title)}</b><small>${esc(caseSys(c))}</small></button></div>`).join('')}</details>`:''};
-let cr=null;
+const casesHtml=n=>{const l=casesWith(n);return l.length?`<details class="dsec" id="ncases"><summary>In cases (${l.length})</summary>${l.map(c=>`<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>🩺 ${esc(c.title)}</b><small>${esc(caseSys(c))}</small></button></div>`).join('')}</details>`:''};
+let cr=null,caseSysF='';
+document.addEventListener('change',e=>{if(e.target.id==='csys'){caseSysF=e.target.value;showCases()}});
 function showCases(){
-  selE=null;ed=null;upWays();
+  selE=null;ed=null;upLearn();
   const g=[['To repeat',caseDue],['New',c=>!caseProg[c.id]],['Done',c=>caseProg[c.id]&&!caseDue(c)]],full=caseList.filter(c=>caseProg[c.id]&&caseProg[c.id].r===caseProg[c.id].of).length;
-  $('#detail').innerHTML='<h2>🩺 Cases</h2><p class="hint">Short stories in which several systems work together. Find out what happened and put the events in order.</p>'+
-    (caseList.length?`<div class="bar"><i style="width:${Math.round(full/caseList.length*100)}%"></i></div><p class="hint">${full} of ${caseList.length} solved without a mistake</p>`+g.map(([t,f])=>{const l=caseList.filter(f).sort((a,b)=>(a.level|0)-(b.level|0));return l.length?`<div class="sec"><b>${t} (${l.length})</b>${l.map(c=>{const p=caseProg[c.id];return `<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>${esc(c.title)}</b><small>${['Easy','Medium','Hard'][Math.max(0,Math.min(2,(c.level|0)-1))]}${p?` · last ${p.r} of ${p.of}${p.r===p.of?' ✓':''}`:''} · ${esc(caseSys(c))}</small></button></div>`}).join('')}</div>`:''}).join('')+'<p class="hint">Made-up stories for learning, not medical advice.</p>'
+  const sys=[...new Set(caseList.flatMap(c=>c.systems))].sort((a,b)=>dsShort(a).localeCompare(dsShort(b)));if(!sys.includes(caseSysF))caseSysF='';const pick=caseSysF?caseList.filter(c=>c.systems.includes(caseSysF)):caseList;
+  $('#detail').innerHTML='<h2>🩺 Cases</h2><p class="hint">Short stories in which several systems work together. Examine, say what you suspect, find out what happened and put the events in order.</p>'+
+    (caseList.length?`<div class="bar"><i style="width:${Math.round(full/caseList.length*100)}%"></i></div><p class="hint">${full} of ${caseList.length} solved without a mistake</p><select id="csys" aria-label="System"><option value="">All systems</option>${sys.map(t=>`<option value="${esc(t)}"${t===caseSysF?' selected':''}>${esc(dsShort(t))}</option>`).join('')}</select>`+g.map(([t,f])=>{const l=pick.filter(f).sort((a,b)=>(a.level|0)-(b.level|0));return l.length?`<div class="sec"><b>${t} (${l.length})</b>${l.map(c=>{const p=caseProg[c.id];return `<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>${esc(c.title)}${p&&c.dx?` <span class="hint">(${esc(c.dx[0])})</span>`:''}</b><small>${['Easy','Medium','Hard'][Math.max(0,Math.min(2,(c.level|0)-1))]}${p?` · last ${p.r} of ${p.of}${p.r===p.of?' ✓':''}`:''} · ${esc(caseSys(c))}</small></button></div>`}).join('')}</div>`:''}).join('')+'<p class="hint">Made-up stories for learning, not medical advice.</p>'
     :'<div class="row"><button class="p" data-act="caseget">⬇ Get the cases</button></div><div id="caseMsg" aria-live="polite"></div>');
-  goTab('l');$('#pDetail').scrollTop=0;lastDetail={k:'c'};pushView(lastDetail);
+  goTab('l');$('#pDetail').scrollTop=0;pushView({k:'c'});
 }
 function showCase(id,again){
   const c=caseOf(id);if(!c)return showCases();
   selE=null;ed=null;
-  if(again||!cr||cr.id!==id||cr.sha!==caseSha)cr={id,sha:caseSha,i:0,qs:c.qs.map(q=>({ord:shuffle(q.o.map((_,i)=>i)),pick:-1})),ord:shuffle(c.chain.map((_,i)=>i)),k:0,miss:0,bad:-1,over:false};
+  if(again||!cr||cr.id!==id||cr.sha!==caseSha)cr={id,sha:caseSha,i:0,qs:c.qs.map(q=>({ord:shuffle(q.o.map((_,i)=>i)),pick:-1})),ord:shuffle(c.chain.map((_,i)=>i)),k:0,miss:0,bad:-1,over:false,ex:[],sus:-1,so:shuffle([0,1,2,3])};
   if(cr.k===0&&cr.ord.every((x,i)=>x===i))cr.ord.reverse();
-  drawCase();goTab('l');$('#pDetail').scrollTop=0;lastDetail={k:'c',id};pushView(lastDetail);
+  drawCase();goTab('l');$('#pDetail').scrollTop=0;pushView({k:'c',id});
 }
 function drawCase(){
   const c=caseOf(cr.id),nq=c.qs.length;upTo('data-act="cases"','Cases');
   let h=`<h2>🩺 ${esc(c.title)}</h2><div class="hint" style="margin-bottom:8px">${esc(caseSys(c))}</div><div class="sec note" style="font-size:1.03em;line-height:1.5">${esc(c.story)}</div>`;
-  for(let k=0;k<=Math.min(cr.i,nq-1);k++){
+  /* first examine, then say what you suspect; whether that was right is told at the end. The suspicion does not count for the result */
+  const sx=c.dx?[c.dx[0],...c.sus]:[],wait=c.dx&&cr.sus<0;
+  if(c.dx)h+=`<div class="fc" id="cex" style="min-height:0"><b>🔎 Examine</b>${c.ex.map((x,i)=>cr.ex.includes(i)?`<div class="exr"><small>${esc(x[0])}</small>${esc(x[1])}</div>`:`<button class="qo" data-cex="${i}">${esc(x[0])}</button>`).join('')}`+
+    (wait?`<p style="margin:16px 0 0"><b>What do you suspect?</b></p>${cr.so.map(i=>`<button class="qo" data-csus="${i}">${esc(sx[i])}</button>`).join('')}`:`<p style="margin:14px 0 0"><span class="hint">Your suspicion:</span> <b>${esc(sx[cr.sus])}</b>${cr.over?(cr.sus?' ✗':' ✓'):''}</p>`)+'</div>';
+  for(let k=0;!wait&&k<=Math.min(cr.i,nq-1);k++){
     const q=c.qs[k],s=cr.qs[k],an=s.pick>=0;
     h+=`<div class="fc" id="cq${k}" style="min-height:0"><span class="hint">Question ${k+1} of ${nq}</span><p style="margin-top:4px"><b>${esc(q.q)}</b></p>${s.ord.map(o=>`<button class="qo${an?(o===0?' ok':o===s.pick?' no':''):''}" data-cpick="${o}"${an?' disabled':''}>${esc(q.o[o][0])}</button>`).join('')}`+
       (an?`<div class="fdb ${s.pick===0?'ok':'no'}">${s.pick===0?'<b>✓ Correct.</b> ':`<b>✗ Not quite.</b> ${esc(q.o[s.pick][1])}<br><b>${esc(q.o[0][0])}:</b> `}${esc(q.o[0][1])}</div><div class="chips">${q.refs.map(caseRef).join('')}</div>`:'')+
@@ -3122,6 +3160,7 @@ function drawCase(){
       cr.ord.filter(o=>o>=cr.k).map(o=>`<button class="pgb${cr.bad===o?' no':''}" data-cord="${o}">${esc(c.chain[o][1])}</button>`).join('')+(cr.bad>=0?'<p class="hint">Not yet, something else happens before that.</p>':'')+'</div>';
     if(cr.over){
       const p=caseProg[c.id],n=caseMissed(c).length,nx=nextCase(c.id);
+      if(c.dx)h+=`<div class="sec note" id="cdx"><b>Diagnosis</b><strong>${esc(c.dx[0])}</strong><br>${esc(c.dx[1])}<br><span class="hint">${cr.sus?'You suspected: '+esc(sx[cr.sus])+'.':'✓ Your suspicion was right.'}</span></div>`;
       h+=`<div class="fdb ${cr.r===cr.of?'ok':'no'}"><b>${cr.r===cr.of?'✓ Case solved without a mistake':cr.r+' of '+cr.of+' right'}</b><br><span class="hint">${cr.r===cr.of?'':(cr.miss>1?cr.miss+' wrong taps in the order. ':'')}Comes back in ${p.ivl} days.</span></div>`+
         `<div class="row">${n?`<button data-act="casestudy">★ Add ${n} structure${n>1?'s':''} to my study list</button>`:''}<button data-act="caseagain">↻ Again</button></div><div class="row">${nx?`<button class="p" data-case="${esc(nx.id)}">Next case: ${esc(nx.title)}</button>`:''}<button data-act="cases">All cases</button></div>`;
     }
@@ -3133,6 +3172,8 @@ function caseMissed(c){
   const m=new Map();c.qs.forEach((q,k)=>{if(cr.qs[k].pick>0)q.refs.forEach(r=>{if(lib[r[0]]&&lib[r[0]].data.nodes.some(n=>n.id===r[1]))m.set(r[0]+'|'+r[1],r)})});return [...m.values()];
 }
 const caseTo=k=>{const el=$('#cq'+k);if(el)el.scrollIntoView({block:'start',behavior:'smooth'})};
+function caseExam(i){if(cr&&!cr.ex.includes(i)){cr.ex.push(i);drawCase()}}
+function caseSus(i){if(cr&&cr.sus<0){cr.sus=i;drawCase();caseTo(0)}}
 function casePick(o){const s=cr&&cr.qs[cr.i];if(!s||s.pick>=0)return;s.pick=o;histBump(1);drawCase()}
 function caseNext(){if(!cr||!cr.qs[cr.i]||cr.qs[cr.i].pick<0)return;cr.i++;drawCase();caseTo(cr.i)}
 function caseOrder(o){
@@ -3158,25 +3199,20 @@ async function caseGet(b){
 }
 function drawPractice(){
   const sc=cardScopeNow(),o=scopeOptions(!!(selId&&N[selId])),P_=pg_;
-  $('#crumbs').textContent='Practice';
+  if(pg_.g==='menu')$('#crumbs').textContent='Learn';else upLearn();
   const inTest=P_.g==='test',rnd={pair:'🔀 Tell them apart',root:'🏛 Word roots'}[P_.g];
-  const head=inTest?'<h2>📝 Test</h2>':rnd?`<h2>${rnd}</h2>`:(P_.g==='menu'?'<h2>All ways to learn</h2>':'<h2>🎮 Practice</h2>')+scopeBarHtml(P_.g==='menu'?'m':'')+'<div class="qh cfgx"><span class="hint">Scope</span>'+scopeSel('pscope','Practice scope',sc,o)+'</div>';
+  const head=inTest?'<h2>📝 Test</h2>':rnd?`<h2>${rnd}</h2>`:(P_.g==='menu'?'<h2>Learn</h2>':'<h2>🎮 Practice</h2>')+scopeBarHtml(P_.g==='menu'?'m':'')+'<div class="qh cfgx"><span class="hint">Scope</span>'+scopeSel('pscope','Practice scope',sc,o)+'</div>';
   let h=head;
   if(P_.g==='menu'){
-    const ts=(P().tests||[]).slice(-5),sp=P().speed|0,way=(at,ic,t,d)=>`<button ${at}><i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${d}</small></span></button>`;
+    const ts=(P().tests||[]).slice(-5),sp=P().speed|0,way=(at,ic,t,d)=>`<button ${at}><i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${d}</small></span></button>`,
+      on=ls&&ls.queue.length&&ls.done&&(canResumeMix()||canResume()),di=deckInfo(curTitle),group=(t,...w)=>`<div class="sec"><b>${t}</b><div class="ways two">${w.join('')}</div></div>`;
     h+=(P_.msg?`<p class="hint">${esc(P_.msg)}</p>`:'')+
-      '<div class="sec"><b>Follows your schedule</b><div class="ways">'+way('data-pg="learn"','🎓','Learn','Cards and questions, whatever is due today')+way('data-m="cards"','🃏','Flashcards','Think, turn over, rate yourself')+'</div></div>'+
-      '<div class="sec"><b>Practise freely</b><div class="ways">'+
-        way('data-m="quiz"','🎲','Quiz','Endless questions with four answers')+
-        way('data-m="cases"','🩺','Cases','What happened to this patient?')+
-        way('data-pg="start-match"','🔗','Match pairs','Tap a name, then its description')+
-        way('data-pg="start-path"','🧭','Order the path','In which order does the blood or the signal flow?')+
-        way('data-pg="start-speed"','⏱','Speed round','As many as you can in '+Math.round(SPEED_MS/1000)+' seconds'+(sp?' · your best: '+sp:''))+
-        way('data-m="conf"','🔀','Mix-ups','What you have confused, side by side')+
-        way('data-m="roots"','🏛','Word roots','Understand Greek and Latin names')+
-        way('data-m="hear"','🎧','Listen','Hear it read aloud, hands free')+'</div></div>'+
-      '<div class="sec"><b>Test yourself</b><p class="hint" style="margin:0">Like an exam: all questions first, then the result with your weak topics.</p><div class="row">'+[10,20,40].map(n=>`<button data-pg="start-test" data-n="${n}">📝 ${n} questions</button>`).join('')+'</div>'+(ts.length?'<p class="hint">Your last results: '+ts.map(x=>Math.round(x.r/x.n*100)+'%').join(' · ')+'</p>':'')+'</div>'+
-      '<p class="hint">Free practice counts for your daily goal but does not change your card schedule.</p>';
+      `<div class="row"><button class="p" data-pg="learn" style="flex:1;min-height:56px;font-weight:600">🎓 ${on?'Go on with your round ('+ls.queue.length+' left)':'Start a study round'}</button></div><p class="hint">${di&&di.due?di.due+' cards are due today in this dataset.':'Cards and questions, chosen by your schedule.'}</p>`+
+      group('Cards and questions',way('data-m="cards"','🃏','Flashcards','Think, turn over, rate yourself'),way('data-m="quiz"','🎲','Quiz','Endless questions with four answers'),way('data-m="cases"','🩺','Cases','What happened to this patient?'),way('data-m="hear"','🎧','Listen','Hear it read aloud, hands free'))+
+      '<div class="sec"><b>Test yourself</b><p class="hint" style="margin:0">Like an exam: all questions first, then the result with your weak topics.</p><div class="row r3">'+[10,20,40].map(n=>`<button data-pg="start-test" data-n="${n}">${n} questions</button>`).join('')+'</div>'+(ts.length?'<p class="hint">Your last results: '+ts.map(x=>Math.round(x.r/x.n*100)+'%').join(' · ')+'</p>':'')+'</div>'+
+      group('Games and names',way('data-pg="start-match"','🔗','Match pairs','Name and description'),way('data-pg="start-path"','🧭','Order the path','In which order does the blood or the signal flow?'),way('data-pg="start-speed"','⏱','Speed round','As many as you can in '+Math.round(SPEED_MS/1000)+' seconds'+(sp?' · your best: '+sp:'')),way('data-m="conf"','🔀','Mix-ups','What you have confused, side by side'),way('data-m="roots"','🏛','Word roots','Understand Greek and Latin names'))+
+      group('Plan and progress',way('data-m="prog"','📈','Progress','What you know, what is still weak'),way('data-m="study"','★','My study list','Learn only what you choose'),way('data-m="plan"','📅','Learn up to a date','For an exam: how much per day'),way('data-m="srs"','⚙','Study settings','New cards per day, daily goal'))+
+      '<p class="hint">Quiz and games count for your daily goal but do not change your card schedule.</p>';
   }else if(inTest){h+=testHtml(P_);
   }else if(rnd){h+=roundHtml(P_);
   }else if(P_.g==='speed'){
@@ -3214,8 +3250,7 @@ document.addEventListener('click',e=>{
   if(pg_.g==='test'){
     const T=pg_,go=i=>{T.i=i;drawPractice();$('#pDetail').scrollTop=0};
     if(a==='tl'){const s=studySet();let k=0;T.qs.forEach(x=>{if(x.picked!==x.ok&&N[x.id]&&!s.has(x.id)){s.add(x.id);k++}});saveStudy(s);renderTree();toast(k?k+' structure'+(k>1?'s':'')+' added to your study list.':'They are all in your study list already.');return}
-    if(a==='menu'&&!T.over&&T.qs.some(x=>x.picked>=0)){ask('Stop this test? Your answers are not counted.','Stop').then(y=>{if(y&&pg_===T)showPractice()});return}
-    if(a==='menu')return showPractice();
+    if(a==='menu')return goHub();
     if(T.over)return;
     if(a==='tq'){T.qs[T.i].picked=+b.dataset.i;return drawPractice()}
     if(a==='tb'&&T.i)return go(T.i-1);
@@ -3273,16 +3308,15 @@ function confAll(){
   return out.sort((x,y)=>y.n-x.n||y.d-x.d);
 }
 const confDue=()=>confAll().filter(x=>x.due<=Date.now());
-const upTo=(act,l)=>{$('#crumbs').innerHTML=`<span class="lk" ${act} tabindex="0" role="link">‹ ${l}</span>`},upWays=()=>upTo('data-m="practice"','All ways to learn');
 function showConf(){
-  selE=null;ed=null;upWays();
+  selE=null;ed=null;upLearn();
   const l=confAll(),due=l.filter(x=>x.due<=Date.now()).length,done=Object.keys(lib).reduce((s,t)=>s+Object.values((prog[t]||{}).conf||{}).filter(v=>v.ok>=CONF_DONE).length,0),by={};
   l.forEach(x=>(by[x.t]??=[]).push(x));
   $('#detail').innerHTML='<h2>🔀 Mix-ups</h2><p class="hint">Pairs you took for each other in Learn, Quiz or a test. Look at them side by side, then tell them apart. A pair disappears after three rounds without a mistake on different days.</p>'+
     (l.length?`<div class="row"><button class="p" data-pg0="pair" style="flex:1;min-height:48px">🔀 Tell them apart (${Math.min(10,due||l.length)})</button></div>${due?'':'<p class="hint">Nothing to repeat today. You can practise anyway; it does not count as a new day.</p>'}`+
       Object.entries(by).map(([t,a])=>`<div class="sec"><b>${esc(dsN(t))} (${a.length})</b>${a.slice(0,30).map(x=>`<div class="cr"><button class="cgo" data-cmp="${esc(x.a)}" data-cmpb="${esc(x.b)}" data-xt="${esc(t)}"><b>${esc(x.na)} ⇄ ${esc(x.nb)}</b><small>mixed up ${x.n}×${x.ok?' · told apart '+x.ok+' of '+CONF_DONE:''}</small></button></div>`).join('')}${a.length>30?`<p class="hint">and ${a.length-30} more</p>`:''}</div>`).join('')
     :'<p>Nothing here yet. When you pick a wrong answer, the two structures are remembered here.</p>')+(done?`<p class="hint">✓ ${done} pair${done>1?'s':''} told apart for good.</p>`:'');
-  goTab('l');$('#pDetail').scrollTop=0;lastDetail={k:'x'};pushView(lastDetail);
+  goTab('l');$('#pDetail').scrollTop=0;pushView({k:'x'});
 }
 const confBox=()=>{const n=confDue().length;return n<3?'':`<div class="box" id="confBox">🔀 <b>You mix up ${n} pairs</b><div class="row" style="margin-top:6px"><button data-pg0="pair">Tell them apart</button><button data-act="conf">Show them</button></div></div>`};
 /* ---------- Compare: two structures side by side ---------- */
@@ -3308,12 +3342,12 @@ function cmpHtml(a,b){
 }
 function showCmp(a,b){
   if(!N[a])return;if(b===a||!N[b])b='';
-  selE=null;ed=null;$('#crumbs').innerHTML='Compare: '+link(a,nm(a));
+  selE=null;ed=null;upNode(a);
   const near=[...new Set([...Object.values(P().conf||{}).filter(v=>v.a===a||v.b===a).map(v=>v.a===a?v.b:v.a),...(kids[N[a].parent]||[])])].filter(i=>i!==a&&i!==b&&N[i]).slice(0,8),items=pickItems(data.nodes.filter(n=>n.id!==a),[]);
   $('#detail').innerHTML=`<h2>⚖ Compare</h2>${b?'':`<p><b>${esc(nm(a))}</b> with …</p>`}`+(b?cmpHtml(a,b)+(pairQs(a,b).length?`<div class="row"><button class="p" data-pg0="pair" data-a="${esc(a)}" data-b="${esc(b)}">🔀 Test me on these two</button></div>`:''):'')+
     `<div class="noprint">${pickFld(b?'Compare '+nm(a)+' with another one':'Second structure','cmp2','',items,'Type a name to search…')}${near.length?`<div class="sec"><b>Easily confused neighbours</b><div class="chips">${near.map(i=>`<span class="lk" data-cmp="${esc(a)}" data-cmpb="${esc(i)}" tabindex="0" role="button">${esc(nm(i))}</span>`).join('')}</div></div>`:''}</div>`;
   wirePick('cmp2',items,null,v=>{if(v)showCmp(a,v)});
-  goTab('d');$('#pDetail').scrollTop=0;hydrateImgs();lastDetail={k:'v',id:a,to:b};pushView(lastDetail);
+  goTab('d');$('#pDetail').scrollTop=0;hydrateImgs();pushView({k:'v',id:a,to:b});
 }
 /* questions with only these two as answers; a clue is used only when it fits one of them and not the other */
 function pairQs(a,b){
@@ -3395,14 +3429,14 @@ function showRoots(k){
   selE=null;ed=null;const r=k&&rootMap().get(k);
   if(r){
     const more=r.terms.length-200;
-    $('#crumbs').innerHTML='<span class="lk" data-act="roots" tabindex="0" role="link">Word roots</span> › '+esc(r.w);
+    upTo('data-act="roots"','Word roots');
     $('#detail').innerHTML=`${`<div class="hrow"><h2>${esc(r.w)}</h2></div>`}<p><span class="tag">${esc(r.lang||'Root')}</span> ‘${esc(rootMeans(r))}’</p><div class="sec"><b>In ${r.terms.length} term${r.terms.length>1?'s':''}</b>${r.terms.slice(0,200).map(x=>`<div class="cr"><button class="cgo" data-xgo="${esc(x.id)}" data-xt="${esc(x.t)}"><b>${rootMark(r.w,x.name)}</b><small>${esc(clip(x.fn,90))}${manyDs()?' · '+esc(dsShort(x.t)):''}</small></button></div>`).join('')}${more>0?`<p class="hint">and ${more} more</p>`:''}</div>`;
   }else{
-    k='';const l=rootList(),kn=l.filter(x=>rootKnown(x.k)).length;upWays();
+    k='';const l=rootList(),kn=l.filter(x=>rootKnown(x.k)).length;upLearn();
     $('#detail').innerHTML='<h2>🏛 Word roots</h2><p class="hint">Medical words are built from Greek and Latin pieces. Learn the frequent ones and you can read words you have never seen.</p>'+
       (l.length?`<div class="bar"><i style="width:${Math.round(kn/l.length*100)}%"></i></div><p class="hint">${kn} of ${l.length} roots known</p>${l.length>=8?'<div class="row"><button class="p" data-pg0="root" style="flex:1;min-height:48px">🏛 Practise 10 roots</button></div>':''}<input id="rootq" type="search" autocomplete="off" placeholder="Root, meaning or term…" aria-label="Search word roots" value="${esc(rootQ)}" style="margin:12px 0 6px"><div id="rootl">${rootRows()}</div>`:'<p>The structures in your datasets have no origins written like: Greek haima \'blood\'.</p>');
   }
-  goTab('l');$('#pDetail').scrollTop=0;lastDetail={k:'w',id:k||''};pushView(lastDetail);
+  goTab('l');$('#pDetail').scrollTop=0;pushView({k:'w',id:k||''});
 }
 document.addEventListener('input',e=>{if(e.target.id==='rootq'){rootQ=e.target.value;const l=$('#rootl');if(l)l.innerHTML=rootRows()}});
 /* meanings that are too close to stand next to each other as options */
@@ -3485,13 +3519,13 @@ function hearDraw(){
     `<div class="rt"><button data-hear="prev" aria-label="Previous"${he.i?'':' disabled'}>⏮</button><button class="p" data-hear="play">${he.on?'⏸ Pause':'▶ Play'}</button><button data-hear="next" aria-label="Next">⏭</button></div><div class="row"><button data-hear="star">${studySet().has(n.id)?'★ In study list':'☆ Add to study list'}</button></div>`;
 }
 function showHear(){
-  selE=null;ed=null;upWays();
+  selE=null;ed=null;upLearn();
   const sig=hearSig();if(!he||he.sig!==sig||he.ids.some(i=>!N[i])){hearStop();he={sig,ids:hearIds(),i:0,on:false,tok:0}}
   const s=(id,lab,v,o)=>`<div class="qh"><span class="hint">${lab}</span>${scopeSel(id,lab,v,o)}</div>`;
   $('#detail').innerHTML='<h2>🎧 Listen</h2>'+(canSay?scopeBarHtml()+s('hscope','Scope',cardScopeNow(),scopeOptions(!!(selId&&N[selId]))).replace('"qh"','"qh cfgx"')+'<div id="hear"></div>'+
     `<details class="dsec"><summary>Settings</summary>${s('hdir','What comes first',hp.dir,[['nf','Name, then description'],['fn','Description, then name']])}${s('hgap','Time to think',String(hp.gap),[['1','1 second'],['3','3 seconds'],['6','6 seconds']])}${s('hrate','Speed',String(hp.rate),[['0.7','Slow'],['0.9','Normal'],['1.1','Fast']])}${s('hmix','Order',hp.mix?'1':'0',[['1','Mixed'],['0','As in the outline']])}</details><p class="hint">Uses the voice of your device and keeps the screen on, because many phones fall silent when it goes off. Listening does not change your card schedule.</p>`
     :'<p>This browser cannot read aloud. Try Chrome on Android or Safari on iPhone.</p>');
-  hearDraw();goTab('l');$('#pDetail').scrollTop=0;lastDetail={k:'h'};pushView(lastDetail);
+  hearDraw();goTab('l');$('#pDetail').scrollTop=0;pushView({k:'h'});
 }
 document.addEventListener('change',e=>{
   const id=e.target.id,v=e.target.value;if(!['hscope','hdir','hgap','hrate','hmix'].includes(id))return;
@@ -3514,7 +3548,7 @@ let sbKind='';
 const sbCur=()=>{const sc=sbKind==='q'?curScope():cardScopeNow();return selId&&N[selId]&&(sc==='branch'||sc==='node')?N[selId].name:''};
 function sbSync(){const el=document.querySelector('.sbar');if(el)el.outerHTML=sbarHtml()}
 /* one line says what is being learned; a tap opens the choices (dataset, structure, scope, method). Closed after a start of the app. */
-const cfgBar=more=>`<div class="sbt"><button id="sbTog" aria-expanded="${document.documentElement.classList.contains('cfg')}"><span id="sbTx"></span><span aria-hidden="true">⚙</span></button>${more?'<button data-m="practice" aria-label="All ways to learn" title="All ways to learn">🎮</button>':''}</div>`;
+const cfgBar=()=>`<div class="sbt"><button id="sbTog" aria-expanded="${document.documentElement.classList.contains('cfg')}"><span id="sbTx"></span><span aria-hidden="true">⚙</span></button></div>`;
 function cfgText(){
   const t=$('#sbTx');if(!t)return;
   const v=[...document.querySelectorAll('#detail .cfgx select')].map(x=>x.selectedOptions[0]&&x.value!=='all'?x.selectedOptions[0].textContent:''),b=$('#sb_t'),
@@ -3525,7 +3559,7 @@ new MutationObserver(cfgText).observe($('#detail'),{childList:true,subtree:true}
 document.addEventListener('click',e=>{const b=e.target.closest('#sbTog');if(b)b.setAttribute('aria-expanded',document.documentElement.classList.toggle('cfg'))});
 function scopeBarHtml(kind){
   sbKind=kind||'';
-  return cfgBar(kind!=='m')+sbarHtml();
+  return cfgBar()+sbarHtml();
 }
 function sbarHtml(){
   const titles=Object.keys(lib),cur=sbCur();
@@ -3609,8 +3643,8 @@ function goBack(){
   }catch(e){showToday()}
 }
 const MENU={lang:()=>setLang(LANG==='de'?'en':'de'),
-  lib:openLib,
-  cat:openCatalog,inst:showInstall,srs:openSrs,plan:need(openPlan),study:need(showStudy),practice:need(()=>showPractice()),cases:need(showCases),hear:need(showHear),roots:need(()=>showRoots()),conf:need(showConf),theme:cycleTheme,upd:checkUpdate,fresh:reloadFresh,quiz:need(()=>{quizScope='all';showQuiz()}),
+  more:showMore,lib:openLib,
+  cat:openCatalog,inst:showInstall,srs:openSrs,plan:need(openPlan),study:need(showStudy),practice:need(goHub),cases:need(showCases),hear:need(showHear),roots:need(()=>showRoots()),conf:need(showConf),theme:cycleTheme,upd:checkUpdate,fresh:reloadFresh,quiz:need(()=>{quizScope='all';showQuiz()}),
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();dlg.prompt.showModal()},
   cards:need(showCards),chk:need(showCheck),prog:need(showProgress),img:need(()=>prefetchImages(true)),
@@ -3620,21 +3654,15 @@ const MENU={lang:()=>setLang(LANG==='de'?'en':'de'),
   addN:need(()=>editNode({id:uid(),name:'',parent:selId,etymology:'',function:''},true)),
   addE:need(()=>editEdge({id:uid(),from:selId,to:'',name:'',etymology:'',function:''},true))
 };
-const menuPage=n=>{dlg.menu.querySelectorAll('[data-page]').forEach(x=>{x.hidden=x.dataset.page!==String(n)});dlg.menu.scrollTop=0};
-$('#bMenu').onclick=()=>{menuPage(1);dlg.menu.showModal()};
-dlg.menu.addEventListener('click',e=>{const b=e.target.closest('[data-mp]');if(b)menuPage(b.dataset.mp)});
 $('#title').onclick=()=>openLib();
 $('#bOpen').onclick=()=>{collapsed.clear();renderTree()};
 $('#bShut').onclick=()=>{collapsed=new Set(Object.keys(kids));renderTree()};
-$('#bRand').onclick=need(()=>{quizScope='all';showQuiz()});
-$('#bCards').onclick=need(showCards);
-$('#bToday').onclick=need(showToday);
 let tqT=null;
 $('#tq').oninput=e=>{treeQ=e.target.value;clearTimeout(tqT);tqT=setTimeout(renderTree,200)};
 $('#tf').onchange=e=>{treeF=e.target.value;renderTree()};
+$('#bFlt').onclick=()=>{const f=$('.tfilter'),on=f.hidden;f.hidden=!on;$('#bFlt').setAttribute('aria-expanded',on);if(on)$('#tq').focus();else if(treeQ||treeF){treeQ=treeF=$('#tq').value=$('#tf').value='';renderTree()}};
 $('#bStar').onclick=need(()=>{if(!studySet().size){toast('Your study list is empty. Tap ☑ to choose structures.');return}treeOnly=!treeOnly;goTab('o');renderTree()});
 $('#bSel').onclick=need(()=>{goTab('o');setSelMode(!selMode)});
-$('#bLearn').onclick=need(learnTab);
 
 /* keyboard (computer): Enter opens links and outline rows; in Learn, Flashcards and Quiz: Space or Enter shows the answer or goes on,
    1 to 4 choose an answer or rate (Again, Hard, Good, Easy), arrow keys fold and unfold the outline */
@@ -3680,7 +3708,6 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-opt]'))return answer(x);
   if(x=t.closest('[data-unstudy]')){const s=studySet();s.delete(x.dataset.unstudy);saveStudy(s);if(!s.size&&cardScope==='list'){cardScope='all';try{localStorage.setItem('wg_cscope','all')}catch(e){}}renderTree();showStudy();return}
   if(x=t.closest('[data-ahead]')){if(!switchTo(x.dataset.ahead))return;showLearn(true);return}
-  if(x=t.closest('[data-deckact]')){const[ti,k]=x.dataset.deckact.split('|');if(!switchTo(ti))return;DECK_ACT[k]();return}
   if(x=t.closest('[data-lopt]'))return learnAnswer(x);
   if(x=t.closest('[data-lrate]'))return learnRate(+x.dataset.lrate);
   if(x=t.closest('[data-crate]'))return rateCard(+x.dataset.crate);
@@ -3699,6 +3726,8 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-hear]'))return hearAct(x.dataset.hear);
   if(x=t.closest('[data-pg0]')){const d=x.dataset;return showPractice(d.pg0,d.a?{a:d.a,b:d.b}:undefined)}
   if(x=t.closest('[data-case]')){const c=x.dataset.case;showCase(c,!!(cr&&cr.id===c&&cr.over));return}
+  if(x=t.closest('[data-cex]')){caseExam(+x.dataset.cex);return}
+  if(x=t.closest('[data-csus]')){caseSus(+x.dataset.csus);return}
   if(x=t.closest('[data-cpick]')){casePick(+x.dataset.cpick);return}
   if(x=t.closest('[data-cord]')){caseOrder(+x.dataset.cord);return}
   if(x=t.closest('[data-xmap]')){const id=x.dataset.xmap;if(switchTo(x.dataset.xt))showMap(id);return}
@@ -3709,13 +3738,13 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-xgo]')){const id=x.dataset.xgo;if(switchTo(x.dataset.xt)){q.value='';list.style.display='none';selectNode(id)}return}
   if(x=t.closest('[data-go]'))return selectNode(x.dataset.go);
   if(x=t.closest('[data-edge]'))return showEdge(x.dataset.edge);
-  if(x=t.closest('[data-tab]')){const tb=x.dataset.tab;if(tb==='t')return need(showToday)();if(tb==='l')return need(learnTab)();goTab(tb);pushView(tb==='o'?{k:'o'}:(lastDetail||{k:'o'}));return}
-  if(x=t.closest('[data-m]')){dlg.menu.close();return MENU[x.dataset.m]()}
+  if(x=t.closest('[data-tab]')){const tb=x.dataset.tab;if(tb==='t')return curTitle?showToday():browse();if(tb==='l')return need(goHub)();return tb==='m'?showMore():browse()}
+  if(x=t.closest('[data-m]')){return MENU[x.dataset.m]()}
   if(t.closest('[data-limp]')){dlg.lib.close();MENU.data();return}
   if(t.closest('[data-wel]')){MENU.data();return}
   if(t.closest('[data-lcat]')){dlg.lib.close();dlg.data.close();MENU.cat();return}
   if(x=t.closest('[data-getall]')){getAll(x);return}
-  if(t.closest('[data-seen]')){markSeen(catItems.map(e=>e.title)).then(updNote);toast('You find them any time in ☰ → Dataset catalog.');return}
+  if(t.closest('[data-seen]')){markSeen(catItems.map(e=>e.title)).then(updNote);toast('You find them any time in More → Catalog.');return}
   if(t.closest('[data-langretry]')){langSt=null;updNote();lookForDataUpdates();return}
   if(t.closest('[data-keepen]')){try{localStorage.setItem('wg_lang','en')}catch(x){}document.querySelectorAll('[data-langhint]').forEach(x=>x.remove());return}
   if(t.closest('[data-updok]')){updDone=[];updNote();return}
@@ -3733,7 +3762,7 @@ document.addEventListener('click',e=>{
 });
 
 /* ---------- Back button / history ---------- */
-let histReady=false,curView={k:'o'},lastDetail=null,restoring=false,exitUntil=0,toastT=0;
+let histReady=false,curView={k:'o'},restoring=false,exitUntil=0,toastT=0;
 const vkey=v=>JSON.stringify(v||null);
 /* long messages stay longer on screen */
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',Math.min(6000,1800+String(m).length*40))}
@@ -3771,16 +3800,18 @@ function restoreView(v){
     else if(v&&v.k==='m'&&N[v.id])showMap(v.id);
     else if(v&&v.k==='r'&&(N[v.id]||netAll().N[v.id]))showRoute(v.id,v.to);
     else if(v&&v.k==='u'&&N[v.id])showSummary(v.id);
+    else if(v&&v.k==='a')showMore();
     else{goTab('o');curView={k:'o'};return}
     curView=v;
   }finally{restoring=false}
 }
+const homeV=()=>curTitle?{k:'t',t:curTitle}:{k:'o',t:curTitle};
 function initHist(){
   if(histReady)return;
   try{
     history.replaceState({wg:0},'');
-    history.pushState({wg:1,v:{k:'o'}},'');
-    if(vkey(curView)!==vkey({k:'o'}))history.pushState({wg:1,v:curView},'');   /* the page on screen at the first tap: closing a dialog or going back returns to it */
+    history.pushState({wg:1,v:homeV()},'');
+    if(vkey(curView)!==vkey(homeV()))history.pushState({wg:1,v:curView},'');   /* the page on screen at the first tap: closing a dialog or going back returns to it */
     histReady=true;
   }catch(e){}
 }
@@ -3795,12 +3826,12 @@ window.addEventListener('popstate',e=>{
   if(st.wg===0){
     if(Date.now()<exitUntil){
       histReady=false;history.back();
-      setTimeout(()=>{try{history.pushState({wg:1,v:{k:'o'}},'');histReady=true}catch(err){}},500);
+      setTimeout(()=>{try{history.pushState({wg:1,v:homeV()},'');histReady=true}catch(err){}},500);
       return;
     }
     exitUntil=Date.now()+2000;toast('Press back again to leave the app');
-    try{history.pushState({wg:1,v:{k:'o'}},'')}catch(err){}
-    goTab('o');curView={k:'o'};return;
+    try{history.pushState({wg:1,v:homeV()},'')}catch(err){}
+    restoreView(homeV());return;
   }
   if(vkey(st.v)===vkey(curView))return;
   restoreView(st.v);

@@ -37,7 +37,7 @@ try:
         ev("()=>{selectNode('femur');N.femur.note='geheime Notiz';data.nodes.push({id:'own1',name:'My bone',parent:'humerus',etymology:'',function:'mine',note:'',images:[]});index();persist();showToday()}")
         # never without being asked
         check('nothing is sent without a code',not list(D.iterdir()))
-        a.click('#bMenu'); a.click('[data-m=save]'); a.wait_for_selector('#cl_box:not([hidden])'); a.click('[data-cl=new]'); a.wait_for_function("cloud&&cloud.at>0&&!clBusy"); a.wait_for_timeout(100)
+        a.click('[data-tab=m]'); a.click('#more [data-m=save]'); a.wait_for_selector('#cl_box:not([hidden])'); a.click('[data-cl=new]'); a.wait_for_function("cloud&&cloud.at>0&&!clBusy"); a.wait_for_timeout(100)
         code=ev("clShow(cloud.code)"); check('code shown',re.fullmatch(r'([A-Z2-9]{4}-){3}[A-Z2-9]{4}',code) and code in a.inner_text('#dSave') and 'Saved online' in a.inner_text('#dSave')); a.screenshot(path='/tmp/cloud1.png')
         f=list(D.iterdir()); raw=f[0].read_bytes(); check('one file, unreadable, without the code',len(f)==1 and b'geheim' not in raw and b'femur' not in raw and code.replace('-','').encode() not in raw,len(raw)); check('small: only own things, no catalog texts',len(raw)<20000,len(raw))
         ev("(async()=>{await cloudSync()})()"); check('nothing new: nothing written',f[0].read_bytes()==raw)
