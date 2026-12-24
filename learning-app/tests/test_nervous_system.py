@@ -65,7 +65,7 @@ with sync_playwright() as pw:
     check('menu has no "Load example"','Load example' not in pg.evaluate("document.querySelector('#more').innerText"))
     pg.fill('#q',''); pg.keyboard.press('Escape')
     pg.evaluate("data.nodes[0].function='My own edit';persist()"); kv(pg,'last')
-    pg.click('[data-tab=m]'); pg.click('#more [data-m=lib]')
+    pg.click('[data-tab=m]'); pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); pg.click('#more [data-m=lib]')
     txt=pg.inner_text('#libList')
     check('library shows the dataset exactly once, without a built-in entry',txt.count('Nervous System')==1 and 'built in' not in txt and 'Restore' not in txt,txt.replace('\n',' | ')[:200])
     pg.click('[data-close]:visible')

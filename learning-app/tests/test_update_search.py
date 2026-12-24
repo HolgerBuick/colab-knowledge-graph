@@ -90,7 +90,7 @@ with sync_playwright() as pw:
     ev("(async()=>{const d=await (await navigator.storage.getDirectory()).getDirectoryHandle('sd',{create:true});for(const [n,s] of [['study-backup-auto-2020-01-01.json',9000000],['study-backup-auto-2020-01-02.json',5],['study-backup-auto-2020-01-03.json',5],['study-backup-auto-2020-01-04.json',5],['holiday.txt',5]]){const w=await (await d.getFileHandle(n,{create:true})).createWritable();await w.write('x'.repeat(s));await w.close()}IMG.dir=d;IMG.mode='dir';IMG.need=false})()")
     check('automatic backup runs',ev("autoBackup()")==True); f=ev(ls); today=ev("todayStr()")
     check('automatic backup: newest three, the largest and foreign files stay',sorted(f)==sorted(['holiday.txt','study-backup-auto-2020-01-01.json','study-backup-auto-2020-01-03.json','study-backup-auto-2020-01-04.json','study-backup-auto-%s.json'%today]),f)
-    ok=ev("(async()=>{const d=IMG.dir,j=JSON.parse(await (await (await d.getFileHandle('study-backup-auto-'+todayStr()+'.json')).getFile()).text());return j.type==='wg-backup'&&j.datasets.length===3&&!!j.datasets.find(x=>x.title==='Mini').src})()")
+    ok=ev("(async()=>{const d=IMG.dir,j=JSON.parse(await (await (await d.getFileHandle('study-backup-auto-'+todayStr()+'.json')).getFile()).text());return j.type==='wg-backup'&&!!j.own&&j.have.length+Object.keys(j.own).filter(k=>k.startsWith('d|')).length===3})()")
     check('automatic backup is a complete backup file',ok)
     check('no JS errors',not je,je); b.close()
 print('FAILED:',errs or 'none')

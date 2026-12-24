@@ -111,7 +111,7 @@ mark{background:var(--acl);color:var(--ac);border-radius:3px}
 .pb i{display:block;height:14px;border-radius:7px;background:var(--ac);min-width:2px}.pb em{font-style:normal;font-size:calc(13px*var(--fz,1))}
 #qbox{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-top:22px}
 #qbox h3{margin:0}
-.qh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.mapx{position:sticky;top:-1px;z-index:5;background:var(--bg);padding:6px 0;margin-bottom:4px}.mapx button{width:100%}.qh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .qh select{width:auto;max-width:100%;padding:6px 10px;font-size:calc(14px*var(--fz,1))}
 blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--ac);background:var(--acl);border-radius:0 8px 8px 0;font-style:italic}
 .qo{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;line-height:1.35}
@@ -198,16 +198,13 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
   <section id="pDetail"><div id="crumbs">Overview</div><div id="detail"></div><div id="more"><h2>More</h2>
 <details class="dsec" id="help"><summary>How to find your way around</summary><div id="helpTx"></div></details>
 <div class="sec"><b>Datasets</b><div class="ways two">
-<button data-m="lib"><i aria-hidden="true">📚</i><span><b>My datasets</b><small>Open, export, delete</small></span></button>
-<button data-m="cat"><i aria-hidden="true">🌐</i><span><b>Catalog</b><small>Get more topics and new versions</small></span></button>
-<button data-m="data"><i aria-hidden="true">📂</i><span><b>Import dataset</b><small>From a file or pasted text</small></span></button></div></div>
+<button data-m="cat"><i aria-hidden="true">🌐</i><span><b>Get topics</b><small>Nerves, heart, muscles and more; also new versions</small></span></button>
+<button data-m="save"><i aria-hidden="true">💾</i><span><b>Save progress</b><small>So that nothing gets lost</small></span></button></div></div>
 <div class="sec"><b>App</b><div class="ways two">
 <button data-m="lang"><i aria-hidden="true">🌍</i><span><b lang="de">App auf Deutsch</b><small>Progress and notes stay</small></span></button>
 <button data-m="fz"><i aria-hidden="true">🔠</i><span><b id="mFz">Text size: Normal</b><small>Tap to change</small></span></button>
 <button data-m="theme"><i aria-hidden="true">🌓</i><span><b id="mTheme">Theme: Auto</b><small>Tap to change</small></span></button>
 <button data-m="upd"><i aria-hidden="true">🔄</i><span><b>Check for updates</b><small>App and datasets</small></span></button>
-<button data-m="save"><i aria-hidden="true">💾</i><span><b>Save progress</b><small>Online with a code, or as a file</small></span></button>
-<button data-m="share" id="mShare" style="display:none"><i aria-hidden="true">📤</i><span><b>Share a backup</b><small>Drive, mail, …</small></span></button>
 <button data-m="shareapp"><i aria-hidden="true">🔗</i><span><b>Share this app</b><small>Send the link</small></span></button>
 <button data-m="inst" id="mInst" style="display:none"><i aria-hidden="true">📲</i><span><b>Install app</b><small>Like a normal app, works offline</small></span></button></div></div>
 <details class="dsec"><summary>Images and storage</summary><div class="ways two">
@@ -215,7 +212,9 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 <button data-m="imgst"><i aria-hidden="true">📁</i><span><b>Storage &amp; SD card</b><small>Where pictures are kept</small></span></button>
 <button data-m="imgclear"><i aria-hidden="true">🗑</i><span><b>Clear all images</b><small>Frees space on the device</small></span></button>
 <button data-m="fresh"><i aria-hidden="true">♻</i><span><b>Reload app files</b><small>If something looks broken</small></span></button></div></details>
-<details class="dsec"><summary>Write and edit datasets</summary><div class="ways two">
+<details class="dsec"><summary>For experts: own datasets</summary><p class="hint">You do not need this for learning.</p><div class="ways two">
+<button data-m="lib"><i aria-hidden="true">📚</i><span><b>My datasets</b><small>Open, delete, undo an update</small></span></button>
+<button data-m="data"><i aria-hidden="true">📂</i><span><b>Import dataset</b><small>From a file or pasted text</small></span></button>
 <button data-m="addN"><i aria-hidden="true">＋</i><span><b>Structure</b><small>Add your own entry</small></span></button>
 <button data-m="addE"><i aria-hidden="true">＋</i><span><b>Connection</b><small>Link two structures</small></span></button>
 <button data-m="prompt"><i aria-hidden="true">✨</i><span><b>AI prompt generator</b><small>Let an AI write a new dataset</small></span></button>
@@ -252,15 +251,6 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 <dialog id="dAsk"><p id="askMsg" style="margin-top:0"></p><div class="row"><button id="askYes" class="p">OK</button><button id="askNo">Cancel</button></div></dialog>
 
 <dialog id="dChk"><h3>Data check</h3><div id="chkBody"></div><div class="row"><button data-close>Close</button></div></dialog>
-
-<dialog id="dProg">
-  <h3>Import progress</h3>
-  <p class="hint" style="margin-top:0">Merges a progress file into this device. For each card the entry with more reviews wins, so nothing newer is overwritten.</p>
-  <label>Upload a progress file</label><input type="file" id="pfile" accept=".json,application/json">
-  <label>…or paste it here</label><textarea id="ppaste" placeholder='{"type":"wg-progress",...}'></textarea>
-  <div id="perr" style="color:var(--dng);margin-top:8px"></div>
-  <div class="row"><button id="bPImp" class="p">Import</button><button data-close>Close</button></div>
-</dialog>
 
 <dialog id="dInst"><h3>Install the app</h3>
   <p id="instWhy" class="hint" style="margin-top:0">Installed, the app opens like a normal app, starts without internet, and keeps your datasets, progress and images on this device.</p>
@@ -303,13 +293,13 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
   <div class="row"><button class="p" id="p_ok">Save</button><button class="d" id="p_end">End the plan</button><button data-close>Close</button></div></dialog>
 
 <dialog id="dSave"><h3>💾 Save progress</h3>
-  <div class="box" id="cl_box" hidden><b>☁ Online</b><div id="cl_in"></div><p id="cl_msg" class="hint" aria-live="polite" style="margin:8px 0 0"></p></div>
-  <div class="box"><b>📄 As a file</b><p class="hint" style="margin:6px 0">Everything in one file: datasets, progress and settings.</p>
-  <div class="row"><button data-m="backup">💾 Back up everything</button><button data-m="data">📂 Restore from a file</button></div></div>
+  <p id="cl_where" style="margin:0 0 10px"></p>
+  <div class="box" id="cl_box" hidden><b>☁ Online: for several devices</b><div id="cl_in"></div><p id="cl_msg" class="hint" aria-live="polite" style="margin:8px 0 0"></p></div>
+  <div class="box"><b>📄 As a small file</b><p class="hint" style="margin:6px 0">Contains your progress, notes, picture links and own entries. Keep it somewhere else, for example in Google Drive or in a mail to yourself.</p>
+  <div class="row"><button data-m="share" id="mShare" style="display:none">📤 Send the file</button><button data-m="backup">⬇ Save to Downloads</button><button data-m="restore">📂 Bring back from a file</button></div></div>
   <div class="row"><button data-close>Close</button></div></dialog>
-
 <dialog id="dShareApp"><h3>Share this app</h3>
-  <p class="hint" style="margin-top:0">Send this link. It opens the app in the browser; on Android tap ⋮ → “Install app” (or “Add to Home screen”) to keep it like an app. The app starts empty: datasets come from 🌐 Dataset catalog. Your own datasets and progress are not sent (for that use 💾 Back up everything).</p>
+  <p class="hint" style="margin-top:0">Send this link. It opens the app in the browser; on Android tap ⋮ → “Install app” (or “Add to Home screen”) to keep it like an app. The app starts empty: datasets come from 🌐 Dataset catalog. Your own datasets and progress are not sent (for that use 💾 Save progress).</p>
   <input id="saUrl" readonly aria-label="Link to the app" style="width:100%">
   <div class="row"><button class="p" id="saShare" hidden>📤 Share…</button><button id="saCopy">📋 Copy link</button><button data-close>Close</button></div></dialog>
 <dialog id="dCat"><h3>Dataset catalog</h3><div id="catList"><p class="hint">Loading…</p></div><div class="row"><button data-close>Close</button></div></dialog>
@@ -318,7 +308,7 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 
 <dialog id="dData">
   <h3>Import dataset</h3>
-  <label>Choose one or more JSON files (datasets, or a backup made with “Back up everything”)</label><input type="file" id="file" accept=".json,application/json" multiple>
+  <label>Choose one or more JSON files (datasets, or a file from “Save progress”)</label><input type="file" id="file" accept=".json,.txt,application/json,text/plain" multiple>
   <label>…or paste JSON here</label>
   <textarea id="paste" placeholder='{"meta":{...},"nodes":[...],"edges":[...]}'></textarea>
   <div id="err"></div>
@@ -643,7 +633,7 @@ function showMap(id,edge){
   if(id!==mapId)mapAll=new Set();
   mapId=id;mapE=edge||'';selId=id;selE=null;ed=null;
   upNode(id);
-  $('#detail').innerHTML=`<h2>🗺 Map</h2><div class="qh"><button data-act="route">🧭 Way to…</button>${manyDs()?`<button data-act="mapx" aria-pressed="${mapX}">${mapX?'🌐 All datasets':'🌐 This dataset only'}</button>`:''}<select id="mapst" aria-label="Steps shown">${[1,2,3].map(k=>`<option value="${k}"${k===mapSteps?' selected':''}>${k} step${k>1?'s':''} each way</option>`).join('')}</select></div><div id="mapbox"></div>`;
+  $('#detail').innerHTML=`<h2>🗺 Map</h2><div class="mapx"><button class="p" data-go="${esc(id)}">✕ Close the map</button></div><div class="qh"><button data-act="route">🧭 Way to…</button>${manyDs()?`<button data-act="mapx" aria-pressed="${mapX}">${mapX?'🌐 All datasets':'🌐 This dataset only'}</button>`:''}<select id="mapst" aria-label="Steps shown">${[1,2,3].map(k=>`<option value="${k}"${k===mapSteps?' selected':''}>${k} step${k>1?'s':''} each way</option>`).join('')}</select></div><div id="mapbox"></div>`;
   goTab('d');drawMap();
   pushView({k:'m',id});
 }
@@ -1217,7 +1207,7 @@ async function renderImgSt(){
   $('#ist_perm').hidden=!(dirM&&IMG.need);$('#ist_db').hidden=!dirM;$('#ist_dir').hidden=!sup;
   $('#ist_dir').textContent=dirM?'📁 Choose another folder':'📁 Choose folder / SD card';
   $('#ist_help').textContent=sup?'Tip for the SD card: in the picker tap the menu at the top left, choose the SD card, create a new folder (for example “Images”) and confirm “Use this folder”. Pictures that are already saved are moved there. After a restart Android may ask for access again; then tap “Allow access”.':'This browser cannot choose a folder. On Android it works in Chrome or Edge with the installed app (More → Install app).';
-  $('#ist_auto').textContent=!sup?'':!dirM?'With a folder the app also saves a backup of everything there once a day.':IMG.need?'':autoLast?'💾 Automatic backup: once a day into this folder. Latest: '+autoLast+'. To restore it: More → Import dataset.':'💾 Automatic backup: once a day into this folder.';
+  $('#ist_auto').textContent=!sup?'':!dirM?'With a folder the app also saves a backup of everything there once a day.':IMG.need?'':autoLast?'💾 Automatic backup: once a day into this folder. Latest: '+autoLast+'. To restore it: More → Save progress.':'💾 Automatic backup: once a day into this folder.';
   if(dirM&&IMG.need){$('#ist_stat').textContent='The folder needs your permission. Tap “Allow access”. Until then pictures are loaded from the web.';$('#ist_clean').disabled=true;return}
   $('#ist_clean').disabled=false;
   $('#ist_stat').textContent='Counting…';
@@ -1608,7 +1598,7 @@ function showProgress(){
     `<div class="sec"><b>Last 28 days</b><div class="cal">${Array.from({length:28},(_,i)=>{const k=dayKeyAgo(27-i),n=hist[k]|0,l=!n?'':n>=srs.goal?' l3':n>=srs.goal/2?' l2':' l1';return `<i class="${l.trim()}" title="${k}: ${n} answers"></i>`}).join('')}</div><span class="hint">${streakDays()} day streak · darker = more answers (goal ${srs.goal} per day)</span></div>`+
     `<div class="sec"><b>Quiz</b>${qz.total?`${qz.right} of ${qz.total} answers correct (${Math.round(qz.right/qz.total*100)}%)`:'<span class="hint">No quiz answers yet.</span>'}</div>`+
     `<div class="row"><button class="p" data-act="cstart">🃏 Study flashcards</button><button data-m="srs">⚙ Study settings</button><button class="d" data-act="preset">Reset progress</button></div>`+
-    `<div class="sec"><b>Backup</b><span class="hint">A backup keeps your progress safe and moves it to another device.</span><div class="row"><button class="p" data-m="save">💾 Save progress</button><button data-act="pexp">⬇ Export progress</button><button data-act="pcopy">📋 Copy</button><button data-act="pimp">⬆ Import</button></div></div>`;
+    `<div class="sec"><b>Backup</b><span class="hint">So that nothing gets lost, and to go on learning on another device.</span><div class="row"><button class="p" data-m="save">💾 Save progress</button></div></div>`;
   goTab('l');$('#pDetail').scrollTop=0;
   pushView({k:'p'});
 }
@@ -1673,7 +1663,7 @@ function showToday(){
   const mix=infos.length>1?mixPlan():null,pl=planOn(),rest=infos.filter(i=>slim(i)&&!i.learned&&!i.listed&&!(pl&&pl.titles.includes(i.title))),first=infos.filter(i=>!rest.includes(i));
   $('#detail').innerHTML='<h2>Today</h2>'+(helpSeen()?'':'<div class="box" id="helpBox"><b>How to find your way around</b>'+HELP()+'<div class="row"><button class="p" data-act="helpok">Got it</button></div></div>')+'<div class="goal"><div class="bar" title="Daily goal"><i style="width:'+goalPct+'%"></i></div><span class="hint">'+(dn>=srs.goal?'✓ Goal reached: ':'')+dn+' of '+srs.goal+' answers today'+(sk?' · 🔥 '+sk+' day'+(sk>1?'s':'')+' in a row':'')+'</span></div>'+planLine()+
     '<p class="hint" style="margin-top:4px">'+(totalDue?(repeat?repeat+' to repeat · ':'')+newLeft+' new today':'Nothing due. Come back later, or browse and explore.')+'</p>'+
-    (mix&&mix.due&&mix.decks>1?'<div class="row" style="margin:0 0 12px"><button class="p" data-act="learnall" style="flex:1;min-height:50px;font-weight:600">🎓 Learn all together ('+Math.min(mix.due,20)+')</button></div>':'')+
+    (mix&&mix.due&&mix.decks>1?'<div class="row" style="margin:0 0 12px"><button class="p" data-act="learnall" style="flex:1;min-height:50px;font-weight:600">🎓 Learn all together ('+Math.min(mix.due,20)+')</button></div><p class="hint" style="margin:-6px 0 12px">Mixes the cards of all datasets you have started. The buttons below ask only about one.</p>':'')+
     '<div id="updn">'+updHtml()+'</div>'+first.map(deck).join('')+caseBox()+confBox()+
     (rest.length?`<details class="dsec" id="unstarted"${first.some(i=>i.learned)?'':' open'}><summary>Not started yet (${rest.length})</summary>${rest.map(deck).join('')}</details>`:'')+
     (infos.length?`<div class="row" style="align-items:center"><button data-act="corescope" aria-pressed="${cardScope==='core'}">${cardScope==='core'?'⭐ Essentials only · switch to everything':'⭐ Start with the essentials'}</button>${srs.plan?'':'<button data-m="plan">📅 Learn up to a date</button>'}</div>${cardScope==='core'?'<p class="hint">'+coreNote(infos)+'</p>':''}`:'<p class="hint">No datasets yet.</p>')+
@@ -2077,7 +2067,6 @@ const ACT={
     cardList('all').forEach(c=>{const x=normCard(pc[c.key]);if(!(x.lapses>0))return;const ids=c.kind==='n'?[c.id]:[E[c.id].from,E[c.id].to].filter(i=>N[i]);ids.forEach(i=>{if(!s.has(i)){s.add(i);n++}})});
     saveStudy(s);renderTree();toast(n?n+' structure'+(n>1?'s':'')+' added to your study list.':'They are all in your study list already.');showProgress();
   },
-  pexp:exportProgress,pcopy:copyProgress,pimp:()=>{$('#perr').textContent='';$('#dProg').showModal()},
   preset:async()=>{if(await ask('Reset all flashcard and quiz progress for "'+dsN(curTitle)+'"? Your study list stays.','Reset')){const st=(prog[curTitle]||{}).study;prog[curTitle]={...(st?{study:st}:{}),reset:Date.now()};saveProg();showProgress()}}
 };
 
@@ -2225,21 +2214,22 @@ async function saveText(name,text){
   return true;
 }
 async function exportJSON(){
-  if(await saveText((curTitle||'knowledge-graph').replace(/[^\w\-]+/g,'_')+'.json',JSON.stringify(data,null,2)))toast('Dataset exported. For everything including your progress use More → Back up everything.');
+  if(await saveText((curTitle||'knowledge-graph').replace(/[^\w\-]+/g,'_')+'.json',JSON.stringify(data,null,2)))toast('Dataset exported. For everything including your progress use More → Save progress.');
 }
 async function copyText(t,okMsg){
   try{await navigator.clipboard.writeText(t);toast(okMsg);return true}
   catch(e){$('#err').textContent='';$('#paste').value=t;dlg.data.showModal();toast('Copy was blocked. Select the text and copy it by hand.');return false}
 }
 async function copyJSON(){await copyText(JSON.stringify(data,null,2),'JSON copied to the clipboard')}
-const progressText=()=>JSON.stringify({type:'wg-progress',version:1,exported:new Date().toISOString(),progress:prog,history:hist,cases:caseProg,roots:rootProg,settings:{srs,learnMode,extraQ}},null,2);
-async function exportProgress(){if(await saveText('flashcard-progress-'+todayStr()+'.json',progressText()))markExport()}
-/* everything in one file; restore it with More → Import dataset (same file picker) */
-const backupText=()=>JSON.stringify({type:'wg-backup',version:1,exported:new Date().toISOString(),datasets:Object.keys(lib).map(t=>({title:t,saved:lib[t].saved||0,data:lib[t].data,...(lib[t].src?{src:lib[t].src}:{})})),progress:prog,history:hist,cases:caseProg,roots:rootProg,settings:{srs,learnMode,extraQ}});
+/* everything in one file; only what is the user's own; the texts of the datasets come from the catalog */
+const backupText=()=>{
+  const old=Object.keys(lib).filter(isBackup).map(t=>({title:t,data:lib[t].data})),own=ownMap();
+  return JSON.stringify({type:'wg-backup',version:2,exported:new Date().toISOString(),have:Object.keys(lib).filter(t=>!isBackup(t)&&!(('d|'+t) in own)),datasets:old,own,progress:prog,history:hist,cases:caseProg,roots:rootProg});
+};
 const backupName=()=>'study-backup-'+todayStr()+'.json';
 async function backupAll(){
   if(!Object.keys(lib).length){toast('There is nothing to back up yet.');return}
-  if(await saveText(backupName(),backupText())){markExport();toast('Backup saved: '+backupName()+' (in your Downloads). Keep it somewhere safe, e.g. on Google Drive.')}
+  if(await saveText(backupName(),backupText())){markExport();toast('Saved in your Downloads: '+backupName())}
 }
 /* When a folder (SD card) is chosen for pictures, a backup goes there once a day. The newest three are kept, and always the
    largest one, so a nearly empty app can never push out a full backup. */
@@ -2256,12 +2246,14 @@ async function autoBackup(){
       files.push({n:name,size:txt.length});
     }
     autoLast=name;markExport();
-    const uniq=files.filter((f,i)=>files.findIndex(g=>g.n===f.n)===i||f.size).sort((a,b)=>b.n.localeCompare(a.n)),big=uniq.reduce((a,f)=>f.size>a.size?f:a,uniq[0]);
-    for(const f of uniq.slice(3))if(f.n!==big.n&&f.n!==name)await IMG.dir.removeEntry(f.n);
+    const uniq=files.filter((f,i)=>files.findIndex(g=>g.n===f.n)===i||f.size).sort((a,b)=>b.n.localeCompare(a.n)),big=[...uniq].sort((a,b)=>b.size-a.size).slice(0,2).map(f=>f.n);   /* two: one may be from the time when a backup held whole datasets */
+    for(const f of uniq.slice(3))if(!big.includes(f.n)&&f.n!==name)await IMG.dir.removeEntry(f.n);
     return true;
   }catch(e){return false}
 }
-const canShareFiles=()=>{try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File(['{}'],'x.json',{type:'application/json'})]}))}catch(e){return false}};
+/* as .txt: Chrome on Android refuses to share .json files */
+const shareFile=t=>new File([t],backupName().replace('.json','.txt'),{type:'text/plain'});
+const canShareFiles=()=>{try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[shareFile('{}')]}))}catch(e){return false}};
 /* the app's own web address; opened from a file (or a preview) it falls back to the GitHub Pages address */
 const APP_URL='https://holgerbuick.github.io/colab-knowledge-graph/learning-app/';
 const appUrl=()=>webVersion()&&!/^(localhost|127\.|\[::1\])/.test(location.hostname)&&location.hostname?location.origin+location.pathname.replace(/index\.html$/,''):APP_URL+(LANG==='de'?'de.html':'');
@@ -2273,8 +2265,8 @@ async function shareApp(){
 }
 async function shareBackup(){
   if(!Object.keys(lib).length){toast('There is nothing to back up yet.');return}
-  try{await navigator.share({files:[new File([backupText()],backupName(),{type:'application/json'})],title:'Study app backup'});markExport()}
-  catch(e){if(!e||e.name!=='AbortError')toast('Sharing did not work here. Use “Back up everything” instead.')}
+  try{await navigator.share({files:[shareFile(backupText())]});markExport()}
+  catch(e){if(!e||e.name!=='AbortError')await backupAll()}
 }
 /* ---------- Saving online ----------
    A personal code instead of an account. From the code the device derives a file name and a key; only encrypted data leave it.
@@ -2304,7 +2296,7 @@ async function clFetch(path,o={}){
   const a=new AbortController(),t=setTimeout(()=>a.abort(),20000);
   try{return await fetch(CLOUD_URL+path,{...o,signal:a.signal,credentials:'omit',referrerPolicy:'no-referrer'})}finally{clearTimeout(t)}
 }
-async function cloudUp(){try{return !!(kvMode==='idb'&&window.crypto&&crypto.subtle)&&(await clFetch('')).ok}catch(e){return false}}
+async function cloudUp(){try{return !!(kvMode==='idb'&&window.crypto&&crypto.subtle)&&await (await clFetch('')).text()==='ok'}catch(e){return false}}
 /* the user's own things: changed or added entries, own datasets, study lists, settings. key -> text */
 const CL_N=['id','name','parent','etymology','function','synonyms','note','images'],CL_E=['from','to','name','en','etymology','function','note','images'];
 function ownMap(){
@@ -2330,12 +2322,16 @@ const clSplit=k=>{const a=k.split('|');return{kind:a[0],t:a[0]==='x'?a[1]:a.slic
 function clBoth(kind,l,r){
   if(kind==='s')return JSON.stringify([...new Set([...JSON.parse(l),...JSON.parse(r)])]);
   if(kind!=='x'||l==='null'||r==='null')return l==='null'?r:l;
-  const a=JSON.parse(l),b=JSON.parse(r),add=[b.note,b.function!==a.function&&b.function,b.name!==a.name&&b.name].filter(x=>x&&!(a.note||'').includes(x));
-  return add.length?JSON.stringify({...a,note:[a.note,...add].filter(Boolean).join('\n')}):l;
+  const a=JSON.parse(l),b=JSON.parse(r),im=normImgs([...normImgs(a.images),...normImgs(b.images)]),pics=im.filter((x,i)=>im.findIndex(y=>y.url===x.url)===i),add=[b.note,b.function!==a.function&&b.function,b.name!==a.name&&b.name].filter(x=>x&&!(a.note||'').includes(x));
+  if(add.length)a.note=[a.note,...add].filter(Boolean).join('\n');
+  if(pics.length)a.images=pics;   /* the pictures of both */
+  return JSON.stringify(a);
 }
 /* three-way merge: base = what both sides last had in common */
-async function clMerge(R){
-  const S=cloud.base||{},L=ownMap(),skip=cloud.skip||{},out={},take={},base={};
+async function clMerge(R,st=cloud,force){
+  const S={...st.base},L=ownMap(),skip=st.skip||{},out={},take={},base={};
+  /* a dataset that was fetched or imported again since then is empty of own things: that is no deletion, everything comes back */
+  if(st.born)for(const k of Object.keys(S)){const t=k!=='set'&&clSplit(k).t;if(t&&lib[t]&&st.born[t]!==lib[t].born)delete S[k]}
   for(const k of Object.keys(skip))if(L[k]===skip[k])delete L[k];else delete skip[k];
   for(const k of new Set([...Object.keys(S),...Object.keys(L),...Object.keys(R)])){
     const{kind,t}=k==='set'?{kind:'set'}:clSplit(k),s=S[k],l=L[k],r=R[k];
@@ -2347,7 +2343,7 @@ async function clMerge(R){
     }
     if(kind==='d'&&v===undefined&&l!==undefined){skip[k]=l;continue}   /* deleted elsewhere: the copy here stays, but is no longer sent */
     /* the open dataset is not exchanged under a running session or map: next time */
-    if(v!==l&&v===r&&(kind==='x'||kind==='d')&&t===curTitle&&!(curView&&'tonesa'.includes(curView.k))){if(r!==undefined)out[k]=r;if(s!==undefined)base[k]=s;continue}
+    if(v!==l&&v===r&&(kind==='x'||kind==='d')&&!force&&t===curTitle&&!(curView&&'tonesa'.includes(curView.k))){if(r!==undefined)out[k]=r;if(s!==undefined)base[k]=s;continue}
     if(v!==l)take[k]=v;
     if(v!==undefined){out[k]=v;base[k]=v}
   }
@@ -2393,10 +2389,10 @@ function cloudSync(){
         if(!cloud||cloud.code!==code||ed)return false;
         const was=JSON.stringify([prog,hist]);if(far)mergeProgress(far,true);
         /* nothing new online: the last common state is what is there */
-        const m=await clMerge(far?far.own||{}:g.status===404?(cloud.base={},Object.fromEntries(Object.entries(cloud.own||{}).filter(([k])=>k[0]==='x'&&!lib[clSplit(k).t]))):cloud.own||{});
+        const born=Object.fromEntries(Object.keys(lib).map(t=>[t,lib[t].born])),m=await clMerge(far?far.own||{}:g.status===404?(cloud.base={},Object.fromEntries(Object.entries(cloud.own||{}).filter(([k])=>k[0]==='x'&&!lib[clSplit(k).t]))):cloud.own||{});
         const pr={};for(const t of Object.keys(prog))if(!isBackup(t)){const{study,day,...x}=prog[t];if(Object.keys(x).length)pr[t]=x}
         const txt=clText({type:'wg-cloud',version:1,progress:pr,history:hist,cases:caseProg,roots:rootProg,own:m.out}),sum=fpOf(txt);
-        const done=v=>{cloud={...cloud,ver:v,sum,base:m.base,own:m.out,skip:m.skip,at:Date.now()};clErr=''};
+        const done=v=>{cloud={...cloud,ver:v,sum,base:m.base,born,own:m.out,skip:m.skip,at:Date.now()};clErr=''};
         const changed=m.n||was!==JSON.stringify([prog,hist]);
         if(far?clText(far)===txt:g.status===204&&sum===cloud.sum)done(ver);
         else{
@@ -2420,16 +2416,17 @@ document.addEventListener('visibilitychange',()=>{if(cloud&&(document.visibility
 window.addEventListener('online',()=>{if(cloud)cloudSync()});
 function clDraw(){
   if(!$('#dSave').open)return;
+  $('#cl_where').textContent=cloud?'Your progress is on this device and online.':'Your progress is only on this device, in the memory of the app. If the device is lost or the browser data are deleted, it is gone.';
   if(!cloud){
     if($('#cl_in').dataset.s==='off')return;$('#cl_in').dataset.s='off';
-    $('#cl_in').innerHTML='<p class="hint" style="margin:6px 0">Saves by itself and continues on another device. No name, no e-mail: you get a personal code. Your data are encrypted on this device, nobody else can read them.</p><div class="row"><button class="p" data-cl="new">☁ Save online</button><button data-cl="code">I have a code</button></div><div id="cl_enter" hidden><label for="cl_code">Your code</label><input id="cl_code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"><div class="row"><button class="p" data-cl="join">Continue here</button></div></div>';
+    $('#cl_in').innerHTML='<p style="margin:6px 0">Learn on phone and tablet with the same progress. The app then saves by itself.</p><div class="row"><button class="p" data-cl="new">☁ Switch on</button><button data-cl="code">I already have a code</button></div><p class="hint" style="margin:8px 0 0">Where: on the server '+new URL(CLOUD_URL).hostname+', which belongs to the maker of this app. What: progress, notes, picture links, own entries. You need no name and no e-mail, only a code. Without the code nobody can read your data.</p><div id="cl_enter" hidden><label for="cl_code">Your code</label><input id="cl_code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"><div class="row"><button class="p" data-cl="join">Continue here</button></div></div>';
     return;
   }
   $('#cl_in').dataset.s='on';
-  $('#cl_in').innerHTML='<p style="margin:6px 0">'+(clErr==='big'?'⚠ There is too much data to save online. Please use a file.':clErr?'Not possible right now. The app tries again by itself.':cloud.at?'✓ Saved online: '+new Date(cloud.at).toLocaleString(LANG==='de'?'de-DE':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Saving…')+'</p><p class="hint" style="margin:6px 0">Your code. Write it down: without it nobody can get your data back.</p><p style="font:600 1.15em ui-monospace,monospace;margin:6px 0;user-select:all">'+clShow(cloud.code)+'</p><div class="row"><button data-cl="copy">📋 Copy code</button><button data-cl="now">🔄 Save now</button></div><details class="adv"><summary>Stop saving online</summary><div class="row"><button data-cl="off">Only on this device</button><button class="d" data-cl="del">Delete online copy</button></div></details>';
+  $('#cl_in').innerHTML='<p style="margin:6px 0">'+(clErr==='big'?'⚠ There is too much data to save online. Please use a file.':clErr?'Not possible right now. The app tries again by itself.':cloud.at?'✓ Saved online: '+new Date(cloud.at).toLocaleString(LANG==='de'?'de-DE':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Saving…')+'</p><p style="margin:10px 0 0"><b>Your code</b></p><p style="font:600 1.15em ui-monospace,monospace;margin:6px 0;user-select:all">'+clShow(cloud.code)+'</p><p class="hint" style="margin:6px 0">Write it down: without it nobody can get your data back.</p><p style="margin:10px 0 0"><b>On the other device</b></p><p class="hint" style="margin:4px 0">Open the app there, tap More → Save progress → “I already have a code” and type it in. From then on both have the same state.</p><div class="row"><button data-cl="copy">📋 Copy code</button><button data-cl="now">🔄 Save now</button></div><details class="adv"><summary>Stop saving online</summary><div class="row"><button data-cl="off">Only on this device</button><button class="d" data-cl="del">Delete online copy</button></div></details>';
 }
 async function openSave(){
-  $('#cl_msg').textContent='';$('#cl_box').hidden=!cloud;$('#dSave').showModal();clDraw();
+  $('#cl_msg').textContent='';$('#cl_in').dataset.s='';$('#cl_box').hidden=!cloud;$('#dSave').showModal();clDraw();
   if(!cloud&&await cloudUp())$('#cl_box').hidden=false;
 }
 async function clStart(code){cloud={code,ver:'',base:{},at:0};clErr='';clDraw();const ok=await cloudSync();if(!ok&&!clErr)clErr='net';return ok}
@@ -2462,17 +2459,27 @@ const CL_ACT={
 $('#dSave').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(b)CL_ACT[b.dataset.cl](b);else if(e.target.closest('[data-m]'))$('#dSave').close()});
 /* a backup file: datasets that are already here unchanged are skipped quietly; for a changed one you choose (replace, keep both, skip) */
 async function restoreBackup(j){
-  let added=0,same=0,skipped=0;
-  for(const ds of Array.isArray(j.datasets)?j.datasets:[]){
+  let added=0,same=0,skipped=0;const sets=[...(Array.isArray(j.datasets)?j.datasets:[])],own={};
+  for(const[k,v]of Object.entries(j.own||{}))if(typeof v==='string'){if(k.startsWith('d|'))sets.push({title:k.slice(2),data:JSON.parse(v)});else own[k]=v}
+  /* the file names the datasets, their texts come from the catalog */
+  const need=(Array.isArray(j.have)?j.have:[]).filter(t=>lib[t]?!++same:true);
+  if(need.length){
+    try{
+      if(!catItems.length)await loadIndex();
+      for(const e of catItems.filter(e=>need.includes(e.title))){const d=parseDataset(await fetchDataset(e));d.meta.title=e.title;if(await addDataset(d,e.sha1))added++}
+    }catch(e){throw new Error('The datasets could not be loaded. Please go online and choose the file again.')}
+  }
+  for(const ds of sets){
     const d=ds&&ds.data;if(!d||!Array.isArray(d.nodes)||!Array.isArray(d.edges))continue;
     d.meta=d.meta&&typeof d.meta==='object'?d.meta:{};d.meta.title=String(ds.title||d.meta.title||'Untitled');
     validate(d);
     if(lib[d.meta.title]&&JSON.stringify(lib[d.meta.title].data)===JSON.stringify(d)){same++;continue}
     const nt=await addDataset(d);if(nt){added++;if(ds.src&&ds.src.base){lib[nt].src=ds.src;await kvSet('g:'+nt,lib[nt])}}else skipped++;
   }
-  return {added,same,skipped,...mergeProgress(j)};
+  const r=mergeProgress(j);
+  await clMerge(own,{},true);   /* adds to what is here, never empties anything */
+  return {added,same,skipped,...r};
 }
-async function copyProgress(){if(await copyText(progressText(),'Progress copied to the clipboard'))markExport()}
 function mergeProgress(inc,live){
   let cards=0,quiz=0;
   for(const [title,o] of Object.entries(inc.progress||{})){
@@ -2516,18 +2523,6 @@ function mergeProgress(inc,live){
   }
   saveProg();return{cards,quiz,days,sett};
 }
-$('#pfile').addEventListener('change',e=>{
-  const f=e.target.files[0];if(!f)return;
-  const r=new FileReader();r.onload=ev=>{$('#ppaste').value=ev.target.result};r.readAsText(f,'UTF-8');
-});
-$('#bPImp').onclick=()=>{
-  try{
-    const j=JSON.parse($('#ppaste').value.trim());
-    if(!j||j.type!=='wg-progress'||typeof j.progress!=='object')throw new Error('This is not a progress file.');
-    const r=mergeProgress(j);
-    $('#dProg').close();toast('Imported: '+r.cards+' card(s) updated'+(r.days?', '+r.days+' day(s) of history':'')+(r.sett?', study settings':'')+'.');showProgress();
-  }catch(err){$('#perr').textContent='Could not import: '+(err instanceof SyntaxError?'the text is not a valid progress file.':err.message)}
-};
 /* ---------- Import (one or several files, or pasted JSON) ---------- */
 function parseDataset(txt){
   let raw=String(txt).trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');
@@ -2590,7 +2585,7 @@ async function undoUpdate(title){
   const o=lib[title]&&lib[title].old;if(!o)return;
   if(!(await ask('Go back to the version of "'+dsN(title)+'" from before the last update? Changes you made to this dataset since then are lost. Your learning progress stays.','Go back')))return;
   const cur=lib[title];
-  try{await saveEntry(title,{...o,hold:cur.src&&cur.src.sha});toast('The earlier version is back.')}catch(e){toast(e.message)}
+  try{await saveEntry(title,{...o,born:uid(),hold:cur.src&&cur.src.sha});toast('The earlier version is back.')}catch(e){toast(e.message)}
   openLib();
 }
 /* after going back to an earlier version that newer version is not fetched again by itself */
@@ -2610,7 +2605,7 @@ async function addDataset(d,sha){
       if(prevProg){prog[bt]=clone(prevProg);saveProg()}
     }else{title=uniqueTitle(title);d.meta.title=title}
   }
-  lib[title]={saved:Date.now(),data:d,...(sha?{src:{sha,base:baseOf(d)}}:{})};
+  lib[title]={saved:Date.now(),born:uid(),data:d,...(sha?{src:{sha,base:baseOf(d)}}:{})};
   if(!(await kvSet('g:'+title,lib[title]))){if(prev)lib[title]=prev;else delete lib[title];throw new Error('Could not save on this device.')}
   return title;
 }
@@ -2626,6 +2621,7 @@ async function importTexts(items){
     catch(e){errs.push(it.name+': '+(e instanceof SyntaxError?'this is not valid JSON.':e.message))}
   }
   $('#err').textContent=errs.length?'Could not import:\n'+errs.join('\n'):'';
+  if(errs.length&&!dlg.data.open)toast($('#err').textContent);   /* chosen from “Save progress” */
   if(other&&!first){
     if(!curTitle||!lib[curTitle]){const t=Object.keys(lib)[0];if(t)load(clone(lib[t].data),true)}
     toast(notes.join(' '));
@@ -3648,7 +3644,7 @@ const MENU={lang:()=>setLang(LANG==='de'?'en':'de'),
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();dlg.prompt.showModal()},
   cards:need(showCards),chk:need(showCheck),prog:need(showProgress),img:need(()=>prefetchImages(true)),
-  imgst:openImgSt,fz:cycleFz,save:openSave,backup:backupAll,share:shareBackup,shareapp:openShareApp,
+  imgst:openImgSt,fz:cycleFz,save:openSave,backup:backupAll,share:shareBackup,restore:()=>$('#file').click(),shareapp:openShareApp,
   imgclear:async()=>{await imgReady;if(await ask('Delete ALL offline images from '+(IMG.mode==='dir'?'the folder “'+IMG.dir.name+'”':'this device')+'? They are downloaded again when needed.','Delete')){await imgClear();objUrls.clear();imgLast=null;setImgStat();toast('Offline images deleted.')}},
   exp:need(exportJSON),copy:need(copyJSON),link:need(linkFile),unlink:unlinkFile,
   addN:need(()=>editNode({id:uid(),name:'',parent:selId,etymology:'',function:''},true)),
@@ -3736,7 +3732,12 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-mapmore]')){mapAll.add(x.dataset.mapmore);return drawMap()}
   if(x=t.closest('[data-mapedge]')){mapE=x.dataset.mapedge;return drawMap(true)}
   if(x=t.closest('[data-xgo]')){const id=x.dataset.xgo;if(switchTo(x.dataset.xt)){q.value='';list.style.display='none';selectNode(id)}return}
-  if(x=t.closest('[data-go]'))return selectNode(x.dataset.go);
+  if(x=t.closest('[data-go]')){
+    /* from the map on the page to the next structure: the new map stands where the old one was */
+    const m=t.closest('#mapbox[data-in]'),y=m&&m.getBoundingClientRect().top;selectNode(x.dataset.go);
+    if(m&&$('#mapbox[data-in]'))$('#pDetail').scrollTop+=$('#mapbox').getBoundingClientRect().top-y;
+    return;
+  }
   if(x=t.closest('[data-edge]'))return showEdge(x.dataset.edge);
   if(x=t.closest('[data-tab]')){const tb=x.dataset.tab;if(tb==='t')return curTitle?showToday():browse();if(tb==='l')return need(goHub)();return tb==='m'?showMore():browse()}
   if(x=t.closest('[data-m]')){return MENU[x.dataset.m]()}
@@ -3744,7 +3745,7 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-wel]')){MENU.data();return}
   if(t.closest('[data-lcat]')){dlg.lib.close();dlg.data.close();MENU.cat();return}
   if(x=t.closest('[data-getall]')){getAll(x);return}
-  if(t.closest('[data-seen]')){markSeen(catItems.map(e=>e.title)).then(updNote);toast('You find them any time in More → Catalog.');return}
+  if(t.closest('[data-seen]')){markSeen(catItems.map(e=>e.title)).then(updNote);toast('You find them any time in More → Get topics.');return}
   if(t.closest('[data-langretry]')){langSt=null;updNote();lookForDataUpdates();return}
   if(t.closest('[data-keepen]')){try{localStorage.setItem('wg_lang','en')}catch(x){}document.querySelectorAll('[data-langhint]').forEach(x=>x.remove());return}
   if(t.closest('[data-updok]')){updDone=[];updNote();return}

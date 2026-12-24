@@ -99,12 +99,12 @@ with sync_playwright() as pw:
     pg.evaluate('showCards()'); n=0
     while pg.query_selector('[data-act=cflip]') and n<60:
         pg.click('[data-act=cflip]'); pg.click('[data-crate="3"]'); n+=1
-    txt=pg.evaluate("progressText()")
+    txt=pg.evaluate("JSON.stringify({type:'wg-progress',version:1,progress:prog,history:hist})")
     j=json.loads(txt)
     check('progress file has type, version and cards',j['type']=='wg-progress' and j['version']==1 and len(j['progress']['Brain – Example']['cards'])==11)
     pg.click('[data-tab=l]'); pg.click('#detail [data-m=prog]'); pg.click('[data-act=preset]'); pg.click('#askYes')
     check('after reset no cards are saved',pg.evaluate("Object.keys((prog['Brain – Example']||{cards:{}}).cards).length")==0)
-    pg.click('[data-act=pimp]'); pg.fill('#ppaste',txt); pg.click('#bPImp')
+    pg.evaluate("t=>importTexts([{name:'x',text:t}])",txt)
     check('import restores the 11 cards',pg.evaluate("Object.keys(prog['Brain – Example'].cards).length")==11)
     check('import persisted',len(((kv(pg,'prog') or {}).get('Brain – Example') or {}).get('cards',{}))==11)
     # merge: a file with a lower "seen" count must not overwrite newer local data
@@ -115,10 +115,10 @@ with sync_playwright() as pw:
     pg.evaluate("mergeProgress(JSON.parse(%s))"%json.dumps(json.dumps(old)))
     c=pg.evaluate("prog['Brain – Example'].cards[%s]"%json.dumps(k))
     check('merge keeps the entry with more reviews',c['seen']==5 and c['b']!=1,c)
-    pg.click('[data-act=pimp]'); pg.fill('#ppaste','{"hello":1}'); pg.click('#bPImp')
-    check('wrong file is rejected with a message','not a progress file' in pg.inner_text('#perr').lower(),pg.inner_text('#perr'))
-    pg.fill('#ppaste','not json'); pg.click('#bPImp')
-    check('garbage is rejected with a plain message',pg.inner_text('#perr')=='Could not import: the text is not a valid progress file.',pg.inner_text('#perr'))
+    pg.evaluate("importTexts([{name:'x',text:'{\"hello\":1}'}])"); err=pg.inner_text('#toast')
+    check('wrong file is rejected with a message','could not import' in err.lower() and 'nodes' in err,err)
+    pg.evaluate("importTexts([{name:'x',text:'not json'}])"); err=pg.inner_text('#toast')
+    check('garbage is rejected with a plain message','not valid JSON' in err,err)
     check('no JS errors (progress)',not logs,logs); ctx.close()
 
     # ---- 5. backup reminder

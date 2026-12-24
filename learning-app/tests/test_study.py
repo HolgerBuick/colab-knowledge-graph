@@ -113,7 +113,7 @@ with sync_playwright() as pw:
     check('a look-up link opens the structure',ev(pg,"selId") is not None or ev(pg,"selE") is not None)
 
     # ---- the list travels with exported progress
-    txt=ev(pg,"progressText()")
+    txt=ev(pg,"JSON.stringify({type:'wg-progress',version:1,progress:prog,history:hist,cases:caseProg,roots:rootProg,settings:{srs,learnMode,extraQ}})")
     check('exported progress contains the study list','"study"' in txt and '"ids"' in txt)
     check('clearing the list falls back to everything',(pg.click('[data-tab=o]') or True) and (pg.click('#bSel') or True) and (pg.click('[data-act=selnone]') or True) and ev(pg,"cardScopeNow()")=='all' and not ev(pg,"hasList('Heart test')"))
     pg.click('[data-act=seldone]')

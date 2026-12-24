@@ -87,6 +87,10 @@ with sync_playwright() as pw:
     pg.click('[data-pg=menu]'); check('last results are shown','Your last results: 70%' in pg.inner_text('#detail'))
     ev("showProgress()"); r=pg.inner_text('#detail'); check('progress by topic','BY TOPIC' in r.upper() and 'started' in r and pg.locator('.tpr').count()>=10,pg.locator('.tpr').count())
     ev("mergeProgress({progress:{'Human Urinary System':{tests:[{d:5,r:1,n:2}]}}})"); check('test results come back from a backup',ev("P().tests.length")==2)
+    # ---- map on the page: a tap keeps the place; the large map has a way out
+    ev("load(clone(lib['Human Urinary System'].data),true);selectNode('ureter');$('#mapbox').scrollIntoView({block:'start'})"); top="Math.round($('#mapbox').getBoundingClientRect().top)"; y=ev(top); pg.click('#mapbox .mb:not(.mid)'); check('tap on a box: the new map stands where the old one was',ev("selId")!='ureter' and abs(ev(top)-y)<=2,(y,ev(top)))
+    y=ev("$('#pDetail').scrollTop"); ev("document.querySelector('#mapbox [data-mapedge]').dispatchEvent(new MouseEvent('click',{bubbles:true}))"); check('tap on a line: nothing jumps',ev("$('#pDetail').scrollTop")==y and pg.locator('#mapinf strong').count()==1)
+    i=ev("selId"); ev("showMap(selId)"); check('large map: the way out is in view',ev("(r=>r.top>=0&&r.bottom<=innerHeight)($('.mapx button').getBoundingClientRect())")); pg.click('.mapx button'); check('and leads back to the structure',ev("curView.k")=='n' and ev("selId")==i)
     check('no page overflow',ev("document.documentElement.scrollWidth")<=390); check('no JS errors',not je,je); b.close()
 print('FAILED:',errs or 'none')
 raise SystemExit(1 if errs else 0)

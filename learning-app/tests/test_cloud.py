@@ -76,6 +76,26 @@ try:
         check('the code is not in the backup file',code.replace('-','') not in ev("backupText()"))
         a.click('#cl_in summary'); a.click('[data-cl=del]'); a.click('#askYes'); a.wait_for_function("cloud===null"); check('deleted online, progress stays here',not list(D.iterdir()) and ev("Object.keys(lib).length")==12)
         check('dialog fits',ev("document.querySelector('#dSave').scrollWidth<=document.querySelector('#dSave').clientWidth+1"))
+        # picture links: a device without any never empties the others
+        img=lambda n:{'url':'https://upload.wikimedia.org/%s.jpg'%n,'caption':'','credit':''}; pics=lambda p,i='tibia':sorted(x['url'][-5] for x in p.evaluate("i=>JSON.parse(ownMap()['x|Human Skeletal System|n:'+i]||'{}').images||[]",i))
+        st=lambda p:(p.evaluate("window.__p=cloudSync();0"),p.evaluate("__p"))[1]
+        p1=dev(); p1.evaluate("t=>switchTo(t)",SK); p1.evaluate("l=>{l.forEach(([i,m])=>{N[i].images=[m]});persist();showMore();openSave()}",[['tibia',img('A')],['femur',img('B')],['patella',img('C')],['ulna',img('D')]]); p1.wait_for_selector('#cl_box:not([hidden])'); p1.click('[data-cl=new]'); p1.wait_for_function("cloud&&cloud.at>0&&!clBusy"); cd=p1.evaluate("cloud.code")
+        p2=dev(); p2.evaluate("t=>switchTo(t)",SK); p2.evaluate("m=>{N.tibia.images=[m];persist();showMore();openSave()}",img('E')); p2.wait_for_selector('#cl_box:not([hidden])'); p2.click('[data-cl=code]'); p2.fill('#cl_code',cd); p2.click('[data-cl=join]'); p2.wait_for_function("cloud&&cloud.at>0&&!clBusy"); st(p1)
+        check('new device: links of the server arrive, none is lost',all(pics(x,i)==[l] for x in (p1,p2) for i,l in (('femur','B'),('patella','C'),('ulna','D'))))
+        check('both have a picture at the same place: both stay',pics(p1)==pics(p2)==['A','E'],(pics(p1),pics(p2)))
+        p2.evaluate("async t=>{delete lib[t];await kvDel('g:'+t);const e=catItems.find(e=>e.title===t),d=parseDataset(await fetchDataset(e));d.meta.title=t;await addDataset(d,e.sha1);load(clone(lib[t].data),true);showToday()}",SK); check('dataset fetched again: empty at first',pics(p2)==[])
+        ok=[st(p2),st(p1)]; check('and the links come back instead of vanishing everywhere',ok==[True,True] and all(pics(x,i) for x in (p1,p2) for i in ('tibia','femur','patella','ulna')),[pics(p1),pics(p2)])
+        p1.evaluate("()=>{N.ulna.images=[];persist()}"); st(p1); st(p2); check('a picture removed on purpose is removed on both',pics(p2,'ulna')==[] and pics(p2,'femur')==['B'])
+        # small file, and back on an empty app
+        t=p1.evaluate("backupText()"); check('the file holds only own things',len(t)<60000,len(t)); f3=Path(tmp)/'sicherung.txt'; f3.write_text(t)
+        p3=dev(all_=False); p3.evaluate("showMore();openSave()")
+        with p3.expect_file_chooser() as fc: p3.click('#dSave [data-m=restore]')
+        fc.value.set_files(str(f3)); p3.wait_for_function("document.querySelector('#toast').textContent.includes('Backup restored')",timeout=60000); check('file on an empty app: datasets, links and progress are back',p3.evaluate("Object.keys(lib).length")==12 and pics(p3)==['A','E'] and pics(p3,'femur')==['B'])
+        p3.evaluate("t=>importTexts([{name:'x',text:t}])",json.dumps({**json.loads(t),'own':{}})); check('a file without links empties nothing',pics(p3,'femur')==['B'])
+        # sending: a kind of file that Chrome on Android accepts; if it is refused, the file is saved instead
+        p1.evaluate("()=>{window.__f=[];navigator.share=async o=>{__f.push([o.files[0].name,o.files[0].type]);if(window.__no)throw new DOMException('x','NotAllowedError')};markExport()}"); p1.evaluate("shareBackup()"); n=p1.evaluate("__f[0]"); check('sent as text file',n[0].endswith('.txt') and n[1]=='text/plain',n)
+        with p1.expect_download() as dl: p1.evaluate("()=>{__no=1;shareBackup()}")
+        check('refused: saved in Downloads instead',dl.value.suggested_filename.endswith('.json'))
         # server not there: no trace of it
         z=dev(all_=False); z.evaluate("CLOUD_URL='http://127.0.0.1:9/x';showEmpty()"); z.wait_for_timeout(400); z.evaluate("openSave()"); z.wait_for_timeout(400); check('without the server only the file is offered',not z.is_visible('#cl_box') and not z.is_visible('#welCloud') and z.is_visible('#dSave [data-m=backup]'))
         check('no page errors',not je,je); b.close()

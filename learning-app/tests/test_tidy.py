@@ -15,8 +15,8 @@ with sync_playwright() as pw:
     ev("load(clone(lib['Human Skeletal System'].data),true)"); ev("showToday()")
     # menu
     vis="[...document.querySelectorAll('#more [data-m]')].filter(x=>x.checkVisibility({contentVisibilityAuto:true})&&!x.closest('details:not([open])')&&x.offsetParent).map(x=>x.dataset.m)"
-    pg.click('[data-tab=m]'); one=ev(vis); check('More: the usual things first, rare ones folded',len(one)<=11 and 'lib' in one and 'chk' not in one,one)
-    pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); two=ev(vis); check('the folded part has the rare things',set(two)-set(one)>={'addN','addE','prompt','chk','exp','copy','link','img','imgst','imgclear','fresh'},two)
+    pg.click('[data-tab=m]'); one=ev(vis); check('More: the usual things first, rare ones folded',len(one)<=11 and {'cat','save'}<=set(one) and not {'lib','data','chk'}&set(one),one)
+    pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); two=ev(vis); check('the folded part has the rare things',set(two)-set(one)>={'lib','data','addN','addE','prompt','chk','exp','copy','link','img','imgst','imgclear','fresh'},two)
     # where am I: every page belongs to one of four places and has a way up
     ev("ACT.helpok();showToday()"); check('the explanation goes away for good',pg.locator('#helpBox').count()==0)
     for js,tab,up in (("showToday()",'t',''),("showPractice()",'l',''),("showMore()",'m',''),("showLearn()",'l','‹ Learn'),("showCards()",'l','‹ Learn'),("showQuiz()",'l','‹ Learn'),("showStudy()",'l','‹ Learn'),("showProgress()",'l','‹ Learn'),("showCases()",'l','‹ Learn'),("showRoots()",'l','‹ Learn'),("showConf()",'l','‹ Learn'),("showHear()",'l','‹ Learn'),("showPractice('speed')",'l','‹ Learn'),("selectNode('humerus')",'o','‹ Browse'),("showMap('humerus')",'o','‹ Humerus'),("showRoute('humerus')",'o','‹ Humerus'),("showSummary('humerus')",'o','‹ Humerus'),("showCmp('humerus')",'o','‹ Humerus'),("showEdge(data.edges[0].id)",'o','‹ ')):
@@ -25,7 +25,7 @@ with sync_playwright() as pw:
     ev("showMore()"); ev("saveEntry(curTitle,lib[curTitle])"); check('an update in the background does not leave the page More',ev("curView.k")=='a' and pg.is_visible('#more'))
     ev("showCards()"); pg.click('#crumbs .lk'); check('the line on top leads to the start page of Learn',ev("curView.k")=='g'); ev("selectNode('humerus')"); pg.click('#crumbs .root'); check('or to the outline, structure still marked',ev("curView.k")=='o' and pg.is_visible('.tr.sel'))
     every=set(ev("Object.keys(MENU)")); ev("showPractice()"); ways=set(ev("[...document.querySelectorAll('#detail .ways [data-m]')].map(x=>x.dataset.m)"))
-    hid=set(ev("[...document.querySelectorAll('#more [data-m]')].map(x=>x.dataset.m)")); check('nothing got lost: every action is on the page More or Learn',every-{'more','practice','backup'}==hid|ways,every^(hid|ways))
+    hid=set(ev("[...document.querySelectorAll('#more [data-m]')].map(x=>x.dataset.m)")); check('nothing got lost: every action is on the page More or Learn',every-{'more','practice','backup','share','restore'}==hid|ways,every^(hid|ways))
     # one line instead of five fields
     for fn,sel in (("showLearn()",'#lscope'),("showCards()",'#cscope'),("quizScope='all';showQuiz()",'#qscope'),("showPractice()",'#pscope')):
         ev(fn); pg.wait_for_timeout(150); check(fn+': choices are folded, one line tells them',not pg.is_visible(sel) and not pg.is_visible('#sb_ds') and 'Skeletal' in pg.inner_text('#sbTx'),pg.inner_text('#sbTx'))

@@ -85,7 +85,7 @@ with sync_playwright() as pw:
     check('confirm deletes node and its edge',pg.evaluate("!data.nodes.some(n=>n.id==='lgn') && !data.edges.some(e=>e.id==='e1')"))
     # importing a dataset with an existing title asks what to do (details: test_library.py)
     ds=pg.evaluate("JSON.stringify(data)"); nn=pg.evaluate("data.nodes.length")
-    pg.click('[data-tab=m]'); pg.click('#more [data-m=data]'); pg.fill('#paste',ds); pg.click('#bLoad')
+    pg.click('[data-tab=m]'); pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); pg.click('#more [data-m=data]'); pg.fill('#paste',ds); pg.click('#bLoad')
     check('same title asks',pg.is_visible('#dDup'))
     pg.click('[data-dup=skip]')
     check('skipping leaves the dialog and the graph as they were',pg.is_visible('#dData') and pg.evaluate("data.nodes.length")==nn)
