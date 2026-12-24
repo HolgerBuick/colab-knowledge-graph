@@ -999,7 +999,7 @@ function questions(id,forceExtra){
   const add=(q,correct,w,img,t)=>{if(w)qs.push({q,correct,w,img:!!img,t})};   /* t: img | name | desc | rel | tf | gap, used by the learning methods */
   if((n.images||[]).length){const u=n.images[0].url,pool=others.filter(x=>!nAnc.has(x.id)&&!(x.images||[]).some(i=>i.url===u));
     add(figHtml(n.images[0])+'Which structure is shown in this image?',n.name,wrong(pool.filter(x=>!nKin(x)),n.name,undefined,n)||wrong(pool,n.name,undefined,n),true,'img')}
-  if(n.sounds)add('What do you hear?'+sndBtn(n.sounds[0],'x'),n.name,wrong(others.filter(x=>x.sounds&&!nAnc.has(x.id)&&!nKin(x)),n.name,undefined,n),false,'snd');
+  if(n.sounds)add('What do you hear?'+sndBtn(n.sounds[0],'x'),n.name,wrong(others.filter(x=>x.sounds&&!nAnc.has(x.id)&&!nKin(x)&&!hasSnd(n,x)&&!hasSnd(x,n)),n.name,undefined,n),false,'snd');
   if(n.function)add(`Which structure matches this function?<blockquote>${esc(maskPhrase(n))}</blockquote>`,n.name,wrong(others.filter(x=>x.function&&!same(x.function,n.function)),n.name,undefined,n),false,'name');
   if(n.etymology)add(`Which term has this origin?<blockquote>${esc(n.etymology)}</blockquote>`,n.name,wrong(others.filter(x=>x.etymology&&!same(x.etymology,n.etymology)),n.name,undefined,n),false,'name');
   if(n.parent&&N[n.parent]){const p=N[n.parent];add(`Which larger structure does <b>${esc(n.name)}</b> belong to?`,p.name,wrong(others.filter(x=>!nAnc.has(x.id)&&!ancNames.has(x.name)),p.name,undefined,p),false,'rel')}
@@ -3527,6 +3527,8 @@ function showPractice(g,n){
 const SND_RX=/^(?:https:\/\/\S+|sounds\/[\w.-]+\.(?:mp3|m4a|wav|ogg))$/i;
 function normSnds(a){return (Array.isArray(a)?a:[]).filter(x=>x&&isStr(x.url)&&SND_RX.test(x.url)).map(x=>({url:x.url,caption:txtOr(x.caption,''),credit:txtOr(x.credit,'')}))}
 /* blind: '' = no caption, 'x' = nothing that gives the answer away */
+/* a plays the main sound of b too (same or offered for comparison): too similar to tell apart in a question */
+const hasSnd=(a,b)=>a.sounds.some(x=>x.url===b.sounds[0].url);
 const sndBtn=(x,blind)=>`<div class="snd"><button data-snd="${esc(x.url)}" aria-pressed="false"><i aria-hidden="true">▶</i> ${blind==null&&x.caption?esc(x.caption):'Play the sound'}</button>${blind==null&&x.credit?`<small>${esc(x.credit)}</small>`:''}</div>`;
 const sndHtml=n=>n.sounds?`<div class="sec" id="nsnd"><b>How it sounds</b>${n.sounds.map(x=>sndBtn(x)).join('')}</div>`:'';
 const sndAbs=u=>/^https:/i.test(u)?u:new URL((webVersion()?'datasets/':GH_BASE)+u,location.href).href,sndBlob=new Map();
