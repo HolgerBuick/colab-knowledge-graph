@@ -124,10 +124,10 @@ with sync_playwright() as pw:
     pt=pg.inner_text('#detail').lower(); check('progress shows learning/young/mature and lapses','young' in pt and 'mature' in pt and 'lapse' in pt,pt[:200])
     # ---- settings dialog
     pg.evaluate("openSrs()")
-    pg.click('.adv>summary'); pg.fill('#s_new','7'); pg.fill('#s_steps','2 20'); pg.fill('#s_grad','2'); pg.click('#bSrs')
+    pg.click('dialog[open] .adv>summary'); pg.fill('#s_new','7'); pg.fill('#s_steps','2 20'); pg.fill('#s_grad','2'); pg.click('#bSrs')
     pg.wait_for_timeout(300)
     s=kv(pg,'srs'); check('settings saved',s and s['newPerDay']==7 and s['steps']==[2,20] and s['grad']==2,s)
-    pg.evaluate("openSrs()"); pg.click('.adv>summary'); pg.fill('#s_steps','abc'); pg.click('#bSrs')
+    pg.evaluate("openSrs()"); pg.click('dialog[open] .adv>summary'); pg.fill('#s_steps','abc'); pg.click('#bSrs')
     check('invalid steps are rejected with a message','minutes' in pg.inner_text('#s_err'))
     pg.evaluate("document.querySelector('#dSrs').close()")
     kv(pg,'last'); pg.wait_for_timeout(500); pg.reload(); ready(pg)

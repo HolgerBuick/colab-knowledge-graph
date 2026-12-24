@@ -16,6 +16,9 @@ PNG=bytes.fromhex('89504e470d0a1a0a0000000d49484452000000010000000108060000001f1
 calls=[]
 def commons(r):
     calls.append('commons'); r.fulfill(status=200,headers=CORS,body=json.dumps({'query':{'pages':{'1':{'index':1,'title':'File:Brain top.jpg','imageinfo':[{'thumburl':'https://upload.wikimedia.org/t1.png','url':'https://upload.wikimedia.org/o1.jpg','mime':'image/jpeg','extmetadata':{'Artist':{'value':'<b>Ann</b>'},'LicenseShortName':{'value':'CC BY-SA 4.0'}}}]}}}}))
+def wp(r):
+    calls.append('wikipedia:'+r.request.url[8:10]); im=lambda rep,t:{'title':t,'imagerepository':rep,'imageinfo':[{'thumburl':'https://upload.wikimedia.org/t2.png','url':'https://upload.wikimedia.org/o2.jpg','mime':'image/jpeg','extmetadata':{}}]}
+    r.fulfill(status=200,headers=CORS,body=json.dumps({'query':{'pages':{'1':im('shared','File:Lobes.jpg'),'2':im('shared','File:Commons-logo.jpg'),'3':im('local','File:Unfree.jpg')}}}))
 def wd(r):
     u=r.request.url
     if 'wbsearchentities' in u: calls.append('wdsearch'); r.fulfill(status=200,headers=CORS,body=json.dumps({'search':[{'id':'Q1'}]}))
@@ -27,6 +30,7 @@ with sync_playwright() as pw:
     pg=b.new_context(viewport={'width':390,'height':800},is_mobile=True).new_page(); je=[]
     pg.on('pageerror',lambda e:je.append(str(e)))
     pg.route('https://commons.wikimedia.org/w/api.php**',commons)
+    pg.route('https://*.wikipedia.org/w/api.php**',wp)
     pg.route('https://www.wikidata.org/w/api.php**',wd)
     pg.route('https://api.wellcomecollection.org/catalogue/v2/images**',ov)
     for pat in ['https://upload.wikimedia.org/**','https://commons.wikimedia.org/wiki/**','https://iiif.wellcomecollection.org/**']:
@@ -35,12 +39,14 @@ with sync_playwright() as pw:
     pg.click('[data-wel]'); pg.set_input_files('#file',[str(BRAIN)]); pg.wait_for_function("document.querySelector('#title').textContent.length>0")
     pg.wait_for_timeout(800); pg.evaluate("selectNode('a')"); pg.wait_for_selector('[data-act=sug]'); pg.click('[data-act=sug]'); pg.wait_for_selector('#sgrid .sgb')
     its=pg.evaluate("sugItems")
-    check('all three sources queried',set(calls)>={'commons','wdsearch','wdget','wellcome'},calls)
+    check('all sources queried',set(calls)>={'commons','wdsearch','wdget','wellcome','wikipedia:en'} and calls.count('commons')==2,calls)
     check('Wikidata result first (P18 only, no .tif)',its[0]['src']=='wikidata' and 'Human_brain.jpg' in its[0]['url'] and sum(1 for x in its if x['src']=='wikidata')==1,[x['src'] for x in its])
-    check('Commons result has author and licence',any(x['src']=='commons' and 'Ann' in x['credit'] and 'CC BY-SA' in x['credit'] for x in its))
+    check('Commons result has author and licence',any(x['src'] in('commons','drawings') and 'Ann' in x['credit'] and 'CC BY-SA' in x['credit'] for x in its))
     ovr=[x for x in its if x['src']=='wellcome']
     check('Wellcome: one hit (in-copyright dropped), licence and link in the credit, no | characters',len(ovr)==1 and 'Public Domain' in ovr[0]['credit'] and 'wellcomecollection.org/works/abc' in ovr[0]['credit'] and '|' not in ovr[0]['credit']+ovr[0]['caption'],ovr)
     check('Wellcome: thumb and big are real image URLs built from the info.json base',ovr[0]['thumb']=='https://iiif.wellcomecollection.org/image/V1/full/!320,320/0/default.jpg' and ovr[0]['url'].endswith('/image/V1/full/!800,800/0/default.jpg'),ovr)
+    check('Wikipedia: pictures of the article, no logos, nothing unfree',[x['caption'] for x in its if x['src']=='wikipedia']==['Lobes'],its)
+    check('the search field stays folded and has no focus (no keyboard)',not pg.is_visible('#sq') and pg.evaluate("document.activeElement.tagName")=='H3',pg.evaluate("document.activeElement.outerHTML.slice(0,80)"))
     check('source name shown under each picture',pg.locator('#sgrid .sgb em').count()==len(its))
     # attach an Wellcome picture
     idx=[i for i,x in enumerate(its) if x['src']=='wellcome'][0]
@@ -49,7 +55,7 @@ with sync_playwright() as pw:
     check('picture is attached with credit',len(im)==1 and '!800,800' in im[0]['url'] and 'Wellcome' in im[0]['credit'],im)
     # single source and failing source
     calls.clear()
-    pg.evaluate('openSug()'); pg.wait_for_selector('#sgrid .sgb'); pg.wait_for_timeout(500); calls.clear(); pg.select_option('#sSrc','wellcome'); pg.wait_for_timeout(500)
+    pg.evaluate('openSug()'); pg.wait_for_selector('#sgrid .sgb'); pg.wait_for_timeout(500); calls.clear(); pg.click('#sMore summary'); pg.select_option('#sSrc','wellcome'); pg.wait_for_timeout(500)
     check('single source: only Wellcome is asked',calls==['wellcome'],calls)
     pg.unroute('https://api.wellcomecollection.org/catalogue/v2/images**'); pg.route('https://api.wellcomecollection.org/catalogue/v2/images**',lambda r:r.abort())
     pg.select_option('#sSrc','all'); pg.wait_for_timeout(800)
@@ -62,6 +68,11 @@ with sync_playwright() as pw:
     check('typing a new term searches by itself',len(calls)>n0,calls[n0:])
     n1=len(calls); pg.fill('#sq','liver'); pg.press('#sq','Enter'); pg.wait_for_timeout(300)
     check('Enter searches immediately',len(calls)>n1,calls[n1:])
+    # slow answers: frames from the first moment, the window keeps its size, late pictures come at the end
+    import threading
+    pg.evaluate("()=>{$('#dSug').close();window.__r={};for(const [k,ms,n] of [['wikidata',2600,1],['wikipedia',300,2],['drawings',100,0],['commons',400,3],['wellcome',100,0]])IMG_SRC[k].run=()=>new Promise(r=>setTimeout(()=>r(Array.from({length:n},(_,i)=>({thumb:'https://upload.wikimedia.org/x.png',url:'https://upload.wikimedia.org/'+k+i+'.png',caption:k+i,credit:''}))),ms))}"); pg.wait_for_timeout(500)
+    pg.evaluate("openSug()"); box=lambda:pg.evaluate("(()=>{const r=$('#dSug').getBoundingClientRect(),g=$('#sgrid').getBoundingClientRect();return [r.top,r.height,g.top].map(Math.round)})()"); pg.wait_for_timeout(60); b0=box(); w=pg.locator('.sgb.wait').count(); pg.wait_for_timeout(1700); n=pg.evaluate("sugItems.map(x=>x.caption)"); b1=box(); pg.wait_for_timeout(1300); m=pg.evaluate("sugItems.map(x=>x.caption)")
+    check('frames first, window does not jump',w==6 and b0==b1==box(),(w,b0,b1,box())); check('slow source is added at the end',n==['wikipedia0','wikipedia1','commons0','commons1','commons2'] and m==n+['wikidata0'],(n,m))
     check('no script errors',not je,je)
     b.close()
 print('FAILED:',errs if errs else 'none')

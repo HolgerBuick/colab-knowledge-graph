@@ -28,7 +28,7 @@ try:
             cx=b.new_context(viewport={'width':390,'height':800},service_workers='block',locale='en-GB'); p=cx.new_page(); p.on('pageerror',lambda e:je.append(str(e))); p.add_init_script('window.__c=%s'%json.dumps(C))
             # the app's own address of the server is replaced by the local one; nothing goes out
             p.route('https://insel.tsoo.de/**',lambda r:r.abort())
-            p.goto(U+page); p.wait_for_selector('html[data-ready]'); p.evaluate("CLOUD_URL=__c"); p.wait_for_function("catItems.length>0")
+            p.goto(U+page); p.wait_for_selector('html[data-ready]'); p.evaluate("CLOUD_URL=__c;CL_LIVE=false"); p.wait_for_function("catItems.length>0")
             if all_: p.evaluate("getAll()"); p.wait_for_function("Object.keys(lib).length===13&&!getting")
             return p
         SK='Human Skeletal System'
@@ -70,7 +70,7 @@ try:
         # reset
         ev("()=>{prog[curTitle]={study:P().study,reset:Date.now()};saveProg()}"); syA(); syG(); syA(); check('reset counts on both',ev("Object.keys(P().cards||{}).length")==0 and G("Object.keys(P().cards||{}).length")==0)
         # restart, offline, wake up
-        a.reload(); a.wait_for_selector('html[data-ready]'); check('code survives a restart',ev("cloud&&clShow(cloud.code)")==code); ev("CLOUD_URL='http://127.0.0.1:9/x'"); check('server away: app works on, no loss',syA() is False and ev("clErr")=='net' and ev("Object.keys(lib).length")==13); ev("openSave()"); check('and says so','tries again' in a.inner_text('#dSave')); ev("CLOUD_URL=__c"); a.click('[data-cl=now]'); a.wait_for_function("!clBusy&&!clErr"); check('works again','Saved online:' in a.inner_text('#dSave'))
+        a.reload(); a.wait_for_selector('html[data-ready]'); ev("CL_LIVE=false"); check('code survives a restart',ev("cloud&&clShow(cloud.code)")==code); ev("CLOUD_URL='http://127.0.0.1:9/x'"); check('server away: app works on, no loss',syA() is False and ev("clErr")=='net' and ev("Object.keys(lib).length")==13); ev("openSave()"); check('and says so','tries again' in a.inner_text('#dSave')); ev("CLOUD_URL=__c"); a.click('[data-cl=now]'); a.wait_for_function("!clBusy&&!clErr"); check('works again','Saved online:' in a.inner_text('#dSave'))
         # broken data
         good=f[0].read_bytes(); f[0].write_bytes(good[:-5]+b'xxxxx'); check('damaged copy: nothing taken, nothing overwritten',syA() is False and f[0].read_bytes()!=good); f[0].write_bytes(good)
         check('the code is not in the backup file',code.replace('-','') not in ev("backupText()"))

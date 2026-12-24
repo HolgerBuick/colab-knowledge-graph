@@ -125,10 +125,7 @@ A picture is kept under its web address, once. If you delete a dataset, its pict
 🧹 Remove unused images => 🧹 Unbenutzte Bilder entfernen
 Open original ↗ => Original öffnen ↗
 Image suggestions => Bildvorschläge
-Search term (edit to search again) => Suchwort (ändern, um neu zu suchen)
-Tap an image to attach it – the link, author and licence are saved with the entry. Please check the licence before you share a dataset. => Tippe auf ein Bild, um es anzufügen. Link, Urheber und Lizenz werden mitgespeichert. Prüfe die Lizenz, bevor du einen Datensatz weitergibst.
 Source => Quelle
-All sources (Wikidata, Commons, Wellcome) => Alle Quellen (Wikidata, Commons, Wellcome)
 Wikidata (best match, few results) => Wikidata (passt am besten, wenige Treffer)
 Wellcome Collection (historic anatomy drawings) => Wellcome Collection (historische Anatomiezeichnungen)
 Data check => Datenprüfung
@@ -1170,14 +1167,12 @@ Dataset exported. For everything including your progress use More → Save progr
 Saved in your Downloads: => In deinen Downloads gespeichert:
 Your progress is on this device and online. => Dein Fortschritt liegt auf diesem Gerät und online.
 Your progress is only on this device, in the memory of the app. If the device is lost or the browser data are deleted, it is gone. => Dein Fortschritt liegt nur auf diesem Gerät, im Speicher der App. Geht das Gerät verloren oder werden die Browserdaten gelöscht, ist er weg.
-Learn on phone and tablet with the same progress. The app then saves by itself. => Lerne auf Handy und Tablet mit demselben Stand. Die App speichert dann von selbst.
 ☁ Switch on => ☁ Einschalten
 I already have a code => Ich habe schon einen Code
 Where: on the server => Wo: auf dem Server
 , which belongs to the maker of this app. What: progress, notes, picture links, own entries. You need no name and no e-mail, only a code. Without the code nobody can read your data. => , der dem Anbieter dieser App gehört. Was: Fortschritt, Notizen, Bildlinks, eigene Einträge. Du brauchst weder Namen noch E-Mail, nur einen Code. Ohne den Code kann niemand deine Daten lesen.
 Write it down: without it nobody can get your data back. => Schreib ihn auf: Ohne ihn kann niemand deine Daten zurückholen.
 On the other device => Auf dem anderen Gerät
-Open the app there, tap More → Save progress → “I already have a code” and type it in. From then on both have the same state. => Öffne dort die App, tippe auf Mehr → Fortschritt sichern → „Ich habe schon einen Code“ und gib ihn ein. Ab dann haben beide denselben Stand.
 The datasets could not be loaded. Please go online and choose the file again. => Die Datensätze konnten nicht geladen werden. Bitte geh online und wähle die Datei noch einmal.
 Get topics => Themen holen
 Nerves, heart, muscles and more; also new versions => Nerven, Herz, Muskeln und mehr; auch neue Fassungen
@@ -1246,3 +1241,56 @@ Paste the answer => Antwort einfügen
 📂 The answer is a file => 📂 Die Antwort ist eine Datei
 ! German
 ! JSON
+
+Search term => Suchwort
+Search with other words => Mit anderen Worten suchen
+All sources => Alle Quellen
+Wikipedia (pictures of the article) => Wikipedia (Bilder aus dem Artikel)
+Teaching pictures (OpenStax, Blausen, Servier, Gray) => Lehrbilder (OpenStax, Blausen, Servier, Gray)
+Teaching pictures => Lehrbilder
+Wikimedia Commons (everything) => Wikimedia Commons (alles)
+Tap an image to attach it. The link, author and licence are saved with it. => Tippe auf ein Bild, um es anzufügen. Link, Urheber und Lizenz werden mitgespeichert.
+More are coming… => Weitere kommen noch…
+Learn on phone and tablet with the same progress. Every change is there on the other device within seconds, pictures too. => Lerne auf Handy und Tablet mit demselben Stand. Jede Änderung ist nach wenigen Sekunden auch auf dem anderen Gerät, auch Bilder.
+Pictures from others => Bilder von anderen
+＋ Take over for => ＋ Übernehmen für
+structures without a picture => Strukturen ohne Bild
+＋ Take over => ＋ Übernehmen
+Not suitable => Passt nicht
+Taken over. It now also appears on cards and in the quiz. => Übernommen. Es erscheint jetzt auch auf Karten und im Quiz.
+You will not see this picture again. => Dieses Bild siehst du nicht mehr.
+pictures taken over. => Bilder übernommen.
+✓ Shared: => ✓ Freigegeben:
+pictures => Bilder
+Sharing is on its way… => Die Freigabe wird übertragen…
+of your pictures could be shared. => deiner Bilder könnten freigegeben werden.
+pictures from others available. => Bilder von anderen verfügbar.
+Share pictures => Bilder teilen
+Give yours, take those of others => Eigene freigeben, andere übernehmen
+🤝 Share pictures => 🤝 Bilder teilen
+Whoever has found a good picture can help others with it. Both are voluntary and can be switched off at any time. => Wer ein gutes Bild gefunden hat, kann anderen damit helfen. Beides ist freiwillig und lässt sich jederzeit abschalten.
+Others may use my pictures => Andere dürfen meine Bilder nutzen
+Everybody who uses the app can then see: the link, its caption and source, and the structure. Not visible: who you are, your notes, your progress. Only pictures from Wikimedia and Wellcome are passed on, because they may be used freely. Switching off removes them for others; what somebody has already taken over stays there. => Alle, die die App nutzen, sehen dann: den Link, Beschriftung und Quelle und die Struktur dazu. Nicht sichtbar: wer du bist, deine Notizen, dein Lernstand. Weitergegeben werden nur Bilder von Wikimedia und Wellcome, weil man sie frei nutzen darf. Beim Abschalten verschwinden sie bei den anderen; was jemand schon übernommen hat, bleibt dort.
+For this, first switch on online saving. => Dafür zuerst das Online-Speichern einschalten.
+Show me pictures from others => Bilder von anderen zeigen
+They appear on the page of the structure. You decide which ones you take over. The pictures are not checked by anybody. => Sie erscheinen auf der Seite der Struktur. Du entscheidest, welche du übernimmst. Niemand prüft die Bilder vorher.
+! dialog[open]:not(#dSave):not(#dPics)
+! ?wait=25
+! lernapp-share:
+! Wikipedia
+! insource:/(OpenStax|Blausen|Servier|Gray.s Anatomy|BodyParts3D)/
+▦ Show QR code => ▦ QR-Code zeigen
+Or without a camera: open the app there, tap More → Save progress → “I already have a code” and type it in. From then on both have the same state. => Oder ohne Kamera: Öffne dort die App, tippe auf Mehr → Fortschritt sichern → „Ich habe schon einen Code“ und gib ihn ein. Ab dann haben beide denselben Stand.
+QR code with the link to the app => QR-Code mit dem Link zur App
+Somebody next to you can scan this with the camera. => Wer neben dir sitzt, kann das mit der Kamera scannen.
+QR code to connect a device => QR-Code zum Verbinden eines Geräts
+Scan this with the camera of your other device and open the link. Only for your own devices: whoever has this picture can read and change your data. => Scanne das mit der Kamera deines anderen Geräts und öffne den Link. Nur für deine eigenen Geräte: Wer dieses Bild hat, kann deine Daten lesen und ändern.
+This device is already connected. => Dieses Gerät ist schon verbunden.
+Connect this device? Progress, notes and pictures of both devices are put together and then stay the same everywhere. => Dieses Gerät verbinden? Fortschritt, Notizen und Bilder beider Geräte werden zusammengeführt und bleiben dann überall gleich.
+The connection with your previous code ends here. => Die Verbindung mit deinem bisherigen Code endet hier.
+Only agree if you have just scanned the code from your own device. => Stimme nur zu, wenn du den Code gerade von deinem eigenen Gerät gescannt hast.
+Connect => Verbinden
+! #code=
+! #cl_in .adv[open]
+! #cl_in .adv
+! #dSrs .adv
