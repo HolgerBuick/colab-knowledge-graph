@@ -3,6 +3,7 @@
 Aufruf: python3 learning-app/datasets/build_cases.py
 Format:  # id | Titel | Schwierigkeit 1-3     > Geschichte     ? Frage     + richtig | Erklaerung     - falsch | warum nicht
          @ sys:Name; sys:Name (Strukturen zur Frage)     ~ sys:Name | Schritt (Ablauf in der richtigen Reihenfolge, 4-6 Schritte)
+Dazu cases/clues.txt: Untersuchungen, Verdacht und Diagnose (Format im Kopf der Datei).
 Namen werden ueber Name oder Zweitnamen im Datensatz gefunden; unbekannte Namen brechen den Bau ab.
 Deutsch: cases/de.txt (gleiche Reihenfolge, ohne @ und Schwierigkeit) -> datasets/de/cases.json; Strukturen und Zahl der Zeilen kommen aus dem Englischen."""
 import json, re, sys, difflib
@@ -23,7 +24,28 @@ def index():
         names[d['meta']['title']]={n['id']:re.sub(r' *\(.*?\)','',n['name']) for n in d['nodes']}
         out[k]=(d['meta']['title'],m)
     return out
-def german(cases):
+def clues(cases,errs):
+    """cases/clues.txt: Untersuchen (ex), falsche Verdachte (sus) und Diagnose (dx) in beiden Sprachen; Ergebnis {id: {'en':…, 'de':…}}"""
+    out={}; c=None; ids={c['id'] for c in cases}
+    for no,l in enumerate((HERE/'cases/clues.txt').read_text(encoding='utf-8').splitlines(),1):
+        if not l.strip() or l[0]=='%': continue
+        t,p=l[0],[x.strip() for x in l[2:].split(' | ')]; w=f'clues.txt:{no}'
+        if t=='#':
+            if p[0] not in ids or p[0] in out: errs.append(w+': unknown or double case '+p[0])
+            c=out[p[0]]={k:{'dx':['',''],'ex':[],'sus':[]} for k in ('en','de')}; continue
+        if len(p)!=(4 if t=='!' else 2) or not all(p): errs.append(w+': wrong number of parts'); continue
+        for k,i in (('en',0),('de',1)):
+            if t=='=': c[k]['dx'][0]=p[i]
+            elif t==':': c[k]['dx'][1]=p[i]
+            elif t=='!': c[k]['ex'].append(p[2*i:2*i+2])
+            elif t=='x': c[k]['sus'].append(p[i])
+            else: errs.append(w+': unknown line')
+    for i in ids:
+        for k in ('en','de'):
+            x=out.get(i,{}).get(k)
+            if not x or not all(x['dx']) or len(x['ex'])!=3 or len(set(x['sus'])|{x['dx'][0]})!=4: errs.append(f'clues.txt: {i} incomplete')
+    return out
+def german(cases,CL):
     """deutsche Fassung: Texte aus cases/de.txt, alles andere aus den englischen Faellen"""
     f=HERE/'cases/de.txt'; errs=[]; G=[]; c=None
     if not f.exists(): return
@@ -47,7 +69,7 @@ def german(cases):
     for e,g in zip(cases,G):
         if len(e['qs'])!=len(g['qs']) or len(e['chain'])!=len(g['chain']) or any(len(q['o'])!=4 or len({norm(o[0]) for o in q['o']})!=4 for q in g['qs']): errs.append(g['id']+': number of questions, options or steps differs'); continue
         R=lambda r:[r[0],r[1],nm[r[0]][r[1]]]
-        out.append({**e,'title':g['title'],'story':g['story'],'qs':[{'q':b['q'],'o':b['o'],'refs':[R(r) for r in a['refs']]} for a,b in zip(e['qs'],g['qs'])],'chain':[[R(a[0]),b] for a,b in zip(e['chain'],g['chain'])]})
+        out.append({**e,**CL[e['id']]['de'],'title':g['title'],'story':g['story'],'qs':[{'q':b['q'],'o':b['o'],'refs':[R(r) for r in a['refs']]} for a,b in zip(e['qs'],g['qs'])],'chain':[[R(a[0]),b] for a,b in zip(e['chain'],g['chain'])]})
     if errs: print('\n'.join('ERROR '+e for e in errs)); sys.exit(1)
     long=sum(len(q['o'][0][0])==max(len(o[0]) for o in q['o']) for c in out for q in c['qs']); tot=sum(len(c['qs']) for c in out)
     (HERE/'de/cases.json').write_text(json.dumps({'type':'wg-cases','version':1,'cases':out},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
@@ -87,8 +109,10 @@ def main():
             tot+=1; L=[len(o[0]) for o in q['o']]; longest+=L[0]==max(L)
         c['systems']=sorted({r[0] for q in c['qs'] for r in q['refs']}|{s[0][0] for s in c['chain'] if s[0]})
         if len(c['systems'])<2: errs.append(c['id']+': a case should connect at least two datasets')
+    CL=clues(cases,errs)
     if errs: print('\n'.join('ERROR '+e for e in errs)); sys.exit(1)
+    for c in cases: c.update(CL[c['id']]['en'])
     if longest>tot*.4: print(f'   hint: the right answer is the longest one in {longest} of {tot} questions')
     (HERE/'cases/cases.json').write_text(json.dumps({'type':'wg-cases','version':1,'cases':cases},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
-    print(f'ok: {len(cases)} cases, {tot} questions'); german(cases)
+    print(f'ok: {len(cases)} cases, {tot} questions'); german(cases,CL)
 if __name__=='__main__': main()

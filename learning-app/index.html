@@ -170,7 +170,7 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px}.tabs i{font-style:normal;font-size:20px;line-height:1.15}
 #more{display:none;max-width:820px;padding:16px}#more h2{margin:0 0 6px;font-size:calc(20px*var(--fz,1))}.tfilter[hidden]{display:none!important}#crumbs .root{position:sticky;left:-16px;margin-left:-16px;padding:0 6px 0 16px;background:var(--card)}#app.more #more{display:block}#app.more #crumbs,#app.more #detail{display:none}
 .ways.two{grid-template-columns:repeat(auto-fill,minmax(calc(150px*var(--fz,1)),1fr))}.ways.two button{align-items:flex-start;gap:8px;padding:10px}.ways.two i{font-size:calc(19px*var(--fz,1))}
-#help p{margin:6px 0}
+#csys{margin:8px 0 0}.exr{padding:8px 0 2px}.exr small{display:block;color:var(--mut);font-size:calc(13px*var(--fz,1))}#help p{margin:6px 0}
 @media(min-width:801px){.top{order:-2}.tabs{order:-1;border-top:0;border-bottom:1px solid var(--bd)}.tabs button{flex:0 1 150px;flex-direction:row;gap:8px;font-size:14px;min-height:44px}}
 </style>
 </head>
@@ -2927,26 +2927,32 @@ function casesWith(n){
   const out=new Set();[{t:curTitle,n},...alsoIn(n)].forEach(x=>(caseIdx.get(x.t+'|'+x.n.id)||[]).forEach(c=>out.add(c)));return [...out];
 }
 const casesHtml=n=>{const l=casesWith(n);return l.length?`<details class="dsec" id="ncases"><summary>In cases (${l.length})</summary>${l.map(c=>`<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>🩺 ${esc(c.title)}</b><small>${esc(caseSys(c))}</small></button></div>`).join('')}</details>`:''};
-let cr=null;
+let cr=null,caseSysF='';
+document.addEventListener('change',e=>{if(e.target.id==='csys'){caseSysF=e.target.value;showCases()}});
 function showCases(){
   selE=null;ed=null;upLearn();
   const g=[['To repeat',caseDue],['New',c=>!caseProg[c.id]],['Done',c=>caseProg[c.id]&&!caseDue(c)]],full=caseList.filter(c=>caseProg[c.id]&&caseProg[c.id].r===caseProg[c.id].of).length;
-  $('#detail').innerHTML='<h2>🩺 Cases</h2><p class="hint">Short stories in which several systems work together. Find out what happened and put the events in order.</p>'+
-    (caseList.length?`<div class="bar"><i style="width:${Math.round(full/caseList.length*100)}%"></i></div><p class="hint">${full} of ${caseList.length} solved without a mistake</p>`+g.map(([t,f])=>{const l=caseList.filter(f).sort((a,b)=>(a.level|0)-(b.level|0));return l.length?`<div class="sec"><b>${t} (${l.length})</b>${l.map(c=>{const p=caseProg[c.id];return `<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>${esc(c.title)}</b><small>${['Easy','Medium','Hard'][Math.max(0,Math.min(2,(c.level|0)-1))]}${p?` · last ${p.r} of ${p.of}${p.r===p.of?' ✓':''}`:''} · ${esc(caseSys(c))}</small></button></div>`}).join('')}</div>`:''}).join('')+'<p class="hint">Made-up stories for learning, not medical advice.</p>'
+  const sys=[...new Set(caseList.flatMap(c=>c.systems))].sort((a,b)=>dsShort(a).localeCompare(dsShort(b)));if(!sys.includes(caseSysF))caseSysF='';const pick=caseSysF?caseList.filter(c=>c.systems.includes(caseSysF)):caseList;
+  $('#detail').innerHTML='<h2>🩺 Cases</h2><p class="hint">Short stories in which several systems work together. Examine, say what you suspect, find out what happened and put the events in order.</p>'+
+    (caseList.length?`<div class="bar"><i style="width:${Math.round(full/caseList.length*100)}%"></i></div><p class="hint">${full} of ${caseList.length} solved without a mistake</p><select id="csys" aria-label="System"><option value="">All systems</option>${sys.map(t=>`<option value="${esc(t)}"${t===caseSysF?' selected':''}>${esc(dsShort(t))}</option>`).join('')}</select>`+g.map(([t,f])=>{const l=pick.filter(f).sort((a,b)=>(a.level|0)-(b.level|0));return l.length?`<div class="sec"><b>${t} (${l.length})</b>${l.map(c=>{const p=caseProg[c.id];return `<div class="cr"><button class="cgo" data-case="${esc(c.id)}"><b>${esc(c.title)}${p&&c.dx?` <span class="hint">(${esc(c.dx[0])})</span>`:''}</b><small>${['Easy','Medium','Hard'][Math.max(0,Math.min(2,(c.level|0)-1))]}${p?` · last ${p.r} of ${p.of}${p.r===p.of?' ✓':''}`:''} · ${esc(caseSys(c))}</small></button></div>`}).join('')}</div>`:''}).join('')+'<p class="hint">Made-up stories for learning, not medical advice.</p>'
     :'<div class="row"><button class="p" data-act="caseget">⬇ Get the cases</button></div><div id="caseMsg" aria-live="polite"></div>');
   goTab('l');$('#pDetail').scrollTop=0;pushView({k:'c'});
 }
 function showCase(id,again){
   const c=caseOf(id);if(!c)return showCases();
   selE=null;ed=null;
-  if(again||!cr||cr.id!==id||cr.sha!==caseSha)cr={id,sha:caseSha,i:0,qs:c.qs.map(q=>({ord:shuffle(q.o.map((_,i)=>i)),pick:-1})),ord:shuffle(c.chain.map((_,i)=>i)),k:0,miss:0,bad:-1,over:false};
+  if(again||!cr||cr.id!==id||cr.sha!==caseSha)cr={id,sha:caseSha,i:0,qs:c.qs.map(q=>({ord:shuffle(q.o.map((_,i)=>i)),pick:-1})),ord:shuffle(c.chain.map((_,i)=>i)),k:0,miss:0,bad:-1,over:false,ex:[],sus:-1,so:shuffle([0,1,2,3])};
   if(cr.k===0&&cr.ord.every((x,i)=>x===i))cr.ord.reverse();
   drawCase();goTab('l');$('#pDetail').scrollTop=0;pushView({k:'c',id});
 }
 function drawCase(){
   const c=caseOf(cr.id),nq=c.qs.length;upTo('data-act="cases"','Cases');
   let h=`<h2>🩺 ${esc(c.title)}</h2><div class="hint" style="margin-bottom:8px">${esc(caseSys(c))}</div><div class="sec note" style="font-size:1.03em;line-height:1.5">${esc(c.story)}</div>`;
-  for(let k=0;k<=Math.min(cr.i,nq-1);k++){
+  /* first examine, then say what you suspect; whether that was right is told at the end. The suspicion does not count for the result */
+  const sx=c.dx?[c.dx[0],...c.sus]:[],wait=c.dx&&cr.sus<0;
+  if(c.dx)h+=`<div class="fc" id="cex" style="min-height:0"><b>🔎 Examine</b>${c.ex.map((x,i)=>cr.ex.includes(i)?`<div class="exr"><small>${esc(x[0])}</small>${esc(x[1])}</div>`:`<button class="qo" data-cex="${i}">${esc(x[0])}</button>`).join('')}`+
+    (wait?`<p style="margin:16px 0 0"><b>What do you suspect?</b></p>${cr.so.map(i=>`<button class="qo" data-csus="${i}">${esc(sx[i])}</button>`).join('')}`:`<p style="margin:14px 0 0"><span class="hint">Your suspicion:</span> <b>${esc(sx[cr.sus])}</b>${cr.over?(cr.sus?' ✗':' ✓'):''}</p>`)+'</div>';
+  for(let k=0;!wait&&k<=Math.min(cr.i,nq-1);k++){
     const q=c.qs[k],s=cr.qs[k],an=s.pick>=0;
     h+=`<div class="fc" id="cq${k}" style="min-height:0"><span class="hint">Question ${k+1} of ${nq}</span><p style="margin-top:4px"><b>${esc(q.q)}</b></p>${s.ord.map(o=>`<button class="qo${an?(o===0?' ok':o===s.pick?' no':''):''}" data-cpick="${o}"${an?' disabled':''}>${esc(q.o[o][0])}</button>`).join('')}`+
       (an?`<div class="fdb ${s.pick===0?'ok':'no'}">${s.pick===0?'<b>✓ Correct.</b> ':`<b>✗ Not quite.</b> ${esc(q.o[s.pick][1])}<br><b>${esc(q.o[0][0])}:</b> `}${esc(q.o[0][1])}</div><div class="chips">${q.refs.map(caseRef).join('')}</div>`:'')+
@@ -2958,6 +2964,7 @@ function drawCase(){
       cr.ord.filter(o=>o>=cr.k).map(o=>`<button class="pgb${cr.bad===o?' no':''}" data-cord="${o}">${esc(c.chain[o][1])}</button>`).join('')+(cr.bad>=0?'<p class="hint">Not yet, something else happens before that.</p>':'')+'</div>';
     if(cr.over){
       const p=caseProg[c.id],n=caseMissed(c).length,nx=nextCase(c.id);
+      if(c.dx)h+=`<div class="sec note" id="cdx"><b>Diagnosis</b><strong>${esc(c.dx[0])}</strong><br>${esc(c.dx[1])}<br><span class="hint">${cr.sus?'You suspected: '+esc(sx[cr.sus])+'.':'✓ Your suspicion was right.'}</span></div>`;
       h+=`<div class="fdb ${cr.r===cr.of?'ok':'no'}"><b>${cr.r===cr.of?'✓ Case solved without a mistake':cr.r+' of '+cr.of+' right'}</b><br><span class="hint">${cr.r===cr.of?'':(cr.miss>1?cr.miss+' wrong taps in the order. ':'')}Comes back in ${p.ivl} days.</span></div>`+
         `<div class="row">${n?`<button data-act="casestudy">★ Add ${n} structure${n>1?'s':''} to my study list</button>`:''}<button data-act="caseagain">↻ Again</button></div><div class="row">${nx?`<button class="p" data-case="${esc(nx.id)}">Next case: ${esc(nx.title)}</button>`:''}<button data-act="cases">All cases</button></div>`;
     }
@@ -2969,6 +2976,8 @@ function caseMissed(c){
   const m=new Map();c.qs.forEach((q,k)=>{if(cr.qs[k].pick>0)q.refs.forEach(r=>{if(lib[r[0]]&&lib[r[0]].data.nodes.some(n=>n.id===r[1]))m.set(r[0]+'|'+r[1],r)})});return [...m.values()];
 }
 const caseTo=k=>{const el=$('#cq'+k);if(el)el.scrollIntoView({block:'start',behavior:'smooth'})};
+function caseExam(i){if(cr&&!cr.ex.includes(i)){cr.ex.push(i);drawCase()}}
+function caseSus(i){if(cr&&cr.sus<0){cr.sus=i;drawCase();caseTo(0)}}
 function casePick(o){const s=cr&&cr.qs[cr.i];if(!s||s.pick>=0)return;s.pick=o;histBump(1);drawCase()}
 function caseNext(){if(!cr||!cr.qs[cr.i]||cr.qs[cr.i].pick<0)return;cr.i++;drawCase();caseTo(cr.i)}
 function caseOrder(o){
@@ -3521,6 +3530,8 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-hear]'))return hearAct(x.dataset.hear);
   if(x=t.closest('[data-pg0]')){const d=x.dataset;return showPractice(d.pg0,d.a?{a:d.a,b:d.b}:undefined)}
   if(x=t.closest('[data-case]')){const c=x.dataset.case;showCase(c,!!(cr&&cr.id===c&&cr.over));return}
+  if(x=t.closest('[data-cex]')){caseExam(+x.dataset.cex);return}
+  if(x=t.closest('[data-csus]')){caseSus(+x.dataset.csus);return}
   if(x=t.closest('[data-cpick]')){casePick(+x.dataset.cpick);return}
   if(x=t.closest('[data-cord]')){caseOrder(+x.dataset.cord);return}
   if(x=t.closest('[data-xmap]')){const id=x.dataset.xmap;if(switchTo(x.dataset.xt))showMap(id);return}
