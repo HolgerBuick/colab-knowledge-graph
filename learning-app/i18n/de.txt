@@ -85,8 +85,6 @@
 == 'True' ==> 'Richtig'
 == 'False' ==> 'Falsch'
 == >You picked ==> >Du hast gewählt:
-== "language": "English" ==> "language": "German"
-== knowledge graph in JSON format on the topic of ==> knowledge graph in JSON format, with ALL text values (names, etymology, function, captions) written in German, on the topic of
 == Install Knowledge &amp; Study App ==> Lern-App installieren
 == <title>Knowledge &amp; Study App</title> ==> <title>Lern-App</title>
 == 'Loading '+(i+1)+' of '+l.length+'…' ==> 'Lade '+(i+1)+' von '+l.length+'…'
@@ -174,9 +172,6 @@ Replace: the new file takes the place of your copy; your old copy (with your edi
 Keep both: the new file is added under a new name. => Beide behalten: Die neue Datei kommt unter einem neuen Namen dazu.
 Replace, keep a backup => Ersetzen, Sicherung behalten
 Keep both => Beide behalten
-AI prompt for a new dataset => KI-Auftrag für einen neuen Datensatz
-Topic / medical field => Thema / Fachgebiet
-Generated prompt (copy it into an AI such as ChatGPT or Claude) => Fertiger Auftrag (kopiere ihn in eine KI wie ChatGPT oder Claude)
 Pronounce => Aussprechen:
 IndexedDB unavailable => IndexedDB nicht verfügbar
 ⚠ Your changes could not be saved on this device ( => ⚠ Deine Änderungen konnten auf diesem Gerät nicht gespeichert werden (
@@ -520,11 +515,8 @@ Reset all flashcard and quiz progress for " => Lernstand von Karten und Quiz zur
 Reset => Zurücksetzen
 in dataset => im Datensatz
 No match => Kein Treffer
-Human physiology => Physiologie des Menschen
-! You are an expert in medical anatomy…
 ! ".…
 Copied ✓ => Kopiert ✓
-Copy => Kopieren
 Auto-saved to => Automatisch gespeichert in
 (tap to save now) => (tippen, um jetzt zu speichern)
 Tap to allow writing to => Tippen, um das Speichern zu erlauben in
@@ -1141,8 +1133,6 @@ Reload app files => App neu laden
 If something looks broken => Wenn etwas nicht stimmt
 Add your own entry => Eigenen Eintrag anlegen
 Link two structures => Zwei Strukturen verbinden
-AI prompt generator => KI-Auftrag für neue Themen
-Let an AI write a new dataset => Eine KI schreibt den Datensatz
 Finds mistakes in this dataset => Findet Fehler in diesem Datensatz
 Export this dataset => Datensatz speichern
 As a file => Als Datei
@@ -1190,3 +1180,57 @@ Contains your progress, notes, picture links and own entries. Keep it somewhere 
 ⬇ Save to Downloads => ⬇ In Downloads speichern
 📂 Bring back from a file => 📂 Aus Datei zurückholen
 Choose one or more JSON files (datasets, or a file from “Save progress”) => Wähle eine oder mehrere JSON-Dateien (Datensätze oder eine Datei aus „Fortschritt sichern“)
+! about 20
+! only what matters most
+! about 60
+! all important points
+! up to 150
+! as complete as possible
+! Turn
+! the document at the end of this message
+! the attached document
+! the topic "
+! into study material for a flashcard app.…
+! ","description":"one sentence"},…
+! nodes,
+! . Better fewer entries than an answer…
+! Use only what the document says,…
+! Only well-established textbook knowledge.…
+! 3. A node is anything worth asking about:…
+! The document is only the source for the content;…
+! AI
+Then open the AI, attach your document, paste the request and send both together. => Öffne dann die KI, hänge dein Dokument an, füge den Auftrag ein und schicke beides zusammen ab.
+Then open the AI, paste the request and send it. => Öffne dann die KI, füge den Auftrag ein und schicke ihn ab.
+Please type a topic first. => Bitte gib zuerst ein Thema ein.
+Copying was blocked. Please select the text below and copy it by hand. => Das Kopieren wurde gesperrt. Bitte markiere den Text unten und kopiere ihn von Hand.
+📋 Copy the request => 📋 Auftrag kopieren
+Paste the answer of the AI first. => Füge zuerst die Antwort der KI ein.
+This is not the finished answer. Copy the whole block that the AI has written. => Das ist nicht die fertige Antwort. Kopiere den ganzen Block, den die KI geschrieben hat.
+The answer is incomplete or damaged. Tell the AI: “Please send the complete JSON again, with fewer entries.” => Die Antwort ist unvollständig oder beschädigt. Schreib der KI: „Bitte schick das vollständige JSON noch einmal, mit weniger Einträgen.“
+Make your own topic => Eigenes Thema erstellen
+With an AI, also from your lecture notes => Mit einer KI, auch aus deiner Vorlesung
+✨ Make your own topic => ✨ Eigenes Thema erstellen
+An AI such as ChatGPT or Claude writes the cards, this app turns them into a topic to learn. => Eine KI wie ChatGPT oder Claude schreibt die Karten, diese App macht daraus ein Thema zum Lernen.
+1. What is it about? => 1. Worum geht es?
+💡 A topic => 💡 Ein Thema
+📄 My document => 📄 Mein Dokument
+Topic => Thema
+for example: the knee joint => zum Beispiel: das Kniegelenk
+For a lecture, a script or slides. You attach the file (PDF, photo, Word) later in the AI. If you only have text, paste it here: => Für eine Vorlesung, ein Skript oder Folien. Die Datei (PDF, Foto, Word) hängst du später in der KI an. Hast du nur Text, füge ihn hier ein:
+Text of the document => Text des Dokuments
+Paste text (only if you have no file) => Text einfügen (nur wenn du keine Datei hast)
+How much? => Wie viel?
+Short: about 20 entries => Kurz: etwa 20 Einträge
+Medium: about 60 entries => Mittel: etwa 60 Einträge
+Detailed: up to 150 entries => Ausführlich: bis zu 150 Einträge
+2. Give it to the AI => 2. Der KI geben
+Look at the request => Auftrag ansehen
+Request => Auftrag
+3. Bring the answer back => 3. Antwort zurückholen
+Copy the whole answer of the AI and paste it here. => Kopiere die ganze Antwort der KI und füge sie hier ein.
+Answer of the AI => Antwort der KI
+Paste the answer => Antwort einfügen
+✓ Create the topic => ✓ Thema erstellen
+📂 The answer is a file => 📂 Die Antwort ist eine Datei
+! German
+! JSON

@@ -35,6 +35,7 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-24: **Menüführung neu:** vier Orte (Heute, Lernen, Nachschlagen, Mehr) statt Menüfenster und Extra-Symbolen; Startseite „Lernen“ mit allen Lernwegen, Fortschritt und Einstellungen; auf jeder Unterseite oben „‹“ eine Stufe zurück; einmalige Kurzerklärung auf „Heute“; ruhigere Farben. Prüfung in `test_tidy.py` (Ort und Rückweg jeder Seite).
 - 2026-12-24: **Fälle ausgebaut:** 32 Fälle (neu: Blinddarm-, Lungen- und Mittelohrentzündung, Unterzucker, Gicht, Eileiterschwangerschaft); vor den Fragen untersuchen und Verdacht äußern, am Ende Diagnose; Auswahl nach Körpersystem. Aus Fachwissen, nicht fachlich gegengelesen.
 - 2026-12-24: **Rückmeldungen von Holger umgesetzt:** Fenster „Fortschritt sichern“ sagt, wo der Lernstand liegt, und erklärt das zweite Gerät; Sicherungsdatei enthält nur Eigenes (vorher ganze Datensätze, mehrere MB); Verschicken als `.txt` (Android-Chrome nimmt keine `.json`; auf echtem Handy ungeprüft); Bildlinks gehen beim Abgleich nicht verloren; Karte mit „✕ Karte schließen“, Antippen auf der Strukturseite hält die Stelle; „Mehr“: eigene Datensätze eingeklappt.
+- 2026-12-24: **Eigenes Thema mit KI neu** (⚙ Mehr → ✨): drei Schritte in einem Fenster (Thema oder eigenes Dokument, Auftrag kopieren, Antwort einfügen), leere Felder, drei Größen, verständliche Fehlermeldungen. Test `test_own_topic.py`. Mit einer echten KI ungeprüft.
 
 ## Offen / nächste Schritte
 
