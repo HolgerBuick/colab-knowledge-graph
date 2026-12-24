@@ -64,6 +64,7 @@ button.tag{border:0;cursor:pointer;font:inherit;font-size:calc(12px*var(--fz,1))
 .lk{color:var(--ac);cursor:pointer;font-weight:500;display:inline-block;padding:2px 0}.lk:hover{text-decoration:underline}
 #detail ul{margin:0;padding-left:20px}#detail li{margin:3px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips .lk{padding:6px 12px;border:1px solid var(--bd);border-radius:99px;background:var(--card)}
+.pgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:8px 4px}.pgr button{display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;min-width:0}.pgr button.sel{border-color:var(--ac)}.pgi.bad img{display:none}.pgi.bad .ib{display:block}.pgi{position:relative;display:block;width:100%;height:130px;background:#fff}.pgi img{pointer-events:none;width:100%;height:100%;object-fit:contain;display:block}.pgn{padding:8px 10px;font-size:calc(14px*var(--fz,1));line-height:1.3;overflow-wrap:anywhere}
 .tfilter{padding:10px 12px;border-bottom:1px solid var(--bd);background:var(--card)}#tfs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#tfs button{border-radius:99px;min-height:40px;padding:4px 14px;font-size:calc(14px*var(--fz,1))}#tfs button small{color:var(--mut);margin-left:2px}#tfs button[aria-pressed=true]{background:var(--pb);border-color:var(--pbb);color:var(--pt);font-weight:600}#tfs button[aria-pressed=true] small{color:inherit}
 #tcount{padding:2px 14px;font-size:calc(12px*var(--fz,1))}#tcount:empty{display:none}
 .goal{margin:6px 0 10px}.goal .bar{margin-bottom:4px}
@@ -608,10 +609,10 @@ const descMemo=new Map();
 const descN=id=>{let v=descMemo.get(id);if(v===undefined){v=0;(kids[id]||[]).forEach(k=>{v+=1+descN(k)});descMemo.set(id,v)}return v};
 let rowSet=new Set(),treeVis=null,treeQ='';const treeF=new Set();
 /* filter buttons above the outline: [key, label, test, the opposite one]; several together narrow it down */
-const FILTERS=[['img','🖼 Mit Bild',n=>picsOf(n).length>0,'noimg'],['snd','🔊 Mit Ton',n=>!!n.sounds],['note','✎ Mit Notiz',n=>!!n.note],['noimg','Ohne Bild',n=>!picsOf(n).length,'img'],['nofn','Ohne Beschreibung',n=>!n.function],['noety','Ohne Wortherkunft',n=>!n.etymology]];
-/* only filters that find something are offered; one that is switched on stays, so that it can be switched off */
+const FILTERS=[['img','🖼 Bilder ansehen',n=>picsOf(n).length>0,'noimg'],['snd','🔊 Mit Ton',n=>!!n.sounds],['note','✎ Mit Notiz',n=>!!n.note],['noimg','Ohne Bild',n=>!picsOf(n).length,'img'],['nofn','Ohne Beschreibung',n=>!n.function],['noety','Ohne Wortherkunft',n=>!n.etymology]];
+/* only filters that find something are offered; one that is switched on stays, so that it can be switched off. Pictures are always offered: without any here, the button leads to the datasets that have some */
 function drawFilters(){
-  $('#tfs').innerHTML=FILTERS.map(([k,l,f])=>{const c=data.nodes.filter(f).length,on=treeF.has(k);return c||on?`<button data-tf="${k}" aria-pressed="${on}">${l} <small>${c}</small></button>`:''}).join('');
+  $('#tfs').innerHTML=FILTERS.map(([k,l,f])=>{const c=data.nodes.filter(f).length,on=treeF.has(k);return c||on||k==='img'?`<button data-tf="${k}" aria-pressed="${on}">${l} <small>${c}</small></button>`:''}).join('');
 }
    /* treeVis: when set, the outline shows only the study list and the path to it */
 function treeRow(id){
@@ -622,22 +623,30 @@ function treeRow(id){
   const star=!selMode&&st.has(id)?'<span class="star" title="Auf deiner Studienliste">★</span>':'';
   return `<div class="tn"><div class="tr${selId===id?' sel':''}" data-go="${esc(id)}" tabindex="0" role="treeitem"${k.length?` aria-expanded="${open}"`:''}><span class="ta"${k.length?` data-tog="${esc(id)}" role="button" aria-label="${open?'Zuklappen':'Aufklappen'}"`:''}>${k.length?(open?'▾':'▸'):'•'}</span>${mark}<span class="tl">${esc(n.name)}${star}${k.length?`<span class="cnt" title="Strukturen darin">${descN(id)}</span>`:''}</span>${inc}</div>${k.length?`<div class="tc${open?' open':''}">${k.map(x=>treeRow(x)).join('')}</div>`:''}</div>`;
 }
+/* pictures instead of names: one tile per structure in the order of the outline, a tap opens it; below, other datasets with pictures */
+function picWall(hit){
+  const own=new Set(hit.map(n=>n.id)),l=[],walk=i=>{if(own.has(i))l.push(N[i]);(kids[i]||[]).forEach(walk)};data.nodes.filter(n=>!n.parent||!N[n.parent]).forEach(n=>walk(n.id));
+  const more=Object.keys(lib).filter(t=>t!==curTitle).map(t=>[t,lib[t].data.nodes.filter(n=>n.images&&n.images.length||apOn&&apDoc&&Object.hasOwn(apDoc,t)&&Object.hasOwn(apDoc[t],'n:'+n.id)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+  return (l.length?'<div class="pgr">'+l.map(n=>{const p=picsOf(n);return `<button data-go="${esc(n.id)}" class="${selId===n.id?'sel':''}"><span class="pgi"><img data-u="${esc(p[0].url)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-img="1"><span class="ib">Bild konnte nicht geladen werden</span></span><span class="pgn">${esc(n.name)}${p.length>1?` <small>${p.length}</small>`:''}</span></button>`}).join('')+'</div>':'<p class="hint pad">'+(treeF.size>1||treeQ||treeOnly?'Mit diesem Filter wurde nichts gefunden.':'In diesem Datensatz gibt es noch keine Bilder.')+'</p>')+
+    (more.length?`<div class="pad"><p class="hint">Bilder in anderen Datensätzen:</p><div class="row">${more.map(([t,c])=>`<button data-open="${esc(t)}">${esc(dsN(t))} <small>${c}</small></button>`).join('')}</div></div>`:'');
+}
 function renderTree(){
   descMemo.clear();$('#pOutline').classList.toggle('empty',!curTitle);
   const t=$('#tree'),st=t.scrollTop;
   rowSet=curTitle?studySet():new Set();
-  treeVis=null;
+  treeVis=null;let wall='';
   if(treeOnly&&!rowSet.size)treeOnly=false;
   const qq=treeQ.trim().toLowerCase(),qb=both(qq),ff=FILTERS.filter(f=>treeF.has(f[0]));
   if(!$('.tfilter').hidden)drawFilters();
   if(curTitle&&(treeOnly||qq||ff.length)){
     const hit=data.nodes.filter(n=>(!treeOnly||rowSet.has(n.id))&&(!qq||n.name.toLowerCase().includes(qq)||qb.p&&[n.name,...synOf(n)].some(v=>nameScore(both(v),qb)>=0))&&ff.every(f=>f[2](n)));
     treeVis=new Set();hit.forEach(n=>{for(let i=n.id;i&&N[i]&&!treeVis.has(i);i=N[i].parent)treeVis.add(i)});
+    if(treeF.has('img')&&!selMode)wall=picWall(hit);
     $('#tcount').textContent=hit.length+' von '+data.nodes.length+' Strukturen angezeigt';
   }else $('#tcount').textContent='';
   $('#bStar').classList.toggle('on',!!treeOnly);$('#bFlt').classList.toggle('on',!!(qq||ff.length));
-  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Willkommen 👋</h2><p>Lerne Anatomie und Physiologie mit Karteikarten, Quiz und Übersichtskarten.</p><p class="hint" id="welInfo">'+welInfo()+'</p><div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600">⬇ Alle Datensätze holen</button><button data-wcat>🌐 Aus dem Katalog wählen</button><button data-wel>📂 Datei(en) importieren</button></div><p id="welCloud" hidden><span class="lk" data-m="save" tabindex="0" role="button">☁ Ich habe einen Code von einem anderen Gerät</span></p><div id="welMsg" aria-live="polite"></div></div>':data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||(treeVis?'<p class="hint pad">Mit diesem Filter wurde nichts gefunden.</p>':'<p class="hint pad">Noch keine Strukturen. Nutze Mehr → ＋ Struktur.</p>');
-  t.scrollTop=st;
+  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Willkommen 👋</h2><p>Lerne Anatomie und Physiologie mit Karteikarten, Quiz und Übersichtskarten.</p><p class="hint" id="welInfo">'+welInfo()+'</p><div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600">⬇ Alle Datensätze holen</button><button data-wcat>🌐 Aus dem Katalog wählen</button><button data-wel>📂 Datei(en) importieren</button></div><p id="welCloud" hidden><span class="lk" data-m="save" tabindex="0" role="button">☁ Ich habe einen Code von einem anderen Gerät</span></p><div id="welMsg" aria-live="polite"></div></div>':wall||data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||(treeVis?'<p class="hint pad">Mit diesem Filter wurde nichts gefunden.</p>':'<p class="hint pad">Noch keine Strukturen. Nutze Mehr → ＋ Struktur.</p>');
+  t.scrollTop=st;if(wall)hydrateImgs();
 }
 function clearDetail(){
   selId=selE=null;ed=null;
@@ -4310,7 +4319,7 @@ document.addEventListener('keydown',e=>{
   else if(/^[1-4]$/.test(k))hit(`[data-lopt="${k-1}"]:not(:disabled),[data-opt="${k-1}"]:not(:disabled)`)||hit(`[data-lrate="${k}"],[data-crate="${k}"]`);
 });
 /* broken-image fallback (error events don't bubble, so capture) */
-document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.closest('.fg'))i.closest('.fg').classList.add('bad')},true);
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.closest('.fg,.pgi'))i.closest('.fg,.pgi').classList.add('bad')},true);
 
 /* ---------- Global click handling ---------- */
 document.addEventListener('click',e=>{
