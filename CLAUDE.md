@@ -8,7 +8,7 @@ Stand: 2026-12-24.
 
 - **Holger**, kein Programmierer, schreibt Deutsch, arbeitet meist am Handy (Android; iPhone später). Antworte auf Deutsch, kurz und handytauglich, ohne Fachjargon.
 - Du übernimmst Architektur und Programmierung und **schlägst selbst sinnvolle nächste Schritte vor**. Er will echte Ergebnisse, keine Pläne ohne Umsetzung. Er kopiert nichts von Hand: fertige Dateien liefern.
-- **Git:** auf dem Sitzungs-Branch committen und pushen. **Nach `main` darfst du selbst, sobald eine Änderung getestet ist** (Holger hat das am 2026-12-09 dauerhaft erlaubt; nicht mehr jedes Mal fragen, nur Fast-Forward, nie Force-Push). GitHub Pages liest `main`; danach braucht es 1–2 Minuten, dann ⚙ Mehr → „Nach neuer Version sehen“. Das Repository ist öffentlich. Commit-Trailer so, wie die Sitzung sie vorgibt.
+- **Git:** direkt auf `main` committen und pushen, keine eigenen Zweige, kein Pull Request, auch wenn eine Sitzung einen Branch vorschlägt (Wunsch von Holger). Nur Getestetes pushen, vorher `git pull --rebase origin main`, nie Force-Push. GitHub Pages liest `main`; danach braucht es 1–2 Minuten, dann ⚙ Mehr → „Nach neuer Version sehen“. Das Repository ist öffentlich. Commit-Trailer so, wie die Sitzung sie vorgibt.
 - Prüfe vor jeder Fertigmeldung wirklich (Tests, Browser). Sage offen, was **nicht** geprüft werden konnte.
 - Die App gibt es **englisch und deutsch** (Oberfläche, Datensätze, Fallbeispiele). **Jede Textänderung immer in beiden Sprachen** (Abschnitt 5a). Gespräch und interne Doku sind deutsch.
 
