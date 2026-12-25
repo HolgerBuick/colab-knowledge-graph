@@ -55,6 +55,7 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-25: **Bilder zur Verdauung** (119, zusammen 536; `datasets/pictures/digestive.txt`). Auf dem Handy ungeprüft. Offen: Harn, Hormone, Immun, Fortpflanzung, Haut und Sinne, Zelle.
 - 2026-12-25: **Bilder zum Harnsystem** (76, zusammen 612; `datasets/pictures/urinary.txt`). Verworfen: distaler Tubulus (Vorlage hat einen Fehler), juxtaglomeruläre Zellen (unklar), Nierenbecken (nur Embryobild). Auf dem Handy ungeprüft. Offen: Hormone, Immun, Fortpflanzung, Haut und Sinne, Zelle.
 - 2026-12-25: Die Lern-App läuft jetzt auch im Baukasten neben dem 3D-Modell (`#id=<Datei>/<Struktur>`, `tests/test_embedded.py`). Zwei offene Fenster überschreiben sich nicht mehr den Lernstand.
+- 2026-12-25: **Bilder zu den Hormonen** (126, zusammen 738; `datasets/pictures/endocrine.txt`). Verworfen u. a. parakrines Signal, Schilddrüsenperoxidase (Bakterienenzym), Aldosteronsynthase (unleserlich), Plazentalaktogen (Lizenz), Eisprung-Foto (überbelichtet). Auf dem Handy ungeprüft. Offen: Immun, Fortpflanzung, Haut und Sinne, Zelle.
 
 ## Offen / nächste Schritte
 
