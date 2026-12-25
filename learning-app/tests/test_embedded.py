@@ -58,5 +58,13 @@ with sync_playwright() as pw:
     e2("selectNode('femur')"); ev("selectNode('femur');N.femur.note='Hallo';persist()"); p2.wait_for_function("N.femur.note==='Hallo'"); check('a note appears in the other window','Hallo' in p2.inner_text('#detail'))
     ev("setTimeout(()=>setLang('en'))&&0"); pg.wait_for_function("frames[0].location.pathname.endsWith('index.html')&&frames[0].document.documentElement?.dataset.ready"); f=next(f for f in pg.frames if f.parent_frame)
     f.wait_for_function("selId==='femur'&&curView.k==='n'",timeout=15000); check('change of language keeps the place',f.evaluate("[LANG,selId]")==['en','femur'],f.evaluate("location.hash"))
+    # ---- own content by address: the window to make the first one, later the newest own dataset
+    c3=b.new_context(viewport={'width':390,'height':600},locale='de-DE'); pg=c3.new_page(); pg.on('pageerror',lambda e:je.append(str(e))); pg.goto(URL+'host'); pg.evaluate("put('#own')"); f=frame(); ev=f.evaluate
+    check('own content, nothing there yet: the window to make it',ev("dlg.prompt.open&&!Object.keys(lib).length"))
+    ev("addDataset(parseDataset(JSON.stringify({meta:{title:'Mein Garten'},nodes:[{id:'beet',name:'Beet',parent:null},{id:'rose',name:'Rose',parent:'beet'}],edges:[]}))).then(()=>0)")
+    pg.evaluate("put('#id=skeletal-system/femur')"); f=frame(); ev=f.evaluate; check('meanwhile a dataset of the catalog',ev("curTitle")=='Human Skeletal System')
+    ev("location.replace('#own')"); f.wait_for_function("curTitle==='Mein Garten'"); check('own content is found again',ids()==[] and not ev("dlg.prompt.open"))
+    ev("location.replace('#id=skeletal-system/femur')"); f.wait_for_function("curTitle==='Human Skeletal System'"); pg.evaluate("put('#own')"); f=frame(); check('and opens at the start',f.evaluate("curTitle")=='Mein Garten')
+    p4=c3.new_page(); p4.goto(URL+'de.html#own'); p4.wait_for_selector('html[data-ready]'); check('also in an own window',p4.evaluate("[curTitle,location.hash]")==['Mein Garten',''])
     check('no errors',je==[],je); b.close()
 srv.shutdown(); print('FAILED:',errs or 'none'); sys.exit(bool(errs))

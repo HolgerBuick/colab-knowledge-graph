@@ -4487,8 +4487,10 @@ document.addEventListener('click',e=>{
 
 /* ---------- A structure by its address, and life inside another page ----------
    …#id=<file name of the dataset>/<structure> opens a structure and fetches its dataset if needed. A page that shows the app in a frame
-   changes the part after # to choose, and hears (JSON-RPC, as in the project "baukasten") what is opened or answered here. */
+   changes the part after # to choose, and hears (JSON-RPC, as in the project "baukasten") what is opened or answered here.
+   …#own opens the newest dataset the user made or imported, or the window to make the first one. */
 const slugOf=e=>e.file.replace(/^de\//,'').replace(/\.json$/,'');
+const ownTitles=()=>Object.keys(lib).filter(t=>!lib[t].src&&!isBackup(t)&&!catItems.some(e=>e.title===t)).sort((a,b)=>(lib[b].saved||0)-(lib[a].saved||0));
 let hostId='',hostNo=0;
 const hostSay=(method,params)=>{if(hosted)parent.postMessage({jsonrpc:'2.0',method,params},'*')};
 function hostTell(id){
@@ -4498,11 +4500,17 @@ function hostTell(id){
   hostSay('gewaehlt',{id:f});
 }
 const catReady=async()=>{if(!catItems.length)try{await loadIndex(true)}catch(e){await loadIndex()}};
+async function hostOwn(){
+  if(!hosted)history.replaceState(history.state,'',location.pathname+location.search);
+  await catReady().catch(()=>{});if(!curView||!clQuiet())return;
+  const t=ownTitles()[0];if(t)switchTo(t);else if(!dlg.prompt.open){genPrompt();dlg.prompt.showModal()}
+}
 async function hostOpen(){
+  if(location.hash==='#own')return hostOwn();
   const m=/^#id=([\w-]+)\/([^/]+)$/.exec(location.hash);if(!m)return;
   const no=++hostNo;let id;try{id=decodeURIComponent(m[2])}catch(e){return}
   if(!hosted)history.replaceState(history.state,'',location.pathname+location.search);
-  if(m[1]+'/'+id===hostId)return;
+  if(m[1]+'/'+id===hostId&&N[id])return;   /* N: one of the user's own datasets may be open by now */
   try{
     await catReady();
     const f=()=>catItems.find(e=>slugOf(e)===m[1]);let e=f();if(!e){await loadIndex();e=f()}if(!e)return;
@@ -4622,7 +4630,7 @@ function showEmpty(){
   const t=lib[last]?last:Object.keys(lib)[0];
   if(t){load(clone(lib[t].data),true);showToday()}else showEmpty();
   autoBackup().then(backupReminder);if(clLink||grLink)setTimeout(clByLink,600);if(cloud)setTimeout(()=>cloudSync().then(clWatch),1500);setTimeout(shStart,1200);readBack();const back=backTo;goBack();
-  const chosen=/^#id=/.test(location.hash);if(hosted)catReady().catch(()=>{});if(chosen&&!back)await hostOpen();
+  const chosen=/^#(id=|own$)/.test(location.hash);if(hosted)catReady().catch(()=>{});if(chosen&&!back)await hostOpen();
   lookForDataUpdates().then(goBack);setupSW();setupInstall();if(hosted&&!chosen)hostKeep();
   if(canShareFiles())$('#mShare').style.display='';
   $('#saShare').onclick=shareApp;$('#saCopy').onclick=()=>copyText(appUrl(),'Link kopiert: '+appUrl());$('#saUrl').onfocus=e=>e.target.select();
