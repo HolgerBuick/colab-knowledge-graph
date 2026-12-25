@@ -850,7 +850,7 @@ const isBackup=t=>/ \(backup \d{4}-/.test(t);
 const homonyms=t=>{const d=t===curTitle?data:lib[t]&&lib[t].data;return d&&Array.isArray(d.meta.homonyms)?d.meta.homonyms:[]};
 /* the names under which a structure can be recognised in another dataset (abbreviations of up to three letters mean too many things) */
 function nameKeys(n,title){
-  const f=s=>usTxt(normTxt(s)),no=homonyms(title);
+  const f=s=>usTxt(normTxt(s)),no=homonyms(title).map(f);
   return [...new Set([...[n.name,n.name.replace(/\(.*?\)/g,' ')].map(f).filter(s=>s.length>2),...synOf(n).map(f).filter(s=>s.length>3)])].filter(k=>!no.includes(k));
 }
 /* one network of all datasets in the library: equal structures become one point, connections of all datasets are put together.
