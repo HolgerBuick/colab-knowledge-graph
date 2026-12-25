@@ -28,6 +28,7 @@ with sync_playwright() as pw:
     pg.goto(URL+'host'); pg.evaluate("put('#id=skeletal-system/femur')"); f=frame(); ev=f.evaluate
     check('fetches the dataset and opens the structure',ev("[curTitle,selId,curView.k]")==['Human Skeletal System','femur','n'],ev("Object.keys(lib)"))
     check('what came from outside is not told back',ids()==[])
+    check('no link out of the page to the place of an entry',ev("(()=>{const o=data.meta.open;data.meta.open={name:'x',url:'https://example.org/#{id}'};const r=openBtn({id:'a',geo:[1,2]});data.meta.open=o;return r})()")=='')
     check('no hint to install, no own history',ev("$('#inst').hidden") and (f.click('#detail h2') or ev("histReady"))==False)
     ev("location.replace('#id=skeletal-system/humerus')"); f.wait_for_function("selId==='humerus'"); check('follows a new address without loading again',ids()==[])
     ev("selectNode('radius')"); pg.wait_for_function("got.some(m=>m.method==='gewaehlt')"); check('tells what is opened here',ids()==['skeletal-system/radius'])

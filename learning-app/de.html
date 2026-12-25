@@ -511,7 +511,7 @@ const wq=(k,d,o={})=>{const w=ownW(k);return w?esc(w).replace(/\{(\w)\}/g,(m,x)=
 const yearTxt=y=>y<0?-y+' v. Chr.':String(y);
 const whenTxt=n=>[n.year!=null?'🕑 '+yearTxt(n.year):'',n.place?'📍 '+esc(n.place):''].filter(Boolean).join(' · ');
 function openBtn(n){
-  const o=data.meta.open;if(!o||!n.geo)return '';
+  const o=data.meta.open;if(!o||!n.geo||hosted)return ''; // inside another page that page shows the place
   return `<a class="obtn" href="${esc(o.url.replace(/\{id\}/g,()=>encodeURIComponent(n.id)))}" target="_blank" rel="noopener">↗ ${esc(o.name)}</a>`;
 }
 function validate(d){
