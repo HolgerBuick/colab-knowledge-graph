@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Lern-App</title>
-<script>/* the language chosen last */try{var l=localStorage.getItem('wg_lang'),h=document.documentElement.lang;if(l&&l!==h&&/^(de|en)$/.test(l)&&/^http/.test(location.protocol))location.replace(l==='de'?'de.html':'index.html');else if(!l&&h==='de')localStorage.setItem('wg_lang','de')}catch(e){}</script>
+<script>/* the language chosen last */try{var l=localStorage.getItem('wg_lang'),h=document.documentElement.lang;if(l&&l!==h&&/^(de|en)$/.test(l)&&/^http/.test(location.protocol))location.replace((l==='de'?'de.html':'index.html')+location.hash);else if(!l&&h==='de')localStorage.setItem('wg_lang','de')}catch(e){}</script>
 <meta name="claude:search" content="A study app for anatomy and physiology. Browse an outline tree of structures, read details such as function and etymology, practise with multiple-choice quizzes and spaced-repetition flashcards, and track your progress. Works on phones. Loads and exports JSON datasets. Similar to a flashcard and mind-map study tool.">
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--ac:#45608f;--pb:#dce5f3;--pbb:#c3d1e8;--pt:#27426d;--acl:#edf1f8;--bd:#e5e7eb;--ok:#dcfce7;--okb:#22c55e;--bad:#fee2e2;--badb:#ef4444;--dng:#b91c1c}
@@ -382,6 +382,9 @@ const sayBtn=t=>canSay?`<button class="say" data-say="${esc(t)}" aria-label="Aus
 const hrow=(t,attr='')=>`<div class="hrow"><h2${attr}>${esc(t)}</h2>${sayBtn(t)}</div>`;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
+const webVersion=()=>location.protocol==='http:'||location.protocol==='https:';
+/* shown inside another page (same site, or called with a structure): that page has the back button, the installation and its own hints */
+const hosted=webVersion()&&parent!==window&&(()=>{if(/^#id=/.test(location.hash))return true;try{return parent.location.origin===location.origin}catch(e){return false}})();
 const CL_KEYS=/^(g:.*|prog|srs|hist|caseProg|roots)$/;   /* a change of these goes online at once */
 let cloud=null;   /* online saving: {code,ver,base,own,at,skip} */
 let caseList=[],caseSha='',caseW=null,caseProg={};   /* cases of the catalog with their words; allCases() adds those inside datasets */
@@ -409,6 +412,7 @@ async function kvSet(k,v){
   try{
     const d=kvH||await kvOpen();
     await new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('aborted'))});
+    if(bus&&(CL_KEYS.test(k)||k==='srs'))bus.postMessage(k);
     return true;
   }catch(e){saveFail(e);return false}
 }
@@ -420,6 +424,21 @@ async function kvDel(k){
     await new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('aborted'))});
   }catch(e){saveFail(e)}
 }
+/* the app can be open twice (own window and inside another page). What one window saves, the others read back at once: progress is saved
+   as a whole, so an older copy in memory would overwrite it */
+const bus=window.BroadcastChannel&&webVersion()?new BroadcastChannel('wg_main'):null;
+async function busTake(k){
+  const v=await kvGet(k);if(!v||typeof v!=='object')return;
+  if(k==='prog')prog=v;else if(k==='hist')hist=v;else if(k==='caseProg')caseProg=v;else if(k==='roots')rootProg=v;
+  else if(k==='srs'){srs=sanitizeSrs(v);planC=undefined}
+  else{
+    const t=k.slice(2);if(!v.data||!Array.isArray(v.data.nodes))return;
+    lib[t]=v;
+    if(t===curTitle&&!ed){if(clQuiet())redrawEntry(v);else{data=clone(v.data);index()}}   /* a running session is not redrawn */
+  }
+  if(atHome())showToday();
+}
+if(bus)bus.onmessage=e=>busTake(String(e.data));
 async function kvAll(){
   const d=await kvOpen();
   return new Promise((res,rej)=>{const out={},c=d.transaction('kv').objectStore('kv').openCursor();c.onsuccess=()=>{const cur=c.result;if(cur){out[cur.key]=cur.value;cur.continue()}else res(out)};c.onerror=()=>rej(c.error)});
@@ -471,7 +490,7 @@ async function initStore(){
 }
 function backupReminder(){
   if(cloud&&Date.now()-cloud.at<14*864e5)return;   /* saved online */
-  if(!Object.keys(lib).length)return;
+  if(hosted||!Object.keys(lib).length)return;
   if(Date.now()-(lastExport||firstUse||Date.now())>14*864e5){tipShown=true;warn('Tipp: Deine letzte Sicherung ist über 14 Tage her. Eine einzige Datei enthält alle Datensätze, deinen Lernstand und die Einstellungen.','tip',{label:'💾 Jetzt sichern',fn:()=>backupAll()})}
 }
 function markExport(){lastExport=Date.now();kvSet('lastExport',lastExport);if(tipShown){$('#warn').hidden=true;tipShown=false}}
@@ -700,7 +719,7 @@ ${casesHtml(n)}
 <details class="dsec ed"><summary>Bearbeiten</summary><div class="row" style="margin-top:0"><button data-act="edit-n">✎ Bearbeiten</button><button data-act="add-sub">＋ Unterstruktur</button><button data-act="add-edge">＋ Verbindung</button></div></details>
 ${qboxHtml()}`;
   nextQ();goTab('d');drawMap();$('#pDetail').scrollTop=0;$('#crumbs').scrollLeft=1e5;hydrateImgs();
-  pushView({k:'n',id});
+  pushView({k:'n',id});hostTell(id);
 }
 /* ---------- Map: the pathways around one structure, drawn from top (what comes before) to bottom (what follows) ---------- */
 let mapId=null,mapE='',mapAll=new Set(),mapSteps=2;try{mapSteps=Math.min(3,Math.max(1,+localStorage.getItem('wg_map')||2))}catch(e){}
@@ -1641,7 +1660,7 @@ function drawCard(){
   box.innerHTML=head+`<div class="fc">${cardFront(c)}${cs.shown?`<div class="fb">${backOf(c)}</div>`:''}</div>`+
     (cs.shown?rateBar(c,'data-crate'):`<div class="rt"><button class="p" data-act="cflip">Antwort zeigen</button></div>`)+
     `<p class="hint" style="text-align:center">${cs.queue.length} übrig in dieser Runde</p>`+(cs.shown?'':undoBtn(cs.undo));
-  hydrateImgs();
+  hydrateImgs();if(cs.shown)hostTell(c.kind==='n'?c.id:E[c.id].from);
 }
 /* the four answer buttons, each with the time until the card comes back */
 function rateBar(c,attr){
@@ -1987,7 +2006,7 @@ function drawLearn(){
     box.innerHTML=head+bar+`<div class="fc">${cardFront(c)}${st.shown?`<div class="fb">${backOf(c)}</div>`:''}</div>`+
       (st.shown?rateBar(c,'data-lrate')+`<div class="rt"><button data-act="lshow">📍 In der Gliederung</button></div>`:`<div class="rt"><button class="p" data-act="lflip">Antwort zeigen</button></div>`+(st.shown?'':undoBtn(ls.undo)));
   }
-  hydrateImgs();
+  hydrateImgs();if(st.shown||st.picked>=0)hostTell(c.kind==='n'?c.id:E[c.id].from);   /* never before the answer: the other page would give it away */
 }
 /* a wrong answer counts as Again at once; a right one waits for Hard / Good / Easy */
 function learnType(skip){
@@ -3051,8 +3070,9 @@ function mergeUpdate(old,base,neu){
 async function saveEntry(title,entry){
   const prev=lib[title];lib[title]=entry;
   if(!(await kvSet('g:'+title,entry))){lib[title]=prev;throw new Error('Speichern auf diesem Gerät ging nicht, nichts wurde geändert.')}
-  if(title===curTitle){const home=curView&&curView.k==='t';const v=curView,c=collapsed,y=$('#pDetail').scrollTop;load(clone(entry.data),true);if(home)showToday();else if(v&&'onea'.includes(v.k)){collapsed=c;renderTree();restoreView(v);$('#pDetail').scrollTop=y}}
+  if(title===curTitle)redrawEntry(entry);
 }
+function redrawEntry(entry){const home=curView&&curView.k==='t';const v=curView,c=collapsed,y=$('#pDetail').scrollTop;load(clone(entry.data),true);if(home)showToday();else if(v&&'onea'.includes(v.k)){collapsed=c;renderTree();restoreView(v);$('#pDetail').scrollTop=y}}
 async function updateDataset(title,neu,sha){
   validate(neu);const cur=lib[title],r=mergeUpdate(clone(cur.data),cur.src&&cur.src.base,neu);
   validate(r.data);
@@ -3131,7 +3151,6 @@ let catItems=[],catBase='datasets/';
 /* Online the catalog comes from the address the app was loaded from (the installed copy keeps using it).
    Opened from a file, there is no such address, so it comes straight from GitHub. */
 const GH_BASE='https://raw.githubusercontent.com/HolgerBuick/colab-knowledge-graph/main/learning-app/datasets/';
-const webVersion=()=>location.protocol==='http:'||location.protocol==='https:';
 let caseSrc=null;
 /* files once loaded stay on the device (same store as in sw.js), so changing the language back needs no download */
 const dstore=()=>window.caches&&webVersion()?caches.open('wg-data').catch(()=>null):Promise.resolve(null);
@@ -3400,7 +3419,7 @@ function showInstall(){
 }
 async function instHide(save){$('#inst').hidden=true;if(save)await kvSet('instHint',1)}
 async function setupInstall(){
-  if(!webVersion()||isStandalone())return;
+  if(!webVersion()||isStandalone()||hosted)return;
   $('#mInst').style.display='';
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e});
   window.addEventListener('appinstalled',()=>{instHide(true);$('#mInst').style.display='none';if(dlg.inst.open)dlg.inst.close()});
@@ -4259,7 +4278,7 @@ async function setLang(l){
       ls:ls&&ls.queue.length?{...ls,step:null,cur:null,undo:null,missed:[...ls.missed.entries()]}:null}));
   }catch(e){}
   await Promise.race([kvGet('last'),new Promise(r=>setTimeout(r,800))]);   /* what was just saved must be written first */
-  location.replace(pageFor(l));
+  location.replace(pageFor(l)+(hosted?location.hash:''));
 }
 function readBack(){
   try{const b=JSON.parse(sessionStorage.getItem('wg_back')||'null');sessionStorage.removeItem('wg_back');if(b&&b.v&&Date.now()-b.at<12e4&&lib[b.v.t])backTo=b}catch(e){}
@@ -4412,6 +4431,45 @@ document.addEventListener('click',e=>{
   if(!t.closest('#sugg'))list.style.display='none';
 });
 
+/* ---------- A structure by its address, and life inside another page ----------
+   …#id=<file name of the dataset>/<structure> opens a structure and fetches its dataset if needed. A page that shows the app in a frame
+   changes the part after # to choose, and hears (JSON-RPC, as in the project "baukasten") what is opened or answered here. */
+const slugOf=e=>e.file.replace(/^de\//,'').replace(/\.json$/,'');
+let hostId='',hostNo=0;
+const hostSay=(method,params)=>{if(hosted)parent.postMessage({jsonrpc:'2.0',method,params},'*')};
+function hostTell(id){
+  const e=hosted&&N[id]&&catItems.find(e=>e.title===curTitle),f=e&&slugOf(e)+'/'+id;if(!f||f===hostId)return;
+  hostId=f;$('#warn').hidden=true;
+  history.replaceState(history.state,'','#id='+f.split('/').map(encodeURIComponent).join('/'));   /* so the same structure can be chosen again from outside */
+  hostSay('gewaehlt',{id:f});
+}
+const catReady=async()=>{if(!catItems.length)try{await loadIndex(true)}catch(e){await loadIndex()}};
+async function hostOpen(){
+  const m=/^#id=([\w-]+)\/([^/]+)$/.exec(location.hash);if(!m)return;
+  const no=++hostNo;let id;try{id=decodeURIComponent(m[2])}catch(e){return}
+  if(!hosted)history.replaceState(history.state,'',location.pathname+location.search);
+  if(m[1]+'/'+id===hostId)return;
+  try{
+    await catReady();
+    const e=catItems.find(e=>slugOf(e)===m[1]);if(!e)return;
+    if(!lib[e.title]){const j=parseDataset(await fetchDataset(e));j.meta.title=e.title;if(!lib[e.title])await addDataset(j,e.sha1)}
+    const open=()=>{if(switchTo(e.title)&&N[id]){hostId=m[1]+'/'+id;selectNode(id)}},n=lib[e.title].data.nodes.find(n=>n.id===id);
+    if(no!==hostNo||!n)return;
+    /* a session, a test or a window that is open is not torn away */
+    if(curView&&(clQuiet()||curView.k==='m'))open();else warn(n.name,'',{label:'Öffnen',fn:open});
+  }catch(e){toast('Dieser Datensatz konnte nicht geladen werden. Dafür braucht die App einmal Internet.')}
+}
+window.addEventListener('hashchange',hostOpen);
+/* shown in a frame without a structure: the frame wants the app for use without internet. The files are kept, nothing is added to the library */
+async function hostKeep(){
+  try{
+    if('serviceWorker' in navigator)await navigator.serviceWorker.ready;
+    await loadIndex();
+    const all=catItems.length+1;let n=1;hostSay('offline',{fertig:n,gesamt:all});
+    await Promise.all(catItems.map(async e=>{await fetchDataset(e);hostSay('offline',{fertig:++n,gesamt:all})}));
+  }catch(e){hostSay('offline',{fehler:true})}
+}
+
 /* ---------- Back button / history ---------- */
 let histReady=false,curView={k:'o'},restoring=false,exitUntil=0,toastT=0;
 const vkey=v=>JSON.stringify(v||null);
@@ -4461,7 +4519,7 @@ function restoreView(v){
 }
 const homeV=()=>curTitle?{k:'t',t:curTitle}:{k:'o',t:curTitle};
 function initHist(){
-  if(histReady)return;
+  if(histReady||hosted)return;   /* inside another page the back button belongs to that page */
   try{
     history.replaceState({wg:0},'');
     history.pushState({wg:1,v:homeV()},'');
@@ -4509,10 +4567,12 @@ function showEmpty(){
   await initStore();
   const t=lib[last]?last:Object.keys(lib)[0];
   if(t){load(clone(lib[t].data),true);showToday()}else showEmpty();
-  autoBackup().then(backupReminder);if(clLink||grLink)setTimeout(clByLink,600);if(cloud)setTimeout(()=>cloudSync().then(clWatch),1500);setTimeout(shStart,1200);readBack();goBack();lookForDataUpdates().then(goBack);setupSW();setupInstall();
+  autoBackup().then(backupReminder);if(clLink||grLink)setTimeout(clByLink,600);if(cloud)setTimeout(()=>cloudSync().then(clWatch),1500);setTimeout(shStart,1200);readBack();const back=backTo;goBack();
+  const chosen=/^#id=/.test(location.hash);if(hosted)catReady().catch(()=>{});if(chosen&&!back)await hostOpen();
+  lookForDataUpdates().then(goBack);setupSW();setupInstall();if(hosted&&!chosen)hostKeep();
   if(canShareFiles())$('#mShare').style.display='';
   $('#saShare').onclick=shareApp;$('#saCopy').onclick=()=>copyText(appUrl(),'Link kopiert: '+appUrl());$('#saUrl').onfocus=e=>e.target.select();
-  document.documentElement.dataset.ready='1';
+  document.documentElement.dataset.ready='1';hostSay('bereit');
 })();
 </script>
 </body>

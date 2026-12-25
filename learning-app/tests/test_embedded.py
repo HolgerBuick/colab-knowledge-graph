@@ -1,0 +1,60 @@
+"""The app inside another page (project "baukasten"): opens a structure by address, tells what is opened or answered (never before the answer),
+does not tear a session away, keeps itself for offline use; and two open windows do not overwrite each other's progress.
+Run: python3 tests/test_embedded.py"""
+import http.server, sys, threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+APP=Path(__file__).resolve().parent.parent
+errs=[]
+def check(name,cond,extra=''):
+    print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))
+    if not cond: errs.append(name)
+HOST='''<!doctype html><html><body style="margin:0"><script>window.got=[];addEventListener('message',e=>got.push(e.data));
+function put(h){document.querySelector('iframe')?.remove();got=[];const f=document.createElement('iframe');f.style='width:100%;height:560px;border:0';f.src='de.html'+h;document.body.append(f)}</script></body></html>'''
+class H(http.server.SimpleHTTPRequestHandler):
+    def __init__(s,*a,**k): super().__init__(*a,directory=str(APP),**k)
+    def log_message(s,*a): pass
+    def do_GET(s):
+        if s.path=='/host': b=HOST.encode(); s.send_response(200); s.send_header('Content-Type','text/html'); s.end_headers(); s.wfile.write(b); return
+        super().do_GET()
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),H); threading.Thread(target=srv.serve_forever,daemon=True).start(); URL='http://127.0.0.1:%d/'%srv.server_address[1]
+with sync_playwright() as pw:
+    b=pw.chromium.launch(); ctx=b.new_context(viewport={'width':390,'height':600},locale='de-DE'); pg=ctx.new_page(); je=[]
+    pg.on('pageerror',lambda e:je.append(str(e)))
+    ids=lambda:pg.evaluate("got.filter(m=>m.method==='gewaehlt').map(m=>m.params.id)")
+    def frame():
+        pg.wait_for_function("got.some(m=>m.method==='bereit')",timeout=30000); return next(f for f in pg.frames if f.parent_frame)
+    # ---- a structure by address, on a device that has nothing yet
+    pg.goto(URL+'host'); pg.evaluate("put('#id=skeletal-system/femur')"); f=frame(); ev=f.evaluate
+    check('fetches the dataset and opens the structure',ev("[curTitle,selId,curView.k]")==['Human Skeletal System','femur','n'],ev("Object.keys(lib)"))
+    check('what came from outside is not told back',ids()==[])
+    check('no hint to install, no own history',ev("$('#inst').hidden") and (f.click('#detail h2') or ev("histReady"))==False)
+    ev("location.replace('#id=skeletal-system/humerus')"); f.wait_for_function("selId==='humerus'"); check('follows a new address without loading again',ids()==[])
+    ev("selectNode('radius')"); pg.wait_for_function("got.some(m=>m.method==='gewaehlt')"); check('tells what is opened here',ids()==['skeletal-system/radius'])
+    ev("location.replace('#id=skeletal-system/humerus')"); f.wait_for_function("selId==='humerus'"); check('the same structure can be chosen again',True)
+    ev("location.replace('#id=nothing/there')"); ev("location.replace('#id=skeletal-system/nothing')"); pg.wait_for_timeout(300); check('unknown things change nothing',ev("selId")=='humerus')
+    # ---- a learning session: told only after the answer
+    for mode,btn in (('cards','[data-act=lflip]'),('quiz','[data-lopt="0"]')):
+        ev("m=>{learnMode=m;selId='humerus';cardScope='branch';for(const k in prog)delete prog[k];showLearn(false,'',true)}",mode); pg.wait_for_timeout(150); a=ids()
+        check(mode+': the card alone tells nothing',f.locator(btn).count()==1 and len(a)==len(ids()),a)
+        f.click(btn); want=ev("(()=>{const c=ls.queue[0];return 'skeletal-system/'+(c.kind==='n'?c.id:E[c.id].from)})()"); pg.wait_for_timeout(150)
+        check(mode+': after the answer the structure is told',ev("hostId")==want and (ids()[-1]==want),want)
+        ev("location.replace('#id=skeletal-system/femur')"); f.wait_for_function("!$('#warn').hidden"); check(mode+': a choice from outside waits, the session stays',ev("curView.k")=='l' and 'Oberschenkelknochen' in f.inner_text('#warn'),f.inner_text('#warn').replace('\n',' '))
+        if mode=='cards' and len(sys.argv)>1: pg.screenshot(path=sys.argv[1])
+        f.click('#warnGo'); check(mode+': one tap opens it',ev("[selId,curView.k]")==['femur','n'] and ev("$('#warn').hidden"))
+    # ---- for offline use: files are kept, the library stays as it is
+    n=ev("Object.keys(lib).length"); pg.evaluate("put('')"); pg.wait_for_function("got.some(m=>m.method==='offline'&&(m.params.fehler||m.params.fertig===m.params.gesamt))",timeout=60000)
+    last=pg.evaluate("got.filter(m=>m.method==='offline').pop().params"); f=frame(); ev=f.evaluate; check('keeps all files, adds nothing',last=={'fertig':14,'gesamt':14} and ev("Object.keys(lib).length")==n,last)
+    ctx.set_offline(True); ev("location.replace('#id=nervous-system/'+encodeURIComponent('brain'))"); f.wait_for_function("curTitle==='Human Nervous System'",timeout=15000); check('a new dataset opens without internet',ev("selId")=='brain'); ctx.set_offline(False)
+    # ---- two windows, one progress
+    p2=ctx.new_page(); p2.on('pageerror',lambda e:je.append(str(e))); p2.goto(URL+'de.html#id=skeletal-system/femur'); p2.wait_for_selector('html[data-ready]'); e2=p2.evaluate
+    check('the address also works in an own window',e2("[selId,location.hash]")==['femur',''])
+    e2("switchTo('Human Skeletal System');gradeCard({key:'n:femur'},3)"); f.wait_for_function("!!((prog['Human Skeletal System']||{}).cards||{})['n:femur']")
+    ev("switchTo('Human Skeletal System');gradeCard({key:'n:humerus'},3)"); p2.wait_for_function("!!prog['Human Skeletal System'].cards['n:humerus']")
+    k="kvGet('prog').then(p=>Object.keys(p['Human Skeletal System'].cards).filter(k=>/^n:(femur|humerus)$/.test(k)).length)"
+    check('both answers are kept',e2(k)==2)
+    e2("selectNode('femur')"); ev("selectNode('femur');N.femur.note='Hallo';persist()"); p2.wait_for_function("N.femur.note==='Hallo'"); check('a note appears in the other window','Hallo' in p2.inner_text('#detail'))
+    ev("setTimeout(()=>setLang('en'))&&0"); pg.wait_for_function("frames[0].location.pathname.endsWith('index.html')&&frames[0].document.documentElement?.dataset.ready"); f=next(f for f in pg.frames if f.parent_frame)
+    f.wait_for_function("selId==='femur'&&curView.k==='n'",timeout=15000); check('change of language keeps the place',f.evaluate("[LANG,selId]")==['en','femur'],f.evaluate("location.hash"))
+    check('no errors',je==[],je); b.close()
+srv.shutdown(); print('FAILED:',errs or 'none'); sys.exit(bool(errs))

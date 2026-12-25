@@ -24,7 +24,7 @@ with sync_playwright() as pw:
     n=lambda L:ev("L=>Object.values(lib).filter(x=>x.data.meta.language===L).length",L)
     def allin(L,ms=30000): pg.wait_for_function("L=>Object.values(lib).every(x=>x.data.meta.language===L)&&!autoBusy&&!langSt",arg=L,timeout=ms)
     def turn(l):
-        t=time.time(); ev("l=>setLang(l)",l); pg.wait_for_url('**/'+('de.html' if l=='de' else 'index.html')); pg.wait_for_selector('html[data-ready]'); return t
+        t=time.time(); ev("l=>{setTimeout(()=>setLang(l))}",l); pg.wait_for_url('**/'+('de.html' if l=='de' else 'index.html')); pg.wait_for_selector('html[data-ready]'); return t
     pg.goto(URL+'index.html'); pg.wait_for_selector('html[data-ready]'); pg.wait_for_function("catItems.length>0"); ev("getAll()"); pg.wait_for_function("Object.keys(lib).length===13&&!getting",timeout=60000)
     ev("navigator.serviceWorker.ready.then(()=>1)")
     # server refuses the German files: said openly, no endless loop, button repeats
