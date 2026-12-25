@@ -57,7 +57,8 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-25: Die Lern-App läuft jetzt auch im Baukasten neben dem 3D-Modell (`#id=<Datei>/<Struktur>`, `tests/test_embedded.py`). Zwei offene Fenster überschreiben sich nicht mehr den Lernstand.
 - 2026-12-25: **Bilder zu den Hormonen** (126, zusammen 738; `datasets/pictures/endocrine.txt`). Verworfen u. a. parakrines Signal, Schilddrüsenperoxidase (Bakterienenzym), Aldosteronsynthase (unleserlich), Plazentalaktogen (Lizenz), Eisprung-Foto (überbelichtet). Auf dem Handy ungeprüft. Offen: Immun, Fortpflanzung, Haut und Sinne, Zelle.
 - 2026-12-25: ChronoGlobe angeschlossen (Probestück): Katalog zeigt „Mehr aus ChronoGlobe“ mit „Weltgeschichte 1347–1789“ (69 Ereignisse, 77 Folgen, de/en); Fragen nach Jahr, Ort und Reihenfolge; Knopf zum Globus und zurück. Auf dem Handy noch ungeprüft. Offen: Antworten durch Tippen auf den Globus (über den Baukasten), mehr Ereignisse.
-- 2026-12-25: **Bilder zum Immunsystem** (142, zusammen 880; `datasets/pictures/immune.txt`). Verworfen u. a. angeborene Abwehr und Agglutination (unleserlich), Sepsis (alte SIRS-Einteilung), Perforin (Bakterieneiweiß), Hautfotos von Patienten. Auf dem Handy ungeprüft. Offen: Fortpflanzung, Haut und Sinne, Zelle.
+- 2026-12-25: **Bilder zum Immunsystem** (142, zusammen 880; `datasets/pictures/immune.txt`). Verworfen u. a. angeborene Abwehr und Agglutination (unleserlich), Sepsis (alte SIRS-Einteilung), Perforin (Bakterieneiweiß), Hautfotos von Patienten. Auf dem Handy ungeprüft.
+- 2026-12-25: **Bilder zur Fortpflanzung** (183, zusammen 1063; `datasets/pictures/reproductive.txt`). Keine Nacktfotos, keine Fotos erkennbarer Personen, keine Zeichnungen kindlicher Körper. Verworfen u. a. Ultraschall (Patientenname lesbar), Placenta praevia (zeigt Vasa praevia), eine Hodenzeichnung (falsch beschriftet). Auf dem Handy ungeprüft. Offen: Haut und Sinne, Zelle.
 
 ## Offen / nächste Schritte
 
