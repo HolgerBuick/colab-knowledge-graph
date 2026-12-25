@@ -33,6 +33,7 @@ with sync_playwright() as pw:
     ev("selectNode('radius')"); pg.wait_for_function("got.some(m=>m.method==='gewaehlt')"); check('tells what is opened here',ids()==['skeletal-system/radius'])
     ev("location.replace('#id=skeletal-system/humerus')"); f.wait_for_function("selId==='humerus'"); check('the same structure can be chosen again',True)
     ev("location.replace('#id=nothing/there')"); ev("location.replace('#id=skeletal-system/nothing')"); pg.wait_for_timeout(300); check('unknown things change nothing',ev("selId")=='humerus')
+    pg.evaluate("document.querySelector('iframe').style.height='360px'"); check('little height: no second search, small bar',ev("$('.top').offsetHeight===0&&$('.tabs').offsetHeight<48")); pg.evaluate("document.querySelector('iframe').style.height='900px'"); check('with room the search is there',ev("$('.top').offsetHeight>0")); pg.evaluate("document.querySelector('iframe').style.height='560px'")
     # ---- a learning session: told only after the answer
     for mode,btn in (('cards','[data-act=lflip]'),('quiz','[data-lopt="0"]')):
         ev("m=>{learnMode=m;selId='humerus';cardScope='branch';for(const k in prog)delete prog[k];showLearn(false,'',true)}",mode); pg.wait_for_timeout(150); a=ids()

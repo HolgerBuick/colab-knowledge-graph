@@ -178,6 +178,8 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 #more{display:none;max-width:820px;padding:16px}#more h2{margin:0 0 6px;font-size:calc(20px*var(--fz,1))}.tfilter[hidden]{display:none!important}#crumbs .root{position:sticky;left:-16px;margin-left:-16px;padding:0 6px 0 16px;background:var(--card)}#crumbs .root::after{content:'';position:absolute;left:100%;top:0;bottom:0;width:22px;background:linear-gradient(90deg,var(--card),transparent);pointer-events:none}#app.more #more{display:block}#app.more #crumbs,#app.more #detail{display:none}
 .ways.two{grid-template-columns:repeat(auto-fill,minmax(calc(150px*var(--fz,1)),1fr))}.ways.two button{align-items:flex-start;gap:7px;padding:10px 8px}.ways.two i{font-size:calc(18px*var(--fz,1));width:1.2em}.ways.two b{font-size:calc(14px*var(--fz,1))}
 #csys{margin:8px 0 0}.exr{padding:8px 0 2px}.exr small{display:block;color:var(--mut);font-size:calc(13px*var(--fz,1))}#help p{margin:6px 0}
+/* shown inside another page with little height: that page has a search of its own, the room goes to the card */
+@media(max-height:520px){.hosted #app.detail .top,.hosted .tabs i,.hosted #detail:has(.lp)>h2,.hosted #detail:has(.lp)>.sbt{display:none}.hosted .tabs button{min-height:38px;font-size:13px;padding:2px}.hosted #crumbs{padding-block:6px}.hosted #detail:has(.lp){padding-top:6px}}
 @media(min-width:801px){.top{order:-2}.tabs{order:-1;border-top:0;border-bottom:1px solid var(--bd)}.tabs button{flex:0 1 150px;flex-direction:row;gap:8px;font-size:14px;min-height:44px}}
 </style>
 </head>
@@ -385,6 +387,7 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const webVersion=()=>location.protocol==='http:'||location.protocol==='https:';
 /* shown inside another page (same site, or called with a structure): that page has the back button, the installation and its own hints */
 const hosted=webVersion()&&parent!==window&&(()=>{if(/^#id=/.test(location.hash))return true;try{return parent.location.origin===location.origin}catch(e){return false}})();
+if(hosted)document.documentElement.classList.add('hosted');
 const CL_KEYS=/^(g:.*|prog|srs|hist|caseProg|roots)$/;   /* a change of these goes online at once */
 let cloud=null;   /* online saving: {code,ver,base,own,at,skip} */
 let caseList=[],caseSha='',caseW=null,caseProg={};   /* cases of the catalog with their words; allCases() adds those inside datasets */
