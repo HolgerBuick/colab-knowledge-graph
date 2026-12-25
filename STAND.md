@@ -53,6 +53,7 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-25: **Gesamtdurchsicht der App** (Holger: „totale Code-Review“): behoben: „Paare finden“/„Weg ordnen“ konnte nach einem falschen Tipp eine inzwischen geöffnete Seite überschreiben (auch Absturz); ⚙ „Offline images“ sicherte nur den offenen Datensatz, jetzt alle (bricht bei vielen Absagen ab); eigener Name einer Verbindung ging im Deutschen beim Datensatz-Update verloren; Suche und Update-Fehler nannten Datensätze englisch; Datum der Sicherung richtete sich nach London; seitliches Verschieben der Lernen-Seite bei großer Schrift. „Alles gemischt lernen“ auf langsamem Gerät etwa dreimal schneller. Zufalls-Durchtippen (18 Läufe) und Seitenprüfung bei 360 px. Test `test_audit.py`. Auf dem Handy ungeprüft.
 - 2026-12-25: **Bilder zur Atmung** (89, zusammen 417; `datasets/pictures/respiratory.txt`). Nur freie Lizenzen, jedes angesehen. Auf dem Handy ungeprüft.
 - 2026-12-25: **Bilder zur Verdauung** (119, zusammen 536; `datasets/pictures/digestive.txt`). Auf dem Handy ungeprüft. Offen: Harn, Hormone, Immun, Fortpflanzung, Haut und Sinne, Zelle.
+- 2026-12-25: **Bilder zum Harnsystem** (76, zusammen 612; `datasets/pictures/urinary.txt`). Verworfen: distaler Tubulus (Vorlage hat einen Fehler), juxtaglomeruläre Zellen (unklar), Nierenbecken (nur Embryobild). Auf dem Handy ungeprüft. Offen: Hormone, Immun, Fortpflanzung, Haut und Sinne, Zelle.
 
 ## Offen / nächste Schritte
 
