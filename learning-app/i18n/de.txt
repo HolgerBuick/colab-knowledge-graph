@@ -79,7 +79,8 @@
 == <b>${esc(n.name)}</b> receives <b>${esc(e.name)}</b> from which structure? ==> <b>${esc(n.name)}</b> empfängt <b>${esc(e.name)}</b> von welcher Struktur?
 == Which larger structure does <b>${esc(n.name)}</b> belong to? ==> Zu welcher größeren Struktur gehört <b>${esc(n.name)}</b>?
 == What is the connection ${ends} called? ==> Wie heißt die Verbindung ${ends}?
-== 'What is the connection' ==> 'Wie heißt die Verbindung'
+== `When was that: <b>${esc(n.name)}</b>?` ==> `Wann war das: <b>${esc(n.name)}</b>?`
+== `Where was that: <b>${esc(n.name)}</b>?` ==> `Wo war das: <b>${esc(n.name)}</b>?`
 == </b> is part of <b> ==> </b> gehört zu <b>
 == True or false? ==> Richtig oder falsch?
 == 'True' ==> 'Richtig'
@@ -224,7 +225,6 @@ Select a structure from the outline to see its details and quiz questions. => W�
 Import a dataset to see its structures here. => Importiere einen Datensatz, dann stehen hier seine Strukturen.
 Overview => Übersicht
 Connection details: => Einzelheiten zur Verbindung:
-Consists of ( => Besteht aus (
 Consists of => Besteht aus
 Part of => Teil von
 Top-level structure => Oberste Ebene
@@ -239,7 +239,7 @@ Function &amp; description => Funktion &amp; Beschreibung
 Nothing written yet. => Noch nichts eingetragen.
 My note => Meine Notiz
 Etymology => Wortherkunft
-Connections &amp; pathways ( => Verbindungen &amp; Wege (
+Connections &amp; pathways => Verbindungen &amp; Wege
 Leads to => Führt zu
 Comes from => Kommt von
 Tap a name to go there. ⓘ shows the connection itself. => Tippe auf einen Namen, um dorthin zu gehen. ⓘ zeigt die Verbindung selbst.
@@ -1346,3 +1346,8 @@ From the app => Von der App
 Show pictures from the app => Bilder von der App zeigen
 A small collection of free pictures. They are used while a structure has no picture of yours. Your own pictures always come first and are never changed. => Eine kleine Sammlung freier Bilder. Sie springen ein, solange eine Struktur kein Bild von dir hat. Deine eigenen Bilder stehen immer zuerst und werden nie verändert.
 Could not load this dataset. The app needs the internet once for this. => Dieser Datensatz konnte nicht geladen werden. Dafür braucht die App einmal Internet.
+What came first? => Was war zuerst?
+When and where => Wann und wo
+More from => Mehr aus
+structures => Strukturen
+BC => v. Chr.

@@ -128,7 +128,7 @@ dialog{border:1px solid var(--bd);border-radius:16px;padding:18px;width:min(720p
 dialog::backdrop{background:#0007}
 dialog h3{margin:0 0 10px}
 .r3{flex-wrap:wrap}.r3 button{flex:1 1 auto;padding-left:6px;padding-right:6px;white-space:nowrap}
-.olang{min-height:36px;padding:4px 12px;font-size:calc(13px*var(--fz,1))}#updn .box,#welLang .box,#helpBox{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:12px}#updn button{margin-left:6px}
+.when{margin:6px 0 2px;font-weight:600}.obtn{display:inline-flex;align-items:center;min-height:44px;margin:8px 0 0;padding:4px 16px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--ac);font-weight:600;text-decoration:none}.olang{min-height:36px;padding:4px 12px;font-size:calc(13px*var(--fz,1))}#updn .box,#welLang .box,#helpBox{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:12px}#updn button{margin-left:6px}
 dialog .sgrp,dialog .box{border:1px solid var(--bd);border-radius:12px;padding:6px 12px 12px;margin-top:10px}.sgrp>b,dialog .box>b{font-size:calc(13px*var(--fz,1))}.adv{margin-top:10px}.adv summary{cursor:pointer;color:var(--ac)}
 dialog label{display:block;margin-top:12px;font-size:calc(12px*var(--fz,1));color:var(--mut)}
 #catList .li:not(.have){display:block}#catList .li:not(.have)>.row{margin-top:8px!important}
@@ -503,6 +503,17 @@ let pfT=0;
 const persist=()=>{if(curTitle){lib[curTitle]={...(lib[curTitle]||{}),saved:Date.now(),data:clone(data)};kvSet('g:'+curTitle,lib[curTitle]);store();schedWrite();clearTimeout(pfT);pfT=setTimeout(prefetchImages,1500)}};
 
 /* ---------- Data ---------- */
+/* the words of the loaded dataset (meta.words): a subject whose entries are no "structures" brings its own labels and questions.
+   W = a label; wq = a question with {a}, {b}, {c} for the names in it. Without own words the text of the app is used. */
+const ownW=k=>data&&data.meta&&data.meta.words&&data.meta.words[k]||'';
+const W=(k,d)=>esc(ownW(k))||d;
+const wq=(k,d,o={})=>{const w=ownW(k);return w?esc(w).replace(/\{(\w)\}/g,(m,x)=>o[x]!=null?'<b>'+esc(o[x])+'</b>':m):d};
+const yearTxt=y=>y<0?-y+' v. Chr.':String(y);
+const whenTxt=n=>[n.year!=null?'🕑 '+yearTxt(n.year):'',n.place?'📍 '+esc(n.place):''].filter(Boolean).join(' · ');
+function openBtn(n){
+  const o=data.meta.open;if(!o||!n.geo)return '';
+  return `<a class="obtn" href="${esc(o.url.replace(/\{id\}/g,()=>encodeURIComponent(n.id)))}" target="_blank" rel="noopener">↗ ${esc(o.name)}</a>`;
+}
 function validate(d){
   if(!d||!Array.isArray(d.nodes)||!Array.isArray(d.edges))throw new Error('Das JSON braucht die Listen "nodes" und "edges".');
   d.meta=d.meta||{};d.meta.title=String(d.meta.title||'Ohne Titel');
@@ -515,8 +526,13 @@ function validate(d){
     if(n.synonyms!=null){const s=[].concat(n.synonyms).map(x=>String(x).trim()).filter(Boolean);if(s.length)n.synonyms=s;else delete n.synonyms}
     {const l=normSnds(n.sounds);if(l.length)n.sounds=l;else delete n.sounds}
     if(n.refs!=null&&!(Array.isArray(n.refs)&&n.refs.every(r=>Array.isArray(r)&&r.length>2&&r.every(x=>typeof x==='string'))))delete n.refs;
+    /* when and where, if the subject has that: a year (before Christ below 0), a place, [latitude, longitude] */
+    if(!Number.isInteger(n.year))delete n.year;if(!(typeof n.place==='string'&&n.place.trim()))delete n.place;
+    if(!(Array.isArray(n.geo)&&n.geo.length===2&&n.geo.every(Number.isFinite)))delete n.geo;
   });
   {const p=patRead(d.meta.pattern);if(p)d.meta.pattern=p;else delete d.meta.pattern}
+  {const w=d.meta.words;if(w&&typeof w==='object'&&!Array.isArray(w))Object.keys(w).forEach(k=>{if(typeof w[k]!=='string'||!w[k].trim())delete w[k]});else delete d.meta.words}
+  {const o=d.meta.open;if(!(o&&typeof o.name==='string'&&typeof o.url==='string'&&/^https:\/\/[^/{]+\//.test(o.url)))delete d.meta.open}
   {const l=d.cases&&Array.isArray(d.cases.list)?d.cases.list.map(caseRead).filter(Boolean):[];if(l.length)d.cases={words:d.cases.words,list:l};else delete d.cases}
   /* Parents and connection ends that name structures not in this file are KEPT (they may live in another dataset). */
   d.nodes.forEach(n=>{if(n.parent===n.id){notes.push('"'+n.name+'" war sich selbst übergeordnet und steht jetzt auf der obersten Ebene.');n.parent=null}});
@@ -698,16 +714,16 @@ function showNode(id){
   const chain=[];for(let c=n;c;c=c.parent?N[c.parent]:null)chain.unshift(c);
   $('#crumbs').innerHTML=['<span class="lk root" data-act="outline" tabindex="0" role="link">‹ Nachschlagen</span>',...chain.slice(0,-1).map(c=>link(c.id,cutPat(patOf(curTitle),c.name)))].join(' › ');
   const ks=kids[id]||[],cons=data.edges.filter(e=>e.from===id||e.to===id);
-  const sub=ks.length?`<details class="dsec" open><summary>Besteht aus (${ks.length})</summary><div class="chips">${ks.map(k=>link(k,N[k].name)).join('')}</div><div class="row sm"><button data-act="sum">📄 Zusammenfassung</button><button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'★ Alle auf der Studienliste · entfernen':'☆ Alle auf die Studienliste ('+branchIds(id).length+')'}</button></div></details>`:'';
+  const sub=ks.length?`<details class="dsec" open><summary>${W('consists','Besteht aus')} (${ks.length})</summary><div class="chips">${ks.map(k=>link(k,N[k].name)).join('')}</div><div class="row sm"><button data-act="sum">📄 Zusammenfassung</button><button data-act="study-branch">${branchIds(id).every(i=>studySet().has(i))?'★ Alle auf der Studienliste · entfernen':'☆ Alle auf die Studienliste ('+branchIds(id).length+')'}</button></div></details>`:'';
   /* the connections as a small map; the list with the names of all of them is folded below it */
   const drawn=cons.some(e=>N[e.from]&&N[e.to]&&e.from!==e.to),inside=drawn||branchIds(id).some(i=>i!==id&&data.edges.some(e=>e.from===i||e.to===i)),pics=picsOf(n).length>0;
   const tools=`<div class="row sm">${inside?`<button data-map="${esc(id)}">🗺 ${drawn?'Größere Karte':'Karte der Teile'}</button>`:''}<button data-cmp="${esc(id)}">⚖ Vergleichen</button></div>`;
-  const links=cons.length?`<details class="dsec" id="ncon" open><summary>Verbindungen &amp; Wege (${cons.length})</summary>${drawn?'<div id="mapbox" data-in="1"></div>':''}<details class="dsec" id="nlist"${conList||cons.some(e=>!N[e.from]||!N[e.to]||e.from===e.to)?' open':''}><summary>Als Liste</summary>${connRows(cons.filter(e=>e.from===id),'out','Führt zu')+connRows(cons.filter(e=>e.to===id&&e.from!==id),'in','Kommt von')}<div class="hint" style="margin-top:6px">Tippe auf einen Namen, um dorthin zu gehen. ⓘ zeigt die Verbindung selbst.</div></details>${tools}</details>`:tools;
+  const links=cons.length?`<details class="dsec" id="ncon" open><summary>${W('links','Verbindungen &amp; Wege')} (${cons.length})</summary>${drawn?'<div id="mapbox" data-in="1"></div>':''}<details class="dsec" id="nlist"${conList||cons.some(e=>!N[e.from]||!N[e.to]||e.from===e.to)?' open':''}><summary>Als Liste</summary>${connRows(cons.filter(e=>e.from===id),'out',W('out','Führt zu'))+connRows(cons.filter(e=>e.to===id&&e.from!==id),'in',W('in','Kommt von'))}<div class="hint" style="margin-top:6px">Tippe auf einen Namen, um dorthin zu gehen. ⓘ zeigt die Verbindung selbst.</div></details>${tools}</details>`:tools;
   mapId=id;mapE='';mapAll=new Set();
-  $('#detail').innerHTML=`${hrow(n.name)}${n.parent&&N[n.parent]?`<span class="hint">Teil von</span> ${plink(n.parent)}`:'<span class="tag">Oberste Ebene</span>'}
-${synOf(n).length?`<div class="hint" style="margin-top:4px">Auch genannt: ${esc(synOf(n).join(', '))}</div>`:''}${n.en?`<div class="hint" id="nen">Englisch: ${esc(n.en)}</div>`:''}
-<div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Das lernen</button><button data-act="study-toggle" aria-label="${studySet().has(id)?'Auf der Studienliste, entfernen':'Auf die Studienliste'}">${studySet().has(id)?'★ Auf der Studienliste':'☆ Studienliste'}</button>${hasOther(n)?`<button class="olang" data-act="othl" aria-expanded="false" aria-label="${LANG==='de'?'Diesen Text auf Englisch zeigen':'Diesen Text auf Deutsch zeigen'}">🌐 ${LANG==='de'?'EN':'DE'}</button>`:''}</div>${hasOther(n)?'<div id="oth"></div>':''}
-<div class="sec"><b>Funktion &amp; Beschreibung</b>${n.function?fnHtml(n):'<span class="hint">Noch nichts eingetragen.</span>'}</div>
+  $('#detail').innerHTML=`${hrow(n.name)}${n.parent&&N[n.parent]?`<span class="hint">Teil von</span> ${plink(n.parent)}`:`<span class="tag">${W('top','Oberste Ebene')}</span>`}
+${whenTxt(n)?`<div class="when">${whenTxt(n)}</div>`:''}${synOf(n).length?`<div class="hint" style="margin-top:4px">Auch genannt: ${esc(synOf(n).join(', '))}</div>`:''}${n.en?`<div class="hint" id="nen">Englisch: ${esc(n.en)}</div>`:''}
+<div class="row" style="margin-top:10px"><button class="p" data-act="learn-here">🎓 Das lernen</button><button data-act="study-toggle" aria-label="${studySet().has(id)?'Auf der Studienliste, entfernen':'Auf die Studienliste'}">${studySet().has(id)?'★ Auf der Studienliste':'☆ Studienliste'}</button>${hasOther(n)?`<button class="olang" data-act="othl" aria-expanded="false" aria-label="${LANG==='de'?'Diesen Text auf Englisch zeigen':'Diesen Text auf Deutsch zeigen'}">🌐 ${LANG==='de'?'EN':'DE'}</button>`:''}</div>${openBtn(n)}${hasOther(n)?'<div id="oth"></div>':''}
+<div class="sec"><b>${W('about','Funktion &amp; Beschreibung')}</b>${n.function?fnHtml(n):'<span class="hint">Noch nichts eingetragen.</span>'}</div>
 ${sndHtml(n)}
 ${patRefs(n)}
 ${n.note?`<div class="sec note"><b>Meine Notiz</b>${esc(n.note)}</div>`:''}
@@ -927,9 +943,9 @@ function showEdge(id){
   const e=E[id];if(!e)return;
   selE=id;selId=null;ed=null;q.value='';list.style.display='none';q.blur();
   upNode(N[e.from]?e.from:e.to);
-  $('#detail').innerHTML=`<h2>${esc(e.name)}</h2><span class="tag">Verbindung / Weg</span>
+  $('#detail').innerHTML=`<h2>${esc(e.name)}</h2><span class="tag">${W('link','Verbindung / Weg')}</span>
 <div class="sec"><b>Verbindet</b><div class="cr">${pbtn(e.from,'Von')}</div><div class="cr">${pbtn(e.to,'Nach')}</div>${N[e.from]&&N[e.to]?'<div class="row"><button data-act="edgemap">🗺 Auf der Karte zeigen</button></div>':''}</div>
-<div class="sec"><b>Funktion</b>${e.function?esc(e.function):'<span class="hint">Noch nichts eingetragen.</span>'}</div>
+<div class="sec"><b>${W('how','Funktion')}</b>${e.function?esc(e.function):'<span class="hint">Noch nichts eingetragen.</span>'}</div>
 ${e.note?`<div class="sec note"><b>Meine Notiz</b>${esc(e.note)}</div>`:''}
 ${e.etymology?`<div class="sec"><b>Wortherkunft</b>${esc(e.etymology)}</div>`:''}
 ${gallery(e)}
@@ -1061,39 +1077,56 @@ function questions(id,forceExtra){
     const close=[...sib,...kin],v=[...close.slice(0,2),...far,...close.slice(2)];
     return v.length>=3?v.slice(0,3):null;
   };
-  const add=(q,correct,w,img,t)=>{if(w)qs.push({q,correct,w,img:!!img,t})};   /* t: img | name | desc | rel | tf | gap, used by the learning methods */
+  const add=(q,correct,w,img,t,x)=>{if(w)qs.push({q,correct,w,img:!!img,t,...x})};   /* t: img | name | desc | rel | when | where | first | tf | gap, used by the learning methods; edge: asks for the name of a connection */
+  /* an entry with a year is never mixed with one without (a topic is no wrong answer to "which event") */
+  const like=a=>x=>(x.year==null)===(a.year==null),mates=others.filter(like(n));
   const qp=quizPic(n);
-  if(qp){const u=qp.url,pool=others.filter(x=>!nAnc.has(x.id)&&!picsOf(x).some(i=>i.url===u));
-    add(figHtml(qp)+'Welche Struktur zeigt dieses Bild?',n.name,wrong(pool.filter(x=>!nKin(x)),n.name,undefined,n)||wrong(pool,n.name,undefined,n),true,'img')}
+  if(qp){const u=qp.url,pool=mates.filter(x=>!nAnc.has(x.id)&&!picsOf(x).some(i=>i.url===u));
+    add(figHtml(qp)+wq('qpic','Welche Struktur zeigt dieses Bild?'),n.name,wrong(pool.filter(x=>!nKin(x)),n.name,undefined,n)||wrong(pool,n.name,undefined,n),true,'img')}
   if(n.sounds)add('Was hörst du?'+sndBtn(n.sounds[0],true),n.name,wrong(others.filter(x=>x.sounds&&!nAnc.has(x.id)&&!nKin(x)&&!sndLike(n.sounds[0],x.sounds[0])),n.name,undefined,n),false,'snd');
-  if(n.function)add(`Zu welcher Struktur passt diese Beschreibung?<blockquote>${esc(maskPhrase(n))}</blockquote>`,n.name,wrong(others.filter(x=>x.function&&!same(x.function,n.function)),n.name,undefined,n),false,'name');
+  if(n.function)add(wq('qname','Zu welcher Struktur passt diese Beschreibung?')+`<blockquote>${esc(maskPhrase(n))}</blockquote>`,n.name,wrong(mates.filter(x=>x.function&&!same(x.function,n.function)),n.name,undefined,n),false,'name');
   if(n.etymology)add(`Welcher Begriff hat diese Herkunft?<blockquote>${esc(n.etymology)}</blockquote>`,n.name,wrong(others.filter(x=>x.etymology&&!same(x.etymology,n.etymology)),n.name,undefined,n),false,'name');
-  if(n.parent&&N[n.parent]){const p=N[n.parent];add(`Zu welcher größeren Struktur gehört <b>${esc(n.name)}</b>?`,p.name,wrong(others.filter(x=>!nAnc.has(x.id)&&!ancNames.has(x.name)),p.name,undefined,p),false,'rel')}
+  if(n.parent&&N[n.parent]){const p=N[n.parent];add(wq('qpart',`Zu welcher größeren Struktur gehört <b>${esc(n.name)}</b>?`,{a:n.name}),p.name,wrong(others.filter(x=>like(p)(x)&&!nAnc.has(x.id)&&!ancNames.has(x.name)),p.name,undefined,p),false,'rel')}
   data.edges.forEach(e=>{
     if(e.from!==id&&e.to!==id)return;
     const out=e.from===id,o=N[out?e.to:e.from];if(!o)return;
     const ends=out?`von <b>${esc(n.name)}</b> nach <b>${esc(o.name)}</b>`:`von <b>${esc(o.name)}</b> nach <b>${esc(n.name)}</b>`;
-    add(`Wie heißt die Verbindung ${ends}?`,e.name,wrong(data.edges.filter(x=>x.id!==e.id&&!(x.from===e.from&&x.to===e.to)),e.name),false,'rel');
+    add(wq('qlink',`Wie heißt die Verbindung ${ends}?`,{a:out?n.name:o.name,b:out?o.name:n.name}),e.name,wrong(data.edges.filter(x=>x.id!==e.id&&!(x.from===e.from&&x.to===e.to)),e.name),false,'rel',{edge:1});
     const oAnc=ancs(o),oKin=kinOf(o),alsoEnd=new Set(data.edges.filter(x=>x.name===e.name&&(out?x.from===id:x.to===id)).map(x=>out?x.to:x.from));
-    const pool=data.nodes.filter(x=>x.id!==o.id&&!oAnc.has(x.id)&&!alsoEnd.has(x.id));
-    add(out?`Die Verbindung <b>${esc(e.name)}</b> führt von <b>${esc(n.name)}</b> zu welcher Struktur?`:`<b>${esc(n.name)}</b> empfängt <b>${esc(e.name)}</b> von welcher Struktur?`,o.name,wrong(pool.filter(x=>!oKin(x)),o.name,undefined,o)||wrong(pool,o.name,undefined,o),false,'rel');
+    const pool=data.nodes.filter(x=>x.id!==o.id&&like(o)(x)&&!oAnc.has(x.id)&&!alsoEnd.has(x.id));
+    add(out?wq('qto',`Die Verbindung <b>${esc(e.name)}</b> führt von <b>${esc(n.name)}</b> zu welcher Struktur?`,{a:n.name,c:e.name}):wq('qfrom',`<b>${esc(n.name)}</b> empfängt <b>${esc(e.name)}</b> von welcher Struktur?`,{a:n.name,c:e.name}),o.name,wrong(pool.filter(x=>!oKin(x)),o.name,undefined,o)||wrong(pool,o.name,undefined,o),false,'rel');
   });
+  /* When and where: wrong years come from entries of about the same time, but at least five years apart; wrong places lie at least 150 km away */
+  if(n.year!=null){
+    const l=[],o=mates.map(x=>x.year).sort((a,b)=>Math.abs(a-n.year)-Math.abs(b-n.year));
+    for(const y of o)if(l.length<9&&[n.year,...l].every(z=>Math.abs(z-y)>4))l.push(y);
+    if(l.length>2)add(`Wann war das: <b>${esc(n.name)}</b>?`,yearTxt(n.year),shuffle(l).slice(0,3).map(yearTxt),false,'when');
+  }
+  if(n.place&&!(n.place.match(/\p{Lu}\p{L}{2,}/gu)||[]).some(w=>n.name.includes(w))){
+    const far=x=>!n.geo||!x.geo||Math.hypot(x.geo[0]-n.geo[0],(((x.geo[1]-n.geo[1]+540)%360)-180)*Math.cos(n.geo[0]*Math.PI/180))*111>150;
+    add(`Wo war das: <b>${esc(n.name)}</b>?`,n.place,wrong(mates.filter(x=>x.place&&far(x)),n.place,x=>x.place),false,'where');
+  }
   /* True / false and fill-the-gap: extra question kinds that use the same texts (switch in Study settings) */
   if(!extraQ&&!forceExtra)return qs;
+  if(n.year!=null){
+    const l=[n],o=shuffle(mates.filter(x=>x.name!==n.name)).sort((a,b)=>Math.abs(a.year-n.year)-Math.abs(b.year-n.year)).filter(x=>Math.abs(x.year-n.year)>4).slice(0,12);
+    for(const x of shuffle(o))if(l.length<3&&l.every(z=>Math.abs(z.year-x.year)>4))l.push(x);
+    if(l.length>2){l.sort((a,b)=>a.year-b.year);qs.push({t:'first',img:false,q:'Was war zuerst?',correct:l[0].name,w:[l[1].name,l[2].name],ids:l.map(x=>x.id)})}
+  }
   const pick1=(arr,focus)=>{const a=shuffle([...arr]);a.sort((x,y)=>rank(x,focus)-rank(y,focus));return a[0]||null};
   const base=nm=>nm.replace(/\(.*?\)/g,' ').replace(/\s+/g,' ').trim();
   const swap=(txt,from,to)=>{const b=base(from.name);return b?txt.replace(nameRx(b),()=>base(to)):txt};
   if(n.function){
-    const t=Math.random()<.5,o=t?null:pick1(others.filter(x=>x.function&&!same(x.function,n.function)),n);
+    const t=Math.random()<.5,o=t?null:pick1(mates.filter(x=>x.function&&!same(x.function,n.function)),n);
     if(t||o)qs.push({kind:'tf',img:false,q:'Richtig oder falsch?<blockquote><b>'+esc(n.name)+'</b>: '+esc(t?n.function:swap(o.function,o,n.name))+'</blockquote>',correct:t?'Richtig':'Falsch',w:[t?'Falsch':'Richtig'],fixed:true,t:'tf'});
   }
   if(n.function){
-    const clip=optClip,w=wrong(others.filter(x=>x.function),clip(n.function),x=>clip(x.function),n);
+    const clip=optClip,w=wrong(mates.filter(x=>x.function),clip(n.function),x=>clip(x.function),n);
     if(w)qs.push({kind:'rev',t:'desc',img:false,q:'Welche Beschreibung passt zu <b>'+esc(n.name)+'</b>?',correct:clip(n.function),w});
   }
   if(n.parent&&N[n.parent]){
-    const p=N[n.parent],t=Math.random()<.5,o=t?null:pick1(others.filter(x=>!nAnc.has(x.id)&&!ancNames.has(x.name)),p);
-    if(t||o)qs.push({kind:'tf',img:false,q:'Richtig oder falsch?<blockquote><b>'+esc(n.name)+'</b> gehört zu <b>'+esc((t?p:o).name)+'</b>.</blockquote>',correct:t?'Richtig':'Falsch',w:[t?'Falsch':'Richtig'],fixed:true,t:'rel'});
+    const p=N[n.parent],t=Math.random()<.5,o=t?null:pick1(others.filter(x=>like(p)(x)&&!nAnc.has(x.id)&&!ancNames.has(x.name)),p);
+    if(t||o)qs.push({kind:'tf',img:false,q:'Richtig oder falsch?<blockquote>'+wq('spart','<b>'+esc(n.name)+'</b> gehört zu <b>'+esc((t?p:o).name)+'</b>.',{a:n.name,b:(t?p:o).name})+'</blockquote>',correct:t?'Richtig':'Falsch',w:[t?'Falsch':'Richtig'],fixed:true,t:'rel'});
   }
   if(n.function){
     const STOP=new Set(LANG==='de'?'zwischen,während,dadurch,deshalb,innerhalb,außerhalb,gegenüber,mehrere,verschiedene,verschiedenen,bestimmte,bestimmten,gewöhnlich,meistens,hauptsächlich,wichtigste,wichtigsten,anderen,anderer,zusammen,oberhalb,unterhalb,entlang,besteht,verbindet,enthält,enthalten,ungefähr,besonders,außerdem,manchmal,möglich,dieselbe,dasselbe,verlaufen,verläuft'.split(','):'between,through,during,because,therefore,however,whereas,without,within,towards,against,another,several,various,certain,usually,mainly,mostly,called,located,involved,responsible,important,different,together,something,provides,produces,controls,carries'.split(','));
@@ -1121,6 +1154,8 @@ function whyNot(q,picked,id){
 }
 function whyText(q,picked){
   if(!q||picked==null||picked===q.correct||q.kind==='tf'||q.kind==='gap')return '';
+  if(q.t==='first')return '<div class="why">'+q.ids.map(i=>N[i]).filter(Boolean).map(n=>yearTxt(n.year)+': '+link(n.id,n.name)).join('<br>')+'</div>';
+  if(q.t==='when'||q.t==='where'){const n=data.nodes.find(x=>q.t==='when'?x.year!=null&&yearTxt(x.year)===picked:x.place===picked);return n?`<div class="why">${esc(picked)}: ${link(n.id,n.name)}</div>`:''}
   if(q.kind==='rev'){const n=data.nodes.find(x=>x.function&&optClip(x.function)===picked);return n?`<div class="why">Diese Beschreibung gehört zu ${link(n.id,n.name)}.</div>`:''}
   const n=data.nodes.find(x=>x.name===picked),e=n?null:data.edges.find(x=>x.name===picked);
   if(n&&n.function)return `<div class="why">Du hast gewählt: ${link(n.id,n.name)}: ${esc(n.function)}</div>`;
@@ -1609,22 +1644,23 @@ function cardList(scope){
 const markImgFront=c=>{c.imgFront=c.kind==='n'&&!!(N[c.id]&&quizPic(N[c.id]))&&Math.random()<.5;return c};
 const backOf=c=>(c.imgFront?hrow(nm(c.id)):'')+cardBack(c);
 function cardFront(c){
-  if(c.imgFront)return figHtml(quizPic(N[c.id])||picsOf(N[c.id])[0])+'<h2 style="margin-top:4px">Welche Struktur ist das?</h2><span class="tag">Nenne sie, dann zeige die Antwort</span>';
-  if(c.kind==='n'){const n=N[c.id];return `${hrow(n.name)}<span class="tag">${n.parent?'Teil von '+esc(nm(n.parent)):'Oberste Ebene'}</span>`}
-  const e=E[c.id];return `<h2>${esc(e.name)}</h2><span class="tag">Verbindung / Weg</span><div class="hint" style="margin-top:12px">Wo beginnt sie, wohin führt sie, und was bewirkt sie?</div>`;
+  if(c.imgFront)return figHtml(quizPic(N[c.id])||picsOf(N[c.id])[0])+'<h2 style="margin-top:4px">'+W('which','Welche Struktur ist das?')+'</h2><span class="tag">Nenne sie, dann zeige die Antwort</span>';
+  if(c.kind==='n'){const n=N[c.id];return `${hrow(n.name)}<span class="tag">${n.parent?'Teil von '+esc(nm(n.parent)):W('top','Oberste Ebene')}</span>`}
+  const e=E[c.id];return `<h2>${esc(e.name)}</h2><span class="tag">${W('link','Verbindung / Weg')}</span><div class="hint" style="margin-top:12px">${W('qlinkcard','Wo beginnt sie, wohin führt sie, und was bewirkt sie?')}</div>`;
 }
 function cardBack(c){
   const out=[];
   if(c.kind==='n'){
     const n=N[c.id];if(!n)return '';
     const ks=kids[c.id]||[],cons=data.edges.filter(e=>e.from===c.id||e.to===c.id);
-    if(n.function)out.push(csec('Funktion',esc(n.function)));
+    if(whenTxt(n))out.push(csec('Wann und wo',whenTxt(n)));
+    if(n.function)out.push(csec(W('about','Funktion'),esc(n.function)));
     if(synOf(n).length)out.push(csec('Auch genannt',esc(synOf(n).join(', '))));
     if(n.note)out.push(csec('Meine Notiz',esc(n.note)));
     if(n.sounds)out.push(csec('So klingt es',n.sounds.map(x=>sndBtn(x)).join('')));
     {const p=picsOf(n)[0];if(p&&!c.imgFront)out.push(figHtml(p))}
     if(n.etymology)out.push(csec('Wortherkunft',esc(n.etymology)));
-    if(ks.length)out.push(csec('Besteht aus',ks.slice(0,12).map(k=>esc(N[k].name)).join(', ')+(ks.length>12?' …':'')));
+    if(ks.length)out.push(csec(W('consists','Besteht aus'),ks.slice(0,12).map(k=>esc(N[k].name)).join(', ')+(ks.length>12?' …':'')));
     if(cons.length)out.push(csec('Verbindungen',cons.slice(0,8).map(e=>esc(e.name)+' ('+(e.from===c.id?'→ '+esc(nm(e.to)):'← '+esc(nm(e.from)))+')').join('; ')));
   }else{
     const e=E[c.id];if(!e)return '';
@@ -1825,7 +1861,7 @@ function questionFor(c){
   let qs;
   const flt=LFILTER[learnMode],force=!!flt;
   if(c.kind==='n')qs=questions(c.id,force);
-  else{const e=E[c.id];qs=e?questions(e.from,force).filter(x=>x.correct===e.name&&x.q.startsWith('Wie heißt die Verbindung')):[]}
+  else{const e=E[c.id];qs=e?questions(e.from,force).filter(x=>x.correct===e.name&&x.edge):[]}
   if(flt)qs=qs.filter(flt);
   if(!qs.length)return null;
   const im=qs.filter(x=>x.img);   /* a structure with a picture is asked about it in about every other round */
@@ -1991,7 +2027,7 @@ function drawLearn(){
     const after=ans?`<div class="fdb ${right?'ok':'no'}"><b>${right?'✓ Richtig':'✗ Nicht ganz'}</b> <span class="hint">${st.typed?'Du hast getippt: '+esc(st.typed):'Keine Antwort'}</span><h2 style="margin:6px 0">${esc(n.name)}</h2>${cardBack({...c,imgFront:false})}</div>`+
       (right?`<div class="rt4"><button data-lrate="2"><span>Schwer</span><small>${pv[1]}</small></button><button class="yes" data-lrate="3"><span>Gut</span><small>${pv[2]}</small></button><button data-lrate="4"><span>Leicht</span><small>${pv[3]}</small></button></div><div class="rt"><button data-act="lshow">📍 In der Gliederung</button></div>`
         :`<div class="rt"><button data-act="lshow">📍 In der Gliederung</button><button class="p" data-act="lnext">Weiter ➔</button></div>`):'';
-    box.innerHTML=head+bar+`<div class="fc">${quizPic(n)?figHtml(quizPic(n)):''}<p style="margin-top:0"><b>Tippe den Namen dieser Struktur</b></p><p>${esc(maskName(n))}</p>${n.parent?`<span class="tag">Teil von ${esc(nm(n.parent))}</span>`:''}`+
+    box.innerHTML=head+bar+`<div class="fc">${quizPic(n)?figHtml(quizPic(n)):''}<p style="margin-top:0"><b>${W('which','Tippe den Namen dieser Struktur')}</b></p><p>${esc(maskName(n))}</p>${n.parent?`<span class="tag">Teil von ${esc(nm(n.parent))}</span>`:''}`+
       (ans?'':`<input id="ltype" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Deine Antwort" style="margin-top:10px"><div class="rt"><button class="p" data-act="ltcheck">Prüfen</button><button data-act="ltskip">Weiß ich nicht</button></div>`)+after+`</div>`+(ans?'':undoBtn(ls.undo));
     if(!ans){const inp=$('#ltype');if(inp){inp.onkeydown=e=>{if(e.key==='Enter')ACT.ltcheck()}}}
   }else if(st.mode==='q'){
@@ -3157,8 +3193,8 @@ const GH_BASE='https://raw.githubusercontent.com/HolgerBuick/colab-knowledge-gra
 let caseSrc=null;
 /* files once loaded stay on the device (same store as in sw.js), so changing the language back needs no download */
 const dstore=()=>window.caches&&webVersion()?caches.open('wg-data').catch(()=>null):Promise.resolve(null);
-const durl=f=>new URL(catBase+f,location.href).href;
-const keepFile=(f,b)=>{dstore().then(c=>c&&c.put(durl(f),new Response(b,{headers:{'Content-Type':'application/json'}}))).catch(()=>{})};
+const durl=(f,base)=>new URL((base||catBase)+f,location.href).href;
+const keepFile=(f,b,base)=>{dstore().then(c=>c&&c.put(durl(f,base),new Response(b,{headers:{'Content-Type':'application/json'}}))).catch(()=>{})};
 /* a dead connection must not wait forever */
 const netOpt=ms=>({cache:'no-store',...(window.AbortSignal&&AbortSignal.timeout?{signal:AbortSignal.timeout(ms)}:{})});
 async function loadIndex(saved){
@@ -3173,17 +3209,31 @@ async function loadIndex(saved){
   const f=x=>x&&typeof x.file==='string'&&/^(?:de\/)?[\w.-]+\.json$/.test(x.file);
   if(LANG==='de'&&c.cases&&f(c.cases.de))caseSrc=c.cases.de;
   {const p=LANG==='de'&&c.pictures&&c.pictures.de||c.pictures;apSrc=p&&isStr(p.file)&&/^pictures\/[\w-]+\.json$/.test(p.file)?p:null}
-  catOther={};c.datasets.forEach(e=>{if(e&&f(e)&&f(e.de))catOther[e.title]=LANG==='de'?e:{...e,...e.de}});
-  catItems=c.datasets.filter(e=>e&&typeof e.title==='string'&&f(e)).map(e=>LANG==='de'&&f(e.de)?{...e,...e.de}:e);
+  const read=l=>{l.forEach(e=>{if(e&&f(e)&&f(e.de))oth[e.title]=LANG==='de'?e:{...e,...e.de}});return l.filter(e=>e&&typeof e.title==='string'&&f(e)).map(e=>LANG==='de'&&f(e.de)?{...e,...e.de}:e)},oth={};
+  const own=read(c.datasets.map(e=>e&&{...e,base:undefined}));
+  /* catalogs of other apps ("sources"): their datasets are listed below the own ones. One that does not answer never holds up the own catalog */
+  const src=(Array.isArray(c.sources)?c.sources:[]).filter(x=>x&&isStr(x.url)&&/^https:\/\/[^/]+\/(?:.*\/)?$/.test(x.url));
+  const more=await Promise.all(src.map(x=>srcItems(x.url,saved).catch(()=>[])));
+  const has=new Set(own.map(e=>e.title)),l=[];
+  more.flat().forEach(e=>{if(e&&!has.has(e.title)){has.add(e.title);l.push(e)}});
+  const add=read(l);catOther=oth;catItems=[...own,...add];
+}
+async function srcItems(base,saved){
+  const kept=async()=>{const s=await dstore(),r=s&&await s.match(durl('index.json',base));return r?r.text():''};
+  let tx='';
+  if(!saved)try{const r=await fetch(base+'index.json',netOpt(6000));if(r.ok){tx=await r.text();JSON.parse(tx);keepFile('index.json',tx,base)}}catch(e){tx=''}
+  if(!tx)tx=await kept();
+  const c=JSON.parse(tx);
+  return c.datasets.filter(e=>e&&isStr(e.title)).map(e=>({...e,base,from:String(c.name||new URL(base).hostname)}));
 }
 /* one dataset file; the fingerprint must match the catalog, so that an older saved copy never counts as the new version */
 async function fetchDataset(e){
   const can=!!(e.sha1&&window.crypto&&crypto.subtle),
     same=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-1',b))].map(x=>x.toString(16).padStart(2,'0')).join('').startsWith(e.sha1);
-  if(can)try{const c=await dstore(),m=c&&await c.match(durl(e.file));if(m){const b=await m.arrayBuffer();if(await same(b))return new TextDecoder().decode(b)}}catch(x){}
-  const r=await fetch(catBase+e.file,netOpt(60000));if(!r.ok)throw new Error('HTTP '+r.status);
+  if(can)try{const c=await dstore(),m=c&&await c.match(durl(e.file,e.base));if(m){const b=await m.arrayBuffer();if(await same(b))return new TextDecoder().decode(b)}}catch(x){}
+  const r=await fetch((e.base||catBase)+e.file,netOpt(60000));if(!r.ok)throw new Error('HTTP '+r.status);
   const b=await r.arrayBuffer();
-  if(can){if(!await same(b))throw new Error('die neue Fassung ist noch nicht angekommen, versuche es in ein paar Minuten noch einmal');keepFile(e.file,b.slice(0))}
+  if(can){if(!await same(b))throw new Error('die neue Fassung ist noch nicht angekommen, versuche es in ein paar Minuten noch einmal');keepFile(e.file,b.slice(0),e.base)}
   return new TextDecoder().decode(b);
 }
 /* one structure in the other language, below its name; the app itself stays in its language */
@@ -3207,9 +3257,10 @@ async function showOther(){
   box.innerHTML=h;b.setAttribute('aria-expanded','true');
 }
 /* catalog datasets that are not on this device */
-const missing=()=>catItems.filter(e=>!lib[e.title]);
+const ownItems=()=>catItems.filter(e=>!e.base);   /* datasets of other apps are only added one by one, on purpose */
+const missing=()=>ownItems().filter(e=>!lib[e.title]);
 const sizeOf=l=>{const b=l.reduce((s,e)=>s+(+e.bytes||0),0);return b>=1e6?(b/1e6).toLocaleString(LANG,{maximumFractionDigits:1})+' MB':Math.round(b/1024)+' KB'};
-const welInfo=()=>catItems.length?`${catItems.length} Datensätze mit ${catItems.reduce((s,e)=>s+(+e.structures||0),0).toLocaleString(LANG)} Strukturen, zusammen nur ${sizeOf(catItems)}. Danach geht alles ohne Internet.`:'Alle Datensätze des Katalogs kommen mit einem Tipp. Danach geht alles ohne Internet.';
+const welInfo=()=>catItems.length?`${ownItems().length} Datensätze mit ${ownItems().reduce((s,e)=>s+(+e.structures||0),0).toLocaleString(LANG)} Strukturen, zusammen nur ${sizeOf(ownItems())}. Danach geht alles ohne Internet.`:'Alle Datensätze des Katalogs kommen mit einem Tipp. Danach geht alles ohne Internet.';
 /* titles the user already knows about: only datasets that are really new are offered on Today */
 let catSeen=[];
 async function markSeen(ts){const s=new Set([...catSeen,...ts]);if(s.size!==catSeen.length){catSeen=[...s];await kvSet('catSeen',catSeen)}}
@@ -3249,9 +3300,9 @@ async function openCatalog(){
 }
 function renderCatalog(){
   const ups=catItems.filter(needsUpdate).length,mis=missing();
-  $('#catList').innerHTML=(mis.length>1?`<div class="box"><b>${mis.length} Datensätze sind noch nicht auf diesem Gerät</b> <span class="hint">(${sizeOf(mis)})</span><br><button class="p" data-getall style="margin-top:8px">⬇ Alle holen</button></div>`:'')+`<label class="chk" style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" id="autoUpd" style="width:20px;height:20px;flex:none;margin:0"${autoUpd?' checked':''}> Datensätze automatisch aktualisieren</label>`+(ups?`<div class="box"><b>${ups} Aktualisierung${ups>1?'en':''} verfügbar</b><p class="hint">Berichtigte und verbesserte Texte. Dein Lernstand, Notizen, Bilder und eigene Einträge bleiben. Zurück geht es unter Mehr → Meine Datensätze.</p>${ups>1?'<button class="p" data-cupall>🔄 Alle aktualisieren</button>':''}</div>`:'')+(catItems.length?catItems.map((e,i)=>({e,i,o:needsUpdate(e)?0:lib[e.title]?2:1})).sort((a,b)=>a.o-b.o||a.i-b.i).map(({e,i})=>{
+  $('#catList').innerHTML=(mis.length>1?`<div class="box"><b>${mis.length} Datensätze sind noch nicht auf diesem Gerät</b> <span class="hint">(${sizeOf(mis)})</span><br><button class="p" data-getall style="margin-top:8px">⬇ Alle holen</button></div>`:'')+`<label class="chk" style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" id="autoUpd" style="width:20px;height:20px;flex:none;margin:0"${autoUpd?' checked':''}> Datensätze automatisch aktualisieren</label>`+(ups?`<div class="box"><b>${ups} Aktualisierung${ups>1?'en':''} verfügbar</b><p class="hint">Berichtigte und verbesserte Texte. Dein Lernstand, Notizen, Bilder und eigene Einträge bleiben. Zurück geht es unter Mehr → Meine Datensätze.</p>${ups>1?'<button class="p" data-cupall>🔄 Alle aktualisieren</button>':''}</div>`:'')+(catItems.length?catItems.map((e,i)=>({e,i,o:needsUpdate(e)?0:lib[e.title]?2:1})).sort((a,b)=>!!a.e.base-!!b.e.base||a.o-b.o||a.i-b.i).map(({e,i},k,all)=>{
     const inLib=!!lib[e.title],up=needsUpdate(e),have=inLib&&!up;
-    return `<div class="li${have?' have':''}"><div><b>${have?'✓ ':''}${esc(have?dsHead(e.title):dsN(e.title))}</b>${up&&inLib?' <span class="tag">Neuerung da</span>':''}<br><span class="hint">${have?'in der Bibliothek · ':''}${+e.structures||0} Strukturen · ${+e.connections||0} Verbindungen${!have&&e.bytes?' · '+Math.round(e.bytes/1024)+' KB':''}</span>${e.description&&!have?'<div class="hint" style="margin-top:4px">'+esc(e.description)+'</div>':''}</div><div class="row" style="margin:0">${up?`<button class="p" data-cupd="${i}">🔄 Aktualisieren</button>`:`<button${inLib?'':' class="p"'} data-cadd="${i}">${inLib?'Neu holen':'Hinzufügen'}</button>`}</div></div>`}).join(''):'<p class="hint">Der Katalog ist leer.</p>');
+    return (e.base&&(!k||all[k-1].e.from!==e.from)?`<h3 style="margin:18px 0 4px">Mehr aus ${esc(e.from)}</h3>`:'')+`<div class="li${have?' have':''}"><div><b>${have?'✓ ':''}${esc(have?dsHead(e.title):dsN(e.title))}</b>${up&&inLib?' <span class="tag">Neuerung da</span>':''}<br><span class="hint">${have?'in der Bibliothek · ':''}${e.base?`${+e.structures||0} Einträge`:`${+e.structures||0} Strukturen`} · ${+e.connections||0} Verbindungen${!have&&e.bytes?' · '+Math.round(e.bytes/1024)+' KB':''}</span>${e.description&&!have?'<div class="hint" style="margin-top:4px">'+esc(e.description)+'</div>':''}</div><div class="row" style="margin:0">${up?`<button class="p" data-cupd="${i}">🔄 Aktualisieren</button>`:`<button${inLib?'':' class="p"'} data-cadd="${i}">${inLib?'Neu holen':'Hinzufügen'}</button>`}</div></div>`}).join(''):'<p class="hint">Der Katalog ist leer.</p>');
 }
 async function updateFromCatalog(items,btn){
   btn.disabled=true;btn.textContent='Aktualisiere…';
@@ -3947,7 +3998,7 @@ const CONF_DONE=3,confKey=(a,b)=>[a,b].sort().join('|');
 const confClean=v=>v&&typeof v.a==='string'&&typeof v.b==='string'&&v.a!==v.b&&v.n>0&&Number.isFinite(v.d)?{a:v.a,b:v.b,n:v.n|0,ok:Math.max(0,v.ok|0),due:+v.due||0,d:v.d}:null;
 /* the two structures behind a wrong answer: [right one, picked one], or null when the options were no structures */
 function confPair(q,picked,id){
-  if(!q||picked==null||picked===q.correct||q.kind==='tf'||q.kind==='gap'||q.q.startsWith('Wie heißt die Verbindung'))return null;
+  if(!q||picked==null||picked===q.correct||q.kind==='tf'||q.kind==='gap'||q.edge||['when','where','first'].includes(q.t))return null;
   const by=t=>data.nodes.find(x=>x.name===t);
   const a=q.kind==='rev'||q.t==='name'||q.t==='img'?N[id]:by(q.correct),b=q.kind==='rev'?data.nodes.find(x=>x.function&&optClip(x.function)===picked):by(picked);
   return a&&b&&a.id!==b.id&&a.name!==b.name?[a.id,b.id]:null;
@@ -3999,9 +4050,9 @@ function cmpHtml(a,b){
   const rb=new Set(rootsOf(B.etymology).map(r=>r.k));rootsOf(A.etymology).filter(r=>rb.has(r.k)).forEach(r=>com.push('Gleicher Wortstamm: '+rootLink(r)+'.'));
   const pic=n=>picsOf(n)[0]?figHtml(picsOf(n)[0]):'';
   return (com.length?`<div class="sec note"><b>Gemeinsam</b>${com.join('<br>')}</div>`:'')+
-    `<div class="cmp"><h3>${link(a,A.name)}</h3><h3>${link(b,B.name)}</h3>`+row('Bild',pic)+row('Was es tut',n=>n.function?esc(n.function):'')+row('Teil von',n=>n.parent&&N[n.parent]?link(n.parent,nm(n.parent)):'')+
-    row('Herkunft des Namens',n=>esc(n.etymology||''))+row('Auch genannt',n=>esc(synOf(n).join(', ')))+row('Meine Notiz',n=>esc(n.note||''))+row('Besteht aus',n=>few(kids[n.id]||[],i=>link(i,nm(i))))+
-    row('Führt zu',n=>few(out(n.id),e=>link(e.to,nm(e.to))+`<br><small class="hint">${esc(e.name)}</small>`))+row('Kommt von',n=>few(inn(n.id),e=>link(e.from,nm(e.from))+`<br><small class="hint">${esc(e.name)}</small>`))+'</div>';
+    `<div class="cmp"><h3>${link(a,A.name)}</h3><h3>${link(b,B.name)}</h3>`+row('Bild',pic)+row(W('about','Was es tut'),n=>n.function?esc(n.function):'')+row('Teil von',n=>n.parent&&N[n.parent]?link(n.parent,nm(n.parent)):'')+
+    row('Herkunft des Namens',n=>esc(n.etymology||''))+row('Auch genannt',n=>esc(synOf(n).join(', ')))+row('Meine Notiz',n=>esc(n.note||''))+row('Wann und wo',n=>whenTxt(n))+row(W('consists','Besteht aus'),n=>few(kids[n.id]||[],i=>link(i,nm(i))))+
+    row(W('out','Führt zu'),n=>few(out(n.id),e=>link(e.to,nm(e.to))+`<br><small class="hint">${esc(e.name)}</small>`))+row(W('in','Kommt von'),n=>few(inn(n.id),e=>link(e.from,nm(e.from))+`<br><small class="hint">${esc(e.name)}</small>`))+'</div>';
 }
 function showCmp(a,b){
   if(!N[a])return;if(b===a||!N[b])b='';
@@ -4454,7 +4505,7 @@ async function hostOpen(){
   if(m[1]+'/'+id===hostId)return;
   try{
     await catReady();
-    const e=catItems.find(e=>slugOf(e)===m[1]);if(!e)return;
+    const f=()=>catItems.find(e=>slugOf(e)===m[1]);let e=f();if(!e){await loadIndex();e=f()}if(!e)return;
     if(!lib[e.title]){const j=parseDataset(await fetchDataset(e));j.meta.title=e.title;if(!lib[e.title])await addDataset(j,e.sha1)}
     const open=()=>{if(switchTo(e.title)&&N[id]){hostId=m[1]+'/'+id;selectNode(id)}},n=lib[e.title].data.nodes.find(n=>n.id===id);
     if(no!==hostNo||!n)return;
@@ -4468,8 +4519,8 @@ async function hostKeep(){
   try{
     if('serviceWorker' in navigator)await navigator.serviceWorker.ready;
     await loadIndex();
-    const all=catItems.length+1;let n=1;hostSay('offline',{fertig:n,gesamt:all});
-    await Promise.all(catItems.map(async e=>{await fetchDataset(e);hostSay('offline',{fertig:++n,gesamt:all})}));
+    const all=ownItems().length+1;let n=1;hostSay('offline',{fertig:n,gesamt:all});
+    await Promise.all(ownItems().map(async e=>{await fetchDataset(e);hostSay('offline',{fertig:++n,gesamt:all})}));
   }catch(e){hostSay('offline',{fehler:true})}
 }
 

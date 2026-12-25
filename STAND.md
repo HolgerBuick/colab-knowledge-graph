@@ -56,6 +56,7 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-25: **Bilder zum Harnsystem** (76, zusammen 612; `datasets/pictures/urinary.txt`). Verworfen: distaler Tubulus (Vorlage hat einen Fehler), juxtaglomeruläre Zellen (unklar), Nierenbecken (nur Embryobild). Auf dem Handy ungeprüft. Offen: Hormone, Immun, Fortpflanzung, Haut und Sinne, Zelle.
 - 2026-12-25: Die Lern-App läuft jetzt auch im Baukasten neben dem 3D-Modell (`#id=<Datei>/<Struktur>`, `tests/test_embedded.py`). Zwei offene Fenster überschreiben sich nicht mehr den Lernstand.
 - 2026-12-25: **Bilder zu den Hormonen** (126, zusammen 738; `datasets/pictures/endocrine.txt`). Verworfen u. a. parakrines Signal, Schilddrüsenperoxidase (Bakterienenzym), Aldosteronsynthase (unleserlich), Plazentalaktogen (Lizenz), Eisprung-Foto (überbelichtet). Auf dem Handy ungeprüft. Offen: Immun, Fortpflanzung, Haut und Sinne, Zelle.
+- 2026-12-25: ChronoGlobe angeschlossen (Probestück): Katalog zeigt „Mehr aus ChronoGlobe“ mit „Weltgeschichte 1347–1789“ (69 Ereignisse, 77 Folgen, de/en); Fragen nach Jahr, Ort und Reihenfolge; Knopf zum Globus und zurück. Auf dem Handy noch ungeprüft. Offen: Antworten durch Tippen auf den Globus (über den Baukasten), mehr Ereignisse.
 
 ## Offen / nächste Schritte
 
