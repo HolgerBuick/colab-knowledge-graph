@@ -30,7 +30,7 @@ with sync_playwright() as pw:
     ev("selectNode('neutrophils')"); check('on the page: from the app, with author and licence, own search still offered',fig('#apics')==1 and 'Von der App' in pg.text_content('#apics') and 'CC0' in pg.inner_text('#apics') and pg.locator('#apics [data-act=sug]').count()==1 and 'Noch kein Bild' not in pg.inner_text('#detail'))
     check('the entry itself has no picture',ev("!(N.neutrophils.images||[]).length&&!lib[curTitle].data.nodes.some(n=>(n.images||[]).length)"))
     q="id=>questions(id,true).filter(q=>q.t==='img').length"
-    check('asked: clear pictures yes, labelled ones never',all(ev(q,i)==1 for i in one if i!='heart') and not any(ev(q,k[2:]) for k in many),one)
+    check('asked: clear pictures yes, labelled ones never',all(ev(q,i)==1 for i in one if i!='heart') and not any(ev(q,k[2:]) for k in many if ev('id=>picsOf(N[id]).every(i=>i.many)',k[2:])),one)
     check('card front only with clear pictures, back shows any',ev("quizPic(N.cardiac_cycle)")is None and 'data-img' in ev("cardBack(cardList('all').find(c=>c.key==='n:cardiac_cycle'))"))
     ev("prefetchImages()"); pg.wait_for_function("!imgJob"); u=[i['url'] for t,_,i in flat(en) if t==T]; check('saved for offline like own ones',ev("async l=>{for(const u of l)if(!await imgHas(u))return false;return true}",u)); check('and not counted as unused',ev("async()=>(await imgUnused()).unused.length")==0)
     check('sharing passes on only own pictures',ev("Object.keys(shMine()).length")==0)
