@@ -17,7 +17,7 @@ with sync_playwright() as pw:
     ev("d=>addDataset(d)",ALL[0]); op(ALL[0]['meta']['title']); check('one dataset alone: no switch for all datasets',not ev("manyDs()"))
     ev("async l=>{for(const d of l)await addDataset(d)}",ALL[1:]); S='Human Skin and Senses'; op(S)
     # ---- network
-    ms=ev("(()=>{netC=null;const t=performance.now();netAll();return performance.now()-t})()"); G=ev("[Object.keys(netAll().N).length,netAll().edges.length,data.nodes.length]"); check('network is built quickly',ms<700,(round(ms),G))
+    ms=ev("(()=>{netC.clear();const t=performance.now();netAll();return performance.now()-t})()"); G=ev("[Object.keys(netAll().N).length,netAll().edges.length,data.nodes.length]"); check('network is built quickly',ms<700,(round(ms),G))
     check('no point holds two structures of one dataset',ev("Object.values(netAll().N).every(c=>new Set(c.src.map(s=>s.t)).size===c.src.length)"))
     check('every connection has both ends',ev("netAll().edges.every(e=>netAll().N[e.from]&&netAll().N[e.to]&&e.from!==e.to)"))
     src=lambda t,i:(op(t),ev("i=>netAll().N[i].src.map(s=>s.t).sort()",i))[1]
