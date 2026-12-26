@@ -18,7 +18,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         if f in state['fail']: return s.send_error(503)
         if not s.path.startswith('/datasets/'): return super().do_GET()
         if f=='index.json':
-            c=copy.deepcopy(CAT); c['datasets']=[d for d in c['datasets'] if not state['only'] or d['title'] in state['only']]
+            c=copy.deepcopy(CAT); c['sources']=[]; c['datasets']=[d for d in c['datasets'] if not state['only'] or d['title'] in state['only']]
             for d in c['datasets']:
                 if d['file'] in state['body']: d['sha1']=hashlib.sha1(state['body'][d['file']]).hexdigest()[:12]
             b=json.dumps(c).encode()
