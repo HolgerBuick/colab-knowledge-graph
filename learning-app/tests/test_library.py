@@ -1,4 +1,4 @@
-"""Library tests: empty start, import of one or several files, same-title choices (replace with backup, keep both, skip),
+"""Library tests: empty start, import of one or several files, same title (put together, nothing asked), quick change of topic,
 invalid files, delete. Run: python3 tests/test_library.py"""
 import json, tempfile, datetime
 from playwright.sync_api import sync_playwright
@@ -33,10 +33,10 @@ with sync_playwright() as pw:
     check('learning without a dataset only explain what to do','Import a dataset first' in pg.inner_text('#toast'),pg.inner_text('#toast'))
     pg.evaluate("MENU.quiz()")
     check('quiz without a dataset only explains what to do','Import a dataset first' in pg.inner_text('#toast') and not pg.query_selector('#qbox'))
-    pg.click('[data-tab=m]'); pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); pg.click('#more [data-m=lib]')
-    check('empty library says so and offers import','No datasets yet' in pg.inner_text('#libList') and pg.is_visible('[data-limp]'))
+    pg.click('[data-tab=m]'); pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); pg.click('#more [data-m=cat]')
+    check('empty library says so and offers import','Nothing here yet' in pg.inner_text('#libList') and pg.is_visible('[data-limp]'))
     pg.click('[data-limp]')
-    check('import button of the library opens the import dialog',pg.is_visible('#dData') and not pg.is_visible('#dLib'))
+    check('import button of the library opens the import dialog',pg.is_visible('#dData') and not pg.is_visible('#dCat'))
     pg.click('#dData [data-close]')
     check('no JS errors (empty start)',not logs,logs)
 
@@ -54,30 +54,34 @@ with sync_playwright() as pw:
     pg.evaluate("prog['Topic A']={cards:{'n:a':{b:3,due:9999999999999,seen:4}},quiz:{right:1,total:2}};saveProg()"); kv(pg,'last')
     new=write('a_new.json',ds('Topic A','Corrected text'))
     pg.click('[data-tab=m]'); pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); pg.click('#more [data-m=data]'); pg.set_input_files('#file',new)
-    pg.wait_for_selector('#dDup',state='visible')
-    check('same title asks with three choices',all(pg.is_visible('[data-dup=%s]'%x) for x in ('replace','both','skip')))
-    pg.click('[data-dup=skip]'); pg.wait_for_selector('#dDup',state='hidden')
-    check('skip changes nothing',titles(pg)==['Topic A','Topic B'] and pg.evaluate("N.a.function")=='My own edit')
-
-    pg.set_input_files('#file',new); pg.wait_for_selector('#dDup',state='visible'); pg.click('[data-dup=both]')
     pg.wait_for_selector('#dData',state='hidden')
-    check('keep both adds a second entry under a new name',titles(pg)==['Topic A','Topic A (2)','Topic B'],titles(pg))
-    check('and opens it',pg.inner_text('#title')=='Topic A (2)')
-    check('the original copy is untouched',pg.evaluate("lib['Topic A'].data.nodes[0].function")=='My own edit')
+    check('same title: nothing asked, the new text is there, no copy',titles(pg)==['Topic A','Topic B'] and pg.evaluate("N.a.function")=='Corrected text' and pg.inner_text('#title')=='Topic A',titles(pg))
+    check('the message says so','updated' in pg.inner_text('#toast'),pg.inner_text('#toast'))
+    check('progress is kept',pg.evaluate("prog['Topic A'].cards['n:a'].seen")==4)
+    imp=lambda f:(pg.click('[data-tab=m]'),pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"),pg.click('#more [data-m=data]'),pg.set_input_files('#file',f),pg.wait_for_selector('#dData',state='hidden'),pg.wait_for_timeout(500))
+    imp(new); check('the same file again changes nothing','up to date' in pg.inner_text('#toast') and pg.evaluate("lib['Topic A'].old.data.nodes[0].function")=='My own edit',pg.inner_text('#toast'))
+    pg.click('[data-tab=m]'); pg.click('#more [data-m=cat]'); pg.click('[data-lundo="Topic A"]'); pg.click('#askYes'); pg.wait_for_function("N.a.function==='My own edit'")
+    check('one step back brings the own text back',True); pg.click('#dCat [data-close]'); pg.wait_for_timeout(500)
+    pg.evaluate("data.nodes[0].note='my note';data.nodes.push({id:'own1',name:'Own entry',parent:null,etymology:'',function:'x',note:'',images:[]});persist()"); kv(pg,'last'); imp(new)
+    check('own note and own entry stay when the file comes again',pg.evaluate("[N.a.note,!!N.own1,N.a.function]")==['my note',True,'Corrected text'])
+    other=ds('Topic A','Something else'); other['nodes']=[dict(n,id='z'+n['id'],name='Z '+n['name'],parent=n.get('parent') and 'z'+n['parent']) for n in other['nodes']]; other['edges']=[]
+    fo=write('other.json',other); imp(fo)
+    check('another topic with the same name gets a number, the first is untouched',titles(pg)==['Topic A','Topic A (2)','Topic B'] and pg.evaluate("lib['Topic A'].data.nodes[0].function")=='Corrected text',titles(pg))
+    imp(fo); check('importing that one again does not make a third',titles(pg)==['Topic A','Topic A (2)','Topic B'],titles(pg))
+    # own texts of a catalog topic win over the untouched original in a file, a text changed in the file wins, and the catalog can go on updating
+    r=pg.evaluate("""async()=>{const mk=(a,b)=>({meta:{title:'Cat',language:'English'},nodes:[{id:'a',name:'A',function:a},{id:'b',name:'B',function:b}],edges:[]});
+      await addDataset(mk('orig a','orig b'),'sha1');lib.Cat.data.nodes[0].function='mine';const h={};await addDataset(mk('orig a','from file'),undefined,h);
+      const x=lib.Cat,r=[h.st,...x.data.nodes.map(n=>n.function),x.src.sha];const k={keep:true};await addDataset(mk('backup a','backup b'),undefined,k);return [...r,...lib.Cat.data.nodes.map(n=>n.function)]}""")
+    check('file and own texts are put together, a backup never overwrites own texts',r==['upd','mine','from file','sha1','mine','from file'],r); pg.evaluate("async()=>{delete lib.Cat;await kvDel('g:Cat')}")
 
-    pg.click('[data-tab=m]'); pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); pg.click('#more [data-m=data]'); pg.set_input_files('#file',new)
-    pg.wait_for_selector('#dDup',state='visible'); pg.click('[data-dup=replace]'); pg.wait_for_selector('#dData',state='hidden')
-    today=datetime.date.today().isoformat(); bt='Topic A (backup %s)'%today
-    check('replace keeps a dated backup of the old copy',bt in titles(pg),titles(pg))
-    check('backup holds the old edit',pg.evaluate("lib[%s].data.nodes[0].function"%json.dumps(bt))=='My own edit')
-    check('backup carries the learning progress',pg.evaluate("(prog[%s]||{cards:{}}).cards['n:a']&&prog[%s].cards['n:a'].seen"%(json.dumps(bt),json.dumps(bt)))==4)
-    check('the new text is in Topic A and it is open',pg.evaluate("lib['Topic A'].data.nodes[0].function")=='Corrected text' and pg.inner_text('#title')=='Topic A')
-    check('progress of Topic A is kept after replacing',pg.evaluate("prog['Topic A'].cards['n:a'].seen")==4)
-    check('backup is stored on the device',bool(kv(pg,'g:'+bt)))
-    # replacing again on the same day makes a second backup instead of overwriting the first
-    pg.click('[data-tab=m]'); pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); pg.click('#more [data-m=data]'); pg.set_input_files('#file',write('a_new2.json',ds('Topic A','Third text')))
-    pg.wait_for_selector('#dDup',state='visible'); pg.click('[data-dup=replace]'); pg.wait_for_selector('#dData',state='hidden')
-    check('a second replace the same day does not overwrite the first backup',pg.evaluate("lib[%s].data.nodes[0].function"%json.dumps(bt))=='My own edit' and bt+' (2)' in titles(pg),titles(pg))
+    # ---- the name above the outline is the quick change of topic
+    pg.click('[data-tab=o]'); pg.click('#title'); pg.wait_for_selector('#dTop[open]')
+    check('tap on the name: a short list, the open one marked',pg.locator('#dTop [data-lload]').count()==3 and pg.inner_text('#dTop .on').strip().endswith('Topic A (2)') and pg.locator('#dTop [data-ldel]').count()==0)
+    pg.click('#dTop [data-lload="Topic B"]'); wait_title(pg,'Topic B'); pg.wait_for_timeout(500)
+    check('one tap changes the topic and stays in the outline',pg.evaluate("curView.k")=='o' and not pg.is_visible('#dTop') and pg.is_visible('#tree'))
+    pg.click('#title'); pg.mouse.click(200,780); pg.wait_for_timeout(500); check('a tap beside the list closes it',not pg.is_visible('#dTop') and pg.inner_text('#title')=='Topic B')
+    pg.click('#title'); pg.go_back(); pg.wait_for_timeout(500); check('the back button closes it',not pg.is_visible('#dTop') and pg.evaluate("curView.k")=='o')
+    pg.click('#title'); pg.click('#dTop [data-lcat]'); pg.wait_for_timeout(600); check('the last line leads to the page with all topics',pg.is_visible('#dCat') and not pg.is_visible('#dTop')); pg.click('#dCat [data-close]'); pg.wait_for_timeout(500)
 
     # ---- an invalid file next to a valid one
     bad=write('bad.json','this is not json'); good=write('c.json',ds('Topic C'))
@@ -100,17 +104,17 @@ with sync_playwright() as pw:
     pg.click('#dData [data-close]')
 
     # ---- delete
-    pg.click('[data-tab=m]'); pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); pg.click('#more [data-m=lib]')
+    pg.click('[data-tab=m]'); pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); pg.click('#more [data-m=cat]')
     check('library lists every dataset once',pg.inner_text('#libList').count('Topic B')==1)
     pg.click('[data-ldel="Pasted"]'); pg.click('#askYes')
     check('deleting the open dataset opens another one',pg.inner_text('#title')!='Pasted' and 'Pasted' not in titles(pg) and pg.inner_text('#title')!='Study app',pg.inner_text('#title'))
     check('deleted dataset is gone from the device',kv(pg,'g:Pasted') is None)
     check('learning progress of a deleted dataset is kept',pg.evaluate("'Topic A' in prog"))
     for t in titles(pg):
-        if not pg.is_visible('#dLib'): pg.click('[data-tab=m]'); pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); pg.click('#more [data-m=lib]')
+        if not pg.is_visible('#dCat'): pg.click('[data-tab=m]'); pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); pg.click('#more [data-m=cat]')
         pg.click('[data-ldel=%s]'%json.dumps(t)); pg.click('#askYes')
-    check('deleting everything returns to the empty start',pg.inner_text('#title')=='Study app' and titles(pg)==[] and pg.is_visible('#dLib'))
-    pg.click('#dLib [data-close]')
+    check('deleting everything returns to the empty start',pg.inner_text('#title')=='Study app' and titles(pg)==[] and pg.is_visible('#dCat'))
+    pg.click('#dCat [data-close]')
     check('and the welcome text is back','Welcome' in pg.inner_text('#tree'))
     pg.wait_for_timeout(500); pg.reload(); ready(pg)   # closing a dialog goes back in history; let that settle first
     check('empty after restart too',pg.inner_text('#title')=='Study app' and titles(pg)==[])

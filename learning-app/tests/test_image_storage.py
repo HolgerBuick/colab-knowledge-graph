@@ -66,7 +66,7 @@ with sync_playwright() as pw:
     pg.click('#dImgSt [data-close]'); pg.wait_for_timeout(500)
     # --- delete the dataset: pictures stay; import again: found again, no download
     title=pg.evaluate("curTitle")
-    pg.evaluate("goTab('o')"); pg.click('#title'); pg.click('[data-ldel]'); pg.click('#askYes'); pg.wait_for_timeout(500)
+    pg.evaluate("openCatalog()"); pg.click('[data-ldel]'); pg.click('#askYes'); pg.wait_for_timeout(500)
     pg.evaluate("document.querySelectorAll('dialog[open]').forEach(d=>d.close())"); pg.wait_for_timeout(500)
     check('dataset deleted from library',pg.evaluate("Object.keys(lib).length")==0,pg.evaluate("Object.keys(lib)"))
     check('pictures stay in the folder',len(names(pg))==3,names(pg))
@@ -82,7 +82,7 @@ with sync_playwright() as pw:
     check('cleanup with nothing unused removes nothing',len(names(pg))==3,names(pg))
     pg.click('#dImgSt [data-close]'); pg.wait_for_timeout(500)
     # --- delete again and clean: only our own files go, the foreign file stays
-    pg.evaluate("goTab('o')"); pg.click('#title'); pg.click('[data-ldel]'); pg.click('#askYes'); pg.wait_for_timeout(500)
+    pg.evaluate("openCatalog()"); pg.click('[data-ldel]'); pg.click('#askYes'); pg.wait_for_timeout(500)
     pg.evaluate("document.querySelectorAll('dialog[open]').forEach(d=>d.close())"); pg.wait_for_timeout(500)
     menu(pg,'imgst'); pg.wait_for_function("document.querySelector('#ist_stat').textContent.includes('2 of them not used')",timeout=5000)
     pg.click('#ist_clean'); pg.click('#askYes'); pg.wait_for_function("document.querySelector('#toast').textContent.includes('removed')",timeout=5000)

@@ -51,7 +51,7 @@ with sync_playwright() as pw:
     check('own datasets first, then the one of the other app; a double title stays the own one',ev("catItems.length===%d&&catItems.at(-1).title==='Test History'&&!catItems.find(e=>e.title==='Cell Biology').base"%(OWN+1)))
     check('it does not count as missing and is not offered as new',ev("missing().length===%d&&subjects().map(s=>s.items.length).join()==='%d,1'"%(OWN,OWN)))
     ev('openCatalog()'); pg.wait_for_selector('#catList .li')
-    check('own heading in the catalog','Other App' in ev("$('#catList').textContent") and ev("[...$('#catList').querySelectorAll('h3')].at(-1).nextElementSibling.textContent.includes('Test History')"))
+    check('own heading in the catalog','Other App' in ev("$('#catList').textContent") and ev("[...document.querySelectorAll('.catNew')].at(-1).textContent.includes('Test History')"))
     pg.locator('#catList .li',has_text='Test History').locator('[data-cadd]').click(); pg.wait_for_function("lib['Test History']"); pg.wait_for_timeout(500)
     ev("dlg.cat.open&&dlg.cat.close()"); pg.wait_for_timeout(400)
     ev("load(clone(lib['Test History'].data),true);showNode('luther')"); t=ev("$('#detail').textContent")

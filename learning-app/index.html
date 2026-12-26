@@ -27,6 +27,7 @@ button:hover{border-color:var(--ac);color:var(--ac)}
 button.p{background:var(--pb);border-color:var(--pbb);color:var(--pt);font-weight:600}
 /* picker */.pk .pkl{border:1px solid var(--bd);border-radius:10px;background:var(--card);margin-top:4px;max-height:280px;overflow:auto}.pk .pkl button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bd);border-radius:0;min-height:44px}.pk .pkl button span{display:block;font-size:calc(12px*var(--fz,1))}
 #title{cursor:pointer}#title::after{content:' ▾';color:var(--mut)}
+#dTop{margin:0;padding:6px;border-radius:14px;width:min(400px,calc(100vw - 20px))}#dTop::backdrop{background:#0003}#dTop button{display:flex;gap:8px;width:100%;min-height:46px;align-items:center;text-align:left;border:0;border-radius:10px;font-size:calc(16px*var(--fz,1))}#dTop button i{width:20px;flex:none;font-style:normal;color:var(--ac)}#dTop button.on{background:var(--acl);font-weight:600}#dTop .hint{padding:8px 10px 2px;font-size:calc(13px*var(--fz,1))}#dTop .mg_{position:sticky;bottom:-6px;background:var(--card);border-top:1px solid var(--bd);border-radius:0 0 10px 10px;margin-top:6px;color:var(--ac)}
 .sbar{margin:6px 0 10px}.sbar select{margin-bottom:6px}.sbrow{display:flex;gap:6px}.sbrow input{flex:1;min-width:0}.sbar .pkl{border:1px solid var(--bd);border-radius:10px;background:var(--card);margin-top:4px;max-height:280px;overflow:auto}.sbar .pkl button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bd);border-radius:0;min-height:44px}.sbar .pkl button span{display:block;font-size:calc(12px*var(--fz,1))}
 button.pgb{display:block;width:100%;text-align:left;margin:4px 0;white-space:normal}button.pgb.sel{border-color:var(--ac);background:var(--acl)}button.pgb.ok{background:var(--ok);border-color:var(--okb)}button.pgb.no{background:var(--bad);border-color:var(--badb)}
 button.p:hover{color:var(--pt);border-color:var(--ac)}
@@ -131,7 +132,7 @@ dialog h3{margin:0 0 10px}
 .when{margin:6px 0 2px;font-weight:600}.obtn{display:inline-flex;align-items:center;min-height:44px;margin:8px 0 0;padding:4px 16px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--ac);font-weight:600;text-decoration:none}.olang{min-height:36px;padding:4px 12px;font-size:calc(13px*var(--fz,1))}#updn .box,#welLang .box,#helpBox{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:12px}#updn button{margin-left:6px}
 dialog .sgrp,dialog .box{border:1px solid var(--bd);border-radius:12px;padding:6px 12px 12px;margin-top:10px}.sgrp>b,dialog .box>b{font-size:calc(13px*var(--fz,1))}.adv{margin-top:10px}.adv summary{cursor:pointer;color:var(--ac)}
 dialog label{display:block;margin-top:12px;font-size:calc(12px*var(--fz,1));color:var(--mut)}
-#catList .li:not(.have){display:block}#catList .li:not(.have)>.row{margin-top:8px!important}
+.cath{margin:18px 0 4px}#catList .li:not(.have){display:block}#catList .li:not(.have)>.row{margin-top:8px!important}
 .li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
 .li>div:first-child{min-width:0;overflow-wrap:anywhere}.li .row{flex-wrap:nowrap;flex:none}
 #err{color:var(--dng);margin-top:8px;white-space:pre-wrap}
@@ -193,7 +194,7 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 <div id="inst" role="status" hidden><span>📲 Install the app: it also works offline.</span><button class="p" id="instHow">How?</button><button id="instX" aria-label="Hide">✕</button></div>
 <div id="panes">
   <section id="pOutline">
-    <div class="ph"><h1 id="title">Knowledge graph</h1><div class="b">
+    <div class="ph"><h1 id="title" role="button" tabindex="0" aria-haspopup="dialog">Knowledge graph</h1><div class="b">
       <button id="sv" style="display:none" aria-label="Auto-save status"></button>
     </div></div>
     <div class="tools" role="toolbar" aria-label="Outline tools">
@@ -207,7 +208,7 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
   <section id="pDetail"><div id="crumbs">Overview</div><div id="detail"></div><div id="more"><h2>More</h2>
 <details class="dsec" id="help"><summary>How to find your way around</summary><div id="helpTx"></div></details>
 <div class="sec"><b>Datasets</b><div class="ways two">
-<button data-m="cat"><i aria-hidden="true">🌐</i><span><b>Get topics</b><small>Ready-made datasets and new versions</small></span></button>
+<button data-m="cat"><i aria-hidden="true">🌐</i><span><b>Topics</b><small>Get new ones, open, delete</small></span></button>
 <button data-m="prompt"><i aria-hidden="true">✨</i><span><b>Make your own topic</b><small>With an AI, also from your lecture notes</small></span></button>
 <button data-m="save"><i aria-hidden="true">💾</i><span><b>Save progress</b><small>So that nothing gets lost</small></span></button>
 <button data-m="pics" id="mPics" hidden><i aria-hidden="true">🤝</i><span><b>Learn together</b><small>Study group, share pictures</small></span></button></div></div>
@@ -224,7 +225,6 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 <button data-m="imgclear"><i aria-hidden="true">🗑</i><span><b>Clear all images</b><small>Frees space on the device</small></span></button>
 <button data-m="fresh"><i aria-hidden="true">♻</i><span><b>Reload app files</b><small>If something looks broken</small></span></button></div></details>
 <details class="dsec"><summary>For experts: own datasets</summary><p class="hint">You do not need this for learning.</p><div class="ways two">
-<button data-m="lib"><i aria-hidden="true">📚</i><span><b>My datasets</b><small>Open, delete, undo an update</small></span></button>
 <button data-m="data"><i aria-hidden="true">📂</i><span><b>Import dataset</b><small>From a file or pasted text</small></span></button>
 <button data-m="addN"><i aria-hidden="true">＋</i><span><b>Structure</b><small>Add your own entry</small></span></button>
 <button data-m="addE"><i aria-hidden="true">＋</i><span><b>Connection</b><small>Link two structures</small></span></button>
@@ -322,13 +322,13 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
   <p id="shMsg" class="hint" aria-live="polite"></p></details>
   <div class="row"><button data-close>Close</button></div></dialog>
 <dialog id="dShareApp"><h3>Share this app</h3>
-  <p class="hint" style="margin-top:0">Send this link. It opens the app in the browser; on Android tap ⋮ → “Install app” (or “Add to Home screen”) to keep it like an app. The app starts empty: datasets come from 🌐 Dataset catalog. Your own datasets and progress are not sent (for that use 💾 Save progress).</p>
+  <p class="hint" style="margin-top:0">Send this link. It opens the app in the browser; on Android tap ⋮ → “Install app” (or “Add to Home screen”) to keep it like an app. The app starts empty: what to learn is chosen there. Your own datasets and progress are not sent (for that use 💾 Save progress).</p>
   <div id="saQr"></div><p class="hint" style="text-align:center;margin:0 0 10px">Somebody next to you can scan this with the camera.</p>
   <input id="saUrl" readonly aria-label="Link to the app" style="width:100%">
   <div class="row"><button class="p" id="saShare" hidden>📤 Share…</button><button id="saCopy">📋 Copy link</button><button data-close>Close</button></div></dialog>
-<dialog id="dCat"><h3>Dataset catalog</h3><div id="catList"><p class="hint">Loading…</p></div><div class="row"><button data-close>Close</button></div></dialog>
+<dialog id="dCat"><h3>Topics</h3><div id="catList"></div><div class="row"><button data-close>Close</button></div></dialog>
 
-<dialog id="dLib"><h3>Library</h3><div id="libList"></div><div class="row"><button data-close>Close</button></div></dialog>
+<dialog id="dTop" aria-label="Change topic"></dialog>
 
 <dialog id="dData">
   <h3>Import dataset</h3>
@@ -336,12 +336,10 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
   <label>…or paste JSON here</label>
   <textarea id="paste" placeholder='{"meta":{...},"nodes":[...],"edges":[...]}'></textarea>
   <div id="err"></div>
-  <div class="row"><button class="p" data-lcat>🌐 From GitHub catalog</button><button id="bLoad">Import pasted JSON</button><button id="bCur">Paste current dataset</button><button data-close>Close</button></div>
+  <div class="row"><button class="p" data-lcat>🌐 Ready-made topics</button><button id="bLoad">Import pasted JSON</button><button id="bCur">Paste current dataset</button><button data-close>Close</button></div>
 </dialog>
 
-<dialog id="dDup"><p id="dupMsg" style="margin-top:0"></p>
-  <p class="hint" style="margin:0 0 8px">Replace: the new file takes the place of your copy; your old copy (with your edits) stays in the library as a backup.<br>Keep both: the new file is added under a new name.</p>
-  <div class="row"><button data-dup="replace" class="p">Replace, keep a backup</button><button data-dup="both">Keep both</button><button data-dup="skip">Skip</button></div></dialog>
+
 
 <dialog id="dPrompt"><h3>✨ Make your own topic</h3>
   <p class="hint" style="margin-top:0">An AI such as ChatGPT or Claude writes the cards, this app turns them into a topic to learn.</p>
@@ -2389,13 +2387,24 @@ async function linkFile(){
 function unlinkFile(){fh=null;permWait=false;clearTimeout(wt);idbSet(curTitle,null);setSv()}
 
 /* ---------- Library, load, export ---------- */
-const dlg={share:$('#dShareApp'),inst:$('#dInst'),lib:$('#dLib'),cat:$('#dCat'),data:$('#dData'),prompt:$('#dPrompt')};
-function openLib(){
-  const k=Object.keys(lib);
-  $('#libList').innerHTML=(k.length?k.map(t=>{const g=lib[t].data;
-    return `<div class="li"><div><b>${esc(isBackup(t)?dsN(t):dsHead(t))}</b>${t===curTitle?' <span class="tag">open</span>':''}<br><span class="hint">${g.nodes.length} structures · ${g.edges.length} connections</span>${lib[t].old?`<br><button style="margin-top:6px" data-lundo="${esc(t)}" title="Go back to the version before the last update">↩ Undo update</button>`:''}</div><div class="row" style="margin:0"><button data-lload="${esc(t)}">Open</button><button class="d" data-ldel="${esc(t)}" aria-label="Delete">🗑</button></div></div>`}).join(''):'<p class="hint">No datasets yet. Import a dataset file to start.</p>')
-    +'<div class="row"><button class="p" data-lcat>🌐 Dataset catalog</button><button data-limp>📂 Import file(s)</button></div>';
-  dlg.lib.showModal();
+const dlg={share:$('#dShareApp'),inst:$('#dInst'),top:$('#dTop'),cat:$('#dCat'),data:$('#dData'),prompt:$('#dPrompt')};
+/* the topics on this device by subject, own ones last: [{name, titles}] */
+function topicGroups(){
+  const at=new Map(catItems.map((e,i)=>[e.title,i])),ts=Object.keys(lib).filter(t=>!isBackup(t)),
+    by=(a,b)=>dsHead(a).localeCompare(dsHead(b)),g=subjects().map(s=>({name:s.icon+' '+s.name,titles:s.items.map(e=>e.title).filter(t=>lib[t]).sort(by)})),
+    own=ts.filter(t=>!at.has(t)).sort(by);
+  if(own.length)g.push({name:catItems.length?'✨ Own topics':'',titles:own});
+  return g.filter(x=>x.titles.length);
+}
+/* tap on the name above the outline: a short list to change the topic, nothing else */
+async function openTop(){
+  if(!curTitle){openCatalog();return}
+  if(!catItems.length)try{await loadIndex(true)}catch(e){}
+  if(dlg.top.open)return;
+  const g=topicGroups(),r=$('#title').getBoundingClientRect(),d=dlg.top,row=t=>`<button data-lload="${esc(t)}"${t===curTitle?' class="on" aria-current="true"':''}><i aria-hidden="true">${t===curTitle?'✓':''}</i><span>${esc(isBackup(t)?dsN(t):dsHead(t))}</span></button>`;
+  d.innerHTML=(isBackup(curTitle)?row(curTitle):'')+g.map(x=>(g.length>1&&x.name?`<div class="hint">${esc(x.name)}</div>`:'')+x.titles.map(row).join('')).join('')+'<button class="mg_" data-lcat><i aria-hidden="true">＋</i><span>More topics, delete</span></button>';
+  d.style.left=Math.max(10,r.left-6)+'px';d.style.top=r.bottom+6+'px';d.style.maxHeight='calc(100dvh - '+Math.round(r.bottom+20)+'px)';
+  d.showModal();const on=d.querySelector('.on');if(on){on.focus({preventScroll:true});on.scrollIntoView({block:'nearest'})}
 }
 let dlCap=null;
 try{if(window.claude&&claude.use)claude.use('downloads').then(d=>{dlCap=d||null}).catch(()=>{})}catch(e){}
@@ -2894,8 +2903,8 @@ const GR_ACT={
     const x=grTopics()[+b.dataset.i];if(!x||x.sum!==b.dataset.sum)return grDraw();
     b.disabled=true;
     try{
-      const d=parseDataset(JSON.stringify(x.d));d.meta.title=x.t;const t=await addDataset(d);if(!t){b.disabled=false;return}
-      if(grp){grp.got[t]=x.sum+' '+grSum(grTopic(t));grSave()}grSay('“'+x.t+'” is now in your library.');
+      const d=parseDataset(JSON.stringify(x.d));d.meta.title=x.t;const t=await addDataset(d);
+      if(grp){grp.got[t]=x.sum+' '+grSum(grTopic(t));grSave()}grSay('“'+x.t+'” is now on this device.');
     }catch(e){b.disabled=false;grSay('This topic could not be loaded: '+e.message)}
     shDraw();
   },
@@ -2994,16 +3003,16 @@ $('#dPics').addEventListener('change',async e=>{
 });
 $('#dPics').addEventListener('click',e=>{const g=e.target.closest('[data-gr]');if(g)GR_ACT[g.dataset.gr](g);else if(e.target.id==='shAll')shAll(e.target);else if(e.target.closest('[data-m]'))$('#dPics').close()});
 $('#dSave').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(b)CL_ACT[b.dataset.cl](b);else if(e.target.closest('[data-m]'))$('#dSave').close()});
-/* a backup file: datasets that are already here unchanged are skipped quietly; for a changed one you choose (replace, keep both, skip) */
+/* a backup file only adds what is missing; where both have a text of the user's own, the one on this device stays */
 async function restoreBackup(j){
-  let added=0,same=0,skipped=0;const sets=[...(Array.isArray(j.datasets)?j.datasets:[])],own={};
+  let added=0,same=0;const sets=[...(Array.isArray(j.datasets)?j.datasets:[])],own={};
   for(const[k,v]of Object.entries(j.own||{}))if(typeof v==='string'){if(k.startsWith('d|'))sets.push({title:k.slice(2),data:JSON.parse(v)});else own[k]=v}
   /* the file names the datasets, their texts come from the catalog */
   const need=(Array.isArray(j.have)?j.have:[]).filter(t=>lib[t]?!++same:true);
   if(need.length){
     try{
       if(!catItems.length)await loadIndex();
-      for(const e of catItems.filter(e=>need.includes(e.title))){const d=parseDataset(await fetchDataset(e));d.meta.title=e.title;if(await addDataset(d,e.sha1))added++}
+      for(const e of catItems.filter(e=>need.includes(e.title))){const d=parseDataset(await fetchDataset(e));d.meta.title=e.title;await addDataset(d,e.sha1);added++}
     }catch(e){throw new Error('The datasets could not be loaded. Please go online and choose the file again.')}
   }
   for(const ds of sets){
@@ -3011,11 +3020,11 @@ async function restoreBackup(j){
     d.meta=d.meta&&typeof d.meta==='object'?d.meta:{};d.meta.title=String(ds.title||d.meta.title||'Untitled');
     validate(d);
     if(lib[d.meta.title]&&JSON.stringify(lib[d.meta.title].data)===JSON.stringify(d)){same++;continue}
-    const nt=await addDataset(d);if(nt){added++;if(ds.src&&ds.src.base){lib[nt].src=ds.src;await kvSet('g:'+nt,lib[nt])}}else skipped++;
+    const how={keep:true},nt=await addDataset(d,undefined,how);if(how.st==='same')same++;else added++;if(how.st==='new'&&ds.src&&ds.src.base){lib[nt].src=ds.src;await kvSet('g:'+nt,lib[nt])}
   }
   const r=mergeProgress(j);
   await clMerge(own,{},true);   /* adds to what is here, never empties anything */
-  return {added,same,skipped,...r};
+  return {added,same,...r};
 }
 function mergeProgress(inc,live){
   let cards=0,quiz=0;
@@ -3068,16 +3077,6 @@ function parseDataset(txt){
 }
 const todayStr=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};   /* the date of the device, not of London */
 function uniqueTitle(base){if(!lib[base])return base;let i=2;while(lib[base+' ('+i+')'])i++;return base+' ('+i+')'}
-function dupChoice(title){
-  return new Promise(res=>{
-    const d=$('#dDup');let done=false;const fin=v=>{if(done)return;done=true;res(v)};
-    $('#dupMsg').textContent='A dataset titled "'+dsN(title)+'" is already in your library.';
-    d.querySelectorAll('[data-dup]').forEach(b=>b.onclick=()=>{fin(b.dataset.dup);d.close()});
-    d.addEventListener('close',()=>fin('skip'),{once:true});
-    d.showModal();
-  });
-}
-/* Saves one dataset into the library without opening it. Returns its title, or null when the user skipped it. */
 /* A dataset from the catalog remembers its version (sha) and a fingerprint of every original text (base). So an update can tell
    own changes from old catalog texts: own changes win, everything else is taken from the new version. */
 const fpOf=s=>{let a=5381,b=52711;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*33^c)>>>0;b=(b*31^c)>>>0}return a.toString(36)+b.toString(36)};
@@ -3085,21 +3084,22 @@ const fpOf=s=>{let a=5381,b=52711;for(let i=0;i<s.length;i++){const c=s.charCode
 const ekey=e=>'e:'+e.from+'>'+e.to+'|'+(e.en||e.name),nkey=n=>'n:'+n.id;
 const nfp=n=>fpOf([n.name,n.parent||'',n.etymology||'',n.function||'',synOf(n).join(';')].join('\u0001')),efp=e=>fpOf([e.etymology||'',e.function||''].join('\u0001'));
 function baseOf(d){const b={};d.nodes.forEach(n=>{b[nkey(n)]=nfp(n)});d.edges.forEach(e=>{b[ekey(e)]=efp(e)});return b}
-function mergeUpdate(old,base,neu){
-  const st={changed:0,added:0,removed:0,kept:0},out={...neu,meta:{...neu.meta,title:old.meta.title}};
+/* mine(base,old,new): only for a file with the same title, says whose text stays. Then nothing is ever removed */
+function mergeUpdate(old,base,neu,mine_){
+  const st={changed:0,added:0,removed:0,kept:0},out={...(mine_?old:{}),...neu,meta:{...neu.meta,title:old.meta.title}};
   const part=(oldL,newL,key,fp,own)=>{
     const om=new Map(oldL.map(o=>[key(o),o])),nm_=new Set(newL.map(key)),ids=new Set(oldL.map(o=>o.id)),res=[];
     newL.forEach(n=>{
       const k=key(n),o=om.get(k);
       if(!o){if(base&&base[k]!==undefined)return;   /* deleted or renamed by the user */
         st.added++;res.push(ids.has(n.id)?{...n,id:uid()}:n);return}
-      const mine=!!base&&base[k]!==fp(o),r={...n,id:o.id};
+      const mine=mine_?mine_(base&&base[k],fp(o),fp(n)):!!base&&base[k]!==fp(o),r=mine&&mine_?{...n,...o}:{...n,id:o.id};
       if(mine){st.kept++;own(r,o)}else if(fp(o)!==fp(n))st.changed++;
       r.note=o.note||n.note||'';
       const im=normImgs(o.images),seen=new Set(im.map(i=>i.url));r.images=im.concat(normImgs(n.images).filter(i=>!seen.has(i.url)));
       res.push(r);
     });
-    oldL.forEach(o=>{const k=key(o);if(nm_.has(k))return;if(base&&base[k]===fp(o)&&!o.note&&!normImgs(o.images).length)st.removed++;else{res.push(o);st.kept++}});
+    oldL.forEach(o=>{const k=key(o);if(nm_.has(k))return;if(!mine_&&base&&base[k]===fp(o)&&!o.note&&!normImgs(o.images).length)st.removed++;else{res.push(o);st.kept++}});
     return res;
   };
   out.nodes=part(old.nodes,neu.nodes,nkey,nfp,(r,o)=>{r.name=o.name;r.parent=o.parent;r.etymology=o.etymology;r.function=o.function;if(synOf(o).length)r.synonyms=o.synonyms;else delete r.synonyms});
@@ -3125,37 +3125,46 @@ async function undoUpdate(title){
   if(!(await ask('Go back to the version of "'+dsN(title)+'" from before the last update? Changes you made to this dataset since then are lost. Your learning progress stays.','Go back')))return;
   const cur=lib[title];
   try{await saveEntry(title,{...o,born:uid(),hold:cur.src&&cur.src.sha});toast('The earlier version is back.')}catch(e){toast(e.message)}
-  openLib();
+  renderCatalog();
 }
 /* after going back to an earlier version that newer version is not fetched again by itself */
 /* the texts of a dataset are in the other language */
 const langOff=e=>!!(lib[e.title]&&e.language&&(lib[e.title].data.meta||{}).language!==e.language);
 const needsUpdate=e=>!!(e.sha1&&lib[e.title]&&(!lib[e.title].src||lib[e.title].src.sha!==e.sha1));
-async function addDataset(d,sha){
-  validate(d);
-  let title=d.meta.title;const prev=lib[title],prevProg=prog[title];
-  if(prev){
-    const c=await dupChoice(title);
-    if(c==='skip')return null;
-    if(c==='replace'){
-      const bt=uniqueTitle(title+' (backup '+todayStr()+')'),old=clone(prev.data);old.meta.title=bt;
-      lib[bt]={saved:Date.now(),data:old};
-      if(!(await kvSet('g:'+bt,lib[bt]))){delete lib[bt];throw new Error('Could not save the backup copy on this device, nothing was replaced.')}
-      if(prevProg){prog[bt]=clone(prevProg);saveProg()}
-    }else{title=uniqueTitle(title);d.meta.title=title}
+/* the same content, whatever the order and empty fields */
+const canon=d=>{const {nodes,edges,...rest}=d,f=({note,images,id,...x},i)=>JSON.stringify([Object.entries(x).filter(([,v])=>v!=null&&v!=='').sort((a,b)=>a[0]<b[0]?-1:1),note||'',normImgs(images)]);return JSON.stringify([rest,nodes.map(n=>n.id+f(n)).sort(),edges.map(f).sort()])};
+/* the same topic, or only the same name? Decided by the entries both have */
+const sameTopic=(a,b)=>{const m=new Map(a.nodes.map(n=>[n.id,n]));let k=0;b.nodes.forEach(n=>{const o=m.get(n.id);if(o&&(o.name.toLowerCase()===n.name.toLowerCase()||o.function&&o.function===n.function))k++});return k*2>=Math.min(a.nodes.length,b.nodes.length)};
+/* Saves one dataset without opening it. Returns its title. Never asks: a topic that is already here is put together with the new one
+   (own entries, notes, pictures and progress stay, one step back is possible); another topic of the same name gets a number.
+   how.keep: what is on this device wins (a backup only fills gaps). how.st tells what happened: new, upd or same */
+async function addDataset(d,sha,how={}){
+  validate(d);how.st='new';
+  const base=d.meta.title;let title=base;
+  for(let i=2;lib[title]&&!lib[title].src&&!sameTopic(lib[title].data,d);i++)title=base+' ('+i+')';
+  d.meta.title=title;const cur=lib[title];
+  if(cur){
+    const lang=x=>(x.meta||{}).language||'',src=cur.src,turned=!!src&&lang(cur.data)!==lang(d);
+    if(turned&&!how.keep){await updateDataset(title,d,sha);how.st='upd';return title}
+    if(turned){how.st='same';return title}
+    const m=mergeUpdate(clone(cur.data),src&&src.base,d,how.keep?(b,o,n)=>n===b||o!==b:(b,o,n)=>o!==n&&n===b).data;validate(m);
+    if(canon(m)===canon(validated(cur.data))){how.st='same';return title}
+    const {old,...was}=cur;
+    await saveEntry(title,{saved:Date.now(),data:m,...(src?{src}:{}),old:was});how.st='upd';return title;
   }
   lib[title]={saved:Date.now(),born:uid(),data:d,...(sha?{src:{sha,base:baseOf(d)}}:{})};
-  if(!(await kvSet('g:'+title,lib[title]))){if(prev)lib[title]=prev;else delete lib[title];throw new Error('Could not save on this device.')}
+  if(!(await kvSet('g:'+title,lib[title]))){delete lib[title];throw new Error('Could not save on this device.')}
   return title;
 }
+const validated=d=>{d=clone(d);validate(d);return d};
 async function importTexts(items){
-  const errs=[],notes=[];let first=null,n=0,other=false;
+  const errs=[],notes=[],how={};let first=null,n=0,other=false;
   for(const it of items){
     try{
       const j=parseDataset(it.text);
-      if(j&&j.type==='wg-backup'){const r=await restoreBackup(j);other=true;notes.push('Backup restored: '+r.added+' dataset(s) added'+(r.same?', '+r.same+' already here':'')+(r.skipped?', '+r.skipped+' skipped':'')+', '+r.cards+' card(s) of progress updated.');continue}
+      if(j&&j.type==='wg-backup'){const r=await restoreBackup(j);other=true;notes.push('Backup restored: '+r.added+' dataset(s) added'+(r.same?', '+r.same+' already here':'')+', '+r.cards+' card(s) of progress updated.');continue}
       if(j&&j.type==='wg-progress'){const r=mergeProgress(j);other=true;notes.push('Progress imported: '+r.cards+' card(s) updated.');continue}
-      const t=await addDataset(j,it.sha);if(t){n++;first=first||t}
+      const t=await addDataset(j,it.sha,how);n++;first=first||t
     }
     catch(e){errs.push(it.name+': '+(e instanceof SyntaxError?'this is not valid JSON.':e.message))}
   }
@@ -3164,14 +3173,14 @@ async function importTexts(items){
   if(other&&!first){
     if(!curTitle||!lib[curTitle]){const t=Object.keys(lib)[0];if(t)load(clone(lib[t].data),true)}
     toast(notes.join(' '));
-    if(!errs.length){$('#paste').value='';dlg.data.close();dlg.lib.close()}
+    if(!errs.length){$('#paste').value='';dlg.data.close();dlg.cat.close()}
     if(curTitle)showToday();
     return;
   }
   if(first){
     load(clone(lib[first].data),true);
-    toast((n>1?'Imported '+n+' datasets. Opened "'+dsN(first)+'".':'Imported "'+dsN(first)+'".')+(notes.length?' '+notes.join(' '):''));
-    if(!errs.length){$('#paste').value='';dlg.data.close();dlg.lib.close()}
+    toast((n>1?'Imported '+n+' datasets. Opened "'+dsN(first)+'".':how.st==='same'?'"'+dsN(first)+'" is already up to date.':how.st==='upd'?'"'+dsN(first)+'" is updated. Your own entries stay. Undo: More → Topics.':'Imported "'+dsN(first)+'".')+(notes.length?' '+notes.join(' '):''));
+    if(!errs.length){$('#paste').value='';dlg.data.close();dlg.cat.close()}
   }
   return first;
 }
@@ -3280,7 +3289,7 @@ async function getAll(btn){
     const l=missing(from);
     for(let i=0;i<l.length;i++){
       say('Loading '+(i+1)+' of '+l.length+'…');
-      try{const j=parseDataset(await fetchDataset(l[i]));j.meta.title=l[i].title;if(!lib[l[i].title]&&await addDataset(j,l[i].sha1))n++}catch(e){bad.push(dsN(l[i].title)+': '+e.message)}
+      try{const j=parseDataset(await fetchDataset(l[i]));j.meta.title=l[i].title;if(!lib[l[i].title]){await addDataset(j,l[i].sha1);n++}}catch(e){bad.push(dsN(l[i].title)+': '+e.message)}
     }
     await markSeen(catItems.map(e=>e.title));
     if(ownHere()){try{await loadCases()}catch(e){}try{await loadPics()}catch(e){}}
@@ -3293,21 +3302,26 @@ async function getAll(btn){
   if(n)toast(n+' dataset'+(n>1?'s':'')+' added. They now work without internet.');
   if(bad.length){const h='<p style="color:var(--dng)">Not loaded: '+bad.map(esc).join('; ')+'</p>',w=dlg.cat.open?$('#catList'):$('#welMsg')||$('#updn');if(w)w.insertAdjacentHTML('afterbegin',h)}
 }
+/* More → Topics: everything about topics in one place. What is on the device shows at once, the rest when the catalog is there */
+let catErr='';
 async function openCatalog(){
-  const box=$('#catList');dlg.cat.showModal();
-  box.innerHTML='<p class="hint">Loading…</p>';
-  try{
-    await loadIndex();
-    renderCatalog();
-  }catch(e){
-    box.innerHTML='<p>Could not load the catalog'+(navigator.onLine===false?' (you are offline)':'')+'.</p><p class="hint">'+esc(e.message)+'. Datasets you already saved stay available in More → My datasets.</p>';
-  }
+  catErr='…';renderCatalog();if(!dlg.cat.open)dlg.cat.showModal();
+  try{await loadIndex();catErr=''}
+  catch(e){catErr='Could not load the catalog'+(navigator.onLine===false?' (you are offline)':'')+': '+e.message}
+  renderCatalog();
 }
 function renderCatalog(){
-  const ups=catItems.filter(needsUpdate).length,subs=subjects(),place=e=>subs.findIndex(s=>s.base===(e.base||''));
-  $('#catList').innerHTML=`<label class="chk" style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" id="autoUpd" style="width:20px;height:20px;flex:none;margin:0"${autoUpd?' checked':''}> Update datasets automatically</label>`+(ups?`<div class="box"><b>${ups} update${ups>1?'s':''} available</b><p class="hint">Corrected and improved texts. Your learning progress, notes, pictures and own entries stay. You can go back in More → My datasets.</p>${ups>1?'<button class="p" data-cupall>🔄 Update all</button>':''}</div>`:'')+(catItems.length?catItems.map((e,i)=>({e,i,o:needsUpdate(e)?0:lib[e.title]?2:1})).sort((a,b)=>place(a.e)-place(b.e)||a.o-b.o||a.i-b.i).map(({e,i},k,all)=>{
-    const inLib=!!lib[e.title],up=needsUpdate(e),have=inLib&&!up,first=!k||(all[k-1].e.base||'')!==(e.base||''),mis=first?missing(e.base||''):[];
-    return (first?`<h3 style="margin:18px 0 4px">${esc(e.sub.icon)} ${esc(e.sub.name)}</h3>${mis.length>1?`<div class="row" style="margin:6px 0"><button data-getall="${esc(e.base||'')}">⬇ Get all (${mis.length}, ${sizeOf(mis)})</button></div>`:''}`:'')+`<div class="li${have?' have':''}"><div><b>${have?'✓ ':''}${esc(have?dsHead(e.title):dsN(e.title))}</b>${up&&inLib?' <span class="tag">update available</span>':''}<br><span class="hint">${have?'in library · ':''}${e.base?`${+e.structures||0} entries`:`${+e.structures||0} structures`} · ${+e.connections||0} connections${!have&&e.bytes?' · '+Math.round(e.bytes/1024)+' KB':''}</span>${e.description&&!have?'<div class="hint" style="margin-top:4px">'+esc(e.description)+'</div>':''}</div><div class="row" style="margin:0">${up?`<button class="p" data-cupd="${i}">🔄 Update</button>`:`<button${inLib?'':' class="p"'} data-cadd="${i}">${inLib?'Get again':'Add'}</button>`}</div></div>`}).join(''):'<p class="hint">The catalog is empty.</p>');
+  const wait=catErr==='…',ups=catItems.filter(needsUpdate).length,at=new Map(catItems.map((e,i)=>[e.title,i])),olds=Object.keys(lib).filter(isBackup),g=topicGroups(),
+    row=t=>{const d=lib[t].data,i=at.get(t),up=i!==undefined&&needsUpdate(catItems[i]);
+      return `<div class="li have"><div><b>${esc(isBackup(t)?dsN(t):dsHead(t))}</b>${t===curTitle?' <span class="tag">open</span>':''}${up?' <span class="tag">update available</span>':''}<br><span class="hint">${d.nodes.length} entries · ${d.edges.length} connections</span>${up||lib[t].old?`<div class="row sm" style="margin-top:6px">${up?`<button class="p" data-cupd="${i}">🔄 Update</button>`:''}${lib[t].old?`<button data-lundo="${esc(t)}" title="Go back to the version before the last update">↩ Undo update</button>`:''}</div>`:''}</div><div class="row" style="margin:0"><button data-lload="${esc(t)}">Open</button><button class="d" data-ldel="${esc(t)}" aria-label="Delete">🗑</button></div></div>`},
+    more=subjects().map(s=>({s,mis:missing(s.base)})).filter(x=>x.mis.length),
+    add=e=>`<div class="li"><div><b>${esc(dsN(e.title))}</b><br><span class="hint">${+e.structures||0} entries · ${+e.connections||0} connections${e.bytes?' · '+Math.round(e.bytes/1024)+' KB':''}</span>${e.description?'<div class="hint" style="margin-top:4px">'+esc(e.description)+'</div>':''}</div><div class="row" style="margin:0"><button class="p" data-cadd="${at.get(e.title)}">Add</button></div></div>`;
+  $('#catList').innerHTML=(ups?`<div class="box"><b>${ups} update${ups>1?'s':''} available</b><p class="hint">Corrected and improved texts. Your learning progress, notes, pictures and own entries stay.</p>${ups>1?'<button class="p" data-cupall>🔄 Update all</button>':''}</div>`:'')
+    +(more.length?'<h3 class="cath">Not on this device yet</h3>'+more.map(({s,mis})=>`<div class="catNew"><b>${esc(s.icon)} ${esc(s.name)}</b>${mis.length>1?`<div class="row" style="margin:6px 0"><button data-getall="${esc(s.base)}">⬇ Get all (${mis.length}, ${sizeOf(mis)})</button></div>`:''}${mis.map(add).join('')}</div>`).join(''):'')
+    +(wait?'<p class="hint">Loading…</p>':catErr?`<p style="color:var(--dng)">${esc(catErr)}</p>`:'')
+    +'<div id="libList"><h3 class="cath">On this device</h3>'+(g.length||olds.length?g.map(x=>(g.length>1&&x.name?`<div class="hint" style="margin-top:12px">${esc(x.name)}</div>`:'')+x.titles.map(row).join('')).join(''):'<p class="hint">Nothing here yet.</p>')
+    +(olds.length?`<details class="dsec"><summary>Old copies (${olds.length})</summary>${olds.map(row).join('')}</details>`:'')+'</div>'
+    +`<label class="chk" style="display:flex;gap:8px;align-items:center;margin:16px 0 4px"><input type="checkbox" id="autoUpd" style="width:20px;height:20px;flex:none;margin:0"${autoUpd?' checked':''}> Update datasets automatically</label><div class="row"><button data-limp>📂 Import file(s)</button></div>`;
 }
 async function updateFromCatalog(items,btn){
   btn.disabled=true;btn.textContent='Updating…';
@@ -3400,6 +3414,7 @@ async function addFromCatalog(i,btn){
   const e=catItems[i];if(!e)return;
   btn.disabled=true;btn.textContent='Loading…';
   try{
+    if(lib[e.title]){renderCatalog();return}
     const text=await fetchDataset(e);
     await importTexts([{name:e.file,text,sha:e.sha1}]);
     if(dlg.cat.open)renderCatalog();
@@ -4363,7 +4378,7 @@ function goBack(){
   }catch(e){showToday()}
 }
 const MENU={lang:()=>setLang(LANG==='de'?'en':'de'),
-  more:showMore,lib:openLib,
+  more:showMore,
   cat:openCatalog,inst:showInstall,srs:openSrs,plan:need(openPlan),study:need(showStudy),practice:need(goHub),cases:need(showCases),hear:need(showHear),roots:need(()=>showRoots()),conf:need(showConf),theme:cycleTheme,upd:checkUpdate,fresh:reloadFresh,quiz:need(()=>{quizScope='all';showQuiz()}),
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();$('#pErr').textContent='';dlg.prompt.showModal()},
@@ -4374,7 +4389,8 @@ const MENU={lang:()=>setLang(LANG==='de'?'en':'de'),
   addN:need(()=>editNode({id:uid(),name:'',parent:selId,etymology:'',function:''},true)),
   addE:need(()=>editEdge({id:uid(),from:selId,to:'',name:'',etymology:'',function:''},true))
 };
-$('#title').onclick=()=>openLib();
+$('#title').onclick=openTop;$('#title').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openTop()}};
+dlg.top.addEventListener('click',e=>{if(e.target===dlg.top)dlg.top.close()});
 $('#bOpen').onclick=()=>{collapsed.clear();renderTree()};
 $('#bShut').onclick=()=>{collapsed=new Set(Object.keys(kids));renderTree()};
 let tqT=null;
@@ -4469,11 +4485,11 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-edge]'))return showEdge(x.dataset.edge);
   if(x=t.closest('[data-tab]')){const tb=x.dataset.tab;if(tb==='t')return curTitle?showToday():browse();if(tb==='l')return need(goHub)();return tb==='m'?showMore():browse()}
   if(x=t.closest('[data-m]')){return MENU[x.dataset.m]()}
-  if(t.closest('[data-limp]')){dlg.lib.close();MENU.data();return}
+  if(t.closest('[data-limp]')){dlg.cat.close();MENU.data();return}
   if(t.closest('[data-wel]')){MENU.data();return}
-  if(t.closest('[data-lcat]')){dlg.lib.close();dlg.data.close();MENU.cat();return}
+  if(t.closest('[data-lcat]')){dlg.top.close();dlg.data.close();MENU.cat();return}
   if(x=t.closest('[data-getall]')){getAll(x);return}
-  if(t.closest('[data-seen]')){markSeen(catItems.map(e=>e.title)).then(updNote);toast('You find them any time in More → Get topics.');return}
+  if(t.closest('[data-seen]')){markSeen(catItems.map(e=>e.title)).then(updNote);toast('You find them any time in More → Topics.');return}
   if(t.closest('[data-langretry]')){langSt=null;updNote();lookForDataUpdates();return}
   if(t.closest('[data-keepen]')){try{localStorage.setItem('wg_lang','en')}catch(x){}document.querySelectorAll('[data-langhint]').forEach(x=>x.remove());return}
   if(t.closest('[data-updok]')){updDone=[];updNote();return}
@@ -4482,9 +4498,9 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-cupall]')){updateFromCatalog(catItems.filter(needsUpdate),x);return}
   if(x=t.closest('[data-lundo]')){undoUpdate(x.dataset.lundo);return}
   if(x=t.closest('[data-cadd]')){addFromCatalog(+x.dataset.cadd,x);return}
-  if(x=t.closest('[data-lload]')){if(load(clone(lib[x.dataset.lload].data),true))dlg.lib.close();return}
+  if(x=t.closest('[data-lload]')){const k=x.dataset.lload;dlg.top.close();if(k!==curTitle||dlg.cat.open){if(k!==curTitle)load(clone(lib[k].data),true);dlg.cat.close();browse()}return}
   if(x=t.closest('[data-ldel]')){
-    const k=x.dataset.ldel;ask('Delete "'+dsN(k)+'" from the library? Your learning progress for it is kept.','Delete').then(ok=>{if(ok){delete lib[k];kvDel('g:'+k);if(k===curTitle){const nx=Object.keys(lib)[0];if(nx)load(clone(lib[nx].data),true);else{showEmpty();kvDel('last')}}openLib()}});return;
+    const k=x.dataset.ldel;ask('Delete "'+dsN(k)+'" from this device? Your learning progress for it is kept.','Delete').then(ok=>{if(ok){delete lib[k];kvDel('g:'+k);if(k===curTitle){const nx=Object.keys(lib)[0];if(nx)load(clone(lib[nx].data),true);else{showEmpty();kvDel('last')}}renderCatalog()}});return;
   }
   if(t.closest('[data-close]')){t.closest('dialog').close();return}
   if(!t.closest('#sugg'))list.style.display='none';

@@ -16,7 +16,7 @@ with sync_playwright() as pw:
     # menu
     vis="[...document.querySelectorAll('#more [data-m]')].filter(x=>x.checkVisibility({contentVisibilityAuto:true})&&!x.closest('details:not([open])')&&x.offsetParent).map(x=>x.dataset.m)"
     pg.click('[data-tab=m]'); one=ev(vis); check('More: the usual things first, rare ones folded',len(one)<=11 and {'cat','save','prompt'}<=set(one) and not {'lib','data','chk'}&set(one),one)
-    pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); two=ev(vis); check('the folded part has the rare things',set(two)-set(one)>={'lib','data','addN','addE','chk','exp','copy','link','img','imgst','imgclear','fresh'},two)
+    pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); two=ev(vis); check('the folded part has the rare things',set(two)-set(one)>={'data','addN','addE','chk','exp','copy','link','img','imgst','imgclear','fresh'},two)
     # where am I: every page belongs to one of four places and has a way up
     ev("ACT.helpok();showToday()"); check('the explanation goes away for good',pg.locator('#helpBox').count()==0)
     for js,tab,up in (("showToday()",'t',''),("showPractice()",'l',''),("showMore()",'m',''),("showLearn()",'l','‹ Learn'),("showCards()",'l','‹ Learn'),("showQuiz()",'l','‹ Learn'),("showStudy()",'l','‹ Learn'),("showProgress()",'l','‹ Learn'),("showCases()",'l','‹ Learn'),("showRoots()",'l','‹ Learn'),("showConf()",'l','‹ Learn'),("showHear()",'l','‹ Learn'),("showPractice('speed')",'l','‹ Learn'),("selectNode('humerus')",'o','‹ Browse'),("showMap('humerus')",'o','‹ Humerus'),("showRoute('humerus')",'o','‹ Humerus'),("showSummary('humerus')",'o','‹ Humerus'),("showCmp('humerus')",'o','‹ Humerus'),("showEdge(data.edges[0].id)",'o','‹ ')):

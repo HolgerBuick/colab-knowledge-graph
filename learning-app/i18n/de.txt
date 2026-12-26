@@ -37,10 +37,10 @@
 == 'the folder “'+IMG.dir.name+'”':'this device')+'? They are downloaded again when needed.' ==> 'dem Ordner „'+IMG.dir.name+'“':'diesem Gerät')+' löschen? Bei Bedarf werden sie neu geladen.'
 == 'Delete ALL offline images from ' ==> 'ALLE Offline-Bilder aus '
 == 'Go back to the version of "'+dsN(title)+'" from before the last update? Changes you made to this dataset since then are lost. Your learning progress stays.' ==> 'Bei „'+dsN(title)+'“ zurück zur Fassung vor der letzten Aktualisierung? Deine Änderungen an diesem Datensatz seitdem gehen verloren. Dein Lernstand bleibt.'
-== 'Delete "'+dsN(k)+'" from the library? Your learning progress for it is kept.' ==> '„'+dsN(k)+'“ aus der Bibliothek löschen? Dein Lernstand dazu bleibt erhalten.'
+== 'Delete "'+dsN(k)+'" from this device? Your learning progress for it is kept.' ==> '„'+dsN(k)+'“ von diesem Gerät löschen? Dein Lernstand dazu bleibt erhalten.'
 == 'Imported "'+dsN(first)+'".' ==> 'Importiert: „'+dsN(first)+'“.'
 == 'Imported '+n+' datasets. Opened "'+dsN(first)+'".' ==> n+' Datensätze importiert. Geöffnet: „'+dsN(first)+'“.'
-== 'Backup restored: '+r.added+' dataset(s) added'+(r.same?', '+r.same+' already here':'')+(r.skipped?', '+r.skipped+' skipped':'')+', '+r.cards+' card(s) of progress updated.' ==> 'Sicherung wiederhergestellt: '+r.added+' Datensätze hinzugefügt'+(r.same?', '+r.same+' schon vorhanden':'')+(r.skipped?', '+r.skipped+' übersprungen':'')+', Lernstand von '+r.cards+' Karten aktualisiert.'
+== 'Backup restored: '+r.added+' dataset(s) added'+(r.same?', '+r.same+' already here':'')+', '+r.cards+' card(s) of progress updated.' ==> 'Sicherung wiederhergestellt: '+r.added+' Datensätze hinzugefügt'+(r.same?', '+r.same+' schon vorhanden':'')+', Lernstand von '+r.cards+' Karten aktualisiert.'
 == n+' dataset'+(n>1?'s':'')+' added. They now work without internet.' ==> n+' Datens'+(n>1?'ätze':'atz')+' hinzugefügt. Das geht jetzt auch ohne Internet.'
 == <b>${ups} update${ups>1?'s':''} available</b> ==> <b>${ups} Aktualisierung${ups>1?'en':''} verfügbar</b>
 == s.changed+' text'+(s.changed===1?'':'s')+' improved',s.added?s.added+' new':'',s.removed?s.removed+' removed':'',s.kept?s.kept+' own kept':'' ==> s.changed+' Text'+(s.changed===1?'':'e')+' verbessert',s.added?s.added+' neu':'',s.removed?s.removed+' entfernt':'',s.kept?s.kept+' eigene behalten':''
@@ -162,17 +162,10 @@ Share this app => App teilen
 Link to the app => Link zur App
 📤 Share… => 📤 Teilen…
 📋 Copy link => 📋 Link kopieren
-Dataset catalog => Datensatz-Katalog
-Library => Bibliothek
 Import dataset => Datensatz importieren
 …or paste JSON here => …oder JSON hier einfügen
-🌐 From GitHub catalog => 🌐 Aus dem Katalog
 Import pasted JSON => Eingefügtes JSON importieren
 Paste current dataset => Aktuellen Datensatz einfügen
-Replace: the new file takes the place of your copy; your old copy (with your edits) stays in the library as a backup. => Ersetzen: Die neue Datei tritt an die Stelle deiner Fassung. Deine alte Fassung (mit deinen Änderungen) bleibt als Sicherung in der Bibliothek.
-Keep both: the new file is added under a new name. => Beide behalten: Die neue Datei kommt unter einem neuen Namen dazu.
-Replace, keep a backup => Ersetzen, Sicherung behalten
-Keep both => Beide behalten
 Pronounce => Aussprechen:
 IndexedDB unavailable => IndexedDB nicht verfügbar
 ⚠ Your changes could not be saved on this device ( => ⚠ Deine Änderungen konnten auf diesem Gerät nicht gespeichert werden (
@@ -438,7 +431,6 @@ No datasets yet. => Noch keine Datensätze.
 Read more: => Mehr dazu:
 🎧 Listen => 🎧 Vorlesen
 🏛 Word roots => 🏛 Wortstämme
-🌐 Dataset catalog => 🌐 Datensatz-Katalog
 Next: => Weiter:
 to repeat) => zu wiederholen)
 Learn => Lernen
@@ -527,24 +519,19 @@ Linked: => Verknüpft:
 Link file (auto-save) => Datei verknüpfen
 This browser cannot write to a file directly (Chrome or Edge on a computer can). Use Export or Copy JSON instead. => Dieser Browser kann nicht direkt in eine Datei schreiben (Chrome oder Edge am Computer können es). Nutze stattdessen „Datensatz speichern“ oder „JSON kopieren“.
 Could not link file: => Datei konnte nicht verknüpft werden:
-structures · => Strukturen ·
 connections => Verbindungen
 Go back to the version before the last update => Zurück zur Fassung vor der letzten Aktualisierung
 ↩ Undo update => ↩ Aktualisierung zurücknehmen
 Open => Öffnen
-No datasets yet. Import a dataset file to start. => Noch keine Datensätze. Importiere eine Datensatz-Datei.
 Saving was not possible here. Use Copy instead. => Speichern ging hier nicht. Nutze stattdessen Kopieren.
 Copy was blocked. Select the text and copy it by hand. => Kopieren wurde verhindert. Markiere den Text und kopiere ihn von Hand.
 JSON copied to the clipboard => JSON in die Zwischenablage kopiert
 There is nothing to back up yet. => Es gibt noch nichts zu sichern.
 A free study app for any subject: flashcards, quizzes and spaced repetition, works offline. => Eine kostenlose Lern-App für jedes Thema: Karteikarten, Quiz und Wiederholung im richtigen Abstand, auch ohne Internet.
-A dataset titled " => Ein Datensatz namens "
-" is already in your library. => " ist schon in deiner Bibliothek.
 Could not save on this device, nothing was changed. => Speichern auf diesem Gerät ging nicht, nichts wurde geändert.
 Go back => Zurück
 The earlier version is back. => Die frühere Fassung ist wieder da.
 ! (backup
-Could not save the backup copy on this device, nothing was replaced. => Die Sicherungskopie ließ sich nicht speichern, nichts wurde ersetzt.
 Could not save on this device. => Speichern auf diesem Gerät ging nicht.
 Progress imported: => Lernstand importiert:
 card(s) updated. => Karte(n) aktualisiert.
@@ -559,21 +546,16 @@ unexpected format => unerwartetes Format
 datasets with => Datensätze mit
 entries, => Einträgen,
 Afterwards everything works without internet. => Danach geht alles ohne Internet.
-Ready-made datasets and new versions => Fertige Datensätze und neue Fassungen
 ! dialog[open]:not(#dAsk)
 Loading… => Lade…
 Could not load the catalog => Der Katalog konnte nicht geladen werden
 (you are offline) => (du bist offline)
 Not loaded: => Nicht geladen:
-. Datasets you already saved stay available in More → My datasets. => . Schon gespeicherte Datensätze findest du weiter unter Mehr → Meine Datensätze.
 ⬇ Get all ( => ⬇ Alle holen (
 Update datasets automatically => Datensätze automatisch aktualisieren
-Corrected and improved texts. Your learning progress, notes, pictures and own entries stay. You can go back in More → My datasets. => Berichtigte und verbesserte Texte. Dein Lernstand, Notizen, Bilder und eigene Einträge bleiben. Zurück geht es unter Mehr → Meine Datensätze.
 🔄 Update all => 🔄 Alle aktualisieren
 🔄 Update => 🔄 Aktualisieren
-Get again => Neu holen
 Add => Hinzufügen
-The catalog is empty. => Der Katalog ist leer.
 Updating… => Aktualisiere…
 ✓ Updated => ✓ Aktualisiert
 Not updated: => Nicht aktualisiert:
@@ -783,7 +765,6 @@ Type a name to search. Everything inside the structure is included. => Tippe ein
 Offline images deleted. => Offline-Bilder gelöscht.
 Your study list is empty. Tap ☑ to choose structures. => Deine Studienliste ist leer. Tippe auf ☑, um Strukturen zu wählen.
 Remove this image from the entry? => Dieses Bild vom Eintrag entfernen?
-You find them any time in More → Get topics. => Du findest sie jederzeit unter Mehr → Themen holen.
 Press back again to leave the app => Noch einmal zurück, um die App zu verlassen
 Study app => Lern-App
 Link copied: => Link kopiert:
@@ -936,7 +917,6 @@ found in the description => in der Beschreibung gefunden
 == '📁 Folder “'+IMG.dir.name+'”' ==> '📁 Ordner „'+IMG.dir.name+'“'
 == toast('Pictures are now stored in “'+h.name+'”. '+ ==> toast('Bilder liegen jetzt in „'+h.name+'“. '+
 == 'also called “'+esc(h.syn)+'”' ==> 'auch genannt „'+esc(h.syn)+'“'
-Send this link. It opens the app in the browser; on Android tap ⋮ → “Install app” (or “Add to Home screen”) to keep it like an app. The app starts empty: datasets come from 🌐 Dataset catalog. Your own datasets and progress are not sent (for that use 💾 Save progress). => Verschicke diesen Link. Er öffnet die App im Browser; auf Android auf ⋮ → „App installieren“ (oder „Zum Startbildschirm hinzufügen“) tippen, dann bleibt sie wie eine App. Die App startet leer: Datensätze kommen aus dem 🌐 Datensatz-Katalog. Deine eigenen Datensätze und dein Lernstand werden nicht mitgeschickt (dafür gibt es 💾 Fortschritt sichern).
 Tip for the SD card: in the picker tap the menu at the top left, choose the SD card, create a new folder (for example “Images”) and confirm “Use this folder”. Pictures that are already saved are moved there. After a restart Android may ask for access again; then tap “Allow access”. => Tipp für die SD-Karte: Tippe in der Auswahl oben links auf das Menü, wähle die SD-Karte, lege einen neuen Ordner an (zum Beispiel „Bilder“) und bestätige mit „Diesen Ordner verwenden“. Schon gespeicherte Bilder ziehen dorthin um. Nach einem Neustart fragt Android vielleicht noch einmal nach dem Zugriff; tippe dann auf „Zugriff erlauben“.
 cards. Learn, flashcards and quiz can use this list (choose “My study list” in their scope menu). ✕ removes only that one structure. => Karten. Lernen, Karteikarten und Quiz können diese Liste verwenden (im Feld Umfang „Meine Studienliste“ wählen). ✕ entfernt nur diese eine Struktur.
 Your list is empty, so Learn, flashcards and quiz use the whole dataset. Choose structures to focus on exactly what you want to learn: tap ☑ in the outline, or “☆ Study list” on a structure page. => Deine Liste ist leer, deshalb verwenden Lernen, Karteikarten und Quiz den ganzen Datensatz. Wähle Strukturen aus, um genau das zu lernen, was du willst: Tippe in der Gliederung auf ☑ oder auf einer Strukturseite auf „☆ Studienliste“.
@@ -999,7 +979,6 @@ This structure and what is close to it => Diese Struktur und was dazugehört
 update available => Neuerung da
 Medium => Mittel
 Search everything… => Alles durchsuchen…
-in library · => in der Bibliothek ·
 📅 Learn up to a date => 📅 Lernplan bis zu einem Datum
 Your date has passed. Set a new one or end the plan => Dein Datum ist vorbei. Setze ein neues oder beende den Plan
 Today is the day. Good luck! => Heute ist es so weit. Viel Erfolg!
@@ -1096,7 +1075,6 @@ For an exam: how much per day => Für eine Prüfung: wie viel am Tag
 New cards per day, daily goal => Neue Karten am Tag, Tagesziel
 Quiz and games count for your daily goal but do not change your card schedule. => Quiz und Spiele zählen für dein Tagesziel, ändern aber nicht den Zeitplan deiner Karten.
 ! ▽ Filter
-My datasets => Meine Datensätze
 From a file or pasted text => Aus Datei oder Text
 Text size: Normal => Schrift: Normal
 Tap to change => Antippen zum Ändern
@@ -1142,11 +1120,9 @@ Where: on the server => Wo: auf dem Server
 Write it down: without it nobody can get your data back. => Schreib ihn auf: Ohne ihn kann niemand deine Daten zurückholen.
 On the other device => Auf dem anderen Gerät
 The datasets could not be loaded. Please go online and choose the file again. => Die Datensätze konnten nicht geladen werden. Bitte geh online und wähle die Datei noch einmal.
-Get topics => Themen holen
 So that nothing gets lost => Damit nichts verloren geht
 For experts: own datasets => Für Fortgeschrittene: eigene Datensätze
 You do not need this for learning. => Zum Lernen brauchst du das nicht.
-Open, delete, undo an update => Öffnen, löschen, Aktualisierung zurücknehmen
 ☁ Online: for several devices => ☁ Online: für mehrere Geräte
 📄 As a small file => 📄 Als kleine Datei
 Contains your progress, notes, picture links and own entries. Keep it somewhere else, for example in Google Drive or in a mail to yourself. => Enthält deinen Fortschritt, Notizen, Bildlinks und eigene Einträge. Bewahre sie woanders auf, zum Beispiel in Google Drive oder in einer Mail an dich selbst.
@@ -1299,7 +1275,6 @@ Copy was blocked. Please use the QR code. => Kopieren wurde blockiert. Bitte nim
 Please enter a name, so that the others know who it is from. => Bitte gib einen Namen ein, damit die anderen wissen, von wem etwas ist.
 The group is there. Now invite somebody. => Die Gruppe ist da. Lade jetzt jemanden ein.
 Welcome to the group! => Willkommen in der Gruppe!
-” is now in your library. => “ ist jetzt in deiner Bibliothek.
 This topic could not be loaded: => Dieses Thema konnte nicht geladen werden:
 You have left the group. => Du hast die Gruppe verlassen.
 Learn together => Zusammen lernen
@@ -1346,5 +1321,24 @@ A small collection of free pictures. They are used while a structure has no pict
 Could not load this dataset. The app needs the internet once for this. => Dieser Datensatz konnte nicht geladen werden. Dafür braucht die App einmal Internet.
 What came first? => Was war zuerst?
 When and where => Wann und wo
-structures => Strukturen
 BC => v. Chr.
+== class="on" aria-current="true" ==> class="on" aria-current="true"
+== '"'+dsN(first)+'" is already up to date.' ==> '„'+dsN(first)+'“ ist schon auf dem neuesten Stand.'
+== '"'+dsN(first)+'" is updated. Your own entries stay. Undo: More → Topics.' ==> '„'+dsN(first)+'“ ist aktualisiert. Deine eigenen Einträge bleiben. Rückgängig: Mehr → Themen.'
+Topics => Themen
+Get new ones, open, delete => Neue holen, öffnen, löschen
+Change topic => Thema wechseln
+🌐 Ready-made topics => 🌐 Fertige Themen
+✨ Own topics => ✨ Eigene Themen
+More topics, delete => Weitere Themen, löschen
+! calc(100dvh -
+! px)
+” is now on this device. => “ ist jetzt auf diesem Gerät.
+entries · => Einträge ·
+Corrected and improved texts. Your learning progress, notes, pictures and own entries stay. => Berichtigte und verbesserte Texte. Dein Lernstand, Notizen, Bilder und eigene Einträge bleiben.
+Not on this device yet => Noch nicht auf diesem Gerät
+On this device => Auf diesem Gerät
+Nothing here yet. => Hier ist noch nichts.
+Old copies ( => Alte Kopien (
+You find them any time in More → Topics. => Du findest sie jederzeit unter Mehr → Themen.
+Send this link. It opens the app in the browser; on Android tap ⋮ → “Install app” (or “Add to Home screen”) to keep it like an app. The app starts empty: what to learn is chosen there. Your own datasets and progress are not sent (for that use 💾 Save progress). => Verschicke diesen Link. Er öffnet die App im Browser; auf Android auf ⋮ → „App installieren“ (oder „Zum Startbildschirm hinzufügen“) tippen, dann bleibt sie wie eine App. Die App startet leer: Was gelernt werden soll, wählt man dort aus. Deine eigenen Datensätze und dein Lernstand werden nicht mitgeschickt (dafür gibt es 💾 Fortschritt sichern).

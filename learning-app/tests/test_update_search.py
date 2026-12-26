@@ -55,7 +55,7 @@ with sync_playwright() as pw:
     check('update: no backup copy clutters the library, notice is gone',ev("Object.keys(lib)")==['Mini'] and pg.inner_text('#updn').strip()=='' and pg.locator('[data-cupd]').count()==0)
     ev("dlg.cat.close()"); pg.wait_for_timeout(500); pg.reload(); boot()
     check('update is saved',ev("N.a.function")=='New text of alpha.' and ev("lib.Mini.src.sha")==SHA[2])
-    ev("openLib()"); pg.click('[data-lundo]'); pg.wait_for_timeout(200); pg.click('dialog[open] >> text="Go back"'); pg.wait_for_function("N.a.function==='Old text of alpha.'")
+    ev("openCatalog()"); pg.click('[data-lundo]'); pg.wait_for_timeout(200); pg.click('dialog[open] >> text="Go back"'); pg.wait_for_function("N.a.function==='Old text of alpha.'")
     check('undo brings the earlier version back',ev("!!N.g&&N.b.function==='My own beta text.'") and ev("!lib.Mini.old"))
     pg.wait_for_timeout(300); ev("document.querySelectorAll('dialog[open]').forEach(d=>d.close())"); pg.wait_for_timeout(500)
     # a copy from before this feature has no version: texts are renewed, own entries stay

@@ -40,8 +40,8 @@ with sync_playwright() as pw:
     boot(); pg.wait_for_function("document.querySelector('#welInfo').textContent.includes('datasets with')"); check('first start offers all datasets with size','%d datasets'%len(state['only']) in pg.inner_text('#welInfo') and 'MB' in pg.inner_text('#welInfo') and pg.locator('[data-getall]').first.is_visible(),pg.inner_text('#welInfo'))
     pg.click('#welInfo [data-getall]'); pg.wait_for_function("Object.keys(lib).length===%d&&!getting"%(len(ALL)-2),timeout=60000); pg.wait_for_timeout(300)
     check('one tap loads them and opens Today',ev("curView.k")=='t' and bool(ev("curTitle")) and 'Today' in pg.inner_text('#detail')); check('a failed one is named, the others stay',ALL[2] in pg.inner_text('#detail') and 'Not loaded' in pg.inner_text('#detail'))
-    state['fail']=set(); ev("openCatalog()"); pg.wait_for_selector('#catList .li'); check('the catalog can fetch the missing one',pg.locator('#catList [data-cadd]').count()==len(ALL)-1)
-    pg.click('#catList .li:not(:has(.tag)) [data-cadd]'); pg.wait_for_function("Object.keys(lib).length===%d"%(len(ALL)-1)); ev("kvGet('last')"); pg.wait_for_timeout(500)
+    state['fail']=set(); ev("openCatalog()"); pg.wait_for_selector('#catList .li'); check('the catalog can fetch the missing one',pg.locator('#catList [data-cadd]').count()==1)
+    pg.click('#catList [data-cadd]'); pg.wait_for_function("Object.keys(lib).length===%d"%(len(ALL)-1)); ev("kvGet('last')"); pg.wait_for_timeout(500)
     boot(); pg.wait_for_timeout(500); check('everything is still there after a restart, nothing to announce',ev("Object.keys(lib).length")==len(ALL)-1 and pg.inner_text('#updn').strip()=='')
     # ---- a deleted dataset is not pushed again, a new one is offered
     gone=ALL[1]; ev("async t=>{delete lib[t];await kvDel('g:'+t)}",gone); state['only']=None

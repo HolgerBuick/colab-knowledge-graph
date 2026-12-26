@@ -111,18 +111,15 @@ with sync_playwright() as pw:
     check('web: empty start offers catalog and file import','data-wcat' in pg.content() and 'data-wel' in pg.content())
     pg.click('[data-wcat]'); pg.wait_for_selector('#catList .li')
     txt=pg.inner_text('#catList')
-    check('web: catalog lists Human Nervous System with counts','Human Nervous System' in txt and '488 structures' in txt and '159 connections' in txt,txt[:120])
+    check('web: catalog lists Human Nervous System with counts','Human Nervous System' in txt and '488 entries' in txt and '159 connections' in txt,txt[:120])
     pg.click('[data-cadd="%d"]'%NS)
     pg.wait_for_function("document.querySelector('#title').textContent==='Human Nervous System'")
     check('web: dataset added and opened',pg.evaluate("Object.keys(lib)")==['Human Nervous System'] and pg.evaluate("data.nodes.length")==488)
     check('web: catalog dialog closed after adding',not pg.evaluate("document.querySelector('#dCat').open"))
-    # in library marker + get again leads to the same-title choice
-    pg.evaluate("openCatalog()"); pg.wait_for_selector('#catList .li.have')
-    check('web: catalog marks "in library"','in library' in pg.inner_text('#catList'))
-    pg.click('[data-cadd="%d"]'%NS); pg.wait_for_selector('#dDup[open]')
-    check('web: adding an existing title asks replace / keep both / skip',True)
-    pg.click('[data-dup="skip"]'); pg.wait_for_function("!document.querySelector('#dDup').open")
-    check('web: skip keeps exactly one copy',pg.evaluate("Object.keys(lib).length")==1)
+    # a topic that is here can be opened and deleted, but not fetched a second time
+    pg.evaluate("openCatalog()"); pg.wait_for_selector('#libList .li.have'); pg.wait_for_selector('[data-cadd]')
+    check('web: the topic is listed once, under "On this device"',pg.inner_text('#catList').count('Nervous System')==1 and 'Nervous System' in pg.inner_text('#libList'),pg.inner_text('#catList')[:300])
+    check('web: no "Get again"',pg.locator('[data-cadd="%d"]'%NS).count()==0 and 'Get again' not in pg.inner_text('#catList'))
     if pg.evaluate("document.querySelector('#dCat').open"): pg.click('#dCat [data-close]')
 
     # service worker, offline start
@@ -137,7 +134,7 @@ with sync_playwright() as pw:
     pg.wait_for_timeout(500); pg.reload(); ready(pg)   # closing a dialog goes back in history; let that settle first
     check('offline: app starts and shows the saved dataset',pg.evaluate("document.querySelector('#title').textContent")=='Human Nervous System')
     pg.evaluate("openCatalog()"); pg.wait_for_selector('#catList .li')
-    check('offline: last seen catalog still listed','Nervous System' in pg.inner_text('#catList'))
+    pg.wait_for_function("!document.querySelector('#catList').textContent.includes('Loading')"); check('offline: last seen catalog still listed','Nervous System' in pg.inner_text('#catList'))
     pg.click('#dCat [data-close]')
     ctx.set_offline(False)
 

@@ -44,7 +44,7 @@ with sync_playwright() as pw:
     pg.evaluate("showLearn()"); pg.click('#sb_t'); pg.fill('#sb_t','part 2'); pg.click('#sb_l [data-sbpick=n2]')
     check('Learn: choosing a structure restricts the session to it',pg.evaluate("cardScopeNow()")=='branch' and pg.evaluate("ls&&ls.all")==1,pg.evaluate("ls&&ls.all"))
     # header title opens the library
-    pg.evaluate("goTab('o')"); pg.click('#title'); check('title opens the library',pg.locator('dialog#dLib[open], dialog[open]').count()>=1); pg.keyboard.press('Escape'); pg.wait_for_timeout(400)
+    pg.evaluate("goTab('o')"); pg.click('#title'); check('title opens the list of topics',pg.locator('#dTop[open]').count()==1); pg.keyboard.press('Escape'); pg.wait_for_timeout(400)
     # Back button: Today -> Learn of a deck -> Back returns to Today, not to the outline
     pg.evaluate("showToday()"); pg.wait_for_timeout(200)
     pg.click('[data-learn="%s"]'%other); pg.wait_for_timeout(400)
