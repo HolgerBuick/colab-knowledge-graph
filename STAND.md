@@ -62,6 +62,7 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-26: **Bilder zu Haut und Sinnen** (215, zusammen 1278; `datasets/pictures/skin_senses.txt`). Verworfen u. a. Hautkrebsfoto im Gesicht eines Patienten, Salzgeschmack (laut Urheber falsch), Netzhautschema mit falscher Beschriftung. Auf dem Handy ungeprüft.
 - 2026-12-26: **Bilder zur Zelle** (215, zusammen 1493; `datasets/pictures/cell_biology.txt`). Damit haben alle Datensätze außer Common Diseases Bilder. Verworfen u. a. Peroxisom mit falscher Beschriftung, Glykokalyx (war ein Bakterium), Phosphorylierung (falsches Wasser als Nebenprodukt), zu kleine Übersichten. Auf dem Handy ungeprüft. `test_get_all` holt die Liste von ChronoGlobe nicht mehr aus dem echten Internet.
 - 2026-12-26: **Themen aufgeräumt** (Holger): Tippen auf den Titel über der Gliederung öffnet eine kurze Liste zum Wechseln; „Themen holen“ und „Meine Datensätze“ sind eine Seite (Mehr → Themen); kein „Neu holen“ und keine Frage „Ersetzen/behalten“ mehr, gleiche Themen werden zusammengeführt. Prüfungen in `test_library.py`. Auf dem Handy ungeprüft.
+- 2026-12-26: **Bilder-Vorschläge ließen sich nicht wischen** (Holger): Der Bilderbereich war durch eine CSS-Regel zu hoch und schluckte die Geste. Jetzt rollt das ganze Fenster, „Schließen“ bleibt unten sichtbar (`test_image_sources.py` mit Wischgeste). Auf dem echten Handy ungeprüft. `test_embedded.py` scheitert selten zufällig bei „cards: after the answer…“, wenn die gezogene Karte schon offen war (auch vorher).
 
 ## Offen / nächste Schritte
 
