@@ -65,6 +65,7 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-26: **Bilder-Vorschläge ließen sich nicht wischen** (Holger): Der Bilderbereich war durch eine CSS-Regel zu hoch und schluckte die Geste. Jetzt rollt das ganze Fenster, „Schließen“ bleibt unten sichtbar (`test_image_sources.py` mit Wischgeste). Auf dem echten Handy ungeprüft. `test_embedded.py` scheitert selten zufällig bei „cards: after the answer…“, wenn die gezogene Karte schon offen war (auch vorher).
 - 2026-12-26: **Eigenes Thema** auch unter Mehr → „Themen“ und über „Weitere Themen“ erreichbar; Sprache wählbar, voreingestellt Deutsch und Englisch, wechselt mit der App. Test `test_own_topic.py`. Mit einer echten KI und auf dem Handy ungeprüft. Offen: vorhandene einsprachige Themen nachträglich übersetzen.
 - 2026-12-26: **Baukasten: Krankheiten zeigen in HumanMed das betroffene Organ** (Änderung im Projekt „baukasten“, nutzt `refs` von Common Diseases). Grundsatz für neue Fächer in `ENTSCHEIDUNGEN.md`. Auf dem Handy ungeprüft.
+- 2026-12-26: **Baukasten: Themen verweisen aufeinander** (`inhalte/querverweise.json` im Projekt „baukasten“). Anfang: Spanische Grippe → Grippe, Pest → Lymphknoten, Pocken → Immungedächtnis, Vasco da Gama → Skorbut, auch zurück. In der Lern-App allein sieht man sie nicht. Auf dem Handy ungeprüft. Werden solche Strukturen hier umbenannt, dort mitändern. Neues Fach noch offen (Vorschlag: Stoffe).
 
 ## Offen / nächste Schritte
 
