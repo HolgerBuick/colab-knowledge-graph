@@ -32,6 +32,7 @@ DATASETS={
  'reproductive':('reproductive-system.json','Human Reproductive System','Male and female organs, egg and sperm cells, hormones and cycle, fertilisation, early development, placenta, fetal circulation, pregnancy, birth, breastfeeding, life stages, contraception and disorders, with etymology and function.'),
  'skin_senses':('skin-and-senses.json','Human Skin and Senses','Skin with hair, nails and glands, touch and pain, eye and vision, ear, hearing and balance, smell, taste and their common disorders, with etymology and function.'),
  'cell_biology':('cell-biology.json','Cell Biology','Structure and function of the cell: membrane and transport, organelles, cytoskeleton, junctions, biomolecules, gene expression, signalling, cell cycle, cell death and cell types, with etymology and function.'),
+ 'biochemistry':('biochemistry.json','Biochemistry','Chemistry of life: water and bonds, amino acids and proteins, enzymes, sugars, lipids, vitamins, DNA and protein synthesis, energy, fat and nitrogen metabolism and their regulation, with etymology and function.'),
  'diseases':('common-diseases.json','Common Diseases','Frequent and important diseases of all organ systems: how they arise, typical signs and treatment, what leads to what, linked to the affected structures in the other datasets.'),   # last: links.txt needs the others
 }
 GERMAN={   # name shown in the app, description
@@ -47,6 +48,7 @@ GERMAN={   # name shown in the app, description
  'reproductive':('Fortpflanzungssystem des Menschen','Männliche und weibliche Organe, Ei- und Samenzellen, Hormone und Zyklus, Befruchtung, frühe Entwicklung, Plazenta, Kreislauf vor der Geburt, Schwangerschaft, Geburt, Stillen, Lebensphasen, Verhütung und Krankheiten, mit Wortherkunft und Funktion.'),
  'skin_senses':('Haut und Sinne des Menschen','Haut mit Haaren, Nägeln und Drüsen, Berührung und Schmerz, Auge und Sehen, Ohr, Hören und Gleichgewicht, Riechen, Schmecken und häufige Krankheiten, mit Wortherkunft und Funktion.'),
  'cell_biology':('Zellbiologie','Aufbau und Funktion der Zelle: Membran und Transport, Organellen, Zytoskelett, Zellkontakte, Biomoleküle, Genexpression, Signalübertragung, Zellzyklus, Zelltod und Zelltypen, mit Wortherkunft und Funktion.'),
+ 'biochemistry':('Biochemie','Chemie des Lebens: Wasser und Bindungen, Aminosäuren und Proteine, Enzyme, Zucker, Lipide, Vitamine, DNA und Proteinbildung, Energie-, Fett- und Stickstoffstoffwechsel und ihre Steuerung, mit Wortherkunft und Funktion.'),
  'diseases':('Häufige Krankheiten','Häufige und wichtige Krankheiten aller Organsysteme: wie sie entstehen, typische Zeichen und Behandlung, was wozu führt, verknüpft mit den betroffenen Strukturen der anderen Bibliotheken.'),
 }
 # same name, different thing: in this dataset these names (small letters, English and German) are never joined with entries of other datasets -> meta.homonyms

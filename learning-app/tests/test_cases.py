@@ -26,10 +26,10 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(); ctx=b.new_context(viewport={'width':390,'height':800},service_workers='block'); pg=ctx.new_page(); je=[]
     pg.on('pageerror',lambda e:je.append(str(e))); ev=pg.evaluate; txt=lambda:pg.inner_text('#detail')
     def boot(): pg.goto(URL); pg.wait_for_selector('html[data-ready]'); ev("extraQ=false;FUZZ=false")
-    boot(); pg.click('[data-getall]'); pg.wait_for_function("Object.keys(lib).length===13&&!getting",timeout=60000); pg.wait_for_timeout(300)
+    boot(); pg.click('[data-getall]'); pg.wait_for_function("Object.keys(lib).length===14&&!getting",timeout=60000); pg.wait_for_timeout(300)
     check('cases come with the datasets, Today offers one',ev("caseList.length")==len(C) and pg.locator('#caseBox [data-case]').count()==1)
-    check('Today: datasets not started take one line',pg.locator('.deck.slim').count()==12 and pg.locator('.deck:not(.slim)').count()==1)
-    was=ev("curTitle"); ev("(()=>{const d=P();d.day={k:new Date(dayStart()).toDateString(),n:20,r:0,xn:0};showToday()})()"); check('daily limit: they say so and offer more',pg.locator('.deck.slim [data-more]').count()==12 and 'Daily limit reached' in pg.inner_text('.deck.slim >> nth=0'))
+    check('Today: datasets not started take one line',pg.locator('.deck.slim').count()==13 and pg.locator('.deck:not(.slim)').count()==1)
+    was=ev("curTitle"); ev("(()=>{const d=P();d.day={k:new Date(dayStart()).toDateString(),n:20,r:0,xn:0};showToday()})()"); check('daily limit: they say so and offer more',pg.locator('.deck.slim [data-more]').count()==13 and 'Daily limit reached' in pg.inner_text('.deck.slim >> nth=0'))
     pg.locator('.deck.slim [data-more]').first.click(); check('more new cards start a round there',ev("curTitle")!=was and ev("ls&&ls.queue.length")>0,ev("[curTitle,curView.k]")); ev("t=>{delete prog[curTitle];switchTo(t);delete P().day;showToday()}",was)
     pg.click('#caseBox [data-act=cases]'); check('list of all cases, the long rest folded away',pg.locator('.cgo[data-case]').count()==len(C) and pg.locator('#detail details.crest').count()==1 and pg.locator('.cgo[data-case]:visible').count()==8); check('one tap to the next case',pg.locator('#detail .row [data-case]').count()==1); pg.click('#detail details.crest summary')
     def solve(cid,wrong=(),miss=0):

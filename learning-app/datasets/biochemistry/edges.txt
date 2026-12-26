@@ -1,0 +1,134 @@
+# from > to | name | etymology | function
+# Only real connections between separate structures.
+glucose > g6p | Phosphorylation of glucose |  | Hexokinase or glucokinase spends one ATP and traps glucose in the cell.
+g6p > f6p | Isomerisation to fructose |  | An isomerase turns the aldose into a ketose.
+f6p > f16bp | Second phosphorylation |  | Phosphofructokinase 1 spends another ATP; this step commits the sugar to glycolysis.
+f16bp > gap3p | Splitting by aldolase |  | Aldolase cuts the six-carbon sugar; one half is glyceraldehyde 3-phosphate.
+f16bp > dhap | Second product of aldolase |  | The other half is dihydroxyacetone phosphate.
+dhap > gap3p | Triose isomerisation |  | Triose phosphate isomerase converts both halves so that they take the same way.
+gap3p > bpg13 | Oxidation with NADH gain |  | A dehydrogenase oxidises the sugar, adds phosphate and reduces NAD+.
+bpg13 > pg3 | First ATP gain |  | Phosphoglycerate kinase transfers a phosphate to ADP.
+pg3 > pep | Formation of the enol |  | A shift of phosphate and removal of water create a very energy-rich compound.
+pep > pyruvate | Second ATP gain |  | Pyruvate kinase transfers the last phosphate to ADP, irreversibly.
+pyruvate > lactate | Lactic fermentation |  | Without enough oxygen lactate dehydrogenase uses NADH and frees NAD+.
+pyruvate > acetyl_coa | Oxidative decarboxylation |  | Pyruvate dehydrogenase releases carbon dioxide and forms NADH.
+pyruvate > oxaloacetate | Carboxylation |  | Pyruvate carboxylase adds carbon dioxide, refilling the cycle or starting glucose formation.
+oxaloacetate > pep | Bypass of pyruvate kinase |  | PEP carboxykinase removes carbon dioxide using GTP.
+g6p > glucose | Release of free glucose |  | Glucose 6-phosphatase in liver and kidney removes the phosphate so that glucose can leave.
+lactate > pyruvate | Reoxidation in the liver |  | The liver turns lactate back into pyruvate for new glucose.
+alanine > pyruvate | Alanine cycle |  | In the liver alanine gives off its nitrogen and leaves pyruvate for gluconeogenesis.
+glycerol > dhap | Entry of glycerol |  | Glycerol from fat breakdown is phosphorylated and oxidised.
+g6p > g1p | Shift to position 1 |  | A mutase moves the phosphate to prepare glycogen synthesis.
+g1p > udp_glucose | Activation with UTP |  | Glucose is loaded onto a carrier that drives the chain extension.
+udp_glucose > glycogen | Chain extension |  | Glycogen synthase adds the glucose unit with an alpha-1,4 bond.
+glycogen > g1p | Phosphorolysis |  | Glycogen phosphorylase splits off units with inorganic phosphate.
+g6p > ribose5p | Entry into the pentose pathway |  | Oxidation yields NADPH and releases carbon dioxide.
+acetyl_coa > citrate | Start of the cycle |  | Citrate synthase joins the acetyl group with oxaloacetate.
+oxaloacetate > citrate | Uptake of the acetyl group |  | The four-carbon carrier becomes a six-carbon acid.
+citrate > isocitrate | Rearrangement by aconitase |  | The hydroxyl group moves to a position where it can be oxidised.
+isocitrate > alpha_ketoglutarate | First decarboxylation |  | Releases carbon dioxide and forms NADH.
+alpha_ketoglutarate > succinyl_coa | Second decarboxylation |  | A large complex releases the second carbon dioxide and forms NADH.
+succinyl_coa > succinate | Gain of GTP |  | Splitting off coenzyme A yields GTP or ATP directly.
+succinate > fumarate | Oxidation with FAD |  | Succinate dehydrogenase forms a double bond and loads FAD.
+fumarate > malate | Addition of water |  | Fumarase adds water across the double bond.
+malate > oxaloacetate | Closing of the cycle |  | Malate dehydrogenase forms the last NADH and restores the carrier.
+nadh > complex_1 | Electrons from NADH |  | NADH gives its electrons to the first complex.
+succinate > complex_2 | Electrons from succinate |  | The electrons enter through FAD bypassing complex I.
+complex_1 > ubiquinone | Loading of ubiquinone |  | Electrons are handed to the mobile carrier.
+complex_2 > ubiquinone | Second inflow |  | Complex II loads the same carrier.
+ubiquinone > complex_3 | Delivery to complex III |  | The reduced carrier passes its electrons on.
+complex_3 > cytochrome_c | Loading of cytochrome c |  | One electron at a time moves to the small haem protein.
+cytochrome_c > complex_4 | Delivery to oxygen |  | Cytochrome c feeds the complex that reduces oxygen.
+proton_gradient > atp_synthase | Drive of the rotor |  | Protons flowing back turn the enzyme and allow ATP to form.
+adp > atp | Oxidative phosphorylation |  | Phosphate is attached to ADP with energy from the respiratory chain.
+atp > camp | Formation of the second messenger |  | Adenylate cyclase closes a ring and releases two phosphates.
+insulin > insulin_receptor | Insulin binding |  | Binding activates the tyrosine kinase inside the cell.
+insulin_receptor > glut_transporter | Insertion of GLUT4 |  | In muscle and fat tissue more transporters move into the membrane.
+insulin > glycogenesis | Promotion of glycogen storage |  | Insulin leads to dephosphorylation and thereby activates glycogen synthase.
+insulin > lipolysis | Inhibition of fat release |  | Insulin lowers cyclic AMP and keeps fat in the store.
+glucagon > g_protein | Binding at the liver cell |  | The glucagon receptor activates a stimulating G protein.
+adrenaline > g_protein | Adrenergic signal |  | Beta receptors couple to the same stimulating G protein.
+g_protein > adenylate_cyclase | Activation of the cyclase |  | The alpha subunit with GTP switches the enzyme on.
+camp > protein_kinase_a | Activation of protein kinase A |  | Cyclic AMP releases the active subunits of the kinase.
+protein_kinase_a > glycogenolysis | Start of glycogen breakdown |  | A kinase cascade activates glycogen phosphorylase.
+protein_kinase_a > hormone_sensitive_lipase | Activation of the lipase |  | Phosphorylation starts the release of fatty acids.
+f26bp > pfk1 | Stimulation of glycolysis |  | The signal molecule strongly activates phosphofructokinase.
+acetyl_coa > pyruvate_carboxylase | Activation during fasting |  | Plenty of acetyl-CoA from fat switches on the way to new glucose.
+citrate > acetyl_coa_carboxylase | Signal of plenty |  | Citrate in the cytosol activates fat synthesis.
+acetyl_coa > malonyl_coa | Carboxylation to malonyl |  | Acetyl-CoA carboxylase adds carbon dioxide using biotin and ATP.
+malonyl_coa > palmitate | Chain building |  | Fatty acid synthase adds unit after unit.
+malonyl_coa > carnitine_shuttle | Brake on fat breakdown |  | Malonyl-CoA blocks the transport so that new fat is not burned at once.
+fatty_acid > acyl_coa | Activation of the fatty acid |  | A synthetase spends ATP to attach coenzyme A.
+acyl_coa > carnitine_shuttle | Transfer onto carnitine |  | The acyl group changes carrier to cross the inner membrane.
+carnitine_shuttle > beta_oxidation | Supply of the mitochondrion |  | Inside, the fatty acid is bound to coenzyme A again.
+beta_oxidation > acetyl_coa | Yield of acetyl units |  | Each round releases one acetyl-CoA.
+acetyl_coa > acetoacetate | Ketone body formation |  | In liver mitochondria surplus acetyl groups are condensed.
+acetoacetate > beta_hydroxybutyrate | Reduction with NADH |  | A dehydrogenase converts it reversibly.
+acetoacetate > acetone | Spontaneous decarboxylation |  | Carbon dioxide splits off without an enzyme.
+acetyl_coa > mevalonate | Way to cholesterol |  | HMG-CoA reductase forms mevalonate after joining three acetyl units.
+mevalonate > cholesterol | Ring closure |  | Many further steps build the four-ring sterol.
+statins > hmg_coa_reductase | Inhibition by statins |  | The drugs compete with the substrate at the active site.
+cholesterol > bile_acid | Conversion to bile acids |  | The main way by which the body gets rid of cholesterol.
+cholesterol > steroid_hormone | Hormone synthesis |  | Adrenal glands and gonads cut and modify the side chain.
+chylomicron > lipoprotein_lipase | Unloading of dietary fat |  | The enzyme on the vessel wall splits the triglycerides of the particle.
+vldl > ldl | Loss of fat |  | After giving off triglycerides the particle becomes rich in cholesterol.
+ldl > ldl_receptor | Uptake into the cell |  | The particle is taken up by receptor-mediated endocytosis.
+hdl > liver | Reverse cholesterol transport |  | Cholesterol from the periphery returns to the liver.
+liver > vldl | Export of fat |  | The liver packs its own fat into particles.
+glutamate > alpha_ketoglutarate | Release of ammonia |  | Glutamate dehydrogenase removes the amino group.
+alpha_ketoglutarate > glutamate | Uptake of amino groups |  | Transaminases move nitrogen from many amino acids here.
+glutamate > glutamine | Binding of ammonia |  | Glutamine synthetase makes the harmless transport form.
+ammonia > carbamoyl_phosphate | First step of detoxification |  | Carbamoyl phosphate synthetase I spends 2 ATP.
+carbamoyl_phosphate > citrulline | Transfer to ornithine |  | The carbamoyl group is joined to the carrier.
+ornithine > citrulline | Uptake by the carrier |  | Ornithine transcarbamylase forms citrulline.
+citrulline > argininosuccinate | Addition of aspartate |  | ATP drives the coupling in the cytosol.
+aspartate > argininosuccinate | Second nitrogen |  | Aspartate brings in the second nitrogen of urea.
+argininosuccinate > arginine | Cleavage |  | A lyase releases arginine and fumarate.
+argininosuccinate > fumarate | Link to the citric acid cycle |  | The fumarate can re-enter energy metabolism.
+arginine > urea | Release of urea |  | Arginase splits off urea and restores ornithine.
+arginine > nitric_oxide | Formation of nitric oxide |  | NO synthase turns arginine into citrulline and the gas.
+phenylalanine > tyrosine | Hydroxylation |  | Phenylalanine hydroxylase adds a hydroxyl group; it fails in phenylketonuria.
+tyrosine > dopamine | Catecholamine synthesis |  | Hydroxylation and removal of carbon dioxide go via DOPA.
+dopamine > noradrenaline | Further hydroxylation |  | A copper enzyme with vitamin C adds a hydroxyl group.
+noradrenaline > adrenaline | Methylation |  | S-adenosylmethionine donates a methyl group in the adrenal medulla.
+tyrosine > melanin | Pigment formation |  | Tyrosinase starts the chain in melanocytes.
+tryptophan > serotonin | Serotonin synthesis |  | Hydroxylation and removal of carbon dioxide yield the messenger.
+serotonin > melatonin | Night-time conversion |  | The pineal gland acetylates and methylates serotonin.
+glutamate > gaba | Decarboxylation to GABA |  | An enzyme with vitamin B6 removes carbon dioxide.
+histidine > histamine | Decarboxylation to histamine |  | Removal of carbon dioxide yields the messenger.
+creatine > creatine_phosphate | Charging the reserve |  | Creatine kinase stores a phosphate from ATP at rest.
+creatine_phosphate > creatinine | Spontaneous ring closure |  | A constant small share breaks down every day.
+succinyl_coa > heme | Start of haem synthesis |  | ALA synthase joins succinyl-CoA with glycine.
+heme > biliverdin | Opening of the ring |  | Haem oxygenase releases iron and carbon monoxide.
+biliverdin > bilirubin | Reduction |  | A reductase turns the green into the yellow pigment.
+bilirubin > glucuronidation | Conjugation in the liver |  | The liver couples the pigment so that it can leave with the bile.
+purine > uric_acid | Breakdown of purines |  | The bases are oxidised via xanthine to the end product.
+xanthine_oxidase > uric_acid | Last oxidation step |  | The enzyme oxidises xanthine to uric acid.
+uric_acid > gout | Crystal deposits |  | High levels let urate crystallise in joints.
+ribose5p > purine_synthesis | Sugar for purines |  | The activated sugar is the scaffold of the new ring.
+ribose5p > pyrimidine_synthesis | Sugar for pyrimidines |  | The finished ring is attached to the activated sugar.
+dna > mrna | Transcription of a gene |  | RNA polymerase copies the information of a gene into messenger RNA.
+mrna > ribosome | Export and docking |  | The mature message leaves the nucleus and is read by ribosomes.
+trna > ribosome | Delivery of amino acids |  | Loaded transfer RNAs bring the building blocks in the order of the codons.
+rrna > ribosome | Assembly of the ribosome |  | Ribosomal RNA joins with proteins to form the two subunits.
+amino_acid > trna | Loading of transfer RNA |  | A specific synthetase couples each amino acid to its carrier.
+thiamine > pyruvate_dehydrogenase | Coenzyme from vitamin B1 |  | Without thiamine pyrophosphate pyruvate piles up.
+riboflavin > fad | Precursor of FAD |  | The vitamin provides the flavin ring.
+niacin > nad | Precursor of NAD+ |  | The vitamin provides the nicotinamide part.
+pantothenic_acid > coenzyme_a | Precursor of coenzyme A |  | The vitamin is built into the carrier arm.
+pyridoxine > transamination | Coenzyme of transaminases |  | Pyridoxal phosphate holds the amino group for a short time.
+biotin > pyruvate_carboxylase | Carrier of carbon dioxide |  | Biotin bound to the enzyme passes on the carboxyl group.
+folate > thymidylate_synthase | Carbon donor for thymine |  | A folate derivative supplies the methyl group.
+vitamin_c > collagen | Hydroxylation of collagen |  | The vitamin keeps the enzyme iron active so that stable fibres form.
+vitamin_d > calcium | Uptake of calcium |  | The active form increases absorption in the gut.
+nadph > glutathione | Regeneration of glutathione |  | Glutathione reductase restores the protective form.
+glutathione > reactive_oxygen_species | Disposal of peroxides |  | Glutathione peroxidase with selenium reduces them to water.
+arachidonic_acid > cyclooxygenase | Way to prostaglandins |  | The enzyme closes a ring and adds oxygen.
+cyclooxygenase > prostaglandin | Formation of prostaglandins |  | Tissue-specific enzymes form the various types.
+cyclooxygenase > thromboxane | Formation of thromboxane |  | Platelets convert the precursor into thromboxane.
+arachidonic_acid > leukotriene | Lipoxygenase pathway |  | White blood cells use a second enzyme for this.
+skeletal_muscle > liver | Lactate and alanine to the liver |  | Muscle sends carbon and nitrogen for processing.
+adipose_tissue > liver | Fatty acids and glycerol |  | In fasting the fat tissue supplies fuel and glucose precursors.
+liver > brain | Glucose and ketone bodies |  | The liver keeps the brain supplied between meals.
+liver > red_blood_cell | Glucose supply |  | Red cells depend entirely on blood glucose.
+adenylate_cyclase > camp | Release of cyclic AMP |  | The activated enzyme produces the messenger that spreads the signal in the cell.

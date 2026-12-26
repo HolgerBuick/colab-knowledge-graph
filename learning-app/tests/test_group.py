@@ -39,7 +39,7 @@ try:
         # an empty device is invited
         z=dev('de.html#group='+code,False); z.wait_for_selector('#gr_code'); check('invitation: code filled in, gone from the address line',z.input_value('#gr_code').replace('-','')==code and code not in z.url and z.evaluate('!grp')); z.fill('#gr_me','Ben <i>'); z.evaluate("CLOUD_URL"); 
         if SHOT: z.wait_for_timeout(300); z.screenshot(path=SHOT+'grp1.png')
-        z.click('[data-gr=ok]'); check('joined, datasets are there',until(z,"!!grp&&!grMode",ms=40000) and z.evaluate("Object.keys(lib).length")==13); check('both know each other',until(a,"grOthers().length===1") and 'Anna' in z.inner_text('#gr_in') and 'Ben <i>' in z.inner_text('#gr_in'),z.inner_text('#gr_in'))
+        z.click('[data-gr=ok]'); check('joined, datasets are there',until(z,"!!grp&&!grMode",ms=40000) and z.evaluate("Object.keys(lib).length")==14); check('both know each other',until(a,"grOthers().length===1") and 'Anna' in z.inner_text('#gr_in') and 'Ben <i>' in z.inner_text('#gr_in'),z.inner_text('#gr_in'))
         if SHOT: z.wait_for_timeout(300); z.screenshot(path=SHOT+'grp2.png')
         z.click('[data-gr=topic]'); check('own topic loaded',until(z,"!!lib['Vorlesung Knie']&&!document.querySelector('[data-gr=topic]')") and '✓ Geladen' in z.inner_text('#gr_in'),z.inner_text('#gr_in')); z.wait_for_timeout(4500); check('a taken topic is not passed on again',not z.evaluate("!!grDoc.m[grp.id].t"))
         z.click('#dPics [data-close]'); z.wait_for_timeout(500); z.evaluate("t=>{switchTo(t);apSet(false);selectNode('femur')}",SK); check('picture on the page of the structure, with name','Anna' in z.inner_text('#shp') and z.locator('#shp img').count()==1 and 'Notiz' not in z.inner_text('#shp'),z.inner_text('#shp'))

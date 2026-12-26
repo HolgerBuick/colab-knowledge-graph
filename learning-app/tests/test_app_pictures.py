@@ -23,7 +23,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(); cx=b.new_context(viewport={'width':390,'height':800},service_workers='block'); pg=cx.new_page(); je=[]; pg.on('pageerror',lambda e:je.append(str(e))); ev=pg.evaluate
     down=[True]; asked=[]
     pg.route('https://*.wikimedia.org/**',lambda r:(asked.append(r.request.url),r.fulfill(status=429,body='')) if down[0] else r.fulfill(status=200,body=PNG,headers={'content-type':'image/png','access-control-allow-origin':'*'})); pg.route('https://insel.tsoo.de/**',lambda r:r.abort())
-    pg.goto('http://127.0.0.1:%d/de.html'%srv.server_address[1]); pg.wait_for_selector('html[data-ready]'); pg.wait_for_function("catItems.length>0"); ev("FUZZ=false;extraQ=true;CLOUD_URL='http://127.0.0.1:9/x'"); ev("getAll()"); pg.wait_for_function("Object.keys(lib).length===13&&!getting"); ev("t=>{switchTo(t)}",T)
+    pg.goto('http://127.0.0.1:%d/de.html'%srv.server_address[1]); pg.wait_for_selector('html[data-ready]'); pg.wait_for_function("catItems.length>0"); ev("FUZZ=false;extraQ=true;CLOUD_URL='http://127.0.0.1:9/x'"); ev("getAll()"); pg.wait_for_function("Object.keys(lib).length===14&&!getting"); ev("t=>{switchTo(t)}",T)
     check('loaded together with the datasets, in German',ev("t=>apDoc[t]['n:neutrophils'][0].caption",T)==de[T]['n:neutrophils'][0]['caption'])
     pg.wait_for_function("!imgJob&&imgLast&&imgLast.failed>40"); pg.wait_for_timeout(300); check('source throttles: no message, only a few attempts',not re.search('Bild|image',pg.inner_text('#toast')) and 0<len({x for x in asked if 'upload' in x})<=6,len(asked)); down[0]=False
     fig=lambda s:pg.locator(s+' figure').count()

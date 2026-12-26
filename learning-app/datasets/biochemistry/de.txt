@@ -1,0 +1,566 @@
+# Deutsche Texte. Strukturen: id | Name | Funktion | andere Namen.  Verbindungen: von > nach | Name | Funktion (Reihenfolge wie in edges.txt).
+biochemistry | Biochemie | Lehre von den Molekülen des Lebens und von den Reaktionen, die sie aufbauen, umwandeln und abbauen. | Physiologische Chemie
+bc_basics | Chemische Grundlagen | Wasser, Bindungen, Säuren, funktionelle Gruppen und Energiegesetze, auf denen alle Reaktionen des Körpers beruhen.
+water | Wasser | Polares Lösungsmittel, aus dem der Körper zum größten Teil besteht und das an Hydrolyse und Kondensation teilnimmt.
+chem_bonds | Chemische Bindungen | Kräfte, die Atome und Moleküle zusammenhalten, von starken Atombindungen bis zu schwachen Wechselwirkungen.
+covalent_bond | Kovalente Bindung | Starke Bindung, bei der sich zwei Atome Elektronenpaare teilen; sie bildet das Gerüst aller Biomoleküle. | Atombindung
+hydrogen_bond | Wasserstoffbrücke | Schwache Anziehung zwischen gebundenem Wasserstoff und Sauerstoff oder Stickstoff; sie formt Proteine und paart DNA-Basen. | Wasserstoffbrückenbindung
+ionic_bond | Ionenbindung | Anziehung zwischen entgegengesetzt geladenen Gruppen, zum Beispiel zwischen Seitenketten in einem Protein. | Salzbrücke
+hydrophobic_interaction | Hydrophober Effekt | Neigung unpolarer Gruppen, sich vom Wasser weg zusammenzulagern; die wichtigste Triebkraft von Proteinfaltung und Membranbildung.
+van_der_waals | Van-der-Waals-Kräfte | Sehr schwache Anziehung zwischen allen eng benachbarten Atomen, die sich addiert, wenn zwei Oberflächen gut passen.
+acids_bases | Säuren, Basen und Puffer | Verhalten von Stoffen, die Protonen abgeben oder aufnehmen; es bestimmt die Ladung der Biomoleküle.
+ph_value | pH-Wert | Negativer Logarithmus der Protonenkonzentration; arterielles Blut wird zwischen 7,35 und 7,45 gehalten.
+pka_value | pKs-Wert | Der pH, bei dem die Hälfte einer Säure ihr Proton abgegeben hat; er misst die Stärke der Säure. | pKa-Wert
+buffer_system | Puffer | Gemisch aus schwacher Säure und ihrer Base, das pH-Änderungen begrenzt, wenn Säure oder Base hinzukommt. | Puffersystem
+henderson_hasselbalch | Henderson-Hasselbalch-Gleichung | Verknüpft den pH mit dem pKs und dem Verhältnis von Base zu Säure; dient zur Beurteilung von Puffern und Blutgasen.
+bicarbonate_buffer | Bikarbonatpuffer | Wichtigster Puffer des Blutes; die Lunge regelt sein Kohlendioxid und die Niere sein Bikarbonat. | Kohlensäure-Bikarbonat-Puffer; Bikarbonat-Puffersystem
+functional_groups | Funktionelle Gruppen | Kleine Atomgruppen, die einem Molekül sein typisches chemisches Verhalten geben.
+hydroxyl_group | Hydroxylgruppe | Eine OH-Gruppe, die Moleküle polar macht und das übliche Ziel der Phosphorylierung ist.
+carbonyl_group | Carbonylgruppe | Kohlenstoff mit doppelt gebundenem Sauerstoff, in Aldehyden und Ketonen und damit in jedem offenkettigen Zucker.
+carboxyl_group | Carboxylgruppe | Saure COOH-Gruppe, die ein Proton abgibt; sie kennzeichnet organische Säuren, Aminosäuren und Fettsäuren.
+amino_group | Aminogruppe | Basische Stickstoffgruppe, die ein Proton bindet und im Stickstoffstoffwechsel zwischen Molekülen verschoben wird.
+phosphate_group | Phosphatgruppe | Negativ geladene Gruppe, die in ATP Energie speichert und Proteine schaltet, wenn sie angehängt oder entfernt wird.
+thiol_group | Thiolgruppe | Schwefel-Wasserstoff-Gruppe, die Disulfidbrücken bildet und Acylreste trägt, zum Beispiel am Coenzym A. | Sulfhydrylgruppe
+bioenergetics | Bioenergetik | Wie Zellen Energie in gekoppelten chemischen Reaktionen gewinnen, speichern und ausgeben.
+gibbs_energy | Freie Enthalpie | Eine Reaktion läuft nur dann von selbst, wenn diese Größe sinkt, ihre Änderung also negativ ist. | Gibbs-Energie; Delta G
+coupled_reaction | Gekoppelte Reaktionen | Eine energieliefernde Reaktion treibt über ein gemeinsames Zwischenprodukt eine energieverbrauchende an, oft mit ATP. | Energetische Kopplung
+redox_reaction | Redoxreaktion | Übertragung von Elektronen von einem Stoff, der oxidiert wird, auf einen anderen, der reduziert wird.
+phosphorylation | Phosphorylierung | Anhängen einer Phosphatgruppe, was Zucker für den Abbau aktiviert und Enzyme an- oder abschaltet.
+bc_proteins | Aminosäuren und Proteine | Die 20 Bausteine der Proteine, wie sich Ketten falten und was wichtige Proteine leisten.
+amino_acid | Aminosäure | Baustein mit Aminogruppe, Carboxylgruppe und Seitenkette an einem zentralen Kohlenstoffatom.
+aa_nonpolar | Unpolare Aminosäuren | Aminosäuren mit wasserabweisenden Seitenketten, die meist im Inneren gefalteter Proteine liegen. | Hydrophobe Aminosäuren
+glycine | Glycin | Kleinste Aminosäure mit nur einem Wasserstoff als Seitenkette; sehr häufig im Kollagen.
+alanine | Alanin | Kleine Aminosäure, die Stickstoff vom Muskel zur Leber trägt, nachdem sie die Gruppe von Glutamat übernommen hat.
+valine | Valin | Essenzielle verzweigtkettige Aminosäure, die vor allem im Muskel abgebaut wird.
+leucine | Leucin | Essenzielle verzweigtkettige Aminosäure, die Muskelzellen stark zum Proteinaufbau anregt.
+isoleucine | Isoleucin | Essenzielle verzweigtkettige Aminosäure, die sowohl Acetyl-CoA als auch Succinyl-CoA liefert.
+proline | Prolin | Ihre Seitenkette schließt mit dem Rückgrat einen Ring, was Knicke in Proteinketten erzeugt.
+methionine | Methionin | Essenzielle schwefelhaltige Aminosäure, mit der jedes neue Protein beginnt und die Methylgruppen spendet.
+phenylalanine | Phenylalanin | Essenzielle aromatische Aminosäure, die die Leber in Tyrosin umwandelt.
+tryptophan | Tryptophan | Essenzielle aromatische Aminosäure und Ausgangsstoff für Serotonin, Melatonin und Niacin.
+aa_polar | Polare ungeladene Aminosäuren | Aminosäuren mit wasserfreundlichen Seitenketten ohne Nettoladung.
+serine | Serin | Ihre Hydroxylgruppe ist häufiger Ort der Phosphorylierung und sitzt im aktiven Zentrum vieler Proteasen.
+threonine | Threonin | Essenzielle Aminosäure mit Hydroxylgruppe, die phosphoryliert werden oder Zuckerketten tragen kann.
+cysteine | Cystein | Ihre Thiolgruppe bildet Disulfidbrücken, die ausgeschiedene Proteine stabilisieren.
+tyrosine | Tyrosin | Aromatische Aminosäure, aus der Dopamin, Adrenalin, Schilddrüsenhormone und Melanin entstehen.
+asparagine | Asparagin | Amid des Aspartats, das als Ansatzpunkt für N-verknüpfte Zuckerketten dient.
+glutamine | Glutamin | Häufigste freie Aminosäure im Blut; sie transportiert Stickstoff ungefährlich und nährt rasch teilende Zellen.
+aa_charged | Geladene Aminosäuren | Aminosäuren, deren Seitenketten beim pH des Körpers positiv oder negativ geladen sind.
+aspartate | Aspartat | Saure Aminosäure, die den zweiten Stickstoff des Harnstoffs und Atome für Purine und Pyrimidine liefert. | Asparaginsäure
+glutamate | Glutamat | Sammelt Aminogruppen anderer Aminosäuren und ist der wichtigste erregende Neurotransmitter. | Glutaminsäure
+lysine | Lysin | Essenzielle basische Aminosäure, die im Kollagen Quervernetzungen bildet und an Histonen Acetylgruppen bindet.
+arginine | Arginin | Basische Aminosäure des Harnstoffzyklus und Quelle des Stickstoffmonoxids.
+histidine | Histidin | Ihre Seitenkette nimmt nahe dem Körper-pH Protonen auf und gibt sie ab, daher wirkt sie in Puffern und aktiven Zentren.
+essential_aa | Essenzielle Aminosäuren | Aminosäuren, die der Körper nicht selbst herstellen kann und deshalb mit der Nahrung aufnehmen muss. | Unentbehrliche Aminosäuren
+protein_structure | Proteinstruktur und Faltung | Wie eine Aminosäurekette die Gestalt annimmt, mit der sie ihre Aufgabe erfüllen kann.
+peptide_bond | Peptidbindung | Amidbindung zwischen der Carboxylgruppe einer Aminosäure und der Aminogruppe der nächsten.
+primary_structure | Primärstruktur | Reihenfolge der Aminosäuren in der Kette, durch das Gen festgelegt; sie bestimmt alle höheren Ebenen.
+secondary_structure | Sekundärstruktur | Regelmäßige örtliche Faltung des Rückgrats, durch Wasserstoffbrücken zusammengehalten.
+alpha_helix | Alpha-Helix | Rechtsgängige Spirale mit etwa 3,6 Aminosäuren je Windung, typisch für Abschnitte, die Membranen durchqueren.
+beta_sheet | Beta-Faltblatt | Flache Anordnung benachbarter Kettenstücke, die seitlich durch Wasserstoffbrücken verbunden sind.
+tertiary_structure | Tertiärstruktur | Räumliche Gestalt einer ganzen Kette, die durch Wechselwirkungen ihrer Seitenketten entsteht.
+quaternary_structure | Quartärstruktur | Zusammenlagerung mehrerer gefalteter Ketten zu einem arbeitenden Protein, wie beim Hämoglobin.
+disulfide_bond | Disulfidbrücke | Atombindung zwischen zwei Cysteinen, die Proteine außerhalb der Zelle stabilisiert.
+chaperone | Chaperon | Hilfsprotein, das Verklumpen verhindert und anderen Proteinen Gelegenheit zur richtigen Faltung gibt. | Faltungshelfer; Molekulares Chaperon
+denaturation | Denaturierung | Verlust der gefalteten Gestalt durch Hitze, Säure oder Chemikalien, während die Kette selbst erhalten bleibt.
+protein_misfolding | Fehlfaltung von Proteinen | Falsch gefaltete Proteine verklumpen zu Ablagerungen, wie bei Alzheimer, Parkinson und Prionenkrankheiten.
+posttranslational_modification | Posttranslationale Modifikation | Chemische Veränderung einer fertigen Kette, etwa Anhängen von Zuckern, Phosphat oder Lipiden oder Abschneiden von Teilen.
+key_proteins | Wichtige Proteine | Beispiele, die zeigen, wie die Gestalt die Funktion bestimmt: Transport, Struktur, Abwehr und Bewegung.
+hemoglobin | Hämoglobin | Protein aus vier Ketten in den roten Blutkörperchen, das Sauerstoff kooperativ bindet und transportiert.
+oxygen_binding_curve | Sauerstoffbindungskurve | S-förmige Kurve der Hämoglobinsättigung; Säure, Wärme und Kohlendioxid verschieben sie nach rechts.
+bpg | 2,3-Bisphosphoglycerat | Entsteht in roten Blutkörperchen, bindet an Hämoglobin und erleichtert die Sauerstoffabgabe im Gewebe.
+myoglobin | Myoglobin | Einkettiger Sauerstoffspeicher des Muskels, der Sauerstoff fester bindet als Hämoglobin.
+collagen | Kollagen | Dreifachhelix, die Bindegewebe zugfest macht; es ist das häufigste Protein des Körpers.
+elastin | Elastin | Vernetztes Protein, durch das sich Lunge, Gefäße und Haut dehnen und zurückfedern.
+keratin | Keratin | Zähes Faserprotein von Haut, Haaren und Nägeln mit vielen Disulfidbrücken.
+albumin | Albumin | Wichtigstes Plasmaprotein aus der Leber; hält Wasser in den Gefäßen und transportiert viele Stoffe.
+antibody | Antikörper | Y-förmiges Protein der Plasmazellen, das ein bestimmtes Antigen sehr genau bindet. | Immunglobulin
+actin | Aktin | Protein, das sich zu dünnen Filamenten für Zellform und Muskelkontraktion zusammenlagert.
+myosin | Myosin | Motorprotein, das ATP spaltet und sich an Aktinfilamenten entlangzieht.
+ferritin | Ferritin | Hohles Protein, das Eisen in Zellen speichert; sein Blutspiegel zeigt die Eisenvorräte an.
+transferrin | Transferrin | Plasmaprotein, das Eisen zu den Zellen bringt, die es brauchen.
+bc_enzymes | Enzyme | Biologische Katalysatoren: wie sie arbeiten, wie schnell sie sind und wie sie gesteuert werden. | Enzym
+enzyme_basics | Arbeitsweise der Enzyme | Enzyme beschleunigen Reaktionen, indem sie die Energiehürde senken, und gehen unverändert daraus hervor.
+active_site | Aktives Zentrum | Tasche eines Enzyms, in der das Substrat bindet und die Reaktion abläuft.
+substrate | Substrat | Der Stoff, den ein Enzym bindet und in das Produkt umwandelt.
+activation_energy | Aktivierungsenergie | Energiehürde, die eine Reaktion überwinden muss; Enzyme senken sie, ohne das Gleichgewicht zu ändern.
+induced_fit | Induzierte Passform | Das Enzym ändert bei Bindung des Substrats seine Form und umfasst es dadurch genauer. | Induced Fit
+cofactor | Kofaktor | Nichtproteinhelfer, ein Metallion oder organisches Molekül, ohne den das Enzym unwirksam ist. | Cofaktor
+coenzyme | Coenzym | Organisches Hilfsmolekül, oft aus einem Vitamin, das Elektronen oder Gruppen überträgt. | Koenzym
+isoenzyme | Isoenzym | Verschiedene Proteinformen für dieselbe Reaktion; ihr Muster im Blut weist auf das geschädigte Organ. | Isozym
+proenzyme | Proenzym | Unwirksame Vorstufe, die durch Abschneiden eines Stücks aktiviert wird, wie bei Verdauungs- und Gerinnungsenzymen. | Zymogen
+enzyme_classes | Enzymklassen | Internationale Einteilung der Enzyme nach der Art der Reaktion, die sie beschleunigen.
+oxidoreductase | Oxidoreduktase | Überträgt Elektronen oder Wasserstoff; Dehydrogenasen und Oxidasen gehören dazu.
+transferase | Transferase | Verschiebt eine Gruppe wie Phosphat oder eine Aminogruppe von einem Molekül auf ein anderes.
+hydrolase | Hydrolase | Spaltet Bindungen unter Einbau von Wasser, wie es die Verdauungsenzyme tun.
+lyase | Lyase | Spaltet oder knüpft Bindungen ohne Wasser oder Oxidation, oft unter Bildung einer Doppelbindung.
+isomerase | Isomerase | Ordnet Atome innerhalb eines Moleküls zu einem anderen Isomer um.
+ligase | Ligase | Verbindet zwei Moleküle unter Verbrauch von ATP. | Synthetase
+translocase | Translokase | Befördert Ionen oder Moleküle durch eine Membran und katalysiert dabei eine Reaktion.
+kinase | Kinase | Transferase, die eine Phosphatgruppe von ATP auf ihr Ziel überträgt.
+phosphatase | Phosphatase | Hydrolase, die Phosphatgruppen abspaltet und so die Arbeit der Kinasen rückgängig macht.
+enzyme_kinetics | Enzymkinetik | Beschreibung, wie die Reaktionsgeschwindigkeit von Substratkonzentration und Bedingungen abhängt.
+michaelis_menten | Michaelis-Menten-Modell | Die Geschwindigkeit steigt mit dem Substrat und flacht ab, wenn alle aktiven Zentren besetzt sind. | Michaelis-Menten-Kinetik
+km_value | Michaelis-Konstante | Substratkonzentration bei halber Maximalgeschwindigkeit; ein kleiner Wert bedeutet hohe Affinität. | Km-Wert
+vmax | Maximalgeschwindigkeit | Höchste Geschwindigkeit bei Sättigung des Enzyms; sie wächst mit der Enzymmenge.
+turnover_number | Wechselzahl | Zahl der Substratmoleküle, die ein aktives Zentrum je Sekunde umsetzt.
+lineweaver_burk | Lineweaver-Burk-Diagramm | Doppelt reziproke Darstellung, die eine Gerade ergibt und die Art der Hemmung zeigt.
+enzyme_regulation | Hemmung und Regulation | Wege, mit denen die Zelle die Enzymaktivität in Sekunden oder über Stunden anpasst.
+competitive_inhibition | Kompetitive Hemmung | Der Hemmstoff konkurriert um das aktive Zentrum; mehr Substrat hebt ihn auf, Km steigt und Vmax bleibt.
+noncompetitive_inhibition | Nichtkompetitive Hemmung | Der Hemmstoff bindet woanders; Vmax sinkt und zusätzliches Substrat hilft nicht.
+irreversible_inhibition | Irreversible Hemmung | Der Hemmstoff bindet dauerhaft, wie Acetylsalicylsäure an die Cyclooxygenase.
+allosteric_regulation | Allosterische Regulation | Ein Molekül bindet abseits des aktiven Zentrums und ändert die Aktivität über die Form.
+cooperativity | Kooperativität | Bindung an einer Untereinheit erleichtert die an den anderen, was eine S-förmige Kurve ergibt.
+feedback_inhibition | Endprodukthemmung | Das Endprodukt eines Stoffwechselwegs bremst ein frühes Enzym und begrenzt so seine eigene Bildung. | Rückkopplungshemmung
+covalent_modification | Kovalente Modifikation | Schnelles Schalten eines Enzyms durch Anhängen oder Abspalten einer Gruppe, meist Phosphat. | Interkonversion
+enzyme_induction | Enzyminduktion | Die Zelle bildet mehr Enzym, was Stunden dauert; manche Medikamente lösen dies in der Leber aus.
+rate_limiting_enzyme | Schrittmacherenzym | Langsamster Schritt eines Stoffwechselwegs und deshalb sein wichtigster Steuerpunkt. | Geschwindigkeitsbestimmendes Enzym
+bc_carbs | Kohlenhydrate | Zucker und ihre Ketten als Brennstoff, Speicher, Baustoff und Oberflächenmarke. | Kohlenhydrat
+monosaccharide | Monosaccharid | Einzelner Zuckerbaustein, der sich durch Wasser nicht weiter spalten lässt. | Einfachzucker
+glucose | Glukose | Zentraler Brennstoff des Körpers; Gehirn und rote Blutkörperchen sind auf ihn angewiesen. | Glucose; Traubenzucker
+fructose | Fruktose | Fruchtzucker, den die Leber aufnimmt und am wichtigsten Steuerpunkt vorbei in die Glykolyse einschleust. | Fructose; Fruchtzucker
+galactose | Galaktose | Teil des Milchzuckers, der in der Leber in eine Form der Glukose umgewandelt wird. | Galactose
+mannose | Mannose | Zucker, der vor allem in den Ketten von Glykoproteinen vorkommt.
+ribose | Ribose | Zucker mit fünf Kohlenstoffatomen in RNA, ATP und mehreren Coenzymen.
+deoxyribose | Desoxyribose | Zucker der DNA, dem gegenüber der Ribose ein Sauerstoffatom fehlt.
+disaccharide | Disaccharid | Zwei Zuckerbausteine, die durch eine glykosidische Bindung verbunden sind. | Zweifachzucker
+sucrose | Saccharose | Haushaltszucker aus Glukose und Fruktose. | Rohrzucker
+lactose | Laktose | Milchzucker aus Galaktose und Glukose, im Dünndarm von der Laktase gespalten. | Milchzucker
+maltose | Maltose | Zwei Glukosebausteine, ein Zwischenprodukt der Stärkeverdauung. | Malzzucker
+glycosidic_bond | Glykosidische Bindung | Bindung zwischen Zuckern, benannt nach der Stellung Alpha oder Beta und den verknüpften C-Atomen.
+polysaccharide | Polysaccharid | Lange Ketten aus vielen Zuckern als Speicher oder Gerüst. | Vielfachzucker
+glycogen | Glykogen | Stark verzweigter Glukosespeicher von Leber und Muskel.
+starch | Stärke | Glukosespeicher der Pflanzen und das wichtigste Kohlenhydrat der Nahrung.
+cellulose | Zellulose | Pflanzenfaser mit Beta-Bindungen, die menschliche Enzyme nicht spalten können.
+glycosaminoglycan | Glykosaminoglykan | Lange negativ geladene Zuckerkette, die in Knorpel und Bindegewebe Wasser bindet.
+hyaluronic_acid | Hyaluronsäure | Unsulfatierte Kette, die Gelenkschmiere zäh macht und den Glaskörper füllt. | Hyaluronan
+heparin | Heparin | Stark geladene Kette, die Antithrombin aktiviert und so die Gerinnung hemmt.
+glycoconjugates | Glykokonjugate | Zuckerketten an Proteinen oder Lipiden, meist auf Zelloberflächen.
+glycoprotein | Glykoprotein | Protein mit kurzen Zuckerketten, häufig auf Zelloberflächen und in Sekreten.
+proteoglycan | Proteoglykan | Kernprotein mit vielen langen Zuckerketten, das Gewebe druckfest macht.
+blood_group_antigens | AB0-Blutgruppenantigene | Zuckerketten auf roten Blutkörperchen, die sich im letzten Baustein unterscheiden und die Verträglichkeit bestimmen.
+bc_lipids | Lipide und Membranen | Wasserunlösliche Moleküle für Energiespeicher, Membranen und Signale.
+fatty_acid | Fettsäure | Kohlenwasserstoffkette mit Carboxylgruppe; Brennstoff und Teil der meisten Lipide.
+saturated_fa | Gesättigte Fettsäure | Kette ohne Doppelbindungen, die sich dicht packt und bei Raumtemperatur fest ist.
+unsaturated_fa | Ungesättigte Fettsäure | Kette mit einer oder mehreren Doppelbindungen, deren Knicke Membranen flüssiger machen.
+essential_fa | Essenzielle Fettsäuren | Linolsäure und Alpha-Linolensäure, die der Mensch nicht bilden kann und essen muss.
+omega3 | Omega-3-Fettsäuren | Ungesättigte Säuren mit Doppelbindung am dritten Kohlenstoff vom Ende; Vorstufen entzündungshemmender Botenstoffe.
+arachidonic_acid | Arachidonsäure | Fettsäure mit 20 Kohlenstoffatomen, aus Membranen freigesetzt zur Bildung der Eicosanoide.
+storage_lipids | Speicher- und Membranlipide | Lipide auf der Grundlage von Glycerin, Sphingosin oder einem Sterinring.
+triglyceride | Triglyzerid | Glycerin mit drei Fettsäuren; der wichtigste Energiespeicher im Fettgewebe. | Triacylglycerin; Neutralfett
+glycerol | Glycerin | Alkohol mit drei Kohlenstoffatomen, den die Leber nach dem Fettabbau zu Glukose umbaut. | Glycerol
+phospholipid | Phospholipid | Lipid mit wasserliebendem Kopf und zwei wasserabweisenden Schwänzen; Grundstoff der Membranen.
+sphingolipid | Sphingolipid | Lipid auf Sphingosingrundgerüst, reichlich in Myelin und Lipidflößen.
+cholesterol | Cholesterin | Sterin, das die Membranfluidität regelt und Ausgangsstoff von Gallensäuren und Steroidhormonen ist. | Cholesterol
+steroid_hormone | Steroidhormone | Cortisol, Aldosteron und Geschlechtshormone, alle aus Cholesterin gebildet.
+bile_acid | Gallensäuren | In der Leber aus Cholesterin gebildet; sie emulgieren Nahrungsfett und bilden Mizellen.
+membrane | Membranaufbau | Wie Lipide und Proteine die Grenzen von Zellen und Organellen bilden.
+phospholipid_bilayer | Phospholipid-Doppelschicht | Doppelte Lage mit nach innen zeigenden Schwänzen, die Ionen und polare Moleküle abhält.
+micelle | Mizelle | Kleine Kugel amphipathischer Moleküle mit fettigem Inneren, die Lipide in Wasser transportiert. | Mizellen
+fluid_mosaic | Flüssig-Mosaik-Modell | Vorstellung der Membran als flüssiger Lipidfilm, in dem Proteine treiben.
+membrane_transporter | Transportproteine der Membran | Kanäle, Carrier und Pumpen, die Stoffe durch die Doppelschicht befördern.
+glut_transporter | GLUT-Transporter | Carrier, die Glukose entlang des Gefälles befördern; GLUT4 wird durch Insulin an die Oberfläche gebracht. | GLUT4
+sodium_potassium_pump | Natrium-Kalium-Pumpe | Befördert mit einem ATP 3 Natriumionen aus der Zelle und 2 Kaliumionen hinein. | Na+/K+-ATPase
+lipid_signals | Lipidbotenstoffe | Signale mit kurzer Reichweite, die aus Membranlipiden entstehen.
+eicosanoid | Eicosanoide | Gewebshormone aus Säuren mit 20 Kohlenstoffatomen, die Entzündung, Schmerz, Fieber und Gerinnung steuern.
+prostaglandin | Prostaglandine | Verursachen Schmerz, Fieber und Gefäßerweiterung und schützen die Magenschleimhaut.
+thromboxane | Thromboxan | Von Blutplättchen gebildet; lässt sie verklumpen und verengt Gefäße.
+leukotriene | Leukotriene | Verengen die Bronchien und locken bei Asthma und Allergie weiße Blutzellen an.
+cyclooxygenase | Cyclooxygenase | Macht aus Arachidonsäure Vorstufen der Prostaglandine und Thromboxane; wird von Acetylsalicylsäure gehemmt. | COX
+bc_vitamins | Vitamine und Spurenelemente | Stoffe, die in kleinen Mengen nötig sind, meist als Teile von Coenzymen.
+water_soluble_vitamins | Wasserlösliche Vitamine | B-Vitamine und Vitamin C, die kaum gespeichert werden und mit dem Harn ausgeschieden werden.
+thiamine | Vitamin B1 | Wird zu Thiaminpyrophosphat, das die Pyruvatdehydrogenase braucht; Mangel führt zu Beriberi. | Thiamin
+riboflavin | Vitamin B2 | Ausgangsstoff der Elektronenüberträger FAD und FMN. | Riboflavin
+niacin | Vitamin B3 | Ausgangsstoff von NAD und NADP; schwerer Mangel führt zu Pellagra. | Niacin
+pantothenic_acid | Vitamin B5 | Baustein von Coenzym A und der Fettsäuresynthase. | Pantothensäure
+pyridoxine | Vitamin B6 | Wird zu Pyridoxalphosphat, dem Coenzym der Transaminierung und vieler Aminosäurereaktionen. | Pyridoxin
+biotin | Biotin | Überträgt Kohlendioxid bei Carboxylierungen wie der Pyruvatcarboxylase. | Vitamin B7
+folate | Folsäure | Überträgt einzelne Kohlenstoffeinheiten für die DNA-Bildung; vor der Schwangerschaft wichtig für das Neuralrohr. | Folat; Vitamin B9
+vitamin_b12 | Vitamin B12 | Kobalthaltiges Vitamin für DNA-Bildung und Nervenscheiden; wird mit dem Intrinsic Factor aufgenommen. | Cobalamin
+vitamin_c | Vitamin C | Antioxidans, nötig zur Hydroxylierung von Kollagen; Mangel führt zu Skorbut. | Ascorbinsäure
+fat_soluble_vitamins | Fettlösliche Vitamine | Vitamine A, D, E und K, mit Fett aufgenommen, gespeichert und deshalb überdosierbar.
+vitamin_a | Vitamin A | Liefert Retinal für das Sehen und steuert Wachstum und Reifung der Epithelien. | Retinol
+vitamin_d | Vitamin D | Entsteht durch Sonnenlicht in der Haut, wird in Leber und Niere aktiviert; steigert die Kalziumaufnahme. | Cholecalciferol
+vitamin_e | Vitamin E | Antioxidans, das die ungesättigten Fettsäuren der Membranen schützt. | Tocopherol
+vitamin_k | Vitamin K | Nötig, damit die Leber wirksame Gerinnungsfaktoren II, VII, IX und X bildet. | Phyllochinon
+coenzymes_carriers | Wichtige Coenzyme | Überträger von Energie, Elektronen und Gruppen, die immer wieder verwendet werden.
+atp | Adenosintriphosphat | Allgemeine Energiewährung; die Abspaltung von Phosphat treibt Arbeit und Aufbau an. | ATP
+adp | Adenosindiphosphat | Bleibt, wenn ATP ein Phosphat abgegeben hat; sein Anstieg beschleunigt die Atmungskette. | ADP
+amp | Adenosinmonophosphat | Signal für Energiemangel, das energieliefernde Wege anschaltet. | AMP
+gtp | Guanosintriphosphat | Energiequelle der Proteinbildung und Schalter der G-Proteine. | GTP
+creatine_phosphate | Kreatinphosphat | Schnelle Reserve des Muskels, die in den ersten Sekunden einer Belastung ATP nachbildet. | Phosphokreatin
+nad | NAD+ | Nimmt in Abbauwegen Elektronen auf und wird zu NADH. | Nicotinamidadenindinukleotid
+nadh | NADH | Liefert Elektronen an Komplex I der Atmungskette.
+nadph | NADPH | Elektronenspender für die Fettsynthese und den Schutz vor oxidativem Stress.
+fad | FAD | Flavin-Coenzym, das zu FADH2 wird und Elektronen an Komplex II weitergibt. | Flavinadenindinukleotid
+coenzyme_a | Coenzym A | Trägt an seinem Thiolende Acylreste, vor allem Acetyl. | CoA
+glutathione | Glutathion | Tripeptid, das Peroxide unschädlich macht und in der Leber Gifte bindet. | GSH
+sam | S-Adenosylmethionin | Wichtigster Spender von Methylgruppen bei Aufbaureaktionen. | SAM
+trace_elements | Mineralstoffe und Spurenelemente | Anorganische Ionen, die als Kofaktoren oder Baustoff dienen.
+iron | Eisen | Bindet Sauerstoff im Häm und überträgt Elektronen; Mangel ist die häufigste Ursache der Blutarmut.
+calcium | Kalzium | Mineral des Knochens und Signal für Muskelkontraktion, Sekretion und Gerinnung.
+magnesium | Magnesium | Ion, das ATP bindet und deshalb von allen Kinasen gebraucht wird.
+zinc | Zink | Kofaktor vieler Enzyme und DNA-bindender Proteine.
+copper | Kupfer | Nötig für Komplex IV und zur Quervernetzung des Kollagens.
+iodine | Jod | Spurenelement, das ein Baustein der Schilddrüsenhormone ist.
+selenium | Selen | Eingebaut in die Glutathionperoxidase und in Enzyme, die Schilddrüsenhormon aktivieren.
+bc_nucleic | Nukleinsäuren und Erbinformation | Wie DNA und RNA gebaut, kopiert, abgelesen und in Protein übersetzt werden.
+nucleotides | Nukleotide und Basen | Die Bausteine der Nukleinsäuren DNA und RNA.
+nucleotide | Nukleotid | Baueinheit aus einer Base, einem Zucker und mindestens einem Phosphat.
+nucleoside | Nukleosid | An einen Zucker gebundene Base ohne Phosphat.
+purine | Purinbasen | Adenin und Guanin, aus zwei Ringen gebaut und zu Harnsäure abgebaut.
+pyrimidine | Pyrimidinbasen | Cytosin, Thymin und Uracil, aus einem Ring gebaut.
+adenine | Adenin | Purinbase, die mit Thymin oder Uracil paart.
+guanine | Guanin | Purinbase, die mit Cytosin über drei Wasserstoffbrücken paart.
+cytosine | Cytosin | Pyrimidinbase, die mit Guanin paart und methyliert werden kann.
+thymine | Thymin | Pyrimidinbase, die in der DNA, aber nicht in der RNA vorkommt.
+uracil | Uracil | Pyrimidinbase, die in der RNA das Thymin ersetzt.
+camp | Zyklisches AMP | Aus ATP gebildeter zweiter Botenstoff, der die Proteinkinase A aktiviert. | cAMP
+dna | DNA | Doppelstrang, der die Erbinformation in der Reihenfolge seiner Basen speichert. | DNS; Desoxyribonukleinsäure
+double_helix | Doppelhelix | Zwei gegenläufige, umeinander gewundene Stränge, 1953 von Watson und Crick beschrieben.
+base_pairing | Basenpaarung | Adenin paart mit Thymin über 2 und Guanin mit Cytosin über 3 Wasserstoffbrücken.
+histone | Histon | Basisches Protein, um das DNA gewickelt ist; seine Veränderung regelt den Zugang zu Genen.
+gene | Gen | DNA-Abschnitt mit dem Bauplan für eine RNA oder ein Protein.
+replication | Replikation | Verdopplung der gesamten DNA vor der Zellteilung; jede neue Doppelhelix behält einen alten Strang. | DNA-Replikation
+helicase | Helikase | Entwindet die Doppelhelix, indem sie die Wasserstoffbrücken löst.
+topoisomerase | Topoisomerase | Schneidet und verknüpft DNA, um Verdrillungsspannung abzubauen; Ziel mancher Antibiotika.
+primase | Primase | Bildet den kurzen RNA-Primer, an dem die DNA-Synthese beginnen kann.
+dna_polymerase | DNA-Polymerase | Baut den neuen Strang in Richtung 5 nach 3 und liest dabei Korrektur.
+okazaki_fragments | Okazaki-Fragmente | Kurze Stücke, in denen der Folgestrang entsteht. | Okazaki-Fragment
+dna_ligase | DNA-Ligase | Verschließt die Lücken zwischen benachbarten DNA-Stücken eines Strangs.
+telomerase | Telomerase | Verlängert die Chromosomenenden in Keim-, Stamm- und vielen Krebszellen.
+pcr | Polymerase-Kettenreaktion | Laborverfahren, das einen ausgewählten DNA-Abschnitt millionenfach vervielfältigt. | PCR
+dna_repair | DNA-Reparatur und Mutation | Veränderungen der DNA und die Systeme, die sie beheben.
+mutation | Mutation | Bleibende Änderung der Basenfolge, stumm, schädlich oder selten nützlich.
+excision_repair | Exzisionsreparatur | Schneidet geschädigte Basen oder Abschnitte heraus und füllt sie nach dem Gegenstrang auf.
+mismatch_repair | Mismatch-Reparatur | Berichtigt falsch gepaarte Basen nach der Replikation; ihr Ausfall erhöht das Darmkrebsrisiko.
+double_strand_repair | Doppelstrangbruch-Reparatur | Fügt gebrochene Chromosomen zusammen, genau über die Schwesterkopie oder grob durch Verkleben der Enden.
+transcription | Transkription | Umschreiben eines Gens in RNA im Zellkern.
+rna | RNA | Meist einzelsträngig mit Ribose und Uracil; liest die Erbinformation ab und nutzt sie. | RNS; Ribonukleinsäure
+mrna | Boten-RNA | Bringt den Bauplan eines Proteins vom Zellkern zum Ribosom. | mRNA
+trna | Transfer-RNA | Bringt die passende Aminosäure und erkennt das Codon mit seinem Anticodon. | tRNA
+rrna | Ribosomale RNA | Bildet den Kern des Ribosoms und verknüpft die Aminosäuren. | rRNA
+mirna | MikroRNA | Kurze RNA, die bestimmte Boten-RNAs stilllegt. | miRNA
+rna_polymerase | RNA-Polymerase | Liest den Matrizenstrang und baut RNA ohne Primer auf.
+promoter | Promotor | DNA-Abschnitt vor einem Gen, an dem die Transkription beginnt.
+transcription_factor | Transkriptionsfaktor | Protein, das an DNA bindet und Gene an- oder abschaltet.
+splicing | Spleißen | Entfernt Introns und verbindet Exons; Varianten liefern mehrere Proteine aus einem Gen.
+rna_processing | 5'-Kappe und Poly-A-Schwanz | Anhänge an beiden Enden, die Boten-RNA schützen und ihr Ablesen erleichtern.
+translation | Translation | Aufbau eines Proteins am Ribosom nach der Reihenfolge der Codons. | Proteinbiosynthese
+genetic_code | Genetischer Code | Zuordnung von Basentripletts zu Aminosäuren, in fast allen Lebewesen gleich.
+codon | Codon | Drei Basen der Boten-RNA, die für eine Aminosäure oder einen Stopp stehen.
+anticodon | Anticodon | Drei Basen der Transfer-RNA, die mit dem Codon paaren.
+ribosome | Ribosom | Maschine aus RNA und Protein, die Aminosäuren zu Ketten verknüpft.
+trna_synthetase | Aminoacyl-tRNA-Synthetase | Belädt jede Transfer-RNA unter ATP-Verbrauch mit der richtigen Aminosäure.
+antibiotic_translation | Antibiotika gegen die Proteinbildung | Wirkstoffe wie Tetrazykline und Makrolide, die das andersartige Bakterienribosom blockieren.
+ubiquitin_proteasome | Ubiquitin-Proteasom-System | Markiert unerwünschte Proteine mit Ubiquitin und zerlegt sie im Proteasom.
+bc_metabolism | Kohlenhydrat- und Energiestoffwechsel | Wege, die Zucker abbauen, aufbauen und speichern und aus Brennstoff ATP machen.
+metabolism_principles | Grundlagen des Stoffwechsels | Begriffe und Grundideen, die alle Stoffwechselwege der Zelle beschreiben.
+catabolism | Katabolismus | Abbau von Molekülen, der Energie und reduzierte Coenzyme liefert.
+anabolism | Anabolismus | Aufbau größerer Moleküle unter Verbrauch von ATP und NADPH.
+compartmentation | Kompartimentierung | Trennung der Wege auf Zytosol, Mitochondrien und andere Räume, damit sie getrennt steuerbar sind.
+mitochondrion | Mitochondrium | Organell des Citratzyklus, des Fettsäureabbaus und der Atmungskette.
+cytosol | Zytosol | Zellflüssigkeit, in der Glykolyse und Fettsäuresynthese ablaufen.
+glycolysis | Glykolyse | Spaltet im Zytosol eine Glukose in zwei Pyruvat mit einem Reingewinn von 2 ATP.
+g6p | Glukose-6-phosphat | In der Zelle gefangene Form der Glukose am Verzweigungspunkt mehrerer Wege.
+f6p | Fruktose-6-phosphat | Isomer des Glukose-6-phosphats, das ein zweites Mal phosphoryliert wird.
+f16bp | Fruktose-1,6-bisphosphat | Zucker mit zwei Phosphaten, der in zwei Stücke mit drei Kohlenstoffatomen gespalten wird.
+dhap | Dihydroxyacetonphosphat | Zucker mit drei Kohlenstoffatomen, der Glykolyse und Glycerinstoffwechsel verbindet. | DHAP
+gap3p | Glyceraldehyd-3-phosphat | Zucker mit drei Kohlenstoffatomen, dessen Oxidation NADH liefert. | GAP
+bpg13 | 1,3-Bisphosphoglycerat | Energiereiches Zwischenprodukt, das ein Phosphat direkt auf ADP überträgt.
+pg3 | 3-Phosphoglycerat | Zwischenprodukt, das auch Ausgangspunkt der Serinbildung ist.
+pep | Phosphoenolpyruvat | Sehr energiereiche Verbindung, die das letzte ATP der Glykolyse liefert. | PEP
+pyruvate | Pyruvat | Endprodukt der Glykolyse, das zu Acetyl-CoA, Laktat, Alanin oder Oxalacetat werden kann. | Brenztraubensäure
+lactate | Laktat | Entsteht ohne Sauerstoff zur Rückgewinnung von NAD+; die Leber macht daraus wieder Glukose. | Milchsäure
+hexokinase | Hexokinase | Erster Schritt in den meisten Geweben; hohe Affinität, durch sein Produkt gehemmt.
+glucokinase | Glukokinase | Form in Leber und Bauchspeicheldrüse mit niedriger Affinität, die bei hohem Blutzucker arbeitet.
+pfk1 | Phosphofruktokinase 1 | Schrittmacher der Glykolyse, gebremst durch ATP und Citrat und angetrieben durch AMP. | PFK-1
+pyruvate_kinase | Pyruvatkinase | Letzter Schritt der Glykolyse; erblicher Mangel zerstört rote Blutkörperchen.
+f26bp | Fruktose-2,6-bisphosphat | Signalmolekül der Leber, das nach dem Essen die Glykolyse beschleunigt.
+gluconeogenesis | Glukoneogenese | Neubildung von Glukose aus Laktat, Glycerin und Aminosäuren, beim Fasten vor allem in der Leber.
+pyruvate_carboxylase | Pyruvatcarboxylase | Macht mit Biotin aus Pyruvat Oxalacetat und wird durch Acetyl-CoA aktiviert.
+pepck | PEP-Carboxykinase | Macht unter GTP-Verbrauch aus Oxalacetat Phosphoenolpyruvat. | PEPCK
+fbpase | Fruktose-1,6-bisphosphatase | Umgeht die Phosphofruktokinase und ist Schrittmacher der Glukoseneubildung.
+g6pase | Glukose-6-phosphatase | Setzt freie Glukose ins Blut frei; in Leber und Niere vorhanden, nicht im Muskel.
+cori_cycle | Cori-Zyklus | Der Muskel schickt Laktat zur Leber und bekommt Glukose zurück.
+glycogen_metabolism | Glykogenstoffwechsel | Auffüllen und Entleeren des Glukosespeichers.
+glycogenesis | Glykogensynthese | Speichern von Glukose nach dem Essen, gefördert durch Insulin. | Glykogenese
+glycogenolysis | Glykogenabbau | Freisetzen von Glukosebausteinen, gefördert durch Glukagon und Adrenalin. | Glykogenolyse
+g1p | Glukose-1-phosphat | Bindeglied zwischen Glykogen und Glukose-6-phosphat.
+udp_glucose | UDP-Glukose | Aktivierte Glukose, die an die wachsende Glykogenkette angehängt wird.
+glycogen_synthase | Glykogensynthase | Schrittmacher der Speicherung; dephosphoryliert aktiv.
+glycogen_phosphorylase | Glykogenphosphorylase | Schrittmacher des Abbaus; phosphoryliert aktiv.
+ppp | Pentosephosphatweg | Nebenweg der Glukose, der NADPH und Ribose liefert.
+g6pdh | Glukose-6-phosphat-Dehydrogenase | Schrittmacher des Wegs; sein Mangel lässt rote Blutkörperchen bei oxidativem Stress platzen. | G6PDH
+ribose5p | Ribose-5-phosphat | Aktivierter Zucker, der zum Aufbau aller Nukleotide nötig ist.
+pdh_complex | Pyruvatoxidation | Brücke von der Glykolyse zum Citratzyklus im Mitochondrium.
+pyruvate_dehydrogenase | Pyruvatdehydrogenase | Komplex mit fünf Coenzymen, der Pyruvat unumkehrbar zu Acetyl-CoA macht. | PDH
+acetyl_coa | Acetyl-CoA | Sammelpunkt des Abbaus von Zucker, Fett und Protein. | Acetyl-Coenzym A; aktivierte Essigsäure
+tca_cycle | Citratzyklus | Oxidiert Acetylreste zu Kohlendioxid und belädt NADH und FADH2. | Zitronensäurezyklus; Krebszyklus
+citrate | Citrat | Entsteht aus Oxalacetat und Acetyl-CoA; verlässt zur Fettsynthese auch das Mitochondrium.
+isocitrate | Isocitrat | Isomer des Citrats, bei dessen Oxidation das erste Kohlendioxid frei wird.
+alpha_ketoglutarate | Alpha-Ketoglutarat | Drehscheibe zwischen Zyklus und Aminosäurestoffwechsel. | 2-Oxoglutarat
+succinyl_coa | Succinyl-CoA | Energiereiches Zwischenprodukt und Ausgangsstoff des Häms.
+succinate | Succinat | Wird direkt am Komplex II der Atmungskette oxidiert.
+fumarate | Fumarat | Zwischenprodukt, das auch im Harnstoffzyklus anfällt.
+malate | Malat | Zwischenprodukt, das die Mitochondrienmembran durchqueren und Elektronen tragen kann.
+oxaloacetate | Oxalacetat | Nimmt den Acetylrest auf und wird am Ende jeder Runde zurückgebildet.
+isocitrate_dehydrogenase | Isocitratdehydrogenase | Schrittmacher des Zyklus, durch ADP und Kalzium aktiviert und durch NADH gebremst.
+respiratory_chain | Atmungskette | Komplexe der inneren Mitochondrienmembran, die Elektronen auf Sauerstoff übertragen und Protonen pumpen. | Elektronentransportkette
+complex_1 | Komplex I | NADH-Dehydrogenase, die Elektronen von NADH annimmt und Protonen pumpt. | NADH-Dehydrogenase
+complex_2 | Komplex II | Succinatdehydrogenase, die Elektronen einspeist, ohne Protonen zu pumpen. | Succinatdehydrogenase
+ubiquinone | Ubichinon | Beweglicher Träger in der Membran, der Elektronen der Komplexe I und II einsammelt. | Coenzym Q10
+complex_3 | Komplex III | Gibt Elektronen vom Ubichinon an Cytochrom c weiter und pumpt Protonen.
+cytochrome_c | Cytochrom c | Kleines Häm-Protein; ins Zytosol freigesetzt, löst es den programmierten Zelltod aus.
+complex_4 | Komplex IV | Reduziert Sauerstoff zu Wasser; wird durch Zyanid und Kohlenmonoxid blockiert. | Cytochrom-c-Oxidase
+atp_synthase | ATP-Synthase | Drehendes Enzym, das aus dem Rückstrom der Protonen ATP bildet. | Komplex V
+proton_gradient | Protonengradient | Protonengefälle über die innere Membran, das die Energie der Elektronen speichert.
+uncoupling | Entkopplung | Protonen fließen an der ATP-Synthase vorbei zurück, sodass Wärme entsteht, wie im braunen Fett.
+reactive_oxygen_species | Reaktive Sauerstoffspezies | Aggressive Nebenprodukte von Atmung und Abwehr, die Lipide, Proteine und DNA schädigen. | ROS; Sauerstoffradikale
+bc_lipid_metabolism | Lipidstoffwechsel | Abbau, Aufbau und Transport von Fetten und Cholesterin. | Fettstoffwechsel
+fat_breakdown | Fettabbau | Freisetzen der Fettsäuren aus dem Fettgewebe und ihre Oxidation.
+lipolysis | Lipolyse | Spaltung von Speicherfett in Glycerin und Fettsäuren, durch Adrenalin angetrieben und durch Insulin gehemmt.
+hormone_sensitive_lipase | Hormonsensitive Lipase | Schlüsselenzym des Fettgewebes, das durch Phosphorylierung angeschaltet wird.
+acyl_coa | Acyl-CoA | An Coenzym A gebundene, aktivierte Fettsäure. | aktivierte Fettsäure
+carnitine_shuttle | Carnitin-Shuttle | Schleust lange Fettsäuren ins Mitochondrium und wird durch Malonyl-CoA gehemmt.
+beta_oxidation | Beta-Oxidation | Zerlegt Fettsäuren in Schritten von zwei Kohlenstoffatomen zu Acetyl-CoA und liefert NADH und FADH2.
+ketone_metabolism | Ketonkörper | Wasserlöslicher Brennstoff, den die Leber beim Fasten aus Fett bildet.
+ketogenesis | Ketogenese | Bildung in den Lebermitochondrien, wenn sich Acetyl-CoA staut.
+acetoacetate | Acetoacetat | Erster Ketonkörper, genutzt von Muskel, Herz und nach Anpassung vom Gehirn.
+beta_hydroxybutyrate | Beta-Hydroxybutyrat | Häufigster Ketonkörper im Blut während des Fastens.
+acetone | Aceton | Entsteht spontan und wird abgeatmet; verursacht den Obstgeruch bei der Ketoazidose.
+ketoacidosis | Ketoazidose | Gefährliche Übersäuerung durch Ketonkörper, typisch bei Insulinmangel.
+fat_synthesis | Fettsynthese | Bildung von Fettsäuren und Fett aus überschüssiger Energie.
+lipogenesis | Fettsäuresynthese | Aufbau von Fettsäuren aus Acetyl-CoA im Zytosol mit NADPH. | Lipogenese
+acetyl_coa_carboxylase | Acetyl-CoA-Carboxylase | Schrittmacher der Fettsynthese, durch Citrat und Insulin aktiviert.
+malonyl_coa | Malonyl-CoA | Baueinheit der Synthese, die zugleich den Fettsäureabbau stoppt.
+fatty_acid_synthase | Fettsäuresynthase | Multienzym, das die Kette je Runde um zwei Kohlenstoffatome bis zum Palmitat verlängert.
+palmitate | Palmitat | Gesättigte Fettsäure mit 16 Kohlenstoffatomen, das Hauptprodukt der Synthese. | Palmitinsäure
+cholesterol_metabolism | Cholesterinstoffwechsel | Bildung, Nutzung, Transport und Entfernung von Cholesterin.
+hmg_coa_reductase | HMG-CoA-Reduktase | Schrittmacher der Cholesterinbildung und Angriffspunkt der Statine.
+mevalonate | Mevalonat | Frühes Zwischenprodukt, aus dem Cholesterin und Ubichinon entstehen.
+statins | Statine | Medikamente, die LDL-Cholesterin senken, indem sie die Bildung in der Leber hemmen.
+srebp | SREBP | Transkriptionsfaktor, der Bildung und Aufnahme steigert, wenn der Zelle Cholesterin fehlt.
+lipoproteins | Lipoproteine | Teilchen aus Fett und Protein, die Fette im Blut transportieren.
+chylomicron | Chylomikron | Bringt Nahrungsfett vom Darm über die Lymphe zu den Geweben. | Chylomikronen
+vldl | VLDL | Exportiert das in der Leber gebildete Fett zu den Geweben.
+ldl | LDL | Liefert Cholesterin an Zellen; hohe Spiegel fördern die Arteriosklerose.
+hdl | HDL | Sammelt überschüssiges Cholesterin und bringt es zur Leber zurück.
+lipoprotein_lipase | Lipoproteinlipase | Enzym an der Gefäßwand, das aus den Teilchen im Blut Fettsäuren freisetzt.
+ldl_receptor | LDL-Rezeptor | Nimmt LDL in Zellen auf; sein erblicher Defekt führt zu sehr hohem Cholesterin.
+bc_nitrogen | Stickstoffstoffwechsel | Abbau der Aminosäuren, Entsorgung des Stickstoffs und Aufbau stickstoffhaltiger Stoffe.
+aa_breakdown | Aminosäureabbau | Abtrennen der Aminogruppe und Verwertung des Kohlenstoffgerüsts.
+transamination | Transaminierung | Überträgt mit Pyridoxalphosphat eine Aminogruppe auf eine Ketosäure.
+alt_enzyme | Alanin-Aminotransferase | Leberenzym, dessen Anstieg im Blut geschädigte Leberzellen anzeigt. | ALT; GPT
+ast_enzyme | Aspartat-Aminotransferase | Überträgt Stickstoff auf Oxalacetat; steigt bei Schäden an Leber, Herz oder Muskel. | AST; GOT
+oxidative_deamination | Oxidative Desaminierung | Die Glutamatdehydrogenase setzt in den Lebermitochondrien Ammoniak aus Glutamat frei.
+ammonia | Ammoniak | Giftig für das Gehirn; die Leber wandelt es in Harnstoff um.
+glucogenic_aa | Glukogene und ketogene Aminosäuren | Die Kohlenstoffgerüste liefern entweder Glukosevorstufen oder Ketonkörpervorstufen.
+urea_cycle | Harnstoffzyklus | Weg in der Leber, der zwei Stickstoffatome in ungiftigen Harnstoff verpackt.
+carbamoyl_phosphate | Carbamoylphosphat | Erstes Produkt aus Ammoniak und Kohlendioxid im Mitochondrium.
+cps1 | Carbamoylphosphat-Synthetase I | Schrittmacher des Harnstoffzyklus, der N-Acetylglutamat benötigt.
+ornithine | Ornithin | Trägermolekül des Zyklus, das Carbamoylphosphat aufnimmt.
+citrulline | Citrullin | Verlässt das Mitochondrium und verbindet sich mit Aspartat.
+argininosuccinate | Argininosuccinat | Zwischenprodukt, das in Arginin und Fumarat gespalten wird.
+urea | Harnstoff | Wasserlösliches Endprodukt des Eiweißstoffwechsels, das die Niere ausscheidet.
+nucleotide_metabolism | Nukleotidstoffwechsel | Aufbau, Wiederverwertung und Abbau der Basen.
+purine_synthesis | Purinsynthese | Baut den Ring schrittweise auf Ribosephosphat auf.
+pyrimidine_synthesis | Pyrimidinsynthese | Baut zuerst den Ring und hängt ihn dann an Ribosephosphat.
+salvage_pathway | Wiederverwertungsweg | Verwendet freie Basen erneut und spart viel Energie. | Salvage-Weg
+ribonucleotide_reductase | Ribonukleotidreduktase | Macht aus Ribonukleotiden die für DNA nötigen Desoxyformen.
+thymidylate_synthase | Thymidylatsynthase | Bildet mit Folat den Thyminbaustein; Ziel mancher Krebsmedikamente.
+xanthine_oxidase | Xanthinoxidase | Bildet Harnsäure; Allopurinol hemmt das Enzym.
+uric_acid | Harnsäure | Schwer lösliches Endprodukt der Purine; ein Zuviel führt zu Gicht.
+heme_metabolism | Hämstoffwechsel | Aufbau des sauerstoffbindenden Rings und sein Abbau zu Gallenfarbstoffen.
+heme | Häm | Ring mit zentralem Eisenion in Hämoglobin, Myoglobin und Cytochromen.
+porphyrin | Porphyrine | Ringverbindungen, aus denen Häm entsteht; stauen sie sich, entsteht eine Porphyrie.
+ala_synthase | ALA-Synthase | Erster und geschwindigkeitsbestimmender Schritt der Hämbildung aus Succinyl-CoA und Glycin.
+biliverdin | Biliverdin | Grünes erstes Produkt, wenn der Hämring geöffnet wird.
+bilirubin | Bilirubin | Gelber Farbstoff, der an Albumin zur Leber reist; hohe Spiegel verursachen Gelbsucht.
+glucuronidation | Glucuronidierung | Die Kopplung an Glucuronsäure macht Bilirubin und Medikamente wasserlöslich.
+aa_derivatives | Produkte aus Aminosäuren | Botenstoffe und andere Verbindungen aus einzelnen Aminosäuren.
+dopamine | Dopamin | Aus Tyrosin gebildet; steuert Bewegung und Belohnung.
+adrenaline | Adrenalin | Stresshormon des Nebennierenmarks, das Zucker und Fett bereitstellt. | Epinephrin
+noradrenaline | Noradrenalin | Botenstoff der sympathischen Nerven, der den Blutdruck hebt. | Norepinephrin
+serotonin | Serotonin | Aus Tryptophan gebildet; beeinflusst Stimmung, Darmbewegung und Blutplättchen.
+melatonin | Melatonin | Nachts aus Serotonin gebildet und taktet den Schlafrhythmus.
+gaba | GABA | Wichtigster hemmender Botenstoff des Gehirns, aus Glutamat gebildet. | Gamma-Aminobuttersäure
+histamine | Histamin | Aus Histidin gebildet; wirkt bei Allergien und regt die Magensäure an.
+nitric_oxide | Stickstoffmonoxid | Aus Arginin gebildetes Gas, das Blutgefäße erweitert. | NO
+creatine | Kreatin | Aus Arginin, Glycin und Methionin gebildet als Energiepuffer des Muskels.
+creatinine | Kreatinin | Abbauprodukt des Kreatins; sein Blutspiegel dient als Maß der Nierenfunktion.
+melanin | Melanin | Dunkler Farbstoff aus Tyrosin, der die Haut vor UV-Licht schützt.
+thyroid_hormones | Schilddrüsenhormone | Aus Tyrosin und Jod gebildet; sie bestimmen den Grundumsatz.
+bc_integration | Steuerung des Stoffwechsels | Wie Hormone und Organe den Brennstoff im satten und nüchternen Zustand aufteilen. | Stoffwechselintegration
+signal_molecules | Stoffwechselhormone und Signale | Hormone und Signale in der Zelle, die ganze Stoffwechselwege umschalten.
+insulin | Insulin | Speicherhormon der Betazellen, das den Blutzucker senkt und den Aufbau fördert.
+glucagon | Glukagon | Hungerhormon der Alphazellen, das über die Leber den Blutzucker anhebt.
+cortisol | Cortisol | Stresshormon, das über Stunden durch Eiweiß- und Fettabbau Glukose bereitstellt. | Kortisol
+insulin_receptor | Insulinrezeptor | Tyrosinkinase an der Zelloberfläche, die das Insulinsignal weiterleitet.
+g_protein | G-Protein | Schalter, der mit GTP an ist und Rezeptoren mit Enzymen verbindet.
+adenylate_cyclase | Adenylylzyklase | Membranenzym, das aus ATP zyklisches AMP bildet. | Adenylatzyklase
+protein_kinase_a | Proteinkinase A | Durch zyklisches AMP aktiviert; phosphoryliert die Schlüsselenzyme der Energiebereitstellung. | PKA
+ampk | AMP-aktivierte Proteinkinase | Energiefühler, der bei ATP-Mangel den Aufbau stoppt und den Abbau startet. | AMPK
+mtor | mTOR | Wachstumsschalter, der bei reichlich Nährstoffen den Protein- und Lipidaufbau fördert.
+fed_fasting | Sattheit und Fasten | Abfolge der Energieversorgung nach dem Essen und im Hunger.
+fed_state | Resorptive Phase | Insulin überwiegt, Glukose wird verbrannt oder als Glykogen und Fett gespeichert. | Sattphase
+early_fasting | Postresorptive Phase | Leberglykogen hält den Blutzucker etwa einen Tag lang. | Nüchternphase
+starvation | Hungerstoffwechsel | Fett und Ketonkörper werden zum Hauptbrennstoff und schonen das Muskeleiweiß.
+exercise_metabolism | Stoffwechsel bei Belastung | Kreatinphosphat, dann Glykolyse und schließlich Oxidation von Zucker und Fett liefern ATP.
+organ_metabolism | Arbeitsteilung der Organe | Jedes Organ bevorzugt bestimmte Brennstoffe und übernimmt bestimmte Aufgaben.
+liver | Leber | Zentrales Organ, das Nährstoffe speichert, umbaut und verteilt und entgiftet.
+brain | Gehirn | Nutzt vor allem Glukose und bei langem Fasten auch Ketonkörper.
+skeletal_muscle | Skelettmuskel | Größter Glukoseverbraucher nach dem Essen und Eiweißreserve im Hunger. | Skelettmuskulatur
+adipose_tissue | Fettgewebe | Speichert Triglyzeride und gibt Hormone wie Leptin ab.
+red_blood_cell | Rotes Blutkörperchen | Hat keine Mitochondrien und lebt allein von der Glykolyse. | Erythrozyt
+cytochrome_p450 | Cytochrom P450 | Familie von Leberenzymen, die Medikamente und andere Fremdstoffe oxidieren. | CYP450
+alcohol_metabolism | Alkoholabbau | Die Leber macht aus Ethanol Acetaldehyd und Acetat, wodurch NADH ansteigt. | Ethanolabbau
+metabolic_disorders | Stoffwechselkrankheiten | Krankheiten, die durch einen gestörten Schritt im Stoffwechsel entstehen.
+diabetes | Diabetes mellitus | Mangel oder schwache Wirkung des Insulins hält den Blutzucker hoch.
+phenylketonuria | Phenylketonurie | Mangel an Phenylalaninhydroxylase; Neugeborenenscreening und Diät verhindern Hirnschäden. | PKU
+galactosemia | Galaktosämie | Galaktose kann nicht umgebaut werden; Milch macht betroffene Säuglinge krank.
+lactose_intolerance | Laktoseintoleranz | Nachlassende Laktaseaktivität führt nach Milch zu Blähungen und Durchfall.
+glycogen_storage_disease | Glykogenspeicherkrankheiten | Enzymdefekte, bei denen Glykogen in Leber oder Muskel liegen bleibt. | Glykogenosen
+mcad_deficiency | MCAD-Mangel | Mittelkettige Fette können nicht abgebaut werden, sodass Fasten zu Unterzuckerung führt.
+familial_hypercholesterolemia | Familiäre Hypercholesterinämie | Erblich hohes LDL-Cholesterin mit frühen Herzinfarkten.
+gout | Gicht | Harnsäurekristalle entzünden Gelenke, klassisch die große Zehe.
+jaundice | Gelbsucht | Gelbe Haut und Augen durch zu viel Bilirubin im Blut. | Ikterus
+urea_cycle_defect | Harnstoffzyklusdefekte | Erbliche Enzymfehler, durch die Ammoniak ansteigt und das Gehirn schädigt.
+lab_methods | Methoden der Biochemie | Verfahren, um Biomoleküle zu trennen und zu messen.
+electrophoresis | Elektrophorese | Trennt geladene Moleküle wie Proteine oder DNA im elektrischen Feld.
+chromatography | Chromatographie | Trennt Gemische danach, wie stark ihre Bestandteile an einem Träger haften.
+photometry | Photometrie | Misst die Konzentration an dem Licht, das eine Lösung aufnimmt.
+elisa | ELISA | Weist einen Stoff mit Antikörpern nach, die ein Enzym tragen.
+mass_spectrometry | Massenspektrometrie | Bestimmt Moleküle anhand von Masse und Ladung.
+glucose > g6p | Phosphorylierung der Glukose | Hexokinase oder Glukokinase verbraucht ein ATP und hält die Glukose in der Zelle fest.
+g6p > f6p | Umlagerung zu Fruktose | Eine Isomerase macht aus der Aldose eine Ketose.
+f6p > f16bp | Zweite Phosphorylierung | Die Phosphofruktokinase 1 verbraucht ein weiteres ATP; damit ist der Zucker auf die Glykolyse festgelegt.
+f16bp > gap3p | Spaltung durch die Aldolase | Die Aldolase teilt den Zucker mit sechs Kohlenstoffatomen; eine Hälfte ist Glyceraldehyd-3-phosphat.
+f16bp > dhap | Zweites Produkt der Aldolase | Die andere Hälfte ist Dihydroxyacetonphosphat.
+dhap > gap3p | Triosen-Umlagerung | Die Triosephosphatisomerase wandelt um, sodass beide Hälften denselben Weg nehmen.
+gap3p > bpg13 | Oxidation mit NADH-Gewinn | Eine Dehydrogenase oxidiert den Zucker, fügt Phosphat an und reduziert NAD+.
+bpg13 > pg3 | Erster ATP-Gewinn | Die Phosphoglyceratkinase überträgt ein Phosphat auf ADP.
+pg3 > pep | Bildung des Enols | Verschiebung des Phosphats und Wasserabspaltung erzeugen eine sehr energiereiche Verbindung.
+pep > pyruvate | Zweiter ATP-Gewinn | Die Pyruvatkinase überträgt unumkehrbar das letzte Phosphat auf ADP.
+pyruvate > lactate | Milchsäuregärung | Bei Sauerstoffmangel verbraucht die Laktatdehydrogenase NADH und setzt NAD+ frei.
+pyruvate > acetyl_coa | Oxidative Decarboxylierung | Die Pyruvatdehydrogenase spaltet Kohlendioxid ab und bildet NADH.
+pyruvate > oxaloacetate | Carboxylierung | Die Pyruvatcarboxylase hängt Kohlendioxid an und füllt so den Zyklus oder startet die Glukosebildung.
+oxaloacetate > pep | Umgehung der Pyruvatkinase | Die PEP-Carboxykinase spaltet unter GTP-Verbrauch Kohlendioxid ab.
+g6p > glucose | Freisetzung freier Glukose | Die Glukose-6-phosphatase in Leber und Niere entfernt das Phosphat, sodass Glukose austreten kann.
+lactate > pyruvate | Rückoxidation in der Leber | Die Leber macht aus Laktat wieder Pyruvat für neue Glukose.
+alanine > pyruvate | Alaninzyklus | In der Leber gibt Alanin seinen Stickstoff ab und hinterlässt Pyruvat für die Glukoneogenese.
+glycerol > dhap | Einschleusung des Glycerins | Glycerin aus dem Fettabbau wird phosphoryliert und oxidiert.
+g6p > g1p | Verschiebung auf Position 1 | Eine Mutase verschiebt das Phosphat als Vorbereitung der Glykogenbildung.
+g1p > udp_glucose | Aktivierung mit UTP | Die Glukose wird auf einen Träger geladen, der die Kettenverlängerung antreibt.
+udp_glucose > glycogen | Kettenverlängerung | Die Glykogensynthase hängt die Glukose über eine Alpha-1,4-Bindung an.
+glycogen > g1p | Phosphorolyse | Die Glykogenphosphorylase spaltet Bausteine mit anorganischem Phosphat ab.
+g6p > ribose5p | Einstieg in den Pentosephosphatweg | Die Oxidation liefert NADPH und setzt Kohlendioxid frei.
+acetyl_coa > citrate | Start des Zyklus | Die Citratsynthase verbindet den Acetylrest mit Oxalacetat.
+oxaloacetate > citrate | Aufnahme des Acetylrests | Aus dem Träger mit vier Kohlenstoffatomen wird eine Säure mit sechs.
+citrate > isocitrate | Umlagerung durch die Aconitase | Die Hydroxylgruppe wandert an eine Stelle, an der sie oxidiert werden kann.
+isocitrate > alpha_ketoglutarate | Erste Decarboxylierung | Setzt Kohlendioxid frei und bildet NADH.
+alpha_ketoglutarate > succinyl_coa | Zweite Decarboxylierung | Ein großer Komplex setzt das zweite Kohlendioxid frei und bildet NADH.
+succinyl_coa > succinate | GTP-Gewinn | Die Abspaltung von Coenzym A liefert direkt GTP oder ATP.
+succinate > fumarate | Oxidation mit FAD | Die Succinatdehydrogenase bildet eine Doppelbindung und belädt FAD.
+fumarate > malate | Anlagerung von Wasser | Die Fumarase lagert Wasser an die Doppelbindung an.
+malate > oxaloacetate | Schließen des Zyklus | Die Malatdehydrogenase bildet das letzte NADH und stellt den Träger wieder her.
+nadh > complex_1 | Elektronen aus NADH | NADH gibt seine Elektronen an den ersten Komplex ab.
+succinate > complex_2 | Elektronen aus Succinat | Die Elektronen treten über FAD ein und umgehen Komplex I.
+complex_1 > ubiquinone | Beladung des Ubichinons | Die Elektronen werden an den beweglichen Träger übergeben.
+complex_2 > ubiquinone | Zweiter Zustrom | Komplex II belädt denselben Träger.
+ubiquinone > complex_3 | Lieferung an Komplex III | Der reduzierte Träger gibt seine Elektronen weiter.
+complex_3 > cytochrome_c | Beladung von Cytochrom c | Jeweils ein Elektron geht auf das kleine Häm-Protein über.
+cytochrome_c > complex_4 | Lieferung zum Sauerstoff | Cytochrom c versorgt den Komplex, der Sauerstoff reduziert.
+proton_gradient > atp_synthase | Antrieb des Rotors | Zurückströmende Protonen drehen das Enzym und ermöglichen die ATP-Bildung.
+adp > atp | Oxidative Phosphorylierung | Mit Energie aus der Atmungskette wird Phosphat an ADP gehängt.
+atp > camp | Bildung des zweiten Botenstoffs | Die Adenylatzyklase schließt einen Ring und spaltet zwei Phosphate ab.
+insulin > insulin_receptor | Insulinbindung | Die Bindung aktiviert die Tyrosinkinase im Zellinneren.
+insulin_receptor > glut_transporter | Einbau von GLUT4 | In Muskel und Fettgewebe wandern mehr Transporter in die Membran.
+insulin > glycogenesis | Förderung der Glykogenspeicherung | Insulin führt zur Dephosphorylierung und aktiviert so die Glykogensynthase.
+insulin > lipolysis | Hemmung der Fettfreisetzung | Insulin senkt zyklisches AMP und hält das Fett im Speicher.
+glucagon > g_protein | Bindung an der Leberzelle | Der Glukagonrezeptor aktiviert ein stimulierendes G-Protein.
+adrenaline > g_protein | Adrenerges Signal | Beta-Rezeptoren koppeln an dasselbe stimulierende G-Protein.
+g_protein > adenylate_cyclase | Aktivierung der Zyklase | Die Alpha-Untereinheit mit GTP schaltet das Enzym an.
+camp > protein_kinase_a | Aktivierung der Proteinkinase A | Zyklisches AMP setzt die aktiven Untereinheiten der Kinase frei.
+protein_kinase_a > glycogenolysis | Start des Glykogenabbaus | Eine Kinasekaskade aktiviert die Glykogenphosphorylase.
+protein_kinase_a > hormone_sensitive_lipase | Aktivierung der Lipase | Die Phosphorylierung startet die Freisetzung der Fettsäuren.
+f26bp > pfk1 | Stimulation der Glykolyse | Das Signalmolekül aktiviert die Phosphofruktokinase stark.
+acetyl_coa > pyruvate_carboxylase | Aktivierung beim Fasten | Viel Acetyl-CoA aus Fett schaltet den Weg zur Glukoseneubildung an.
+citrate > acetyl_coa_carboxylase | Signal des Überflusses | Citrat im Zytosol aktiviert die Fettsynthese.
+acetyl_coa > malonyl_coa | Carboxylierung zu Malonyl | Die Acetyl-CoA-Carboxylase hängt mit Biotin und ATP Kohlendioxid an.
+malonyl_coa > palmitate | Kettenaufbau | Die Fettsäuresynthase hängt Einheit um Einheit an.
+malonyl_coa > carnitine_shuttle | Bremse des Fettabbaus | Malonyl-CoA sperrt den Transport, damit neues Fett nicht sofort verbrannt wird.
+fatty_acid > acyl_coa | Aktivierung der Fettsäure | Eine Synthetase hängt unter ATP-Verbrauch Coenzym A an.
+acyl_coa > carnitine_shuttle | Übertragung auf Carnitin | Der Acylrest wechselt den Träger, um die innere Membran zu passieren.
+carnitine_shuttle > beta_oxidation | Versorgung des Mitochondriums | Innen wird die Fettsäure wieder an Coenzym A gebunden.
+beta_oxidation > acetyl_coa | Ertrag an Acetyleinheiten | Jede Runde setzt ein Acetyl-CoA frei.
+acetyl_coa > acetoacetate | Ketonkörperbildung | In den Lebermitochondrien werden überschüssige Acetylreste verknüpft.
+acetoacetate > beta_hydroxybutyrate | Reduktion mit NADH | Eine Dehydrogenase wandelt es umkehrbar um.
+acetoacetate > acetone | Spontane Decarboxylierung | Kohlendioxid spaltet sich ohne Enzym ab.
+acetyl_coa > mevalonate | Weg zum Cholesterin | Nach dem Verknüpfen von drei Acetyleinheiten bildet die HMG-CoA-Reduktase Mevalonat.
+mevalonate > cholesterol | Ringschluss | Viele weitere Schritte bauen das Sterin mit vier Ringen auf.
+statins > hmg_coa_reductase | Hemmung durch Statine | Die Medikamente konkurrieren mit dem Substrat um das aktive Zentrum.
+cholesterol > bile_acid | Umbau zu Gallensäuren | Der wichtigste Weg, auf dem der Körper Cholesterin loswird.
+cholesterol > steroid_hormone | Hormonbildung | Nebennieren und Keimdrüsen kürzen und verändern die Seitenkette.
+chylomicron > lipoprotein_lipase | Entladen des Nahrungsfetts | Das Enzym an der Gefäßwand spaltet die Triglyzeride des Teilchens.
+vldl > ldl | Abgabe von Fett | Nach Abgabe der Triglyzeride wird das Teilchen cholesterinreich.
+ldl > ldl_receptor | Aufnahme in die Zelle | Das Teilchen wird durch rezeptorvermittelte Endozytose aufgenommen.
+hdl > liver | Rücktransport des Cholesterins | Cholesterin aus der Peripherie gelangt zurück zur Leber.
+liver > vldl | Export von Fett | Die Leber verpackt selbst gebildetes Fett in Teilchen.
+glutamate > alpha_ketoglutarate | Freisetzung von Ammoniak | Die Glutamatdehydrogenase spaltet die Aminogruppe ab.
+alpha_ketoglutarate > glutamate | Aufnahme von Aminogruppen | Transaminasen verschieben Stickstoff vieler Aminosäuren hierher.
+glutamate > glutamine | Bindung von Ammoniak | Die Glutaminsynthetase bildet die ungiftige Transportform.
+ammonia > carbamoyl_phosphate | Erster Schritt der Entgiftung | Die Carbamoylphosphat-Synthetase I verbraucht 2 ATP.
+carbamoyl_phosphate > citrulline | Übertragung auf Ornithin | Der Carbamoylrest wird an das Trägermolekül gehängt.
+ornithine > citrulline | Aufnahme durch den Träger | Die Ornithin-Transcarbamylase bildet Citrullin.
+citrulline > argininosuccinate | Anlagerung von Aspartat | ATP treibt die Verknüpfung im Zytosol an.
+aspartate > argininosuccinate | Zweiter Stickstoff | Aspartat bringt den zweiten Stickstoff des Harnstoffs ein.
+argininosuccinate > arginine | Spaltung | Eine Lyase setzt Arginin und Fumarat frei.
+argininosuccinate > fumarate | Verbindung zum Citratzyklus | Das Fumarat kann in den Energiestoffwechsel zurückkehren.
+arginine > urea | Freisetzung des Harnstoffs | Die Arginase spaltet Harnstoff ab und bildet Ornithin zurück.
+arginine > nitric_oxide | Bildung von Stickstoffmonoxid | Die NO-Synthase macht aus Arginin Citrullin und das Gas.
+phenylalanine > tyrosine | Hydroxylierung | Die Phenylalaninhydroxylase fügt eine Hydroxylgruppe an; sie fällt bei Phenylketonurie aus.
+tyrosine > dopamine | Katecholaminbildung | Hydroxylierung und Abspaltung von Kohlendioxid führen über DOPA.
+dopamine > noradrenaline | Weitere Hydroxylierung | Ein Kupferenzym fügt mit Vitamin C eine Hydroxylgruppe an.
+noradrenaline > adrenaline | Methylierung | S-Adenosylmethionin spendet im Nebennierenmark eine Methylgruppe.
+tyrosine > melanin | Pigmentbildung | Die Tyrosinase startet die Kette in den Melanozyten.
+tryptophan > serotonin | Serotoninbildung | Hydroxylierung und Abspaltung von Kohlendioxid ergeben den Botenstoff.
+serotonin > melatonin | Nächtliche Umwandlung | Die Zirbeldrüse acetyliert und methyliert Serotonin.
+glutamate > gaba | Decarboxylierung zu GABA | Ein Enzym mit Vitamin B6 spaltet Kohlendioxid ab.
+histidine > histamine | Decarboxylierung zu Histamin | Die Abspaltung von Kohlendioxid ergibt den Botenstoff.
+creatine > creatine_phosphate | Laden der Reserve | Die Kreatinkinase speichert in Ruhe ein Phosphat aus ATP.
+creatine_phosphate > creatinine | Spontaner Ringschluss | Täglich zerfällt ein gleichbleibend kleiner Anteil.
+succinyl_coa > heme | Beginn der Hämbildung | Die ALA-Synthase verbindet Succinyl-CoA mit Glycin.
+heme > biliverdin | Öffnen des Rings | Die Hämoxygenase setzt Eisen und Kohlenmonoxid frei.
+biliverdin > bilirubin | Reduktion | Eine Reduktase macht aus dem grünen den gelben Farbstoff.
+bilirubin > glucuronidation | Konjugation in der Leber | Die Leber koppelt den Farbstoff, damit er mit der Galle ausgeschieden werden kann.
+purine > uric_acid | Abbau der Purine | Die Basen werden über Xanthin zum Endprodukt oxidiert.
+xanthine_oxidase > uric_acid | Letzter Oxidationsschritt | Das Enzym oxidiert Xanthin zu Harnsäure.
+uric_acid > gout | Kristallablagerung | Hohe Spiegel lassen Urat in Gelenken auskristallisieren.
+ribose5p > purine_synthesis | Zucker für Purine | Der aktivierte Zucker ist das Gerüst des neuen Rings.
+ribose5p > pyrimidine_synthesis | Zucker für Pyrimidine | Der fertige Ring wird an den aktivierten Zucker gehängt.
+dna > mrna | Abschreiben eines Gens | Die RNA-Polymerase überträgt die Information eines Gens in Boten-RNA.
+mrna > ribosome | Export und Andocken | Die reife Botschaft verlässt den Zellkern und wird von Ribosomen gelesen.
+trna > ribosome | Anlieferung der Aminosäuren | Beladene Transfer-RNAs bringen die Bausteine in der Reihenfolge der Codons.
+rrna > ribosome | Zusammenbau des Ribosoms | Ribosomale RNA bildet mit Proteinen die beiden Untereinheiten.
+amino_acid > trna | Beladen der Transfer-RNA | Eine spezifische Synthetase koppelt jede Aminosäure an ihren Träger.
+thiamine > pyruvate_dehydrogenase | Coenzym aus Vitamin B1 | Ohne Thiaminpyrophosphat staut sich Pyruvat.
+riboflavin > fad | Vorstufe von FAD | Das Vitamin liefert den Flavinring.
+niacin > nad | Vorstufe von NAD+ | Das Vitamin liefert den Nicotinamidanteil.
+pantothenic_acid > coenzyme_a | Vorstufe von Coenzym A | Das Vitamin wird in den Trägerarm eingebaut.
+pyridoxine > transamination | Coenzym der Transaminasen | Pyridoxalphosphat hält die Aminogruppe kurz fest.
+biotin > pyruvate_carboxylase | Überträger von Kohlendioxid | Das am Enzym gebundene Biotin gibt die Carboxylgruppe weiter.
+folate > thymidylate_synthase | Kohlenstoffspender für Thymin | Ein Folatabkömmling liefert die Methylgruppe.
+vitamin_c > collagen | Hydroxylierung des Kollagens | Das Vitamin hält das Enzymeisen aktiv, damit stabile Fasern entstehen.
+vitamin_d > calcium | Aufnahme von Kalzium | Die aktive Form steigert die Aufnahme im Darm.
+nadph > glutathione | Regeneration von Glutathion | Die Glutathionreduktase stellt die schützende Form wieder her.
+glutathione > reactive_oxygen_species | Entsorgung der Peroxide | Die Glutathionperoxidase mit Selen reduziert sie zu Wasser.
+arachidonic_acid > cyclooxygenase | Weg zu den Prostaglandinen | Das Enzym schließt einen Ring und baut Sauerstoff ein.
+cyclooxygenase > prostaglandin | Bildung der Prostaglandine | Gewebespezifische Enzyme bilden die verschiedenen Typen.
+cyclooxygenase > thromboxane | Bildung von Thromboxan | Blutplättchen wandeln die Vorstufe in Thromboxan um.
+arachidonic_acid > leukotriene | Lipoxygenaseweg | Weiße Blutzellen nutzen dafür ein zweites Enzym.
+skeletal_muscle > liver | Laktat und Alanin zur Leber | Der Muskel schickt Kohlenstoff und Stickstoff zur Verarbeitung.
+adipose_tissue > liver | Fettsäuren und Glycerin | Beim Fasten liefert das Fettgewebe Brennstoff und Glukosevorstufen.
+liver > brain | Glukose und Ketonkörper | Die Leber versorgt das Gehirn zwischen den Mahlzeiten.
+liver > red_blood_cell | Glukoseversorgung | Rote Blutkörperchen hängen ganz von der Blutglukose ab.
+adenylate_cyclase > camp | Freisetzung von zyklischem AMP | Das aktivierte Enzym bildet den Botenstoff, der das Signal in der Zelle verbreitet.

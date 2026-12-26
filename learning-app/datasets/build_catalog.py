@@ -10,7 +10,8 @@ SOURCES = ['https://holgerbuick.github.io/chronoglobe/lernen/']
 ABOUT = {'icon': '🫀', 'name': 'Body and medicine', 'de': 'Körper und Medizin'}
 def main():
     entries, errs = [], []
-    for p in sorted(HERE.glob('*.json')):
+    # Biochemie steht bei der Zellbiologie und nicht vorn: das erste Thema öffnet sich bei neuen Nutzern
+    for p in sorted(HERE.glob('*.json'), key=lambda p: 'cell-biology_' if p.name == 'biochemistry.json' else p.name):
         if p.name == 'index.json': continue
         try:
             d = json.loads(p.read_text(encoding='utf-8'))

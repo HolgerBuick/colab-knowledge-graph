@@ -50,7 +50,7 @@ with sync_playwright() as pw:
         f.click('#warnGo'); check(mode+': one tap opens it',ev("[selId,curView.k]")==['femur','n'] and ev("$('#warn').hidden"))
     # ---- for offline use: files are kept, the library stays as it is
     n=ev("Object.keys(lib).length"); pg.evaluate("put('')"); pg.wait_for_function("got.some(m=>m.method==='offline'&&(m.params.fehler||m.params.fertig===m.params.gesamt))",timeout=60000)
-    last=pg.evaluate("got.filter(m=>m.method==='offline').pop().params"); f=frame(); ev=f.evaluate; check('keeps all files, adds nothing',last=={'fertig':14,'gesamt':14} and ev("Object.keys(lib).length")==n,last)
+    last=pg.evaluate("got.filter(m=>m.method==='offline').pop().params"); f=frame(); ev=f.evaluate; check('keeps all files, adds nothing',last=={'fertig':15,'gesamt':15} and ev("Object.keys(lib).length")==n,last)
     ctx.set_offline(True); ev("location.replace('#id=nervous-system/'+encodeURIComponent('brain'))"); f.wait_for_function("curTitle==='Human Nervous System'",timeout=15000); check('a new dataset opens without internet',ev("selId")=='brain'); ctx.set_offline(False)
     # ---- two windows, one progress
     p2=ctx.new_page(); p2.on('pageerror',lambda e:je.append(str(e))); p2.goto(URL+'de.html#id=skeletal-system/femur'); p2.wait_for_selector('html[data-ready]'); e2=p2.evaluate

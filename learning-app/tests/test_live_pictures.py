@@ -32,7 +32,7 @@ try:
         def dev(page='index.html'):
             cx=b.new_context(viewport={'width':390,'height':800},service_workers='block',locale='en-GB'); p=cx.new_page(); p.on('pageerror',lambda e:je.append(str(e))); p.add_init_script('window.__c=%s'%json.dumps(C))
             p.route('https://insel.tsoo.de/**',lambda r:r.abort()); p.route('https://*.wikimedia.org/**',lambda r:r.abort()); p.route(re.compile(r'https://(private\.example|[a-z]+\.wikipedia\.org|www\.wikidata\.org|api\.wellcomecollection\.org)/'),lambda r:r.abort())
-            p.goto(U+page); p.wait_for_selector('html[data-ready]'); p.wait_for_function("catItems.length>0"); p.evaluate("CLOUD_URL=__c;shStart()"); p.evaluate("getAll()"); p.wait_for_function("Object.keys(lib).length===13&&!getting"); p.evaluate("t=>{switchTo(t);apSet(false)}",SK); return p   # the app's own collection has its own test (test_app_pictures.py)
+            p.goto(U+page); p.wait_for_selector('html[data-ready]'); p.wait_for_function("catItems.length>0"); p.evaluate("CLOUD_URL=__c;shStart()"); p.evaluate("getAll()"); p.wait_for_function("Object.keys(lib).length===14&&!getting"); p.evaluate("t=>{switchTo(t);apSet(false)}",SK); return p   # the app's own collection has its own test (test_app_pictures.py)
         def until(p,js,ms=9000):
             t=time.time()
             try: p.wait_for_function(js,timeout=ms); return round(time.time()-t,1)
