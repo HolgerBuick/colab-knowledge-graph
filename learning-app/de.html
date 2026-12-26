@@ -181,7 +181,7 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 .ways.two{grid-template-columns:repeat(auto-fill,minmax(calc(150px*var(--fz,1)),1fr))}.ways.two button{align-items:flex-start;gap:7px;padding:10px 8px}.ways.two i{font-size:calc(18px*var(--fz,1));width:1.2em}.ways.two b{font-size:calc(14px*var(--fz,1))}
 #csys{margin:8px 0 0}.exr{padding:8px 0 2px}.exr small{display:block;color:var(--mut);font-size:calc(13px*var(--fz,1))}#help p{margin:6px 0}
 /* shown inside another page with little height: that page has a search of its own, the room goes to the card */
-@media(max-height:520px){#dSug>.hint:not(#sstat){display:none}.hosted .top,.hosted .tabs i,.hosted #detail:has(.lp)>h2,.hosted #detail:has(.lp)>.sbt{display:none}.hosted .tabs button{min-height:38px;font-size:13px;padding:2px}.hosted #crumbs{padding-block:6px}.hosted #detail:has(.lp){padding-top:6px}}
+@media(max-height:520px){#dSug>.hint:not(#sstat){display:none}.hosted .top:not(:focus-within),.hosted .tabs i,.hosted #detail:has(.lp)>h2,.hosted #detail:has(.lp)>.sbt{display:none}.hosted .tabs button{min-height:38px;font-size:13px;padding:2px}.hosted #crumbs{padding-block:6px}.hosted #detail:has(.lp){padding-top:6px}}
 @media(min-width:801px){.top{order:-2}.tabs{order:-1;border-top:0;border-bottom:1px solid var(--bd)}.tabs button{flex:0 1 150px;flex-direction:row;gap:8px;font-size:14px;min-height:44px}}
 </style>
 </head>
@@ -3427,7 +3427,7 @@ function updHtml(){
   const f=freshSets();
   return langHint()+langBox()+(updDone.length?`<div class="box">✓ <b>Neue Texte geladen</b> <span class="hint">${updDone.map(t=>esc(dsN(t))).join(', ')}</span> <button data-updok aria-label="Ausblenden">OK</button></div>`:'')+
     (updCount?`<div class="box">🔄 <b>${updCount} Datens${updCount>1?'ätze':'atz'}</b> mit neuen Texten. <button data-m="cat">Zeigen</button></div>`:'')+
-    (f.length?`<div class="box">✨ <b>${f.length} weitere${f.length>1?' Datensätze':'r Datensatz'}</b> <span class="hint">${f.map(e=>esc(dsShort(e.title))).join(', ')} (${sizeOf(f)})</span><div class="row" style="margin:8px 0 0"><button class="p" data-getall>⬇ ${f.length>1?'Alle holen':'Holen'}</button><button data-seen>Jetzt nicht</button></div></div>`:'');
+    (f.length&&!hosted?`<div class="box">✨ <b>${f.length} weitere${f.length>1?' Datensätze':'r Datensatz'}</b> <span class="hint">${f.map(e=>esc(dsShort(e.title))).join(', ')} (${sizeOf(f)})</span><div class="row" style="margin:8px 0 0"><button class="p" data-getall>⬇ ${f.length>1?'Alle holen':'Holen'}</button><button data-seen>Jetzt nicht</button></div></div>`:'');
 }
 let autoBusy=false;
 /* a dataset whose texts may be replaced without asking: from the catalog, not turned back by hand, not linked to a file */
