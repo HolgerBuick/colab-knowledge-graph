@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Knowledge &amp; Study App</title>
 <script>/* the language chosen last */try{var l=localStorage.getItem('wg_lang'),h=document.documentElement.lang;if(l&&l!==h&&/^(de|en)$/.test(l)&&/^http/.test(location.protocol))location.replace((l==='de'?'de.html':'index.html')+location.hash);else if(!l&&h==='de')localStorage.setItem('wg_lang','de')}catch(e){}</script>
-<meta name="claude:search" content="A study app for anatomy and physiology. Browse an outline tree of structures, read details such as function and etymology, practise with multiple-choice quizzes and spaced-repetition flashcards, and track your progress. Works on phones. Loads and exports JSON datasets. Similar to a flashcard and mind-map study tool.">
+<meta name="claude:search" content="A study app for any subject, with ready-made topics on the human body and on history. Browse an outline tree of entries, read details such as function and etymology, practise with multiple-choice quizzes and spaced-repetition flashcards, and track your progress. Works on phones. Loads and exports JSON datasets. Similar to a flashcard and mind-map study tool.">
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--ac:#45608f;--pb:#dce5f3;--pbb:#c3d1e8;--pt:#27426d;--acl:#edf1f8;--bd:#e5e7eb;--ok:#dcfce7;--okb:#22c55e;--bad:#fee2e2;--badb:#ef4444;--dng:#b91c1c}
 @media(prefers-color-scheme:dark){:root{--bg:#111318;--card:#1b1e26;--tx:#e5e7eb;--mut:#9ca3af;--ac:#9fb4dc;--pb:#2d3b58;--pbb:#3d4e72;--pt:#dce7fb;--acl:#242b3b;--bd:#2d323d;--ok:#12351f;--bad:#401a1a;--dng:#f87171}}
@@ -96,7 +96,7 @@ button.tag{border:0;cursor:pointer;font:inherit;font-size:calc(12px*var(--fz,1))
 mark{background:var(--acl);color:var(--ac);border-radius:3px}
 .tpr{margin:8px 0}.tpr>div:first-child{display:flex;justify-content:space-between;gap:10px}.tpr .hint{white-space:nowrap}.tpr .bar{margin:2px 0}.tpr .bar .st{background:#9db4ff}
 #sv{padding:2px 8px;min-height:36px;font-size:calc(13px*var(--fz,1))}
-#dSug[open]{display:flex;flex-direction:column;height:90vh;height:90dvh}#dSug h3{outline:none}#sstat{min-height:1.5em;margin-top:8px}
+#dSug[open]{display:flex;flex-direction:column;height:90vh;height:90dvh}#dSug h3{outline:none}#dSug[open]>*{flex:none}#sstat{min-height:1.5em;margin-top:8px}
 #sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));grid-auto-rows:max-content;gap:10px;margin-top:6px;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 .chk input{accent-color:var(--ac)}
 .sgb.wait{height:166px;background:var(--bd);opacity:.45;animation:sgw 1.2s ease-in-out infinite alternate}@keyframes sgw{to{opacity:.2}}@media(prefers-reduced-motion:reduce){.sgb.wait{animation:none}}
@@ -179,7 +179,7 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 .ways.two{grid-template-columns:repeat(auto-fill,minmax(calc(150px*var(--fz,1)),1fr))}.ways.two button{align-items:flex-start;gap:7px;padding:10px 8px}.ways.two i{font-size:calc(18px*var(--fz,1));width:1.2em}.ways.two b{font-size:calc(14px*var(--fz,1))}
 #csys{margin:8px 0 0}.exr{padding:8px 0 2px}.exr small{display:block;color:var(--mut);font-size:calc(13px*var(--fz,1))}#help p{margin:6px 0}
 /* shown inside another page with little height: that page has a search of its own, the room goes to the card */
-@media(max-height:520px){.hosted #app.detail .top,.hosted .tabs i,.hosted #detail:has(.lp)>h2,.hosted #detail:has(.lp)>.sbt{display:none}.hosted .tabs button{min-height:38px;font-size:13px;padding:2px}.hosted #crumbs{padding-block:6px}.hosted #detail:has(.lp){padding-top:6px}}
+@media(max-height:520px){#dSug[open]>#sgrid{flex:1 0 170px}#dSug>.hint:not(#sstat){display:none}.hosted .top,.hosted .tabs i,.hosted #detail:has(.lp)>h2,.hosted #detail:has(.lp)>.sbt{display:none}.hosted .tabs button{min-height:38px;font-size:13px;padding:2px}.hosted #crumbs{padding-block:6px}.hosted #detail:has(.lp){padding-top:6px}}
 @media(min-width:801px){.top{order:-2}.tabs{order:-1;border-top:0;border-bottom:1px solid var(--bd)}.tabs button{flex:0 1 150px;flex-direction:row;gap:8px;font-size:14px;min-height:44px}}
 </style>
 </head>
@@ -207,7 +207,7 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
   <section id="pDetail"><div id="crumbs">Overview</div><div id="detail"></div><div id="more"><h2>More</h2>
 <details class="dsec" id="help"><summary>How to find your way around</summary><div id="helpTx"></div></details>
 <div class="sec"><b>Datasets</b><div class="ways two">
-<button data-m="cat"><i aria-hidden="true">🌐</i><span><b>Get topics</b><small>Nerves, heart, muscles and more; also new versions</small></span></button>
+<button data-m="cat"><i aria-hidden="true">🌐</i><span><b>Get topics</b><small>Ready-made datasets and new versions</small></span></button>
 <button data-m="prompt"><i aria-hidden="true">✨</i><span><b>Make your own topic</b><small>With an AI, also from your lecture notes</small></span></button>
 <button data-m="save"><i aria-hidden="true">💾</i><span><b>Save progress</b><small>So that nothing gets lost</small></span></button>
 <button data-m="pics" id="mPics" hidden><i aria-hidden="true">🤝</i><span><b>Learn together</b><small>Study group, share pictures</small></span></button></div></div>
@@ -597,7 +597,7 @@ function load(d,noSave,keep){
    Every page below a start page has a line on top that leads one step up (upTo) */
 const goTab=t=>{const on=t==='d'?'o':t==='o'&&!curTitle?'t':t;$('#app').classList.toggle('detail',t!=='o');$('#app').classList.toggle('more',t==='m');document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===on);b.dataset.tab===on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})};
 const upTo=(at,l)=>{$('#crumbs').innerHTML=`<span class="lk" ${at} tabindex="0" role="link">‹ ${l}</span>`},upLearn=()=>upTo('data-m="practice"','Learn'),upNode=id=>N[id]?upTo(`data-go="${esc(id)}"`,esc(N[id].name)):upTo('data-act="outline"','Browse');
-const HELP=()=>'<p>🏠 <b>Today</b>: what is due today, and how far you are.</p><p>🎓 <b>Learn</b>: cards, quiz, cases, games, your progress.</p><p>📖 <b>Browse</b>: all structures in their order. Tap one to read about it.</p><p>⚙ <b>More</b>: datasets, language, text size, backup.</p><p class="hint">The blue line at the top of a page (‹) leads one step up.</p>';
+const HELP=()=>'<p>🏠 <b>Today</b>: what is due today, and how far you are.</p><p>🎓 <b>Learn</b>: cards, quiz, cases, games, your progress.</p><p>📖 <b>Browse</b>: everything in its order. Tap an entry to read about it.</p><p>⚙ <b>More</b>: datasets, language, text size, backup.</p><p class="hint">The blue line at the top of a page (‹) leads one step up.</p>';
 function showMore(){selE=null;ed=null;$('#helpTx').innerHTML=HELP();goTab('m');$('#pDetail').scrollTop=0;pushView({k:'a'})}
 /* Browse: the outline; on a wide screen it is always there, so the last structure comes back next to it */
 function browse(){
@@ -683,7 +683,7 @@ function renderTree(){
     $('#tcount').textContent=hit.length+' of '+data.nodes.length+' structures shown';
   }else $('#tcount').textContent='';
   $('#bStar').classList.toggle('on',!!treeOnly);$('#bFlt').classList.toggle('on',!!(qq||ff.length));
-  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Welcome 👋</h2><p>Learn anatomy and physiology with flashcards, quizzes and maps.</p><p class="hint" id="welInfo">'+welInfo()+'</p><div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600">⬇ Get all datasets</button><button data-wcat>🌐 Choose from the catalog</button><button data-wel>📂 Import file(s)</button></div><p id="welCloud" hidden><span class="lk" data-m="save" tabindex="0" role="button">☁ I have a code from another device</span></p><div id="welMsg" aria-live="polite"></div></div>':wall||data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||(treeVis?'<p class="hint pad">Nothing found with this filter.</p>':'<p class="hint pad">No structures yet. Use More → ＋ Structure.</p>');
+  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Welcome 👋</h2><p>Learn with flashcards, quizzes and maps. What would you like to learn?</p><div id="welInfo">'+welInfo()+'</div><div class="ways"><button data-m="prompt"><i aria-hidden="true">✨</i><span><b>Make your own topic</b><small>With an AI, also from your lecture notes</small></span></button></div><div class="row"><button data-wcat>🌐 Choose from the catalog</button><button data-wel>📂 Import file(s)</button></div><p class="hint">Afterwards everything works without internet.</p><p id="welCloud" hidden><span class="lk" data-m="save" tabindex="0" role="button">☁ I have a code from another device</span></p><div id="welMsg" aria-live="polite"></div></div>':wall||data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||(treeVis?'<p class="hint pad">Nothing found with this filter.</p>':'<p class="hint pad">No structures yet. Use More → ＋ Structure.</p>');
   t.scrollTop=st;if(wall)hydrateImgs();
 }
 function clearDetail(){
@@ -1831,7 +1831,7 @@ function showToday(){
       `<span class="hint">${i.learned} of ${i.total} cards started · ${i.mastered} mature${!i.due&&i.next<Infinity?' · next card in '+inWords(i.next-Date.now()):''}</span>`+
       `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}>🎓 Learn${i.due?' ('+Math.min(i.due,20)+')':''}</button>${!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Study ahead (${Math.min(i.ahead,20)})</button>`:''}${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 more new</button>`:''}<button data-open="${esc(i.title)}">📖 Browse</button></div></div>`;
   const mix=infos.length>1?mixPlan():null,pl=planOn(),rest=infos.filter(i=>slim(i)&&!i.learned&&!i.listed&&!(pl&&pl.titles.includes(i.title))),first=infos.filter(i=>!rest.includes(i));
-  $('#detail').innerHTML='<h2>Today</h2>'+(helpSeen()?'':'<div class="box" id="helpBox"><b>How to find your way around</b>'+HELP()+'<div class="row"><button class="p" data-act="helpok">Got it</button></div></div>')+'<div class="goal"><div class="bar" title="Daily goal"><i style="width:'+goalPct+'%"></i></div><span class="hint">'+(dn>=srs.goal?'✓ Goal reached: ':'')+dn+' of '+srs.goal+' answers today'+(sk?' · 🔥 '+sk+' day'+(sk>1?'s':'')+' in a row':'')+'</span></div>'+planLine()+
+  $('#detail').innerHTML='<h2>Today</h2>'+(helpSeen()||hosted?'':'<div class="box" id="helpBox"><b>How to find your way around</b>'+HELP()+'<div class="row"><button class="p" data-act="helpok">Got it</button></div></div>')+'<div class="goal"><div class="bar" title="Daily goal"><i style="width:'+goalPct+'%"></i></div><span class="hint">'+(dn>=srs.goal?'✓ Goal reached: ':'')+dn+' of '+srs.goal+' answers today'+(sk?' · 🔥 '+sk+' day'+(sk>1?'s':'')+' in a row':'')+'</span></div>'+planLine()+
     '<p class="hint" style="margin-top:4px">'+(totalDue?(repeat?repeat+' to repeat · ':'')+newLeft+' new today':'Nothing due. Come back later, or browse and explore.')+'</p>'+
     (mix&&mix.due&&mix.decks>1?'<div class="row" style="margin:0 0 12px"><button class="p" data-act="learnall" style="flex:1;min-height:50px;font-weight:600">🎓 Learn all together ('+Math.min(mix.due,20)+')</button></div><p class="hint" style="margin:-6px 0 12px">Mixes the cards of all datasets you have started. The buttons below ask only about one.</p>':'')+
     '<div id="updn">'+updHtml()+'</div>'+first.map(deck).join('')+caseBox()+confBox()+
@@ -2454,10 +2454,10 @@ const canShareFiles=()=>{try{return !!(navigator.share&&navigator.canShare&&navi
 /* the app's own web address; opened from a file (or a preview) it falls back to the GitHub Pages address */
 const APP_URL='https://holgerbuick.github.io/colab-knowledge-graph/learning-app/';
 const appUrl=()=>webVersion()&&!/^(localhost|127\.|\[::1\])/.test(location.hostname)&&location.hostname?location.origin+location.pathname.replace(/index\.html$/,''):APP_URL+(LANG==='de'?'de.html':'');
-const SHARE_TXT='A free study app for anatomy and physiology: flashcards, quizzes and spaced repetition, works offline.';
+const SHARE_TXT='A free study app for any subject: flashcards, quizzes and spaced repetition, works offline.';
 function openShareApp(){$('#saQr').innerHTML=qrSvg(appUrl(),'QR code with the link to the app');$('#saUrl').value=appUrl();$('#saShare').hidden=!navigator.share;dlg.share.showModal()}
 async function shareApp(){
-  try{await navigator.share({title:'Anatomy study app',text:SHARE_TXT,url:appUrl()})}
+  try{await navigator.share({title:'Study app',text:SHARE_TXT,url:appUrl()})}
   catch(e){if(!e||e.name!=='AbortError')toast('Sharing did not work here. Use “Copy link” instead.')}
 }
 async function shareBackup(){
@@ -2848,7 +2848,7 @@ function grDraw(){
   if(grMode){if(el.dataset.s===grMode)return;el.dataset.s=grMode;
     el.innerHTML=(grp?'<p style="margin:8px 0 0">You are already in a group. You leave it when you join this one.</p>':'')
       +'<label>Your name in the group</label><input id="gr_me" maxlength="30" autocomplete="off" placeholder="A nickname is enough" style="width:100%">'
-      +(grMode==='new'?'<label>Name of the group</label><input id="gr_name" maxlength="40" autocomplete="off" placeholder="e.g. Anatomy Tuesday" style="width:100%">':'<label>Code of the group</label><input id="gr_code" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX" style="width:100%">')
+      +(grMode==='new'?'<label>Name of the group</label><input id="gr_name" maxlength="40" autocomplete="off" placeholder="e.g. Tuesday group" style="width:100%">':'<label>Code of the group</label><input id="gr_code" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX" style="width:100%">')
       +grChks({pics:true,topics:true,notes:false})+'<div class="row"><button class="p" data-gr="ok">'+(grMode==='new'?'Start the group':'Join')+'</button><button data-gr="back">Cancel</button></div>';
     return}
   if(!grp)h='<p style="margin:6px 0">Learn with friends: whatever one of you finds, all have. Pictures, own topics and, if you like, notes. Everybody keeps their own progress, nobody else sees it.</p><div class="row"><button class="p" data-gr="new">Start a group</button><button data-gr="join">Join a group</button></div><p class="hint" style="margin:8px 0 0">To join, it is easiest to scan the QR code of a member with the camera.</p>';
@@ -3198,6 +3198,8 @@ const durl=(f,base)=>new URL((base||catBase)+f,location.href).href;
 const keepFile=(f,b,base)=>{dstore().then(c=>c&&c.put(durl(f,base),new Response(b,{headers:{'Content-Type':'application/json'}}))).catch(()=>{})};
 /* a dead connection must not wait forever */
 const netOpt=ms=>({cache:'no-store',...(window.AbortSignal&&AbortSignal.timeout?{signal:AbortSignal.timeout(ms)}:{})});
+/* what a catalog is about ("about" in its index.json). The app itself knows no subject */
+const subOf=(a,name)=>{a=a&&typeof a==='object'?a:{};return {icon:txtOr(a.icon,'📚'),name:txtOr(LANG==='de'&&a.de||a.name,name)}};
 async function loadIndex(saved){
   catBase=webVersion()?'datasets/':GH_BASE;
   const st=saved?await dstore():null,r=saved?st&&await st.match(durl('index.json')):await fetch(catBase+'index.json',netOpt(20000));
@@ -3211,7 +3213,7 @@ async function loadIndex(saved){
   if(LANG==='de'&&c.cases&&f(c.cases.de))caseSrc=c.cases.de;
   {const p=LANG==='de'&&c.pictures&&c.pictures.de||c.pictures;apSrc=p&&isStr(p.file)&&/^pictures\/[\w-]+\.json$/.test(p.file)?p:null}
   const read=l=>{l.forEach(e=>{if(e&&f(e)&&f(e.de))oth[e.title]=LANG==='de'?e:{...e,...e.de}});return l.filter(e=>e&&typeof e.title==='string'&&f(e)).map(e=>LANG==='de'&&f(e.de)?{...e,...e.de}:e)},oth={};
-  const own=read(c.datasets.map(e=>e&&{...e,base:undefined}));
+  const mySub=subOf(c.about,'Datasets'),own=read(c.datasets.map(e=>e&&{...e,base:undefined,sub:mySub}));
   /* catalogs of other apps ("sources"): their datasets are listed below the own ones. One that does not answer never holds up the own catalog */
   const src=(Array.isArray(c.sources)?c.sources:[]).filter(x=>x&&isStr(x.url)&&/^https:\/\/[^/]+\/(?:.*\/)?$/.test(x.url));
   const more=await Promise.all(src.map(x=>srcItems(x.url,saved).catch(()=>[])));
@@ -3225,7 +3227,7 @@ async function srcItems(base,saved){
   if(!saved)try{const r=await fetch(base+'index.json',netOpt(6000));if(r.ok){tx=await r.text();JSON.parse(tx);keepFile('index.json',tx,base)}}catch(e){tx=''}
   if(!tx)tx=await kept();
   const c=JSON.parse(tx);
-  return c.datasets.filter(e=>e&&isStr(e.title)).map(e=>({...e,base,from:String(c.name||new URL(base).hostname)}));
+  return c.datasets.filter(e=>e&&isStr(e.title)).map(e=>({...e,base,sub:subOf(c.about,String(c.name||new URL(base).hostname))}));
 }
 /* one dataset file; the fingerprint must match the catalog, so that an older saved copy never counts as the new version */
 async function fetchDataset(e){
@@ -3259,30 +3261,32 @@ async function showOther(){
 }
 /* catalog datasets that are not on this device */
 const ownItems=()=>catItems.filter(e=>!e.base);   /* datasets of other apps are only added one by one, on purpose */
-const missing=()=>ownItems().filter(e=>!lib[e.title]);
+const missing=(b='')=>catItems.filter(e=>(e.base||'')===b&&!lib[e.title]);
+const ownHere=()=>{const o=ownItems();return !o.length||o.some(e=>lib[e.title])};   /* cases and pictures of the own catalog are only of use with its datasets */
 const sizeOf=l=>{const b=l.reduce((s,e)=>s+(+e.bytes||0),0);return b>=1e6?(b/1e6).toLocaleString(LANG,{maximumFractionDigits:1})+' MB':Math.round(b/1024)+' KB'};
-const welInfo=()=>catItems.length?`${ownItems().length} datasets with ${ownItems().reduce((s,e)=>s+(+e.structures||0),0).toLocaleString(LANG)} structures, together only ${sizeOf(ownItems())}. Afterwards everything works without internet.`:'All datasets of the catalog come with one tap. Afterwards everything works without internet.';
+/* the catalogs, one per subject: [{base, icon, name, items}] */
+const subjects=()=>{const m=new Map();catItems.forEach(e=>{const b=e.base||'';m.has(b)||m.set(b,{base:b,...e.sub,items:[]});m.get(b).items.push(e)});return [...m.values()]};
+const welInfo=()=>catItems.length?'<div class="ways">'+subjects().map(s=>`<button data-getall="${esc(s.base)}"><i aria-hidden="true">${esc(s.icon)}</i><span><b>${esc(s.name)}</b><small>${s.items.length} datasets with ${s.items.reduce((n,e)=>n+(+e.structures||0),0).toLocaleString(LANG)} entries, ${sizeOf(s.items)}</small></span></button>`).join('')+'</div>':'<div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600">⬇ Get all datasets</button></div>';
 /* titles the user already knows about: only datasets that are really new are offered on Today */
 let catSeen=[];
 async function markSeen(ts){const s=new Set([...catSeen,...ts]);if(s.size!==catSeen.length){catSeen=[...s];await kvSet('catSeen',catSeen)}}
 let getting=false;
 async function getAll(btn){
-  if(getting)return;getting=true;
-  const say=m=>{document.querySelectorAll('[data-getall]').forEach(b=>{b.disabled=true;b.textContent=m})},bad=[];let n=0;
+  if(getting)return;getting=true;const from=btn&&btn.dataset.getall||'';
+  const say=m=>{document.querySelectorAll('[data-getall]').forEach(b=>{b.disabled=true;if((b.dataset.getall||'')===from)(b.querySelector('small')||b).textContent=m})},bad=[];let n=0;
   say('Loading…');
   try{
     if(!catItems.length)await loadIndex();
-    const l=missing();
+    const l=missing(from);
     for(let i=0;i<l.length;i++){
       say('Loading '+(i+1)+' of '+l.length+'…');
       try{const j=parseDataset(await fetchDataset(l[i]));j.meta.title=l[i].title;if(!lib[l[i].title]&&await addDataset(j,l[i].sha1))n++}catch(e){bad.push(dsN(l[i].title)+': '+e.message)}
     }
     await markSeen(catItems.map(e=>e.title));
-    try{await loadCases()}catch(e){}
-    try{await loadPics()}catch(e){}
+    if(ownHere()){try{await loadCases()}catch(e){}try{await loadPics()}catch(e){}}
   }catch(e){bad.push('Could not load the catalog'+(navigator.onLine===false?' (you are offline)':'')+': '+e.message)}
   getting=false;
-  if(n&&!curTitle){const e=catItems.find(e=>lib[e.title]);load(clone(lib[e.title].data),true);showToday()}
+  if(n&&!curTitle){const e=catItems.find(e=>lib[e.title]&&(e.base||'')===from)||catItems.find(e=>lib[e.title]);load(clone(lib[e.title].data),true);showToday()}
   else if(curTitle){if(curView&&curView.k==='t')showToday()}
   else renderTree();
   if(dlg.cat.open){if(!bad.length)dlg.cat.close();else renderCatalog()}
@@ -3300,10 +3304,10 @@ async function openCatalog(){
   }
 }
 function renderCatalog(){
-  const ups=catItems.filter(needsUpdate).length,mis=missing();
-  $('#catList').innerHTML=(mis.length>1?`<div class="box"><b>${mis.length} datasets are not on this device yet</b> <span class="hint">(${sizeOf(mis)})</span><br><button class="p" data-getall style="margin-top:8px">⬇ Get all</button></div>`:'')+`<label class="chk" style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" id="autoUpd" style="width:20px;height:20px;flex:none;margin:0"${autoUpd?' checked':''}> Update datasets automatically</label>`+(ups?`<div class="box"><b>${ups} update${ups>1?'s':''} available</b><p class="hint">Corrected and improved texts. Your learning progress, notes, pictures and own entries stay. You can go back in More → My datasets.</p>${ups>1?'<button class="p" data-cupall>🔄 Update all</button>':''}</div>`:'')+(catItems.length?catItems.map((e,i)=>({e,i,o:needsUpdate(e)?0:lib[e.title]?2:1})).sort((a,b)=>!!a.e.base-!!b.e.base||a.o-b.o||a.i-b.i).map(({e,i},k,all)=>{
-    const inLib=!!lib[e.title],up=needsUpdate(e),have=inLib&&!up;
-    return (e.base&&(!k||all[k-1].e.from!==e.from)?`<h3 style="margin:18px 0 4px">More from ${esc(e.from)}</h3>`:'')+`<div class="li${have?' have':''}"><div><b>${have?'✓ ':''}${esc(have?dsHead(e.title):dsN(e.title))}</b>${up&&inLib?' <span class="tag">update available</span>':''}<br><span class="hint">${have?'in library · ':''}${e.base?`${+e.structures||0} entries`:`${+e.structures||0} structures`} · ${+e.connections||0} connections${!have&&e.bytes?' · '+Math.round(e.bytes/1024)+' KB':''}</span>${e.description&&!have?'<div class="hint" style="margin-top:4px">'+esc(e.description)+'</div>':''}</div><div class="row" style="margin:0">${up?`<button class="p" data-cupd="${i}">🔄 Update</button>`:`<button${inLib?'':' class="p"'} data-cadd="${i}">${inLib?'Get again':'Add'}</button>`}</div></div>`}).join(''):'<p class="hint">The catalog is empty.</p>');
+  const ups=catItems.filter(needsUpdate).length,subs=subjects(),place=e=>subs.findIndex(s=>s.base===(e.base||''));
+  $('#catList').innerHTML=`<label class="chk" style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" id="autoUpd" style="width:20px;height:20px;flex:none;margin:0"${autoUpd?' checked':''}> Update datasets automatically</label>`+(ups?`<div class="box"><b>${ups} update${ups>1?'s':''} available</b><p class="hint">Corrected and improved texts. Your learning progress, notes, pictures and own entries stay. You can go back in More → My datasets.</p>${ups>1?'<button class="p" data-cupall>🔄 Update all</button>':''}</div>`:'')+(catItems.length?catItems.map((e,i)=>({e,i,o:needsUpdate(e)?0:lib[e.title]?2:1})).sort((a,b)=>place(a.e)-place(b.e)||a.o-b.o||a.i-b.i).map(({e,i},k,all)=>{
+    const inLib=!!lib[e.title],up=needsUpdate(e),have=inLib&&!up,first=!k||(all[k-1].e.base||'')!==(e.base||''),mis=first?missing(e.base||''):[];
+    return (first?`<h3 style="margin:18px 0 4px">${esc(e.sub.icon)} ${esc(e.sub.name)}</h3>${mis.length>1?`<div class="row" style="margin:6px 0"><button data-getall="${esc(e.base||'')}">⬇ Get all (${mis.length}, ${sizeOf(mis)})</button></div>`:''}`:'')+`<div class="li${have?' have':''}"><div><b>${have?'✓ ':''}${esc(have?dsHead(e.title):dsN(e.title))}</b>${up&&inLib?' <span class="tag">update available</span>':''}<br><span class="hint">${have?'in library · ':''}${e.base?`${+e.structures||0} entries`:`${+e.structures||0} structures`} · ${+e.connections||0} connections${!have&&e.bytes?' · '+Math.round(e.bytes/1024)+' KB':''}</span>${e.description&&!have?'<div class="hint" style="margin-top:4px">'+esc(e.description)+'</div>':''}</div><div class="row" style="margin:0">${up?`<button class="p" data-cupd="${i}">🔄 Update</button>`:`<button${inLib?'':' class="p"'} data-cadd="${i}">${inLib?'Get again':'Add'}</button>`}</div></div>`}).join(''):'<p class="hint">The catalog is empty.</p>');
 }
 async function updateFromCatalog(items,btn){
   btn.disabled=true;btn.textContent='Updating…';
@@ -3381,12 +3385,12 @@ async function lookForDataUpdates(){
   if(!webVersion())return;
   const other=Object.values(lib).filter(x=>x.src&&((x.data.meta||{}).language||'English')!==(LANG==='de'?'Deutsch':'English')).length,
     stop=()=>{if(other&&(!catItems.length||catItems.some(e=>langOff(e)&&turnable(e)))){langSt={fail:1};updNote()}},
-    cases=async()=>{try{if(await loadCases()&&atHome())showToday()}catch(e){}try{await loadPics()}catch(e){}};
+    cases=async()=>{if(!ownHere())return;try{if(await loadCases()&&atHome())showToday()}catch(e){}try{await loadPics()}catch(e){}};
   /* the language was changed: first with the files already on the device */
   if(other){langSt={n:0,of:other};updNote();try{await loadIndex(true);await Promise.all([autoUpdate(),cases()])}catch(e){}}
   if(navigator.onLine===false){stop();return}
   try{catSeen=await kvGet('catSeen')||[];if(!Array.isArray(catSeen))catSeen=[];await loadIndex()}catch(e){stop();return}
-  if(!Object.keys(lib).length){const w=$('#welInfo');if(w)w.textContent=welInfo();return}
+  if(!Object.keys(lib).length){const w=$('#welInfo');if(w)w.innerHTML=welInfo();return}
   await markSeen(Object.keys(lib).filter(x=>catItems.some(e=>e.title===x)));
   updNote();
   await Promise.all([autoUpdate(),cases()]);
@@ -3804,7 +3808,7 @@ function caseWords(w){
 /* all cases on the device, those inside datasets included; w = the words of their collection */
 let csC=null;
 function caseAll(){
-  const own=Object.keys(lib).filter(t=>!isBackup(t)&&lib[t].data.cases),cw=caseW||(caseSrc&&caseSrc.words)||null,k=[caseList,cw,...own.map(t=>lib[t].data.cases)];
+  const own=Object.keys(lib).filter(t=>!isBackup(t)&&lib[t].data.cases),cw=caseW||(caseSrc&&ownHere()&&caseSrc.words)||null,k=[caseList,cw,...own.map(t=>lib[t].data.cases)];
   if(csC&&csC.k.length===k.length&&csC.k.every((x,i)=>x===k[i]))return csC;
   const l=[],areas=new Map(),add=w=>{areas.has(w.title)||areas.set(w.title,w);return areas.get(w.title)},idx=new Map();
   if(caseList.length||cw){const w=add(caseWords(cw));caseList.forEach(c=>l.push({...c,w}))}
@@ -3923,7 +3927,7 @@ function drawPractice(){
       on=ls&&ls.queue.length&&ls.done&&(canResumeMix()||canResume()),di=deckInfo(curTitle),group=(t,...w)=>`<div class="sec"><b>${t}</b><div class="ways two">${w.join('')}</div></div>`;
     h+=(P_.msg?`<p class="hint">${esc(P_.msg)}</p>`:'')+
       `<div class="row"><button class="p" data-pg="learn" style="flex:1;min-height:56px;font-weight:600">🎓 ${on?'Go on with your round ('+ls.queue.length+' left)':'Start a study round'}</button></div><p class="hint">${di&&di.due?di.due+' cards are due today in this dataset.':'Cards and questions, chosen by your schedule.'}</p>`+
-      group('Cards and questions',way('data-m="cards"','🃏','Flashcards','Think, turn over, rate yourself'),way('data-m="quiz"','🎲','Quiz','Endless questions with four answers'),way('data-m="cases"',esc(aw.icon),esc(aw.title),esc(aw.lead)),way('data-m="hear"','🎧','Listen','Hear it read aloud, hands free'))+
+      group('Cards and questions',way('data-m="cards"','🃏','Flashcards','Think, turn over, rate yourself'),way('data-m="quiz"','🎲','Quiz','Endless questions with four answers'),...(ownHere()||allCases().length?[way('data-m="cases"',esc(aw.icon),esc(aw.title),esc(aw.lead))]:[]),way('data-m="hear"','🎧','Listen','Hear it read aloud, hands free'))+
       '<div class="sec"><b>Test yourself</b><p class="hint" style="margin:0">Like an exam: all questions first, then the result with your weak topics.</p><div class="row r3">'+[10,20,40].map(n=>`<button data-pg="start-test" data-n="${n}">${n} questions</button>`).join('')+'</div>'+(ts.length?'<p class="hint">Your last results: '+ts.map(x=>Math.round(x.r/x.n*100)+'%').join(' · ')+'</p>':'')+'</div>'+
       group('Games and names',way('data-pg="start-match"','🔗','Match pairs','Name and description'),way('data-pg="start-path"','🧭','Order the path','In which order does the blood or the signal flow?'),way('data-pg="start-speed"','⏱','Speed round','As many as you can in '+Math.round(SPEED_MS/1000)+' seconds'+(sp?' · your best: '+sp:'')),way('data-m="conf"','🔀','Mix-ups','What you have confused, side by side'),way('data-m="roots"','🏛','Word roots','Understand Greek and Latin names'),...(earOk()?[way('data-pg0="ear"','👂','By ear','Recognise heart, lungs and more by their sound')]:[]))+
       group('Plan and progress',way('data-m="prog"','📈','Progress','What you know, what is still weak'),way('data-m="study"','★','My study list','Learn only what you choose'),way('data-m="plan"','📅','Learn up to a date','For an exam: how much per day'),way('data-m="srs"','⚙','Study settings','New cards per day, daily goal'))+
@@ -4531,6 +4535,8 @@ async function hostOpen(){
   }catch(e){toast('Could not load this dataset. The app needs the internet once for this.')}
 }
 window.addEventListener('hashchange',hostOpen);
+/* a window needs height. If the frame is low, the page around it is asked for all the room, and gets it back when the window closes */
+if(hosted){let big=false;new MutationObserver(()=>{const o=!!document.querySelector('dialog[open]:not(#dAsk)')&&(big||innerHeight<620);if(o!==big)hostSay('platz',{ganz:big=o})}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']})}
 /* shown in a frame without a structure: the frame wants the app for use without internet. The files are kept, nothing is added to the library */
 async function hostKeep(){
   try{

@@ -62,7 +62,7 @@ with sync_playwright() as pw:
     import re; nm=[m.group(1) for c in C for m in [re.search(r'((?:(?:Mrs|Mr|Ms) )?[A-Z]\w+), \d',c['story'])] if m]
     G=json.loads((APP/'datasets/de/cases.json').read_text(encoding='utf-8'))['cases']; check('every case: three examinations, four suspicions, diagnosis, both languages',all(len(c['ex'])==3 and len({c['dx'][0],*c['sus']})==4 and c['dx'][1] and len(c['why'])==3 and all(len(x[0])>15 for x in c['why']) for c in C+G)); check('no name of a patient twice',len(nm)==len(set(nm)),[x for x in set(nm) if nm.count(x)>1])
     ev("cr=null;showCase('stroke')"); check('no page overflow',ev("document.documentElement.scrollWidth")<=390)
-    ev("async()=>{caseList=[];caseSha='';showCases()}"); pg.click('[data-act=caseget]'); pg.wait_for_function("caseList.length>0"); check('can be fetched on the page itself',pg.locator('.cgo[data-case]').count()==len(C))
+    ev("async()=>{caseList=[];caseSha='';showCases()}"); pg.click('[data-act=caseget]'); pg.wait_for_function("document.querySelectorAll('.cgo[data-case]').length>0"); check('can be fetched on the page itself',pg.locator('.cgo[data-case]').count()==len(C))
     check('no JS errors',not je,je[:3]); b.close()
 print('FAILED:',errs or 'none')
 raise SystemExit(1 if errs else 0)

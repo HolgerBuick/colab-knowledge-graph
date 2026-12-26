@@ -37,8 +37,8 @@ with sync_playwright() as pw:
     def boot(): pg.goto(URL); pg.wait_for_selector('html[data-ready]'); ev("extraQ=false;FUZZ=false")
     HELD=ALL[-1]; state['only']=ALL[:-1]; broken=FILE[ALL[2]]; state['fail']={broken}
     # ---- first start
-    boot(); pg.wait_for_function("document.querySelector('#welInfo').textContent.includes('datasets with')"); check('first start offers all datasets with size','%d datasets'%len(state['only']) in pg.inner_text('#welInfo') and 'MB' in pg.inner_text('#welInfo') and pg.locator('[data-getall]').is_visible(),pg.inner_text('#welInfo'))
-    pg.click('[data-getall]'); pg.wait_for_function("Object.keys(lib).length===%d&&!getting"%(len(ALL)-2),timeout=60000); pg.wait_for_timeout(300)
+    boot(); pg.wait_for_function("document.querySelector('#welInfo').textContent.includes('datasets with')"); check('first start offers all datasets with size','%d datasets'%len(state['only']) in pg.inner_text('#welInfo') and 'MB' in pg.inner_text('#welInfo') and pg.locator('[data-getall]').first.is_visible(),pg.inner_text('#welInfo'))
+    pg.click('#welInfo [data-getall]'); pg.wait_for_function("Object.keys(lib).length===%d&&!getting"%(len(ALL)-2),timeout=60000); pg.wait_for_timeout(300)
     check('one tap loads them and opens Today',ev("curView.k")=='t' and bool(ev("curTitle")) and 'Today' in pg.inner_text('#detail')); check('a failed one is named, the others stay',ALL[2] in pg.inner_text('#detail') and 'Not loaded' in pg.inner_text('#detail'))
     state['fail']=set(); ev("openCatalog()"); pg.wait_for_selector('#catList .li'); check('the catalog can fetch the missing one',pg.locator('#catList [data-cadd]').count()==len(ALL)-1)
     pg.click('#catList .li:not(:has(.tag)) [data-cadd]'); pg.wait_for_function("Object.keys(lib).length===%d"%(len(ALL)-1)); ev("kvGet('last')"); pg.wait_for_timeout(500)
@@ -68,7 +68,11 @@ with sync_playwright() as pw:
     ev("openCatalog()"); pg.wait_for_selector('#autoUpd'); pg.check('#autoUpd'); pg.wait_for_function("data.nodes[0].function.startsWith('Fourth:')"); check('switched on again: arrives at once',True)
     check('no page overflow',ev("document.documentElement.scrollWidth")<=390); check('no JS errors',not je,je[:3]); ctx.close()
     # ---- without internet
-    state['fail']={'index.json'}; ctx=b.new_context(viewport={'width':390,'height':800},service_workers='block'); pg=ctx.new_page(); ev=pg.evaluate; boot(); pg.click('[data-getall]'); pg.wait_for_function("document.querySelector('#welMsg').textContent.includes('Could not load the catalog')"); check('failure is explained and can be repeated',pg.locator('[data-getall]').is_enabled())
-    state['fail']=set(); pg.click('[data-getall]'); pg.wait_for_function("Object.keys(lib).length===%d&&!getting"%len(ALL),timeout=60000); check('the second try works',True); b.close()
+    state['fail']={'index.json'}; ctx=b.new_context(viewport={'width':390,'height':800},service_workers='block'); pg=ctx.new_page(); ev=pg.evaluate; boot(); pg.click('#welInfo [data-getall]'); pg.wait_for_function("document.querySelector('#welMsg').textContent.includes('Could not load the catalog')"); check('failure is explained and can be repeated',pg.locator('[data-getall]').is_enabled())
+    state['fail']=set(); pg.click('#welInfo [data-getall]'); pg.wait_for_function("Object.keys(lib).length===%d&&!getting"%len(ALL),timeout=60000); check('the second try works',True)
+    # ---- the medical cases belong to the datasets of this app: whoever only learns something else does not see them
+    ctx.close(); ctx=b.new_context(viewport={'width':390,'height':800},service_workers='block'); pg=ctx.new_page(); ev=pg.evaluate; boot(); pg.wait_for_function("ownItems().length>0"); tile=lambda:(ev("showPractice()"),pg.locator('[data-m="cases"]').count())[1]
+    ev("d=>addDataset(d)",{'meta':{'title':'My knots'},'nodes':[{'id':'k','name':'Knot','parent':None,'function':'x'}],'edges':[]}); ev("switchTo('My knots')"); pg.wait_for_function("curTitle==='My knots'"); check('own topic only: no medical cases',tile()==0)
+    ev("d=>addDataset(d)",json.loads((APP/'datasets'/FILE[ALL[0]]).read_text(encoding='utf-8'))); check('with a dataset of the body they are there',tile()==1); b.close()
 print('FAILED:',errs or 'none')
 raise SystemExit(1 if errs else 0)

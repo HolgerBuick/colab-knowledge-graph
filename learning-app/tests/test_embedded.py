@@ -35,6 +35,10 @@ with sync_playwright() as pw:
     ev("location.replace('#id=skeletal-system/humerus')"); f.wait_for_function("selId==='humerus'"); check('the same structure can be chosen again',True)
     ev("location.replace('#id=nothing/there')"); ev("location.replace('#id=skeletal-system/nothing')"); pg.wait_for_timeout(300); check('unknown things change nothing',ev("selId")=='humerus')
     pg.evaluate("document.querySelector('iframe').style.height='360px'"); check('little height: no second search, small bar',ev("$('.top').offsetHeight===0&&$('.tabs').offsetHeight<48")); pg.evaluate("document.querySelector('iframe').style.height='900px'"); check('with room the search is there',ev("$('.top').offsetHeight>0")); pg.evaluate("document.querySelector('iframe').style.height='560px'")
+    # ---- a dialog in a low frame asks for the whole space and gives it back; with room it does not ask
+    room=lambda:pg.evaluate("got.filter(m=>m.method==='platz').map(m=>m.params.ganz)"); tall=lambda h:(pg.evaluate("h=>{document.querySelector('iframe').style.height=h+'px'}",h),f.wait_for_function("h=>innerHeight===h",arg=h))
+    tall(360); ev("dlg.cat.showModal()"); pg.wait_for_timeout(150); check('low frame: a dialog asks for the whole space',room()==[True],room()); tall(700); ev("dlg.cat.close()"); pg.wait_for_timeout(150); check('closed: the space is given back',room()==[True,False],room())
+    ev("dlg.cat.showModal()"); pg.wait_for_timeout(150); ev("dlg.cat.close()"); pg.wait_for_timeout(150); check('with enough height nothing is asked',room()==[True,False],room()); tall(560)
     # ---- a learning session: told only after the answer
     for mode,btn in (('cards','[data-act=lflip]'),('quiz','[data-lopt="0"]')):
         ev("m=>{learnMode=m;selId='humerus';cardScope='branch';for(const k in prog)delete prog[k];showLearn(false,'',true)}",mode); pg.wait_for_timeout(150); a=ids()

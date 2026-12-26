@@ -31,7 +31,7 @@ with sync_playwright() as pw:
     ev("showLearn(false)"); check('after a session the next dataset is offered','Next: Ccc (2 to repeat)' in pg.inner_text('#lbox'),pg.inner_text('#lbox')[:200])
     pg.click('#lbox [data-learn="Ccc"]'); check('the button opens it and starts',ev("curTitle")=='Ccc' and ev("ls.queue.length")==2)
     ev("showToday()"); check('datasets not started yet are folded away',not pg.is_visible('[data-more="Bbb"]')); pg.click('#unstarted summary'); pg.click('[data-more="Bbb"]'); check('20 more new cards start in the chosen dataset',ev("curTitle")=='Bbb' and ev("ls.queue.length")==20)
-    ev("(async()=>{dlg.cat.showModal();catItems=[{title:'Aaa',file:'a.json'},{title:'Zzz',file:'z.json'}];renderCatalog()})()")
+    ev("(async()=>{dlg.cat.showModal();catItems=[{title:'Aaa',file:'a.json'},{title:'Zzz',file:'z.json'}].map(e=>({...e,sub:subOf(null,'x')}));renderCatalog()})()")
     c=pg.locator('#catList .li').all_inner_texts(); check('catalog: what is not in the library comes first, button still belongs to its dataset','Zzz' in c[0] and pg.locator('#catList .li').nth(0).locator('[data-cadd="1"]').count()==1)
     check('no page overflow',ev("document.documentElement.scrollWidth")<=390); check('no JS errors',not je,je); b.close()
 print('FAILED:',errs or 'none')

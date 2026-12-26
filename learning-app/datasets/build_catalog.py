@@ -6,6 +6,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 # Kataloge anderer Apps im selben Format (Ordner mit index.json). Ihre Datensaetze stehen im Katalog unter den eigenen.
 SOURCES = ['https://holgerbuick.github.io/chronoglobe/lernen/']
+# Thema dieses Katalogs. Die App selbst kennt kein Fach und nimmt Namen und Zeichen von hier
+ABOUT = {'icon': '🫀', 'name': 'Body and medicine', 'de': 'Körper und Medizin'}
 def main():
     entries, errs = [], []
     for p in sorted(HERE.glob('*.json')):
@@ -29,7 +31,7 @@ def main():
     errs += [f'doppelter Titel: {t}' for t in set(titles) if titles.count(t) > 1]
     if errs:
         print('\n'.join('ERROR ' + e for e in errs)); sys.exit(1)
-    out = {'version': 1, 'datasets': entries, 'sources': [{'url': u} for u in SOURCES]}
+    out = {'version': 1, 'about': ABOUT, 'datasets': entries, 'sources': [{'url': u} for u in SOURCES]}
     cp = HERE / 'cases/cases.json'   # Fallbeispiele (build_cases.py); aeltere App-Fassungen ueberlesen den Eintrag
     if cp.exists(): out['cases'] = {'file': 'cases/cases.json', 'count': len(json.loads(cp.read_text(encoding='utf-8'))['cases']), 'sha1': hashlib.sha1(cp.read_bytes()).hexdigest()[:12]}
     cp = HERE / 'de/cases.json'
