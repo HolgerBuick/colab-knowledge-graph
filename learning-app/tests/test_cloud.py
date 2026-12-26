@@ -71,6 +71,13 @@ try:
         ev("()=>{prog[curTitle]={study:P().study,reset:Date.now()};saveProg()}"); syA(); syG(); syA(); check('reset counts on both',ev("Object.keys(P().cards||{}).length")==0 and G("Object.keys(P().cards||{}).length")==0)
         # restart, offline, wake up
         a.reload(); a.wait_for_selector('html[data-ready]'); ev("CL_LIVE=false"); check('code survives a restart',ev("cloud&&clShow(cloud.code)")==code); ev("CLOUD_URL='http://127.0.0.1:9/x'"); check('server away: app works on, no loss',syA() is False and ev("clErr")=='net' and ev("Object.keys(lib).length")==14); ev("openSave()"); check('and says so','tries again' in a.inner_text('#dSave')); ev("CLOUD_URL=__c"); a.click('[data-cl=now]'); a.wait_for_function("!clBusy&&!clErr"); check('works again','Saved online:' in a.inner_text('#dSave'))
+        # an own dataset with the name of a catalog topic, deleted and replaced by the one of the app: the old one stays away
+        BC='Biochemistry'; old={'meta':{'title':BC},'nodes':[{'id':'g%d'%i,'name':'Old %d'%i} for i in range(20)],'edges':[]}
+        drop="async t=>{delete lib[t];await kvDel('g:'+t)}"; again="async t=>{const e=catItems.find(e=>e.title===t);await addDataset(parseDataset(await fetchDataset(e)),e.sha1)}"; cnt="t=>lib[t].data.nodes.length"
+        a.wait_for_function("catItems.length>0"); ev(drop,BC); ev("d=>addDataset(d)",old); syA(); ev(drop,BC); ev(again,BC); full=ev(cnt,BC); syA(); syA(); check('replaced by the topic of the app: the deleted old one does not come back',full>400 and ev(cnt,BC)==full,(full,ev(cnt,BC))); syG(); syA(); check('and stays away after the other device synced',ev(cnt,BC)==full,ev(cnt,BC))
+        # the state left by the earlier error: old contents inside the entry of the app, so everything else counts as deleted
+        ev("([t,d])=>{lib[t]={...lib[t],data:d};return kvSet('g:'+t,lib[t])}",[BC,old]); syA(); ev(drop,BC); ev(again,BC); syA(); syA(); check('a copy spoilt before is repaired by deleting and adding once',ev(cnt,BC)==full,(full,ev(cnt,BC)))
+        ev("()=>{const d=lib['Biochemistry'].data;d.nodes[0].note='bleibt'}"); syA(); ev(drop,BC); ev(again,BC); syA(); check('own notes still come back after adding again',ev("lib['Biochemistry'].data.nodes[0].note")=='bleibt'); syG()
         # broken data
         good=f[0].read_bytes(); f[0].write_bytes(good[:-5]+b'xxxxx'); check('damaged copy: nothing taken, nothing overwritten',syA() is False and f[0].read_bytes()!=good); f[0].write_bytes(good)
         check('the code is not in the backup file',code.replace('-','') not in ev("backupText()"))

@@ -2629,14 +2629,30 @@ function clBoth(kind,l,r){
   if(pics.length)a.images=pics;   /* the pictures of both */
   return JSON.stringify(a);
 }
+/* topics of the app of which more than half is said to be deleted, with other entries in their place: not the work of a person */
+function clSpoilt(L,R){
+  const c={};
+  for(const k of new Set([...Object.keys(L),...Object.keys(R)])){
+    if(!k.startsWith('x|'))continue;const{t,k:key}=clSplit(k);if(!lib[t]||!lib[t].src)continue;
+    const x=c[t]??={gone:new Set(),other:new Set()};
+    for(const v of [L[k],R[k]]){if(v==='null'){if(key[0]==='n')x.gone.add(key)}else if(v!==undefined&&JSON.parse(v).name)x.other.add(key)}
+  }
+  return new Set(Object.keys(c).filter(t=>c[t].other.size>=5&&c[t].gone.size*2>Object.keys(lib[t].src.base).filter(k=>k[0]==='n').length));
+}
 /* three-way merge: base = what both sides last had in common */
 async function clMerge(R,st=cloud,force){
   const S={...st.base},L=ownMap(),skip=st.skip||{},out={},take={},base={};
   /* a dataset that was fetched or imported again since then is empty of own things: that is no deletion, everything comes back */
   if(st.born)for(const k of Object.keys(S)){const t=k!=='set'&&clSplit(k).t;if(t&&lib[t]&&st.born[t]!==lib[t].born)delete S[k]}
   for(const k of Object.keys(skip))if(L[k]===skip[k])delete L[k];else delete skip[k];
+  const spoilt=clSpoilt(L,R);
   for(const k of new Set([...Object.keys(S),...Object.keys(L),...Object.keys(R)])){
-    const{kind,t}=k==='set'?{kind:'set'}:clSplit(k),s=S[k],l=L[k],r=R[k];
+    const{kind,t}=k==='set'?{kind:'set'}:clSplit(k),s=S[k],l=L[k];let r=R[k];
+    /* an own dataset whose place a topic of the app has taken: the old one is gone, it must not replace the new one */
+    if(kind==='d'&&lib[t]&&lib[t].src)continue;
+    if(kind==='x'&&lib[t]&&!lib[t].src){if(r!==undefined)out[k]=r;continue}   /* an own dataset of the same name here: not for it */
+    /* left by that earlier mistake: only notes and pictures are believed, not the foreign texts and deletions */
+    if(kind==='x'&&spoilt.has(t)){const keep=v=>v!==undefined&&v!=='null'&&!JSON.parse(v).name;if(keep(l)){out[k]=l;base[k]=l}else if(keep(r)){out[k]=r;base[k]=r;take[k]=r}continue}
     if(kind==='x'&&!lib[t]){if(r!==undefined)out[k]=r;continue}   /* dataset not on this device: pass on untouched */
     let v=l;
     if(l!==r){

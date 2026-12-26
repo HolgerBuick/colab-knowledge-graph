@@ -68,6 +68,8 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-26: **Baukasten: Themen verweisen aufeinander** (`inhalte/querverweise.json` im Projekt „baukasten“). Anfang: Spanische Grippe → Grippe, Pest → Lymphknoten, Pocken → Immungedächtnis, Vasco da Gama → Skorbut, auch zurück. In der Lern-App allein sieht man sie nicht. Auf dem Handy ungeprüft. Werden solche Strukturen hier umbenannt, dort mitändern. Neues Fach noch offen (Vorschlag: Stoffe).
 - 2026-12-26: Neues Thema **Biochemie** (433 Einträge, 132 Verbindungen, de/en; `datasets/biochemistry/`), Test `test_biochemistry.py`. Rund 120 Einträge mit anderen Datensätzen über gleiche Namen verbunden. Aus Fachwissen, nicht gegen ein Lehrbuch geprüft; auf dem Handy ungeprüft. Ersetzt Holgers Grok-Versuch (nur etwa 50 Einträge).
 
+- 2026-12-26: **Gelöschtes eigenes Thema kam zurück** (Holger: alte Biochemie von Grok ersetzte die neue der App): Der Online-Abgleich holte ein eigenes Thema wieder, wenn ein Thema gleichen Namens aus der App neu geladen wurde. Behoben, auch für schon vermischte Stände (einmal löschen und neu hinzufügen). Prüfungen in `test_cloud.py`. Auf dem Handy ungeprüft.
+
 ## Offen / nächste Schritte
 
 1. Holger lernt mit den Datensätzen und meldet Fehler; Bilder (Wellcome, Commons) und die neuen Spiele auf dem Handy bestätigen.
