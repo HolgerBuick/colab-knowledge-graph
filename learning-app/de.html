@@ -9,6 +9,8 @@
 // Alle Apps liegen unter derselben Adresse und teilen sich darum die Wahl; offene Fenster ziehen sofort mit.
 // Knöpfe mit data-aussehen="dunkel|hell|auto" schalten um. Die Farben macht jede App selbst: html[data-theme=light].
 (() => {
+  // Im Baukasten braucht keine App den Knopf dorthin. Hier, weil diese Datei vor dem ersten Bild läuft: So blitzt er nie auf.
+  if (window.parent !== window) document.head.appendChild(Object.assign(document.createElement('style'), { textContent: '.bk-knopf{display:none!important}' }));
   const NAME = 'hb:aussehen', geraet = matchMedia('(prefers-color-scheme: light)'), wurzel = document.documentElement;
   let bisZu;   // gilt, wenn der Browser nichts speichern darf
   const wahl = () => { try { return localStorage.getItem(NAME) || bisZu || 'dunkel'; } catch { return bisZu || 'dunkel'; } };
@@ -213,7 +215,7 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 <div id="app">
 <header class="top">
   <div id="sugg"><input id="q" type="search" placeholder="Alles durchsuchen…" autocomplete="off"><div id="list"></div></div>
-  <a class="bk-knopf" id="bkKnopf" target="_blank" rel="noopener" aria-label="Im Baukasten öffnen" title="Im Baukasten öffnen" href="https://holgerbuick.github.io/baukasten/?apps=lernen">🧱</a>
+  <a class="bk-knopf" id="bkKnopf" target="_blank" rel="noopener" aria-label="Im Baukasten öffnen" title="Im Baukasten öffnen" href="https://holgerbuick.github.io/baukasten/?apps=lernen"><svg viewBox="0 0 512 512" aria-hidden="true" style="width:28px;height:28px;flex:none;stroke:none"><rect width="512" height="512" rx="112" fill="#1f5fbf"/><path fill="#ffc93c" d="M142 116h78v38h72v-38h78v38h36v116H106V154h36z"/><path fill="#fff" d="M106 270h150v116H106z"/><path fill="#c8302b" d="M256 270h150v116H256z"/></svg></a>
 </header>
 <div id="warn" role="alert" hidden><span id="warnTx"></span><button id="warnGo" class="p" hidden></button><button id="warnX" aria-label="Ausblenden">✕</button></div>
 <div id="upd" role="status" hidden><span>Eine neue Version der App ist bereit.</span><button class="p" id="updGo">Aktualisieren</button><button id="updX" aria-label="Später">✕</button></div>
