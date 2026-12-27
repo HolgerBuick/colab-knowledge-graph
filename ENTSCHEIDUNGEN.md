@@ -200,3 +200,4 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - **Verbindungen zwischen Fächern liegen im Baukasten (2026-12-26, Holger: „ja baue das“):** Sie gehören keinem der beiden Fächer, sonst müsste ein Fach das andere kennen. `refs` an Ereignissen schied aus, weil die Lern-App jeden Eintrag mit `refs` als Muster (Krankheit) behandelt. Pest und Pocken wurden nicht als Krankheiten ergänzt, sie sind nicht häufig.
 
 - 2026-12-26: Online-Abgleich: Ein eigenes Thema überschreibt nie ein gleichnamiges Thema der App. Sind bei einem Thema der App über die Hälfte der Einträge „gelöscht“ und andere an ihrer Stelle, gilt das als Fehlerrest; nur Notizen und Bilder werden übernommen.
+- **Ein Aussehen für alle Apps (2026-12-27, Holger: „was optisch noch nicht zusammenpasst“):** Dunkel ist der Anfang (dunkelblau wie HumanMed, Chemie, ChronoGlobe); hell und automatisch bleiben unter „Mehr“ wählbar. Das Menü trägt in allen Apps das Zeichen ⋯.

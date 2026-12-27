@@ -41,9 +41,10 @@ with sync_playwright() as pw:
     pg.click('[data-tab=o]'); pg.click('[data-tf=note]'); pg.wait_for_timeout(300)
     check('"with my note" filter',pg.locator('#tree .tl').count()>=1 and any('Heart' in n for n in pg.locator('#tree .tl').all_inner_texts()))
     # theme
-    pg.evaluate("cycleTheme()"); check('theme -> dark',pg.evaluate("document.documentElement.dataset.theme")=='dark')
+    check('theme starts dark, like the other apps',pg.evaluate("document.documentElement.dataset.theme")=='dark')
     pg.evaluate("cycleTheme()"); check('theme -> light',pg.evaluate("document.documentElement.dataset.theme")=='light')
     pg.evaluate("cycleTheme()"); check('theme -> auto',pg.evaluate("document.documentElement.dataset.theme")==None)
+    pg.evaluate("cycleTheme()"); check('theme -> dark',pg.evaluate("document.documentElement.dataset.theme")=='dark')
     # goal / streak / history
     pg.evaluate("showToday()"); check('Today shows goal line','answers today' in pg.inner_text('#detail'))
     pg.evaluate("showLearn()"); pg.wait_for_timeout(300)

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b1e26" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0d1320" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -13,8 +13,8 @@
 <meta name="claude:search" content="A study app for any subject, with ready-made topics on the human body and on history. Browse an outline tree of entries, read details such as function and etymology, practise with multiple-choice quizzes and spaced-repetition flashcards, and track your progress. Works on phones. Loads and exports JSON datasets. Similar to a flashcard and mind-map study tool.">
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--ac:#45608f;--pb:#dce5f3;--pbb:#c3d1e8;--pt:#27426d;--acl:#edf1f8;--bd:#e5e7eb;--ok:#dcfce7;--okb:#22c55e;--bad:#fee2e2;--badb:#ef4444;--dng:#b91c1c}
-@media(prefers-color-scheme:dark){:root{--bg:#111318;--card:#1b1e26;--tx:#e5e7eb;--mut:#9ca3af;--ac:#9fb4dc;--pb:#2d3b58;--pbb:#3d4e72;--pt:#dce7fb;--acl:#242b3b;--bd:#2d323d;--ok:#12351f;--bad:#401a1a;--dng:#f87171}}
-html[data-theme=dark]{--bg:#111318;--card:#1b1e26;--tx:#e5e7eb;--mut:#9ca3af;--ac:#9fb4dc;--pb:#2d3b58;--pbb:#3d4e72;--pt:#dce7fb;--acl:#242b3b;--bd:#2d323d;--ok:#12351f;--bad:#401a1a;--dng:#f87171}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1320;--card:#171f33;--tx:#eef2fb;--mut:#9fabc4;--ac:#9fb4dc;--pb:#2d3b58;--pbb:#3d4e72;--pt:#dce7fb;--acl:#242b3b;--bd:#2e3a58;--ok:#12351f;--bad:#401a1a;--dng:#f87171}}
+html[data-theme=dark]{--bg:#0d1320;--card:#171f33;--tx:#eef2fb;--mut:#9fabc4;--ac:#9fb4dc;--pb:#2d3b58;--pbb:#3d4e72;--pt:#dce7fb;--acl:#242b3b;--bd:#2e3a58;--ok:#12351f;--bad:#401a1a;--dng:#f87171}
 html[data-theme=light]{--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--ac:#45608f;--pb:#dce5f3;--pbb:#c3d1e8;--pt:#27426d;--acl:#edf1f8;--bd:#e5e7eb;--ok:#dcfce7;--bad:#fee2e2;--dng:#b91c1c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
@@ -240,7 +240,7 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 <button data-m="unlink" id="mUnlink" style="display:none"><i aria-hidden="true">✖</i><span><b>Unlink file</b><small>Stop saving there</small></span></button></div></details>
 </div></section>
 </div>
-<nav class="tabs"><button data-tab="t"><i aria-hidden="true">🏠</i><span>Today</span></button><button data-tab="l"><i aria-hidden="true">🎓</i><span>Learn</span></button><button data-tab="o"><i aria-hidden="true">📖</i><span>Browse</span></button><button data-tab="m"><i aria-hidden="true">⚙</i><span>More</span></button></nav>
+<nav class="tabs"><button data-tab="t"><i aria-hidden="true">🏠</i><span>Today</span></button><button data-tab="l"><i aria-hidden="true">🎓</i><span>Learn</span></button><button data-tab="o"><i aria-hidden="true">📖</i><span>Browse</span></button><button data-tab="m"><i aria-hidden="true">⋯</i><span>More</span></button></nav>
 </div>
 
 <div id="toast" role="status"></div>
@@ -650,7 +650,7 @@ function load(d,noSave,keep){
    Every page below a start page has a line on top that leads one step up (upTo) */
 const goTab=t=>{const on=t==='d'?'o':t==='o'&&!curTitle?'t':t;$('#app').classList.toggle('detail',t!=='o');$('#app').classList.toggle('more',t==='m');document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===on);b.dataset.tab===on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})};
 const upTo=(at,l)=>{$('#crumbs').innerHTML=`<span class="lk" ${at} tabindex="0" role="link">‹ ${l}</span>`},upLearn=()=>upTo('data-m="practice"','Learn'),upNode=id=>N[id]?upTo(`data-go="${esc(id)}"`,esc(N[id].name)):upTo('data-act="outline"','Browse');
-const HELP=()=>'<p>🏠 <b>Today</b>: what is due today, and how far you are.</p><p>🎓 <b>Learn</b>: cards, quiz, cases, games, your progress.</p><p>📖 <b>Browse</b>: everything in its order. Tap an entry to read about it.</p><p>⚙ <b>More</b>: datasets, language, text size, backup.</p><p class="hint">The blue line at the top of a page (‹) leads one step up.</p>';
+const HELP=()=>'<p>🏠 <b>Today</b>: what is due today, and how far you are.</p><p>🎓 <b>Learn</b>: cards, quiz, cases, games, your progress.</p><p>📖 <b>Browse</b>: everything in its order. Tap an entry to read about it.</p><p>⋯ <b>More</b>: datasets, language, text size, backup.</p><p class="hint">The blue line at the top of a page (‹) leads one step up.</p>';
 function showMore(){selE=null;ed=null;$('#helpTx').innerHTML=HELP();goTab('m');$('#pDetail').scrollTop=0;pushView({k:'a'})}
 /* Browse: the outline; on a wide screen it is always there, so the last structure comes back next to it */
 function browse(){
@@ -3531,12 +3531,12 @@ async function reloadFresh(){
   }catch(e){}
   location.reload();
 }
-/* theme: Auto follows the phone, Light and Dark are fixed */
-let theme='auto';try{theme=localStorage.getItem('wg_theme')||'auto'}catch(e){}
+/* theme: Dark like the other apps of the family is the start; Light is fixed, Auto follows the phone */
+let theme='dark';try{theme=localStorage.getItem('wg_theme')||'dark'}catch(e){}
 function applyTheme(){
   if(theme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',theme);
   const b=document.querySelector('#mTheme');if(b)b.textContent='Theme: '+({auto:'Auto',light:'Light',dark:'Dark'})[theme];
-  document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.content=theme==='dark'||(theme==='auto'&&/dark/.test(m.media))?'#1b1e26':'#ffffff'});
+  document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.content=theme==='dark'||(theme==='auto'&&/dark/.test(m.media))?'#0d1320':'#ffffff'});
 }
 function cycleTheme(){theme=theme==='auto'?'dark':theme==='dark'?'light':'auto';try{localStorage.setItem('wg_theme',theme)}catch(e){}applyTheme()}
 applyTheme();
