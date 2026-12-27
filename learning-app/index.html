@@ -183,12 +183,16 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 /* shown inside another page with little height: that page has a search of its own, the room goes to the card */
 @media(max-height:520px){#dSug>.hint:not(#sstat){display:none}.hosted .top:not(:focus-within),.hosted .tabs i,.hosted #detail:has(.lp)>h2,.hosted #detail:has(.lp)>.sbt{display:none}.hosted .tabs button{min-height:38px;font-size:13px;padding:2px}.hosted #crumbs{padding-block:6px}.hosted #detail:has(.lp){padding-top:6px}}
 @media(min-width:801px){.top{order:-2}.tabs{order:-1;border-top:0;border-bottom:1px solid var(--bd)}.tabs button{flex:0 1 150px;flex-direction:row;gap:8px;font-size:14px;min-height:44px}}
+/* The button into "Baukasten" looks the same in all apps (there: VERTRAG.md, "Gemeinsame Bedienung") */
+.bk-knopf {display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box; width:44px; height:44px; padding:0; border-radius:50%; font-size:20px; line-height:1; text-decoration:none;} .bk-knopf[hidden] {display:none;}
+.bk-knopf{border:1px solid var(--bd);background:var(--card);color:inherit;align-self:center}
 </style>
 </head>
 <body>
 <div id="app">
 <header class="top">
   <div id="sugg"><input id="q" type="search" placeholder="Search everything…" autocomplete="off"><div id="list"></div></div>
+  <a class="bk-knopf" id="bkKnopf" target="_blank" rel="noopener" aria-label="Open in Baukasten" title="Open in Baukasten" href="https://holgerbuick.github.io/baukasten/?apps=lernen">🧱</a>
 </header>
 <div id="warn" role="alert" hidden><span id="warnTx"></span><button id="warnGo" class="p" hidden></button><button id="warnX" aria-label="Dismiss">✕</button></div>
 <div id="upd" role="status" hidden><span>A new version of the app is ready.</span><button class="p" id="updGo">Update</button><button id="updX" aria-label="Later">✕</button></div>
@@ -4597,6 +4601,9 @@ const slugOf=e=>e.file.replace(/^de\//,'').replace(/\.json$/,'');
 const ownTitles=()=>Object.keys(lib).filter(t=>!lib[t].src&&!isBackup(t)&&!catItems.some(e=>e.title===t)).sort((a,b)=>(lib[b].saved||0)-(lib[a].saved||0));
 let hostId='',hostNo=0;
 const hostSay=(method,params)=>{if(hosted)parent.postMessage({jsonrpc:'2.0',method,params},'*')};
+/* alone, the button at the top takes the open structure along */
+$('#bkKnopf').hidden=parent!==window;
+$('#bkKnopf').addEventListener('click',()=>{const id=curView&&curView.k==='n'&&N[curView.id]&&curView.id,e=id&&catItems.find(e=>e.title===curTitle);$('#bkKnopf').href='https://holgerbuick.github.io/baukasten/?apps=lernen'+(e?'#'+slugOf(e)+'/'+encodeURIComponent(id):'')});
 function hostTell(id){
   const e=hosted&&N[id]&&catItems.find(e=>e.title===curTitle),f=hosted&&N[id]&&(e?slugOf(e):ownTitles().includes(curTitle)&&ownSlug(curTitle));if(!f||f+'/'+id===hostId)return;
   hostId=f+'/'+id;$('#warn').hidden=true;
