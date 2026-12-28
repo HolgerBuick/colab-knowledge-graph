@@ -70,13 +70,14 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-26: Neues Thema **Biochemie** (433 Einträge, 132 Verbindungen, de/en; `datasets/biochemistry/`), Test `test_biochemistry.py`. Rund 120 Einträge mit anderen Datensätzen über gleiche Namen verbunden. Aus Fachwissen, nicht gegen ein Lehrbuch geprüft; auf dem Handy ungeprüft. Ersetzt Holgers Grok-Versuch (nur etwa 50 Einträge).
 
 - 2026-12-26: **Gelöschtes eigenes Thema kam zurück** (Holger: alte Biochemie von Grok ersetzte die neue der App): Der Online-Abgleich holte ein eigenes Thema wieder, wenn ein Thema gleichen Namens aus der App neu geladen wurde. Behoben, auch für schon vermischte Stände (einmal löschen und neu hinzufügen). Prüfungen in `test_cloud.py`. Auf dem Handy ungeprüft.
+- 2026-12-28: **Umbau auf ein gemeinsames Regal** (`buecher/`, Regeln in `buecher/README.md`): alle 17 Bücher, auch Geschichte, ein Bauprogramm, eine Prüfung. Verknüpfungen zwischen Büchern stehen in einer durchgesehenen Liste statt über gleiche Namen; neue Zusammenhänge zeigt die Seite eines Eintrags („Hängt zusammen mit“), Karte und Weg nutzen sie, „Weg ordnen“ geht auch durch mehrere Bücher. ChronoGlobe, Fernseher, Baukasten, HumanMed und Cube Swap lesen aus dem Regal. Ältere Einträge hier nennen noch alte Ordner (`datasets/…`). Tests `test_links.py`, `test_subjects.py`. Auf dem Handy ungeprüft.
 
 ## Offen / nächste Schritte
 
 1. Holger lernt mit den Datensätzen und meldet Fehler; Bilder (Wellcome, Commons) und die neuen Spiele auf dem Handy bestätigen.
 2. Auf dem Handy prüfen: „Back up everything“ und „Share backup“ (wohin speichert Android?), Wiederherstellen auf einem zweiten Gerät, Aussprache 🔊, Vorlesen 🎧 (Stimme, Pausen, bleibt der Bildschirm an?), Schnellrunde, Textgröße.
 3. Fachliche Prüfung der zwölf Datensätze gegen ein Lehrbuch (auch das Durchlesen vom 2026-12-23 war nur aus Fachwissen). Auf dem Handy prüfen: kommen neue Texte von selbst an („Improved texts loaded“ auf Today)?
-4. Automatische Sicherung auf einer echten SD-Karte prüfen (☰ → Storage and images). Zweitnamen bei Bedarf in `datasets/<name>/synonyms.txt` ergänzen.
-5. Phase 3: Mehrdatei-Themen mit globalen IDs, `type` an Kanten. Mögliche weitere Themen: Blut, Stoffwechsel als eigene Quellordner (Muster: `datasets/skeletal/`, Test `test_skeletal.py`).
+4. Automatische Sicherung auf einer echten SD-Karte prüfen (☰ → Storage and images). Zweitnamen bei Bedarf in `buecher/quellen/<buch>/synonyms.txt` ergänzen.
+5. Phase 3: Mehrdatei-Themen mit globalen IDs, `type` an Kanten. Mögliche weitere Themen: Blut, Stoffwechsel als eigene Quellordner (Muster: `buecher/quellen/skeletal-system/`, Test `test_skeletal.py`).
 6. Android-APK nur falls der Browser-Speicher nicht reicht.
 7. Online-Speicher: regelmäßige Sicherung von `/opt/lernapp/data` auf dem Server; Satz zum Datenschutz.

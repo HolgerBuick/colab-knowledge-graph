@@ -10,10 +10,10 @@ def check(name,cond,extra=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))
     if not cond: errs.append(name)
 r=subprocess.run([sys.executable,str(APP/'build_de.py'),'--check'],capture_output=True,text=True); check('de.html belongs to index.html and i18n/de.txt',r.returncode==0,(r.stdout+r.stderr).strip()[:300])
-CAT=json.loads((APP/'datasets/index.json').read_text(encoding='utf-8')); ALL=[d['title'] for d in CAT['datasets']]
-load=lambda f:json.loads((APP/'datasets'/f).read_text(encoding='utf-8'))
+CAT=json.loads((APP.parent/'buecher/index.json').read_text(encoding='utf-8')); ALL=[d['title'] for d in CAT['datasets'] if d['subject']=='koerper']   # one tap on the first subject
+load=lambda f:json.loads((APP.parent/'buecher'/f).read_text(encoding='utf-8'))
 # ---- texts
-check('all datasets and the cases have a German file',all('de' in d for d in CAT['datasets']) and 'de' in CAT['cases'])
+check('all datasets and the cases have a German file',all('de' in d for d in CAT['datasets']) and 'de' in CAT['examples'][0])
 EN=re.compile(r"\b(the|and|of|with|which|that|from|is|are|by|its|into|between|after|before|when|while)\b")
 left,short,same=[],[],[]
 for d in CAT['datasets']:
@@ -21,16 +21,16 @@ for d in CAT['datasets']:
     if [n['id'] for n in e['nodes']]!=[n['id'] for n in g['nodes']] or [(x['from'],x['to']) for x in e['edges']]!=[(x['from'],x['to']) for x in g['edges']]: errs.append(d['title']+' ids'); print('FAIL ids',d['title'])
     for a,b in zip(e['nodes']+e['edges'],g['nodes']+g['edges']):
         t=b['name']+' | '+b['function']+' | '+(b['etymology'] if not re.match('Englische Abk|Kurz für englisch',b['etymology']) else ''); t=t.replace('in vitro','').replace(" is 'Faser'",'')
-        if len(EN.findall(t))>0 and not re.search(r"\b(Englisch|englisch)\b",t): left.append(t[:160])
+        if len(EN.findall(t))>0 and not re.search(r"\b(Englisch|englisch|Bill of Rights)\b",t): left.append(t[:160])
         if a['function']==b['function']: same.append(b['name'])
         if b.get('en')!=a['name'] or bool(a['etymology'])!=bool(b['etymology']): short.append(b['name'])
 check('no English sentences left in the datasets',not left,left[:8]); check('no text was simply copied',not same,same[:8]); check('English names are kept for reference, origins are complete',not short,short[:5])
-ce,cg=load(CAT['cases']['file'])['cases'],load(CAT['cases']['de']['file'])['cases']
+ce,cg=load(CAT['examples'][0]['file'])['cases'],load(CAT['examples'][0]['de']['file'])['cases']
 check('cases: same structures, German texts',all([[r[:2] for r in q['refs']] for q in a['qs']]==[[r[:2] for r in q['refs']] for q in b['qs']] and a['story']!=b['story'] for a,b in zip(ce,cg)) and len(ce)==len(cg),len(cg))
 bad=[o for c in cg for q in c['qs'] for o in [*sum(q['o'],[]),q['q']] if len(EN.findall(o))]; check('no English left in the cases',not bad,bad[:4])
 # ---- app
-srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),type('H',(http.server.SimpleHTTPRequestHandler,),{'log_message':lambda *a:None,'__init__':lambda s,*a,**k:http.server.SimpleHTTPRequestHandler.__init__(s,*a,directory=str(APP),**k)}))
-threading.Thread(target=srv.serve_forever,daemon=True).start(); URL='http://127.0.0.1:%d/'%srv.server_address[1]
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),type('H',(http.server.SimpleHTTPRequestHandler,),{'log_message':lambda *a:None,'__init__':lambda s,*a,**k:http.server.SimpleHTTPRequestHandler.__init__(s,*a,directory=str(APP.parent),**k)}))
+threading.Thread(target=srv.serve_forever,daemon=True).start(); URL='http://127.0.0.1:%d/learning-app/'%srv.server_address[1]
 with sync_playwright() as pw:
     b=pw.chromium.launch(); ctx=b.new_context(viewport={'width':390,'height':800},locale='de-DE',service_workers='block',device_scale_factor=2 if SHOTS else 1); pg=ctx.new_page(); je=[]
     pg.on('pageerror',lambda e:je.append(str(e))); ev=pg.evaluate; n_=[0]

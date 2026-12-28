@@ -1,0 +1,277 @@
+# Was ein Muster (z. B. eine Krankheit) betrifft.
+# Zeile:  buch/eintrag > buch/eintrag; buch/eintrag …   Die Reihenfolge zählt: das Wichtigste zuerst.
+common-diseases/hypertension > cardiovascular-system/arterioles; cardiovascular-system/left_ventricle; urinary-system/renin
+common-diseases/atherosclerosis > cardiovascular-system/tunica_intima; immune-system/macrophages
+common-diseases/coronary_disease > cardiovascular-system/left_coronary_artery; cardiovascular-system/myocardium
+common-diseases/heart_attack > cardiovascular-system/left_coronary_artery; cardiovascular-system/myocardium; cardiovascular-system/platelets
+common-diseases/heart_failure > cardiovascular-system/left_ventricle; cardiovascular-system/right_ventricle; respiratory-system/alveoli
+common-diseases/atrial_fibrillation > cardiovascular-system/left_atrium; cardiovascular-system/sa_node
+common-diseases/heart_block > cardiovascular-system/av_node; cardiovascular-system/av_bundle
+common-diseases/cardiac_arrest > cardiovascular-system/left_ventricle; cardiovascular-system/purkinje_fibres
+common-diseases/aortic_stenosis > cardiovascular-system/aortic_valve; cardiovascular-system/left_ventricle
+common-diseases/mitral_regurgitation > cardiovascular-system/mitral_valve; cardiovascular-system/left_atrium
+common-diseases/endocarditis > cardiovascular-system/endocardium; cardiovascular-system/mitral_valve
+common-diseases/myocarditis > cardiovascular-system/myocardium; immune-system/lymphocytes
+common-diseases/aortic_aneurysm > cardiovascular-system/abdominal_aorta; cardiovascular-system/tunica_media
+common-diseases/peripheral_artery > cardiovascular-system/femoral_artery; muscular-system/gastrocnemius
+common-diseases/varicose_veins > cardiovascular-system/great_saphenous_vein; cardiovascular-system/venous_valves
+common-diseases/deep_vein_thrombosis > cardiovascular-system/femoral_vein; cardiovascular-system/fibrin
+common-diseases/pulmonary_embolism > cardiovascular-system/pulmonary_trunk; respiratory-system/pulmonary_embolism; cardiovascular-system/right_ventricle
+common-diseases/shock > cardiovascular-system/arterioles; cardiovascular-system/baroreceptor_reflex
+common-diseases/fainting > cardiovascular-system/baroreceptor_reflex; nervous-system/cn10
+common-diseases/septal_defect > cardiovascular-system/interventricular_septum
+common-diseases/common_cold > respiratory-system/nasal_cavity; respiratory-system/pharynx
+common-diseases/influenza > respiratory-system/trachea; immune-system/interferons
+common-diseases/covid > respiratory-system/alveoli; skin-and-senses/olfactory_mucosa
+common-diseases/sinusitis > respiratory-system/paranasal_sinuses; respiratory-system/maxillary_sinus
+common-diseases/tonsillitis > immune-system/tonsils
+common-diseases/laryngitis > respiratory-system/vocal_folds; respiratory-system/larynx
+common-diseases/acute_bronchitis > respiratory-system/main_bronchi
+common-diseases/pneumonia > respiratory-system/alveoli; immune-system/neutrophils
+common-diseases/asthma > respiratory-system/bronchial_smooth_muscle; immune-system/mast_cells
+common-diseases/copd > respiratory-system/bronchioles; respiratory-system/alveoli; respiratory-system/emphysema
+common-diseases/pulmonary_fibrosis > respiratory-system/alveoli
+common-diseases/tuberculosis > respiratory-system/alveoli; immune-system/macrophages
+common-diseases/whooping_cough > respiratory-system/trachea; cell-biology/cilium
+common-diseases/pneumothorax > respiratory-system/pleural_cavity; respiratory-system/visceral_pleura
+common-diseases/pleural_effusion > respiratory-system/pleural_cavity
+common-diseases/sleep_apnoea > respiratory-system/pharynx
+common-diseases/lung_cancer > respiratory-system/main_bronchi; cell-biology/cancer_cell
+common-diseases/cystic_fibrosis > respiratory-system/main_bronchi; digestive-system/pancreas_group
+common-diseases/altitude_sickness > respiratory-system/peripheral_chemoreceptors
+common-diseases/caries > digestive-system/enamel; digestive-system/dentine
+common-diseases/periodontitis > digestive-system/gums; skeletal-system/mandible
+common-diseases/reflux > digestive-system/lower_oesophageal_sphincter; digestive-system/gastric_acid
+common-diseases/gastritis > digestive-system/gastric_mucus; digestive-system/parietal_cells
+common-diseases/peptic_ulcer > digestive-system/duodenum; digestive-system/gastric_mucus
+common-diseases/gastroenteritis > digestive-system/small_intestine; digestive-system/enterocytes
+common-diseases/food_poisoning > digestive-system/stomach; digestive-system/small_intestine
+common-diseases/appendicitis > digestive-system/appendix; digestive-system/parietal_peritoneum
+common-diseases/diverticulitis > digestive-system/sigmoid_colon
+common-diseases/irritable_bowel > nervous-system/enteric_nervous_system; digestive-system/large_intestine
+common-diseases/constipation > digestive-system/large_intestine; digestive-system/rectum
+common-diseases/haemorrhoids > digestive-system/anal_canal
+common-diseases/coeliac_disease > digestive-system/villi; digestive-system/small_intestine
+common-diseases/lactose_intolerance > digestive-system/lactase; digestive-system/large_intestine
+common-diseases/crohn_disease > digestive-system/ileum; immune-system/t_cells
+common-diseases/ulcerative_colitis > digestive-system/rectum; digestive-system/large_intestine
+common-diseases/bowel_obstruction > digestive-system/small_intestine; digestive-system/peristalsis
+common-diseases/inguinal_hernia > muscular-system/inguinal_canal
+common-diseases/colorectal_cancer > digestive-system/large_intestine; digestive-system/rectum; cell-biology/cancer_cell
+common-diseases/hepatitis > digestive-system/hepatocytes; digestive-system/liver
+common-diseases/fatty_liver > digestive-system/hepatocytes; digestive-system/liver
+common-diseases/cirrhosis > digestive-system/liver; digestive-system/portal_vein
+common-diseases/gallstones > digestive-system/gallbladder; digestive-system/common_bile_duct
+common-diseases/pancreatitis > digestive-system/pancreas_group; digestive-system/trypsinogen
+common-diseases/pancreatic_cancer > digestive-system/pancreatic_duct; digestive-system/pancreas_group
+common-diseases/stomach_cancer > digestive-system/stomach; digestive-system/gastric_mucus
+common-diseases/cystitis > urinary-system/bladder; urinary-system/urethra
+common-diseases/pyelonephritis > urinary-system/renal_pelvis; urinary-system/ureter
+common-diseases/kidney_stones > urinary-system/ureter; urinary-system/renal_pelvis
+common-diseases/acute_kidney_injury > urinary-system/glomerulus; urinary-system/proximal_convoluted
+common-diseases/chronic_kidney_disease > urinary-system/glomerulus; urinary-system/nephron
+common-diseases/glomerulonephritis > urinary-system/glomerulus
+common-diseases/incontinence > urinary-system/detrusor; muscular-system/levator_ani
+common-diseases/prostate_enlargement > reproductive-system/prostate; urinary-system/urethra
+common-diseases/bladder_cancer > urinary-system/bladder; urinary-system/urothelium
+common-diseases/diabetes_1 > endocrine-system/beta_cells; endocrine-system/insulin
+common-diseases/diabetes_2 > endocrine-system/insulin; endocrine-system/beta_cells; endocrine-system/insulin_resistance
+common-diseases/ketoacidosis > endocrine-system/insulin; urinary-system/metabolic_acidosis
+common-diseases/hypoglycaemia > endocrine-system/glucagon; endocrine-system/insulin; endocrine-system/adrenaline
+common-diseases/hypothyroidism > endocrine-system/thyroid_group; endocrine-system/t4
+common-diseases/hyperthyroidism > endocrine-system/thyroid_group; endocrine-system/graves_disease
+common-diseases/goitre > endocrine-system/thyroid_group; endocrine-system/iodide
+common-diseases/cushing > endocrine-system/cortisol; endocrine-system/adrenal_cortex
+common-diseases/addison > endocrine-system/adrenal_cortex; endocrine-system/aldosterone
+common-diseases/obesity > endocrine-system/leptin; digestive-system/lipid_metabolism
+common-diseases/high_cholesterol > cell-biology/cholesterol_membrane; cardiovascular-system/tunica_intima
+common-diseases/gout > skeletal-system/synovial_membrane; immune-system/neutrophils
+common-diseases/dehydration > endocrine-system/adh; urinary-system/collecting_duct
+common-diseases/vitamin_d_deficiency > endocrine-system/calcitriol; skeletal-system/epiphyseal_plate
+common-diseases/iron_deficiency > cardiovascular-system/haemoglobin_group; cardiovascular-system/erythrocytes
+common-diseases/b12_deficiency > digestive-system/intrinsic_factor; nervous-system/myelin_sheath
+common-diseases/sickle_cell > cardiovascular-system/haemoglobin_group; cardiovascular-system/erythrocytes; cardiovascular-system/capillaries
+common-diseases/haemophilia > cardiovascular-system/fibrin; skeletal-system/synovial_membrane
+common-diseases/leukaemia > immune-system/bone_marrow_immune; immune-system/leukaemia
+common-diseases/lymphoma > immune-system/lymph_node; immune-system/lymphocytes
+common-diseases/sepsis > immune-system/cytokines; cardiovascular-system/capillaries
+common-diseases/hay_fever > immune-system/mast_cells; immune-system/histamine
+common-diseases/anaphylaxis > immune-system/mast_cells; immune-system/histamine; endocrine-system/adrenaline
+common-diseases/hiv > immune-system/cd4_helper
+common-diseases/lupus > immune-system/antibody_effects; urinary-system/glomerulus
+common-diseases/measles > immune-system/memory_b_cells; skin-and-senses/epidermis
+common-diseases/chickenpox > skin-and-senses/epidermis; nervous-system/dorsal_root_ganglion
+common-diseases/shingles > nervous-system/dorsal_root_ganglion; nervous-system/dermatome
+common-diseases/herpes > nervous-system/trigeminal_ganglion; skin-and-senses/epidermis
+common-diseases/glandular_fever > immune-system/spleen; immune-system/b_cells
+common-diseases/mumps > digestive-system/parotid_gland; reproductive-system/testis
+common-diseases/rubella > reproductive-system/placenta; immune-system/lymph_node
+common-diseases/scarlet_fever > immune-system/tonsils; skin-and-senses/dermis
+common-diseases/tetanus > nervous-system/ventral_horn; muscular-system/masseter
+common-diseases/polio > nervous-system/ventral_horn
+common-diseases/malaria > cardiovascular-system/erythrocytes; digestive-system/hepatocytes
+common-diseases/lyme > skin-and-senses/dermis; nervous-system/cn7
+common-diseases/rabies > nervous-system/axon; nervous-system/brainstem
+common-diseases/stroke > cardiovascular-system/middle_cerebral; nervous-system/precentral_gyrus
+common-diseases/brain_haemorrhage > nervous-system/subarachnoid_space; cardiovascular-system/circle_of_willis
+common-diseases/concussion > nervous-system/cerebral_cortex; nervous-system/axon
+common-diseases/migraine > nervous-system/cn5; nervous-system/dura_mater
+common-diseases/tension_headache > muscular-system/trapezius; nervous-system/cn5
+common-diseases/epilepsy > nervous-system/cerebral_cortex; nervous-system/hippocampal_formation
+common-diseases/parkinson > nervous-system/substantia_nigra; nervous-system/putamen
+common-diseases/alzheimer > nervous-system/hippocampal_formation; nervous-system/cerebral_cortex
+common-diseases/multiple_sclerosis > nervous-system/myelin_sheath; nervous-system/cn2
+common-diseases/als > nervous-system/ventral_horn; nervous-system/lateral_corticospinal_tract
+common-diseases/meningitis > nervous-system/arachnoid_mater; nervous-system/pia_mater
+common-diseases/facial_palsy > nervous-system/cn7; muscular-system/orbicularis_oculi
+common-diseases/carpal_tunnel > nervous-system/median_nerve; skeletal-system/carpals
+common-diseases/polyneuropathy > nervous-system/axon; nervous-system/sciatic_nerve
+common-diseases/guillain_barre > nervous-system/myelin_sheath; nervous-system/schwann_cell
+common-diseases/depression > nervous-system/limbic_lobe; nervous-system/prefrontal_cortex
+common-diseases/anxiety_disorder > nervous-system/amygdala; endocrine-system/adrenaline
+common-diseases/schizophrenia > nervous-system/prefrontal_cortex; nervous-system/limbic_lobe
+common-diseases/adhd > nervous-system/prefrontal_cortex; nervous-system/caudate_nucleus
+common-diseases/insomnia > endocrine-system/melatonin; nervous-system/suprachiasmatic_nucleus
+common-diseases/tobacco > nervous-system/nucleus_accumbens; respiratory-system/bronchioles
+common-diseases/alcohol > nervous-system/nucleus_accumbens; digestive-system/hepatocytes
+common-diseases/osteoporosis > skeletal-system/spongy_bone; skeletal-system/osteoclast
+common-diseases/fracture > skeletal-system/fracture_healing; skeletal-system/periosteum
+common-diseases/osteoarthritis > skeletal-system/articular_cartilage; skeletal-system/knee_joint
+common-diseases/rheumatoid_arthritis > skeletal-system/synovial_membrane; immune-system/t_cells
+common-diseases/low_back_pain > muscular-system/erector_spinae; skeletal-system/lumbar_vertebrae
+common-diseases/slipped_disc > skeletal-system/intervertebral_disc; nervous-system/sciatic_nerve
+common-diseases/scoliosis > skeletal-system/vertebral_column; skeletal-system/ribs
+common-diseases/sprained_ankle > skeletal-system/ankle_joint; skeletal-system/fibula
+common-diseases/acl_tear > skeletal-system/acl; skeletal-system/knee_joint
+common-diseases/meniscus_tear > skeletal-system/meniscus; skeletal-system/knee_joint
+common-diseases/shoulder_impingement > muscular-system/supraspinatus; skeletal-system/acromion
+common-diseases/tennis_elbow > muscular-system/extensor_carpi_radialis_brevis; skeletal-system/humerus
+common-diseases/plantar_fasciitis > muscular-system/plantar_aponeurosis; skeletal-system/calcaneus
+common-diseases/muscle_strain > muscular-system/biceps_femoris; muscular-system/muscle_fibre
+common-diseases/muscular_dystrophy > muscular-system/muscle_fibre; muscular-system/diaphragm
+common-diseases/myasthenia > muscular-system/motor_end_plate; immune-system/antibody_effects
+common-diseases/eczema > skin-and-senses/stratum_corneum
+common-diseases/psoriasis > skin-and-senses/keratinocytes; immune-system/t_cells
+common-diseases/acne > skin-and-senses/sebaceous_gland; endocrine-system/testosterone
+common-diseases/hives > immune-system/mast_cells; skin-and-senses/dermis
+common-diseases/contact_dermatitis > immune-system/t_cells; skin-and-senses/langerhans_cells_skin
+common-diseases/athletes_foot > skin-and-senses/stratum_corneum
+common-diseases/warts > skin-and-senses/keratinocytes
+common-diseases/erysipelas > skin-and-senses/dermis; immune-system/lymph_vessel_system
+common-diseases/scabies > skin-and-senses/stratum_corneum
+common-diseases/burn > skin-and-senses/epidermis; skin-and-senses/dermis
+common-diseases/melanoma > skin-and-senses/melanocytes; cell-biology/cancer_cell
+common-diseases/basal_cell_carcinoma > skin-and-senses/stratum_basale
+common-diseases/pressure_ulcer > skin-and-senses/dermis; skeletal-system/sacrum
+common-diseases/myopia > skin-and-senses/retina; skin-and-senses/lens
+common-diseases/hyperopia > skin-and-senses/lens; skin-and-senses/ciliary_muscle
+common-diseases/cataract > skin-and-senses/lens
+common-diseases/glaucoma > skin-and-senses/aqueous_humour; nervous-system/cn2
+common-diseases/macular_degeneration > skin-and-senses/macula; skin-and-senses/pigment_epithelium
+common-diseases/retinal_detachment > skin-and-senses/retina; skin-and-senses/choroid
+common-diseases/diabetic_retinopathy > skin-and-senses/retina
+common-diseases/conjunctivitis > skin-and-senses/conjunctiva
+common-diseases/otitis_media > skin-and-senses/tympanic_membrane; skin-and-senses/auditory_tube
+common-diseases/hearing_loss > skin-and-senses/inner_hair_cells; skin-and-senses/cochlea
+common-diseases/positional_vertigo > skin-and-senses/otoliths; skin-and-senses/semicircular_canals
+common-diseases/meniere > skin-and-senses/endolymph; skin-and-senses/cochlea
+common-diseases/endometriosis > reproductive-system/endometrium; reproductive-system/ovary
+common-diseases/pcos > reproductive-system/ovary; endocrine-system/insulin
+common-diseases/fibroids > reproductive-system/myometrium; reproductive-system/oestradiol
+common-diseases/vaginal_thrush > reproductive-system/vagina
+common-diseases/chlamydia > reproductive-system/uterine_tube; reproductive-system/cervix
+common-diseases/syphilis > reproductive-system/penis; cardiovascular-system/ascending_aorta
+common-diseases/breast_cancer > reproductive-system/lactiferous_ducts; immune-system/lymph_node
+common-diseases/cervical_cancer > reproductive-system/cervix
+common-diseases/prostate_cancer > reproductive-system/prostate; endocrine-system/testosterone
+common-diseases/testicular_cancer > reproductive-system/testis
+common-diseases/testicular_torsion > reproductive-system/spermatic_cord; reproductive-system/testis
+common-diseases/ectopic_pregnancy > reproductive-system/uterine_tube; reproductive-system/implantation
+common-diseases/miscarriage > reproductive-system/placenta; reproductive-system/uterus
+common-diseases/preeclampsia > reproductive-system/placenta; urinary-system/glomerulus
+common-diseases/gestational_diabetes > reproductive-system/placenta; endocrine-system/insulin_resistance
+common-diseases/mastitis > reproductive-system/lactiferous_ducts; reproductive-system/nipple
+common-diseases/pericarditis > cardiovascular-system/pericardium; cardiovascular-system/pericardial_fluid
+common-diseases/supraventricular_tachycardia > cardiovascular-system/av_node; cardiovascular-system/av_bundle
+common-diseases/aortic_dissection > cardiovascular-system/tunica_intima; cardiovascular-system/tunica_media; cardiovascular-system/ascending_aorta
+common-diseases/venous_insufficiency > cardiovascular-system/venous_valves; cardiovascular-system/perforating_veins; skin-and-senses/subcutis
+common-diseases/croup > respiratory-system/larynx; respiratory-system/trachea
+common-diseases/bronchiolitis > respiratory-system/bronchioles; immune-system/viruses
+common-diseases/carbon_monoxide_poisoning > respiratory-system/carbon_monoxide; cardiovascular-system/carboxyhaemoglobin
+common-diseases/anal_fissure > digestive-system/anal_canal; digestive-system/internal_anal_sphincter
+common-diseases/oesophageal_cancer > digestive-system/oesophagus; digestive-system/lower_oesophageal_sphincter; cell-biology/cancer_cell
+common-diseases/liver_cancer > digestive-system/hepatocytes; digestive-system/liver; cell-biology/cancer_cell
+common-diseases/nephrotic_syndrome > urinary-system/podocytes; urinary-system/slit_diaphragm; urinary-system/albuminuria
+common-diseases/kidney_cancer > urinary-system/proximal_tubule; cell-biology/cancer_cell
+common-diseases/bedwetting > urinary-system/frontal_bladder_control; urinary-system/adh
+common-diseases/hyperparathyroidism > endocrine-system/pth; endocrine-system/hyperparathyroidism; skeletal-system/osteoclast
+common-diseases/hyponatraemia > endocrine-system/adh; urinary-system/sodium_handling; urinary-system/plasma_osmolality
+common-diseases/phenylketonuria > digestive-system/liver; nervous-system/myelin_sheath; cell-biology/enzyme
+common-diseases/heat_stroke > skin-and-senses/thermoregulation; skin-and-senses/eccrine_gland; nervous-system/hypothalamus
+common-diseases/hypothermia > skin-and-senses/thermoregulation; nervous-system/hypothalamus; cardiovascular-system/sa_node
+common-diseases/food_allergy > immune-system/ige; immune-system/mast_cells
+common-diseases/immune_thrombocytopenia > cardiovascular-system/platelets; immune-system/spleen; immune-system/antibody_effects
+common-diseases/multiple_myeloma > immune-system/plasma_cells; immune-system/bone_marrow_immune; skeletal-system/osteoclast
+common-diseases/thalassaemia > cardiovascular-system/haemoglobin_group; cardiovascular-system/erythrocytes; immune-system/bone_marrow_immune
+common-diseases/long_covid > immune-system/cytokines; cell-biology/mitochondrion; nervous-system/sympathetic_division
+common-diseases/tbe > nervous-system/meninges; nervous-system/ventral_horn; immune-system/viruses
+common-diseases/hand_foot_mouth > skin-and-senses/epidermis; immune-system/viruses
+common-diseases/dengue > immune-system/macrophages; cardiovascular-system/capillaries; cardiovascular-system/platelets
+common-diseases/threadworms > digestive-system/large_intestine; digestive-system/anal_canal
+common-diseases/tia > cardiovascular-system/internal_carotid; cardiovascular-system/middle_cerebral; nervous-system/cerebral_cortex
+common-diseases/vascular_dementia > cardiovascular-system/cerebral_circulation; nervous-system/cerebral_cortex
+common-diseases/delirium > nervous-system/reticular_formation; nervous-system/cerebral_cortex; immune-system/cytokines
+common-diseases/restless_legs > nervous-system/substantia_nigra; nervous-system/putamen
+common-diseases/trigeminal_neuralgia > nervous-system/cn5; nervous-system/trigeminal_ganglion
+common-diseases/cluster_headache > nervous-system/cn5; nervous-system/hypothalamus
+common-diseases/brain_tumour > nervous-system/cerebral_cortex; nervous-system/meninges; cell-biology/cancer_cell
+common-diseases/bipolar_disorder > nervous-system/prefrontal_cortex; nervous-system/amygdala
+common-diseases/ptsd > nervous-system/amygdala; nervous-system/hippocampal_formation; endocrine-system/stress_response
+common-diseases/ocd > nervous-system/caudate_nucleus; nervous-system/prefrontal_cortex
+common-diseases/anorexia_nervosa > endocrine-system/leptin; skeletal-system/spongy_bone; nervous-system/hypothalamus
+common-diseases/autism > nervous-system/prefrontal_cortex; nervous-system/amygdala
+common-diseases/fibromyalgia > muscular-system/trapezius; nervous-system/dorsal_horn; nervous-system/thalamus
+common-diseases/ankylosing_spondylitis > skeletal-system/sacroiliac_joint; skeletal-system/spinal_ligaments; immune-system/interleukin_17
+common-diseases/frozen_shoulder > skeletal-system/glenohumeral_joint; skeletal-system/joint_capsule
+common-diseases/hip_fracture > skeletal-system/femoral_neck; skeletal-system/femoral_head
+common-diseases/hallux_valgus > skeletal-system/metatarsals
+common-diseases/osteomyelitis > skeletal-system/red_marrow; skeletal-system/periosteum; immune-system/neutrophils
+common-diseases/rosacea > skin-and-senses/skin_blood_supply; skin-and-senses/sebaceous_gland
+common-diseases/impetigo > skin-and-senses/epidermis; immune-system/neutrophils
+common-diseases/vitiligo > skin-and-senses/melanocytes; immune-system/cd8_cytotoxic
+common-diseases/alopecia_areata > skin-and-senses/hair_follicle; immune-system/t_cells
+common-diseases/nail_fungus > skin-and-senses/nail_plate; skin-and-senses/nail_bed
+common-diseases/head_lice > skin-and-senses/hair_shaft; skin-and-senses/epidermis
+common-diseases/sudden_hearing_loss > skin-and-senses/cochlea; skin-and-senses/outer_hair_cells
+common-diseases/tinnitus > skin-and-senses/outer_hair_cells; skin-and-senses/cochlear_nuclei
+common-diseases/stye > skin-and-senses/eyelids; skin-and-senses/meibomian_glands
+common-diseases/dry_eye > skin-and-senses/tear_film; skin-and-senses/meibomian_glands; skin-and-senses/lacrimal_gland
+common-diseases/amblyopia > skin-and-senses/retina; nervous-system/primary_visual_cortex
+common-diseases/otitis_externa > skin-and-senses/external_acoustic_meatus
+common-diseases/menopause_symptoms > reproductive-system/oestradiol; reproductive-system/ovary; nervous-system/hypothalamus
+common-diseases/erectile_dysfunction > reproductive-system/corpus_cavernosum_penis; reproductive-system/nitric_oxide_erection
+common-diseases/gonorrhoea > urinary-system/urethra; reproductive-system/cervix
+common-diseases/bacterial_vaginosis > reproductive-system/lactobacilli; reproductive-system/vagina
+common-diseases/pelvic_inflammatory_disease > reproductive-system/uterine_tube; reproductive-system/ovary
+common-diseases/ovarian_cancer > reproductive-system/ovary; reproductive-system/fimbriae; cell-biology/cancer_cell
+common-diseases/endometrial_cancer > reproductive-system/endometrium; reproductive-system/oestradiol; cell-biology/cancer_cell
+common-diseases/temporal_arteritis > cardiovascular-system/external_carotid; nervous-system/cn2; immune-system/macrophages
+common-diseases/raynaud > cardiovascular-system/arterioles; skin-and-senses/skin_blood_supply
+common-diseases/takotsubo > cardiovascular-system/left_ventricle; endocrine-system/adrenaline; nervous-system/amygdala
+common-diseases/long_qt > cardiovascular-system/ventricular_action_potential; cell-biology/voltage_gated_channel
+common-diseases/kawasaki > cardiovascular-system/left_coronary_artery; immune-system/cytokines
+common-diseases/legionnaires > respiratory-system/alveoli; immune-system/macrophages; immune-system/bacteria
+common-diseases/decompression_sickness > respiratory-system/alveoli; nervous-system/spinal_cord; cardiovascular-system/capillaries
+common-diseases/intussusception > digestive-system/ileum; digestive-system/ileocaecal_valve
+common-diseases/mushroom_poisoning > digestive-system/hepatocytes; cell-biology/transcription; urinary-system/filtration_topic
+common-diseases/haemolytic_uraemic > urinary-system/glomerulus; cardiovascular-system/erythrocytes; cardiovascular-system/platelets
+common-diseases/phaeochromocytoma > endocrine-system/adrenal_medulla; endocrine-system/adrenaline; cardiovascular-system/arterioles
+common-diseases/haemochromatosis > digestive-system/liver; digestive-system/duodenum; endocrine-system/beta_cells
+common-diseases/scurvy > cell-biology/collagen; cardiovascular-system/capillaries; digestive-system/gums
+common-diseases/thiamine_deficiency > cell-biology/mitochondrion; nervous-system/mammillary_bodies; nervous-system/thalamus
+common-diseases/g6pd_deficiency > cardiovascular-system/erythrocytes; cardiovascular-system/haemoglobin_group; immune-system/spleen
+common-diseases/botulism > nervous-system/neuromuscular_junction; muscular-system/diaphragm
+common-diseases/narcolepsy > nervous-system/hypothalamus; nervous-system/reticular_formation; immune-system/t_cells
+common-diseases/cauda_equina > nervous-system/cauda_equina; skeletal-system/intervertebral_disc; urinary-system/bladder
+common-diseases/polymyalgia > skeletal-system/glenohumeral_joint; immune-system/interleukin_6
+common-diseases/compartment_syndrome > muscular-system/tibialis_anterior; cardiovascular-system/capillaries

@@ -1,10 +1,10 @@
-"""Tests with the real dataset (Human Nervous System), imported from datasets/nervous-system.json. Run: python3 tests/test_nervous_system.py"""
+"""Tests with the real dataset (Human Nervous System), imported from buecher/nervous-system.json. Run: python3 tests/test_nervous_system.py"""
 import json
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 URL=(ROOT/'index.html').as_uri()
-JSON_FILE=ROOT/'datasets'/'nervous-system.json'
+JSON_FILE=ROOT.parent/'buecher'/'nervous-system.json'
 errs=[]
 def check(name,cond,extra=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))
@@ -23,7 +23,7 @@ with sync_playwright() as pw:
     check('importing the dataset file opens it',pg.inner_text('#title')=='Human Nervous System')
     d=pg.evaluate("({n:data.nodes.length,e:data.edges.length})")
     check('all structures and connections are loaded',d=={'n':len(ref['nodes']),'e':len(ref['edges'])},d)
-    check('imported copy equals datasets/nervous-system.json',pg.evaluate("JSON.stringify({nodes:data.nodes.map(n=>[n.id,n.name,n.parent||null,n.etymology,n.function]),edges:data.edges.map(e=>[e.from,e.to,e.name,e.etymology,e.function])})")==json.dumps({'nodes':[[n['id'],n['name'],n.get('parent') or None,n.get('etymology',''),n.get('function','')] for n in ref['nodes']],'edges':[[e['from'],e['to'],e['name'],e.get('etymology',''),e.get('function','')] for e in ref['edges']]},ensure_ascii=False,separators=(',',':')))
+    check('imported copy equals buecher/nervous-system.json',pg.evaluate("JSON.stringify({nodes:data.nodes.map(n=>[n.id,n.name,n.parent||null,n.etymology,n.function]),edges:data.edges.map(e=>[e.from,e.to,e.name,e.etymology,e.function])})")==json.dumps({'nodes':[[n['id'],n['name'],n.get('parent') or None,n.get('etymology',''),n.get('function','')] for n in ref['nodes']],'edges':[[e['from'],e['to'],e['name'],e.get('etymology',''),e.get('function','')] for e in ref['edges']]},ensure_ascii=False,separators=(',',':')))
     check('data check finds nothing in the real dataset',pg.evaluate("dataIssues()")==[] or all('no details' in t for t in pg.evaluate("dataIssues()")),pg.evaluate("dataIssues()"))
     check('no load notice',pg.evaluate("loadNotes.length")==0)
 

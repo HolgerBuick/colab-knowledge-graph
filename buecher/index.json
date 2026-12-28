@@ -1,0 +1,541 @@
+{
+ "version": 2,
+ "about": {
+  "icon": "🫀",
+  "name": "Body and medicine",
+  "de": "Körper und Medizin"
+ },
+ "subjects": {
+  "koerper": {
+   "icon": "🫀",
+   "name": "Body and medicine",
+   "de": "Körper und Medizin"
+  },
+  "geschichte": {
+   "icon": "🌍",
+   "name": "History",
+   "de": "Geschichte"
+  }
+ },
+ "datasets": [
+  {
+   "title": "Human Cardiovascular System",
+   "subject": "koerper",
+   "root": "cardiovascular_system",
+   "file": "cardiovascular-system.json",
+   "language": "English",
+   "description": "Heart, blood vessels, blood and their regulation: anatomy, blood flow, electrical conduction, cardiac cycle, haemodynamics, clotting and control of blood pressure, with etymology and function.",
+   "bytes": 197617,
+   "sha1": "53c4d8024ebb",
+   "structures": 445,
+   "connections": 246,
+   "de": {
+    "file": "de/cardiovascular-system.json",
+    "label": "Herz-Kreislauf-System des Menschen",
+    "short": "Herz und Kreislauf",
+    "language": "Deutsch",
+    "description": "Herz, Blutgefäße, Blut und ihre Steuerung: Anatomie, Blutfluss, Erregungsleitung, Herzzyklus, Hämodynamik, Gerinnung und Blutdruckregelung, mit Wortherkunft und Funktion.",
+    "bytes": 235227,
+    "sha1": "a2d3dd7c9fbc"
+   }
+  },
+  {
+   "title": "Cell Biology",
+   "subject": "koerper",
+   "root": "cell",
+   "file": "cell-biology.json",
+   "language": "English",
+   "description": "Structure and function of the cell: membrane and transport, organelles, cytoskeleton, junctions, biomolecules, gene expression, signalling, cell cycle, cell death and cell types, with etymology and function.",
+   "bytes": 115596,
+   "sha1": "0be55a321122",
+   "structures": 337,
+   "connections": 101,
+   "de": {
+    "file": "de/cell-biology.json",
+    "label": "Zellbiologie",
+    "short": "Zelle",
+    "language": "Deutsch",
+    "description": "Aufbau und Funktion der Zelle: Membran und Transport, Organellen, Zytoskelett, Zellkontakte, Biomoleküle, Genexpression, Signalübertragung, Zellzyklus, Zelltod und Zelltypen, mit Wortherkunft und Funktion.",
+    "bytes": 136185,
+    "sha1": "cb3f6e352283"
+   }
+  },
+  {
+   "title": "Biochemistry",
+   "subject": "koerper",
+   "root": "biochemistry",
+   "file": "biochemistry.json",
+   "language": "English",
+   "description": "Chemistry of life: water and bonds, amino acids and proteins, enzymes, sugars, lipids, vitamins, DNA and protein synthesis, energy, fat and nitrogen metabolism and their regulation, with etymology and function.",
+   "bytes": 142085,
+   "sha1": "4c75c87fe9a6",
+   "structures": 433,
+   "connections": 132,
+   "de": {
+    "file": "de/biochemistry.json",
+    "label": "Biochemie",
+    "short": "Biochemie",
+    "language": "Deutsch",
+    "description": "Chemie des Lebens: Wasser und Bindungen, Aminosäuren und Proteine, Enzyme, Zucker, Lipide, Vitamine, DNA und Proteinbildung, Energie-, Fett- und Stickstoffstoffwechsel und ihre Steuerung, mit Wortherkunft und Funktion.",
+    "bytes": 165096,
+    "sha1": "78f63bc9067d"
+   }
+  },
+  {
+   "title": "Common Diseases",
+   "subject": "koerper",
+   "root": "diseases",
+   "file": "common-diseases.json",
+   "language": "English",
+   "description": "Frequent and important diseases of all organ systems: how they arise, typical signs and treatment, what leads to what, linked to the affected structures in the other datasets.",
+   "bytes": 246001,
+   "sha1": "620f78cf8958",
+   "pattern": {
+    "name": "Diseases",
+    "about": "how a disease arises, typical signs, treatment and what it can lead to.",
+    "affects": "Affected structures",
+    "parts": [
+     "Typical",
+     "Treatment",
+     "Danger signs"
+    ],
+    "warn": [
+     "Danger signs"
+    ],
+    "note": "For learning, not medical advice. In an emergency call 112 (Europe)."
+   },
+   "structures": 288,
+   "connections": 180,
+   "de": {
+    "file": "de/common-diseases.json",
+    "label": "Häufige Krankheiten",
+    "short": "Krankheiten",
+    "language": "Deutsch",
+    "description": "Häufige und wichtige Krankheiten aller Organsysteme: wie sie entstehen, typische Zeichen und Behandlung, was wozu führt, verknüpft mit den betroffenen Strukturen der anderen Bibliotheken.",
+    "bytes": 277878,
+    "sha1": "adc73bacad15",
+    "pattern": {
+     "name": "Krankheiten",
+     "about": "wie eine Krankheit entsteht, typische Zeichen, Behandlung und was daraus folgen kann.",
+     "affects": "Betroffene Strukturen",
+     "parts": [
+      "Typisch",
+      "Behandlung",
+      "Warnzeichen"
+     ],
+     "warn": [
+      "Warnzeichen"
+     ],
+     "note": "Zum Lernen, keine medizinische Beratung. Im Notfall 112 anrufen (Europa)."
+    }
+   }
+  },
+  {
+   "title": "Human Digestive System",
+   "subject": "koerper",
+   "root": "digestive_system",
+   "file": "digestive-system.json",
+   "language": "English",
+   "description": "Mouth, oesophagus, stomach, intestines, liver, bile and pancreas, gut wall, enzymes, absorption, hormones and movement, blood supply and common disorders, with etymology and function.",
+   "bytes": 108074,
+   "sha1": "ebbc699316f9",
+   "structures": 286,
+   "connections": 105,
+   "de": {
+    "file": "de/digestive-system.json",
+    "label": "Verdauungssystem des Menschen",
+    "short": "Verdauung",
+    "language": "Deutsch",
+    "description": "Mund, Speiseröhre, Magen, Darm, Leber, Galle und Bauchspeicheldrüse, Darmwand, Enzyme, Aufnahme, Hormone und Bewegung, Blutversorgung und häufige Krankheiten, mit Wortherkunft und Funktion.",
+    "bytes": 129061,
+    "sha1": "282f395b7e9b"
+   }
+  },
+  {
+   "title": "Human Endocrine System",
+   "subject": "koerper",
+   "root": "endocrine_system",
+   "file": "endocrine-system.json",
+   "language": "English",
+   "description": "Hormones and glands: how messengers work, feedback, hypothalamus and pituitary, thyroid, calcium balance, adrenal gland, pancreas, sex hormones, pregnancy, appetite, stress and common disorders, with etymology and function.",
+   "bytes": 121704,
+   "sha1": "84995aee01f7",
+   "structures": 309,
+   "connections": 148,
+   "de": {
+    "file": "de/endocrine-system.json",
+    "label": "Hormonsystem des Menschen",
+    "short": "Hormone",
+    "language": "Deutsch",
+    "description": "Hormone und Drüsen: Wirkweise der Botenstoffe, Rückkopplung, Hypothalamus und Hypophyse, Schilddrüse, Kalziumhaushalt, Nebenniere, Bauchspeicheldrüse, Geschlechtshormone, Schwangerschaft, Appetit, Stress und häufige Krankheiten, mit Wortherkunft und Funktion.",
+    "bytes": 143228,
+    "sha1": "896fe3681e74"
+   }
+  },
+  {
+   "title": "Human Immune System",
+   "subject": "koerper",
+   "root": "immune_system",
+   "file": "immune-system.json",
+   "language": "English",
+   "description": "Barriers, defence cells, lymphoid organs and lymph vessels, inflammation, complement, messengers, T and B cells, antibodies, memory and vaccination, pathogens, allergy, autoimmunity and treatment, with etymology and function.",
+   "bytes": 115884,
+   "sha1": "7e1fd508ea3b",
+   "structures": 299,
+   "connections": 145,
+   "de": {
+    "file": "de/immune-system.json",
+    "label": "Immunsystem des Menschen",
+    "short": "Immunsystem",
+    "language": "Deutsch",
+    "description": "Barrieren, Abwehrzellen, lymphatische Organe und Lymphgefäße, Entzündung, Komplement, Botenstoffe, T- und B-Zellen, Antikörper, Gedächtnis und Impfung, Erreger, Allergie, Autoimmunität und Behandlung, mit Wortherkunft und Funktion.",
+    "bytes": 136972,
+    "sha1": "f07c9e31cd01"
+   }
+  },
+  {
+   "title": "Human Muscular System",
+   "subject": "koerper",
+   "root": "muscular_system",
+   "file": "muscular-system.json",
+   "language": "English",
+   "description": "Skeletal muscles from head to foot with action, attachments and nerve supply, plus muscle tissue, contraction, energy supply, fibre types and reflexes, with etymology and function.",
+   "bytes": 168296,
+   "sha1": "bcc8d83e110b",
+   "structures": 414,
+   "connections": 131,
+   "de": {
+    "file": "de/muscular-system.json",
+    "label": "Muskelsystem des Menschen",
+    "short": "Muskeln",
+    "language": "Deutsch",
+    "description": "Skelettmuskeln von Kopf bis Fuß mit Wirkung, Ansätzen und Nervenversorgung, dazu Muskelgewebe, Kontraktion, Energieversorgung, Fasertypen und Reflexe, mit Wortherkunft und Funktion.",
+    "bytes": 205505,
+    "sha1": "a7b4fc316851"
+   }
+  },
+  {
+   "title": "Human Nervous System",
+   "subject": "koerper",
+   "root": "nervous_system",
+   "file": "nervous-system.json",
+   "language": "English",
+   "description": "Structures of the human central and peripheral nervous system with etymology, function and the main pathways.",
+   "bytes": 187077,
+   "sha1": "b26fc81437e0",
+   "structures": 488,
+   "connections": 159,
+   "de": {
+    "file": "de/nervous-system.json",
+    "label": "Nervensystem des Menschen",
+    "short": "Nerven",
+    "language": "Deutsch",
+    "description": "Aufbau des zentralen und peripheren Nervensystems mit Wortherkunft, Funktion und den wichtigsten Bahnen.",
+    "bytes": 227019,
+    "sha1": "e45418619158"
+   }
+  },
+  {
+   "title": "Human Reproductive System",
+   "subject": "koerper",
+   "root": "reproductive_system",
+   "file": "reproductive-system.json",
+   "language": "English",
+   "description": "Male and female organs, egg and sperm cells, hormones and cycle, fertilisation, early development, placenta, fetal circulation, pregnancy, birth, breastfeeding, life stages, contraception and disorders, with etymology and function.",
+   "bytes": 164199,
+   "sha1": "7b9532b54220",
+   "structures": 426,
+   "connections": 206,
+   "de": {
+    "file": "de/reproductive-system.json",
+    "label": "Fortpflanzungssystem des Menschen",
+    "short": "Fortpflanzung",
+    "language": "Deutsch",
+    "description": "Männliche und weibliche Organe, Ei- und Samenzellen, Hormone und Zyklus, Befruchtung, frühe Entwicklung, Plazenta, Kreislauf vor der Geburt, Schwangerschaft, Geburt, Stillen, Lebensphasen, Verhütung und Krankheiten, mit Wortherkunft und Funktion.",
+    "bytes": 199601,
+    "sha1": "558c8acf15a5"
+   }
+  },
+  {
+   "title": "Human Respiratory System",
+   "subject": "koerper",
+   "root": "respiratory_system",
+   "file": "respiratory-system.json",
+   "language": "English",
+   "description": "Airways, lungs, pleura and alveoli, mechanics of breathing, lung function, transport of oxygen and carbon dioxide, control of breathing, defence, development and common disorders, with etymology and function.",
+   "bytes": 124022,
+   "sha1": "6a333f5edba3",
+   "structures": 313,
+   "connections": 100,
+   "de": {
+    "file": "de/respiratory-system.json",
+    "label": "Atmungssystem des Menschen",
+    "short": "Atmung",
+    "language": "Deutsch",
+    "description": "Atemwege, Lunge, Pleura und Alveolen, Atemmechanik, Lungenfunktion, Transport von Sauerstoff und Kohlendioxid, Atemsteuerung, Abwehr, Entwicklung und häufige Krankheiten, mit Wortherkunft und Funktion.",
+    "bytes": 146962,
+    "sha1": "decbb6af792f"
+   }
+  },
+  {
+   "title": "Human Skeletal System",
+   "subject": "koerper",
+   "root": "skeletal_system",
+   "file": "skeletal-system.json",
+   "language": "English",
+   "description": "Bones, joints and bone tissue: skull, spine, thorax, limbs and pelvis, joint types and ligaments, bone structure, development, repair and calcium balance, with etymology and function.",
+   "bytes": 110533,
+   "sha1": "9dfbf85d68dc",
+   "structures": 337,
+   "connections": 54,
+   "de": {
+    "file": "de/skeletal-system.json",
+    "label": "Skelettsystem des Menschen",
+    "short": "Skelett",
+    "language": "Deutsch",
+    "description": "Knochen, Gelenke und Knochengewebe: Schädel, Wirbelsäule, Brustkorb, Gliedmaßen und Becken, Gelenktypen und Bänder, Knochenaufbau, Entwicklung, Heilung und Kalziumhaushalt, mit Wortherkunft und Funktion.",
+    "bytes": 135431,
+    "sha1": "5039bac9aa7d"
+   }
+  },
+  {
+   "title": "Human Skin and Senses",
+   "subject": "koerper",
+   "root": "skin_and_senses",
+   "file": "skin-and-senses.json",
+   "language": "English",
+   "description": "Skin with hair, nails and glands, touch and pain, eye and vision, ear, hearing and balance, smell, taste and their common disorders, with etymology and function.",
+   "bytes": 140170,
+   "sha1": "2c7a1bf39e2f",
+   "structures": 388,
+   "connections": 170,
+   "de": {
+    "file": "de/skin-and-senses.json",
+    "label": "Haut und Sinne des Menschen",
+    "short": "Haut und Sinne",
+    "language": "Deutsch",
+    "description": "Haut mit Haaren, Nägeln und Drüsen, Berührung und Schmerz, Auge und Sehen, Ohr, Hören und Gleichgewicht, Riechen, Schmecken und häufige Krankheiten, mit Wortherkunft und Funktion.",
+    "bytes": 170212,
+    "sha1": "c71aaa11c146"
+   }
+  },
+  {
+   "title": "Human Urinary System",
+   "subject": "koerper",
+   "root": "urinary_system",
+   "file": "urinary-system.json",
+   "language": "English",
+   "description": "Kidneys, nephron and urinary tract: filtration, tubular transport, water, salt and blood pressure control, acid-base balance, hormones, bladder control, development and common disorders, with etymology and function.",
+   "bytes": 125364,
+   "sha1": "b75d30708f4c",
+   "structures": 335,
+   "connections": 125,
+   "de": {
+    "file": "de/urinary-system.json",
+    "label": "Harnsystem des Menschen",
+    "short": "Niere und Harnwege",
+    "language": "Deutsch",
+    "description": "Nieren, Nephron und Harnwege: Filtration, Transport im Tubulus, Regelung von Wasser, Salz und Blutdruck, Säure-Basen-Haushalt, Hormone, Blasensteuerung, Entwicklung und häufige Krankheiten, mit Wortherkunft und Funktion.",
+    "bytes": 149597,
+    "sha1": "c7d00eacc15f"
+   }
+  },
+  {
+   "title": "World History 1347–1789",
+   "subject": "geschichte",
+   "file": "weltgeschichte-1347-1789.json",
+   "language": "English",
+   "description": "From the Black Death to the French Revolution: 69 events with place, year, causes and consequences.",
+   "bytes": 53422,
+   "sha1": "4dfedd1aa33f",
+   "structures": 76,
+   "connections": 77,
+   "de": {
+    "file": "de/weltgeschichte-1347-1789.json",
+    "label": "Weltgeschichte 1347–1789",
+    "short": "Weltgeschichte 1347–1789",
+    "language": "Deutsch",
+    "description": "Von der Pest bis zur Französischen Revolution: 69 Ereignisse mit Ort, Jahr, Ursachen und Folgen.",
+    "bytes": 61040,
+    "sha1": "d2479fe4852b"
+   }
+  },
+  {
+   "title": "World History 1900–1991",
+   "subject": "geschichte",
+   "file": "weltgeschichte-1900-1991.json",
+   "language": "English",
+   "description": "From the last tsar to the end of the Soviet Union: 65 events with place, year, causes and consequences.",
+   "bytes": 51086,
+   "sha1": "efde6202c4c5",
+   "structures": 71,
+   "connections": 68,
+   "de": {
+    "file": "de/weltgeschichte-1900-1991.json",
+    "label": "Weltgeschichte 1900–1991",
+    "short": "Weltgeschichte 1900–1991",
+    "language": "Deutsch",
+    "description": "Vom letzten Zaren bis zum Ende der Sowjetunion: 65 Ereignisse mit Ort, Jahr, Ursachen und Folgen.",
+    "bytes": 57233,
+    "sha1": "8965aed8e1cb"
+   }
+  },
+  {
+   "title": "Great Campaigns",
+   "subject": "geschichte",
+   "file": "feldzuege.json",
+   "language": "English",
+   "description": "Alexander, Hannibal, the First Crusade and Napoleon in Russia: 29 stops with place, year, causes and consequences.",
+   "bytes": 20719,
+   "sha1": "bd146d87817a",
+   "structures": 33,
+   "connections": 25,
+   "de": {
+    "file": "de/feldzuege.json",
+    "label": "Große Feldzüge",
+    "short": "Große Feldzüge",
+    "language": "Deutsch",
+    "description": "Alexander, Hannibal, Erster Kreuzzug und Napoleon in Russland: 29 Stationen mit Ort, Jahr, Ursachen und Folgen.",
+    "bytes": 23405,
+    "sha1": "41bd3d6d8305"
+   }
+  }
+ ],
+ "links": {
+  "file": "zugaben/verbindungen-en.json",
+  "titles": [
+   "Human Cardiovascular System",
+   "Cell Biology",
+   "Biochemistry",
+   "Common Diseases",
+   "Human Digestive System",
+   "Human Endocrine System",
+   "Human Immune System",
+   "Human Muscular System",
+   "Human Nervous System",
+   "Human Reproductive System",
+   "Human Respiratory System",
+   "Human Skeletal System",
+   "Human Skin and Senses",
+   "Human Urinary System",
+   "World History 1347–1789",
+   "World History 1900–1991",
+   "Great Campaigns"
+  ],
+  "count": 536,
+  "sha1": "70544322b0f9",
+  "de": {
+   "file": "zugaben/verbindungen-de.json",
+   "titles": [
+    "Human Cardiovascular System",
+    "Cell Biology",
+    "Biochemistry",
+    "Common Diseases",
+    "Human Digestive System",
+    "Human Endocrine System",
+    "Human Immune System",
+    "Human Muscular System",
+    "Human Nervous System",
+    "Human Reproductive System",
+    "Human Respiratory System",
+    "Human Skeletal System",
+    "Human Skin and Senses",
+    "Human Urinary System",
+    "World History 1347–1789",
+    "World History 1900–1991",
+    "Great Campaigns"
+   ],
+   "count": 536,
+   "sha1": "e3bd24994d1e"
+  }
+ },
+ "pictures": {
+  "file": "zugaben/bilder-en.json",
+  "titles": [
+   "Human Cardiovascular System",
+   "Cell Biology",
+   "Human Digestive System",
+   "Human Endocrine System",
+   "Human Immune System",
+   "Human Muscular System",
+   "Human Nervous System",
+   "Human Reproductive System",
+   "Human Respiratory System",
+   "Human Skeletal System",
+   "Human Skin and Senses",
+   "Human Urinary System"
+  ],
+  "count": 1493,
+  "sha1": "82e1b9b294b2",
+  "de": {
+   "file": "zugaben/bilder-de.json",
+   "titles": [
+    "Human Cardiovascular System",
+    "Cell Biology",
+    "Human Digestive System",
+    "Human Endocrine System",
+    "Human Immune System",
+    "Human Muscular System",
+    "Human Nervous System",
+    "Human Reproductive System",
+    "Human Respiratory System",
+    "Human Skeletal System",
+    "Human Skin and Senses",
+    "Human Urinary System"
+   ],
+   "count": 1493,
+   "sha1": "e406843fd9ca"
+  }
+ },
+ "examples": [
+  {
+   "id": "patientenfaelle",
+   "titles": [
+    "Cell Biology",
+    "Human Cardiovascular System",
+    "Human Digestive System",
+    "Human Endocrine System",
+    "Human Immune System",
+    "Human Muscular System",
+    "Human Nervous System",
+    "Human Reproductive System",
+    "Human Respiratory System",
+    "Human Skeletal System",
+    "Human Skin and Senses",
+    "Human Urinary System"
+   ],
+   "file": "zugaben/beispiele-patientenfaelle-en.json",
+   "count": 73,
+   "words": {
+    "icon": "🩺",
+    "title": "Diseases & cases",
+    "lead": "Look them up or find out what a patient has",
+    "steps": [
+     "History",
+     "Examination",
+     "Diagnosis",
+     "Treatment"
+    ],
+    "note": "Made-up stories for learning, not medical advice."
+   },
+   "sha1": "02f97e98bc28",
+   "de": {
+    "file": "zugaben/beispiele-patientenfaelle-de.json",
+    "count": 73,
+    "words": {
+     "icon": "🩺",
+     "title": "Krankheiten & Fälle",
+     "lead": "Nachschlagen oder herausfinden, was ein Patient hat",
+     "steps": [
+      "Anamnese",
+      "Untersuchung",
+      "Diagnose",
+      "Therapie"
+     ],
+     "note": "Erfundene Geschichten zum Lernen, keine medizinische Beratung."
+    },
+    "sha1": "aa83fcb9f8c3"
+   }
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-"""Tests with the Human Cardiovascular System dataset, imported from datasets/cardiovascular-system.json.
+"""Tests with the Human Cardiovascular System dataset, imported from buecher/cardiovascular-system.json.
 Run: python3 tests/test_cardiovascular.py"""
 import json
 from collections import defaultdict, deque
@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 URL=(ROOT/'index.html').as_uri()
-JSON_FILE=ROOT/'datasets'/'cardiovascular-system.json'
+JSON_FILE=ROOT.parent/'buecher'/'cardiovascular-system.json'
 errs=[]
 def check(name,cond,extra=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))

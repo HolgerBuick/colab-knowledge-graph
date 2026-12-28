@@ -7,7 +7,7 @@ APP=Path(__file__).resolve().parent.parent; errs=[]
 def check(name,cond,extra=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))
     if not cond: errs.append(name)
-sk=json.loads((APP/'datasets/skeletal-system.json').read_text(encoding='utf-8')); cb=json.loads((APP/'datasets/cell-biology.json').read_text(encoding='utf-8'))
+sk=json.loads((APP.parent/'buecher/skeletal-system.json').read_text(encoding='utf-8')); cb=json.loads((APP.parent/'buecher/cell-biology.json').read_text(encoding='utf-8'))
 with sync_playwright() as pw:
     b=pw.chromium.launch(); pg=b.new_context(viewport={'width':390,'height':800}).new_page(); je=[]; pg.on('pageerror',lambda e:je.append(str(e))); ev=pg.evaluate
     pg.goto((APP/'index.html').as_uri()); pg.wait_for_selector('html[data-ready]'); ev("extraQ=false")

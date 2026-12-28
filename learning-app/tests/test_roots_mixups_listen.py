@@ -8,7 +8,7 @@ errs=[]
 def check(name,cond,extra=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))
     if not cond: errs.append(name)
-def ds(n): return json.loads((ROOT/'datasets'/(n+'.json')).read_text(encoding='utf-8'))
+def ds(n): return json.loads((ROOT.parent/'buecher'/(n+'.json')).read_text(encoding='utf-8'))
 URO,HEART=ds('urinary-system'),ds('cardiovascular-system')
 # a fake voice: keeps what was spoken, ends after a moment
 VOICE="""window.spoken=[];window.SpeechSynthesisUtterance=function(t){this.text=t};

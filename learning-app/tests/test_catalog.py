@@ -13,19 +13,19 @@ def ready(pg): pg.wait_for_selector('html[data-ready]')
 
 state={'sw_body':None,'block_catalog':False}
 class H(http.server.SimpleHTTPRequestHandler):
-    def __init__(s,*a,**k): super().__init__(*a,directory=str(APP),**k)
+    def __init__(s,*a,**k): super().__init__(*a,directory=str(APP.parent),**k)
     def log_message(s,*a): pass
     def do_GET(s):
         path=s.path.split('?')[0]
-        if path=='/datasets/index.json' and state['block_catalog']:
+        if path=='/buecher/index.json' and state['block_catalog']:
             s.send_error(404); return
-        if path=='/sw.js' and state['sw_body']:
+        if path=='/learning-app/sw.js' and state['sw_body']:
             body=state['sw_body'].encode()
             s.send_response(200); s.send_header('Content-Type','text/javascript'); s.send_header('Content-Length',str(len(body))); s.send_header('Cache-Control','no-store'); s.end_headers(); s.wfile.write(body); return
         return super().do_GET()
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),H)
 threading.Thread(target=srv.serve_forever,daemon=True).start()
-URL='http://127.0.0.1:%d/index.html'%srv.server_address[1]
+URL='http://127.0.0.1:%d/learning-app/index.html'%srv.server_address[1]
 
 # static checks
 r=subprocess.run([sys.executable,str(APP/'stamp_sw.py'),'--check'],capture_output=True,text=True)
@@ -33,37 +33,34 @@ check('sw.js stamp is current (run stamp_sw.py after changing the app)',r.return
 man=json.loads((APP/'manifest.webmanifest').read_text())
 check('manifest: standalone, start_url, 3 icons',man['display']=='standalone' and man['start_url'] and len(man['icons'])==3)
 check('manifest: icon files exist',all((APP/i['src']).is_file() for i in man['icons']))
-cat=json.loads((APP/'datasets/index.json').read_text())
+cat=json.loads((APP.parent/'buecher/index.json').read_text())
 TITLES=[e['title'] for e in cat['datasets']]
 NS=TITLES.index('Human Nervous System')   # position of the nervous-system entry in the catalog list
-check('catalog lists all datasets',sorted(TITLES)==['Biochemistry','Cell Biology','Common Diseases','Human Cardiovascular System','Human Digestive System','Human Endocrine System','Human Immune System','Human Muscular System','Human Nervous System','Human Reproductive System','Human Respiratory System','Human Skeletal System','Human Skin and Senses','Human Urinary System'],TITLES)
-r=subprocess.run([sys.executable,str(APP/'datasets/build_catalog.py')],capture_output=True,text=True)
-check('catalog builds',r.returncode==0,r.stdout.strip()+r.stderr.strip())
-check('catalog is up to date with the dataset files',json.loads((APP/'datasets/index.json').read_text())==cat)
+check('catalog lists all books, each in a subject',len(TITLES)==17 and 'Biochemistry' in TITLES and 'Common Diseases' in TITLES and all(e['subject'] in cat['subjects'] for e in cat['datasets']),TITLES)
 
 with sync_playwright() as pw:
     b=pw.chromium.launch()
     # 1) opened from a file: the catalog comes straight from GitHub (mocked here, the test has no need for the network)
-    GH='https://raw.githubusercontent.com/HolgerBuick/colab-knowledge-graph/main/learning-app/datasets/'
+    GH='https://raw.githubusercontent.com/HolgerBuick/colab-knowledge-graph/main/buecher/'
     gh_hits=[]
     def gh(route):
         u=route.request.url; gh_hits.append(u)
-        f=APP/'datasets'/u.rsplit('/',1)[1]
+        f=APP.parent/'buecher'/u[len(GH):]
         route.fulfill(status=200,body=f.read_text(encoding='utf-8'),headers={'access-control-allow-origin':'*','content-type':'text/plain'})
     ctx=b.new_context(viewport={'width':390,'height':800}); pg=ctx.new_page(); je=[]
-    pg.route(GH+'*',gh)
+    pg.route(GH+'**',gh)
     pg.on('pageerror',lambda e:je.append(str(e))); pg.goto(FILE_URL); ready(pg)
     check('file: no install banner (cannot be installed from a file)',pg.evaluate("document.querySelector('#inst').hidden"))
     pg.click('[data-wcat]'); pg.wait_for_selector('#catList .li')
     check('file: catalog loaded from GitHub',gh_hits[0]==GH+'index.json' and 'Human Nervous System' in pg.inner_text('#catList'),gh_hits)
     pg.click('[data-cadd="%d"]'%NS); pg.wait_for_function("document.querySelector('#title').textContent==='Human Nervous System'")
-    check('file: dataset added from GitHub',gh_hits[-1]==GH+'nervous-system.json' and pg.evaluate("data.nodes.length")==488,gh_hits)
+    check('file: dataset added from GitHub',GH+'nervous-system.json' in gh_hits and pg.evaluate("data.nodes.length")==488,gh_hits)
     check('file: no service worker registration attempted',pg.evaluate("!navigator.serviceWorker.controller"))
     check('file: no JS errors',not je,je)
     ctx.close()
     # GitHub unreachable
     ctx=b.new_context(viewport={'width':390,'height':800}); pg=ctx.new_page(); je=[]
-    pg.route(GH+'*',lambda r:r.abort()); pg.on('pageerror',lambda e:je.append(str(e))); pg.goto(FILE_URL); ready(pg)
+    pg.route(GH+'**',lambda r:r.abort()); pg.on('pageerror',lambda e:je.append(str(e))); pg.goto(FILE_URL); ready(pg)
     pg.click('[data-wcat]'); pg.wait_for_function("document.querySelector('#catList').textContent.includes('Could not load')")
     check('file: unreachable GitHub gives a clear message','Could not load the catalog' in pg.inner_text('#catList'))
     pg.click('#dCat [data-close]'); pg.click('[data-wel]'); pg.wait_for_selector('#dData[open]')

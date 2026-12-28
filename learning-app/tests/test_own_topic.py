@@ -34,7 +34,7 @@ with sync_playwright() as pw:
     import http.server,threading,functools
     class H(http.server.SimpleHTTPRequestHandler):
         def log_message(s,*a): pass
-    srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(APP))); threading.Thread(target=srv.serve_forever,daemon=True).start(); base='http://127.0.0.1:%d/'%srv.server_port
+    srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(APP.parent))); threading.Thread(target=srv.serve_forever,daemon=True).start(); base='http://127.0.0.1:%d/learning-app/'%srv.server_port
     B={'meta':{'title':'Das Knie','language':'German','description':'Kurz.','tr':{'en':{'title':'The knee','description':'Short.'}}},
        'nodes':[{'id':'k','name':'Kniegelenk','parent':None,'function':'Größtes Gelenk.','synonyms':['Articulatio genus'],'tr':{'en':{'name':'Knee joint','synonyms':['Articulatio genus'],'function':'Largest joint.'}}},{'id':'m','name':'Meniskus','parent':'k','etymology':'griechisch','function':'Verteilt die Last.','tr':{'en':{'name':'Meniscus','etymology':'Greek','function':'Spreads the load.'}}},{'id':'x','name':'Nur deutsch','parent':'k','function':'Ohne Übersetzung.'}],
        'edges':[{'from':'m','to':'k','name':'Last','function':'Trägt.','tr':{'en':{'name':'Load','function':'Carries.'}}}]}

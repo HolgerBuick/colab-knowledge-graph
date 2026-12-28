@@ -1,0 +1,812 @@
+{
+ "meta": {
+  "title": "Great Campaigns",
+  "label": "Große Feldzüge",
+  "language": "Deutsch",
+  "description": "Alexander, Hannibal, Erster Kreuzzug und Napoleon in Russland: 29 Stationen mit Ort, Jahr, Ursachen und Folgen.",
+  "words": {
+   "top": "Hauptthema",
+   "about": "Was geschah",
+   "how": "Wie es dazu kam",
+   "consists": "Enthält",
+   "links": "Ursachen & Folgen",
+   "out": "Führte zu",
+   "in": "Ursachen",
+   "link": "Ursache und Folge",
+   "qlinkcard": "Was hat hier was bewirkt, und wie?",
+   "which": "Welches Ereignis ist das?",
+   "qpic": "Welches Ereignis zeigt dieses Bild?",
+   "qname": "Welches Ereignis wird hier beschrieben?",
+   "qpart": "Zu welchem Thema gehört {a}?",
+   "qlink": "Wie trug {a} zu {b} bei?",
+   "qto": "{a} → {c}: Wozu trug das bei?",
+   "qfrom": "{c}: Welches Ereignis trug so zu {a} bei?"
+  },
+  "open": {
+   "name": "Auf dem Globus zeigen",
+   "url": "https://holgerbuick.github.io/chronoglobe/?lang=de#{id}"
+  }
+ },
+ "nodes": [
+  {
+   "id": "thema-alexander",
+   "name": "Alexanderzug",
+   "parent": null,
+   "etymology": "",
+   "function": "Der König von Makedonien erobert in gut zehn Jahren das Perserreich und zieht bis nach Indien.",
+   "images": [],
+   "en": "Alexander's Campaign",
+   "kat": "macht"
+  },
+  {
+   "id": "thema-hannibal",
+   "name": "Hannibals Feldzug",
+   "parent": null,
+   "etymology": "",
+   "function": "Der Feldherr aus Karthago trägt den Krieg gegen Rom über die Alpen nach Italien.",
+   "images": [],
+   "en": "Hannibal's Campaign",
+   "kat": "macht"
+  },
+  {
+   "id": "thema-kreuzzug",
+   "name": "Erster Kreuzzug",
+   "parent": null,
+   "etymology": "",
+   "function": "Ritter und einfache Menschen ziehen aus Europa nach Osten, um Jerusalem zu erobern.",
+   "images": [],
+   "en": "First Crusade",
+   "kat": "glaube"
+  },
+  {
+   "id": "thema-russland",
+   "name": "Napoleon in Russland",
+   "parent": null,
+   "etymology": "",
+   "function": "Die größte Armee, die Europa bis dahin gesehen hat, marschiert nach Moskau und geht auf dem Rückweg zugrunde.",
+   "images": [],
+   "en": "Napoleon in Russia",
+   "kat": "macht"
+  },
+  {
+   "id": "granikos",
+   "name": "Schlacht am Granikos",
+   "parent": "thema-alexander",
+   "etymology": "",
+   "function": "Alexander greift über den Fluss hinweg an und schlägt das Heer der persischen Statthalter. Damit steht ihm Kleinasien offen.",
+   "images": [],
+   "en": "Battle of the Granicus",
+   "year": -334,
+   "place": "Nordwesten der Türkei",
+   "geo": [
+    40.3,
+    27.3
+   ],
+   "q": "Q192938",
+   "wiki": "Schlacht am Granikos"
+  },
+  {
+   "id": "issos",
+   "name": "Schlacht bei Issos",
+   "parent": "thema-alexander",
+   "etymology": "",
+   "function": "In der engen Küstenebene nützt dem Großkönig Dareios III. seine Übermacht wenig. Er flieht, seine Familie fällt in die Hand des Siegers.",
+   "images": [],
+   "en": "Battle of Issus",
+   "year": -333,
+   "place": "Südosten der Türkei",
+   "geo": [
+    36.84,
+    36.17
+   ],
+   "q": "Q201526",
+   "wiki": "Schlacht bei Issos"
+  },
+  {
+   "id": "tyros",
+   "name": "Belagerung von Tyros",
+   "parent": "thema-alexander",
+   "etymology": "",
+   "function": "Die Hafenstadt liegt auf einer Insel. Alexander lässt einen Damm durch das Meer schütten und nimmt sie nach sieben Monaten; so verliert die persische Flotte ihre Stützpunkte.",
+   "images": [],
+   "en": "Siege of Tyre",
+   "year": -332,
+   "place": "Tyros, Libanon",
+   "geo": [
+    33.27,
+    35.2
+   ],
+   "q": "Q815233",
+   "wiki": "Belagerung von Tyros (332 v. Chr.)"
+  },
+  {
+   "id": "alexandria",
+   "name": "Gründung von Alexandria",
+   "parent": "thema-alexander",
+   "etymology": "",
+   "function": "In Ägypten wird Alexander als Befreier von den Persern empfangen. An der Küste legt er eine neue Stadt an, die zu einem Zentrum von Handel und Gelehrsamkeit wird.",
+   "images": [],
+   "en": "Founding of Alexandria",
+   "year": -331,
+   "place": "Nildelta, Ägypten",
+   "geo": [
+    31.2,
+    29.9
+   ],
+   "wiki": "Alexandria"
+  },
+  {
+   "id": "gaugamela",
+   "name": "Schlacht von Gaugamela",
+   "parent": "thema-alexander",
+   "etymology": "",
+   "function": "Alexander stößt mit seiner Reiterei durch eine Lücke direkt auf Dareios zu. Der Großkönig flieht wieder, Babylon und Susa ergeben sich.",
+   "images": [],
+   "en": "Battle of Gaugamela",
+   "year": -331,
+   "place": "Nordirak",
+   "geo": [
+    36.56,
+    43.44
+   ],
+   "q": "Q179670",
+   "wiki": "Schlacht von Gaugamela"
+  },
+  {
+   "id": "persepolis",
+   "name": "Brand von Persepolis",
+   "parent": "thema-alexander",
+   "etymology": "",
+   "function": "Die Sieger plündern die Königsstadt der Perser und stecken den Palast in Brand. Kurz darauf wird Dareios von eigenen Leuten ermordet.",
+   "images": [],
+   "en": "Burning of Persepolis",
+   "year": -330,
+   "place": "Südwesten des Iran",
+   "geo": [
+    29.93,
+    52.89
+   ],
+   "wiki": "Persepolis"
+  },
+  {
+   "id": "hydaspes",
+   "name": "Schlacht am Hydaspes",
+   "parent": "thema-alexander",
+   "etymology": "",
+   "function": "Gegen den indischen König Poros muss Alexander einen Hochwasser führenden Fluss überqueren und gegen Kriegselefanten kämpfen. Er siegt und lässt Poros weiterregieren.",
+   "images": [],
+   "en": "Battle of the Hydaspes",
+   "year": -326,
+   "place": "Punjab, Pakistan",
+   "geo": [
+    32.9,
+    73.6
+   ],
+   "q": "Q213074",
+   "wiki": "Schlacht am Hydaspes"
+  },
+  {
+   "id": "hyphasis",
+   "name": "Umkehr am Hyphasis",
+   "parent": "thema-alexander",
+   "etymology": "",
+   "function": "Nach Jahren des Marschierens weigern sich die erschöpften Soldaten, weiter nach Osten zu gehen. Alexander gibt nach und führt das Heer zurück.",
+   "images": [],
+   "en": "Turning Back at the Hyphasis",
+   "year": -326,
+   "place": "Nordwesten Indiens",
+   "geo": [
+    31.6,
+    75.4
+   ],
+   "wiki": "Beas (Fluss)"
+  },
+  {
+   "id": "alexander-tod",
+   "name": "Alexanders Tod in Babylon",
+   "parent": "thema-alexander",
+   "etymology": "",
+   "function": "Der König stirbt nach kurzem Fieber, noch keine 33 Jahre alt, ohne geregelte Nachfolge. Seine Generäle kämpfen um das Reich und teilen es auf.",
+   "images": [],
+   "en": "Death of Alexander in Babylon",
+   "year": -323,
+   "place": "Babylon, Irak",
+   "geo": [
+    32.54,
+    44.42
+   ],
+   "wiki": "Alexander der Große"
+  },
+  {
+   "id": "sagunt",
+   "name": "Belagerung von Sagunt",
+   "parent": "thema-hannibal",
+   "etymology": "",
+   "function": "Hannibal belagert die mit Rom verbündete Stadt und erobert sie nach Monaten. Rom erklärt Karthago daraufhin den Krieg.",
+   "images": [],
+   "en": "Siege of Saguntum",
+   "year": -219,
+   "place": "Sagunt, Spanien",
+   "geo": [
+    39.68,
+    -0.28
+   ],
+   "q": "Q815210",
+   "wiki": "Belagerung von Saguntum"
+  },
+  {
+   "id": "alpen",
+   "name": "Hannibals Zug über die Alpen",
+   "parent": "thema-hannibal",
+   "etymology": "",
+   "function": "Mit Fußsoldaten, Reitern und Elefanten überquert das Heer das verschneite Gebirge. Viele sterben, doch Rom wird von der Landseite her überrascht.",
+   "images": [],
+   "en": "Hannibal Crosses the Alps",
+   "year": -218,
+   "place": "Westalpen",
+   "geo": [
+    45.0,
+    6.9
+   ],
+   "q": "Q1337302",
+   "wiki": "Hannibals Alpenüberquerung"
+  },
+  {
+   "id": "trebia",
+   "name": "Schlacht an der Trebia",
+   "parent": "thema-hannibal",
+   "etymology": "",
+   "function": "Hannibal lockt die Römer an einem Wintertag durch den eiskalten Fluss und fällt ihnen aus einem Hinterhalt in den Rücken. Viele Gallier schließen sich ihm an.",
+   "images": [],
+   "en": "Battle of the Trebia",
+   "year": -218,
+   "place": "Bei Piacenza, Italien",
+   "geo": [
+    45.05,
+    9.6
+   ],
+   "q": "Q271873",
+   "wiki": "Schlacht an der Trebia"
+  },
+  {
+   "id": "trasimenischer-see",
+   "name": "Schlacht am Trasimenischen See",
+   "parent": "thema-hannibal",
+   "etymology": "",
+   "function": "Im Morgennebel läuft das römische Heer am Ufer in eine Falle und wird zwischen Hügeln und Wasser vernichtet. Der Konsul Flaminius fällt.",
+   "images": [],
+   "en": "Battle of Lake Trasimene",
+   "year": -217,
+   "place": "Umbrien, Italien",
+   "geo": [
+    43.14,
+    12.1
+   ],
+   "q": "Q207250",
+   "wiki": "Schlacht am Trasimenischen See"
+  },
+  {
+   "id": "cannae",
+   "name": "Schlacht bei Cannae",
+   "parent": "thema-hannibal",
+   "etymology": "",
+   "function": "Hannibals Mitte weicht zurück, die Flügel und die Reiter schließen die größere römische Armee ein. Die Niederlage gilt als eine der schwersten in Roms Geschichte, doch die Stadt gibt nicht auf.",
+   "images": [],
+   "en": "Battle of Cannae",
+   "year": -216,
+   "place": "Apulien, Italien",
+   "geo": [
+    41.3,
+    16.13
+   ],
+   "q": "Q179591",
+   "wiki": "Schlacht von Cannae"
+  },
+  {
+   "id": "metaurus",
+   "name": "Schlacht am Metaurus",
+   "parent": "thema-hannibal",
+   "etymology": "",
+   "function": "Hannibals Bruder Hasdrubal bringt Verstärkung über die Alpen, wird aber abgefangen und getötet. Damit bleibt Hannibal in Süditalien auf sich allein gestellt.",
+   "images": [],
+   "en": "Battle of the Metaurus",
+   "year": -207,
+   "place": "Marken, Italien",
+   "geo": [
+    43.73,
+    12.9
+   ],
+   "q": "Q848056",
+   "wiki": "Schlacht am Metaurus"
+  },
+  {
+   "id": "zama",
+   "name": "Schlacht von Zama",
+   "parent": "thema-hannibal",
+   "etymology": "",
+   "function": "Die Römer unter Scipio sind in Afrika gelandet, Hannibal muss zurückkehren. Er verliert, und Karthago nimmt einen harten Frieden an.",
+   "images": [],
+   "en": "Battle of Zama",
+   "year": -202,
+   "place": "Tunesien",
+   "geo": [
+    36.3,
+    9.45
+   ],
+   "q": "Q200056",
+   "wiki": "Schlacht von Zama"
+  },
+  {
+   "id": "clermont",
+   "name": "Aufruf von Clermont",
+   "parent": "thema-kreuzzug",
+   "etymology": "",
+   "function": "Papst Urban II. ruft dazu auf, den Christen im Osten zu helfen und Jerusalem zu befreien. Er verspricht den Teilnehmern den Erlass ihrer Bußstrafen.",
+   "images": [],
+   "en": "Call at Clermont",
+   "year": 1095,
+   "place": "Clermont, Frankreich",
+   "geo": [
+    45.78,
+    3.08
+   ],
+   "q": "Q49964",
+   "wiki": "Synode von Clermont"
+  },
+  {
+   "id": "judenverfolgung",
+   "name": "Judenmorde am Rhein",
+   "parent": "thema-kreuzzug",
+   "etymology": "",
+   "function": "Noch vor dem Aufbruch nach Osten überfallen Kreuzfahrerscharen die jüdischen Gemeinden in Speyer, Worms und Mainz. Tausende werden getötet oder in den Tod getrieben.",
+   "images": [],
+   "en": "Massacres of Jews on the Rhine",
+   "year": 1096,
+   "place": "Mainz, Deutschland",
+   "geo": [
+    49.99,
+    8.27
+   ],
+   "q": "Q51651",
+   "wiki": "Judenverfolgungen zur Zeit des Ersten Kreuzzugs"
+  },
+  {
+   "id": "nikaia",
+   "name": "Belagerung von Nikaia",
+   "parent": "thema-kreuzzug",
+   "etymology": "",
+   "function": "Die Ritterheere belagern die Hauptstadt der Seldschuken in Kleinasien. Die Stadt ergibt sich am Ende heimlich dem byzantinischen Kaiser, nicht den Kreuzfahrern.",
+   "images": [],
+   "en": "Siege of Nicaea",
+   "year": 1097,
+   "place": "Iznik, Türkei",
+   "geo": [
+    40.43,
+    29.72
+   ],
+   "q": "Q642117",
+   "wiki": "Belagerung von Nicäa"
+  },
+  {
+   "id": "doryläum",
+   "name": "Schlacht bei Doryläum",
+   "parent": "thema-kreuzzug",
+   "etymology": "",
+   "function": "Reiter des Sultans Kilidsch Arslan überfallen die Vorhut mit Pfeilhageln. Als die zweite Kolonne eintrifft, siegen die Kreuzfahrer und der Weg durch Anatolien ist frei.",
+   "images": [],
+   "en": "Battle of Dorylaeum",
+   "year": 1097,
+   "place": "Bei Eskişehir, Türkei",
+   "geo": [
+    39.8,
+    30.5
+   ],
+   "q": "Q12428",
+   "wiki": "Schlacht von Doryläum (1097)"
+  },
+  {
+   "id": "antiochia",
+   "name": "Eroberung von Antiochia",
+   "parent": "thema-kreuzzug",
+   "etymology": "",
+   "function": "Nach monatelanger Belagerung und Hunger kommen die Kreuzfahrer durch Verrat in die Stadt. Kurz darauf schlagen sie auch ein Entsatzheer.",
+   "images": [],
+   "en": "Capture of Antioch",
+   "year": 1098,
+   "place": "Antakya, Türkei",
+   "geo": [
+    36.2,
+    36.16
+   ],
+   "q": "Q741098",
+   "wiki": "Belagerung von Antiochia"
+  },
+  {
+   "id": "jerusalem",
+   "name": "Eroberung Jerusalems",
+   "parent": "thema-kreuzzug",
+   "etymology": "",
+   "function": "Die Kreuzfahrer erstürmen die Mauern und richten unter Muslimen und Juden ein Blutbad an. Danach gründen sie eigene Staaten in der Levante.",
+   "images": [],
+   "en": "Capture of Jerusalem",
+   "year": 1099,
+   "place": "Jerusalem",
+   "geo": [
+    31.78,
+    35.22
+   ],
+   "q": "Q456993",
+   "wiki": "Belagerung von Jerusalem (1099)"
+  },
+  {
+   "id": "memel",
+   "name": "Napoleon überschreitet die Memel",
+   "parent": "thema-russland",
+   "etymology": "",
+   "function": "Im Juni führt Napoleon ohne Kriegserklärung rund eine halbe Million Soldaten nach Russland. Die russischen Heere weichen zurück und verwüsten das Land.",
+   "images": [],
+   "en": "Napoleon Crosses the Neman",
+   "year": 1812,
+   "place": "Kaunas, Litauen",
+   "geo": [
+    54.9,
+    23.9
+   ],
+   "wiki": "Russlandfeldzug 1812"
+  },
+  {
+   "id": "smolensk",
+   "name": "Schlacht um Smolensk",
+   "parent": "thema-russland",
+   "etymology": "",
+   "function": "Die Stadt brennt, doch die Russen entkommen wieder, bevor Napoleon die Entscheidung erzwingen kann. Er beschließt, weiter nach Moskau zu marschieren.",
+   "images": [],
+   "en": "Battle of Smolensk",
+   "year": 1812,
+   "place": "Smolensk, Russland",
+   "geo": [
+    54.78,
+    32.05
+   ],
+   "q": "Q1071578",
+   "wiki": "Schlacht um Smolensk (1812)"
+  },
+  {
+   "id": "borodino",
+   "name": "Schlacht von Borodino",
+   "parent": "thema-russland",
+   "etymology": "",
+   "function": "An einem einzigen Tag werden Zehntausende getötet oder verwundet. Napoleon behält das Feld, die russische Armee unter Kutusow aber bleibt bestehen.",
+   "images": [],
+   "en": "Battle of Borodino",
+   "year": 1812,
+   "place": "Westlich von Moskau",
+   "geo": [
+    55.52,
+    35.82
+   ],
+   "q": "Q184320",
+   "wiki": "Schlacht bei Borodino"
+  },
+  {
+   "id": "moskau-brand",
+   "name": "Brand von Moskau",
+   "parent": "thema-russland",
+   "etymology": "",
+   "function": "Die Franzosen ziehen in eine fast leere Stadt ein, dann geht sie in Flammen auf. Der Zar verhandelt nicht.",
+   "images": [],
+   "en": "Fire of Moscow",
+   "year": 1812,
+   "place": "Moskau, Russland",
+   "geo": [
+    55.75,
+    37.62
+   ],
+   "q": "Q897785",
+   "wiki": "Brand von Moskau (1812)"
+  },
+  {
+   "id": "malojaroslawez",
+   "name": "Schlacht bei Malojaroslawez",
+   "parent": "thema-russland",
+   "etymology": "",
+   "function": "Auf dem Rückzug will Napoleon durch unverbrauchtes Land im Süden ausweichen. Nach diesem Kampf muss er auf die verwüstete Straße zurück, auf der er gekommen ist.",
+   "images": [],
+   "en": "Battle of Maloyaroslavets",
+   "year": 1812,
+   "place": "Südwestlich von Moskau",
+   "geo": [
+    55.01,
+    36.47
+   ],
+   "q": "Q598090",
+   "wiki": "Schlacht bei Malojaroslawez"
+  },
+  {
+   "id": "beresina",
+   "name": "Übergang über die Beresina",
+   "parent": "thema-russland",
+   "etymology": "",
+   "function": "In Kälte und unter Beschuss drängt sich die Armee über zwei rasch gebaute Brücken. Tausende bleiben zurück und sterben.",
+   "images": [],
+   "en": "Crossing of the Berezina",
+   "year": 1812,
+   "place": "Weißrussland",
+   "geo": [
+    54.32,
+    28.35
+   ],
+   "q": "Q555839",
+   "wiki": "Schlacht an der Beresina"
+  },
+  {
+   "id": "tauroggen",
+   "name": "Konvention von Tauroggen",
+   "parent": "thema-russland",
+   "etymology": "",
+   "function": "Der preußische General Yorck schließt ohne Erlaubnis seines Königs einen Waffenstillstand mit den Russen. Das wird zum Signal für die Befreiungskriege gegen Napoleon.",
+   "images": [],
+   "en": "Convention of Tauroggen",
+   "year": 1812,
+   "place": "Tauragė, Litauen",
+   "geo": [
+    55.25,
+    22.29
+   ],
+   "q": "Q1736806",
+   "wiki": "Konvention von Tauroggen"
+  }
+ ],
+ "edges": [
+  {
+   "id": "granikos--issos",
+   "from": "granikos",
+   "to": "issos",
+   "name": "Weg nach Süden",
+   "etymology": "",
+   "function": "Nach dem ersten Sieg zieht Alexander durch Kleinasien, bis sich ihm der Großkönig selbst entgegenstellt.",
+   "images": [],
+   "en": "Road South"
+  },
+  {
+   "id": "issos--tyros",
+   "from": "issos",
+   "to": "tyros",
+   "name": "Küste sichern",
+   "etymology": "",
+   "function": "Alexander will der persischen Flotte erst alle Häfen nehmen, bevor er ins Landesinnere zieht.",
+   "images": [],
+   "en": "Securing the Coast"
+  },
+  {
+   "id": "tyros--alexandria",
+   "from": "tyros",
+   "to": "alexandria",
+   "name": "Offener Weg nach Ägypten",
+   "etymology": "",
+   "function": "Nach dem Fall der Inselstadt ist der Weg zum Nil fast ohne Widerstand frei.",
+   "images": [],
+   "en": "Open Road to Egypt"
+  },
+  {
+   "id": "tyros--gaugamela",
+   "from": "tyros",
+   "to": "gaugamela",
+   "name": "Rücken frei",
+   "etymology": "",
+   "function": "Mit den Häfen in seiner Hand kann Alexander ohne Gefahr vom Meer her ins Herz des Reiches marschieren.",
+   "images": [],
+   "en": "Safe Rear"
+  },
+  {
+   "id": "gaugamela--persepolis",
+   "from": "gaugamela",
+   "to": "persepolis",
+   "name": "Die Königsstädte fallen",
+   "etymology": "",
+   "function": "Nach der Niederlage hat der Großkönig kein Heer mehr, das die Hauptstädte schützen könnte.",
+   "images": [],
+   "en": "The Royal Cities Fall"
+  },
+  {
+   "id": "persepolis--hydaspes",
+   "from": "persepolis",
+   "to": "hydaspes",
+   "name": "Weiter nach Osten",
+   "etymology": "",
+   "function": "Als neuer Herr des Perserreichs will Alexander auch dessen östlichste Länder und Indien unterwerfen.",
+   "images": [],
+   "en": "Further East"
+  },
+  {
+   "id": "hydaspes--hyphasis",
+   "from": "hydaspes",
+   "to": "hyphasis",
+   "name": "Kriegsmüdes Heer",
+   "etymology": "",
+   "function": "Der harte Kampf und die Nachricht von noch größeren Heeren im Osten nehmen den Soldaten den Mut.",
+   "images": [],
+   "en": "Weary Army"
+  },
+  {
+   "id": "hyphasis--alexander-tod",
+   "from": "hyphasis",
+   "to": "alexander-tod",
+   "name": "Rückmarsch",
+   "etymology": "",
+   "function": "Der Zug zurück durch Wüsten kostet viele Leben und endet in der Stadt, in der der König stirbt.",
+   "images": [],
+   "en": "March Back"
+  },
+  {
+   "id": "sagunt--alpen",
+   "from": "sagunt",
+   "to": "alpen",
+   "name": "Krieg nach Italien tragen",
+   "etymology": "",
+   "function": "Nach der Kriegserklärung greift Hannibal Rom lieber zu Hause an, als in Spanien zu warten.",
+   "images": [],
+   "en": "Taking the War to Italy"
+  },
+  {
+   "id": "alpen--trebia",
+   "from": "alpen",
+   "to": "trebia",
+   "name": "Erster Zusammenstoß",
+   "etymology": "",
+   "function": "Das Heer steht plötzlich in Norditalien, und die Römer stellen sich ihm rasch entgegen.",
+   "images": [],
+   "en": "First Clash"
+  },
+  {
+   "id": "trebia--trasimenischer-see",
+   "from": "trebia",
+   "to": "trasimenischer-see",
+   "name": "Vormarsch nach Süden",
+   "etymology": "",
+   "function": "Gestärkt durch gallische Verbündete zieht Hannibal nach Mittelitalien und lockt den nächsten Konsul hinter sich her.",
+   "images": [],
+   "en": "Advance South"
+  },
+  {
+   "id": "trasimenischer-see--cannae",
+   "from": "trasimenischer-see",
+   "to": "cannae",
+   "name": "Entscheidung suchen",
+   "etymology": "",
+   "function": "Nach einer Zeit des Ausweichens wollen die Römer Hannibal mit einem riesigen Heer endgültig schlagen.",
+   "images": [],
+   "en": "Seeking a Decision"
+  },
+  {
+   "id": "cannae--metaurus",
+   "from": "cannae",
+   "to": "metaurus",
+   "name": "Langer Krieg",
+   "etymology": "",
+   "function": "Rom stellt neue Heere auf und meidet Hannibal, der ohne Nachschub aus der Heimat Hilfe von seinem Bruder braucht.",
+   "images": [],
+   "en": "Long War"
+  },
+  {
+   "id": "metaurus--zama",
+   "from": "metaurus",
+   "to": "zama",
+   "name": "Rom geht zum Angriff über",
+   "etymology": "",
+   "function": "Ohne Verstärkung kann Hannibal Italien nicht gewinnen, und Rom trägt den Krieg nach Afrika.",
+   "images": [],
+   "en": "Rome Takes the Offensive"
+  },
+  {
+   "id": "clermont--judenverfolgung",
+   "from": "clermont",
+   "to": "judenverfolgung",
+   "name": "Aufgeheizte Stimmung",
+   "etymology": "",
+   "function": "Die Predigten gegen die Feinde des Glaubens wenden manche Scharen gegen die Juden in ihrer Nähe.",
+   "images": [],
+   "en": "Heated Mood"
+  },
+  {
+   "id": "clermont--nikaia",
+   "from": "clermont",
+   "to": "nikaia",
+   "name": "Aufbruch der Heere",
+   "etymology": "",
+   "function": "Fürsten und Ritter folgen dem Aufruf und sammeln sich in Konstantinopel.",
+   "images": [],
+   "en": "The Armies Set Out"
+  },
+  {
+   "id": "nikaia--doryläum",
+   "from": "nikaia",
+   "to": "doryläum",
+   "name": "Weitermarsch",
+   "etymology": "",
+   "function": "Nach dem Fall der Stadt ziehen die Heere in zwei Kolonnen ins Innere, wo der Sultan ihnen auflauert.",
+   "images": [],
+   "en": "Marching On"
+  },
+  {
+   "id": "doryläum--antiochia",
+   "from": "doryläum",
+   "to": "antiochia",
+   "name": "Durch Anatolien",
+   "etymology": "",
+   "function": "Der Sieg öffnet den langen Marsch bis vor die große Festungsstadt in Syrien.",
+   "images": [],
+   "en": "Across Anatolia"
+  },
+  {
+   "id": "antiochia--jerusalem",
+   "from": "antiochia",
+   "to": "jerusalem",
+   "name": "Weg zum Ziel",
+   "etymology": "",
+   "function": "Mit der Festung im Rücken kann das verbliebene Heer nach Süden zur heiligen Stadt ziehen.",
+   "images": [],
+   "en": "Road to the Goal"
+  },
+  {
+   "id": "memel--smolensk",
+   "from": "memel",
+   "to": "smolensk",
+   "name": "Verfolgung",
+   "etymology": "",
+   "function": "Napoleon sucht die schnelle Entscheidungsschlacht und folgt den zurückweichenden Russen immer tiefer ins Land.",
+   "images": [],
+   "en": "Pursuit"
+  },
+  {
+   "id": "smolensk--borodino",
+   "from": "smolensk",
+   "to": "borodino",
+   "name": "Letzte Stellung",
+   "etymology": "",
+   "function": "Kurz vor Moskau kann die russische Führung nicht länger ohne Kampf zurückweichen.",
+   "images": [],
+   "en": "Last Stand"
+  },
+  {
+   "id": "borodino--moskau-brand",
+   "from": "borodino",
+   "to": "moskau-brand",
+   "name": "Stadt preisgegeben",
+   "etymology": "",
+   "function": "Kutusow opfert lieber Moskau als seine Armee und zieht an der Stadt vorbei.",
+   "images": [],
+   "en": "City Given Up"
+  },
+  {
+   "id": "moskau-brand--malojaroslawez",
+   "from": "moskau-brand",
+   "to": "malojaroslawez",
+   "name": "Beginn des Rückzugs",
+   "etymology": "",
+   "function": "Ohne Vorräte, Quartiere und Friedensangebot verlässt Napoleon im Oktober die Stadt.",
+   "images": [],
+   "en": "The Retreat Begins"
+  },
+  {
+   "id": "malojaroslawez--beresina",
+   "from": "malojaroslawez",
+   "to": "beresina",
+   "name": "Hunger und Kälte",
+   "etymology": "",
+   "function": "Auf der leer geplünderten Straße zerfällt die Armee, während die Russen ihr den Weg abschneiden wollen.",
+   "images": [],
+   "en": "Hunger and Cold"
+  },
+  {
+   "id": "beresina--tauroggen",
+   "from": "beresina",
+   "to": "tauroggen",
+   "name": "Zerschlagene Armee",
+   "etymology": "",
+   "function": "Die Reste der Großen Armee sind so schwach, dass Preußens Truppen es wagen, die Seite zu verlassen.",
+   "images": [],
+   "en": "Shattered Army"
+  }
+ ]
+}

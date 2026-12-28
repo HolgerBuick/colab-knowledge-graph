@@ -7,7 +7,7 @@ APP=Path(__file__).resolve().parent.parent; errs=[]
 def check(name,cond,extra=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))
     if not cond: errs.append(name)
-J=lambda n:json.loads((APP/('datasets/%s.json'%n)).read_text(encoding='utf-8'))
+J=lambda n:json.loads((APP.parent/('buecher/%s.json'%n)).read_text(encoding='utf-8'))
 DS=[J(n) for n in ('skeletal-system','cell-biology','immune-system','endocrine-system','urinary-system')]
 SK,CB='Human Skeletal System','Cell Biology'
 with sync_playwright() as pw:
@@ -53,7 +53,7 @@ with sync_playwright() as pw:
     ev("showToday()"); pg.click('#planLn'); pg.click('#p_end'); pg.wait_for_timeout(500); check('plan ended',ev("srs.plan")is None and pg.locator('#planLn').count()==0 and ev("newAmt()")==20)
     check('damaged plans are ignored',ev("[{date:'x'},{date:'2026-01-01',until:'2026-01-01'},5].every(p=>!sanitizeSrs({plan:p}).plan)")); check('a plan for datasets that are gone does nothing',ev("(srs.plan={date:'2026-05-01',until:'2026-05-01',core:false,titles:['Gone']},planC=undefined,newAmt()===20&&planLine()==='')"))
     # German
-    g=cx.new_page(); g.on('pageerror',lambda e:je.append(str(e))); g.goto((APP/'de.html').as_uri()); g.wait_for_selector('html[data-ready]'); g.evaluate("d=>{addDataset(d);load(clone(lib[d.meta.title].data),true)}",json.loads((APP/'datasets/de/skeletal-system.json').read_text(encoding='utf-8'))); g.evaluate("openPlan()"); g.fill('#p_date','2030-01-01')
+    g=cx.new_page(); g.on('pageerror',lambda e:je.append(str(e))); g.goto((APP/'de.html').as_uri()); g.wait_for_selector('html[data-ready]'); g.evaluate("d=>{addDataset(d);load(clone(lib[d.meta.title].data),true)}",json.loads((APP.parent/'buecher/de/skeletal-system.json').read_text(encoding='utf-8'))); g.evaluate("openPlan()"); g.fill('#p_date','2030-01-01')
     x=g.inner_text('#dPlan'); check('German dialog','Neue Karten am Tag' in x and 'Datensätze: Skelet' in x and not any(w in x for w in ('Date\n',' the ','cards')),x)
     g.click('#p_ok'); g.wait_for_timeout(300); g.evaluate("showToday()"); check('German line',g.inner_text('#planLn').startswith('📅 Noch ') and 'noch neu' in g.inner_text('#planLn'),g.inner_text('#planLn'))
     g.screenshot(path='/tmp/plan_de.png'); g.evaluate("openPlan()"); g.screenshot(path='/tmp/plan_de2.png')

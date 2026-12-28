@@ -1,0 +1,5042 @@
+{
+ "meta": {
+  "title": "Biochemistry",
+  "language": "English",
+  "description": "Chemistry of life: water and bonds, amino acids and proteins, enzymes, sugars, lipids, vitamins, DNA and protein synthesis, energy, fat and nitrogen metabolism and their regulation, with etymology and function."
+ },
+ "nodes": [
+  {
+   "id": "biochemistry",
+   "name": "Biochemistry",
+   "parent": null,
+   "etymology": "Greek bios 'life' + chemeia 'alchemy'",
+   "function": "The study of the molecules of life and of the reactions that build, convert and break them down.",
+   "images": []
+  },
+  {
+   "id": "bc_basics",
+   "name": "Chemical foundations",
+   "parent": "biochemistry",
+   "etymology": "Old French fondation 'a founding'",
+   "function": "Water, bonds, acids, functional groups and energy laws on which all reactions of the body rest.",
+   "images": []
+  },
+  {
+   "id": "water",
+   "name": "Water",
+   "parent": "bc_basics",
+   "etymology": "Old English waeter 'water'",
+   "function": "Polar solvent that makes up most of the body and takes part in hydrolysis and condensation reactions.",
+   "images": [],
+   "synonyms": [
+    "H2O"
+   ]
+  },
+  {
+   "id": "chem_bonds",
+   "name": "Chemical bonds",
+   "parent": "bc_basics",
+   "etymology": "Old Norse band 'fastening'",
+   "function": "Forces that hold atoms and molecules together, from strong covalent bonds to weak interactions.",
+   "images": []
+  },
+  {
+   "id": "covalent_bond",
+   "name": "Covalent bond",
+   "parent": "chem_bonds",
+   "etymology": "Latin co- 'together' + valere 'to be strong'",
+   "function": "Strong bond in which two atoms share electron pairs; it forms the backbone of all biomolecules.",
+   "images": []
+  },
+  {
+   "id": "hydrogen_bond",
+   "name": "Hydrogen bond",
+   "parent": "chem_bonds",
+   "etymology": "Greek hydor 'water' + genes 'born'",
+   "function": "Weak attraction between a bound hydrogen and an oxygen or nitrogen; it shapes proteins and pairs DNA bases.",
+   "images": []
+  },
+  {
+   "id": "ionic_bond",
+   "name": "Ionic bond",
+   "parent": "chem_bonds",
+   "etymology": "Greek ion 'going'",
+   "function": "Attraction between oppositely charged groups, for example between side chains inside a protein.",
+   "images": [],
+   "synonyms": [
+    "salt bridge"
+   ]
+  },
+  {
+   "id": "hydrophobic_interaction",
+   "name": "Hydrophobic effect",
+   "parent": "chem_bonds",
+   "etymology": "Greek hydor 'water' + phobos 'fear'",
+   "function": "Tendency of nonpolar groups to cluster away from water; the main driving force of protein folding and membrane formation.",
+   "images": []
+  },
+  {
+   "id": "van_der_waals",
+   "name": "Van der Waals forces",
+   "parent": "chem_bonds",
+   "etymology": "after the Dutch physicist Johannes van der Waals",
+   "function": "Very weak attraction between all closely neighbouring atoms that adds up when two surfaces fit well.",
+   "images": []
+  },
+  {
+   "id": "acids_bases",
+   "name": "Acids, bases and buffers",
+   "parent": "bc_basics",
+   "etymology": "Latin acidus 'sour'",
+   "function": "Behaviour of substances that give off or take up protons, which decides the charge of biomolecules.",
+   "images": []
+  },
+  {
+   "id": "ph_value",
+   "name": "pH value",
+   "parent": "acids_bases",
+   "etymology": "Latin potentia hydrogenii 'power of hydrogen'",
+   "function": "Negative logarithm of the proton concentration; arterial blood is kept between 7.35 and 7.45.",
+   "images": []
+  },
+  {
+   "id": "pka_value",
+   "name": "pKa value",
+   "parent": "acids_bases",
+   "etymology": "Latin potentia 'power' + acidus 'sour'",
+   "function": "The pH at which half of an acid has given off its proton; it measures the strength of the acid.",
+   "images": []
+  },
+  {
+   "id": "buffer_system",
+   "name": "Buffer",
+   "parent": "acids_bases",
+   "etymology": "English buff 'to soften a blow'",
+   "function": "Mixture of a weak acid and its base that limits changes of pH when acid or base is added.",
+   "images": []
+  },
+  {
+   "id": "henderson_hasselbalch",
+   "name": "Henderson-Hasselbalch equation",
+   "parent": "acids_bases",
+   "etymology": "after the chemists Lawrence Henderson and Karl Hasselbalch",
+   "function": "Links pH to the pKa and to the ratio of base to acid; used to judge buffers and blood gases.",
+   "images": []
+  },
+  {
+   "id": "bicarbonate_buffer",
+   "name": "Bicarbonate buffer",
+   "parent": "acids_bases",
+   "etymology": "Latin bi- 'twice' + carbo 'coal'",
+   "function": "Most important buffer of the blood; the lungs regulate its carbon dioxide and the kidneys its bicarbonate.",
+   "images": [],
+   "synonyms": [
+    "Bicarbonate buffer system"
+   ]
+  },
+  {
+   "id": "functional_groups",
+   "name": "Functional groups",
+   "parent": "bc_basics",
+   "etymology": "Latin functio 'performance'",
+   "function": "Small groups of atoms that give a molecule its typical chemical behaviour.",
+   "images": []
+  },
+  {
+   "id": "hydroxyl_group",
+   "name": "Hydroxyl group",
+   "parent": "functional_groups",
+   "etymology": "Greek hydor 'water' + oxys 'sharp'",
+   "function": "An OH group that makes molecules polar and is the usual target of phosphorylation.",
+   "images": []
+  },
+  {
+   "id": "carbonyl_group",
+   "name": "Carbonyl group",
+   "parent": "functional_groups",
+   "etymology": "Latin carbo 'coal'",
+   "function": "Carbon double-bonded to oxygen, found in aldehydes and ketones and therefore in every open-chain sugar.",
+   "images": []
+  },
+  {
+   "id": "carboxyl_group",
+   "name": "Carboxyl group",
+   "parent": "functional_groups",
+   "etymology": "Latin carbo 'coal' + Greek oxys 'sharp'",
+   "function": "Acidic COOH group that gives off a proton; it defines organic acids, amino acids and fatty acids.",
+   "images": []
+  },
+  {
+   "id": "amino_group",
+   "name": "Amino group",
+   "parent": "functional_groups",
+   "etymology": "Greek ammoniakos 'of Ammon'",
+   "function": "Basic nitrogen group that binds a proton and is moved between molecules in nitrogen metabolism.",
+   "images": []
+  },
+  {
+   "id": "phosphate_group",
+   "name": "Phosphate group",
+   "parent": "functional_groups",
+   "etymology": "Greek phosphoros 'light bearer'",
+   "function": "Negatively charged group that stores energy in ATP and switches proteins when attached or removed.",
+   "images": []
+  },
+  {
+   "id": "thiol_group",
+   "name": "Thiol group",
+   "parent": "functional_groups",
+   "etymology": "Greek theion 'sulfur'",
+   "function": "Sulfur-hydrogen group that forms disulfide bonds and carries acyl residues, for example on coenzyme A.",
+   "images": [],
+   "synonyms": [
+    "sulfhydryl group"
+   ]
+  },
+  {
+   "id": "bioenergetics",
+   "name": "Bioenergetics",
+   "parent": "bc_basics",
+   "etymology": "Greek bios 'life' + energeia 'activity'",
+   "function": "How cells capture, store and spend energy in coupled chemical reactions.",
+   "images": []
+  },
+  {
+   "id": "gibbs_energy",
+   "name": "Gibbs free energy",
+   "parent": "bioenergetics",
+   "etymology": "after the American physicist Josiah Willard Gibbs",
+   "function": "A reaction runs on its own only when this quantity falls, that is when its change is negative.",
+   "images": [],
+   "synonyms": [
+    "delta G"
+   ]
+  },
+  {
+   "id": "coupled_reaction",
+   "name": "Coupled reactions",
+   "parent": "bioenergetics",
+   "etymology": "Latin copula 'a bond'",
+   "function": "An energy-releasing reaction drives an energy-consuming one through a shared intermediate, often using ATP.",
+   "images": []
+  },
+  {
+   "id": "redox_reaction",
+   "name": "Redox reaction",
+   "parent": "bioenergetics",
+   "etymology": "Latin reductio 'leading back' + Greek oxys 'sharp'",
+   "function": "Transfer of electrons from one substance, which is oxidised, to another, which is reduced.",
+   "images": []
+  },
+  {
+   "id": "phosphorylation",
+   "name": "Phosphorylation",
+   "parent": "bioenergetics",
+   "etymology": "Greek phosphoros 'light bearer'",
+   "function": "Attachment of a phosphate group, which activates sugars for breakdown and switches enzymes on or off.",
+   "images": []
+  },
+  {
+   "id": "bc_proteins",
+   "name": "Amino acids and proteins",
+   "parent": "biochemistry",
+   "etymology": "Greek proteios 'of first importance'",
+   "function": "The 20 building blocks of proteins, how chains fold and what important proteins do.",
+   "images": []
+  },
+  {
+   "id": "amino_acid",
+   "name": "Amino acid",
+   "parent": "bc_proteins",
+   "etymology": "Greek ammoniakos 'of Ammon' + Latin acidus 'sour'",
+   "function": "Building block with an amino group, a carboxyl group and a side chain at one central carbon.",
+   "images": []
+  },
+  {
+   "id": "aa_nonpolar",
+   "name": "Nonpolar amino acids",
+   "parent": "amino_acid",
+   "etymology": "Latin non 'not' + polus 'pole'",
+   "function": "Amino acids with water-avoiding side chains that usually lie inside folded proteins.",
+   "images": []
+  },
+  {
+   "id": "glycine",
+   "name": "Glycine",
+   "parent": "aa_nonpolar",
+   "etymology": "Greek glykys 'sweet'",
+   "function": "Smallest amino acid with only a hydrogen as side chain; very frequent in collagen.",
+   "images": [],
+   "synonyms": [
+    "Gly"
+   ]
+  },
+  {
+   "id": "alanine",
+   "name": "Alanine",
+   "parent": "aa_nonpolar",
+   "etymology": "German Aldehyd",
+   "function": "Small amino acid that carries nitrogen from muscle to liver after taking over the group from glutamate.",
+   "images": [],
+   "synonyms": [
+    "Ala"
+   ]
+  },
+  {
+   "id": "valine",
+   "name": "Valine",
+   "parent": "aa_nonpolar",
+   "etymology": "after valeric acid from the valerian plant",
+   "function": "Essential branched-chain amino acid that is broken down mainly in muscle.",
+   "images": [],
+   "synonyms": [
+    "Val"
+   ]
+  },
+  {
+   "id": "leucine",
+   "name": "Leucine",
+   "parent": "aa_nonpolar",
+   "etymology": "Greek leukos 'white'",
+   "function": "Essential branched-chain amino acid that strongly signals muscle cells to build protein.",
+   "images": [],
+   "synonyms": [
+    "Leu"
+   ]
+  },
+  {
+   "id": "isoleucine",
+   "name": "Isoleucine",
+   "parent": "aa_nonpolar",
+   "etymology": "Greek isos 'equal' + leukos 'white'",
+   "function": "Essential branched-chain amino acid that yields both acetyl-CoA and succinyl-CoA.",
+   "images": [],
+   "synonyms": [
+    "Ile"
+   ]
+  },
+  {
+   "id": "proline",
+   "name": "Proline",
+   "parent": "aa_nonpolar",
+   "etymology": "shortened from pyrrolidine",
+   "function": "Its side chain closes a ring with the backbone, which causes kinks in protein chains.",
+   "images": [],
+   "synonyms": [
+    "Pro"
+   ]
+  },
+  {
+   "id": "methionine",
+   "name": "Methionine",
+   "parent": "aa_nonpolar",
+   "etymology": "Greek methy 'wine' + theion 'sulfur'",
+   "function": "Essential sulfur amino acid that starts every newly made protein and donates methyl groups.",
+   "images": [],
+   "synonyms": [
+    "Met"
+   ]
+  },
+  {
+   "id": "phenylalanine",
+   "name": "Phenylalanine",
+   "parent": "aa_nonpolar",
+   "etymology": "Greek phainein 'to shine' + German Alanin",
+   "function": "Essential aromatic amino acid that the liver converts into tyrosine.",
+   "images": [],
+   "synonyms": [
+    "Phe"
+   ]
+  },
+  {
+   "id": "tryptophan",
+   "name": "Tryptophan",
+   "parent": "aa_nonpolar",
+   "etymology": "Greek tryptos 'rubbed down' + phainein 'to shine'",
+   "function": "Essential aromatic amino acid and starting material for serotonin, melatonin and niacin.",
+   "images": [],
+   "synonyms": [
+    "Trp"
+   ]
+  },
+  {
+   "id": "aa_polar",
+   "name": "Polar uncharged amino acids",
+   "parent": "amino_acid",
+   "etymology": "Latin polus 'pole'",
+   "function": "Amino acids with water-friendly side chains that carry no net charge.",
+   "images": []
+  },
+  {
+   "id": "serine",
+   "name": "Serine",
+   "parent": "aa_polar",
+   "etymology": "Latin sericum 'silk'",
+   "function": "Its hydroxyl group is a common site of phosphorylation and sits in the active centre of many proteases.",
+   "images": []
+  },
+  {
+   "id": "threonine",
+   "name": "Threonine",
+   "parent": "aa_polar",
+   "etymology": "after the sugar threose",
+   "function": "Essential amino acid with a hydroxyl group that can be phosphorylated or carry sugar chains.",
+   "images": [],
+   "synonyms": [
+    "Thr"
+   ]
+  },
+  {
+   "id": "cysteine",
+   "name": "Cysteine",
+   "parent": "aa_polar",
+   "etymology": "Greek kystis 'bladder'",
+   "function": "Its thiol group forms disulfide bridges that stabilise secreted proteins.",
+   "images": [],
+   "synonyms": [
+    "Cys"
+   ]
+  },
+  {
+   "id": "tyrosine",
+   "name": "Tyrosine",
+   "parent": "aa_polar",
+   "etymology": "Greek tyros 'cheese'",
+   "function": "Aromatic amino acid from which dopamine, adrenaline, thyroid hormones and melanin are made.",
+   "images": [],
+   "synonyms": [
+    "Tyr"
+   ]
+  },
+  {
+   "id": "asparagine",
+   "name": "Asparagine",
+   "parent": "aa_polar",
+   "etymology": "Greek asparagos 'asparagus'",
+   "function": "Amide of aspartate that serves as the attachment point for N-linked sugar chains.",
+   "images": [],
+   "synonyms": [
+    "Asn"
+   ]
+  },
+  {
+   "id": "glutamine",
+   "name": "Glutamine",
+   "parent": "aa_polar",
+   "etymology": "Latin gluten 'glue'",
+   "function": "Most abundant free amino acid in blood; it transports nitrogen safely and feeds fast-dividing cells.",
+   "images": [],
+   "synonyms": [
+    "Gln"
+   ]
+  },
+  {
+   "id": "aa_charged",
+   "name": "Charged amino acids",
+   "parent": "amino_acid",
+   "etymology": "Old French chargier 'to load'",
+   "function": "Amino acids whose side chains are positively or negatively charged at body pH.",
+   "images": []
+  },
+  {
+   "id": "aspartate",
+   "name": "Aspartate",
+   "parent": "aa_charged",
+   "etymology": "Greek asparagos 'asparagus'",
+   "function": "Acidic amino acid that supplies the second nitrogen of urea and atoms for purines and pyrimidines.",
+   "images": [],
+   "synonyms": [
+    "Asp",
+    "aspartic acid"
+   ]
+  },
+  {
+   "id": "glutamate",
+   "name": "Glutamate",
+   "parent": "aa_charged",
+   "etymology": "Latin gluten 'glue'",
+   "function": "Collects amino groups from other amino acids and is the most important excitatory neurotransmitter.",
+   "images": [],
+   "synonyms": [
+    "Glu",
+    "glutamic acid"
+   ]
+  },
+  {
+   "id": "lysine",
+   "name": "Lysine",
+   "parent": "aa_charged",
+   "etymology": "Greek lysis 'loosening'",
+   "function": "Essential basic amino acid that forms cross-links in collagen and binds acetyl groups on histones.",
+   "images": [],
+   "synonyms": [
+    "Lys"
+   ]
+  },
+  {
+   "id": "arginine",
+   "name": "Arginine",
+   "parent": "aa_charged",
+   "etymology": "Greek argyros 'silver'",
+   "function": "Basic amino acid of the urea cycle and the source of nitric oxide.",
+   "images": [],
+   "synonyms": [
+    "Arg"
+   ]
+  },
+  {
+   "id": "histidine",
+   "name": "Histidine",
+   "parent": "aa_charged",
+   "etymology": "Greek histos 'web'",
+   "function": "Its side chain takes up and gives off protons near body pH, so it works in buffers and active centres.",
+   "images": [],
+   "synonyms": [
+    "His"
+   ]
+  },
+  {
+   "id": "essential_aa",
+   "name": "Essential amino acids",
+   "parent": "amino_acid",
+   "etymology": "Latin essentia 'being'",
+   "function": "Amino acids the body cannot make itself and therefore has to take in with food.",
+   "images": []
+  },
+  {
+   "id": "protein_structure",
+   "name": "Protein structure and folding",
+   "parent": "bc_proteins",
+   "etymology": "Latin structura 'a building'",
+   "function": "How an amino acid chain takes on the shape that lets it do its job.",
+   "images": []
+  },
+  {
+   "id": "peptide_bond",
+   "name": "Peptide bond",
+   "parent": "protein_structure",
+   "etymology": "Greek peptos 'digested'",
+   "function": "Amide bond between the carboxyl group of one amino acid and the amino group of the next.",
+   "images": []
+  },
+  {
+   "id": "primary_structure",
+   "name": "Primary structure",
+   "parent": "protein_structure",
+   "etymology": "Latin primus 'first'",
+   "function": "Order of the amino acids in the chain, fixed by the gene; it determines all higher levels.",
+   "images": []
+  },
+  {
+   "id": "secondary_structure",
+   "name": "Secondary structure",
+   "parent": "protein_structure",
+   "etymology": "Latin secundus 'second'",
+   "function": "Regular local folding of the backbone held together by hydrogen bonds.",
+   "images": []
+  },
+  {
+   "id": "alpha_helix",
+   "name": "Alpha helix",
+   "parent": "secondary_structure",
+   "etymology": "Greek helix 'spiral'",
+   "function": "Right-handed spiral with about 3.6 amino acids per turn, typical of segments that cross membranes.",
+   "images": []
+  },
+  {
+   "id": "beta_sheet",
+   "name": "Beta sheet",
+   "parent": "secondary_structure",
+   "etymology": "Greek beta 'second letter'",
+   "function": "Flat arrangement of neighbouring stretches of chain that are linked sideways by hydrogen bonds.",
+   "images": []
+  },
+  {
+   "id": "tertiary_structure",
+   "name": "Tertiary structure",
+   "parent": "protein_structure",
+   "etymology": "Latin tertius 'third'",
+   "function": "Three-dimensional shape of a whole chain, formed by interactions between its side chains.",
+   "images": []
+  },
+  {
+   "id": "quaternary_structure",
+   "name": "Quaternary structure",
+   "parent": "protein_structure",
+   "etymology": "Latin quaternarius 'of four'",
+   "function": "Assembly of several folded chains into one working protein, as in haemoglobin.",
+   "images": []
+  },
+  {
+   "id": "disulfide_bond",
+   "name": "Disulfide bond",
+   "parent": "protein_structure",
+   "etymology": "Latin di- 'two' + sulfur 'brimstone'",
+   "function": "Covalent link between two cysteines that stabilises proteins outside the cell.",
+   "images": []
+  },
+  {
+   "id": "chaperone",
+   "name": "Chaperone",
+   "parent": "protein_structure",
+   "etymology": "Old French chaperon 'hood'",
+   "function": "Helper protein that prevents clumping and gives other proteins the chance to fold correctly.",
+   "images": [],
+   "synonyms": [
+    "Molecular chaperone"
+   ]
+  },
+  {
+   "id": "denaturation",
+   "name": "Denaturation",
+   "parent": "protein_structure",
+   "etymology": "Latin de 'away' + natura 'nature'",
+   "function": "Loss of the folded shape through heat, acid or chemicals while the chain itself stays intact.",
+   "images": []
+  },
+  {
+   "id": "protein_misfolding",
+   "name": "Protein misfolding",
+   "parent": "protein_structure",
+   "etymology": "Old English mis 'wrongly'",
+   "function": "Wrongly folded proteins clump into deposits, as in Alzheimer, Parkinson and prion diseases.",
+   "images": []
+  },
+  {
+   "id": "posttranslational_modification",
+   "name": "Post-translational modification",
+   "parent": "protein_structure",
+   "etymology": "Latin post 'after' + translatio 'carrying across'",
+   "function": "Chemical change to a finished chain, such as adding sugars, phosphate or lipids or cutting off pieces.",
+   "images": []
+  },
+  {
+   "id": "key_proteins",
+   "name": "Important proteins",
+   "parent": "bc_proteins",
+   "etymology": "Greek proteios 'of first importance'",
+   "function": "Examples that show how shape determines function: transport, structure, defence and movement.",
+   "images": []
+  },
+  {
+   "id": "hemoglobin",
+   "name": "Haemoglobin",
+   "parent": "key_proteins",
+   "etymology": "Greek haima 'blood' + Latin globus 'ball'",
+   "function": "Protein of four chains in red cells that carries oxygen and binds it cooperatively.",
+   "images": [],
+   "synonyms": [
+    "Hb"
+   ]
+  },
+  {
+   "id": "oxygen_binding_curve",
+   "name": "Oxygen binding curve",
+   "parent": "key_proteins",
+   "etymology": "Greek oxys 'sharp' + genes 'born'",
+   "function": "S-shaped curve of haemoglobin saturation; acid, heat and carbon dioxide shift it to the right.",
+   "images": []
+  },
+  {
+   "id": "bpg",
+   "name": "2,3-Bisphosphoglycerate",
+   "parent": "key_proteins",
+   "etymology": "Latin bis 'twice'",
+   "function": "Made in red cells; it binds to haemoglobin and helps to release oxygen in the tissues.",
+   "images": [],
+   "synonyms": [
+    "2,3-BPG"
+   ]
+  },
+  {
+   "id": "myoglobin",
+   "name": "Myoglobin",
+   "parent": "key_proteins",
+   "etymology": "Greek mys 'muscle' + Latin globus 'ball'",
+   "function": "Single-chain oxygen store of muscle that holds on to oxygen more tightly than haemoglobin.",
+   "images": []
+  },
+  {
+   "id": "collagen",
+   "name": "Collagen",
+   "parent": "key_proteins",
+   "etymology": "Greek kolla 'glue' + genes 'born'",
+   "function": "Triple helix that gives connective tissue tensile strength; it is the most abundant protein of the body.",
+   "images": []
+  },
+  {
+   "id": "elastin",
+   "name": "Elastin",
+   "parent": "key_proteins",
+   "etymology": "Greek elastos 'ductile'",
+   "function": "Cross-linked protein that lets lungs, vessels and skin stretch and recoil.",
+   "images": []
+  },
+  {
+   "id": "keratin",
+   "name": "Keratin",
+   "parent": "key_proteins",
+   "etymology": "Greek keras 'horn'",
+   "function": "Tough fibrous protein of skin, hair and nails that is rich in disulfide bridges.",
+   "images": []
+  },
+  {
+   "id": "albumin",
+   "name": "Albumin",
+   "parent": "key_proteins",
+   "etymology": "Latin albumen 'egg white'",
+   "function": "Main plasma protein, made in the liver; it holds water in the vessels and carries many substances.",
+   "images": []
+  },
+  {
+   "id": "antibody",
+   "name": "Antibody",
+   "parent": "key_proteins",
+   "etymology": "Greek anti 'against'",
+   "function": "Y-shaped protein of plasma cells that binds one specific antigen very precisely.",
+   "images": [],
+   "synonyms": [
+    "immunoglobulin"
+   ]
+  },
+  {
+   "id": "actin",
+   "name": "Actin",
+   "parent": "key_proteins",
+   "etymology": "Latin actus 'a doing'",
+   "function": "Protein that polymerises into thin filaments for cell shape and muscle contraction.",
+   "images": []
+  },
+  {
+   "id": "myosin",
+   "name": "Myosin",
+   "parent": "key_proteins",
+   "etymology": "Greek mys 'muscle'",
+   "function": "Motor protein that splits ATP and pulls along actin filaments.",
+   "images": []
+  },
+  {
+   "id": "ferritin",
+   "name": "Ferritin",
+   "parent": "key_proteins",
+   "etymology": "Latin ferrum 'iron'",
+   "function": "Hollow protein that stores iron inside cells; its blood level reflects the iron stores.",
+   "images": []
+  },
+  {
+   "id": "transferrin",
+   "name": "Transferrin",
+   "parent": "key_proteins",
+   "etymology": "Latin trans 'across' + ferrum 'iron'",
+   "function": "Plasma protein that carries iron to the cells that need it.",
+   "images": []
+  },
+  {
+   "id": "bc_enzymes",
+   "name": "Enzymes",
+   "parent": "biochemistry",
+   "etymology": "Greek en 'in' + zyme 'leaven'",
+   "function": "Biological catalysts: how they work, how fast they are and how they are controlled.",
+   "images": [],
+   "synonyms": [
+    "Enzyme"
+   ]
+  },
+  {
+   "id": "enzyme_basics",
+   "name": "How enzymes work",
+   "parent": "bc_enzymes",
+   "etymology": "Greek katalysis 'dissolution'",
+   "function": "Enzymes speed up reactions by lowering the energy barrier and come out unchanged.",
+   "images": []
+  },
+  {
+   "id": "active_site",
+   "name": "Active site",
+   "parent": "enzyme_basics",
+   "etymology": "Latin activus 'acting'",
+   "function": "Pocket of an enzyme where the substrate binds and the reaction takes place.",
+   "images": []
+  },
+  {
+   "id": "substrate",
+   "name": "Substrate",
+   "parent": "enzyme_basics",
+   "etymology": "Latin substratus 'spread underneath'",
+   "function": "The substance an enzyme binds and converts into the product.",
+   "images": []
+  },
+  {
+   "id": "activation_energy",
+   "name": "Activation energy",
+   "parent": "enzyme_basics",
+   "etymology": "Latin activus 'acting'",
+   "function": "Energy barrier a reaction must overcome; enzymes lower it without changing the equilibrium.",
+   "images": []
+  },
+  {
+   "id": "induced_fit",
+   "name": "Induced fit",
+   "parent": "enzyme_basics",
+   "etymology": "Latin inducere 'to lead in'",
+   "function": "The enzyme changes its shape when the substrate binds and thereby grips it more exactly.",
+   "images": [],
+   "synonyms": [
+    "induced-fit model"
+   ]
+  },
+  {
+   "id": "cofactor",
+   "name": "Cofactor",
+   "parent": "enzyme_basics",
+   "etymology": "Latin co- 'together' + factor 'maker'",
+   "function": "Non-protein helper, a metal ion or organic molecule, without which the enzyme is inactive.",
+   "images": []
+  },
+  {
+   "id": "coenzyme",
+   "name": "Coenzyme",
+   "parent": "enzyme_basics",
+   "etymology": "Latin co- 'together' + Greek zyme 'leaven'",
+   "function": "Organic helper molecule, often derived from a vitamin, that carries electrons or groups.",
+   "images": []
+  },
+  {
+   "id": "isoenzyme",
+   "name": "Isoenzyme",
+   "parent": "enzyme_basics",
+   "etymology": "Greek isos 'equal'",
+   "function": "Different protein forms catalysing the same reaction; their pattern in blood points to the damaged organ.",
+   "images": [],
+   "synonyms": [
+    "isozyme"
+   ]
+  },
+  {
+   "id": "proenzyme",
+   "name": "Proenzyme",
+   "parent": "enzyme_basics",
+   "etymology": "Greek pro 'before'",
+   "function": "Inactive precursor that is switched on by cutting off a piece, as with digestive and clotting enzymes.",
+   "images": [],
+   "synonyms": [
+    "zymogen"
+   ]
+  },
+  {
+   "id": "enzyme_classes",
+   "name": "Enzyme classes",
+   "parent": "bc_enzymes",
+   "etymology": "Latin classis 'division'",
+   "function": "International grouping of enzymes by the kind of reaction they catalyse.",
+   "images": []
+  },
+  {
+   "id": "oxidoreductase",
+   "name": "Oxidoreductase",
+   "parent": "enzyme_classes",
+   "etymology": "Greek oxys 'sharp' + Latin reducere 'to lead back'",
+   "function": "Transfers electrons or hydrogen; dehydrogenases and oxidases belong to it.",
+   "images": []
+  },
+  {
+   "id": "transferase",
+   "name": "Transferase",
+   "parent": "enzyme_classes",
+   "etymology": "Latin transferre 'to carry across'",
+   "function": "Moves a group such as phosphate or an amino group from one molecule to another.",
+   "images": []
+  },
+  {
+   "id": "hydrolase",
+   "name": "Hydrolase",
+   "parent": "enzyme_classes",
+   "etymology": "Greek hydor 'water' + lysis 'loosening'",
+   "function": "Splits bonds by adding water, as digestive enzymes do.",
+   "images": []
+  },
+  {
+   "id": "lyase",
+   "name": "Lyase",
+   "parent": "enzyme_classes",
+   "etymology": "Greek lysis 'loosening'",
+   "function": "Splits or forms bonds without water or oxidation, often leaving a double bond.",
+   "images": []
+  },
+  {
+   "id": "isomerase",
+   "name": "Isomerase",
+   "parent": "enzyme_classes",
+   "etymology": "Greek isos 'equal' + meros 'part'",
+   "function": "Rearranges atoms within one molecule into another isomer.",
+   "images": []
+  },
+  {
+   "id": "ligase",
+   "name": "Ligase",
+   "parent": "enzyme_classes",
+   "etymology": "Latin ligare 'to bind'",
+   "function": "Joins two molecules while consuming ATP.",
+   "images": []
+  },
+  {
+   "id": "translocase",
+   "name": "Translocase",
+   "parent": "enzyme_classes",
+   "etymology": "Latin trans 'across' + locus 'place'",
+   "function": "Moves ions or molecules across a membrane while catalysing a reaction.",
+   "images": []
+  },
+  {
+   "id": "kinase",
+   "name": "Kinase",
+   "parent": "enzyme_classes",
+   "etymology": "Greek kinein 'to move'",
+   "function": "Transferase that attaches a phosphate group from ATP to its target.",
+   "images": []
+  },
+  {
+   "id": "phosphatase",
+   "name": "Phosphatase",
+   "parent": "enzyme_classes",
+   "etymology": "Greek phosphoros 'light bearer'",
+   "function": "Hydrolase that removes phosphate groups and so reverses the work of kinases.",
+   "images": []
+  },
+  {
+   "id": "enzyme_kinetics",
+   "name": "Enzyme kinetics",
+   "parent": "bc_enzymes",
+   "etymology": "Greek kinesis 'movement'",
+   "function": "Description of how reaction speed depends on substrate concentration and conditions.",
+   "images": []
+  },
+  {
+   "id": "michaelis_menten",
+   "name": "Michaelis-Menten model",
+   "parent": "enzyme_kinetics",
+   "etymology": "after the researchers Leonor Michaelis and Maud Menten",
+   "function": "Speed rises with substrate and levels off when all active sites are occupied.",
+   "images": []
+  },
+  {
+   "id": "km_value",
+   "name": "Michaelis constant",
+   "parent": "enzyme_kinetics",
+   "etymology": "after the biochemist Leonor Michaelis",
+   "function": "Substrate concentration at half maximum speed; a small value means high affinity.",
+   "images": [],
+   "synonyms": [
+    "Km"
+   ]
+  },
+  {
+   "id": "vmax",
+   "name": "Maximum velocity",
+   "parent": "enzyme_kinetics",
+   "etymology": "Latin velocitas 'speed'",
+   "function": "Highest speed reached when the enzyme is saturated; it grows with the amount of enzyme.",
+   "images": [],
+   "synonyms": [
+    "Vmax"
+   ]
+  },
+  {
+   "id": "turnover_number",
+   "name": "Turnover number",
+   "parent": "enzyme_kinetics",
+   "etymology": "Old English turnian 'to rotate'",
+   "function": "Number of substrate molecules one active site converts per second.",
+   "images": [],
+   "synonyms": [
+    "kcat"
+   ]
+  },
+  {
+   "id": "lineweaver_burk",
+   "name": "Lineweaver-Burk plot",
+   "parent": "enzyme_kinetics",
+   "etymology": "after the chemists Hans Lineweaver and Dean Burk",
+   "function": "Double reciprocal graph that gives a straight line and shows the type of inhibition.",
+   "images": []
+  },
+  {
+   "id": "enzyme_regulation",
+   "name": "Inhibition and regulation",
+   "parent": "bc_enzymes",
+   "etymology": "Latin inhibere 'to hold back'",
+   "function": "Ways a cell adjusts enzyme activity within seconds or over hours.",
+   "images": []
+  },
+  {
+   "id": "competitive_inhibition",
+   "name": "Competitive inhibition",
+   "parent": "enzyme_regulation",
+   "etymology": "Latin competere 'to strive together'",
+   "function": "Inhibitor competes for the active site; more substrate overcomes it, Km rises and Vmax stays.",
+   "images": []
+  },
+  {
+   "id": "noncompetitive_inhibition",
+   "name": "Noncompetitive inhibition",
+   "parent": "enzyme_regulation",
+   "etymology": "Latin non 'not' + competere 'to strive together'",
+   "function": "Inhibitor binds elsewhere; Vmax falls and extra substrate does not help.",
+   "images": []
+  },
+  {
+   "id": "irreversible_inhibition",
+   "name": "Irreversible inhibition",
+   "parent": "enzyme_regulation",
+   "etymology": "Latin ir 'not' + revertere 'to turn back'",
+   "function": "Inhibitor binds permanently, as aspirin does to cyclooxygenase.",
+   "images": []
+  },
+  {
+   "id": "allosteric_regulation",
+   "name": "Allosteric regulation",
+   "parent": "enzyme_regulation",
+   "etymology": "Greek allos 'other' + stereos 'solid'",
+   "function": "A molecule binds away from the active site and changes the activity by altering the shape.",
+   "images": []
+  },
+  {
+   "id": "cooperativity",
+   "name": "Cooperativity",
+   "parent": "enzyme_regulation",
+   "etymology": "Latin cooperari 'to work together'",
+   "function": "Binding at one subunit eases binding at the others, which gives an S-shaped curve.",
+   "images": []
+  },
+  {
+   "id": "feedback_inhibition",
+   "name": "Feedback inhibition",
+   "parent": "enzyme_regulation",
+   "etymology": "Old English fedan 'to feed'",
+   "function": "The end product of a pathway slows an early enzyme and so limits its own production.",
+   "images": [],
+   "synonyms": [
+    "negative feedback"
+   ]
+  },
+  {
+   "id": "covalent_modification",
+   "name": "Covalent modification",
+   "parent": "enzyme_regulation",
+   "etymology": "Latin modificare 'to limit'",
+   "function": "Fast switching of an enzyme by attaching or removing a group, usually phosphate.",
+   "images": []
+  },
+  {
+   "id": "enzyme_induction",
+   "name": "Enzyme induction",
+   "parent": "enzyme_regulation",
+   "etymology": "Latin inducere 'to lead in'",
+   "function": "The cell makes more of an enzyme, which takes hours; some drugs trigger this in the liver.",
+   "images": []
+  },
+  {
+   "id": "rate_limiting_enzyme",
+   "name": "Rate-limiting enzyme",
+   "parent": "enzyme_regulation",
+   "etymology": "Latin rata 'fixed amount'",
+   "function": "Slowest step of a pathway and therefore its main point of control.",
+   "images": [],
+   "synonyms": [
+    "pacemaker enzyme"
+   ]
+  },
+  {
+   "id": "bc_carbs",
+   "name": "Carbohydrates",
+   "parent": "biochemistry",
+   "etymology": "Latin carbo 'coal' + Greek hydor 'water'",
+   "function": "Sugars and their chains as fuel, store, building material and surface label.",
+   "images": [],
+   "synonyms": [
+    "Carbohydrate"
+   ]
+  },
+  {
+   "id": "monosaccharide",
+   "name": "Monosaccharide",
+   "parent": "bc_carbs",
+   "etymology": "Greek monos 'single' + sakcharon 'sugar'",
+   "function": "Single sugar unit that cannot be split further by water.",
+   "images": []
+  },
+  {
+   "id": "glucose",
+   "name": "Glucose",
+   "parent": "monosaccharide",
+   "etymology": "Greek gleukos 'sweet wine'",
+   "function": "Central fuel of the body; brain and red blood cells depend on it.",
+   "images": [],
+   "synonyms": [
+    "grape sugar",
+    "dextrose"
+   ]
+  },
+  {
+   "id": "fructose",
+   "name": "Fructose",
+   "parent": "monosaccharide",
+   "etymology": "Latin fructus 'fruit'",
+   "function": "Fruit sugar that the liver takes up and feeds into glycolysis past its main control point.",
+   "images": [],
+   "synonyms": [
+    "fruit sugar"
+   ]
+  },
+  {
+   "id": "galactose",
+   "name": "Galactose",
+   "parent": "monosaccharide",
+   "etymology": "Greek gala 'milk'",
+   "function": "Part of milk sugar, converted in the liver into a form of glucose.",
+   "images": []
+  },
+  {
+   "id": "mannose",
+   "name": "Mannose",
+   "parent": "monosaccharide",
+   "etymology": "after manna, the dried sap of the manna ash",
+   "function": "Sugar found mainly in the chains of glycoproteins.",
+   "images": []
+  },
+  {
+   "id": "ribose",
+   "name": "Ribose",
+   "parent": "monosaccharide",
+   "etymology": "German rearrangement of the word arabinose",
+   "function": "Five-carbon sugar of RNA, ATP and several coenzymes.",
+   "images": []
+  },
+  {
+   "id": "deoxyribose",
+   "name": "Deoxyribose",
+   "parent": "monosaccharide",
+   "etymology": "Latin de 'away' + Greek oxys 'sharp'",
+   "function": "Sugar of DNA that lacks one oxygen atom compared with ribose.",
+   "images": []
+  },
+  {
+   "id": "disaccharide",
+   "name": "Disaccharide",
+   "parent": "bc_carbs",
+   "etymology": "Greek di 'two' + sakcharon 'sugar'",
+   "function": "Two sugar units joined by a glycosidic bond.",
+   "images": []
+  },
+  {
+   "id": "sucrose",
+   "name": "Sucrose",
+   "parent": "disaccharide",
+   "etymology": "French sucre 'sugar'",
+   "function": "Household sugar made of glucose and fructose.",
+   "images": [],
+   "synonyms": [
+    "table sugar"
+   ]
+  },
+  {
+   "id": "lactose",
+   "name": "Lactose",
+   "parent": "disaccharide",
+   "etymology": "Latin lac 'milk'",
+   "function": "Milk sugar made of galactose and glucose, split by lactase in the small intestine.",
+   "images": [],
+   "synonyms": [
+    "milk sugar"
+   ]
+  },
+  {
+   "id": "maltose",
+   "name": "Maltose",
+   "parent": "disaccharide",
+   "etymology": "Old English mealt 'malt'",
+   "function": "Two glucose units, an intermediate of starch digestion.",
+   "images": [],
+   "synonyms": [
+    "malt sugar"
+   ]
+  },
+  {
+   "id": "glycosidic_bond",
+   "name": "Glycosidic bond",
+   "parent": "disaccharide",
+   "etymology": "Greek glykys 'sweet'",
+   "function": "Bond between sugar units, named by the orientation alpha or beta and the carbons it joins.",
+   "images": []
+  },
+  {
+   "id": "polysaccharide",
+   "name": "Polysaccharide",
+   "parent": "bc_carbs",
+   "etymology": "Greek polys 'many' + sakcharon 'sugar'",
+   "function": "Long chains of many sugar units for storage or structure.",
+   "images": []
+  },
+  {
+   "id": "glycogen",
+   "name": "Glycogen",
+   "parent": "polysaccharide",
+   "etymology": "Greek glykys 'sweet' + genes 'born'",
+   "function": "Highly branched glucose store of liver and muscle.",
+   "images": []
+  },
+  {
+   "id": "starch",
+   "name": "Starch",
+   "parent": "polysaccharide",
+   "etymology": "Old English stearc 'stiff'",
+   "function": "Glucose store of plants and the main carbohydrate of food.",
+   "images": []
+  },
+  {
+   "id": "cellulose",
+   "name": "Cellulose",
+   "parent": "polysaccharide",
+   "etymology": "Latin cellula 'small room'",
+   "function": "Plant fibre with beta bonds that human enzymes cannot split.",
+   "images": []
+  },
+  {
+   "id": "glycosaminoglycan",
+   "name": "Glycosaminoglycan",
+   "parent": "polysaccharide",
+   "etymology": "Greek glykys 'sweet' + ammoniakos 'of Ammon'",
+   "function": "Long negatively charged sugar chain that binds water in cartilage and connective tissue.",
+   "images": []
+  },
+  {
+   "id": "hyaluronic_acid",
+   "name": "Hyaluronic acid",
+   "parent": "polysaccharide",
+   "etymology": "Greek hyalos 'glass'",
+   "function": "Unsulfated chain that makes joint fluid viscous and fills the vitreous body.",
+   "images": [],
+   "synonyms": [
+    "hyaluronan"
+   ]
+  },
+  {
+   "id": "heparin",
+   "name": "Heparin",
+   "parent": "polysaccharide",
+   "etymology": "Greek hepar 'liver'",
+   "function": "Strongly charged chain that activates antithrombin and so inhibits clotting.",
+   "images": []
+  },
+  {
+   "id": "glycoconjugates",
+   "name": "Glycoconjugates",
+   "parent": "bc_carbs",
+   "etymology": "Latin conjugare 'to yoke together'",
+   "function": "Sugar chains bound to proteins or lipids, mostly on cell surfaces.",
+   "images": []
+  },
+  {
+   "id": "glycoprotein",
+   "name": "Glycoprotein",
+   "parent": "glycoconjugates",
+   "etymology": "Greek glykys 'sweet' + proteios 'of first importance'",
+   "function": "Protein with short sugar chains, common on cell surfaces and in secretions.",
+   "images": []
+  },
+  {
+   "id": "proteoglycan",
+   "name": "Proteoglycan",
+   "parent": "glycoconjugates",
+   "etymology": "Greek proteios 'of first importance' + glykys 'sweet'",
+   "function": "Core protein with many long sugar chains that gives tissue its pressure resistance.",
+   "images": []
+  },
+  {
+   "id": "blood_group_antigens",
+   "name": "ABO blood group antigens",
+   "parent": "glycoconjugates",
+   "etymology": "Greek anti 'against' + genes 'born'",
+   "function": "Sugar chains on red cells that differ by their last unit and decide compatibility of transfusions.",
+   "images": []
+  },
+  {
+   "id": "bc_lipids",
+   "name": "Lipids and membranes",
+   "parent": "biochemistry",
+   "etymology": "Greek lipos 'fat'",
+   "function": "Water-insoluble molecules for energy storage, membranes and signals.",
+   "images": []
+  },
+  {
+   "id": "fatty_acid",
+   "name": "Fatty acid",
+   "parent": "bc_lipids",
+   "etymology": "Latin acidus 'sour'",
+   "function": "Hydrocarbon chain with a carboxyl group; fuel and part of most lipids.",
+   "images": []
+  },
+  {
+   "id": "saturated_fa",
+   "name": "Saturated fatty acid",
+   "parent": "fatty_acid",
+   "etymology": "Latin saturare 'to fill'",
+   "function": "Chain without double bonds that packs tightly and is solid at room temperature.",
+   "images": []
+  },
+  {
+   "id": "unsaturated_fa",
+   "name": "Unsaturated fatty acid",
+   "parent": "fatty_acid",
+   "etymology": "Latin saturare 'to fill'",
+   "function": "Chain with one or more double bonds whose kinks make membranes more fluid.",
+   "images": []
+  },
+  {
+   "id": "essential_fa",
+   "name": "Essential fatty acids",
+   "parent": "fatty_acid",
+   "etymology": "Latin essentia 'being'",
+   "function": "Linoleic and alpha-linolenic acid, which humans cannot make and must eat.",
+   "images": []
+  },
+  {
+   "id": "omega3",
+   "name": "Omega-3 fatty acids",
+   "parent": "fatty_acid",
+   "etymology": "Greek omega 'last letter'",
+   "function": "Unsaturated acids with a double bond at the third carbon from the end; precursors of anti-inflammatory signals.",
+   "images": []
+  },
+  {
+   "id": "arachidonic_acid",
+   "name": "Arachidonic acid",
+   "parent": "fatty_acid",
+   "etymology": "Greek arakis 'peanut'",
+   "function": "Fatty acid with 20 carbons released from membranes to make eicosanoids.",
+   "images": []
+  },
+  {
+   "id": "storage_lipids",
+   "name": "Storage and membrane lipids",
+   "parent": "bc_lipids",
+   "etymology": "Greek lipos 'fat'",
+   "function": "Lipids built on glycerol, sphingosine or a sterol ring.",
+   "images": []
+  },
+  {
+   "id": "triglyceride",
+   "name": "Triglyceride",
+   "parent": "storage_lipids",
+   "etymology": "Greek tri 'three' + glykys 'sweet'",
+   "function": "Glycerol with three fatty acids; the main energy store in fat tissue.",
+   "images": [],
+   "synonyms": [
+    "triacylglycerol"
+   ]
+  },
+  {
+   "id": "glycerol",
+   "name": "Glycerol",
+   "parent": "storage_lipids",
+   "etymology": "Greek glykys 'sweet'",
+   "function": "Three-carbon alcohol that the liver turns into glucose after fat breakdown.",
+   "images": [],
+   "synonyms": [
+    "glycerin"
+   ]
+  },
+  {
+   "id": "phospholipid",
+   "name": "Phospholipid",
+   "parent": "storage_lipids",
+   "etymology": "Greek phosphoros 'light bearer' + lipos 'fat'",
+   "function": "Lipid with a water-loving head and two water-avoiding tails; basic material of membranes.",
+   "images": []
+  },
+  {
+   "id": "sphingolipid",
+   "name": "Sphingolipid",
+   "parent": "storage_lipids",
+   "etymology": "Greek sphinx 'riddle'",
+   "function": "Lipid on a sphingosine backbone, abundant in myelin and membrane rafts.",
+   "images": []
+  },
+  {
+   "id": "cholesterol",
+   "name": "Cholesterol",
+   "parent": "storage_lipids",
+   "etymology": "Greek chole 'bile' + stereos 'solid'",
+   "function": "Sterol that regulates membrane fluidity and is the parent of bile acids and steroid hormones.",
+   "images": []
+  },
+  {
+   "id": "steroid_hormone",
+   "name": "Steroid hormones",
+   "parent": "storage_lipids",
+   "etymology": "Greek stereos 'solid' + horman 'to set in motion'",
+   "function": "Cortisol, aldosterone and sex hormones, all made from cholesterol.",
+   "images": []
+  },
+  {
+   "id": "bile_acid",
+   "name": "Bile acids",
+   "parent": "storage_lipids",
+   "etymology": "Latin bilis 'bile' + acidus 'sour'",
+   "function": "Made from cholesterol in the liver; they emulsify dietary fat and form micelles.",
+   "images": []
+  },
+  {
+   "id": "membrane",
+   "name": "Membrane structure",
+   "parent": "bc_lipids",
+   "etymology": "Latin membrana 'thin skin'",
+   "function": "How lipids and proteins form the boundaries of cells and organelles.",
+   "images": []
+  },
+  {
+   "id": "phospholipid_bilayer",
+   "name": "Phospholipid bilayer",
+   "parent": "membrane",
+   "etymology": "Latin bi- 'twice'",
+   "function": "Double sheet with tails facing inward that blocks ions and polar molecules.",
+   "images": []
+  },
+  {
+   "id": "micelle",
+   "name": "Micelle",
+   "parent": "membrane",
+   "etymology": "Latin mica 'crumb'",
+   "function": "Small sphere of amphipathic molecules with a fatty interior that carries lipids in water.",
+   "images": [],
+   "synonyms": [
+    "Micelles"
+   ]
+  },
+  {
+   "id": "fluid_mosaic",
+   "name": "Fluid mosaic model",
+   "parent": "membrane",
+   "etymology": "Latin fluere 'to flow'",
+   "function": "Picture of the membrane as a fluid lipid film in which proteins drift.",
+   "images": []
+  },
+  {
+   "id": "membrane_transporter",
+   "name": "Membrane transport proteins",
+   "parent": "membrane",
+   "etymology": "Latin transportare 'to carry across'",
+   "function": "Channels, carriers and pumps that move substances through the bilayer.",
+   "images": []
+  },
+  {
+   "id": "glut_transporter",
+   "name": "GLUT transporters",
+   "parent": "membrane",
+   "etymology": "English glucose transporter",
+   "function": "Carriers that move glucose down its gradient; GLUT4 is brought to the surface by insulin.",
+   "images": [],
+   "synonyms": [
+    "GLUT4"
+   ]
+  },
+  {
+   "id": "sodium_potassium_pump",
+   "name": "Sodium-potassium pump",
+   "parent": "membrane",
+   "etymology": "Latin natrium 'soda'",
+   "function": "Uses one ATP to move 3 sodium ions out and 2 potassium ions into the cell.",
+   "images": [],
+   "synonyms": [
+    "Na+/K+-ATPase"
+   ]
+  },
+  {
+   "id": "lipid_signals",
+   "name": "Lipid messengers",
+   "parent": "bc_lipids",
+   "etymology": "Greek lipos 'fat'",
+   "function": "Short-range signals made from membrane lipids.",
+   "images": []
+  },
+  {
+   "id": "eicosanoid",
+   "name": "Eicosanoids",
+   "parent": "lipid_signals",
+   "etymology": "Greek eikosi 'twenty'",
+   "function": "Local messengers from 20-carbon acids that steer inflammation, pain, fever and clotting.",
+   "images": []
+  },
+  {
+   "id": "prostaglandin",
+   "name": "Prostaglandins",
+   "parent": "lipid_signals",
+   "etymology": "Greek prostates 'one standing before'",
+   "function": "Cause pain, fever and dilation of vessels and protect the stomach lining.",
+   "images": []
+  },
+  {
+   "id": "thromboxane",
+   "name": "Thromboxane",
+   "parent": "lipid_signals",
+   "etymology": "Greek thrombos 'clot'",
+   "function": "Made by platelets; it makes them stick together and narrows vessels.",
+   "images": []
+  },
+  {
+   "id": "leukotriene",
+   "name": "Leukotrienes",
+   "parent": "lipid_signals",
+   "etymology": "Greek leukos 'white' + tri 'three'",
+   "function": "Narrow the bronchi and attract white cells in asthma and allergy.",
+   "images": []
+  },
+  {
+   "id": "cyclooxygenase",
+   "name": "Cyclooxygenase",
+   "parent": "lipid_signals",
+   "etymology": "Greek kyklos 'circle' + oxys 'sharp'",
+   "function": "Turns arachidonic acid into precursors of prostaglandins and thromboxane; blocked by aspirin.",
+   "images": [],
+   "synonyms": [
+    "COX"
+   ]
+  },
+  {
+   "id": "bc_vitamins",
+   "name": "Vitamins and trace elements",
+   "parent": "biochemistry",
+   "etymology": "Latin vita 'life'",
+   "function": "Substances needed in small amounts, mostly as parts of coenzymes.",
+   "images": []
+  },
+  {
+   "id": "water_soluble_vitamins",
+   "name": "Water-soluble vitamins",
+   "parent": "bc_vitamins",
+   "etymology": "Latin solvere 'to loosen'",
+   "function": "B vitamins and vitamin C, which are hardly stored and leave with the urine.",
+   "images": []
+  },
+  {
+   "id": "thiamine",
+   "name": "Vitamin B1",
+   "parent": "water_soluble_vitamins",
+   "etymology": "Greek theion 'sulfur'",
+   "function": "Becomes thiamine pyrophosphate, needed by pyruvate dehydrogenase; deficiency causes beriberi.",
+   "images": [],
+   "synonyms": [
+    "thiamine"
+   ]
+  },
+  {
+   "id": "riboflavin",
+   "name": "Vitamin B2",
+   "parent": "water_soluble_vitamins",
+   "etymology": "Latin flavus 'yellow'",
+   "function": "Parent of the electron carriers FAD and FMN.",
+   "images": [],
+   "synonyms": [
+    "riboflavin"
+   ]
+  },
+  {
+   "id": "niacin",
+   "name": "Vitamin B3",
+   "parent": "water_soluble_vitamins",
+   "etymology": "shortened from nicotinic acid vitamin",
+   "function": "Parent of NAD and NADP; severe deficiency causes pellagra.",
+   "images": [],
+   "synonyms": [
+    "niacin"
+   ]
+  },
+  {
+   "id": "pantothenic_acid",
+   "name": "Vitamin B5",
+   "parent": "water_soluble_vitamins",
+   "etymology": "Greek pantothen 'from all sides'",
+   "function": "Building block of coenzyme A and of fatty acid synthase.",
+   "images": [],
+   "synonyms": [
+    "pantothenic acid"
+   ]
+  },
+  {
+   "id": "pyridoxine",
+   "name": "Vitamin B6",
+   "parent": "water_soluble_vitamins",
+   "etymology": "Greek pyr 'fire' + oxys 'sharp'",
+   "function": "Becomes pyridoxal phosphate, the coenzyme of transamination and of many amino acid reactions.",
+   "images": [],
+   "synonyms": [
+    "pyridoxine"
+   ]
+  },
+  {
+   "id": "biotin",
+   "name": "Biotin",
+   "parent": "water_soluble_vitamins",
+   "etymology": "Greek bios 'life'",
+   "function": "Carries carbon dioxide in carboxylation reactions such as pyruvate carboxylase.",
+   "images": [],
+   "synonyms": [
+    "vitamin B7"
+   ]
+  },
+  {
+   "id": "folate",
+   "name": "Folate",
+   "parent": "water_soluble_vitamins",
+   "etymology": "Latin folium 'leaf'",
+   "function": "Transfers single carbon units for DNA synthesis; needed before pregnancy to protect the neural tube.",
+   "images": [],
+   "synonyms": [
+    "folic acid",
+    "vitamin B9"
+   ]
+  },
+  {
+   "id": "vitamin_b12",
+   "name": "Vitamin B12",
+   "parent": "water_soluble_vitamins",
+   "etymology": "Latin vita 'life'",
+   "function": "Cobalt-containing vitamin needed for DNA synthesis and nerve sheaths; absorbed with intrinsic factor.",
+   "images": [],
+   "synonyms": [
+    "cobalamin"
+   ]
+  },
+  {
+   "id": "vitamin_c",
+   "name": "Vitamin C",
+   "parent": "water_soluble_vitamins",
+   "etymology": "Latin vita 'life'",
+   "function": "Antioxidant needed to hydroxylate collagen; deficiency causes scurvy.",
+   "images": [],
+   "synonyms": [
+    "ascorbic acid"
+   ]
+  },
+  {
+   "id": "fat_soluble_vitamins",
+   "name": "Fat-soluble vitamins",
+   "parent": "bc_vitamins",
+   "etymology": "Latin solvere 'to loosen'",
+   "function": "Vitamins A, D, E and K, absorbed with fat, stored and therefore able to accumulate.",
+   "images": []
+  },
+  {
+   "id": "vitamin_a",
+   "name": "Vitamin A",
+   "parent": "fat_soluble_vitamins",
+   "etymology": "Latin vita 'life'",
+   "function": "Supplies retinal for vision and controls growth and differentiation of epithelia.",
+   "images": [],
+   "synonyms": [
+    "retinol"
+   ]
+  },
+  {
+   "id": "vitamin_d",
+   "name": "Vitamin D",
+   "parent": "fat_soluble_vitamins",
+   "etymology": "Latin vita 'life'",
+   "function": "Made in skin by sunlight, activated in liver and kidney; raises calcium absorption.",
+   "images": [],
+   "synonyms": [
+    "cholecalciferol"
+   ]
+  },
+  {
+   "id": "vitamin_e",
+   "name": "Vitamin E",
+   "parent": "fat_soluble_vitamins",
+   "etymology": "Latin vita 'life'",
+   "function": "Antioxidant that protects the unsaturated fatty acids of membranes.",
+   "images": [],
+   "synonyms": [
+    "tocopherol"
+   ]
+  },
+  {
+   "id": "vitamin_k",
+   "name": "Vitamin K",
+   "parent": "fat_soluble_vitamins",
+   "etymology": "German Koagulation",
+   "function": "Needed by the liver to make working clotting factors II, VII, IX and X.",
+   "images": [],
+   "synonyms": [
+    "phylloquinone"
+   ]
+  },
+  {
+   "id": "coenzymes_carriers",
+   "name": "Important coenzymes",
+   "parent": "bc_vitamins",
+   "etymology": "Latin co- 'together'",
+   "function": "Carriers of energy, electrons and groups that are used over and over.",
+   "images": []
+  },
+  {
+   "id": "atp",
+   "name": "Adenosine triphosphate",
+   "parent": "coenzymes_carriers",
+   "etymology": "Greek tri 'three' + phosphoros 'light bearer'",
+   "function": "Universal energy currency; splitting off phosphate drives work and synthesis.",
+   "images": [],
+   "synonyms": [
+    "ATP"
+   ]
+  },
+  {
+   "id": "adp",
+   "name": "Adenosine diphosphate",
+   "parent": "coenzymes_carriers",
+   "etymology": "Greek di 'two'",
+   "function": "Left after ATP has given off one phosphate; its rise speeds up respiration.",
+   "images": [],
+   "synonyms": [
+    "ADP"
+   ]
+  },
+  {
+   "id": "amp",
+   "name": "Adenosine monophosphate",
+   "parent": "coenzymes_carriers",
+   "etymology": "Greek monos 'single'",
+   "function": "Signal of low energy that switches on energy-yielding pathways.",
+   "images": [],
+   "synonyms": [
+    "AMP"
+   ]
+  },
+  {
+   "id": "gtp",
+   "name": "Guanosine triphosphate",
+   "parent": "coenzymes_carriers",
+   "etymology": "after guanine from guano",
+   "function": "Energy source of protein synthesis and switch of G proteins.",
+   "images": [],
+   "synonyms": [
+    "GTP"
+   ]
+  },
+  {
+   "id": "creatine_phosphate",
+   "name": "Creatine phosphate",
+   "parent": "coenzymes_carriers",
+   "etymology": "Greek kreas 'flesh'",
+   "function": "Fast reserve of muscle that rebuilds ATP in the first seconds of effort.",
+   "images": [],
+   "synonyms": [
+    "phosphocreatine"
+   ]
+  },
+  {
+   "id": "nad",
+   "name": "NAD+",
+   "parent": "coenzymes_carriers",
+   "etymology": "English nicotinamide adenine dinucleotide",
+   "function": "Takes up electrons in breakdown pathways and becomes NADH.",
+   "images": [],
+   "synonyms": [
+    "nicotinamide adenine dinucleotide"
+   ]
+  },
+  {
+   "id": "nadh",
+   "name": "NADH",
+   "parent": "coenzymes_carriers",
+   "etymology": "English reduced form of NAD",
+   "function": "Delivers electrons to complex I of the respiratory chain.",
+   "images": []
+  },
+  {
+   "id": "nadph",
+   "name": "NADPH",
+   "parent": "coenzymes_carriers",
+   "etymology": "English reduced form of NADP",
+   "function": "Electron donor for synthesis of fats and for protection against oxidative stress.",
+   "images": []
+  },
+  {
+   "id": "fad",
+   "name": "FAD",
+   "parent": "coenzymes_carriers",
+   "etymology": "English flavin adenine dinucleotide",
+   "function": "Flavin coenzyme that becomes FADH2 and passes electrons to complex II.",
+   "images": [],
+   "synonyms": [
+    "flavin adenine dinucleotide"
+   ]
+  },
+  {
+   "id": "coenzyme_a",
+   "name": "Coenzyme A",
+   "parent": "coenzymes_carriers",
+   "etymology": "English coenzyme of acetylation",
+   "function": "Carries acyl groups on its thiol end, above all acetyl.",
+   "images": [],
+   "synonyms": [
+    "CoA"
+   ]
+  },
+  {
+   "id": "glutathione",
+   "name": "Glutathione",
+   "parent": "coenzymes_carriers",
+   "etymology": "Latin gluten 'glue' + Greek theion 'sulfur'",
+   "function": "Tripeptide that neutralises peroxides and binds toxins in the liver.",
+   "images": [],
+   "synonyms": [
+    "GSH"
+   ]
+  },
+  {
+   "id": "sam",
+   "name": "S-adenosylmethionine",
+   "parent": "coenzymes_carriers",
+   "etymology": "after methionine and adenosine",
+   "function": "Most important donor of methyl groups in synthesis reactions.",
+   "images": [],
+   "synonyms": [
+    "SAM"
+   ]
+  },
+  {
+   "id": "trace_elements",
+   "name": "Minerals and trace elements",
+   "parent": "bc_vitamins",
+   "etymology": "Latin minera 'ore'",
+   "function": "Inorganic ions that serve as cofactors or building material.",
+   "images": []
+  },
+  {
+   "id": "iron",
+   "name": "Iron",
+   "parent": "trace_elements",
+   "etymology": "Old English iren 'iron'",
+   "function": "Binds oxygen in haem and carries electrons; deficiency is the commonest cause of anaemia.",
+   "images": []
+  },
+  {
+   "id": "calcium",
+   "name": "Calcium",
+   "parent": "trace_elements",
+   "etymology": "Latin calx 'lime'",
+   "function": "Mineral of bone and signal for muscle contraction, secretion and clotting.",
+   "images": []
+  },
+  {
+   "id": "magnesium",
+   "name": "Magnesium",
+   "parent": "trace_elements",
+   "etymology": "after the Greek district Magnesia",
+   "function": "Ion that binds ATP and is therefore needed by all kinases.",
+   "images": []
+  },
+  {
+   "id": "zinc",
+   "name": "Zinc",
+   "parent": "trace_elements",
+   "etymology": "German Zinke 'prong'",
+   "function": "Cofactor of many enzymes and of DNA-binding proteins.",
+   "images": []
+  },
+  {
+   "id": "copper",
+   "name": "Copper",
+   "parent": "trace_elements",
+   "etymology": "Latin cuprum 'metal of Cyprus'",
+   "function": "Needed by complex IV and for cross-linking collagen.",
+   "images": []
+  },
+  {
+   "id": "iodine",
+   "name": "Iodine",
+   "parent": "trace_elements",
+   "etymology": "Greek iodes 'violet'",
+   "function": "Trace element that is a building block of the thyroid hormones.",
+   "images": []
+  },
+  {
+   "id": "selenium",
+   "name": "Selenium",
+   "parent": "trace_elements",
+   "etymology": "Greek selene 'moon'",
+   "function": "Built into glutathione peroxidase and the enzymes that activate thyroid hormone.",
+   "images": []
+  },
+  {
+   "id": "bc_nucleic",
+   "name": "Nucleic acids and genetic information",
+   "parent": "biochemistry",
+   "etymology": "Latin nucleus 'kernel' + acidus 'sour'",
+   "function": "How DNA and RNA are built, copied, read and translated into protein.",
+   "images": []
+  },
+  {
+   "id": "nucleotides",
+   "name": "Nucleotides and bases",
+   "parent": "bc_nucleic",
+   "etymology": "Latin nucleus 'kernel'",
+   "function": "The building blocks of the nucleic acids DNA and RNA.",
+   "images": []
+  },
+  {
+   "id": "nucleotide",
+   "name": "Nucleotide",
+   "parent": "nucleotides",
+   "etymology": "Latin nucleus 'kernel'",
+   "function": "Building unit made of a base, a sugar and at least one phosphate.",
+   "images": []
+  },
+  {
+   "id": "nucleoside",
+   "name": "Nucleoside",
+   "parent": "nucleotides",
+   "etymology": "Latin nucleus 'kernel'",
+   "function": "Base bound to a sugar without phosphate.",
+   "images": []
+  },
+  {
+   "id": "purine",
+   "name": "Purine bases",
+   "parent": "nucleotides",
+   "etymology": "Latin purum 'pure' + uricum 'uric'",
+   "function": "Adenine and guanine, built of two rings and broken down to uric acid.",
+   "images": []
+  },
+  {
+   "id": "pyrimidine",
+   "name": "Pyrimidine bases",
+   "parent": "nucleotides",
+   "etymology": "German Pyridin and Amidin",
+   "function": "Cytosine, thymine and uracil, built of one ring.",
+   "images": []
+  },
+  {
+   "id": "adenine",
+   "name": "Adenine",
+   "parent": "nucleotides",
+   "etymology": "Greek aden 'gland'",
+   "function": "Purine base that pairs with thymine or uracil.",
+   "images": []
+  },
+  {
+   "id": "guanine",
+   "name": "Guanine",
+   "parent": "nucleotides",
+   "etymology": "Spanish guano 'bird droppings'",
+   "function": "Purine base that pairs with cytosine by three hydrogen bonds.",
+   "images": []
+  },
+  {
+   "id": "cytosine",
+   "name": "Cytosine",
+   "parent": "nucleotides",
+   "etymology": "Greek kytos 'cell'",
+   "function": "Pyrimidine base that pairs with guanine and can be methylated.",
+   "images": []
+  },
+  {
+   "id": "thymine",
+   "name": "Thymine",
+   "parent": "nucleotides",
+   "etymology": "after the thymus gland",
+   "function": "Pyrimidine base found in DNA but not in RNA.",
+   "images": []
+  },
+  {
+   "id": "uracil",
+   "name": "Uracil",
+   "parent": "nucleotides",
+   "etymology": "after urea and acetic acid",
+   "function": "Pyrimidine base that replaces thymine in RNA.",
+   "images": []
+  },
+  {
+   "id": "camp",
+   "name": "Cyclic AMP",
+   "parent": "nucleotides",
+   "etymology": "Greek kyklos 'circle'",
+   "function": "Second messenger made from ATP that activates protein kinase A.",
+   "images": [],
+   "synonyms": [
+    "cAMP"
+   ]
+  },
+  {
+   "id": "dna",
+   "name": "DNA",
+   "parent": "bc_nucleic",
+   "etymology": "English deoxyribonucleic acid",
+   "function": "Double strand that stores the genetic information in the order of its bases.",
+   "images": [],
+   "synonyms": [
+    "deoxyribonucleic acid"
+   ]
+  },
+  {
+   "id": "double_helix",
+   "name": "Double helix",
+   "parent": "dna",
+   "etymology": "Greek helix 'spiral'",
+   "function": "Two antiparallel strands wound around each other, described by Watson and Crick in 1953.",
+   "images": []
+  },
+  {
+   "id": "base_pairing",
+   "name": "Base pairing",
+   "parent": "dna",
+   "etymology": "Greek basis 'foundation'",
+   "function": "Adenine pairs with thymine by 2 and guanine with cytosine by 3 hydrogen bonds.",
+   "images": []
+  },
+  {
+   "id": "histone",
+   "name": "Histone",
+   "parent": "dna",
+   "etymology": "Greek histos 'web'",
+   "function": "Basic protein around which DNA is wound; its modification controls access to genes.",
+   "images": []
+  },
+  {
+   "id": "gene",
+   "name": "Gene",
+   "parent": "dna",
+   "etymology": "Greek genos 'birth'",
+   "function": "Section of DNA that carries the plan for an RNA or a protein.",
+   "images": []
+  },
+  {
+   "id": "replication",
+   "name": "Replication",
+   "parent": "bc_nucleic",
+   "etymology": "Latin replicare 'to fold back'",
+   "function": "Copying of the whole DNA before cell division; each new double helix keeps one old strand.",
+   "images": [],
+   "synonyms": [
+    "DNA replication"
+   ]
+  },
+  {
+   "id": "helicase",
+   "name": "Helicase",
+   "parent": "replication",
+   "etymology": "Greek helix 'spiral'",
+   "function": "Unwinds the double helix by breaking the hydrogen bonds.",
+   "images": []
+  },
+  {
+   "id": "topoisomerase",
+   "name": "Topoisomerase",
+   "parent": "replication",
+   "etymology": "Greek topos 'place' + isos 'equal'",
+   "function": "Cuts and rejoins DNA to relieve twisting tension; target of some antibiotics.",
+   "images": []
+  },
+  {
+   "id": "primase",
+   "name": "Primase",
+   "parent": "replication",
+   "etymology": "Latin primus 'first'",
+   "function": "Makes the short RNA primer at which DNA synthesis can start.",
+   "images": []
+  },
+  {
+   "id": "dna_polymerase",
+   "name": "DNA polymerase",
+   "parent": "replication",
+   "etymology": "Greek polys 'many' + meros 'part'",
+   "function": "Builds the new strand in the 5 to 3 direction and proofreads its own work.",
+   "images": []
+  },
+  {
+   "id": "okazaki_fragments",
+   "name": "Okazaki fragments",
+   "parent": "replication",
+   "etymology": "after the Japanese biologists Reiji and Tsuneko Okazaki",
+   "function": "Short pieces in which the lagging strand is made.",
+   "images": [],
+   "synonyms": [
+    "Okazaki fragment"
+   ]
+  },
+  {
+   "id": "dna_ligase",
+   "name": "DNA ligase",
+   "parent": "replication",
+   "etymology": "Latin ligare 'to bind'",
+   "function": "Seals the gaps between neighbouring DNA pieces of one strand.",
+   "images": []
+  },
+  {
+   "id": "telomerase",
+   "name": "Telomerase",
+   "parent": "replication",
+   "etymology": "Greek telos 'end' + meros 'part'",
+   "function": "Lengthens chromosome ends in germ, stem and many cancer cells.",
+   "images": []
+  },
+  {
+   "id": "pcr",
+   "name": "Polymerase chain reaction",
+   "parent": "replication",
+   "etymology": "Greek polys 'many' + meros 'part'",
+   "function": "Laboratory method that multiplies a chosen DNA segment millions of times.",
+   "images": [],
+   "synonyms": [
+    "PCR"
+   ]
+  },
+  {
+   "id": "dna_repair",
+   "name": "DNA repair and mutation",
+   "parent": "bc_nucleic",
+   "etymology": "Latin reparare 'to restore'",
+   "function": "Changes of the DNA and the systems that correct them.",
+   "images": []
+  },
+  {
+   "id": "mutation",
+   "name": "Mutation",
+   "parent": "dna_repair",
+   "etymology": "Latin mutare 'to change'",
+   "function": "Lasting change of the base sequence, silent, harmful or rarely useful.",
+   "images": []
+  },
+  {
+   "id": "excision_repair",
+   "name": "Excision repair",
+   "parent": "dna_repair",
+   "etymology": "Latin excidere 'to cut out'",
+   "function": "Cuts out damaged bases or stretches and refills them using the other strand.",
+   "images": []
+  },
+  {
+   "id": "mismatch_repair",
+   "name": "Mismatch repair",
+   "parent": "dna_repair",
+   "etymology": "Old English mis 'wrongly'",
+   "function": "Corrects wrongly paired bases after replication; its failure raises the risk of bowel cancer.",
+   "images": []
+  },
+  {
+   "id": "double_strand_repair",
+   "name": "Double-strand break repair",
+   "parent": "dna_repair",
+   "etymology": "Latin duplus 'double'",
+   "function": "Rejoins broken chromosomes, exactly by using the sister copy or roughly by joining the ends.",
+   "images": []
+  },
+  {
+   "id": "transcription",
+   "name": "Transcription",
+   "parent": "bc_nucleic",
+   "etymology": "Latin transcribere 'to copy over'",
+   "function": "Copying of a gene into RNA in the nucleus.",
+   "images": []
+  },
+  {
+   "id": "rna",
+   "name": "RNA",
+   "parent": "transcription",
+   "etymology": "English ribonucleic acid",
+   "function": "Mostly single strand with ribose and uracil that reads out and uses genetic information.",
+   "images": [],
+   "synonyms": [
+    "ribonucleic acid"
+   ]
+  },
+  {
+   "id": "mrna",
+   "name": "Messenger RNA",
+   "parent": "transcription",
+   "etymology": "Old French messagier 'envoy'",
+   "function": "Carries the plan of a protein from the nucleus to the ribosome.",
+   "images": [],
+   "synonyms": [
+    "mRNA"
+   ]
+  },
+  {
+   "id": "trna",
+   "name": "Transfer RNA",
+   "parent": "transcription",
+   "etymology": "Latin transferre 'to carry across'",
+   "function": "Brings the matching amino acid and recognises the codon with its anticodon.",
+   "images": [],
+   "synonyms": [
+    "tRNA"
+   ]
+  },
+  {
+   "id": "rrna",
+   "name": "Ribosomal RNA",
+   "parent": "transcription",
+   "etymology": "after ribose and Greek soma 'body'",
+   "function": "Forms the core of the ribosome and links the amino acids.",
+   "images": [],
+   "synonyms": [
+    "rRNA"
+   ]
+  },
+  {
+   "id": "mirna",
+   "name": "MicroRNA",
+   "parent": "transcription",
+   "etymology": "Greek mikros 'small'",
+   "function": "Short RNA that silences particular messenger RNAs.",
+   "images": [],
+   "synonyms": [
+    "miRNA"
+   ]
+  },
+  {
+   "id": "rna_polymerase",
+   "name": "RNA polymerase",
+   "parent": "transcription",
+   "etymology": "Greek polys 'many' + meros 'part'",
+   "function": "Reads the template strand and builds RNA without needing a primer.",
+   "images": []
+  },
+  {
+   "id": "promoter",
+   "name": "Promoter",
+   "parent": "transcription",
+   "etymology": "Latin promovere 'to move forward'",
+   "function": "DNA section before a gene where transcription begins.",
+   "images": []
+  },
+  {
+   "id": "transcription_factor",
+   "name": "Transcription factor",
+   "parent": "transcription",
+   "etymology": "Latin transcribere 'to copy over'",
+   "function": "Protein that binds DNA and switches genes on or off.",
+   "images": []
+  },
+  {
+   "id": "splicing",
+   "name": "Splicing",
+   "parent": "transcription",
+   "etymology": "Dutch splitsen 'to split'",
+   "function": "Removes introns and joins exons; variants give several proteins from one gene.",
+   "images": []
+  },
+  {
+   "id": "rna_processing",
+   "name": "5' cap and poly-A tail",
+   "parent": "transcription",
+   "etymology": "Old English caeppe 'hood'",
+   "function": "Additions at both ends that protect messenger RNA and help it to be translated.",
+   "images": []
+  },
+  {
+   "id": "translation",
+   "name": "Translation",
+   "parent": "bc_nucleic",
+   "etymology": "Latin translatio 'carrying across'",
+   "function": "Building of a protein at the ribosome according to the order of codons.",
+   "images": [],
+   "synonyms": [
+    "protein synthesis"
+   ]
+  },
+  {
+   "id": "genetic_code",
+   "name": "Genetic code",
+   "parent": "translation",
+   "etymology": "Latin codex 'book'",
+   "function": "Assignment of base triplets to amino acids, nearly the same in all living things.",
+   "images": []
+  },
+  {
+   "id": "codon",
+   "name": "Codon",
+   "parent": "translation",
+   "etymology": "Latin codex 'book'",
+   "function": "Three bases of messenger RNA that stand for one amino acid or a stop.",
+   "images": []
+  },
+  {
+   "id": "anticodon",
+   "name": "Anticodon",
+   "parent": "translation",
+   "etymology": "Greek anti 'against'",
+   "function": "Three bases of transfer RNA that pair with the codon.",
+   "images": []
+  },
+  {
+   "id": "ribosome",
+   "name": "Ribosome",
+   "parent": "translation",
+   "etymology": "after ribose + Greek soma 'body'",
+   "function": "Machine of RNA and protein that links amino acids into chains.",
+   "images": []
+  },
+  {
+   "id": "trna_synthetase",
+   "name": "Aminoacyl-tRNA synthetase",
+   "parent": "translation",
+   "etymology": "Greek synthesis 'putting together'",
+   "function": "Loads each transfer RNA with the correct amino acid using ATP.",
+   "images": []
+  },
+  {
+   "id": "antibiotic_translation",
+   "name": "Antibiotics against protein synthesis",
+   "parent": "translation",
+   "etymology": "Greek anti 'against' + bios 'life'",
+   "function": "Drugs such as tetracyclines and macrolides that block the different bacterial ribosome.",
+   "images": []
+  },
+  {
+   "id": "ubiquitin_proteasome",
+   "name": "Ubiquitin-proteasome system",
+   "parent": "translation",
+   "etymology": "Latin ubique 'everywhere'",
+   "function": "Marks unwanted proteins with ubiquitin and cuts them up in the proteasome.",
+   "images": []
+  },
+  {
+   "id": "bc_metabolism",
+   "name": "Carbohydrate and energy metabolism",
+   "parent": "biochemistry",
+   "etymology": "Greek metabole 'change'",
+   "function": "Pathways that break down, build and store sugar and turn fuel into ATP.",
+   "images": []
+  },
+  {
+   "id": "metabolism_principles",
+   "name": "Principles of metabolism",
+   "parent": "bc_metabolism",
+   "etymology": "Greek metabole 'change'",
+   "function": "Terms and ideas that describe all pathways of the cell.",
+   "images": []
+  },
+  {
+   "id": "catabolism",
+   "name": "Catabolism",
+   "parent": "metabolism_principles",
+   "etymology": "Greek kata 'down' + ballein 'to throw'",
+   "function": "Breaking down of molecules that yields energy and reduced coenzymes.",
+   "images": []
+  },
+  {
+   "id": "anabolism",
+   "name": "Anabolism",
+   "parent": "metabolism_principles",
+   "etymology": "Greek ana 'up' + ballein 'to throw'",
+   "function": "Building of larger molecules at the cost of ATP and NADPH.",
+   "images": []
+  },
+  {
+   "id": "compartmentation",
+   "name": "Compartmentation",
+   "parent": "metabolism_principles",
+   "etymology": "Latin compartiri 'to divide'",
+   "function": "Separation of pathways into cytosol, mitochondria and other spaces so that they can be steered apart.",
+   "images": []
+  },
+  {
+   "id": "mitochondrion",
+   "name": "Mitochondrion",
+   "parent": "metabolism_principles",
+   "etymology": "Greek mitos 'thread' + chondrion 'granule'",
+   "function": "Organelle of the citric acid cycle, fatty acid breakdown and respiratory chain.",
+   "images": []
+  },
+  {
+   "id": "cytosol",
+   "name": "Cytosol",
+   "parent": "metabolism_principles",
+   "etymology": "Greek kytos 'cell' + Latin solutio 'solution'",
+   "function": "Cell fluid where glycolysis and fatty acid synthesis take place.",
+   "images": []
+  },
+  {
+   "id": "glycolysis",
+   "name": "Glycolysis",
+   "parent": "bc_metabolism",
+   "etymology": "Greek glykys 'sweet' + lysis 'loosening'",
+   "function": "Splits one glucose into two pyruvate in the cytosol with a net gain of 2 ATP.",
+   "images": []
+  },
+  {
+   "id": "g6p",
+   "name": "Glucose 6-phosphate",
+   "parent": "glycolysis",
+   "etymology": "Greek gleukos 'sweet wine'",
+   "function": "Trapped form of glucose at the branch point of several pathways.",
+   "images": []
+  },
+  {
+   "id": "f6p",
+   "name": "Fructose 6-phosphate",
+   "parent": "glycolysis",
+   "etymology": "Latin fructus 'fruit'",
+   "function": "Isomer of glucose 6-phosphate that is phosphorylated a second time.",
+   "images": []
+  },
+  {
+   "id": "f16bp",
+   "name": "Fructose 1,6-bisphosphate",
+   "parent": "glycolysis",
+   "etymology": "Latin fructus 'fruit' + bis 'twice'",
+   "function": "Sugar with two phosphates that is split into two three-carbon pieces.",
+   "images": []
+  },
+  {
+   "id": "dhap",
+   "name": "Dihydroxyacetone phosphate",
+   "parent": "glycolysis",
+   "etymology": "Latin acetum 'vinegar'",
+   "function": "Three-carbon sugar that links glycolysis with glycerol metabolism.",
+   "images": [],
+   "synonyms": [
+    "DHAP"
+   ]
+  },
+  {
+   "id": "gap3p",
+   "name": "Glyceraldehyde 3-phosphate",
+   "parent": "glycolysis",
+   "etymology": "Greek glykys 'sweet' + German Aldehyd",
+   "function": "Three-carbon sugar whose oxidation yields NADH.",
+   "images": [],
+   "synonyms": [
+    "GAP"
+   ]
+  },
+  {
+   "id": "bpg13",
+   "name": "1,3-Bisphosphoglycerate",
+   "parent": "glycolysis",
+   "etymology": "Latin bis 'twice'",
+   "function": "Energy-rich intermediate that passes a phosphate directly to ADP.",
+   "images": []
+  },
+  {
+   "id": "pg3",
+   "name": "3-Phosphoglycerate",
+   "parent": "glycolysis",
+   "etymology": "Greek phosphoros 'light bearer'",
+   "function": "Intermediate that is also the starting point of serine synthesis.",
+   "images": []
+  },
+  {
+   "id": "pep",
+   "name": "Phosphoenolpyruvate",
+   "parent": "glycolysis",
+   "etymology": "Greek pyr 'fire' + Latin uva 'grape'",
+   "function": "Very energy-rich compound that delivers the last ATP of glycolysis.",
+   "images": [],
+   "synonyms": [
+    "PEP"
+   ]
+  },
+  {
+   "id": "pyruvate",
+   "name": "Pyruvate",
+   "parent": "glycolysis",
+   "etymology": "Greek pyr 'fire' + Latin uva 'grape'",
+   "function": "End product of glycolysis that can become acetyl-CoA, lactate, alanine or oxaloacetate.",
+   "images": [],
+   "synonyms": [
+    "pyruvic acid"
+   ]
+  },
+  {
+   "id": "lactate",
+   "name": "Lactate",
+   "parent": "glycolysis",
+   "etymology": "Latin lac 'milk'",
+   "function": "Formed without oxygen to regenerate NAD+; the liver turns it back into glucose.",
+   "images": [],
+   "synonyms": [
+    "lactic acid"
+   ]
+  },
+  {
+   "id": "hexokinase",
+   "name": "Hexokinase",
+   "parent": "glycolysis",
+   "etymology": "Greek hex 'six' + kinein 'to move'",
+   "function": "First step in most tissues; high affinity and inhibited by its product.",
+   "images": []
+  },
+  {
+   "id": "glucokinase",
+   "name": "Glucokinase",
+   "parent": "glycolysis",
+   "etymology": "Greek gleukos 'sweet wine' + kinein 'to move'",
+   "function": "Liver and pancreas form with low affinity that works when blood sugar is high.",
+   "images": []
+  },
+  {
+   "id": "pfk1",
+   "name": "Phosphofructokinase 1",
+   "parent": "glycolysis",
+   "etymology": "Latin fructus 'fruit' + Greek kinein 'to move'",
+   "function": "Pacemaker of glycolysis, slowed by ATP and citrate and driven by AMP.",
+   "images": [],
+   "synonyms": [
+    "PFK-1"
+   ]
+  },
+  {
+   "id": "pyruvate_kinase",
+   "name": "Pyruvate kinase",
+   "parent": "glycolysis",
+   "etymology": "Greek pyr 'fire' + kinein 'to move'",
+   "function": "Last step of glycolysis; hereditary deficiency destroys red blood cells.",
+   "images": []
+  },
+  {
+   "id": "f26bp",
+   "name": "Fructose 2,6-bisphosphate",
+   "parent": "glycolysis",
+   "etymology": "Latin fructus 'fruit' + bis 'twice'",
+   "function": "Signal molecule of the liver that speeds up glycolysis after a meal.",
+   "images": []
+  },
+  {
+   "id": "gluconeogenesis",
+   "name": "Gluconeogenesis",
+   "parent": "bc_metabolism",
+   "etymology": "Greek gleukos 'sweet wine' + neos 'new' + genesis 'origin'",
+   "function": "New formation of glucose from lactate, glycerol and amino acids, mainly in the liver during fasting.",
+   "images": []
+  },
+  {
+   "id": "pyruvate_carboxylase",
+   "name": "Pyruvate carboxylase",
+   "parent": "gluconeogenesis",
+   "etymology": "Latin carbo 'coal'",
+   "function": "Turns pyruvate into oxaloacetate with biotin and is switched on by acetyl-CoA.",
+   "images": []
+  },
+  {
+   "id": "pepck",
+   "name": "PEP carboxykinase",
+   "parent": "gluconeogenesis",
+   "etymology": "Latin carbo 'coal' + Greek kinein 'to move'",
+   "function": "Turns oxaloacetate into phosphoenolpyruvate using GTP.",
+   "images": [],
+   "synonyms": [
+    "PEPCK"
+   ]
+  },
+  {
+   "id": "fbpase",
+   "name": "Fructose 1,6-bisphosphatase",
+   "parent": "gluconeogenesis",
+   "etymology": "Latin fructus 'fruit'",
+   "function": "Bypasses phosphofructokinase and is the pacemaker of new glucose formation.",
+   "images": []
+  },
+  {
+   "id": "g6pase",
+   "name": "Glucose 6-phosphatase",
+   "parent": "gluconeogenesis",
+   "etymology": "Greek gleukos 'sweet wine'",
+   "function": "Releases free glucose into the blood; present in liver and kidney but not in muscle.",
+   "images": []
+  },
+  {
+   "id": "cori_cycle",
+   "name": "Cori cycle",
+   "parent": "gluconeogenesis",
+   "etymology": "after the biochemists Carl and Gerty Cori",
+   "function": "Muscle sends lactate to the liver and receives glucose back.",
+   "images": []
+  },
+  {
+   "id": "glycogen_metabolism",
+   "name": "Glycogen metabolism",
+   "parent": "bc_metabolism",
+   "etymology": "Greek glykys 'sweet'",
+   "function": "Filling and emptying of the glucose store.",
+   "images": []
+  },
+  {
+   "id": "glycogenesis",
+   "name": "Glycogen synthesis",
+   "parent": "glycogen_metabolism",
+   "etymology": "Greek glykys 'sweet' + genesis 'origin'",
+   "function": "Storage of glucose after meals, promoted by insulin.",
+   "images": [],
+   "synonyms": [
+    "glycogenesis"
+   ]
+  },
+  {
+   "id": "glycogenolysis",
+   "name": "Glycogen breakdown",
+   "parent": "glycogen_metabolism",
+   "etymology": "Greek glykys 'sweet' + lysis 'loosening'",
+   "function": "Release of glucose units, promoted by glucagon and adrenaline.",
+   "images": [],
+   "synonyms": [
+    "glycogenolysis"
+   ]
+  },
+  {
+   "id": "g1p",
+   "name": "Glucose 1-phosphate",
+   "parent": "glycogen_metabolism",
+   "etymology": "Greek gleukos 'sweet wine'",
+   "function": "Link between glycogen and glucose 6-phosphate.",
+   "images": []
+  },
+  {
+   "id": "udp_glucose",
+   "name": "UDP-glucose",
+   "parent": "glycogen_metabolism",
+   "etymology": "English uridine diphosphate",
+   "function": "Activated glucose that is added to the growing glycogen chain.",
+   "images": []
+  },
+  {
+   "id": "glycogen_synthase",
+   "name": "Glycogen synthase",
+   "parent": "glycogen_metabolism",
+   "etymology": "Greek synthesis 'putting together'",
+   "function": "Pacemaker of storage; active when dephosphorylated.",
+   "images": []
+  },
+  {
+   "id": "glycogen_phosphorylase",
+   "name": "Glycogen phosphorylase",
+   "parent": "glycogen_metabolism",
+   "etymology": "Greek phosphoros 'light bearer'",
+   "function": "Pacemaker of breakdown; active when phosphorylated.",
+   "images": []
+  },
+  {
+   "id": "ppp",
+   "name": "Pentose phosphate pathway",
+   "parent": "bc_metabolism",
+   "etymology": "Greek pente 'five'",
+   "function": "Side path of glucose that supplies NADPH and ribose.",
+   "images": []
+  },
+  {
+   "id": "g6pdh",
+   "name": "Glucose 6-phosphate dehydrogenase",
+   "parent": "ppp",
+   "etymology": "Latin de 'away' + Greek hydor 'water'",
+   "function": "Pacemaker of the pathway; its deficiency makes red cells burst under oxidative stress.",
+   "images": [],
+   "synonyms": [
+    "G6PD"
+   ]
+  },
+  {
+   "id": "ribose5p",
+   "name": "Ribose 5-phosphate",
+   "parent": "ppp",
+   "etymology": "Greek phosphoros 'light bearer'",
+   "function": "Activated sugar that is needed to build all nucleotides.",
+   "images": []
+  },
+  {
+   "id": "pdh_complex",
+   "name": "Pyruvate oxidation",
+   "parent": "bc_metabolism",
+   "etymology": "Greek pyr 'fire' + oxys 'sharp'",
+   "function": "Bridge from glycolysis to the citric acid cycle inside the mitochondrion.",
+   "images": []
+  },
+  {
+   "id": "pyruvate_dehydrogenase",
+   "name": "Pyruvate dehydrogenase",
+   "parent": "pdh_complex",
+   "etymology": "Latin de 'away' + Greek hydor 'water'",
+   "function": "Complex with five coenzymes that turns pyruvate into acetyl-CoA, irreversibly.",
+   "images": [],
+   "synonyms": [
+    "PDH"
+   ]
+  },
+  {
+   "id": "acetyl_coa",
+   "name": "Acetyl-CoA",
+   "parent": "pdh_complex",
+   "etymology": "Latin acetum 'vinegar'",
+   "function": "Meeting point of the breakdown of sugar, fat and protein.",
+   "images": [],
+   "synonyms": [
+    "acetyl coenzyme A"
+   ]
+  },
+  {
+   "id": "tca_cycle",
+   "name": "Citric acid cycle",
+   "parent": "bc_metabolism",
+   "etymology": "Latin citrus 'citron tree'",
+   "function": "Oxidises acetyl groups to carbon dioxide and loads NADH and FADH2.",
+   "images": [],
+   "synonyms": [
+    "Krebs cycle",
+    "TCA cycle"
+   ]
+  },
+  {
+   "id": "citrate",
+   "name": "Citrate",
+   "parent": "tca_cycle",
+   "etymology": "Latin citrus 'citron tree'",
+   "function": "Formed from oxaloacetate and acetyl-CoA; also leaves the mitochondrion for fat synthesis.",
+   "images": []
+  },
+  {
+   "id": "isocitrate",
+   "name": "Isocitrate",
+   "parent": "tca_cycle",
+   "etymology": "Greek isos 'equal' + Latin citrus 'citron tree'",
+   "function": "Isomer of citrate whose oxidation releases the first carbon dioxide.",
+   "images": []
+  },
+  {
+   "id": "alpha_ketoglutarate",
+   "name": "Alpha-ketoglutarate",
+   "parent": "tca_cycle",
+   "etymology": "Latin gluten 'glue'",
+   "function": "Junction between the cycle and amino acid metabolism.",
+   "images": [],
+   "synonyms": [
+    "2-oxoglutarate"
+   ]
+  },
+  {
+   "id": "succinyl_coa",
+   "name": "Succinyl-CoA",
+   "parent": "tca_cycle",
+   "etymology": "Latin succinum 'amber'",
+   "function": "Energy-rich intermediate and starting material of haem.",
+   "images": []
+  },
+  {
+   "id": "succinate",
+   "name": "Succinate",
+   "parent": "tca_cycle",
+   "etymology": "Latin succinum 'amber'",
+   "function": "Oxidised directly at complex II of the respiratory chain.",
+   "images": []
+  },
+  {
+   "id": "fumarate",
+   "name": "Fumarate",
+   "parent": "tca_cycle",
+   "etymology": "after the plant fumitory",
+   "function": "Intermediate that also arises in the urea cycle.",
+   "images": []
+  },
+  {
+   "id": "malate",
+   "name": "Malate",
+   "parent": "tca_cycle",
+   "etymology": "Latin malum 'apple'",
+   "function": "Intermediate that can cross the mitochondrial membrane and carry electrons.",
+   "images": []
+  },
+  {
+   "id": "oxaloacetate",
+   "name": "Oxaloacetate",
+   "parent": "tca_cycle",
+   "etymology": "Greek oxalis 'sorrel'",
+   "function": "Takes up the acetyl group and is regenerated at the end of each turn.",
+   "images": []
+  },
+  {
+   "id": "isocitrate_dehydrogenase",
+   "name": "Isocitrate dehydrogenase",
+   "parent": "tca_cycle",
+   "etymology": "Latin de 'away' + Greek hydor 'water'",
+   "function": "Pacemaker of the cycle, switched on by ADP and calcium and slowed by NADH.",
+   "images": []
+  },
+  {
+   "id": "respiratory_chain",
+   "name": "Respiratory chain",
+   "parent": "bc_metabolism",
+   "etymology": "Latin respirare 'to breathe'",
+   "function": "Complexes of the inner mitochondrial membrane that pass electrons to oxygen and pump protons.",
+   "images": [],
+   "synonyms": [
+    "electron transport chain"
+   ]
+  },
+  {
+   "id": "complex_1",
+   "name": "Complex I",
+   "parent": "respiratory_chain",
+   "etymology": "Latin complexus 'embrace'",
+   "function": "NADH dehydrogenase that accepts electrons from NADH and pumps protons.",
+   "images": [],
+   "synonyms": [
+    "NADH dehydrogenase"
+   ]
+  },
+  {
+   "id": "complex_2",
+   "name": "Complex II",
+   "parent": "respiratory_chain",
+   "etymology": "Latin complexus 'embrace'",
+   "function": "Succinate dehydrogenase, which feeds electrons in without pumping protons.",
+   "images": [],
+   "synonyms": [
+    "succinate dehydrogenase"
+   ]
+  },
+  {
+   "id": "ubiquinone",
+   "name": "Ubiquinone",
+   "parent": "respiratory_chain",
+   "etymology": "Latin ubique 'everywhere'",
+   "function": "Mobile carrier in the membrane that collects electrons from complexes I and II.",
+   "images": [],
+   "synonyms": [
+    "coenzyme Q10"
+   ]
+  },
+  {
+   "id": "complex_3",
+   "name": "Complex III",
+   "parent": "respiratory_chain",
+   "etymology": "Latin complexus 'embrace'",
+   "function": "Passes electrons from ubiquinone to cytochrome c and pumps protons.",
+   "images": []
+  },
+  {
+   "id": "cytochrome_c",
+   "name": "Cytochrome c",
+   "parent": "respiratory_chain",
+   "etymology": "Greek kytos 'cell' + chroma 'colour'",
+   "function": "Small haem protein; when released into the cytosol it triggers programmed cell death.",
+   "images": []
+  },
+  {
+   "id": "complex_4",
+   "name": "Complex IV",
+   "parent": "respiratory_chain",
+   "etymology": "Latin complexus 'embrace'",
+   "function": "Reduces oxygen to water; blocked by cyanide and carbon monoxide.",
+   "images": [],
+   "synonyms": [
+    "cytochrome c oxidase"
+   ]
+  },
+  {
+   "id": "atp_synthase",
+   "name": "ATP synthase",
+   "parent": "respiratory_chain",
+   "etymology": "Greek synthesis 'putting together'",
+   "function": "Rotary enzyme that makes ATP from the backflow of protons.",
+   "images": [],
+   "synonyms": [
+    "complex V"
+   ]
+  },
+  {
+   "id": "proton_gradient",
+   "name": "Proton gradient",
+   "parent": "respiratory_chain",
+   "etymology": "Greek protos 'first' + Latin gradus 'step'",
+   "function": "Difference of protons across the inner membrane that stores the energy of the electrons.",
+   "images": []
+  },
+  {
+   "id": "uncoupling",
+   "name": "Uncoupling",
+   "parent": "respiratory_chain",
+   "etymology": "Latin copula 'a bond'",
+   "function": "Protons flow back past ATP synthase, so that energy becomes heat, as in brown fat.",
+   "images": []
+  },
+  {
+   "id": "reactive_oxygen_species",
+   "name": "Reactive oxygen species",
+   "parent": "respiratory_chain",
+   "etymology": "Latin reagere 'to act back'",
+   "function": "Aggressive by-products of respiration and defence that damage lipids, proteins and DNA.",
+   "images": [],
+   "synonyms": [
+    "ROS"
+   ]
+  },
+  {
+   "id": "bc_lipid_metabolism",
+   "name": "Lipid metabolism",
+   "parent": "biochemistry",
+   "etymology": "Greek lipos 'fat' + metabole 'change'",
+   "function": "Breakdown, synthesis and transport of fats and cholesterol.",
+   "images": []
+  },
+  {
+   "id": "fat_breakdown",
+   "name": "Fat breakdown",
+   "parent": "bc_lipid_metabolism",
+   "etymology": "Greek lipos 'fat' + lysis 'loosening'",
+   "function": "Release of fatty acids from fat tissue and their oxidation.",
+   "images": []
+  },
+  {
+   "id": "lipolysis",
+   "name": "Lipolysis",
+   "parent": "fat_breakdown",
+   "etymology": "Greek lipos 'fat' + lysis 'loosening'",
+   "function": "Splitting of stored fat into glycerol and fatty acids, driven by adrenaline and blocked by insulin.",
+   "images": []
+  },
+  {
+   "id": "hormone_sensitive_lipase",
+   "name": "Hormone-sensitive lipase",
+   "parent": "fat_breakdown",
+   "etymology": "Greek horman 'to set in motion' + lipos 'fat'",
+   "function": "Key enzyme of fat tissue that is switched on by phosphorylation.",
+   "images": []
+  },
+  {
+   "id": "acyl_coa",
+   "name": "Acyl-CoA",
+   "parent": "fat_breakdown",
+   "etymology": "Latin acidus 'sour'",
+   "function": "Activated fatty acid bound to coenzyme A.",
+   "images": []
+  },
+  {
+   "id": "carnitine_shuttle",
+   "name": "Carnitine shuttle",
+   "parent": "fat_breakdown",
+   "etymology": "Latin caro 'flesh'",
+   "function": "Carries long fatty acids into the mitochondrion and is blocked by malonyl-CoA.",
+   "images": []
+  },
+  {
+   "id": "beta_oxidation",
+   "name": "Beta oxidation",
+   "parent": "fat_breakdown",
+   "etymology": "Greek beta 'second letter' + oxys 'sharp'",
+   "function": "Cuts fatty acids in steps of two carbons into acetyl-CoA, yielding NADH and FADH2.",
+   "images": []
+  },
+  {
+   "id": "ketone_metabolism",
+   "name": "Ketone bodies",
+   "parent": "bc_lipid_metabolism",
+   "etymology": "German Keton from Aketon 'acetone'",
+   "function": "Water-soluble fuel the liver makes from fat during fasting.",
+   "images": []
+  },
+  {
+   "id": "ketogenesis",
+   "name": "Ketogenesis",
+   "parent": "ketone_metabolism",
+   "etymology": "German Keton + Greek genesis 'origin'",
+   "function": "Formation in liver mitochondria when acetyl-CoA piles up.",
+   "images": []
+  },
+  {
+   "id": "acetoacetate",
+   "name": "Acetoacetate",
+   "parent": "ketone_metabolism",
+   "etymology": "Latin acetum 'vinegar'",
+   "function": "First ketone body, used by muscle, heart and after adaptation by the brain.",
+   "images": []
+  },
+  {
+   "id": "beta_hydroxybutyrate",
+   "name": "Beta-hydroxybutyrate",
+   "parent": "ketone_metabolism",
+   "etymology": "Latin butyrum 'butter'",
+   "function": "Most abundant ketone body in the blood during fasting.",
+   "images": []
+  },
+  {
+   "id": "acetone",
+   "name": "Acetone",
+   "parent": "ketone_metabolism",
+   "etymology": "Latin acetum 'vinegar'",
+   "function": "Arises spontaneously and is breathed out; it causes the fruity smell in ketoacidosis.",
+   "images": []
+  },
+  {
+   "id": "ketoacidosis",
+   "name": "Ketoacidosis",
+   "parent": "ketone_metabolism",
+   "etymology": "German Keton + Latin acidus 'sour'",
+   "function": "Dangerous acidification by ketone bodies, typical of insulin deficiency.",
+   "images": []
+  },
+  {
+   "id": "fat_synthesis",
+   "name": "Fat synthesis",
+   "parent": "bc_lipid_metabolism",
+   "etymology": "Greek synthesis 'putting together'",
+   "function": "Making of fatty acids and fat from surplus energy.",
+   "images": []
+  },
+  {
+   "id": "lipogenesis",
+   "name": "Fatty acid synthesis",
+   "parent": "fat_synthesis",
+   "etymology": "Greek lipos 'fat' + genesis 'origin'",
+   "function": "Building of fatty acids from acetyl-CoA in the cytosol using NADPH.",
+   "images": [],
+   "synonyms": [
+    "lipogenesis"
+   ]
+  },
+  {
+   "id": "acetyl_coa_carboxylase",
+   "name": "Acetyl-CoA carboxylase",
+   "parent": "fat_synthesis",
+   "etymology": "Latin acetum 'vinegar' + carbo 'coal'",
+   "function": "Pacemaker of fat synthesis, switched on by citrate and insulin.",
+   "images": []
+  },
+  {
+   "id": "malonyl_coa",
+   "name": "Malonyl-CoA",
+   "parent": "fat_synthesis",
+   "etymology": "Latin malum 'apple'",
+   "function": "Building unit of synthesis that at the same time stops fatty acid breakdown.",
+   "images": []
+  },
+  {
+   "id": "fatty_acid_synthase",
+   "name": "Fatty acid synthase",
+   "parent": "fat_synthesis",
+   "etymology": "Greek synthesis 'putting together'",
+   "function": "Multienzyme that lengthens the chain by two carbons per round up to palmitate.",
+   "images": []
+  },
+  {
+   "id": "palmitate",
+   "name": "Palmitate",
+   "parent": "fat_synthesis",
+   "etymology": "French palme 'palm tree'",
+   "function": "Saturated fatty acid with 16 carbons, the main product of synthesis.",
+   "images": [],
+   "synonyms": [
+    "palmitic acid"
+   ]
+  },
+  {
+   "id": "cholesterol_metabolism",
+   "name": "Cholesterol metabolism",
+   "parent": "bc_lipid_metabolism",
+   "etymology": "Greek chole 'bile' + stereos 'solid'",
+   "function": "Making, use, transport and removal of cholesterol.",
+   "images": []
+  },
+  {
+   "id": "hmg_coa_reductase",
+   "name": "HMG-CoA reductase",
+   "parent": "cholesterol_metabolism",
+   "etymology": "Latin reducere 'to lead back'",
+   "function": "Pacemaker of cholesterol synthesis and target of the statins.",
+   "images": []
+  },
+  {
+   "id": "mevalonate",
+   "name": "Mevalonate",
+   "parent": "cholesterol_metabolism",
+   "etymology": "after mevalonic acid",
+   "function": "Early intermediate from which cholesterol and ubiquinone are built.",
+   "images": []
+  },
+  {
+   "id": "statins",
+   "name": "Statins",
+   "parent": "cholesterol_metabolism",
+   "etymology": "Greek statos 'standing'",
+   "function": "Drugs that lower LDL cholesterol by inhibiting its synthesis in the liver.",
+   "images": []
+  },
+  {
+   "id": "srebp",
+   "name": "SREBP",
+   "parent": "cholesterol_metabolism",
+   "etymology": "English sterol regulatory element-binding protein",
+   "function": "Transcription factor that raises synthesis and uptake when the cell lacks cholesterol.",
+   "images": []
+  },
+  {
+   "id": "lipoproteins",
+   "name": "Lipoproteins",
+   "parent": "bc_lipid_metabolism",
+   "etymology": "Greek lipos 'fat' + proteios 'of first importance'",
+   "function": "Particles of lipid and protein that transport fats in the blood.",
+   "images": []
+  },
+  {
+   "id": "chylomicron",
+   "name": "Chylomicron",
+   "parent": "lipoproteins",
+   "etymology": "Greek chylos 'juice' + mikros 'small'",
+   "function": "Carries dietary fat from the gut through the lymph to the tissues.",
+   "images": [],
+   "synonyms": [
+    "Chylomicrons"
+   ]
+  },
+  {
+   "id": "vldl",
+   "name": "VLDL",
+   "parent": "lipoproteins",
+   "etymology": "English very low density lipoprotein",
+   "function": "Exports fat made in the liver to the tissues.",
+   "images": []
+  },
+  {
+   "id": "ldl",
+   "name": "LDL",
+   "parent": "lipoproteins",
+   "etymology": "English low density lipoprotein",
+   "function": "Delivers cholesterol to cells; high levels promote atherosclerosis.",
+   "images": []
+  },
+  {
+   "id": "hdl",
+   "name": "HDL",
+   "parent": "lipoproteins",
+   "etymology": "English high density lipoprotein",
+   "function": "Collects surplus cholesterol and returns it to the liver.",
+   "images": []
+  },
+  {
+   "id": "lipoprotein_lipase",
+   "name": "Lipoprotein lipase",
+   "parent": "lipoproteins",
+   "etymology": "Greek lipos 'fat'",
+   "function": "Enzyme on vessel walls that frees fatty acids from circulating particles.",
+   "images": []
+  },
+  {
+   "id": "ldl_receptor",
+   "name": "LDL receptor",
+   "parent": "lipoproteins",
+   "etymology": "Latin recipere 'to receive'",
+   "function": "Takes up LDL into cells; its hereditary defect causes very high cholesterol.",
+   "images": []
+  },
+  {
+   "id": "bc_nitrogen",
+   "name": "Nitrogen metabolism",
+   "parent": "biochemistry",
+   "etymology": "Greek nitron 'soda' + genes 'born'",
+   "function": "Breakdown of amino acids, disposal of nitrogen and building of nitrogen compounds.",
+   "images": []
+  },
+  {
+   "id": "aa_breakdown",
+   "name": "Amino acid breakdown",
+   "parent": "bc_nitrogen",
+   "etymology": "Latin degradare 'to step down'",
+   "function": "Removal of the amino group and use of the carbon skeleton.",
+   "images": []
+  },
+  {
+   "id": "transamination",
+   "name": "Transamination",
+   "parent": "aa_breakdown",
+   "etymology": "Latin trans 'across'",
+   "function": "Moves an amino group to a keto acid with pyridoxal phosphate.",
+   "images": []
+  },
+  {
+   "id": "alt_enzyme",
+   "name": "Alanine aminotransferase",
+   "parent": "aa_breakdown",
+   "etymology": "Latin trans 'across'",
+   "function": "Liver enzyme whose rise in blood indicates damaged liver cells.",
+   "images": [],
+   "synonyms": [
+    "ALT",
+    "GPT"
+   ]
+  },
+  {
+   "id": "ast_enzyme",
+   "name": "Aspartate aminotransferase",
+   "parent": "aa_breakdown",
+   "etymology": "Latin trans 'across'",
+   "function": "Transfers nitrogen onto oxaloacetate; rises with damage of liver, heart or muscle.",
+   "images": [],
+   "synonyms": [
+    "AST",
+    "GOT"
+   ]
+  },
+  {
+   "id": "oxidative_deamination",
+   "name": "Oxidative deamination",
+   "parent": "aa_breakdown",
+   "etymology": "Latin de 'away' + Greek oxys 'sharp'",
+   "function": "Glutamate dehydrogenase releases ammonia from glutamate in liver mitochondria.",
+   "images": []
+  },
+  {
+   "id": "ammonia",
+   "name": "Ammonia",
+   "parent": "aa_breakdown",
+   "etymology": "Greek ammoniakos 'of Ammon'",
+   "function": "Toxic to the brain; the liver converts it into urea.",
+   "images": []
+  },
+  {
+   "id": "glucogenic_aa",
+   "name": "Glucogenic and ketogenic amino acids",
+   "parent": "aa_breakdown",
+   "etymology": "Greek gleukos 'sweet wine' + genesis 'origin'",
+   "function": "Carbon skeletons yield either glucose precursors or ketone body precursors.",
+   "images": []
+  },
+  {
+   "id": "urea_cycle",
+   "name": "Urea cycle",
+   "parent": "bc_nitrogen",
+   "etymology": "Greek ouron 'urine'",
+   "function": "Liver pathway that packs two nitrogen atoms into harmless urea.",
+   "images": []
+  },
+  {
+   "id": "carbamoyl_phosphate",
+   "name": "Carbamoyl phosphate",
+   "parent": "urea_cycle",
+   "etymology": "Latin carbo 'coal' + Greek phosphoros 'light bearer'",
+   "function": "First product from ammonia and carbon dioxide in the mitochondrion.",
+   "images": []
+  },
+  {
+   "id": "cps1",
+   "name": "Carbamoyl phosphate synthetase I",
+   "parent": "urea_cycle",
+   "etymology": "Greek synthesis 'putting together'",
+   "function": "Pacemaker of the urea cycle that needs N-acetylglutamate.",
+   "images": []
+  },
+  {
+   "id": "ornithine",
+   "name": "Ornithine",
+   "parent": "urea_cycle",
+   "etymology": "Greek ornis 'bird'",
+   "function": "Carrier of the cycle that takes up carbamoyl phosphate.",
+   "images": []
+  },
+  {
+   "id": "citrulline",
+   "name": "Citrulline",
+   "parent": "urea_cycle",
+   "etymology": "Latin citrullus 'watermelon'",
+   "function": "Leaves the mitochondrion and combines with aspartate.",
+   "images": []
+  },
+  {
+   "id": "argininosuccinate",
+   "name": "Argininosuccinate",
+   "parent": "urea_cycle",
+   "etymology": "Greek argyros 'silver' + Latin succinum 'amber'",
+   "function": "Intermediate that is split into arginine and fumarate.",
+   "images": []
+  },
+  {
+   "id": "urea",
+   "name": "Urea",
+   "parent": "urea_cycle",
+   "etymology": "Greek ouron 'urine'",
+   "function": "Water-soluble end product of protein metabolism, excreted by the kidneys.",
+   "images": []
+  },
+  {
+   "id": "nucleotide_metabolism",
+   "name": "Nucleotide metabolism",
+   "parent": "bc_nitrogen",
+   "etymology": "Latin nucleus 'kernel'",
+   "function": "Making, recycling and breakdown of the bases.",
+   "images": []
+  },
+  {
+   "id": "purine_synthesis",
+   "name": "Purine synthesis",
+   "parent": "nucleotide_metabolism",
+   "etymology": "Latin purum 'pure'",
+   "function": "Builds the ring step by step on ribose phosphate.",
+   "images": []
+  },
+  {
+   "id": "pyrimidine_synthesis",
+   "name": "Pyrimidine synthesis",
+   "parent": "nucleotide_metabolism",
+   "etymology": "Greek synthesis 'putting together'",
+   "function": "Builds the ring first and then attaches it to ribose phosphate.",
+   "images": []
+  },
+  {
+   "id": "salvage_pathway",
+   "name": "Salvage pathway",
+   "parent": "nucleotide_metabolism",
+   "etymology": "Latin salvare 'to save'",
+   "function": "Reuses free bases and saves much energy.",
+   "images": [],
+   "synonyms": [
+    "salvage"
+   ]
+  },
+  {
+   "id": "ribonucleotide_reductase",
+   "name": "Ribonucleotide reductase",
+   "parent": "nucleotide_metabolism",
+   "etymology": "Latin reducere 'to lead back'",
+   "function": "Turns ribonucleotides into the deoxy forms needed for DNA.",
+   "images": []
+  },
+  {
+   "id": "thymidylate_synthase",
+   "name": "Thymidylate synthase",
+   "parent": "nucleotide_metabolism",
+   "etymology": "after the thymus gland",
+   "function": "Makes the thymine building block with folate; target of some cancer drugs.",
+   "images": []
+  },
+  {
+   "id": "xanthine_oxidase",
+   "name": "Xanthine oxidase",
+   "parent": "nucleotide_metabolism",
+   "etymology": "Greek xanthos 'yellow'",
+   "function": "Makes uric acid; allopurinol inhibits it.",
+   "images": []
+  },
+  {
+   "id": "uric_acid",
+   "name": "Uric acid",
+   "parent": "nucleotide_metabolism",
+   "etymology": "Greek ouron 'urine'",
+   "function": "Poorly soluble end product of purines; too much causes gout.",
+   "images": []
+  },
+  {
+   "id": "heme_metabolism",
+   "name": "Haem metabolism",
+   "parent": "bc_nitrogen",
+   "etymology": "Greek haima 'blood'",
+   "function": "Building of the oxygen-binding ring and its breakdown to bile pigments.",
+   "images": []
+  },
+  {
+   "id": "heme",
+   "name": "Haem",
+   "parent": "heme_metabolism",
+   "etymology": "Greek haima 'blood'",
+   "function": "Ring with a central iron ion in haemoglobin, myoglobin and cytochromes.",
+   "images": []
+  },
+  {
+   "id": "porphyrin",
+   "name": "Porphyrins",
+   "parent": "heme_metabolism",
+   "etymology": "Greek porphyra 'purple'",
+   "function": "Ring compounds from which haem is made; if they accumulate, a porphyria results.",
+   "images": []
+  },
+  {
+   "id": "ala_synthase",
+   "name": "ALA synthase",
+   "parent": "heme_metabolism",
+   "etymology": "Greek synthesis 'putting together'",
+   "function": "First and rate-limiting step of haem synthesis from succinyl-CoA and glycine.",
+   "images": []
+  },
+  {
+   "id": "biliverdin",
+   "name": "Biliverdin",
+   "parent": "heme_metabolism",
+   "etymology": "Latin bilis 'bile' + viridis 'green'",
+   "function": "Green first product when the haem ring is opened.",
+   "images": []
+  },
+  {
+   "id": "bilirubin",
+   "name": "Bilirubin",
+   "parent": "heme_metabolism",
+   "etymology": "Latin bilis 'bile' + ruber 'red'",
+   "function": "Yellow pigment carried on albumin to the liver; high levels cause jaundice.",
+   "images": []
+  },
+  {
+   "id": "glucuronidation",
+   "name": "Glucuronidation",
+   "parent": "heme_metabolism",
+   "etymology": "Greek gleukos 'sweet wine' + ouron 'urine'",
+   "function": "Coupling to glucuronic acid makes bilirubin and drugs water-soluble.",
+   "images": []
+  },
+  {
+   "id": "aa_derivatives",
+   "name": "Products from amino acids",
+   "parent": "bc_nitrogen",
+   "etymology": "Latin derivare 'to lead off'",
+   "function": "Messengers and other compounds made from single amino acids.",
+   "images": []
+  },
+  {
+   "id": "dopamine",
+   "name": "Dopamine",
+   "parent": "aa_derivatives",
+   "etymology": "English from DOPA and amine",
+   "function": "Made from tyrosine; steers movement and reward.",
+   "images": []
+  },
+  {
+   "id": "adrenaline",
+   "name": "Adrenaline",
+   "parent": "aa_derivatives",
+   "etymology": "Latin ad 'at' + ren 'kidney'",
+   "function": "Stress hormone of the adrenal medulla that mobilises sugar and fat.",
+   "images": [],
+   "synonyms": [
+    "epinephrine"
+   ]
+  },
+  {
+   "id": "noradrenaline",
+   "name": "Noradrenaline",
+   "parent": "aa_derivatives",
+   "etymology": "Latin ad 'at' + ren 'kidney'",
+   "function": "Messenger of the sympathetic nerves that raises blood pressure.",
+   "images": [],
+   "synonyms": [
+    "norepinephrine"
+   ]
+  },
+  {
+   "id": "serotonin",
+   "name": "Serotonin",
+   "parent": "aa_derivatives",
+   "etymology": "Latin serum 'whey' + Greek tonos 'tension'",
+   "function": "Made from tryptophan; influences mood, gut movement and platelets.",
+   "images": []
+  },
+  {
+   "id": "melatonin",
+   "name": "Melatonin",
+   "parent": "aa_derivatives",
+   "etymology": "Greek melas 'black' + tonos 'tension'",
+   "function": "Made from serotonin at night and times the sleep rhythm.",
+   "images": []
+  },
+  {
+   "id": "gaba",
+   "name": "GABA",
+   "parent": "aa_derivatives",
+   "etymology": "English gamma-aminobutyric acid",
+   "function": "Most important inhibitory transmitter of the brain, made from glutamate.",
+   "images": [],
+   "synonyms": [
+    "gamma-aminobutyric acid"
+   ]
+  },
+  {
+   "id": "histamine",
+   "name": "Histamine",
+   "parent": "aa_derivatives",
+   "etymology": "Greek histos 'web' + German Amin",
+   "function": "Made from histidine; acts in allergy and stimulates stomach acid.",
+   "images": []
+  },
+  {
+   "id": "nitric_oxide",
+   "name": "Nitric oxide",
+   "parent": "aa_derivatives",
+   "etymology": "Greek nitron 'soda' + oxys 'sharp'",
+   "function": "Gas made from arginine that widens blood vessels.",
+   "images": [],
+   "synonyms": [
+    "NO"
+   ]
+  },
+  {
+   "id": "creatine",
+   "name": "Creatine",
+   "parent": "aa_derivatives",
+   "etymology": "Greek kreas 'flesh'",
+   "function": "Made from arginine, glycine and methionine as an energy buffer of muscle.",
+   "images": []
+  },
+  {
+   "id": "creatinine",
+   "name": "Creatinine",
+   "parent": "aa_derivatives",
+   "etymology": "Greek kreas 'flesh'",
+   "function": "Breakdown product of creatine; its blood level measures kidney function.",
+   "images": []
+  },
+  {
+   "id": "melanin",
+   "name": "Melanin",
+   "parent": "aa_derivatives",
+   "etymology": "Greek melas 'black'",
+   "function": "Dark pigment from tyrosine that protects skin against UV light.",
+   "images": []
+  },
+  {
+   "id": "thyroid_hormones",
+   "name": "Thyroid hormones",
+   "parent": "aa_derivatives",
+   "etymology": "Greek thyreos 'shield'",
+   "function": "Made from tyrosine and iodine; they set the basal metabolic rate.",
+   "images": []
+  },
+  {
+   "id": "bc_integration",
+   "name": "Regulation of metabolism",
+   "parent": "biochemistry",
+   "etymology": "Latin integrare 'to make whole'",
+   "function": "How hormones and organs share the fuel in fed and fasting states.",
+   "images": []
+  },
+  {
+   "id": "signal_molecules",
+   "name": "Metabolic hormones and signals",
+   "parent": "bc_integration",
+   "etymology": "Greek horman 'to set in motion'",
+   "function": "Hormones and intracellular signals that switch whole pathways.",
+   "images": []
+  },
+  {
+   "id": "insulin",
+   "name": "Insulin",
+   "parent": "signal_molecules",
+   "etymology": "Latin insula 'island'",
+   "function": "Storage hormone of the beta cells that lowers blood glucose and promotes synthesis.",
+   "images": []
+  },
+  {
+   "id": "glucagon",
+   "name": "Glucagon",
+   "parent": "signal_molecules",
+   "etymology": "Greek gleukos 'sweet wine' + agein 'to lead'",
+   "function": "Hunger hormone of the alpha cells that raises blood glucose through the liver.",
+   "images": []
+  },
+  {
+   "id": "cortisol",
+   "name": "Cortisol",
+   "parent": "signal_molecules",
+   "etymology": "Latin cortex 'bark'",
+   "function": "Stress hormone that provides glucose by breaking down protein and fat over hours.",
+   "images": []
+  },
+  {
+   "id": "insulin_receptor",
+   "name": "Insulin receptor",
+   "parent": "signal_molecules",
+   "etymology": "Latin recipere 'to receive'",
+   "function": "Tyrosine kinase at the cell surface that passes on the insulin signal.",
+   "images": []
+  },
+  {
+   "id": "g_protein",
+   "name": "G protein",
+   "parent": "signal_molecules",
+   "etymology": "English guanine nucleotide-binding protein",
+   "function": "Switch that is on with GTP and links receptors to enzymes.",
+   "images": []
+  },
+  {
+   "id": "adenylate_cyclase",
+   "name": "Adenylyl cyclase",
+   "parent": "signal_molecules",
+   "etymology": "Greek aden 'gland' + kyklos 'circle'",
+   "function": "Membrane enzyme that makes cyclic AMP from ATP.",
+   "images": [],
+   "synonyms": [
+    "Adenylate cyclase"
+   ]
+  },
+  {
+   "id": "protein_kinase_a",
+   "name": "Protein kinase A",
+   "parent": "signal_molecules",
+   "etymology": "Greek kinein 'to move'",
+   "function": "Activated by cyclic AMP; phosphorylates the key enzymes of fuel release.",
+   "images": [],
+   "synonyms": [
+    "PKA"
+   ]
+  },
+  {
+   "id": "ampk",
+   "name": "AMP-activated protein kinase",
+   "parent": "signal_molecules",
+   "etymology": "Greek kinein 'to move'",
+   "function": "Energy sensor that stops synthesis and starts breakdown when ATP runs low.",
+   "images": [],
+   "synonyms": [
+    "AMPK"
+   ]
+  },
+  {
+   "id": "mtor",
+   "name": "mTOR",
+   "parent": "signal_molecules",
+   "etymology": "English mechanistic target of rapamycin",
+   "function": "Growth switch that favours protein and lipid synthesis when nutrients are plentiful.",
+   "images": []
+  },
+  {
+   "id": "fed_fasting",
+   "name": "Fed and fasting states",
+   "parent": "bc_integration",
+   "etymology": "Old English faestan 'to hold fast'",
+   "function": "Sequence of fuel supply after a meal and during hunger.",
+   "images": []
+  },
+  {
+   "id": "fed_state",
+   "name": "Fed state",
+   "parent": "fed_fasting",
+   "etymology": "Latin resorbere 'to suck back'",
+   "function": "Insulin dominates and glucose is burned or stored as glycogen and fat.",
+   "images": []
+  },
+  {
+   "id": "early_fasting",
+   "name": "Fasting state",
+   "parent": "fed_fasting",
+   "etymology": "Latin post 'after' + resorbere 'to suck back'",
+   "function": "Liver glycogen keeps blood glucose up for about a day.",
+   "images": []
+  },
+  {
+   "id": "starvation",
+   "name": "Prolonged starvation",
+   "parent": "fed_fasting",
+   "etymology": "Old English steorfan 'to die'",
+   "function": "Fat and ketone bodies become the main fuel and spare muscle protein.",
+   "images": []
+  },
+  {
+   "id": "exercise_metabolism",
+   "name": "Metabolism during exercise",
+   "parent": "fed_fasting",
+   "etymology": "Latin exercere 'to keep busy'",
+   "function": "Creatine phosphate, then glycolysis and finally oxidation of sugar and fat supply ATP.",
+   "images": []
+  },
+  {
+   "id": "organ_metabolism",
+   "name": "Organ specialisation",
+   "parent": "bc_integration",
+   "etymology": "Latin species 'kind'",
+   "function": "Each organ prefers certain fuels and takes on certain tasks.",
+   "images": []
+  },
+  {
+   "id": "liver",
+   "name": "Liver",
+   "parent": "organ_metabolism",
+   "etymology": "Old English lifer 'liver'",
+   "function": "Central organ that stores, converts and distributes nutrients and detoxifies.",
+   "images": []
+  },
+  {
+   "id": "brain",
+   "name": "Brain",
+   "parent": "organ_metabolism",
+   "etymology": "Old English braegen 'brain'",
+   "function": "Uses mainly glucose and in long fasting also ketone bodies.",
+   "images": []
+  },
+  {
+   "id": "skeletal_muscle",
+   "name": "Skeletal muscle",
+   "parent": "organ_metabolism",
+   "etymology": "Latin musculus 'little mouse'",
+   "function": "Largest glucose consumer after meals and protein reserve in hunger.",
+   "images": []
+  },
+  {
+   "id": "adipose_tissue",
+   "name": "Adipose tissue",
+   "parent": "organ_metabolism",
+   "etymology": "Latin adeps 'fat'",
+   "function": "Stores triglycerides and releases hormones such as leptin.",
+   "images": []
+  },
+  {
+   "id": "red_blood_cell",
+   "name": "Red blood cell",
+   "parent": "organ_metabolism",
+   "etymology": "Greek erythros 'red'",
+   "function": "Has no mitochondria and lives on glycolysis alone.",
+   "images": [],
+   "synonyms": [
+    "erythrocyte"
+   ]
+  },
+  {
+   "id": "cytochrome_p450",
+   "name": "Cytochrome P450",
+   "parent": "organ_metabolism",
+   "etymology": "Greek kytos 'cell' + chroma 'colour'",
+   "function": "Family of liver enzymes that oxidise drugs and other foreign substances.",
+   "images": [],
+   "synonyms": [
+    "CYP450"
+   ]
+  },
+  {
+   "id": "alcohol_metabolism",
+   "name": "Alcohol breakdown",
+   "parent": "organ_metabolism",
+   "etymology": "Arabic al-kuhl 'fine powder'",
+   "function": "The liver turns ethanol into acetaldehyde and acetate, which raises NADH.",
+   "images": [],
+   "synonyms": [
+    "ethanol metabolism"
+   ]
+  },
+  {
+   "id": "metabolic_disorders",
+   "name": "Metabolic disorders",
+   "parent": "bc_integration",
+   "etymology": "Greek metabole 'change'",
+   "function": "Diseases that arise from a failing step of metabolism.",
+   "images": []
+  },
+  {
+   "id": "diabetes",
+   "name": "Diabetes mellitus",
+   "parent": "metabolic_disorders",
+   "etymology": "Greek diabetes 'passer-through' + Latin mellitus 'honey-sweet'",
+   "function": "Lack or weak effect of insulin keeps blood glucose high.",
+   "images": []
+  },
+  {
+   "id": "phenylketonuria",
+   "name": "Phenylketonuria",
+   "parent": "metabolic_disorders",
+   "etymology": "Greek phainein 'to shine' + ouron 'urine'",
+   "function": "Lack of phenylalanine hydroxylase; newborn screening and diet prevent brain damage.",
+   "images": [],
+   "synonyms": [
+    "PKU"
+   ]
+  },
+  {
+   "id": "galactosemia",
+   "name": "Galactosaemia",
+   "parent": "metabolic_disorders",
+   "etymology": "Greek gala 'milk' + haima 'blood'",
+   "function": "Galactose cannot be converted; milk makes affected infants ill.",
+   "images": []
+  },
+  {
+   "id": "lactose_intolerance",
+   "name": "Lactose intolerance",
+   "parent": "metabolic_disorders",
+   "etymology": "Latin lac 'milk' + tolerare 'to bear'",
+   "function": "Falling lactase activity leads to bloating and diarrhoea after milk.",
+   "images": []
+  },
+  {
+   "id": "glycogen_storage_disease",
+   "name": "Glycogen storage diseases",
+   "parent": "metabolic_disorders",
+   "etymology": "Greek glykys 'sweet'",
+   "function": "Enzyme defects that leave glycogen stuck in liver or muscle.",
+   "images": [],
+   "synonyms": [
+    "glycogenoses"
+   ]
+  },
+  {
+   "id": "mcad_deficiency",
+   "name": "MCAD deficiency",
+   "parent": "metabolic_disorders",
+   "etymology": "English medium-chain acyl-CoA dehydrogenase",
+   "function": "Medium-chain fats cannot be broken down, so fasting leads to low blood sugar.",
+   "images": []
+  },
+  {
+   "id": "familial_hypercholesterolemia",
+   "name": "Familial hypercholesterolaemia",
+   "parent": "metabolic_disorders",
+   "etymology": "Greek hyper 'over' + chole 'bile'",
+   "function": "Inherited high LDL cholesterol with early heart attacks.",
+   "images": []
+  },
+  {
+   "id": "gout",
+   "name": "Gout",
+   "parent": "metabolic_disorders",
+   "etymology": "Latin gutta 'drop'",
+   "function": "Uric acid crystals inflame joints, classically the big toe.",
+   "images": []
+  },
+  {
+   "id": "jaundice",
+   "name": "Jaundice",
+   "parent": "metabolic_disorders",
+   "etymology": "French jaune 'yellow'",
+   "function": "Yellow skin and eyes through too much bilirubin in the blood.",
+   "images": [],
+   "synonyms": [
+    "icterus"
+   ]
+  },
+  {
+   "id": "urea_cycle_defect",
+   "name": "Urea cycle defects",
+   "parent": "metabolic_disorders",
+   "etymology": "Greek ouron 'urine'",
+   "function": "Inherited enzyme faults that let ammonia rise and damage the brain.",
+   "images": []
+  },
+  {
+   "id": "lab_methods",
+   "name": "Methods of biochemistry",
+   "parent": "bc_integration",
+   "etymology": "Greek methodos 'pursuit'",
+   "function": "Ways to separate and measure biomolecules.",
+   "images": []
+  },
+  {
+   "id": "electrophoresis",
+   "name": "Electrophoresis",
+   "parent": "lab_methods",
+   "etymology": "Greek elektron 'amber' + pherein 'to carry'",
+   "function": "Separates charged molecules such as proteins or DNA in an electric field.",
+   "images": []
+  },
+  {
+   "id": "chromatography",
+   "name": "Chromatography",
+   "parent": "lab_methods",
+   "etymology": "Greek chroma 'colour' + graphein 'to write'",
+   "function": "Separates mixtures by how strongly their parts cling to a carrier.",
+   "images": []
+  },
+  {
+   "id": "photometry",
+   "name": "Photometry",
+   "parent": "lab_methods",
+   "etymology": "Greek phos 'light' + metron 'measure'",
+   "function": "Measures concentration from the light a solution absorbs.",
+   "images": []
+  },
+  {
+   "id": "elisa",
+   "name": "ELISA",
+   "parent": "lab_methods",
+   "etymology": "English enzyme-linked immunosorbent assay",
+   "function": "Detects a substance with antibodies that carry an enzyme.",
+   "images": []
+  },
+  {
+   "id": "mass_spectrometry",
+   "name": "Mass spectrometry",
+   "parent": "lab_methods",
+   "etymology": "Latin spectrum 'image'",
+   "function": "Identifies molecules by their mass and charge.",
+   "images": []
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "glucose",
+   "to": "g6p",
+   "name": "Phosphorylation of glucose",
+   "etymology": "",
+   "function": "Hexokinase or glucokinase spends one ATP and traps glucose in the cell.",
+   "images": []
+  },
+  {
+   "id": "e2",
+   "from": "g6p",
+   "to": "f6p",
+   "name": "Isomerisation to fructose",
+   "etymology": "",
+   "function": "An isomerase turns the aldose into a ketose.",
+   "images": []
+  },
+  {
+   "id": "e3",
+   "from": "f6p",
+   "to": "f16bp",
+   "name": "Second phosphorylation",
+   "etymology": "",
+   "function": "Phosphofructokinase 1 spends another ATP; this step commits the sugar to glycolysis.",
+   "images": []
+  },
+  {
+   "id": "e4",
+   "from": "f16bp",
+   "to": "gap3p",
+   "name": "Splitting by aldolase",
+   "etymology": "",
+   "function": "Aldolase cuts the six-carbon sugar; one half is glyceraldehyde 3-phosphate.",
+   "images": []
+  },
+  {
+   "id": "e5",
+   "from": "f16bp",
+   "to": "dhap",
+   "name": "Second product of aldolase",
+   "etymology": "",
+   "function": "The other half is dihydroxyacetone phosphate.",
+   "images": []
+  },
+  {
+   "id": "e6",
+   "from": "dhap",
+   "to": "gap3p",
+   "name": "Triose isomerisation",
+   "etymology": "",
+   "function": "Triose phosphate isomerase converts both halves so that they take the same way.",
+   "images": []
+  },
+  {
+   "id": "e7",
+   "from": "gap3p",
+   "to": "bpg13",
+   "name": "Oxidation with NADH gain",
+   "etymology": "",
+   "function": "A dehydrogenase oxidises the sugar, adds phosphate and reduces NAD+.",
+   "images": []
+  },
+  {
+   "id": "e8",
+   "from": "bpg13",
+   "to": "pg3",
+   "name": "First ATP gain",
+   "etymology": "",
+   "function": "Phosphoglycerate kinase transfers a phosphate to ADP.",
+   "images": []
+  },
+  {
+   "id": "e9",
+   "from": "pg3",
+   "to": "pep",
+   "name": "Formation of the enol",
+   "etymology": "",
+   "function": "A shift of phosphate and removal of water create a very energy-rich compound.",
+   "images": []
+  },
+  {
+   "id": "e10",
+   "from": "pep",
+   "to": "pyruvate",
+   "name": "Second ATP gain",
+   "etymology": "",
+   "function": "Pyruvate kinase transfers the last phosphate to ADP, irreversibly.",
+   "images": []
+  },
+  {
+   "id": "e11",
+   "from": "pyruvate",
+   "to": "lactate",
+   "name": "Lactic fermentation",
+   "etymology": "",
+   "function": "Without enough oxygen lactate dehydrogenase uses NADH and frees NAD+.",
+   "images": []
+  },
+  {
+   "id": "e12",
+   "from": "pyruvate",
+   "to": "acetyl_coa",
+   "name": "Oxidative decarboxylation",
+   "etymology": "",
+   "function": "Pyruvate dehydrogenase releases carbon dioxide and forms NADH.",
+   "images": []
+  },
+  {
+   "id": "e13",
+   "from": "pyruvate",
+   "to": "oxaloacetate",
+   "name": "Carboxylation",
+   "etymology": "",
+   "function": "Pyruvate carboxylase adds carbon dioxide, refilling the cycle or starting glucose formation.",
+   "images": []
+  },
+  {
+   "id": "e14",
+   "from": "oxaloacetate",
+   "to": "pep",
+   "name": "Bypass of pyruvate kinase",
+   "etymology": "",
+   "function": "PEP carboxykinase removes carbon dioxide using GTP.",
+   "images": []
+  },
+  {
+   "id": "e15",
+   "from": "g6p",
+   "to": "glucose",
+   "name": "Release of free glucose",
+   "etymology": "",
+   "function": "Glucose 6-phosphatase in liver and kidney removes the phosphate so that glucose can leave.",
+   "images": []
+  },
+  {
+   "id": "e16",
+   "from": "lactate",
+   "to": "pyruvate",
+   "name": "Reoxidation in the liver",
+   "etymology": "",
+   "function": "The liver turns lactate back into pyruvate for new glucose.",
+   "images": []
+  },
+  {
+   "id": "e17",
+   "from": "alanine",
+   "to": "pyruvate",
+   "name": "Alanine cycle",
+   "etymology": "",
+   "function": "In the liver alanine gives off its nitrogen and leaves pyruvate for gluconeogenesis.",
+   "images": []
+  },
+  {
+   "id": "e18",
+   "from": "glycerol",
+   "to": "dhap",
+   "name": "Entry of glycerol",
+   "etymology": "",
+   "function": "Glycerol from fat breakdown is phosphorylated and oxidised.",
+   "images": []
+  },
+  {
+   "id": "e19",
+   "from": "g6p",
+   "to": "g1p",
+   "name": "Shift to position 1",
+   "etymology": "",
+   "function": "A mutase moves the phosphate to prepare glycogen synthesis.",
+   "images": []
+  },
+  {
+   "id": "e20",
+   "from": "g1p",
+   "to": "udp_glucose",
+   "name": "Activation with UTP",
+   "etymology": "",
+   "function": "Glucose is loaded onto a carrier that drives the chain extension.",
+   "images": []
+  },
+  {
+   "id": "e21",
+   "from": "udp_glucose",
+   "to": "glycogen",
+   "name": "Chain extension",
+   "etymology": "",
+   "function": "Glycogen synthase adds the glucose unit with an alpha-1,4 bond.",
+   "images": []
+  },
+  {
+   "id": "e22",
+   "from": "glycogen",
+   "to": "g1p",
+   "name": "Phosphorolysis",
+   "etymology": "",
+   "function": "Glycogen phosphorylase splits off units with inorganic phosphate.",
+   "images": []
+  },
+  {
+   "id": "e23",
+   "from": "g6p",
+   "to": "ribose5p",
+   "name": "Entry into the pentose pathway",
+   "etymology": "",
+   "function": "Oxidation yields NADPH and releases carbon dioxide.",
+   "images": []
+  },
+  {
+   "id": "e24",
+   "from": "acetyl_coa",
+   "to": "citrate",
+   "name": "Start of the cycle",
+   "etymology": "",
+   "function": "Citrate synthase joins the acetyl group with oxaloacetate.",
+   "images": []
+  },
+  {
+   "id": "e25",
+   "from": "oxaloacetate",
+   "to": "citrate",
+   "name": "Uptake of the acetyl group",
+   "etymology": "",
+   "function": "The four-carbon carrier becomes a six-carbon acid.",
+   "images": []
+  },
+  {
+   "id": "e26",
+   "from": "citrate",
+   "to": "isocitrate",
+   "name": "Rearrangement by aconitase",
+   "etymology": "",
+   "function": "The hydroxyl group moves to a position where it can be oxidised.",
+   "images": []
+  },
+  {
+   "id": "e27",
+   "from": "isocitrate",
+   "to": "alpha_ketoglutarate",
+   "name": "First decarboxylation",
+   "etymology": "",
+   "function": "Releases carbon dioxide and forms NADH.",
+   "images": []
+  },
+  {
+   "id": "e28",
+   "from": "alpha_ketoglutarate",
+   "to": "succinyl_coa",
+   "name": "Second decarboxylation",
+   "etymology": "",
+   "function": "A large complex releases the second carbon dioxide and forms NADH.",
+   "images": []
+  },
+  {
+   "id": "e29",
+   "from": "succinyl_coa",
+   "to": "succinate",
+   "name": "Gain of GTP",
+   "etymology": "",
+   "function": "Splitting off coenzyme A yields GTP or ATP directly.",
+   "images": []
+  },
+  {
+   "id": "e30",
+   "from": "succinate",
+   "to": "fumarate",
+   "name": "Oxidation with FAD",
+   "etymology": "",
+   "function": "Succinate dehydrogenase forms a double bond and loads FAD.",
+   "images": []
+  },
+  {
+   "id": "e31",
+   "from": "fumarate",
+   "to": "malate",
+   "name": "Addition of water",
+   "etymology": "",
+   "function": "Fumarase adds water across the double bond.",
+   "images": []
+  },
+  {
+   "id": "e32",
+   "from": "malate",
+   "to": "oxaloacetate",
+   "name": "Closing of the cycle",
+   "etymology": "",
+   "function": "Malate dehydrogenase forms the last NADH and restores the carrier.",
+   "images": []
+  },
+  {
+   "id": "e33",
+   "from": "nadh",
+   "to": "complex_1",
+   "name": "Electrons from NADH",
+   "etymology": "",
+   "function": "NADH gives its electrons to the first complex.",
+   "images": []
+  },
+  {
+   "id": "e34",
+   "from": "succinate",
+   "to": "complex_2",
+   "name": "Electrons from succinate",
+   "etymology": "",
+   "function": "The electrons enter through FAD bypassing complex I.",
+   "images": []
+  },
+  {
+   "id": "e35",
+   "from": "complex_1",
+   "to": "ubiquinone",
+   "name": "Loading of ubiquinone",
+   "etymology": "",
+   "function": "Electrons are handed to the mobile carrier.",
+   "images": []
+  },
+  {
+   "id": "e36",
+   "from": "complex_2",
+   "to": "ubiquinone",
+   "name": "Second inflow",
+   "etymology": "",
+   "function": "Complex II loads the same carrier.",
+   "images": []
+  },
+  {
+   "id": "e37",
+   "from": "ubiquinone",
+   "to": "complex_3",
+   "name": "Delivery to complex III",
+   "etymology": "",
+   "function": "The reduced carrier passes its electrons on.",
+   "images": []
+  },
+  {
+   "id": "e38",
+   "from": "complex_3",
+   "to": "cytochrome_c",
+   "name": "Loading of cytochrome c",
+   "etymology": "",
+   "function": "One electron at a time moves to the small haem protein.",
+   "images": []
+  },
+  {
+   "id": "e39",
+   "from": "cytochrome_c",
+   "to": "complex_4",
+   "name": "Delivery to oxygen",
+   "etymology": "",
+   "function": "Cytochrome c feeds the complex that reduces oxygen.",
+   "images": []
+  },
+  {
+   "id": "e40",
+   "from": "proton_gradient",
+   "to": "atp_synthase",
+   "name": "Drive of the rotor",
+   "etymology": "",
+   "function": "Protons flowing back turn the enzyme and allow ATP to form.",
+   "images": []
+  },
+  {
+   "id": "e41",
+   "from": "adp",
+   "to": "atp",
+   "name": "Oxidative phosphorylation",
+   "etymology": "",
+   "function": "Phosphate is attached to ADP with energy from the respiratory chain.",
+   "images": []
+  },
+  {
+   "id": "e42",
+   "from": "atp",
+   "to": "camp",
+   "name": "Formation of the second messenger",
+   "etymology": "",
+   "function": "Adenylate cyclase closes a ring and releases two phosphates.",
+   "images": []
+  },
+  {
+   "id": "e43",
+   "from": "insulin",
+   "to": "insulin_receptor",
+   "name": "Insulin binding",
+   "etymology": "",
+   "function": "Binding activates the tyrosine kinase inside the cell.",
+   "images": []
+  },
+  {
+   "id": "e44",
+   "from": "insulin_receptor",
+   "to": "glut_transporter",
+   "name": "Insertion of GLUT4",
+   "etymology": "",
+   "function": "In muscle and fat tissue more transporters move into the membrane.",
+   "images": []
+  },
+  {
+   "id": "e45",
+   "from": "insulin",
+   "to": "glycogenesis",
+   "name": "Promotion of glycogen storage",
+   "etymology": "",
+   "function": "Insulin leads to dephosphorylation and thereby activates glycogen synthase.",
+   "images": []
+  },
+  {
+   "id": "e46",
+   "from": "insulin",
+   "to": "lipolysis",
+   "name": "Inhibition of fat release",
+   "etymology": "",
+   "function": "Insulin lowers cyclic AMP and keeps fat in the store.",
+   "images": []
+  },
+  {
+   "id": "e47",
+   "from": "glucagon",
+   "to": "g_protein",
+   "name": "Binding at the liver cell",
+   "etymology": "",
+   "function": "The glucagon receptor activates a stimulating G protein.",
+   "images": []
+  },
+  {
+   "id": "e48",
+   "from": "adrenaline",
+   "to": "g_protein",
+   "name": "Adrenergic signal",
+   "etymology": "",
+   "function": "Beta receptors couple to the same stimulating G protein.",
+   "images": []
+  },
+  {
+   "id": "e49",
+   "from": "g_protein",
+   "to": "adenylate_cyclase",
+   "name": "Activation of the cyclase",
+   "etymology": "",
+   "function": "The alpha subunit with GTP switches the enzyme on.",
+   "images": []
+  },
+  {
+   "id": "e50",
+   "from": "camp",
+   "to": "protein_kinase_a",
+   "name": "Activation of protein kinase A",
+   "etymology": "",
+   "function": "Cyclic AMP releases the active subunits of the kinase.",
+   "images": []
+  },
+  {
+   "id": "e51",
+   "from": "protein_kinase_a",
+   "to": "glycogenolysis",
+   "name": "Start of glycogen breakdown",
+   "etymology": "",
+   "function": "A kinase cascade activates glycogen phosphorylase.",
+   "images": []
+  },
+  {
+   "id": "e52",
+   "from": "protein_kinase_a",
+   "to": "hormone_sensitive_lipase",
+   "name": "Activation of the lipase",
+   "etymology": "",
+   "function": "Phosphorylation starts the release of fatty acids.",
+   "images": []
+  },
+  {
+   "id": "e53",
+   "from": "f26bp",
+   "to": "pfk1",
+   "name": "Stimulation of glycolysis",
+   "etymology": "",
+   "function": "The signal molecule strongly activates phosphofructokinase.",
+   "images": []
+  },
+  {
+   "id": "e54",
+   "from": "acetyl_coa",
+   "to": "pyruvate_carboxylase",
+   "name": "Activation during fasting",
+   "etymology": "",
+   "function": "Plenty of acetyl-CoA from fat switches on the way to new glucose.",
+   "images": []
+  },
+  {
+   "id": "e55",
+   "from": "citrate",
+   "to": "acetyl_coa_carboxylase",
+   "name": "Signal of plenty",
+   "etymology": "",
+   "function": "Citrate in the cytosol activates fat synthesis.",
+   "images": []
+  },
+  {
+   "id": "e56",
+   "from": "acetyl_coa",
+   "to": "malonyl_coa",
+   "name": "Carboxylation to malonyl",
+   "etymology": "",
+   "function": "Acetyl-CoA carboxylase adds carbon dioxide using biotin and ATP.",
+   "images": []
+  },
+  {
+   "id": "e57",
+   "from": "malonyl_coa",
+   "to": "palmitate",
+   "name": "Chain building",
+   "etymology": "",
+   "function": "Fatty acid synthase adds unit after unit.",
+   "images": []
+  },
+  {
+   "id": "e58",
+   "from": "malonyl_coa",
+   "to": "carnitine_shuttle",
+   "name": "Brake on fat breakdown",
+   "etymology": "",
+   "function": "Malonyl-CoA blocks the transport so that new fat is not burned at once.",
+   "images": []
+  },
+  {
+   "id": "e59",
+   "from": "fatty_acid",
+   "to": "acyl_coa",
+   "name": "Activation of the fatty acid",
+   "etymology": "",
+   "function": "A synthetase spends ATP to attach coenzyme A.",
+   "images": []
+  },
+  {
+   "id": "e60",
+   "from": "acyl_coa",
+   "to": "carnitine_shuttle",
+   "name": "Transfer onto carnitine",
+   "etymology": "",
+   "function": "The acyl group changes carrier to cross the inner membrane.",
+   "images": []
+  },
+  {
+   "id": "e61",
+   "from": "carnitine_shuttle",
+   "to": "beta_oxidation",
+   "name": "Supply of the mitochondrion",
+   "etymology": "",
+   "function": "Inside, the fatty acid is bound to coenzyme A again.",
+   "images": []
+  },
+  {
+   "id": "e62",
+   "from": "beta_oxidation",
+   "to": "acetyl_coa",
+   "name": "Yield of acetyl units",
+   "etymology": "",
+   "function": "Each round releases one acetyl-CoA.",
+   "images": []
+  },
+  {
+   "id": "e63",
+   "from": "acetyl_coa",
+   "to": "acetoacetate",
+   "name": "Ketone body formation",
+   "etymology": "",
+   "function": "In liver mitochondria surplus acetyl groups are condensed.",
+   "images": []
+  },
+  {
+   "id": "e64",
+   "from": "acetoacetate",
+   "to": "beta_hydroxybutyrate",
+   "name": "Reduction with NADH",
+   "etymology": "",
+   "function": "A dehydrogenase converts it reversibly.",
+   "images": []
+  },
+  {
+   "id": "e65",
+   "from": "acetoacetate",
+   "to": "acetone",
+   "name": "Spontaneous decarboxylation",
+   "etymology": "",
+   "function": "Carbon dioxide splits off without an enzyme.",
+   "images": []
+  },
+  {
+   "id": "e66",
+   "from": "acetyl_coa",
+   "to": "mevalonate",
+   "name": "Way to cholesterol",
+   "etymology": "",
+   "function": "HMG-CoA reductase forms mevalonate after joining three acetyl units.",
+   "images": []
+  },
+  {
+   "id": "e67",
+   "from": "mevalonate",
+   "to": "cholesterol",
+   "name": "Ring closure",
+   "etymology": "",
+   "function": "Many further steps build the four-ring sterol.",
+   "images": []
+  },
+  {
+   "id": "e68",
+   "from": "statins",
+   "to": "hmg_coa_reductase",
+   "name": "Inhibition by statins",
+   "etymology": "",
+   "function": "The drugs compete with the substrate at the active site.",
+   "images": []
+  },
+  {
+   "id": "e69",
+   "from": "cholesterol",
+   "to": "bile_acid",
+   "name": "Conversion to bile acids",
+   "etymology": "",
+   "function": "The main way by which the body gets rid of cholesterol.",
+   "images": []
+  },
+  {
+   "id": "e70",
+   "from": "cholesterol",
+   "to": "steroid_hormone",
+   "name": "Hormone synthesis",
+   "etymology": "",
+   "function": "Adrenal glands and gonads cut and modify the side chain.",
+   "images": []
+  },
+  {
+   "id": "e71",
+   "from": "chylomicron",
+   "to": "lipoprotein_lipase",
+   "name": "Unloading of dietary fat",
+   "etymology": "",
+   "function": "The enzyme on the vessel wall splits the triglycerides of the particle.",
+   "images": []
+  },
+  {
+   "id": "e72",
+   "from": "vldl",
+   "to": "ldl",
+   "name": "Loss of fat",
+   "etymology": "",
+   "function": "After giving off triglycerides the particle becomes rich in cholesterol.",
+   "images": []
+  },
+  {
+   "id": "e73",
+   "from": "ldl",
+   "to": "ldl_receptor",
+   "name": "Uptake into the cell",
+   "etymology": "",
+   "function": "The particle is taken up by receptor-mediated endocytosis.",
+   "images": []
+  },
+  {
+   "id": "e74",
+   "from": "hdl",
+   "to": "liver",
+   "name": "Reverse cholesterol transport",
+   "etymology": "",
+   "function": "Cholesterol from the periphery returns to the liver.",
+   "images": []
+  },
+  {
+   "id": "e75",
+   "from": "liver",
+   "to": "vldl",
+   "name": "Export of fat",
+   "etymology": "",
+   "function": "The liver packs its own fat into particles.",
+   "images": []
+  },
+  {
+   "id": "e76",
+   "from": "glutamate",
+   "to": "alpha_ketoglutarate",
+   "name": "Release of ammonia",
+   "etymology": "",
+   "function": "Glutamate dehydrogenase removes the amino group.",
+   "images": []
+  },
+  {
+   "id": "e77",
+   "from": "alpha_ketoglutarate",
+   "to": "glutamate",
+   "name": "Uptake of amino groups",
+   "etymology": "",
+   "function": "Transaminases move nitrogen from many amino acids here.",
+   "images": []
+  },
+  {
+   "id": "e78",
+   "from": "glutamate",
+   "to": "glutamine",
+   "name": "Binding of ammonia",
+   "etymology": "",
+   "function": "Glutamine synthetase makes the harmless transport form.",
+   "images": []
+  },
+  {
+   "id": "e79",
+   "from": "ammonia",
+   "to": "carbamoyl_phosphate",
+   "name": "First step of detoxification",
+   "etymology": "",
+   "function": "Carbamoyl phosphate synthetase I spends 2 ATP.",
+   "images": []
+  },
+  {
+   "id": "e80",
+   "from": "carbamoyl_phosphate",
+   "to": "citrulline",
+   "name": "Transfer to ornithine",
+   "etymology": "",
+   "function": "The carbamoyl group is joined to the carrier.",
+   "images": []
+  },
+  {
+   "id": "e81",
+   "from": "ornithine",
+   "to": "citrulline",
+   "name": "Uptake by the carrier",
+   "etymology": "",
+   "function": "Ornithine transcarbamylase forms citrulline.",
+   "images": []
+  },
+  {
+   "id": "e82",
+   "from": "citrulline",
+   "to": "argininosuccinate",
+   "name": "Addition of aspartate",
+   "etymology": "",
+   "function": "ATP drives the coupling in the cytosol.",
+   "images": []
+  },
+  {
+   "id": "e83",
+   "from": "aspartate",
+   "to": "argininosuccinate",
+   "name": "Second nitrogen",
+   "etymology": "",
+   "function": "Aspartate brings in the second nitrogen of urea.",
+   "images": []
+  },
+  {
+   "id": "e84",
+   "from": "argininosuccinate",
+   "to": "arginine",
+   "name": "Cleavage",
+   "etymology": "",
+   "function": "A lyase releases arginine and fumarate.",
+   "images": []
+  },
+  {
+   "id": "e85",
+   "from": "argininosuccinate",
+   "to": "fumarate",
+   "name": "Link to the citric acid cycle",
+   "etymology": "",
+   "function": "The fumarate can re-enter energy metabolism.",
+   "images": []
+  },
+  {
+   "id": "e86",
+   "from": "arginine",
+   "to": "urea",
+   "name": "Release of urea",
+   "etymology": "",
+   "function": "Arginase splits off urea and restores ornithine.",
+   "images": []
+  },
+  {
+   "id": "e87",
+   "from": "arginine",
+   "to": "nitric_oxide",
+   "name": "Formation of nitric oxide",
+   "etymology": "",
+   "function": "NO synthase turns arginine into citrulline and the gas.",
+   "images": []
+  },
+  {
+   "id": "e88",
+   "from": "phenylalanine",
+   "to": "tyrosine",
+   "name": "Hydroxylation",
+   "etymology": "",
+   "function": "Phenylalanine hydroxylase adds a hydroxyl group; it fails in phenylketonuria.",
+   "images": []
+  },
+  {
+   "id": "e89",
+   "from": "tyrosine",
+   "to": "dopamine",
+   "name": "Catecholamine synthesis",
+   "etymology": "",
+   "function": "Hydroxylation and removal of carbon dioxide go via DOPA.",
+   "images": []
+  },
+  {
+   "id": "e90",
+   "from": "dopamine",
+   "to": "noradrenaline",
+   "name": "Further hydroxylation",
+   "etymology": "",
+   "function": "A copper enzyme with vitamin C adds a hydroxyl group.",
+   "images": []
+  },
+  {
+   "id": "e91",
+   "from": "noradrenaline",
+   "to": "adrenaline",
+   "name": "Methylation",
+   "etymology": "",
+   "function": "S-adenosylmethionine donates a methyl group in the adrenal medulla.",
+   "images": []
+  },
+  {
+   "id": "e92",
+   "from": "tyrosine",
+   "to": "melanin",
+   "name": "Pigment formation",
+   "etymology": "",
+   "function": "Tyrosinase starts the chain in melanocytes.",
+   "images": []
+  },
+  {
+   "id": "e93",
+   "from": "tryptophan",
+   "to": "serotonin",
+   "name": "Serotonin synthesis",
+   "etymology": "",
+   "function": "Hydroxylation and removal of carbon dioxide yield the messenger.",
+   "images": []
+  },
+  {
+   "id": "e94",
+   "from": "serotonin",
+   "to": "melatonin",
+   "name": "Night-time conversion",
+   "etymology": "",
+   "function": "The pineal gland acetylates and methylates serotonin.",
+   "images": []
+  },
+  {
+   "id": "e95",
+   "from": "glutamate",
+   "to": "gaba",
+   "name": "Decarboxylation to GABA",
+   "etymology": "",
+   "function": "An enzyme with vitamin B6 removes carbon dioxide.",
+   "images": []
+  },
+  {
+   "id": "e96",
+   "from": "histidine",
+   "to": "histamine",
+   "name": "Decarboxylation to histamine",
+   "etymology": "",
+   "function": "Removal of carbon dioxide yields the messenger.",
+   "images": []
+  },
+  {
+   "id": "e97",
+   "from": "creatine",
+   "to": "creatine_phosphate",
+   "name": "Charging the reserve",
+   "etymology": "",
+   "function": "Creatine kinase stores a phosphate from ATP at rest.",
+   "images": []
+  },
+  {
+   "id": "e98",
+   "from": "creatine_phosphate",
+   "to": "creatinine",
+   "name": "Spontaneous ring closure",
+   "etymology": "",
+   "function": "A constant small share breaks down every day.",
+   "images": []
+  },
+  {
+   "id": "e99",
+   "from": "succinyl_coa",
+   "to": "heme",
+   "name": "Start of haem synthesis",
+   "etymology": "",
+   "function": "ALA synthase joins succinyl-CoA with glycine.",
+   "images": []
+  },
+  {
+   "id": "e100",
+   "from": "heme",
+   "to": "biliverdin",
+   "name": "Opening of the ring",
+   "etymology": "",
+   "function": "Haem oxygenase releases iron and carbon monoxide.",
+   "images": []
+  },
+  {
+   "id": "e101",
+   "from": "biliverdin",
+   "to": "bilirubin",
+   "name": "Reduction",
+   "etymology": "",
+   "function": "A reductase turns the green into the yellow pigment.",
+   "images": []
+  },
+  {
+   "id": "e102",
+   "from": "bilirubin",
+   "to": "glucuronidation",
+   "name": "Conjugation in the liver",
+   "etymology": "",
+   "function": "The liver couples the pigment so that it can leave with the bile.",
+   "images": []
+  },
+  {
+   "id": "e103",
+   "from": "purine",
+   "to": "uric_acid",
+   "name": "Breakdown of purines",
+   "etymology": "",
+   "function": "The bases are oxidised via xanthine to the end product.",
+   "images": []
+  },
+  {
+   "id": "e104",
+   "from": "xanthine_oxidase",
+   "to": "uric_acid",
+   "name": "Last oxidation step",
+   "etymology": "",
+   "function": "The enzyme oxidises xanthine to uric acid.",
+   "images": []
+  },
+  {
+   "id": "e105",
+   "from": "uric_acid",
+   "to": "gout",
+   "name": "Crystal deposits",
+   "etymology": "",
+   "function": "High levels let urate crystallise in joints.",
+   "images": []
+  },
+  {
+   "id": "e106",
+   "from": "ribose5p",
+   "to": "purine_synthesis",
+   "name": "Sugar for purines",
+   "etymology": "",
+   "function": "The activated sugar is the scaffold of the new ring.",
+   "images": []
+  },
+  {
+   "id": "e107",
+   "from": "ribose5p",
+   "to": "pyrimidine_synthesis",
+   "name": "Sugar for pyrimidines",
+   "etymology": "",
+   "function": "The finished ring is attached to the activated sugar.",
+   "images": []
+  },
+  {
+   "id": "e108",
+   "from": "dna",
+   "to": "mrna",
+   "name": "Transcription of a gene",
+   "etymology": "",
+   "function": "RNA polymerase copies the information of a gene into messenger RNA.",
+   "images": []
+  },
+  {
+   "id": "e109",
+   "from": "mrna",
+   "to": "ribosome",
+   "name": "Export and docking",
+   "etymology": "",
+   "function": "The mature message leaves the nucleus and is read by ribosomes.",
+   "images": []
+  },
+  {
+   "id": "e110",
+   "from": "trna",
+   "to": "ribosome",
+   "name": "Delivery of amino acids",
+   "etymology": "",
+   "function": "Loaded transfer RNAs bring the building blocks in the order of the codons.",
+   "images": []
+  },
+  {
+   "id": "e111",
+   "from": "rrna",
+   "to": "ribosome",
+   "name": "Assembly of the ribosome",
+   "etymology": "",
+   "function": "Ribosomal RNA joins with proteins to form the two subunits.",
+   "images": []
+  },
+  {
+   "id": "e112",
+   "from": "amino_acid",
+   "to": "trna",
+   "name": "Loading of transfer RNA",
+   "etymology": "",
+   "function": "A specific synthetase couples each amino acid to its carrier.",
+   "images": []
+  },
+  {
+   "id": "e113",
+   "from": "thiamine",
+   "to": "pyruvate_dehydrogenase",
+   "name": "Coenzyme from vitamin B1",
+   "etymology": "",
+   "function": "Without thiamine pyrophosphate pyruvate piles up.",
+   "images": []
+  },
+  {
+   "id": "e114",
+   "from": "riboflavin",
+   "to": "fad",
+   "name": "Precursor of FAD",
+   "etymology": "",
+   "function": "The vitamin provides the flavin ring.",
+   "images": []
+  },
+  {
+   "id": "e115",
+   "from": "niacin",
+   "to": "nad",
+   "name": "Precursor of NAD+",
+   "etymology": "",
+   "function": "The vitamin provides the nicotinamide part.",
+   "images": []
+  },
+  {
+   "id": "e116",
+   "from": "pantothenic_acid",
+   "to": "coenzyme_a",
+   "name": "Precursor of coenzyme A",
+   "etymology": "",
+   "function": "The vitamin is built into the carrier arm.",
+   "images": []
+  },
+  {
+   "id": "e117",
+   "from": "pyridoxine",
+   "to": "transamination",
+   "name": "Coenzyme of transaminases",
+   "etymology": "",
+   "function": "Pyridoxal phosphate holds the amino group for a short time.",
+   "images": []
+  },
+  {
+   "id": "e118",
+   "from": "biotin",
+   "to": "pyruvate_carboxylase",
+   "name": "Carrier of carbon dioxide",
+   "etymology": "",
+   "function": "Biotin bound to the enzyme passes on the carboxyl group.",
+   "images": []
+  },
+  {
+   "id": "e119",
+   "from": "folate",
+   "to": "thymidylate_synthase",
+   "name": "Carbon donor for thymine",
+   "etymology": "",
+   "function": "A folate derivative supplies the methyl group.",
+   "images": []
+  },
+  {
+   "id": "e120",
+   "from": "vitamin_c",
+   "to": "collagen",
+   "name": "Hydroxylation of collagen",
+   "etymology": "",
+   "function": "The vitamin keeps the enzyme iron active so that stable fibres form.",
+   "images": []
+  },
+  {
+   "id": "e121",
+   "from": "vitamin_d",
+   "to": "calcium",
+   "name": "Uptake of calcium",
+   "etymology": "",
+   "function": "The active form increases absorption in the gut.",
+   "images": []
+  },
+  {
+   "id": "e122",
+   "from": "nadph",
+   "to": "glutathione",
+   "name": "Regeneration of glutathione",
+   "etymology": "",
+   "function": "Glutathione reductase restores the protective form.",
+   "images": []
+  },
+  {
+   "id": "e123",
+   "from": "glutathione",
+   "to": "reactive_oxygen_species",
+   "name": "Disposal of peroxides",
+   "etymology": "",
+   "function": "Glutathione peroxidase with selenium reduces them to water.",
+   "images": []
+  },
+  {
+   "id": "e124",
+   "from": "arachidonic_acid",
+   "to": "cyclooxygenase",
+   "name": "Way to prostaglandins",
+   "etymology": "",
+   "function": "The enzyme closes a ring and adds oxygen.",
+   "images": []
+  },
+  {
+   "id": "e125",
+   "from": "cyclooxygenase",
+   "to": "prostaglandin",
+   "name": "Formation of prostaglandins",
+   "etymology": "",
+   "function": "Tissue-specific enzymes form the various types.",
+   "images": []
+  },
+  {
+   "id": "e126",
+   "from": "cyclooxygenase",
+   "to": "thromboxane",
+   "name": "Formation of thromboxane",
+   "etymology": "",
+   "function": "Platelets convert the precursor into thromboxane.",
+   "images": []
+  },
+  {
+   "id": "e127",
+   "from": "arachidonic_acid",
+   "to": "leukotriene",
+   "name": "Lipoxygenase pathway",
+   "etymology": "",
+   "function": "White blood cells use a second enzyme for this.",
+   "images": []
+  },
+  {
+   "id": "e128",
+   "from": "skeletal_muscle",
+   "to": "liver",
+   "name": "Lactate and alanine to the liver",
+   "etymology": "",
+   "function": "Muscle sends carbon and nitrogen for processing.",
+   "images": []
+  },
+  {
+   "id": "e129",
+   "from": "adipose_tissue",
+   "to": "liver",
+   "name": "Fatty acids and glycerol",
+   "etymology": "",
+   "function": "In fasting the fat tissue supplies fuel and glucose precursors.",
+   "images": []
+  },
+  {
+   "id": "e130",
+   "from": "liver",
+   "to": "brain",
+   "name": "Glucose and ketone bodies",
+   "etymology": "",
+   "function": "The liver keeps the brain supplied between meals.",
+   "images": []
+  },
+  {
+   "id": "e131",
+   "from": "liver",
+   "to": "red_blood_cell",
+   "name": "Glucose supply",
+   "etymology": "",
+   "function": "Red cells depend entirely on blood glucose.",
+   "images": []
+  },
+  {
+   "id": "e132",
+   "from": "adenylate_cyclase",
+   "to": "camp",
+   "name": "Release of cyclic AMP",
+   "etymology": "",
+   "function": "The activated enzyme produces the messenger that spreads the signal in the cell.",
+   "images": []
+  }
+ ]
+}

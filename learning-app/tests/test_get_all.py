@@ -8,27 +8,27 @@ errs=[]
 def check(name,cond,extra=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))
     if not cond: errs.append(name)
-CAT=json.loads((APP/'datasets/index.json').read_text(encoding='utf-8')); ALL=[d['title'] for d in CAT['datasets']]
+CAT=json.loads((APP.parent/'buecher/index.json').read_text(encoding='utf-8')); CAT['datasets']=[d for d in CAT['datasets'] if d['subject']=='koerper']; ALL=[d['title'] for d in CAT['datasets']]
 state={'body':{},'only':None,'fail':set()}   # changed dataset files, listed files, failing files
 class H(http.server.SimpleHTTPRequestHandler):
-    def __init__(s,*a,**k): super().__init__(*a,directory=str(APP),**k)
+    def __init__(s,*a,**k): super().__init__(*a,directory=str(APP.parent),**k)
     def log_message(s,*a): pass
     def do_GET(s):
         f=s.path.split('?')[0].rsplit('/',1)[1]
         if f in state['fail']: return s.send_error(503)
-        if not s.path.startswith('/datasets/'): return super().do_GET()
+        if not s.path.startswith('/buecher/'): return super().do_GET()
         if f=='index.json':
-            c=copy.deepcopy(CAT); c['sources']=[]; c['datasets']=[d for d in c['datasets'] if not state['only'] or d['title'] in state['only']]
+            c=copy.deepcopy(CAT); c['datasets']=[d for d in c['datasets'] if not state['only'] or d['title'] in state['only']]
             for d in c['datasets']:
                 if d['file'] in state['body']: d['sha1']=hashlib.sha1(state['body'][d['file']]).hexdigest()[:12]
             b=json.dumps(c).encode()
-        else: b=state.get('stale',{}).get(f) or state['body'].get(f) or (APP/'datasets'/('cases' if f=='cases.json' else '')/f).read_bytes()
+        else: b=state.get('stale',{}).get(f) or state['body'].get(f) or (APP.parent/s.path.split('?')[0][1:]).read_bytes()
         s.send_response(200); s.send_header('Content-Type','application/json'); s.send_header('Content-Length',str(len(b))); s.end_headers(); s.wfile.write(b)
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),H); threading.Thread(target=srv.serve_forever,daemon=True).start()
-URL='http://127.0.0.1:%d/index.html'%srv.server_address[1]
+URL='http://127.0.0.1:%d/learning-app/index.html'%srv.server_address[1]
 FILE={d['title']:d['file'] for d in CAT['datasets']}
 def version(title,mark):
-    d=json.loads((APP/'datasets'/FILE[title]).read_text(encoding='utf-8'))
+    d=json.loads((APP.parent/'buecher'/FILE[title]).read_text(encoding='utf-8'))
     for n in d['nodes']: n['function']=mark+' '+n['function']
     return json.dumps(d).encode()
 with sync_playwright() as pw:
@@ -53,7 +53,7 @@ with sync_playwright() as pw:
     A=ev("curTitle"); B=next(t for t in ALL if t!=A)
     ev("()=>{const n=data.nodes[1];n.function='My own text';n.note='mine';persist();P().cards['n:'+n.id]={st:'review',ivl:9,ease:2.5,step:0,due:Date.now()+9e8,lapses:0,seen:3};saveProg()}"); ev("kvGet('last')"); pg.wait_for_timeout(300)
     for t in (A,B): state['body'][FILE[t]]=version(t,'Better:')
-    state['stale']={FILE[B]:(APP/'datasets'/FILE[B]).read_bytes()}   # list is new, file still the old copy
+    state['stale']={FILE[B]:(APP.parent/'buecher'/FILE[B]).read_bytes()}   # list is new, file still the old copy
     boot(); pg.wait_for_function("document.querySelector('#updn').textContent.includes('Improved texts loaded')&&!autoBusy")
     check('newer version arrives without a tap',ev("data.nodes[0].function").startswith('Better:') and ev("curTitle")==A and ev("curView.k")=='t')
     check('own text, note and progress stay',ev("data.nodes[1].function+data.nodes[1].note")=='My own textmine' and ev("P().cards['n:'+data.nodes[1].id].ivl")==9)
@@ -71,8 +71,8 @@ with sync_playwright() as pw:
     state['fail']={'index.json'}; ctx=b.new_context(viewport={'width':390,'height':800},service_workers='block'); pg=ctx.new_page(); ev=pg.evaluate; boot(); pg.click('#welInfo [data-getall]'); pg.wait_for_function("document.querySelector('#welMsg').textContent.includes('Could not load the catalog')"); check('failure is explained and can be repeated',pg.locator('[data-getall]').is_enabled())
     state['fail']=set(); pg.click('#welInfo [data-getall]'); pg.wait_for_function("Object.keys(lib).length===%d&&!getting"%len(ALL),timeout=60000); check('the second try works',True)
     # ---- the medical cases belong to the datasets of this app: whoever only learns something else does not see them
-    ctx.close(); ctx=b.new_context(viewport={'width':390,'height':800},service_workers='block'); pg=ctx.new_page(); ev=pg.evaluate; boot(); pg.wait_for_function("ownItems().length>0"); tile=lambda:(ev("showPractice()"),pg.locator('[data-m="cases"]').count())[1]
+    ctx.close(); ctx=b.new_context(viewport={'width':390,'height':800},service_workers='block'); pg=ctx.new_page(); ev=pg.evaluate; boot(); pg.wait_for_function("catItems.length>0"); tile=lambda:(ev("showPractice()"),pg.locator('[data-m="cases"]').count())[1]
     ev("d=>addDataset(d)",{'meta':{'title':'My knots'},'nodes':[{'id':'k','name':'Knot','parent':None,'function':'x'}],'edges':[]}); ev("switchTo('My knots')"); pg.wait_for_function("curTitle==='My knots'"); check('own topic only: no medical cases',tile()==0)
-    ev("d=>addDataset(d)",json.loads((APP/'datasets'/FILE[ALL[0]]).read_text(encoding='utf-8'))); check('with a dataset of the body they are there',tile()==1); b.close()
+    ev("d=>addDataset(d)",json.loads((APP.parent/'buecher'/FILE[ALL[0]]).read_text(encoding='utf-8'))); check('with a dataset of the body they are there',tile()==1); b.close()
 print('FAILED:',errs or 'none')
 raise SystemExit(1 if errs else 0)

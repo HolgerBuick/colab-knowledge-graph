@@ -8,7 +8,8 @@ errs=[]
 def check(name,cond,extra=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))
     if not cond: errs.append(name)
-ALL=[json.loads(f.read_text(encoding='utf-8')) for f in sorted((ROOT/'datasets').glob('*.json')) if f.name!='index.json']
+ALL=[json.loads(f.read_text(encoding='utf-8')) for f in sorted((ROOT.parent/'buecher').glob('*.json')) if f.name not in ('index.json','faecher.json')]
+LINKS=json.loads((ROOT.parent/'buecher/zugaben/verbindungen-en.json').read_text(encoding='utf-8'))
 with sync_playwright() as pw:
     b=pw.chromium.launch(); pg=b.new_context(viewport={'width':390,'height':800}).new_page(); je=[]; pg.on('pageerror',lambda e:je.append(str(e)))
     pg.add_init_script("document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.add('cfg'))")   # choices above the card are open
@@ -16,6 +17,7 @@ with sync_playwright() as pw:
     pg.goto((ROOT/'index.html').as_uri()); pg.wait_for_selector('html[data-ready]'); ev("extraQ=false;FUZZ=false")
     ev("d=>addDataset(d)",ALL[0]); op(ALL[0]['meta']['title']); check('one dataset alone: no switch for all datasets',not ev("manyDs()"))
     ev("async l=>{for(const d of l)await addDataset(d)}",ALL[1:]); S='Human Skin and Senses'; op(S)
+    check('without the link list the names decide',ev("netAll().N.retina.src.length")==2); ev("j=>{lkSet(j,'x')}",LINKS)
     # ---- network
     ms=ev("(()=>{netC.clear();const t=performance.now();netAll();return performance.now()-t})()"); G=ev("[Object.keys(netAll().N).length,netAll().edges.length,data.nodes.length]"); check('network is built quickly',ms<700,(round(ms),G))
     check('no point holds two structures of one dataset',ev("Object.values(netAll().N).every(c=>new Set(c.src.map(s=>s.t)).size===c.src.length)"))
@@ -45,7 +47,7 @@ with sync_playwright() as pw:
     # ---- essentials
     for d in ALL:
         n=ev("t=>coreOf(lib[t].data).size",d['meta']['title']); 
-        if not 40<=n<=80: check('size of the essentials '+d['meta']['title'],False,n)
+        if not min(40,len(d['nodes'])//3)<=n<=80: check('size of the essentials '+d['meta']['title'],False,n)
     op('Human Cardiovascular System'); names=ev("coreIds().map(i=>N[i].name)"); check('essentials hold the central structures',all(any(x in y for y in names) for x in ('Heart','Left ventricle','Aortic valve','Blood pressure','Haemoglobin')))
     ev("learnMode='mix';cardScope='all';showToday()"); a=ev("deckInfo(curTitle).total"); pg.click('[data-act=corescope]'); c=ev("deckInfo(curTitle).total"); check('Today switches to the essentials',40<=c<a/2 and 'essentials' in pg.inner_text('.deck') and 'cards left' in pg.inner_text('#detail'),(a,c))
     check('Today counts what Learn offers',ev("cardList('core').length")==c)

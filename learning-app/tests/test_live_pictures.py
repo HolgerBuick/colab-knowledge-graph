@@ -9,7 +9,7 @@ def check(name,cond,extra=''):
     if not cond: errs.append(name)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a): pass
-web=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(APP))); threading.Thread(target=web.serve_forever,daemon=True).start(); U='http://127.0.0.1:%d/'%web.server_address[1]
+web=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(APP.parent))); threading.Thread(target=web.serve_forever,daemon=True).start(); U='http://127.0.0.1:%d/learning-app/'%web.server_address[1]
 D=Path(tempfile.mkdtemp())/'s'
 srv=subprocess.Popen(['node',str(APP/'server/lernstand.mjs')],env={**os.environ,'PORT':'0','DIR':str(D)},stdout=subprocess.PIPE,text=True); port=int(srv.stdout.readline().split()[1]); C='http://127.0.0.1:%d/api/lernstand'%port
 def rq(m,path,body=None,ver=None):
@@ -32,7 +32,7 @@ try:
         def dev(page='index.html'):
             cx=b.new_context(viewport={'width':390,'height':800},service_workers='block',locale='en-GB'); p=cx.new_page(); p.on('pageerror',lambda e:je.append(str(e))); p.add_init_script('window.__c=%s'%json.dumps(C))
             p.route('https://insel.tsoo.de/**',lambda r:r.abort()); p.route('https://*.wikimedia.org/**',lambda r:r.abort()); p.route(re.compile(r'https://(private\.example|[a-z]+\.wikipedia\.org|www\.wikidata\.org|api\.wellcomecollection\.org)/'),lambda r:r.abort())
-            p.goto(U+page); p.wait_for_selector('html[data-ready]'); p.wait_for_function("catItems.length>0"); p.evaluate("CLOUD_URL=__c;shStart()"); p.evaluate("getAll()"); p.wait_for_function("Object.keys(lib).length===14&&!getting"); p.evaluate("t=>{switchTo(t);apSet(false)}",SK); return p   # the app's own collection has its own test (test_app_pictures.py)
+            p.goto(U+page); p.wait_for_selector('html[data-ready]'); p.wait_for_function("catItems.length>0"); p.evaluate("CLOUD_URL=__c;shStart()"); p.evaluate("getAll()"); p.wait_for_function("Object.keys(lib).length===17&&!getting"); p.evaluate("t=>{switchTo(t);apSet(false)}",SK); return p   # the app's own collection has its own test (test_app_pictures.py)
         def until(p,js,ms=9000):
             t=time.time()
             try: p.wait_for_function(js,timeout=ms); return round(time.time()-t,1)

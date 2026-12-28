@@ -552,7 +552,7 @@ const hosted=webVersion()&&parent!==window&&(()=>{if(/^#id=/.test(location.hash)
 if(hosted)document.documentElement.classList.add('hosted');
 const CL_KEYS=/^(g:.*|prog|srs|hist|caseProg|roots)$/;   /* a change of these goes online at once */
 let cloud=null;   /* online saving: {code,ver,base,own,at,skip} */
-let caseList=[],caseSha='',caseW=null,caseProg={};   /* cases of the catalog with their words; allCases() adds those inside datasets */
+let caseSets={},caseProg={};   /* collections of cases from the shelf {id:{sha,list,words}}; allCases() adds those inside datasets */
 let data,N={},E={},kids={},collapsed=new Set(),selId=null,selE=null,curTitle='',lib={},ed=null,curQ=null,score={right:0,total:0},loadNotes=[];
 
 /* ---------- Storage: IndexedDB (localStorage only as a fallback) ---------- */
@@ -642,7 +642,9 @@ async function initStore(){
   lib={};
   for(const k of Object.keys(all))if(k.startsWith('g:')&&all[k]&&all[k].data&&Array.isArray(all[k].data.nodes))lib[k.slice(2)]=localEntry(all[k]);
   if(all.appics&&all.appics.pics&&typeof all.appics.pics==='object'){apDoc=all.appics.pics;apSha=all.appics.sha||''}
-  if(all.cases&&Array.isArray(all.cases.list)){caseList=all.cases.list;caseSha=all.cases.sha||'';caseW=all.cases.words||null}
+  if(all.links&&all.links.doc)lkSet(all.links.doc,all.links.sha);
+  {const c=all.cases;if(c&&Array.isArray(c.list))caseSets={'':{sha:'',list:c.list,words:c.words||null}};   /* '': saved before there were several collections */
+   else if(c&&c.sets)for(const [k,v] of Object.entries(c.sets))if(v&&Array.isArray(v.list))caseSets[k]=v}
   for(const [k,v] of Object.entries(all.caseProg||{})){const x=caseClean(v);if(x)caseProg[k]=x}
   for(const [k,v] of Object.entries(all.roots||{})){const x=rootClean(v);if(x)rootProg[k]=x}
   prog=all.prog||{};last=all.last||'';lastExport=all.lastExport||0;
@@ -824,7 +826,7 @@ function gallery(o){
 }
 /* ---------- Which picture counts ----------
    Four sources, in this order: 1 own pictures (the only ones saved in an entry)  2 study group  3 the collection of the app
-   (datasets/pictures/, looked through one by one, never mixed into a dataset)  4 other users.
+   (on the shelf, looked through one by one, never mixed into a dataset)  4 other users.
    2 and 4 are offers: they count only after being taken over. 3 stands in while an entry has no own picture.
    All pages, cards, questions and the offline store ask picsOf() (what is shown) and quizPic() (what may be asked). */
 let apSrc=null,apDoc=null,apSha='',apOn=true;const apC=new WeakMap();try{apOn=localStorage.getItem('wg_appics')!=='0'}catch(e){}
@@ -846,7 +848,8 @@ async function loadPics(){
   const j=JSON.parse(await fetchDataset(apSrc));if(!j||j.type!=='wg-pics'||!j.pics||typeof j.pics!=='object')throw new Error('unerwartetes Format');
   apDoc=j.pics;apSha=apSrc.sha1||'';await kvSet('appics',{sha:apSha,pics:apDoc});apSeen();return true;
 }
-function apSeen(){if(curView&&curView.k==='n'&&!ed&&N[selId]&&$('#shp')){const y=$('#pDetail').scrollTop;showNode(selId);$('#pDetail').scrollTop=y}prefetchImages()}
+const nodeAgain=()=>{if(curView&&curView.k==='n'&&!ed&&N[selId]&&$('#shp')){const y=$('#pDetail').scrollTop;showNode(selId);$('#pDetail').scrollTop=y}};
+function apSeen(){nodeAgain();prefetchImages()}
 function apSet(on){apOn=on;try{localStorage.setItem('wg_appics',on?'1':'0')}catch(e){}apSeen();renderTree()}
 const apHtml=n=>{
   const l=apPics(n);if(!l.length)return '';
@@ -941,6 +944,7 @@ ${pics?gallery(n)+shHtml(n):''}
 ${links}
 ${sub}
 ${pics?'':gallery(n)+shHtml(n)}
+${relHtml(n)}
 ${alsoHtml(n)}
 ${patHtml(n)}
 ${casesHtml(n)}
@@ -1024,7 +1028,7 @@ function drawMap(keep){
     return{z:on?2:own?1:0,h:`<path class="ml${on?' on':own?' own':''}${back?' back':''}" d="${d}" marker-end="url(#ma${on||own?'1':'0'})"/><path class="mh1" d="${d}" data-mapedge="${esc(e.id)}"><title>${esc(e.name)}</title></path>`};
   }).sort((a,b)=>a.z-b.z).map(x=>x.h).join('');
   const s=GE.find(e=>e.id===mapE),keepTop=pane.scrollTop;
-  const info=`<div id="mapinf" class="${s?'sec note':''}" aria-live="polite">${s?`<b>Verbindung</b><strong>${esc(s.name)}</strong><br><span class="hint">${esc(GN[s.from].name)} → ${esc(GN[s.to].name)}${s.t&&s.t!==curTitle?' · '+esc(dsN(s.t)):''}</span><br>${esc(s.function||'')}<br>${netEdge(s,'Verbindung öffnen')}`:''}</div>`;
+  const info=`<div id="mapinf" class="${s?'sec note':''}" aria-live="polite">${s?`<b>Verbindung</b><strong>${esc(s.name)}</strong><br><span class="hint">${esc(GN[s.from].name)} → ${esc(GN[s.to].name)}${s.t&&s.t!==curTitle?' · '+esc(dsN(s.t)):''}</span><br>${esc(s.function||'')}<br>${s.t===null?'':netEdge(s,'Verbindung öffnen')}`:''}</div>`;
   box.innerHTML=(inn?'':info)+`<div class="mapc" style="height:${H}px"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${['0','1'].map(k=>`<marker id="ma${k}" class="mk${k}" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>`).join('')}</defs>${lines}</svg>${btn.join('')}</div>`+(inn?info+'<p class="hint">Tippe auf ein Feld, um dorthin zu gehen, oder auf eine Linie für Einzelheiten.</p>':`<p class="hint">Die Pfeile zeigen die Richtung. Tippe auf ein Feld, um es in die Mitte zu holen, und auf eine Linie, um über die Verbindung zu lesen. Gestrichelte Linien führen zurück (Rückkopplung).${GE!==data.edges?' Farbige Felder stammen aus deinen anderen Datensätzen.':''}</p>`);
   if(inn)return;
   if(keep)pane.scrollTop=keepTop;
@@ -1093,13 +1097,24 @@ function showSummary(id){
 }
 /* ---------- The same structure in other datasets of the library ---------- */
 const isBackup=t=>/ \(backup \d{4}-/.test(t);
-/* same name, different thing: such names (meta.homonyms of a dataset) are never joined with other datasets */
-const homonyms=t=>{const d=t===curTitle?data:lib[t]&&lib[t].data;return d&&Array.isArray(d.meta.homonyms)?d.meta.homonyms:[]};
+/* between the books of the shelf nothing is guessed from names: its link list says which entries are the same thing (same) and which
+   belong together (links). Only the user's own datasets, unknown to the list, are recognised by their names */
+let lkSrc=null,lkSha='',lkDoc=null,lkGrp=new Map(),lkIn=new Set();
+function lkSet(j,sha){
+  const at=x=>Array.isArray(x)&&isStr(j.titles[x[0]])&&isStr(x[1])?j.titles[x[0]]+'|'+x[1]:null;
+  lkGrp=new Map();j.same.forEach((g,i)=>g.forEach(x=>{const k=at(x);if(k)lkGrp.set(k,i)}));
+  lkIn=new Set(j.titles);lkDoc=j;lkSha=sha||'';netVer++;
+}
+async function loadLinks(){
+  if(!lkSrc||lkSrc.sha1===lkSha)return false;
+  const j=JSON.parse(await fetchDataset(lkSrc));if(!j||j.type!=='wg-links'||![j.titles,j.same,j.links].every(Array.isArray))throw new Error('unerwartetes Format');
+  lkSet(j,lkSrc.sha1);await kvSet('links',{sha:lkSha,doc:j});nodeAgain();return true;
+}
 /* the names under which a structure can be recognised in another dataset (abbreviations of up to three letters mean too many things) */
 const keyMemo=new Map(),keyOf=s=>{let k=keyMemo.get(s);if(k===undefined){if(keyMemo.size>2e4)keyMemo.clear();keyMemo.set(s,k=usTxt(normTxt(s)))}return k};   /* the network is built again and again: every name is normalised once */
-function nameKeys(n,title){
-  const f=keyOf,no=homonyms(title).map(f);
-  return [...new Set([...[n.name,n.name.replace(/\(.*?\)/g,' ')].map(f).filter(s=>s.length>2),...synOf(n).map(f).filter(s=>s.length>3)])].filter(k=>!no.includes(k));
+function nameKeys(n){
+  const f=keyOf;
+  return [...new Set([...[n.name,n.name.replace(/\(.*?\)/g,' ')].map(f).filter(s=>s.length>2),...synOf(n).map(f).filter(s=>s.length>3)])];
 }
 /* one network of all datasets in the library: equal structures become one point, connections of all datasets are put together.
    Points that exist in the open dataset keep their id; others are called "dataset|id". */
@@ -1107,14 +1122,14 @@ const netC=new Map();   /* per open dataset, so that a look into another one (wi
 function netAll(){
   const ts=[curTitle,...Object.keys(lib).filter(t=>t!==curTitle&&!isBackup(t)).sort()],had=netC.get(curTitle),same=had&&had.ver===netVer&&had.ds.length===ts.length&&had.ds.every((d,i)=>d===(i?lib[ts[i]].data:data));
   if(same)return had;
-  const G={N:{},edges:[],all:true,ver:netVer,ds:ts.map((t,i)=>i?lib[t].data:data)},by=new Map(),id={};
+  const G={N:{},edges:[],all:true,ver:netVer,ds:ts.map((t,i)=>i?lib[t].data:data)},by=new Map(),grp=new Map(),id={};
   ts.forEach((t,i)=>{
-    const ids=id[t]={};
+    const ids=id[t]={},book=lkIn.has(t);
     G.ds[i].nodes.forEach(n=>{
-      const ks=nameKeys(n,t);let c=null;
-      for(const k of ks){const x=by.get(k);if(x&&!x.src.some(s=>s.t===t)){c=x;break}}
+      const ks=nameKeys(n),g=lkGrp.get(t+'|'+n.id);let c=g!==undefined&&grp.get(g)||null;
+      if(!c)for(const k of ks){const x=by.get(k);if(x&&!x.src.some(s=>s.t===t||book&&lkIn.has(s.t))){c=x;break}}
       if(!c){const cid=i?t+'|'+n.id:n.id;c=G.N[cid]={id:cid,name:n.name,function:n.function,synonyms:synOf(n),src:[]}}
-      c.src.push({t,id:n.id});ids[n.id]=c.id;ks.forEach(k=>{if(!by.has(k))by.set(k,c)});
+      c.src.push({t,id:n.id});ids[n.id]=c.id;if(g!==undefined)grp.set(g,c);ks.forEach(k=>{if(!by.has(k))by.set(k,c)});
     });
   });
   const seen=new Map();   /* the same connection told by two datasets is drawn once */
@@ -1123,6 +1138,11 @@ function netAll(){
     const k=f+'>'+o;if(seen.has(k)&&seen.get(k)!==t)return;seen.set(k,t);
     G.edges.push({id:i?t+'|'+e.id:e.id,from:f,to:o,name:e.name,function:e.function,t,eid:e.id});
   }));
+  /* connections between two books come from the link list; they belong to no dataset (t null) */
+  if(lkDoc)lkDoc.links.forEach((l,i)=>{
+    const at=x=>{const t=lkDoc.titles[x[0]];return id[t]&&id[t][x[1]]},f=at(l.from),o=at(l.to);
+    if(f&&o&&f!==o&&!seen.has(f+'>'+o))G.edges.push({id:'link|'+i,from:f,to:o,name:l.name,function:l.function,t:null});
+  });
   netC.set(curTitle,G);return G;
 }
 const netOne=()=>({N,edges:data.edges});
@@ -1134,12 +1154,18 @@ const dsHead=t=>LANG==='de'?dsShort(t):dsN(t).replace(/^Human /,'');
 const dsShort=t=>LANG==='de'&&dsN(t)!==t?dsN(t).replace(/ des Menschen$/,''):t.replace(/^Human /,'').replace(/ System$/,'');
 /* attributes of a button that opens a point of the network, in its own dataset when it is not in the open one */
 const netGo=(G,i,kind)=>{const s=G.N[i].src;return !s||s[0].t===curTitle?`data-${kind}="${esc(i)}"`:`data-x${kind}="${esc(s[0].id)}" data-xt="${esc(s[0].t)}"`};
-const netEdge=(e,tx)=>!e.t||e.t===curTitle?elink(e.eid||e.id,tx):`<span class="lk" data-xedge="${esc(e.eid)}" data-xt="${esc(e.t)}" tabindex="0" role="link">${esc(tx)}</span>`;
+const netEdge=(e,tx)=>e.t===null?esc(tx):!e.t||e.t===curTitle?elink(e.eid||e.id,tx):`<span class="lk" data-xedge="${esc(e.eid)}" data-xt="${esc(e.t)}" tabindex="0" role="link">${esc(tx)}</span>`;
 function alsoIn(n){
   if(!manyDs())return [];
   const c=netAll().N[n.id];return c?c.src.filter(s=>s.t!==curTitle).map(s=>({t:s.t,n:lib[s.t].data.nodes.find(x=>x.id===s.id)})):[];
 }
 const alsoHtml=n=>{const a=alsoIn(n);return a.length?`<details class="dsec" id="also"><summary>Auch in anderen Datensätzen (${a.length})</summary>${a.map(x=>`<div class="cr"><button class="cgo" data-xgo="${esc(x.n.id)}" data-xt="${esc(x.t)}"><b>${esc(dsN(x.t))}</b><small>${esc(clip(x.n.function||x.n.name,110))}</small></button></div>`).join('')}</details>`:''};
+/* connections to entries of other books, from the link list */
+const relHtml=n=>{
+  if(!lkDoc||!manyDs())return '';
+  const G=netAll(),l=G.edges.filter(e=>e.t===null&&(e.from===n.id||e.to===n.id));
+  return l.length?`<details class="dsec" id="rel" open><summary>Hängt zusammen mit (${l.length})</summary>${l.map(e=>{const out=e.from===n.id,o=out?e.to:e.from,s=G.N[o].src[0];return `<div class="cr"><button class="cgo" ${netGo(G,o,'go')}><b>${out?'→':'←'} ${esc(G.N[o].name)}</b><small>${s.t===curTitle?'':esc(dsN(s.t))+' · '}${esc(e.name)}. ${esc(e.function||'')}</small></button></div>`}).join('')}</details>`:'';
+};
 const pbtn=(id,lab)=>N[id]?`<button class="cgo" data-go="${esc(id)}"><small>${lab}</small><b>${esc(N[id].name)}</b></button>`:`<div class="cgo hint"><small>${lab}</small><b>${esc(id)}</b> · nicht geladen</div>`;
 /* follow a pathway step by step: what comes next after the end of this connection, and what came before its start */
 function pathRows(e){
@@ -1540,6 +1566,7 @@ async function prefetchImages(manual){
   const urls=manual?[...libImgUrls()]:imgUrls(),todo=[];   /* tapped in the menu: every dataset; by itself: the open one */
   for(const u of urls)if(!(await imgHas(u)))todo.push(u);
   if(!todo.length){imgLast={total:urls.length,saved:urls.length,failed:0};setImgStat();if(manual)toast('Alle '+urls.length+' Bilder sind offline gespeichert.');return}
+  if(imgJob)return;   /* another call was quicker while this one was looking */
   imgJob={total:urls.length,done:urls.length-todo.length,failed:0,saved:0};setImgStat();
   /* own pictures first; the app's own collection fails quietly and gives up for now after three failures (the source may be throttling), the next start goes on */
   const own=new Set([data,...Object.values(lib).map(x=>x.data)].flatMap(d=>[...d.nodes,...d.edges]).flatMap(o=>(o.images||[]).map(x=>x.url)));todo.sort((a,b)=>own.has(b)-own.has(a));
@@ -3436,56 +3463,43 @@ $('#bLoad').onclick=()=>{
   importTexts([{name:'Eingefügter Text',text:$('#paste').value}]);
 };
 /* ---------- Catalog ---------- */
-let catItems=[],catBase='datasets/';
-/* Online the catalog comes from the address the app was loaded from (the installed copy keeps using it).
+let catItems=[];
+/* The catalog is the shared shelf of books beside the app (folder buecher, rules in its README.md). It belongs to no app, others read it too.
+   Online it comes from the address the app was loaded from (the installed copy keeps using it).
    Opened from a file, there is no such address, so it comes straight from GitHub. */
-const GH_BASE='https://raw.githubusercontent.com/HolgerBuick/colab-knowledge-graph/main/learning-app/datasets/';
-let caseSrc=null;
+const GH_BASE='https://raw.githubusercontent.com/HolgerBuick/colab-knowledge-graph/main/buecher/',shelf=()=>webVersion()?'../buecher/':GH_BASE;
+let caseSrc=[];
 /* files once loaded stay on the device (same store as in sw.js), so changing the language back needs no download */
 const dstore=()=>window.caches&&webVersion()?caches.open('wg-data').catch(()=>null):Promise.resolve(null);
-const durl=(f,base)=>new URL((base||catBase)+f,location.href).href;
-const keepFile=(f,b,base)=>{dstore().then(c=>c&&c.put(durl(f,base),new Response(b,{headers:{'Content-Type':'application/json'}}))).catch(()=>{})};
+const durl=f=>new URL(shelf()+f,location.href).href;
+const keepFile=(f,b)=>{dstore().then(c=>c&&c.put(durl(f),new Response(b,{headers:{'Content-Type':'application/json'}}))).catch(()=>{})};
 /* a dead connection must not wait forever */
 const netOpt=ms=>({cache:'no-store',...(window.AbortSignal&&AbortSignal.timeout?{signal:AbortSignal.timeout(ms)}:{})});
-/* what a catalog is about ("about" in its index.json). The app itself knows no subject */
+/* what a subject is called ("subjects" in the index.json). The app itself knows no subject */
 const subOf=(a,name)=>{a=a&&typeof a==='object'?a:{};return {icon:txtOr(a.icon,'📚'),name:txtOr(LANG==='de'&&a.de||a.name,name)}};
 async function loadIndex(saved){
-  catBase=webVersion()?'datasets/':GH_BASE;
-  const st=saved?await dstore():null,r=saved?st&&await st.match(durl('index.json')):await fetch(catBase+'index.json',netOpt(20000));
+  const st=saved?await dstore():null,r=saved?st&&await st.match(durl('index.json')):await fetch(durl('index.json'),netOpt(20000));
   if(!r)throw new Error('no saved catalog');
   if(!r.ok)throw new Error('HTTP '+r.status);
   const tx=await r.text(),c=JSON.parse(tx);
   if(!c||!Array.isArray(c.datasets))throw new Error('unerwartetes Format');
   if(!saved)keepFile('index.json',tx);
-  caseSrc=c.cases&&typeof c.cases.file==='string'&&/^[\w.-]+\/[\w.-]+\.json$/.test(c.cases.file)?c.cases:null;
-  const f=x=>x&&typeof x.file==='string'&&/^(?:de\/)?[\w.-]+\.json$/.test(x.file);
-  if(LANG==='de'&&c.cases&&f(c.cases.de))caseSrc=c.cases.de;
-  {const p=LANG==='de'&&c.pictures&&c.pictures.de||c.pictures;apSrc=p&&isStr(p.file)&&/^pictures\/[\w-]+\.json$/.test(p.file)?p:null}
-  const read=l=>{l.forEach(e=>{if(e&&f(e)&&f(e.de))oth[e.title]=LANG==='de'?e:{...e,...e.de}});return l.filter(e=>e&&typeof e.title==='string'&&f(e)).map(e=>LANG==='de'&&f(e.de)?{...e,...e.de}:e)},oth={};
-  const mySub=subOf(c.about,'Datensätze'),own=read(c.datasets.map(e=>e&&{...e,base:undefined,sub:mySub}));
-  /* catalogs of other apps ("sources"): their datasets are listed below the own ones. One that does not answer never holds up the own catalog */
-  const src=(Array.isArray(c.sources)?c.sources:[]).filter(x=>x&&isStr(x.url)&&/^https:\/\/[^/]+\/(?:.*\/)?$/.test(x.url));
-  const more=await Promise.all(src.map(x=>srcItems(x.url,saved).catch(()=>[])));
-  const has=new Set(own.map(e=>e.title)),l=[];
-  more.flat().forEach(e=>{if(e&&!has.has(e.title)){has.add(e.title);l.push(e)}});
-  const add=read(l);catOther=oth;catItems=[...own,...add];
-}
-async function srcItems(base,saved){
-  const kept=async()=>{const s=await dstore(),r=s&&await s.match(durl('index.json',base));return r?r.text():''};
-  let tx='';
-  if(!saved)try{const r=await fetch(base+'index.json',netOpt(6000));if(r.ok){tx=await r.text();JSON.parse(tx);keepFile('index.json',tx,base)}}catch(e){tx=''}
-  if(!tx)tx=await kept();
-  const c=JSON.parse(tx);
-  return c.datasets.filter(e=>e&&isStr(e.title)).map(e=>({...e,base,sub:subOf(c.about,String(c.name||new URL(base).hostname))}));
+  /* what comes along with the books: pictures, links between books, examples; titles = the books it is about */
+  const extra=x=>{const y=x&&{...x,...(LANG==='de'?x.de:null)};return y&&isStr(y.file)&&/^zugaben\/[\w-]+\.json$/.test(y.file)?y:null};
+  apSrc=extra(c.pictures);lkSrc=extra(c.links);caseSrc=(Array.isArray(c.examples)?c.examples:[]).map(extra).filter(x=>x&&isStr(x.id));
+  const f=x=>x&&typeof x.file==='string'&&/^(?:de\/)?[\w.-]+\.json$/.test(x.file),oth={},subs=c.subjects&&typeof c.subjects==='object'?c.subjects:{};
+  c.datasets.forEach(e=>{if(e&&f(e)&&f(e.de))oth[e.title]=LANG==='de'?e:{...e,...e.de}});
+  catOther=oth;
+  catItems=c.datasets.filter(e=>e&&typeof e.title==='string'&&f(e)).map(e=>{const k=isStr(e.subject)&&Object.hasOwn(subs,e.subject)?e.subject:'';return {...e,...(LANG==='de'&&f(e.de)?e.de:null),subject:k,sub:subOf(k?subs[k]:c.about,'Datensätze')}});
 }
 /* one dataset file; the fingerprint must match the catalog, so that an older saved copy never counts as the new version */
 async function fetchDataset(e){
   const can=!!(e.sha1&&window.crypto&&crypto.subtle),
     same=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-1',b))].map(x=>x.toString(16).padStart(2,'0')).join('').startsWith(e.sha1);
-  if(can)try{const c=await dstore(),m=c&&await c.match(durl(e.file,e.base));if(m){const b=await m.arrayBuffer();if(await same(b))return new TextDecoder().decode(b)}}catch(x){}
-  const r=await fetch((e.base||catBase)+e.file,netOpt(60000));if(!r.ok)throw new Error('HTTP '+r.status);
+  if(can)try{const c=await dstore(),m=c&&await c.match(durl(e.file));if(m){const b=await m.arrayBuffer();if(await same(b))return new TextDecoder().decode(b)}}catch(x){}
+  const r=await fetch(durl(e.file),netOpt(60000));if(!r.ok)throw new Error('HTTP '+r.status);
   const b=await r.arrayBuffer();
-  if(can){if(!await same(b))throw new Error('die neue Fassung ist noch nicht angekommen, versuche es in ein paar Minuten noch einmal');keepFile(e.file,b.slice(0),e.base)}
+  if(can){if(!await same(b))throw new Error('die neue Fassung ist noch nicht angekommen, versuche es in ein paar Minuten noch einmal');keepFile(e.file,b.slice(0))}
   return new TextDecoder().decode(b);
 }
 /* one structure in the other language, below its name; the app itself stays in its language */
@@ -3510,13 +3524,19 @@ async function showOther(){
   box.innerHTML=h;b.setAttribute('aria-expanded','true');
 }
 /* catalog datasets that are not on this device */
-const ownItems=()=>catItems.filter(e=>!e.base);   /* datasets of other apps are only added one by one, on purpose */
-const missing=(b='')=>catItems.filter(e=>(e.base||'')===b&&!lib[e.title]);
-const ownHere=()=>{const o=ownItems();return !o.length||o.some(e=>lib[e.title])};   /* cases and pictures of the own catalog are only of use with its datasets */
+const missing=k=>catItems.filter(e=>!lib[e.title]&&(!k||e.subject===k));
+/* pictures, links and examples are only of use with one of their books */
+const forMe=x=>!Array.isArray(x.titles)||x.titles.some(t=>lib[t]);
+async function loadExtras(){
+  if(lkSrc&&forMe(lkSrc))try{await loadLinks()}catch(e){}
+  let n=false;try{n=await loadCases()}catch(e){}
+  if(apSrc&&forMe(apSrc))try{await loadPics()}catch(e){}
+  return n;
+}
 const sizeOf=l=>{const b=l.reduce((s,e)=>s+(+e.bytes||0),0);return b>=1e6?(b/1e6).toLocaleString(LANG,{maximumFractionDigits:1})+' MB':Math.round(b/1024)+' KB'};
-/* the catalogs, one per subject: [{base, icon, name, items}] */
-const subjects=()=>{const m=new Map();catItems.forEach(e=>{const b=e.base||'';m.has(b)||m.set(b,{base:b,...e.sub,items:[]});m.get(b).items.push(e)});return [...m.values()]};
-const welInfo=()=>catItems.length?'<div class="ways">'+subjects().map(s=>`<button data-getall="${esc(s.base)}"><i aria-hidden="true">${esc(s.icon)}</i><span><b>${esc(s.name)}</b><small>${s.items.length} Datensätze mit ${s.items.reduce((n,e)=>n+(+e.structures||0),0).toLocaleString(LANG)} Einträgen, ${sizeOf(s.items)}</small></span></button>`).join('')+'</div>':'<div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600">⬇ Alle Datensätze holen</button></div>';
+/* [{key, icon, name, items}] */
+const subjects=()=>{const m=new Map();catItems.forEach(e=>{const k=e.subject;m.has(k)||m.set(k,{key:k,...e.sub,items:[]});m.get(k).items.push(e)});return [...m.values()]};
+const welInfo=()=>catItems.length?'<div class="ways">'+subjects().map(s=>`<button data-getall="${esc(s.key)}"><i aria-hidden="true">${esc(s.icon)}</i><span><b>${esc(s.name)}</b><small>${s.items.length} Datensätze mit ${s.items.reduce((n,e)=>n+(+e.structures||0),0).toLocaleString(LANG)} Einträgen, ${sizeOf(s.items)}</small></span></button>`).join('')+'</div>':'<div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600">⬇ Alle Datensätze holen</button></div>';
 /* titles the user already knows about: only datasets that are really new are offered on Today */
 let catSeen=[];
 async function markSeen(ts){const s=new Set([...catSeen,...ts]);if(s.size!==catSeen.length){catSeen=[...s];await kvSet('catSeen',catSeen)}}
@@ -3527,16 +3547,16 @@ async function getAll(btn){
   say('Lade…');
   try{
     if(!catItems.length)await loadIndex();
-    const l=missing(from);
+    const l=from==='*'?freshSets():missing(from);
     for(let i=0;i<l.length;i++){
       say('Lade '+(i+1)+' von '+l.length+'…');
       try{const j=parseDataset(await fetchDataset(l[i]));j.meta.title=l[i].title;if(!lib[l[i].title]){await addDataset(j,l[i].sha1);n++}}catch(e){bad.push(dsN(l[i].title)+': '+e.message)}
     }
     await markSeen(catItems.map(e=>e.title));
-    if(ownHere()){try{await loadCases()}catch(e){}try{await loadPics()}catch(e){}}
+    await loadExtras();
   }catch(e){bad.push('Der Katalog konnte nicht geladen werden'+(navigator.onLine===false?' (du bist offline)':'')+': '+e.message)}
   getting=false;
-  if(n&&!curTitle){const e=catItems.find(e=>lib[e.title]&&(e.base||'')===from)||catItems.find(e=>lib[e.title]);load(clone(lib[e.title].data),true);showToday()}
+  if(n&&!curTitle){const e=catItems.find(e=>lib[e.title]&&e.subject===from)||catItems.find(e=>lib[e.title]);load(clone(lib[e.title].data),true);showToday()}
   else if(curTitle){if(curView&&curView.k==='t')showToday()}
   else renderTree();
   if(dlg.cat.open){if(!bad.length)dlg.cat.close();else renderCatalog()}
@@ -3555,10 +3575,10 @@ function renderCatalog(){
   const wait=catErr==='…',ups=catItems.filter(needsUpdate).length,at=new Map(catItems.map((e,i)=>[e.title,i])),olds=Object.keys(lib).filter(isBackup),g=topicGroups(),
     row=t=>{const d=lib[t].data,i=at.get(t),up=i!==undefined&&needsUpdate(catItems[i]);
       return `<div class="li have"><div><b>${esc(isBackup(t)?dsN(t):dsHead(t))}</b>${t===curTitle?' <span class="tag">geöffnet</span>':''}${up?' <span class="tag">Neuerung da</span>':''}<br><span class="hint">${d.nodes.length} Einträge · ${d.edges.length} Verbindungen</span>${up||lib[t].old?`<div class="row sm" style="margin-top:6px">${up?`<button class="p" data-cupd="${i}">🔄 Aktualisieren</button>`:''}${lib[t].old?`<button data-lundo="${esc(t)}" title="Zurück zur Fassung vor der letzten Aktualisierung">↩ Aktualisierung zurücknehmen</button>`:''}</div>`:''}</div><div class="row" style="margin:0"><button data-lload="${esc(t)}">Öffnen</button><button class="d" data-ldel="${esc(t)}" aria-label="Löschen">🗑</button></div></div>`},
-    more=subjects().map(s=>({s,mis:missing(s.base)})).filter(x=>x.mis.length),
+    more=subjects().map(s=>({s,mis:missing(s.key)})).filter(x=>x.mis.length),
     add=e=>`<div class="li"><div><b>${esc(dsN(e.title))}</b><br><span class="hint">${+e.structures||0} Einträge · ${+e.connections||0} Verbindungen${e.bytes?' · '+Math.round(e.bytes/1024)+' KB':''}</span>${e.description?'<div class="hint" style="margin-top:4px">'+esc(e.description)+'</div>':''}</div><div class="row" style="margin:0"><button class="p" data-cadd="${at.get(e.title)}">Hinzufügen</button></div></div>`;
   $('#catList').innerHTML='<div class="ways"><button data-m="prompt"><i aria-hidden="true">✨</i><span><b>Eigenes Thema erstellen</b><small>Mit einer KI, auch aus deiner Vorlesung</small></span></button></div>'+(ups?`<div class="box"><b>${ups} Aktualisierung${ups>1?'en':''} verfügbar</b><p class="hint">Berichtigte und verbesserte Texte. Dein Lernstand, Notizen, Bilder und eigene Einträge bleiben.</p>${ups>1?'<button class="p" data-cupall>🔄 Alle aktualisieren</button>':''}</div>`:'')
-    +(more.length?'<h3 class="cath">Noch nicht auf diesem Gerät</h3>'+more.map(({s,mis})=>`<div class="catNew"><b>${esc(s.icon)} ${esc(s.name)}</b>${mis.length>1?`<div class="row" style="margin:6px 0"><button data-getall="${esc(s.base)}">⬇ Alle holen (${mis.length}, ${sizeOf(mis)})</button></div>`:''}${mis.map(add).join('')}</div>`).join(''):'')
+    +(more.length?'<h3 class="cath">Noch nicht auf diesem Gerät</h3>'+more.map(({s,mis})=>`<div class="catNew"><b>${esc(s.icon)} ${esc(s.name)}</b>${mis.length>1?`<div class="row" style="margin:6px 0"><button data-getall="${esc(s.key)}">⬇ Alle holen (${mis.length}, ${sizeOf(mis)})</button></div>`:''}${mis.map(add).join('')}</div>`).join(''):'')
     +(wait?'<p class="hint">Lade…</p>':catErr?`<p style="color:var(--dng)">${esc(catErr)}</p>`:'')
     +'<div id="libList"><h3 class="cath">Auf diesem Gerät</h3>'+(g.length||olds.length?g.map(x=>(g.length>1&&x.name?`<div class="hint" style="margin-top:12px">${esc(x.name)}</div>`:'')+x.titles.map(row).join('')).join(''):'<p class="hint">Hier ist noch nichts.</p>')
     +(olds.length?`<details class="dsec"><summary>Alte Kopien (${olds.length})</summary>${olds.map(row).join('')}</details>`:'')+'</div>'
@@ -3582,12 +3602,13 @@ async function updateFromCatalog(items,btn){
 let updCount=0,updDone=[],autoUpd=true;try{autoUpd=localStorage.getItem('wg_autoupd')!=='0'}catch(e){}
 document.addEventListener('change',e=>{if(e.target.id!=='autoUpd')return;autoUpd=e.target.checked;try{localStorage.setItem('wg_autoupd',autoUpd?'1':'0')}catch(err){}if(autoUpd)autoUpdate()});
 function updNote(){updCount=catItems.filter(e=>needsUpdate(e)&&!(langOff(e)&&turnable(e))).length;const el=$('#updn');if(el)el.innerHTML=updHtml()}
-const freshSets=()=>Object.keys(lib).length?missing().filter(e=>!catSeen.includes(e.title)):[];
+/* new books of the subjects the user has already chosen */
+const freshSets=()=>{const s=new Set(catItems.filter(e=>lib[e.title]).map(e=>e.subject));return missing().filter(e=>s.has(e.subject)&&!catSeen.includes(e.title))};
 function updHtml(){
   const f=freshSets();
   return langHint()+langBox()+(updDone.length?`<div class="box">✓ <b>Neue Texte geladen</b> <span class="hint">${updDone.map(t=>esc(dsN(t))).join(', ')}</span> <button data-updok aria-label="Ausblenden">OK</button></div>`:'')+
     (updCount?`<div class="box">🔄 <b>${updCount} Datens${updCount>1?'ätze':'atz'}</b> mit neuen Texten. <button data-m="cat">Zeigen</button></div>`:'')+
-    (f.length&&!hosted?`<div class="box">✨ <b>${f.length} weitere${f.length>1?' Datensätze':'r Datensatz'}</b> <span class="hint">${f.map(e=>esc(dsShort(e.title))).join(', ')} (${sizeOf(f)})</span><div class="row" style="margin:8px 0 0"><button class="p" data-getall>⬇ ${f.length>1?'Alle holen':'Holen'}</button><button data-seen>Jetzt nicht</button></div></div>`:'');
+    (f.length&&!hosted?`<div class="box">✨ <b>${f.length} weitere${f.length>1?' Datensätze':'r Datensatz'}</b> <span class="hint">${f.map(e=>esc(dsShort(e.title))).join(', ')} (${sizeOf(f)})</span><div class="row" style="margin:8px 0 0"><button class="p" data-getall="*">⬇ ${f.length>1?'Alle holen':'Holen'}</button><button data-seen>Jetzt nicht</button></div></div>`:'');
 }
 let autoBusy=false;
 /* a dataset whose texts may be replaced without asking: from the catalog, not turned back by hand, not linked to a file */
@@ -3640,7 +3661,7 @@ async function lookForDataUpdates(){
   if(!webVersion())return;
   const other=Object.values(lib).filter(x=>x.src&&((x.data.meta||{}).language||'English')!==(LANG==='de'?'Deutsch':'English')).length,
     stop=()=>{if(other&&(!catItems.length||catItems.some(e=>langOff(e)&&turnable(e)))){langSt={fail:1};updNote()}},
-    cases=async()=>{if(!ownHere())return;try{if(await loadCases()&&atHome())showToday()}catch(e){}try{await loadPics()}catch(e){}};
+    cases=async()=>{if(await loadExtras()&&atHome())showToday()};
   /* the language was changed: first with the files already on the device */
   if(other){langSt={n:0,of:other};updNote();try{await loadIndex(true);await Promise.all([autoUpdate(),cases()])}catch(e){}}
   if(navigator.onLine===false){stop();return}
@@ -3657,7 +3678,7 @@ async function addFromCatalog(i,btn){
   try{
     if(lib[e.title]){renderCatalog();return}
     const text=await fetchDataset(e);
-    await importTexts([{name:e.file,text,sha:e.sha1}]);
+    await importTexts([{name:e.file,text,sha:e.sha1}]);loadExtras();
     if(dlg.cat.open)renderCatalog();
     if(!$('#err').textContent)dlg.cat.close();
   }catch(err){
@@ -3829,26 +3850,28 @@ function newMatch(){
   if(pick.length<3)return null;
   return{g:'match',ids:pick,left:shuffle([...pick]),right:shuffle([...pick]),sel:null,done:new Set(),miss:0,bad:null};
 }
-function findChain(scope){
-  const ok=new Set(scope),adj={};
-  data.edges.forEach(e=>{if(N[e.from]&&N[e.to]&&e.from!==e.to&&(scope===null||(ok.has(e.from)&&ok.has(e.to))))(adj[e.from]??=[]).push(e)});
-  const starts=shuffle(Object.keys(adj));let best=null;
+/* scope null: along all connections of the network, through other datasets too when the map shows them; it starts in the open one */
+function findChain(scope,G=netOne()){
+  const X=G.N,ok=new Set(scope),adj={};
+  G.edges.forEach(e=>{if(X[e.from]&&X[e.to]&&e.from!==e.to&&(scope===null||(ok.has(e.from)&&ok.has(e.to))))(adj[e.from]??=[]).push(e)});
+  const starts=shuffle(Object.keys(adj).filter(i=>N[i]));let best=null;
   for(const st of starts.slice(0,300)){
     const ch=[st],es=[];let cur=st;
     while(ch.length<6){
-      const nx=shuffle((adj[cur]||[]).filter(e=>!ch.includes(e.to)));if(!nx.length)break;
+      const nx=shuffle((adj[cur]||[]).filter(e=>!ch.some(i=>i===e.to||X[i].name===X[e.to].name)));if(!nx.length)break;
       es.push(nx[0]);ch.push(nx[0].to);cur=nx[0].to;
     }
-    if(ch.length>=4)return{ch,es};
-    if(ch.length>=3&&(!best||ch.length>best.ch.length))best={ch,es};
+    if(ch.length>=4)return{ch,es,G};
+    if(ch.length>=3&&(!best||ch.length>best.ch.length))best={ch,es,G};
   }
   return best;
 }
 function newPath(){
-  const ids=practiceIds(),r=findChain(ids.length<data.nodes.length?ids:null)||findChain(null);
+  const ids=practiceIds(),r=(ids.length<data.nodes.length?findChain(ids):findChain(null,mapG()))||findChain(null);
   if(!r)return null;
   let order=shuffle([...r.ch]);if(order.join()===r.ch.join())order.reverse();
-  return{g:'path',ch:r.ch,es:r.es,order,next:0,miss:0,bad:null};
+  const at=Object.fromEntries(r.ch.map(i=>{const n=r.G.N[i],s=n.src&&n.src[0];return [i,{name:n.name,in:s&&s.t!==curTitle?dsN(s.t):''}]}));
+  return{g:'path',ch:r.ch,es:r.es,at,order,next:0,miss:0,bad:null};
 }
 /* the main topic a structure belongs to: the branch directly below the single top structure */
 function topicOf(id){let c=N[id];if(!c)return null;while(c.parent&&N[c.parent]&&N[c.parent].parent&&N[N[c.parent].parent])c=N[c.parent];const roots=data.nodes.filter(n=>!n.parent||!N[n.parent]).length;return roots>1&&c.parent&&N[c.parent]?c.parent:c.id}
@@ -3911,7 +3934,7 @@ const sndLike=(a,b)=>a.url===b.url||!!a.grp&&a.grp===b.grp;
 const sndBtn=(x,blind)=>`<div class="snd"><button data-snd="${esc(x.url)}" aria-pressed="false"><i aria-hidden="true">▶</i> ${!blind&&x.caption?esc(x.caption):'Ton abspielen'}</button></div>`;
 const sndBy=l=>{l=[...new Set(l.map(x=>x.credit).filter(Boolean))];return l.length?`<details class="sndc"><summary>Quelle</summary>${l.map(x=>`<small>${esc(x)}</small>`).join('')}</details>`:''};
 const sndHtml=n=>n.sounds?`<div class="sec" id="nsnd"><b>So klingt es</b>${n.sounds.map(x=>sndBtn(x)).join('')}${sndBy(n.sounds)}</div>`:'';
-const sndAbs=u=>/^https:/i.test(u)?u:new URL((webVersion()?'datasets/':GH_BASE)+u,location.href).href,sndBlob=new Map();
+const sndAbs=u=>/^https:/i.test(u)?u:durl(u),sndBlob=new Map();
 /* the file as a local address; null when it is neither saved nor reachable */
 async function sndGet(u,save){
   if(sndBlob.has(u))return sndBlob.get(u);
@@ -3946,7 +3969,7 @@ async function sndKeep(){
     const l=new Set([...Object.keys(lib).flatMap(t=>lib[t].data.nodes.flatMap(n=>(n.sounds||[]).map(x=>x.url))),...allCases().flatMap(c=>(c.ex||[]).map(x=>x[2]))].filter(u=>isStr(u)&&u.startsWith('sounds/')&&SND_RX.test(u)));
     for(const u of l)await sndGet(u,true).catch(()=>{});
     /* recordings nothing refers to any more go */
-    const c=await dstore(),own=new Set([...l].map(sndAbs));if(c)for(const r of await c.keys())if(/\/datasets\/sounds\//.test(r.url)&&!own.has(r.url))await c.delete(r);
+    const c=await dstore(),own=new Set([...l].map(sndAbs));if(c)for(const r of await c.keys())if(r.url.startsWith(durl('sounds/'))&&!own.has(r.url))await c.delete(r);
   }catch(e){}
   sndBusy=false;
 }
@@ -3976,7 +3999,7 @@ const earPlay=()=>{const b=pg_&&pg_.g==='ear'&&pg_.picked<0&&$('#rnd')&&$('#rnd'
    3 pattern: what typically happens to things (a node with refs [[dataset,id,name],...]); its words are in meta.pattern of the dataset
      {name, about, affects, note, parts: labels inside the text, warn: those of them that are warnings}
    4 example: one concrete story to solve (a case); its words come with the collection {icon, title, lead, note, steps: observe, examine, explain, act}
-   Collections: datasets/cases/cases.json (kv "cases") and "cases" {words, list} inside any dataset. Dataset '' in a reference = the same file. */
+   Collections: those of the shelf (kv "cases") and "cases" {words, list} inside any dataset. Dataset '' in a reference = the same file. */
 const isStr=x=>typeof x==='string',txtOr=(x,d)=>isStr(x)&&x.trim()?x.trim():d,strList=x=>Array.isArray(x)?x.filter(y=>txtOr(y,'')):[];
 const isRef=x=>Array.isArray(x)&&x.length>2&&x.every(isStr);
 const dsOwn=t=>t===curTitle?data:lib[t]&&lib[t].data;
@@ -4025,7 +4048,7 @@ function patBox(){
 }
 async function patGet(b){
   const e=catItems.find(x=>x.title===b.dataset.t);if(!e)return;const was=b.textContent;b.disabled=true;b.textContent='Lade…';
-  try{const j=parseDataset(await fetchDataset(e));j.meta.title=e.title;if(!lib[e.title])await addDataset(j,e.sha1);await markSeen([e.title]);if($('.patbox'))showCases()}
+  try{const j=parseDataset(await fetchDataset(e));j.meta.title=e.title;if(!lib[e.title])await addDataset(j,e.sha1);await markSeen([e.title]);loadExtras();if($('.patbox'))showCases()}
   catch(err){b.disabled=false;b.textContent=was;if($('#patMsg'))$('#patMsg').innerHTML='<p style="color:var(--dng)">Konnte nicht geladen werden'+(navigator.onLine===false?' (du bist offline)':'')+': '+esc(err.message)+'</p>'}
 }
 /* --- level 4: examples (cases). Results: kv "caseProg" {id:{n attempts, r right, of, ivl days, due}}.
@@ -4044,11 +4067,15 @@ function caseRead(c){
   if(isRef(c.dis))r.dis=c.dis;if(txtOr(c.act,''))r.act=c.act;
   return r;
 }
-async function loadCases(){
-  if(!caseSrc||caseSrc.sha1===caseSha)return false;
-  const j=JSON.parse(await fetchDataset(caseSrc));
-  if(!j||j.type!=='wg-cases'||!Array.isArray(j.cases))throw new Error('unerwartetes Format');
-  caseList=j.cases.map(caseRead).filter(Boolean);caseW=j.words||null;caseSha=caseSrc.sha1||'';return await kvSet('cases',{sha:caseSha,list:caseList,words:caseW});
+async function loadCases(all){
+  let n=false;
+  for(const x of caseSrc.filter(x=>all||forMe(x))){
+    if(caseSets[x.id]&&caseSets[x.id].sha===x.sha1)continue;
+    const j=JSON.parse(await fetchDataset(x));
+    if(!j||j.type!=='wg-cases'||!Array.isArray(j.cases))throw new Error('unerwartetes Format');
+    caseSets={...caseSets,[x.id]:{sha:x.sha1||'',list:j.cases.map(caseRead).filter(Boolean),words:j.words||null}};delete caseSets[''];n=true;
+  }
+  return n&&await kvSet('cases',{sets:caseSets});
 }
 function caseWords(w){
   w=w&&typeof w==='object'?w:{};const st=strList(w.steps);
@@ -4057,10 +4084,11 @@ function caseWords(w){
 /* all cases on the device, those inside datasets included; w = the words of their collection */
 let csC=null;
 function caseAll(){
-  const own=Object.keys(lib).filter(t=>!isBackup(t)&&lib[t].data.cases),cw=caseW||(caseSrc&&ownHere()&&caseSrc.words)||null,k=[caseList,cw,...own.map(t=>lib[t].data.cases)];
+  const own=Object.keys(lib).filter(t=>!isBackup(t)&&lib[t].data.cases),more=caseSrc.filter(x=>x.words&&!caseSets[x.id]&&forMe(x)),k=[caseSets,...more,...own.map(t=>lib[t].data.cases)];
   if(csC&&csC.k.length===k.length&&csC.k.every((x,i)=>x===k[i]))return csC;
   const l=[],areas=new Map(),add=w=>{areas.has(w.title)||areas.set(w.title,w);return areas.get(w.title)},idx=new Map();
-  if(caseList.length||cw){const w=add(caseWords(cw));caseList.forEach(c=>l.push({...c,w}))}
+  Object.values(caseSets).forEach(s=>{const w=add(caseWords(s.words));s.list.forEach(c=>l.push({...c,w}))});
+  if(!caseSets[''])more.forEach(x=>add(caseWords(x.words)));   /* not loaded yet: the page is called as it will be */
   own.forEach(t=>{
     const x=lib[t].data.cases,w=add(caseWords(x.words)),R=r=>r&&[r[0]||t,r[1],r[2]];
     x.list.forEach(c=>l.push({...c,w,id:fpOf(t)+'-'+c.id,systems:[t],qs:c.qs.map(q=>({...q,refs:q.refs.map(R)})),chain:c.chain.map(s=>[R(s[0]),s[1]]),...(c.dis?{dis:R(c.dis)}:{}),...(c.why?{why:c.why.map(y=>[y[0],R(y[1])])}:{})}));
@@ -4162,7 +4190,7 @@ function caseStudy(){
 }
 async function caseGet(b){
   b.disabled=true;b.textContent='Lade…';
-  try{await loadIndex();await loadCases();if(!caseList.length)throw new Error('keine Fälle gefunden');showCases()}
+  try{await loadIndex();await loadCases(true);if(!allCases().length)throw new Error('keine Fälle gefunden');showCases()}
   catch(e){b.disabled=false;b.textContent='⬇ Fälle holen';$('#caseMsg').innerHTML='<p style="color:var(--dng)">Die Fälle konnten nicht geladen werden'+(navigator.onLine===false?' (du bist offline)':'')+': '+esc(e.message)+'</p>'}
 }
 function drawPractice(){
@@ -4176,7 +4204,7 @@ function drawPractice(){
       on=ls&&ls.queue.length&&ls.done&&(canResumeMix()||canResume()),di=deckInfo(curTitle),group=(t,...w)=>`<div class="sec"><b>${t}</b><div class="ways two">${w.join('')}</div></div>`;
     h+=(P_.msg?`<p class="hint">${esc(P_.msg)}</p>`:'')+
       `<div class="row"><button class="p" data-pg="learn" style="flex:1;min-height:56px;font-weight:600">🎓 ${on?'Runde fortsetzen ('+ls.queue.length+' left)':'Lernrunde starten'}</button></div><p class="hint">${di&&di.due?di.due+' Karten sind heute in diesem Datensatz dran.':'Karten und Fragen, passend zu deinem Zeitplan.'}</p>`+
-      group('Karten und Fragen',way('data-m="cards"','🃏','Karteikarten','Überlegen, umdrehen, selbst bewerten'),way('data-m="quiz"','🎲','Quiz','Fragen ohne Ende mit vier Antworten'),...(ownHere()||allCases().length?[way('data-m="cases"',esc(aw.icon),esc(aw.title),esc(aw.lead))]:[]),way('data-m="hear"','🎧','Vorlesen','Zuhören, Hände frei'))+
+      group('Karten und Fragen',way('data-m="cards"','🃏','Karteikarten','Überlegen, umdrehen, selbst bewerten'),way('data-m="quiz"','🎲','Quiz','Fragen ohne Ende mit vier Antworten'),...(!catItems.length||caseSrc.some(forMe)||allCases().length?[way('data-m="cases"',esc(aw.icon),esc(aw.title),esc(aw.lead))]:[]),way('data-m="hear"','🎧','Vorlesen','Zuhören, Hände frei'))+
       '<div class="sec"><b>Teste dich</b><p class="hint" style="margin:0">Wie eine Prüfung: erst alle Fragen, dann das Ergebnis mit deinen schwachen Themen.</p><div class="row r3">'+[10,20,40].map(n=>`<button data-pg="start-test" data-n="${n}">${n} Fragen</button>`).join('')+'</div>'+(ts.length?'<p class="hint">Deine letzten Ergebnisse: '+ts.map(x=>Math.round(x.r/x.n*100)+'%').join(' · ')+'</p>':'')+'</div>'+
       group('Spiele und Fachwörter',way('data-pg="start-match"','🔗','Paare finden','Name und Beschreibung'),way('data-pg="start-path"','🧭','Weg ordnen','In welcher Reihenfolge fließt das Blut oder das Signal?'),way('data-pg="start-speed"','⏱','Schnellrunde','So viele du schaffst in '+Math.round(SPEED_MS/1000)+' Sekunden'+(sp?' · dein Rekord: '+sp:'')),way('data-m="conf"','🔀','Verwechslungen','Was du verwechselt hast, nebeneinander'),way('data-m="roots"','🏛','Wortstämme','Griechische und lateinische Namen verstehen'),...(earOk()?[way('data-pg0="ear"','👂','Nach Gehör','Geräusche erkennen: Herz, Lunge und mehr')]:[]))+
       group('Plan und Fortschritt',way('data-m="prog"','📈','Fortschritt','Was du kannst, was noch fehlt'),way('data-m="study"','★','Meine Studienliste','Nur lernen, was du auswählst'),way('data-m="plan"','📅','Lernplan bis zu einem Datum','Für eine Prüfung: wie viel am Tag'),way('data-m="srs"','⚙','Lerneinstellungen','Neue Karten am Tag, Tagesziel'))+
@@ -4194,8 +4222,8 @@ function drawPractice(){
       (fin?`<div class="fdb ok"><b>✓ Alle gefunden</b> mit ${P_.miss} Fehler${P_.miss===1?'':'n'}.</div>`:'')+`<div class="row"><button class="p" data-pg="start-match">${fin?'Noch einmal':'Neue Runde'}</button><button data-pg="menu">Zurück</button></div>`;
   }else{
     const fin=P_.next===P_.ch.length;
-    h+=`<p class="hint">Tippe die Strukturen der Reihe nach an, vom <b>Anfang</b> bis zum <b>Ende</b> des Weges. Fehler: ${P_.miss}</p><div class="sec">${P_.order.map(i=>{const k=P_.ch.indexOf(i),dn=k<P_.next;return `<button class="pgb${dn?' ok':''}${P_.bad===i?' no':''}" data-pg="p" data-id="${esc(i)}"${dn?' disabled':''}>${dn?(k+1)+'. ':''}${esc(N[i].name)}</button>`}).join('')}</div>`+
-      (fin?`<div class="fdb ok"><b>✓ Richtige Reihenfolge</b> mit ${P_.miss} Fehler${P_.miss===1?'':'n'}.<br>`+P_.ch.map((i,k)=>`<b>${esc(N[i].name)}</b>${P_.es[k]?`<br><span class="hint">↓ ${esc(P_.es[k].name)}</span><br>`:''}`).join('')+`</div>`:'')+
+    h+=`<p class="hint">Tippe die Strukturen der Reihe nach an, vom <b>Anfang</b> bis zum <b>Ende</b> des Weges. Fehler: ${P_.miss}</p><div class="sec">${P_.order.map(i=>{const k=P_.ch.indexOf(i),dn=k<P_.next;return `<button class="pgb${dn?' ok':''}${P_.bad===i?' no':''}" data-pg="p" data-id="${esc(i)}"${dn?' disabled':''}>${dn?(k+1)+'. ':''}${esc(P_.at[i].name)}</button>`}).join('')}</div>`+
+      (fin?`<div class="fdb ok"><b>✓ Richtige Reihenfolge</b> mit ${P_.miss} Fehler${P_.miss===1?'':'n'}.<br>`+P_.ch.map((i,k)=>`<b>${esc(P_.at[i].name)}</b>${P_.at[i].in?` <span class="hint">(${esc(P_.at[i].in)})</span>`:''}${P_.es[k]?`<br><span class="hint">↓ ${esc(P_.es[k].name)}</span><br>`:''}`).join('')+`</div>`:'')+
       `<div class="row"><button class="p" data-pg="start-path">${fin?'Noch einmal':'Neuer Weg'}</button><button data-pg="menu">Zurück</button></div>`;
   }
   $('#detail').innerHTML=h;
@@ -4795,8 +4823,8 @@ async function hostKeep(){
   try{
     if('serviceWorker' in navigator)await navigator.serviceWorker.ready;
     await loadIndex();
-    const all=ownItems().length+1;let n=1;hostSay('offline',{fertig:n,gesamt:all});
-    await Promise.all(ownItems().map(async e=>{await fetchDataset(e);hostSay('offline',{fertig:++n,gesamt:all})}));
+    const all=catItems.length+1;let n=1;hostSay('offline',{fertig:n,gesamt:all});
+    await Promise.all(catItems.map(async e=>{await fetchDataset(e);hostSay('offline',{fertig:++n,gesamt:all})}));
   }catch(e){hostSay('offline',{fehler:true})}
 }
 

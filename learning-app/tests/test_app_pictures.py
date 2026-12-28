@@ -7,23 +7,23 @@ APP=Path(__file__).resolve().parent.parent; errs=[]
 def check(name,cond,extra=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra)[:300] if extra!='' else ''))
     if not cond: errs.append(name)
-load=lambda f:json.loads((APP/'datasets'/f).read_text(encoding='utf-8')); en,de,ix=load('pictures/en.json')['pics'],load('pictures/de.json')['pics'],load('index.json')
+load=lambda f:json.loads((APP.parent/'buecher'/f).read_text(encoding='utf-8')); en,de,ix=load('zugaben/bilder-en.json')['pics'],load('zugaben/bilder-de.json')['pics'],load('index.json')
 T='Human Cardiovascular System'; ds={e['title']:load(e['file']) for e in ix['datasets']}
 flat=lambda p:[(t,k,i) for t,o in p.items() for k,l in o.items() for i in l]
 check('both languages: same pictures, all entries exist',[(t,k,i['url'],i['credit'],i.get('many')) for t,k,i in flat(en)]==[(t,k,i['url'],i['credit'],i.get('many')) for t,k,i in flat(de)] and all(k[2:] in {n['id'] for n in ds[t]['nodes']} for t,k,_ in flat(en)),len(flat(en)))
 check('every picture: caption, author, free licence, direct address',all(i['caption'] and re.fullmatch(r'Wikimedia Commons, .{2,}, (CC0|CC BY(-SA)? \d\.\d( JP)?|Public domain)',i['credit']) and i['url'].startswith('https://upload.wikimedia.org/wikipedia/commons/') for _,_,i in flat(en)))
-check('catalog knows the collection',ix['pictures']['count']==len(flat(en)) and ix['pictures']['de']['file']=='pictures/de.json')
+check('catalog knows the collection',ix['pictures']['count']==len(flat(en)) and ix['pictures']['de']['file']=='zugaben/bilder-de.json')
 check('datasets themselves stay free of pictures',not any(n.get('images') for d in ds.values() for n in d['nodes']+d['edges']))
 one=[k[2:] for t,k,i in flat(en) if t==T and not i.get('many')]; many=[k for k in en[T] if all(i.get('many') for i in en[T][k])]
 PNG=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==')
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a): pass
-srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(APP))); threading.Thread(target=srv.serve_forever,daemon=True).start()
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(APP.parent))); threading.Thread(target=srv.serve_forever,daemon=True).start()
 with sync_playwright() as pw:
     b=pw.chromium.launch(); cx=b.new_context(viewport={'width':390,'height':800},service_workers='block'); pg=cx.new_page(); je=[]; pg.on('pageerror',lambda e:je.append(str(e))); ev=pg.evaluate
     down=[True]; asked=[]
     pg.route('https://*.wikimedia.org/**',lambda r:(asked.append(r.request.url),r.fulfill(status=429,body='')) if down[0] else r.fulfill(status=200,body=PNG,headers={'content-type':'image/png','access-control-allow-origin':'*'})); pg.route('https://insel.tsoo.de/**',lambda r:r.abort())
-    pg.goto('http://127.0.0.1:%d/de.html'%srv.server_address[1]); pg.wait_for_selector('html[data-ready]'); pg.wait_for_function("catItems.length>0"); ev("FUZZ=false;extraQ=true;CLOUD_URL='http://127.0.0.1:9/x'"); ev("getAll()"); pg.wait_for_function("Object.keys(lib).length===14&&!getting"); ev("t=>{switchTo(t)}",T)
+    pg.goto('http://127.0.0.1:%d/learning-app/de.html'%srv.server_address[1]); pg.wait_for_selector('html[data-ready]'); pg.wait_for_function("catItems.length>0"); ev("FUZZ=false;extraQ=true;CLOUD_URL='http://127.0.0.1:9/x'"); ev("getAll()"); pg.wait_for_function("Object.keys(lib).length===17&&!getting"); ev("t=>{switchTo(t)}",T)
     check('loaded together with the datasets, in German',ev("t=>apDoc[t]['n:neutrophils'][0].caption",T)==de[T]['n:neutrophils'][0]['caption'])
     pg.wait_for_function("!imgJob&&imgLast&&imgLast.failed>40"); pg.wait_for_timeout(300); check('source throttles: no message, only a few attempts',not re.search('Bild|image',pg.inner_text('#toast')) and 0<len({x for x in asked if 'upload' in x})<=6,len(asked)); down[0]=False
     fig=lambda s:pg.locator(s+' figure').count()

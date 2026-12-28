@@ -8,26 +8,26 @@ errs=[]
 def check(name,cond,extra=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))
     if not cond: errs.append(name)
-C=json.loads((APP/'datasets/cases/cases.json').read_text(encoding='utf-8'))['cases']
+C=json.loads((APP.parent/'buecher/zugaben/beispiele-patientenfaelle-en.json').read_text(encoding='utf-8'))['cases']
 IDS={}
-for f in (APP/'datasets').glob('*.json'):
+for f in (APP.parent/'buecher').glob('*.json'):
     d=json.loads(f.read_text(encoding='utf-8'))
     if 'nodes' in d: IDS[d['meta']['title']]={n['id'] for n in d['nodes']}
 refs=[(c['id'],r) for c in C for r in [x for q in c['qs'] for x in q['refs']]+[s[0] for s in c['chain']]]
 check('every named structure exists',not [x for x in refs if x[1][1] not in IDS.get(x[1][0],())])
 check('every dataset except one or two appears',len({r[0] for _,r in refs})>=11,len({r[0] for _,r in refs}))
 long=sum(len(q['o'][0][0])>max(len(o[0]) for o in q['o'][1:]) for c in C for q in c['qs']); n=sum(len(c['qs']) for c in C); check('length does not give the answer away',long<=n*.4,(long,n))
-check('index knows the current cases',json.loads((APP/'datasets/index.json').read_text())['cases']['count']==len(C))
+check('index knows the current cases',json.loads((APP.parent/'buecher/index.json').read_text())['examples'][0]['count']==len(C))
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a): pass
-srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(APP))); threading.Thread(target=srv.serve_forever,daemon=True).start()
-URL='http://127.0.0.1:%d/index.html'%srv.server_address[1]
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(APP.parent))); threading.Thread(target=srv.serve_forever,daemon=True).start()
+URL='http://127.0.0.1:%d/learning-app/index.html'%srv.server_address[1]
 with sync_playwright() as pw:
     b=pw.chromium.launch(); ctx=b.new_context(viewport={'width':390,'height':800},service_workers='block'); pg=ctx.new_page(); je=[]
     pg.on('pageerror',lambda e:je.append(str(e))); ev=pg.evaluate; txt=lambda:pg.inner_text('#detail')
     def boot(): pg.goto(URL); pg.wait_for_selector('html[data-ready]'); ev("extraQ=false;FUZZ=false")
     boot(); pg.click('[data-getall]'); pg.wait_for_function("Object.keys(lib).length===14&&!getting",timeout=60000); pg.wait_for_timeout(300)
-    check('cases come with the datasets, Today offers one',ev("caseList.length")==len(C) and pg.locator('#caseBox [data-case]').count()==1)
+    check('cases come with the datasets, Today offers one',ev("allCases().length")==len(C) and pg.locator('#caseBox [data-case]').count()==1)
     check('Today: datasets not started take one line',pg.locator('.deck.slim').count()==13 and pg.locator('.deck:not(.slim)').count()==1)
     was=ev("curTitle"); ev("(()=>{const d=P();d.day={k:new Date(dayStart()).toDateString(),n:20,r:0,xn:0};showToday()})()"); check('daily limit: they say so and offer more',pg.locator('.deck.slim [data-more]').count()==13 and 'Daily limit reached' in pg.inner_text('.deck.slim >> nth=0'))
     pg.locator('.deck.slim [data-more]').first.click(); check('more new cards start a round there',ev("curTitle")!=was and ev("ls&&ls.queue.length")>0,ev("[curTitle,curView.k]")); ev("t=>{delete prog[curTitle];switchTo(t);delete P().day;showToday()}",was)
@@ -55,14 +55,14 @@ with sync_playwright() as pw:
     ev("caseProg.infarct.due=Date.now()-1;showToday()"); check('Today offers the due one first','Time to repeat' in pg.inner_text('#caseBox') and 'breastbone' in pg.inner_text('#caseBox'))
     pg.click('#caseBox [data-case]'); solve('infarct'); check('repeated on time: longer interval',ev("caseProg.infarct.ivl")==45)
     ev("showCase('asthma',true)"); solve('asthma',miss=3); check('guessing the order costs the point','3 of 4 right' in txt() and '3 wrong taps' in txt())
-    ev("(async()=>{for(const c of caseList){showCase(c.id,true);caseSus(0);for(const q of c.qs){casePick(0);caseNext()}for(let i=0;i<c.chain.length-1;i++)caseOrder(i);if(cr.r!==cr.of)throw new Error(c.id)}})()"); check('every case can be solved',ev("Object.keys(caseProg).length")==len(C)); ev("showToday()"); check('nothing to do: no box on Today',pg.locator('#caseBox').count()==0)
-    bk=ev("backupText()"); ev("kvGet('last')"); boot(); check('results stay after a restart',ev("Object.keys(caseProg).length")==len(C) and ev("caseList.length")==len(C))
+    ev("(async()=>{for(const c of allCases()){showCase(c.id,true);caseSus(0);for(const q of c.qs){casePick(0);caseNext()}for(let i=0;i<c.chain.length-1;i++)caseOrder(i);if(cr.r!==cr.of)throw new Error(c.id)}})()"); check('every case can be solved',ev("Object.keys(caseProg).length")==len(C)); ev("showToday()"); check('nothing to do: no box on Today',pg.locator('#caseBox').count()==0)
+    bk=ev("backupText()"); ev("kvGet('last')"); boot(); check('results stay after a restart',ev("Object.keys(caseProg).length")==len(C) and ev("allCases().length")==len(C))
     r=ev("t=>{caseProg={};mergeProgress(JSON.parse(t));return Object.keys(caseProg).length}",bk); check('backup carries the results',r==len(C))
     ev("showCases()"); check('done cases show their diagnosis','(Heart attack)' in txt()); pg.select_option('#csys','Human Skeletal System'); n=pg.locator('.cgo[data-case]').count(); check('cases of one system',0<n<len(C) and n==sum('Human Skeletal System' in c['systems'] for c in C),n); pg.select_option('#csys','')
     import re; nm=[m.group(1) for c in C for m in [re.search(r'((?:(?:Mrs|Mr|Ms) )?[A-Z]\w+), \d',c['story'])] if m]
-    G=json.loads((APP/'datasets/de/cases.json').read_text(encoding='utf-8'))['cases']; check('every case: three examinations, four suspicions, diagnosis, both languages',all(len(c['ex'])==3 and len({c['dx'][0],*c['sus']})==4 and c['dx'][1] and len(c['why'])==3 and all(len(x[0])>15 for x in c['why']) for c in C+G)); check('no name of a patient twice',len(nm)==len(set(nm)),[x for x in set(nm) if nm.count(x)>1])
+    G=json.loads((APP.parent/'buecher/zugaben/beispiele-patientenfaelle-de.json').read_text(encoding='utf-8'))['cases']; check('every case: three examinations, four suspicions, diagnosis, both languages',all(len(c['ex'])==3 and len({c['dx'][0],*c['sus']})==4 and c['dx'][1] and len(c['why'])==3 and all(len(x[0])>15 for x in c['why']) for c in C+G)); check('no name of a patient twice',len(nm)==len(set(nm)),[x for x in set(nm) if nm.count(x)>1])
     ev("cr=null;showCase('stroke')"); check('no page overflow',ev("document.documentElement.scrollWidth")<=390)
-    ev("async()=>{caseList=[];caseSha='';showCases()}"); pg.click('[data-act=caseget]'); pg.wait_for_function("document.querySelectorAll('.cgo[data-case]').length>0"); check('can be fetched on the page itself',pg.locator('.cgo[data-case]').count()==len(C))
+    ev("async()=>{caseSets={};showCases()}"); pg.click('[data-act=caseget]'); pg.wait_for_function("document.querySelectorAll('.cgo[data-case]').length>0"); check('can be fetched on the page itself',pg.locator('.cgo[data-case]').count()==len(C))
     check('no JS errors',not je,je[:3]); b.close()
 print('FAILED:',errs or 'none')
 raise SystemExit(1 if errs else 0)

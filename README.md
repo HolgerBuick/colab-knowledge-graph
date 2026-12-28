@@ -1,8 +1,9 @@
 # colab-knowledge-graph
 
-Zwei getrennte Anwendungen in einem Repository:
+Ein gemeinsames Regal und zwei getrennte Anwendungen in einem Repository:
 
-1. **Lern-App** (`learning-app/`) — Handy-App zum Lernen von Anatomie und Physiologie (eine Datei `index.html`, läuft offline). Hat Vorrang. Datensätze sind JSON-Dateien (`learning-app/datasets/`), die in der App importiert werden; erster Datensatz: Human Nervous System.
+0. **Das gemeinsame Regal** (`buecher/`) — alle Lernbücher, aus denen mehrere Apps lesen. Regeln: `buecher/README.md`.
+1. **Lern-App** (`learning-app/`) — Handy-App zum Lernen von Anatomie und Physiologie (eine Datei `index.html`, läuft offline). Hat Vorrang. Sie liest das Regal und eigene Dateien.
 2. **Wissensdatenbank** (Knowledge Graph 2.0: Aussagen mit Quellen und Belegen) — pausiert. Dateien in `schemas/`, `data/`, `tools/`, `tests/`, `docs/`.
 
 ## Für Claude Code und neue Sitzungen

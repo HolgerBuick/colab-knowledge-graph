@@ -10,14 +10,14 @@ def check(name,cond,extra=''):
     if not cond: errs.append(name)
 S={'slow':0,'fail':False,'hits':0}
 class H(http.server.SimpleHTTPRequestHandler):
-    def __init__(s,*a,**k): super().__init__(*a,directory=str(APP),**k)
+    def __init__(s,*a,**k): super().__init__(*a,directory=str(APP.parent),**k)
     def log_message(s,*a): pass
     def do_GET(s):
-        if '/datasets/' in s.path:
+        if '/buecher/' in s.path:
             S['hits']+=1; time.sleep(S['slow'])
             if S['fail'] and '/de/' in s.path: s.send_error(503); return
         super().do_GET()
-srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),H); threading.Thread(target=srv.serve_forever,daemon=True).start(); URL='http://127.0.0.1:%d/'%srv.server_address[1]
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),H); threading.Thread(target=srv.serve_forever,daemon=True).start(); URL='http://127.0.0.1:%d/learning-app/'%srv.server_address[1]
 with sync_playwright() as pw:
     b=pw.chromium.launch(); ctx=b.new_context(viewport={'width':390,'height':800},locale='de-DE'); pg=ctx.new_page(); je=[]
     pg.on('pageerror',lambda e:je.append(str(e))); ev=pg.evaluate
@@ -25,11 +25,11 @@ with sync_playwright() as pw:
     def allin(L,ms=30000): pg.wait_for_function("L=>Object.values(lib).every(x=>x.data.meta.language===L)&&!autoBusy&&!langSt",arg=L,timeout=ms)
     def turn(l):
         t=time.time(); ev("l=>{setTimeout(()=>setLang(l))}",l); pg.wait_for_url('**/'+('de.html' if l=='de' else 'index.html')); pg.wait_for_selector('html[data-ready]'); return t
-    pg.goto(URL+'index.html'); pg.wait_for_selector('html[data-ready]'); pg.wait_for_function("catItems.length>0"); ev("getAll()"); pg.wait_for_function("Object.keys(lib).length===14&&!getting",timeout=60000)
+    pg.goto(URL+'index.html'); pg.wait_for_selector('html[data-ready]'); pg.wait_for_function("catItems.length>0"); ev("getAll()"); pg.wait_for_function("Object.keys(lib).length===17&&!getting",timeout=60000)
     ev("navigator.serviceWorker.ready.then(()=>1)")
     # server refuses the German files: said openly, no endless loop, button repeats
     S['fail']=True; turn('de'); pg.wait_for_selector('[data-langretry]'); pg.wait_for_timeout(1500); h=S['hits']; pg.wait_for_timeout(2000)
-    check('a failure is shown and not repeated without end',S['hits']==h and n('English')==14,S['hits']-h)
+    check('a failure is shown and not repeated without end',S['hits']==h and n('English')==17,S['hits']-h)
     # slow line
     S['fail']=False; S['slow']=1.0; t=time.time(); pg.click('[data-langretry]'); pg.wait_for_selector('[data-langst] .bar'); check('progress is visible at once',time.time()-t<1,pg.inner_text('[data-langst]')[:60])
     check('names of the datasets are German at once','Nervensystem' in pg.inner_text('#detail'))
@@ -38,10 +38,10 @@ with sync_playwright() as pw:
     ev("kvGet('last')"); pg.wait_for_timeout(500)
     # back without internet
     ctx.set_offline(True); t=turn('en'); allin('English'); d=time.time()-t; check('changing back works offline and fast',d<4,round(d,1))
-    check('English names','Nervous' in ev("dsN('Human Nervous System')") and n('English')==14)
+    check('English names','Nervous' in ev("dsN('Human Nervous System')") and n('English')==17)
     # while a session is open the open dataset waits, the others change; Today finishes it
     ctx.set_offline(False); S['slow']=0; turn('de'); ev("showLearn()"); pg.wait_for_function("Object.values(lib).filter(x=>x.data.meta.language==='Deutsch').length>=13&&!autoBusy"); pg.wait_for_timeout(500)
-    ev("showToday()"); allin('Deutsch'); check('Today finishes the change after learning',n('Deutsch')==14)
+    ev("showToday()"); allin('Deutsch'); check('Today finishes the change after learning',n('Deutsch')==17)
     check('no box left',pg.locator('[data-langst]').count()==0 and pg.locator('#updn [data-m=cat]').count()==0)
     # ---- back to the same place
     T='Human Skeletal System'

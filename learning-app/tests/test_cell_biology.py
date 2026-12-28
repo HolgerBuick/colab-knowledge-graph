@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 URL=(ROOT/'index.html').as_uri()
-JSON_FILE=ROOT/'datasets'/'cell-biology.json'
+JSON_FILE=ROOT.parent/'buecher'/'cell-biology.json'
 errs=[]
 def check(name,cond,extra=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))

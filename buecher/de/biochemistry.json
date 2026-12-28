@@ -1,0 +1,5624 @@
+{
+ "meta": {
+  "title": "Biochemistry",
+  "label": "Biochemie",
+  "language": "Deutsch",
+  "description": "Chemie des Lebens: Wasser und Bindungen, Aminosäuren und Proteine, Enzyme, Zucker, Lipide, Vitamine, DNA und Proteinbildung, Energie-, Fett- und Stickstoffstoffwechsel und ihre Steuerung, mit Wortherkunft und Funktion."
+ },
+ "nodes": [
+  {
+   "id": "biochemistry",
+   "name": "Biochemie",
+   "parent": null,
+   "etymology": "Griechisch bios 'Leben' + chemeia 'Alchemie'",
+   "function": "Lehre von den Molekülen des Lebens und von den Reaktionen, die sie aufbauen, umwandeln und abbauen.",
+   "images": [],
+   "en": "Biochemistry",
+   "synonyms": [
+    "Physiologische Chemie"
+   ]
+  },
+  {
+   "id": "bc_basics",
+   "name": "Chemische Grundlagen",
+   "parent": "biochemistry",
+   "etymology": "Altfranzösisch fondation 'Gründung'",
+   "function": "Wasser, Bindungen, Säuren, funktionelle Gruppen und Energiegesetze, auf denen alle Reaktionen des Körpers beruhen.",
+   "images": [],
+   "en": "Chemical foundations"
+  },
+  {
+   "id": "water",
+   "name": "Wasser",
+   "parent": "bc_basics",
+   "etymology": "Altenglisch waeter 'Wasser'",
+   "function": "Polares Lösungsmittel, aus dem der Körper zum größten Teil besteht und das an Hydrolyse und Kondensation teilnimmt.",
+   "images": [],
+   "en": "Water"
+  },
+  {
+   "id": "chem_bonds",
+   "name": "Chemische Bindungen",
+   "parent": "bc_basics",
+   "etymology": "Altnordisch band 'Befestigung'",
+   "function": "Kräfte, die Atome und Moleküle zusammenhalten, von starken Atombindungen bis zu schwachen Wechselwirkungen.",
+   "images": [],
+   "en": "Chemical bonds"
+  },
+  {
+   "id": "covalent_bond",
+   "name": "Kovalente Bindung",
+   "parent": "chem_bonds",
+   "etymology": "Lateinisch co- 'zusammen' + valere 'stark sein'",
+   "function": "Starke Bindung, bei der sich zwei Atome Elektronenpaare teilen; sie bildet das Gerüst aller Biomoleküle.",
+   "images": [],
+   "en": "Covalent bond",
+   "synonyms": [
+    "Atombindung"
+   ]
+  },
+  {
+   "id": "hydrogen_bond",
+   "name": "Wasserstoffbrücke",
+   "parent": "chem_bonds",
+   "etymology": "Griechisch hydor 'Wasser' + genes 'geboren'",
+   "function": "Schwache Anziehung zwischen gebundenem Wasserstoff und Sauerstoff oder Stickstoff; sie formt Proteine und paart DNA-Basen.",
+   "images": [],
+   "en": "Hydrogen bond",
+   "synonyms": [
+    "Wasserstoffbrückenbindung"
+   ]
+  },
+  {
+   "id": "ionic_bond",
+   "name": "Ionenbindung",
+   "parent": "chem_bonds",
+   "etymology": "Griechisch ion 'gehend'",
+   "function": "Anziehung zwischen entgegengesetzt geladenen Gruppen, zum Beispiel zwischen Seitenketten in einem Protein.",
+   "images": [],
+   "en": "Ionic bond",
+   "synonyms": [
+    "Salzbrücke"
+   ]
+  },
+  {
+   "id": "hydrophobic_interaction",
+   "name": "Hydrophober Effekt",
+   "parent": "chem_bonds",
+   "etymology": "Griechisch hydor 'Wasser' + phobos 'Furcht'",
+   "function": "Neigung unpolarer Gruppen, sich vom Wasser weg zusammenzulagern; die wichtigste Triebkraft von Proteinfaltung und Membranbildung.",
+   "images": [],
+   "en": "Hydrophobic effect"
+  },
+  {
+   "id": "van_der_waals",
+   "name": "Van-der-Waals-Kräfte",
+   "parent": "chem_bonds",
+   "etymology": "Nach dem niederländischen Physiker Johannes van der Waals",
+   "function": "Sehr schwache Anziehung zwischen allen eng benachbarten Atomen, die sich addiert, wenn zwei Oberflächen gut passen.",
+   "images": [],
+   "en": "Van der Waals forces"
+  },
+  {
+   "id": "acids_bases",
+   "name": "Säuren, Basen und Puffer",
+   "parent": "bc_basics",
+   "etymology": "Lateinisch acidus 'sauer'",
+   "function": "Verhalten von Stoffen, die Protonen abgeben oder aufnehmen; es bestimmt die Ladung der Biomoleküle.",
+   "images": [],
+   "en": "Acids, bases and buffers"
+  },
+  {
+   "id": "ph_value",
+   "name": "pH-Wert",
+   "parent": "acids_bases",
+   "etymology": "Lateinisch potentia hydrogenii 'Kraft des Wasserstoffs'",
+   "function": "Negativer Logarithmus der Protonenkonzentration; arterielles Blut wird zwischen 7,35 und 7,45 gehalten.",
+   "images": [],
+   "en": "pH value"
+  },
+  {
+   "id": "pka_value",
+   "name": "pKs-Wert",
+   "parent": "acids_bases",
+   "etymology": "Lateinisch potentia 'Kraft' + acidus 'sauer'",
+   "function": "Der pH, bei dem die Hälfte einer Säure ihr Proton abgegeben hat; er misst die Stärke der Säure.",
+   "images": [],
+   "en": "pKa value",
+   "synonyms": [
+    "pKa-Wert"
+   ]
+  },
+  {
+   "id": "buffer_system",
+   "name": "Puffer",
+   "parent": "acids_bases",
+   "etymology": "Englisch buff 'einen Stoß dämpfen'",
+   "function": "Gemisch aus schwacher Säure und ihrer Base, das pH-Änderungen begrenzt, wenn Säure oder Base hinzukommt.",
+   "images": [],
+   "en": "Buffer",
+   "synonyms": [
+    "Puffersystem"
+   ]
+  },
+  {
+   "id": "henderson_hasselbalch",
+   "name": "Henderson-Hasselbalch-Gleichung",
+   "parent": "acids_bases",
+   "etymology": "Nach den Chemikern Lawrence Henderson und Karl Hasselbalch",
+   "function": "Verknüpft den pH mit dem pKs und dem Verhältnis von Base zu Säure; dient zur Beurteilung von Puffern und Blutgasen.",
+   "images": [],
+   "en": "Henderson-Hasselbalch equation"
+  },
+  {
+   "id": "bicarbonate_buffer",
+   "name": "Bikarbonatpuffer",
+   "parent": "acids_bases",
+   "etymology": "Lateinisch bi- 'zweimal' + carbo 'Kohle'",
+   "function": "Wichtigster Puffer des Blutes; die Lunge regelt sein Kohlendioxid und die Niere sein Bikarbonat.",
+   "images": [],
+   "en": "Bicarbonate buffer",
+   "synonyms": [
+    "Kohlensäure-Bikarbonat-Puffer",
+    "Bikarbonat-Puffersystem"
+   ]
+  },
+  {
+   "id": "functional_groups",
+   "name": "Funktionelle Gruppen",
+   "parent": "bc_basics",
+   "etymology": "Lateinisch functio 'Leistung'",
+   "function": "Kleine Atomgruppen, die einem Molekül sein typisches chemisches Verhalten geben.",
+   "images": [],
+   "en": "Functional groups"
+  },
+  {
+   "id": "hydroxyl_group",
+   "name": "Hydroxylgruppe",
+   "parent": "functional_groups",
+   "etymology": "Griechisch hydor 'Wasser' + oxys 'scharf'",
+   "function": "Eine OH-Gruppe, die Moleküle polar macht und das übliche Ziel der Phosphorylierung ist.",
+   "images": [],
+   "en": "Hydroxyl group"
+  },
+  {
+   "id": "carbonyl_group",
+   "name": "Carbonylgruppe",
+   "parent": "functional_groups",
+   "etymology": "Lateinisch carbo 'Kohle'",
+   "function": "Kohlenstoff mit doppelt gebundenem Sauerstoff, in Aldehyden und Ketonen und damit in jedem offenkettigen Zucker.",
+   "images": [],
+   "en": "Carbonyl group"
+  },
+  {
+   "id": "carboxyl_group",
+   "name": "Carboxylgruppe",
+   "parent": "functional_groups",
+   "etymology": "Lateinisch carbo 'Kohle' + griechisch oxys 'scharf'",
+   "function": "Saure COOH-Gruppe, die ein Proton abgibt; sie kennzeichnet organische Säuren, Aminosäuren und Fettsäuren.",
+   "images": [],
+   "en": "Carboxyl group"
+  },
+  {
+   "id": "amino_group",
+   "name": "Aminogruppe",
+   "parent": "functional_groups",
+   "etymology": "Griechisch ammoniakos 'des Gottes Ammon'",
+   "function": "Basische Stickstoffgruppe, die ein Proton bindet und im Stickstoffstoffwechsel zwischen Molekülen verschoben wird.",
+   "images": [],
+   "en": "Amino group"
+  },
+  {
+   "id": "phosphate_group",
+   "name": "Phosphatgruppe",
+   "parent": "functional_groups",
+   "etymology": "Griechisch phosphoros 'Lichtträger'",
+   "function": "Negativ geladene Gruppe, die in ATP Energie speichert und Proteine schaltet, wenn sie angehängt oder entfernt wird.",
+   "images": [],
+   "en": "Phosphate group"
+  },
+  {
+   "id": "thiol_group",
+   "name": "Thiolgruppe",
+   "parent": "functional_groups",
+   "etymology": "Griechisch theion 'Schwefel'",
+   "function": "Schwefel-Wasserstoff-Gruppe, die Disulfidbrücken bildet und Acylreste trägt, zum Beispiel am Coenzym A.",
+   "images": [],
+   "en": "Thiol group",
+   "synonyms": [
+    "Sulfhydrylgruppe"
+   ]
+  },
+  {
+   "id": "bioenergetics",
+   "name": "Bioenergetik",
+   "parent": "bc_basics",
+   "etymology": "Griechisch bios 'Leben' + energeia 'Tätigkeit'",
+   "function": "Wie Zellen Energie in gekoppelten chemischen Reaktionen gewinnen, speichern und ausgeben.",
+   "images": [],
+   "en": "Bioenergetics"
+  },
+  {
+   "id": "gibbs_energy",
+   "name": "Freie Enthalpie",
+   "parent": "bioenergetics",
+   "etymology": "Nach dem amerikanischen Physiker Josiah Willard Gibbs",
+   "function": "Eine Reaktion läuft nur dann von selbst, wenn diese Größe sinkt, ihre Änderung also negativ ist.",
+   "images": [],
+   "en": "Gibbs free energy",
+   "synonyms": [
+    "Gibbs-Energie",
+    "Delta G"
+   ]
+  },
+  {
+   "id": "coupled_reaction",
+   "name": "Gekoppelte Reaktionen",
+   "parent": "bioenergetics",
+   "etymology": "Lateinisch copula 'Band'",
+   "function": "Eine energieliefernde Reaktion treibt über ein gemeinsames Zwischenprodukt eine energieverbrauchende an, oft mit ATP.",
+   "images": [],
+   "en": "Coupled reactions",
+   "synonyms": [
+    "Energetische Kopplung"
+   ]
+  },
+  {
+   "id": "redox_reaction",
+   "name": "Redoxreaktion",
+   "parent": "bioenergetics",
+   "etymology": "Lateinisch reductio 'Zurückführen' + griechisch oxys 'scharf'",
+   "function": "Übertragung von Elektronen von einem Stoff, der oxidiert wird, auf einen anderen, der reduziert wird.",
+   "images": [],
+   "en": "Redox reaction"
+  },
+  {
+   "id": "phosphorylation",
+   "name": "Phosphorylierung",
+   "parent": "bioenergetics",
+   "etymology": "Griechisch phosphoros 'Lichtträger'",
+   "function": "Anhängen einer Phosphatgruppe, was Zucker für den Abbau aktiviert und Enzyme an- oder abschaltet.",
+   "images": [],
+   "en": "Phosphorylation"
+  },
+  {
+   "id": "bc_proteins",
+   "name": "Aminosäuren und Proteine",
+   "parent": "biochemistry",
+   "etymology": "Griechisch proteios 'von erster Bedeutung'",
+   "function": "Die 20 Bausteine der Proteine, wie sich Ketten falten und was wichtige Proteine leisten.",
+   "images": [],
+   "en": "Amino acids and proteins"
+  },
+  {
+   "id": "amino_acid",
+   "name": "Aminosäure",
+   "parent": "bc_proteins",
+   "etymology": "Griechisch ammoniakos 'des Gottes Ammon' + lateinisch acidus 'sauer'",
+   "function": "Baustein mit Aminogruppe, Carboxylgruppe und Seitenkette an einem zentralen Kohlenstoffatom.",
+   "images": [],
+   "en": "Amino acid"
+  },
+  {
+   "id": "aa_nonpolar",
+   "name": "Unpolare Aminosäuren",
+   "parent": "amino_acid",
+   "etymology": "Lateinisch non 'nicht' + polus 'Stange'",
+   "function": "Aminosäuren mit wasserabweisenden Seitenketten, die meist im Inneren gefalteter Proteine liegen.",
+   "images": [],
+   "en": "Nonpolar amino acids",
+   "synonyms": [
+    "Hydrophobe Aminosäuren"
+   ]
+  },
+  {
+   "id": "glycine",
+   "name": "Glycin",
+   "parent": "aa_nonpolar",
+   "etymology": "Griechisch glykys 'süß'",
+   "function": "Kleinste Aminosäure mit nur einem Wasserstoff als Seitenkette; sehr häufig im Kollagen.",
+   "images": [],
+   "en": "Glycine"
+  },
+  {
+   "id": "alanine",
+   "name": "Alanin",
+   "parent": "aa_nonpolar",
+   "etymology": "Deutsch Aldehyd",
+   "function": "Kleine Aminosäure, die Stickstoff vom Muskel zur Leber trägt, nachdem sie die Gruppe von Glutamat übernommen hat.",
+   "images": [],
+   "en": "Alanine"
+  },
+  {
+   "id": "valine",
+   "name": "Valin",
+   "parent": "aa_nonpolar",
+   "etymology": "Nach der Valeriansäure aus der Baldrianpflanze",
+   "function": "Essenzielle verzweigtkettige Aminosäure, die vor allem im Muskel abgebaut wird.",
+   "images": [],
+   "en": "Valine"
+  },
+  {
+   "id": "leucine",
+   "name": "Leucin",
+   "parent": "aa_nonpolar",
+   "etymology": "Griechisch leukos 'weiß'",
+   "function": "Essenzielle verzweigtkettige Aminosäure, die Muskelzellen stark zum Proteinaufbau anregt.",
+   "images": [],
+   "en": "Leucine"
+  },
+  {
+   "id": "isoleucine",
+   "name": "Isoleucin",
+   "parent": "aa_nonpolar",
+   "etymology": "Griechisch isos 'gleich' + leukos 'weiß'",
+   "function": "Essenzielle verzweigtkettige Aminosäure, die sowohl Acetyl-CoA als auch Succinyl-CoA liefert.",
+   "images": [],
+   "en": "Isoleucine"
+  },
+  {
+   "id": "proline",
+   "name": "Prolin",
+   "parent": "aa_nonpolar",
+   "etymology": "Shortened von pyrrolidine",
+   "function": "Ihre Seitenkette schließt mit dem Rückgrat einen Ring, was Knicke in Proteinketten erzeugt.",
+   "images": [],
+   "en": "Proline"
+  },
+  {
+   "id": "methionine",
+   "name": "Methionin",
+   "parent": "aa_nonpolar",
+   "etymology": "Griechisch methy 'Wein' + theion 'Schwefel'",
+   "function": "Essenzielle schwefelhaltige Aminosäure, mit der jedes neue Protein beginnt und die Methylgruppen spendet.",
+   "images": [],
+   "en": "Methionine"
+  },
+  {
+   "id": "phenylalanine",
+   "name": "Phenylalanin",
+   "parent": "aa_nonpolar",
+   "etymology": "Griechisch phainein 'scheinen' + deutsch Alanin",
+   "function": "Essenzielle aromatische Aminosäure, die die Leber in Tyrosin umwandelt.",
+   "images": [],
+   "en": "Phenylalanine"
+  },
+  {
+   "id": "tryptophan",
+   "name": "Tryptophan",
+   "parent": "aa_nonpolar",
+   "etymology": "Griechisch tryptos 'zerrieben' + phainein 'scheinen'",
+   "function": "Essenzielle aromatische Aminosäure und Ausgangsstoff für Serotonin, Melatonin und Niacin.",
+   "images": [],
+   "en": "Tryptophan"
+  },
+  {
+   "id": "aa_polar",
+   "name": "Polare ungeladene Aminosäuren",
+   "parent": "amino_acid",
+   "etymology": "Lateinisch polus 'Stange'",
+   "function": "Aminosäuren mit wasserfreundlichen Seitenketten ohne Nettoladung.",
+   "images": [],
+   "en": "Polar uncharged amino acids"
+  },
+  {
+   "id": "serine",
+   "name": "Serin",
+   "parent": "aa_polar",
+   "etymology": "Lateinisch sericum 'Seide'",
+   "function": "Ihre Hydroxylgruppe ist häufiger Ort der Phosphorylierung und sitzt im aktiven Zentrum vieler Proteasen.",
+   "images": [],
+   "en": "Serine"
+  },
+  {
+   "id": "threonine",
+   "name": "Threonin",
+   "parent": "aa_polar",
+   "etymology": "Nach dem Zucker Threose",
+   "function": "Essenzielle Aminosäure mit Hydroxylgruppe, die phosphoryliert werden oder Zuckerketten tragen kann.",
+   "images": [],
+   "en": "Threonine"
+  },
+  {
+   "id": "cysteine",
+   "name": "Cystein",
+   "parent": "aa_polar",
+   "etymology": "Griechisch kystis 'Blase'",
+   "function": "Ihre Thiolgruppe bildet Disulfidbrücken, die ausgeschiedene Proteine stabilisieren.",
+   "images": [],
+   "en": "Cysteine"
+  },
+  {
+   "id": "tyrosine",
+   "name": "Tyrosin",
+   "parent": "aa_polar",
+   "etymology": "Griechisch tyros 'Käse'",
+   "function": "Aromatische Aminosäure, aus der Dopamin, Adrenalin, Schilddrüsenhormone und Melanin entstehen.",
+   "images": [],
+   "en": "Tyrosine"
+  },
+  {
+   "id": "asparagine",
+   "name": "Asparagin",
+   "parent": "aa_polar",
+   "etymology": "Griechisch asparagos 'Spargel'",
+   "function": "Amid des Aspartats, das als Ansatzpunkt für N-verknüpfte Zuckerketten dient.",
+   "images": [],
+   "en": "Asparagine"
+  },
+  {
+   "id": "glutamine",
+   "name": "Glutamin",
+   "parent": "aa_polar",
+   "etymology": "Lateinisch gluten 'Leim'",
+   "function": "Häufigste freie Aminosäure im Blut; sie transportiert Stickstoff ungefährlich und nährt rasch teilende Zellen.",
+   "images": [],
+   "en": "Glutamine"
+  },
+  {
+   "id": "aa_charged",
+   "name": "Geladene Aminosäuren",
+   "parent": "amino_acid",
+   "etymology": "Altfranzösisch chargier 'beladen'",
+   "function": "Aminosäuren, deren Seitenketten beim pH des Körpers positiv oder negativ geladen sind.",
+   "images": [],
+   "en": "Charged amino acids"
+  },
+  {
+   "id": "aspartate",
+   "name": "Aspartat",
+   "parent": "aa_charged",
+   "etymology": "Griechisch asparagos 'Spargel'",
+   "function": "Saure Aminosäure, die den zweiten Stickstoff des Harnstoffs und Atome für Purine und Pyrimidine liefert.",
+   "images": [],
+   "en": "Aspartate",
+   "synonyms": [
+    "Asparaginsäure"
+   ]
+  },
+  {
+   "id": "glutamate",
+   "name": "Glutamat",
+   "parent": "aa_charged",
+   "etymology": "Lateinisch gluten 'Leim'",
+   "function": "Sammelt Aminogruppen anderer Aminosäuren und ist der wichtigste erregende Neurotransmitter.",
+   "images": [],
+   "en": "Glutamate",
+   "synonyms": [
+    "Glutaminsäure"
+   ]
+  },
+  {
+   "id": "lysine",
+   "name": "Lysin",
+   "parent": "aa_charged",
+   "etymology": "Griechisch lysis 'Lösung'",
+   "function": "Essenzielle basische Aminosäure, die im Kollagen Quervernetzungen bildet und an Histonen Acetylgruppen bindet.",
+   "images": [],
+   "en": "Lysine"
+  },
+  {
+   "id": "arginine",
+   "name": "Arginin",
+   "parent": "aa_charged",
+   "etymology": "Griechisch argyros 'Silber'",
+   "function": "Basische Aminosäure des Harnstoffzyklus und Quelle des Stickstoffmonoxids.",
+   "images": [],
+   "en": "Arginine"
+  },
+  {
+   "id": "histidine",
+   "name": "Histidin",
+   "parent": "aa_charged",
+   "etymology": "Griechisch histos 'Gewebe'",
+   "function": "Ihre Seitenkette nimmt nahe dem Körper-pH Protonen auf und gibt sie ab, daher wirkt sie in Puffern und aktiven Zentren.",
+   "images": [],
+   "en": "Histidine"
+  },
+  {
+   "id": "essential_aa",
+   "name": "Essenzielle Aminosäuren",
+   "parent": "amino_acid",
+   "etymology": "Lateinisch essentia 'Wesen'",
+   "function": "Aminosäuren, die der Körper nicht selbst herstellen kann und deshalb mit der Nahrung aufnehmen muss.",
+   "images": [],
+   "en": "Essential amino acids",
+   "synonyms": [
+    "Unentbehrliche Aminosäuren"
+   ]
+  },
+  {
+   "id": "protein_structure",
+   "name": "Proteinstruktur und Faltung",
+   "parent": "bc_proteins",
+   "etymology": "Lateinisch structura 'Gebäude'",
+   "function": "Wie eine Aminosäurekette die Gestalt annimmt, mit der sie ihre Aufgabe erfüllen kann.",
+   "images": [],
+   "en": "Protein structure and folding"
+  },
+  {
+   "id": "peptide_bond",
+   "name": "Peptidbindung",
+   "parent": "protein_structure",
+   "etymology": "Griechisch peptos 'verdaut'",
+   "function": "Amidbindung zwischen der Carboxylgruppe einer Aminosäure und der Aminogruppe der nächsten.",
+   "images": [],
+   "en": "Peptide bond"
+  },
+  {
+   "id": "primary_structure",
+   "name": "Primärstruktur",
+   "parent": "protein_structure",
+   "etymology": "Lateinisch primus 'erster'",
+   "function": "Reihenfolge der Aminosäuren in der Kette, durch das Gen festgelegt; sie bestimmt alle höheren Ebenen.",
+   "images": [],
+   "en": "Primary structure"
+  },
+  {
+   "id": "secondary_structure",
+   "name": "Sekundärstruktur",
+   "parent": "protein_structure",
+   "etymology": "Lateinisch secundus 'zweiter'",
+   "function": "Regelmäßige örtliche Faltung des Rückgrats, durch Wasserstoffbrücken zusammengehalten.",
+   "images": [],
+   "en": "Secondary structure"
+  },
+  {
+   "id": "alpha_helix",
+   "name": "Alpha-Helix",
+   "parent": "secondary_structure",
+   "etymology": "Griechisch helix 'Spirale'",
+   "function": "Rechtsgängige Spirale mit etwa 3,6 Aminosäuren je Windung, typisch für Abschnitte, die Membranen durchqueren.",
+   "images": [],
+   "en": "Alpha helix"
+  },
+  {
+   "id": "beta_sheet",
+   "name": "Beta-Faltblatt",
+   "parent": "secondary_structure",
+   "etymology": "Griechisch beta 'zweiter Buchstabe'",
+   "function": "Flache Anordnung benachbarter Kettenstücke, die seitlich durch Wasserstoffbrücken verbunden sind.",
+   "images": [],
+   "en": "Beta sheet"
+  },
+  {
+   "id": "tertiary_structure",
+   "name": "Tertiärstruktur",
+   "parent": "protein_structure",
+   "etymology": "Lateinisch tertius 'dritter'",
+   "function": "Räumliche Gestalt einer ganzen Kette, die durch Wechselwirkungen ihrer Seitenketten entsteht.",
+   "images": [],
+   "en": "Tertiary structure"
+  },
+  {
+   "id": "quaternary_structure",
+   "name": "Quartärstruktur",
+   "parent": "protein_structure",
+   "etymology": "Lateinisch quaternarius 'aus vier'",
+   "function": "Zusammenlagerung mehrerer gefalteter Ketten zu einem arbeitenden Protein, wie beim Hämoglobin.",
+   "images": [],
+   "en": "Quaternary structure"
+  },
+  {
+   "id": "disulfide_bond",
+   "name": "Disulfidbrücke",
+   "parent": "protein_structure",
+   "etymology": "Lateinisch di- 'zwei' + sulfur 'Schwefel'",
+   "function": "Atombindung zwischen zwei Cysteinen, die Proteine außerhalb der Zelle stabilisiert.",
+   "images": [],
+   "en": "Disulfide bond"
+  },
+  {
+   "id": "chaperone",
+   "name": "Chaperon",
+   "parent": "protein_structure",
+   "etymology": "Altfranzösisch chaperon 'Haube'",
+   "function": "Hilfsprotein, das Verklumpen verhindert und anderen Proteinen Gelegenheit zur richtigen Faltung gibt.",
+   "images": [],
+   "en": "Chaperone",
+   "synonyms": [
+    "Faltungshelfer",
+    "Molekulares Chaperon"
+   ]
+  },
+  {
+   "id": "denaturation",
+   "name": "Denaturierung",
+   "parent": "protein_structure",
+   "etymology": "Lateinisch de 'weg' + natura 'Natur'",
+   "function": "Verlust der gefalteten Gestalt durch Hitze, Säure oder Chemikalien, während die Kette selbst erhalten bleibt.",
+   "images": [],
+   "en": "Denaturation"
+  },
+  {
+   "id": "protein_misfolding",
+   "name": "Fehlfaltung von Proteinen",
+   "parent": "protein_structure",
+   "etymology": "Altenglisch mis 'falsch'",
+   "function": "Falsch gefaltete Proteine verklumpen zu Ablagerungen, wie bei Alzheimer, Parkinson und Prionenkrankheiten.",
+   "images": [],
+   "en": "Protein misfolding"
+  },
+  {
+   "id": "posttranslational_modification",
+   "name": "Posttranslationale Modifikation",
+   "parent": "protein_structure",
+   "etymology": "Lateinisch post 'nach' + translatio 'Hinübertragen'",
+   "function": "Chemische Veränderung einer fertigen Kette, etwa Anhängen von Zuckern, Phosphat oder Lipiden oder Abschneiden von Teilen.",
+   "images": [],
+   "en": "Post-translational modification"
+  },
+  {
+   "id": "key_proteins",
+   "name": "Wichtige Proteine",
+   "parent": "bc_proteins",
+   "etymology": "Griechisch proteios 'von erster Bedeutung'",
+   "function": "Beispiele, die zeigen, wie die Gestalt die Funktion bestimmt: Transport, Struktur, Abwehr und Bewegung.",
+   "images": [],
+   "en": "Important proteins"
+  },
+  {
+   "id": "hemoglobin",
+   "name": "Hämoglobin",
+   "parent": "key_proteins",
+   "etymology": "Griechisch haima 'Blut' + lateinisch globus 'Ball'",
+   "function": "Protein aus vier Ketten in den roten Blutkörperchen, das Sauerstoff kooperativ bindet und transportiert.",
+   "images": [],
+   "en": "Haemoglobin"
+  },
+  {
+   "id": "oxygen_binding_curve",
+   "name": "Sauerstoffbindungskurve",
+   "parent": "key_proteins",
+   "etymology": "Griechisch oxys 'scharf' + genes 'geboren'",
+   "function": "S-förmige Kurve der Hämoglobinsättigung; Säure, Wärme und Kohlendioxid verschieben sie nach rechts.",
+   "images": [],
+   "en": "Oxygen binding curve"
+  },
+  {
+   "id": "bpg",
+   "name": "2,3-Bisphosphoglycerat",
+   "parent": "key_proteins",
+   "etymology": "Lateinisch bis 'zweimal'",
+   "function": "Entsteht in roten Blutkörperchen, bindet an Hämoglobin und erleichtert die Sauerstoffabgabe im Gewebe.",
+   "images": [],
+   "en": "2,3-Bisphosphoglycerate"
+  },
+  {
+   "id": "myoglobin",
+   "name": "Myoglobin",
+   "parent": "key_proteins",
+   "etymology": "Griechisch mys 'Muskel' + lateinisch globus 'Ball'",
+   "function": "Einkettiger Sauerstoffspeicher des Muskels, der Sauerstoff fester bindet als Hämoglobin.",
+   "images": [],
+   "en": "Myoglobin"
+  },
+  {
+   "id": "collagen",
+   "name": "Kollagen",
+   "parent": "key_proteins",
+   "etymology": "Griechisch kolla 'Leim' + genes 'geboren'",
+   "function": "Dreifachhelix, die Bindegewebe zugfest macht; es ist das häufigste Protein des Körpers.",
+   "images": [],
+   "en": "Collagen"
+  },
+  {
+   "id": "elastin",
+   "name": "Elastin",
+   "parent": "key_proteins",
+   "etymology": "Griechisch elastos 'dehnbar'",
+   "function": "Vernetztes Protein, durch das sich Lunge, Gefäße und Haut dehnen und zurückfedern.",
+   "images": [],
+   "en": "Elastin"
+  },
+  {
+   "id": "keratin",
+   "name": "Keratin",
+   "parent": "key_proteins",
+   "etymology": "Griechisch keras 'Horn'",
+   "function": "Zähes Faserprotein von Haut, Haaren und Nägeln mit vielen Disulfidbrücken.",
+   "images": [],
+   "en": "Keratin"
+  },
+  {
+   "id": "albumin",
+   "name": "Albumin",
+   "parent": "key_proteins",
+   "etymology": "Lateinisch albumen 'Eiweiß'",
+   "function": "Wichtigstes Plasmaprotein aus der Leber; hält Wasser in den Gefäßen und transportiert viele Stoffe.",
+   "images": [],
+   "en": "Albumin"
+  },
+  {
+   "id": "antibody",
+   "name": "Antikörper",
+   "parent": "key_proteins",
+   "etymology": "Griechisch anti 'gegen'",
+   "function": "Y-förmiges Protein der Plasmazellen, das ein bestimmtes Antigen sehr genau bindet.",
+   "images": [],
+   "en": "Antibody",
+   "synonyms": [
+    "Immunglobulin"
+   ]
+  },
+  {
+   "id": "actin",
+   "name": "Aktin",
+   "parent": "key_proteins",
+   "etymology": "Lateinisch actus 'Tun'",
+   "function": "Protein, das sich zu dünnen Filamenten für Zellform und Muskelkontraktion zusammenlagert.",
+   "images": [],
+   "en": "Actin"
+  },
+  {
+   "id": "myosin",
+   "name": "Myosin",
+   "parent": "key_proteins",
+   "etymology": "Griechisch mys 'Muskel'",
+   "function": "Motorprotein, das ATP spaltet und sich an Aktinfilamenten entlangzieht.",
+   "images": [],
+   "en": "Myosin"
+  },
+  {
+   "id": "ferritin",
+   "name": "Ferritin",
+   "parent": "key_proteins",
+   "etymology": "Lateinisch ferrum 'Eisen'",
+   "function": "Hohles Protein, das Eisen in Zellen speichert; sein Blutspiegel zeigt die Eisenvorräte an.",
+   "images": [],
+   "en": "Ferritin"
+  },
+  {
+   "id": "transferrin",
+   "name": "Transferrin",
+   "parent": "key_proteins",
+   "etymology": "Lateinisch trans 'quer über' + ferrum 'Eisen'",
+   "function": "Plasmaprotein, das Eisen zu den Zellen bringt, die es brauchen.",
+   "images": [],
+   "en": "Transferrin"
+  },
+  {
+   "id": "bc_enzymes",
+   "name": "Enzyme",
+   "parent": "biochemistry",
+   "etymology": "Griechisch en 'in' + zyme 'Sauerteig'",
+   "function": "Biologische Katalysatoren: wie sie arbeiten, wie schnell sie sind und wie sie gesteuert werden.",
+   "images": [],
+   "en": "Enzymes",
+   "synonyms": [
+    "Enzym"
+   ]
+  },
+  {
+   "id": "enzyme_basics",
+   "name": "Arbeitsweise der Enzyme",
+   "parent": "bc_enzymes",
+   "etymology": "Griechisch katalysis 'Auflösung'",
+   "function": "Enzyme beschleunigen Reaktionen, indem sie die Energiehürde senken, und gehen unverändert daraus hervor.",
+   "images": [],
+   "en": "How enzymes work"
+  },
+  {
+   "id": "active_site",
+   "name": "Aktives Zentrum",
+   "parent": "enzyme_basics",
+   "etymology": "Lateinisch activus 'wirkend'",
+   "function": "Tasche eines Enzyms, in der das Substrat bindet und die Reaktion abläuft.",
+   "images": [],
+   "en": "Active site"
+  },
+  {
+   "id": "substrate",
+   "name": "Substrat",
+   "parent": "enzyme_basics",
+   "etymology": "Lateinisch substratus 'daruntergelegt'",
+   "function": "Der Stoff, den ein Enzym bindet und in das Produkt umwandelt.",
+   "images": [],
+   "en": "Substrate"
+  },
+  {
+   "id": "activation_energy",
+   "name": "Aktivierungsenergie",
+   "parent": "enzyme_basics",
+   "etymology": "Lateinisch activus 'wirkend'",
+   "function": "Energiehürde, die eine Reaktion überwinden muss; Enzyme senken sie, ohne das Gleichgewicht zu ändern.",
+   "images": [],
+   "en": "Activation energy"
+  },
+  {
+   "id": "induced_fit",
+   "name": "Induzierte Passform",
+   "parent": "enzyme_basics",
+   "etymology": "Lateinisch inducere 'hineinführen'",
+   "function": "Das Enzym ändert bei Bindung des Substrats seine Form und umfasst es dadurch genauer.",
+   "images": [],
+   "en": "Induced fit",
+   "synonyms": [
+    "Induced Fit"
+   ]
+  },
+  {
+   "id": "cofactor",
+   "name": "Kofaktor",
+   "parent": "enzyme_basics",
+   "etymology": "Lateinisch co- 'zusammen' + factor 'Hersteller'",
+   "function": "Nichtproteinhelfer, ein Metallion oder organisches Molekül, ohne den das Enzym unwirksam ist.",
+   "images": [],
+   "en": "Cofactor",
+   "synonyms": [
+    "Cofaktor"
+   ]
+  },
+  {
+   "id": "coenzyme",
+   "name": "Coenzym",
+   "parent": "enzyme_basics",
+   "etymology": "Lateinisch co- 'zusammen' + griechisch zyme 'Sauerteig'",
+   "function": "Organisches Hilfsmolekül, oft aus einem Vitamin, das Elektronen oder Gruppen überträgt.",
+   "images": [],
+   "en": "Coenzyme",
+   "synonyms": [
+    "Koenzym"
+   ]
+  },
+  {
+   "id": "isoenzyme",
+   "name": "Isoenzym",
+   "parent": "enzyme_basics",
+   "etymology": "Griechisch isos 'gleich'",
+   "function": "Verschiedene Proteinformen für dieselbe Reaktion; ihr Muster im Blut weist auf das geschädigte Organ.",
+   "images": [],
+   "en": "Isoenzyme",
+   "synonyms": [
+    "Isozym"
+   ]
+  },
+  {
+   "id": "proenzyme",
+   "name": "Proenzym",
+   "parent": "enzyme_basics",
+   "etymology": "Griechisch pro 'vor'",
+   "function": "Unwirksame Vorstufe, die durch Abschneiden eines Stücks aktiviert wird, wie bei Verdauungs- und Gerinnungsenzymen.",
+   "images": [],
+   "en": "Proenzyme",
+   "synonyms": [
+    "Zymogen"
+   ]
+  },
+  {
+   "id": "enzyme_classes",
+   "name": "Enzymklassen",
+   "parent": "bc_enzymes",
+   "etymology": "Lateinisch classis 'Teilung'",
+   "function": "Internationale Einteilung der Enzyme nach der Art der Reaktion, die sie beschleunigen.",
+   "images": [],
+   "en": "Enzyme classes"
+  },
+  {
+   "id": "oxidoreductase",
+   "name": "Oxidoreduktase",
+   "parent": "enzyme_classes",
+   "etymology": "Griechisch oxys 'scharf' + lateinisch reducere 'zurückführen'",
+   "function": "Überträgt Elektronen oder Wasserstoff; Dehydrogenasen und Oxidasen gehören dazu.",
+   "images": [],
+   "en": "Oxidoreductase"
+  },
+  {
+   "id": "transferase",
+   "name": "Transferase",
+   "parent": "enzyme_classes",
+   "etymology": "Lateinisch transferre 'hinübertragen'",
+   "function": "Verschiebt eine Gruppe wie Phosphat oder eine Aminogruppe von einem Molekül auf ein anderes.",
+   "images": [],
+   "en": "Transferase"
+  },
+  {
+   "id": "hydrolase",
+   "name": "Hydrolase",
+   "parent": "enzyme_classes",
+   "etymology": "Griechisch hydor 'Wasser' + lysis 'Lösung'",
+   "function": "Spaltet Bindungen unter Einbau von Wasser, wie es die Verdauungsenzyme tun.",
+   "images": [],
+   "en": "Hydrolase"
+  },
+  {
+   "id": "lyase",
+   "name": "Lyase",
+   "parent": "enzyme_classes",
+   "etymology": "Griechisch lysis 'Lösung'",
+   "function": "Spaltet oder knüpft Bindungen ohne Wasser oder Oxidation, oft unter Bildung einer Doppelbindung.",
+   "images": [],
+   "en": "Lyase"
+  },
+  {
+   "id": "isomerase",
+   "name": "Isomerase",
+   "parent": "enzyme_classes",
+   "etymology": "Griechisch isos 'gleich' + meros 'Teil'",
+   "function": "Ordnet Atome innerhalb eines Moleküls zu einem anderen Isomer um.",
+   "images": [],
+   "en": "Isomerase"
+  },
+  {
+   "id": "ligase",
+   "name": "Ligase",
+   "parent": "enzyme_classes",
+   "etymology": "Lateinisch ligare 'binden'",
+   "function": "Verbindet zwei Moleküle unter Verbrauch von ATP.",
+   "images": [],
+   "en": "Ligase",
+   "synonyms": [
+    "Synthetase"
+   ]
+  },
+  {
+   "id": "translocase",
+   "name": "Translokase",
+   "parent": "enzyme_classes",
+   "etymology": "Lateinisch trans 'quer über' + locus 'Ort'",
+   "function": "Befördert Ionen oder Moleküle durch eine Membran und katalysiert dabei eine Reaktion.",
+   "images": [],
+   "en": "Translocase"
+  },
+  {
+   "id": "kinase",
+   "name": "Kinase",
+   "parent": "enzyme_classes",
+   "etymology": "Griechisch kinein 'bewegen'",
+   "function": "Transferase, die eine Phosphatgruppe von ATP auf ihr Ziel überträgt.",
+   "images": [],
+   "en": "Kinase"
+  },
+  {
+   "id": "phosphatase",
+   "name": "Phosphatase",
+   "parent": "enzyme_classes",
+   "etymology": "Griechisch phosphoros 'Lichtträger'",
+   "function": "Hydrolase, die Phosphatgruppen abspaltet und so die Arbeit der Kinasen rückgängig macht.",
+   "images": [],
+   "en": "Phosphatase"
+  },
+  {
+   "id": "enzyme_kinetics",
+   "name": "Enzymkinetik",
+   "parent": "bc_enzymes",
+   "etymology": "Griechisch kinesis 'Bewegung'",
+   "function": "Beschreibung, wie die Reaktionsgeschwindigkeit von Substratkonzentration und Bedingungen abhängt.",
+   "images": [],
+   "en": "Enzyme kinetics"
+  },
+  {
+   "id": "michaelis_menten",
+   "name": "Michaelis-Menten-Modell",
+   "parent": "enzyme_kinetics",
+   "etymology": "Nach den Forschenden Leonor Michaelis und Maud Menten",
+   "function": "Die Geschwindigkeit steigt mit dem Substrat und flacht ab, wenn alle aktiven Zentren besetzt sind.",
+   "images": [],
+   "en": "Michaelis-Menten model",
+   "synonyms": [
+    "Michaelis-Menten-Kinetik"
+   ]
+  },
+  {
+   "id": "km_value",
+   "name": "Michaelis-Konstante",
+   "parent": "enzyme_kinetics",
+   "etymology": "Nach dem Biochemiker Leonor Michaelis",
+   "function": "Substratkonzentration bei halber Maximalgeschwindigkeit; ein kleiner Wert bedeutet hohe Affinität.",
+   "images": [],
+   "en": "Michaelis constant",
+   "synonyms": [
+    "Km-Wert"
+   ]
+  },
+  {
+   "id": "vmax",
+   "name": "Maximalgeschwindigkeit",
+   "parent": "enzyme_kinetics",
+   "etymology": "Lateinisch velocitas 'Geschwindigkeit'",
+   "function": "Höchste Geschwindigkeit bei Sättigung des Enzyms; sie wächst mit der Enzymmenge.",
+   "images": [],
+   "en": "Maximum velocity"
+  },
+  {
+   "id": "turnover_number",
+   "name": "Wechselzahl",
+   "parent": "enzyme_kinetics",
+   "etymology": "Altenglisch turnian 'drehen'",
+   "function": "Zahl der Substratmoleküle, die ein aktives Zentrum je Sekunde umsetzt.",
+   "images": [],
+   "en": "Turnover number"
+  },
+  {
+   "id": "lineweaver_burk",
+   "name": "Lineweaver-Burk-Diagramm",
+   "parent": "enzyme_kinetics",
+   "etymology": "Nach den Chemikern Hans Lineweaver und Dean Burk",
+   "function": "Doppelt reziproke Darstellung, die eine Gerade ergibt und die Art der Hemmung zeigt.",
+   "images": [],
+   "en": "Lineweaver-Burk plot"
+  },
+  {
+   "id": "enzyme_regulation",
+   "name": "Hemmung und Regulation",
+   "parent": "bc_enzymes",
+   "etymology": "Lateinisch inhibere 'zurückhalten'",
+   "function": "Wege, mit denen die Zelle die Enzymaktivität in Sekunden oder über Stunden anpasst.",
+   "images": [],
+   "en": "Inhibition and regulation"
+  },
+  {
+   "id": "competitive_inhibition",
+   "name": "Kompetitive Hemmung",
+   "parent": "enzyme_regulation",
+   "etymology": "Lateinisch competere 'zusammen streben'",
+   "function": "Der Hemmstoff konkurriert um das aktive Zentrum; mehr Substrat hebt ihn auf, Km steigt und Vmax bleibt.",
+   "images": [],
+   "en": "Competitive inhibition"
+  },
+  {
+   "id": "noncompetitive_inhibition",
+   "name": "Nichtkompetitive Hemmung",
+   "parent": "enzyme_regulation",
+   "etymology": "Lateinisch non 'nicht' + competere 'zusammen streben'",
+   "function": "Der Hemmstoff bindet woanders; Vmax sinkt und zusätzliches Substrat hilft nicht.",
+   "images": [],
+   "en": "Noncompetitive inhibition"
+  },
+  {
+   "id": "irreversible_inhibition",
+   "name": "Irreversible Hemmung",
+   "parent": "enzyme_regulation",
+   "etymology": "Lateinisch ir 'nicht' + revertere 'zurückwenden'",
+   "function": "Der Hemmstoff bindet dauerhaft, wie Acetylsalicylsäure an die Cyclooxygenase.",
+   "images": [],
+   "en": "Irreversible inhibition"
+  },
+  {
+   "id": "allosteric_regulation",
+   "name": "Allosterische Regulation",
+   "parent": "enzyme_regulation",
+   "etymology": "Griechisch allos 'anderer' + stereos 'fest'",
+   "function": "Ein Molekül bindet abseits des aktiven Zentrums und ändert die Aktivität über die Form.",
+   "images": [],
+   "en": "Allosteric regulation"
+  },
+  {
+   "id": "cooperativity",
+   "name": "Kooperativität",
+   "parent": "enzyme_regulation",
+   "etymology": "Lateinisch cooperari 'zusammenarbeiten'",
+   "function": "Bindung an einer Untereinheit erleichtert die an den anderen, was eine S-förmige Kurve ergibt.",
+   "images": [],
+   "en": "Cooperativity"
+  },
+  {
+   "id": "feedback_inhibition",
+   "name": "Endprodukthemmung",
+   "parent": "enzyme_regulation",
+   "etymology": "Altenglisch fedan 'ernähren'",
+   "function": "Das Endprodukt eines Stoffwechselwegs bremst ein frühes Enzym und begrenzt so seine eigene Bildung.",
+   "images": [],
+   "en": "Feedback inhibition",
+   "synonyms": [
+    "Rückkopplungshemmung"
+   ]
+  },
+  {
+   "id": "covalent_modification",
+   "name": "Kovalente Modifikation",
+   "parent": "enzyme_regulation",
+   "etymology": "Lateinisch modificare 'begrenzen'",
+   "function": "Schnelles Schalten eines Enzyms durch Anhängen oder Abspalten einer Gruppe, meist Phosphat.",
+   "images": [],
+   "en": "Covalent modification",
+   "synonyms": [
+    "Interkonversion"
+   ]
+  },
+  {
+   "id": "enzyme_induction",
+   "name": "Enzyminduktion",
+   "parent": "enzyme_regulation",
+   "etymology": "Lateinisch inducere 'hineinführen'",
+   "function": "Die Zelle bildet mehr Enzym, was Stunden dauert; manche Medikamente lösen dies in der Leber aus.",
+   "images": [],
+   "en": "Enzyme induction"
+  },
+  {
+   "id": "rate_limiting_enzyme",
+   "name": "Schrittmacherenzym",
+   "parent": "enzyme_regulation",
+   "etymology": "Lateinisch rata 'festgesetzte Menge'",
+   "function": "Langsamster Schritt eines Stoffwechselwegs und deshalb sein wichtigster Steuerpunkt.",
+   "images": [],
+   "en": "Rate-limiting enzyme",
+   "synonyms": [
+    "Geschwindigkeitsbestimmendes Enzym"
+   ]
+  },
+  {
+   "id": "bc_carbs",
+   "name": "Kohlenhydrate",
+   "parent": "biochemistry",
+   "etymology": "Lateinisch carbo 'Kohle' + griechisch hydor 'Wasser'",
+   "function": "Zucker und ihre Ketten als Brennstoff, Speicher, Baustoff und Oberflächenmarke.",
+   "images": [],
+   "en": "Carbohydrates",
+   "synonyms": [
+    "Kohlenhydrat"
+   ]
+  },
+  {
+   "id": "monosaccharide",
+   "name": "Monosaccharid",
+   "parent": "bc_carbs",
+   "etymology": "Griechisch monos 'einzeln' + sakcharon 'Zucker'",
+   "function": "Einzelner Zuckerbaustein, der sich durch Wasser nicht weiter spalten lässt.",
+   "images": [],
+   "en": "Monosaccharide",
+   "synonyms": [
+    "Einfachzucker"
+   ]
+  },
+  {
+   "id": "glucose",
+   "name": "Glukose",
+   "parent": "monosaccharide",
+   "etymology": "Griechisch gleukos 'süßer Wein'",
+   "function": "Zentraler Brennstoff des Körpers; Gehirn und rote Blutkörperchen sind auf ihn angewiesen.",
+   "images": [],
+   "en": "Glucose",
+   "synonyms": [
+    "Glucose",
+    "Traubenzucker"
+   ]
+  },
+  {
+   "id": "fructose",
+   "name": "Fruktose",
+   "parent": "monosaccharide",
+   "etymology": "Lateinisch fructus 'Frucht'",
+   "function": "Fruchtzucker, den die Leber aufnimmt und am wichtigsten Steuerpunkt vorbei in die Glykolyse einschleust.",
+   "images": [],
+   "en": "Fructose",
+   "synonyms": [
+    "Fructose",
+    "Fruchtzucker"
+   ]
+  },
+  {
+   "id": "galactose",
+   "name": "Galaktose",
+   "parent": "monosaccharide",
+   "etymology": "Griechisch gala 'Milch'",
+   "function": "Teil des Milchzuckers, der in der Leber in eine Form der Glukose umgewandelt wird.",
+   "images": [],
+   "en": "Galactose",
+   "synonyms": [
+    "Galactose"
+   ]
+  },
+  {
+   "id": "mannose",
+   "name": "Mannose",
+   "parent": "monosaccharide",
+   "etymology": "Nach dem Manna, dem getrockneten Saft der Manna-Esche",
+   "function": "Zucker, der vor allem in den Ketten von Glykoproteinen vorkommt.",
+   "images": [],
+   "en": "Mannose"
+  },
+  {
+   "id": "ribose",
+   "name": "Ribose",
+   "parent": "monosaccharide",
+   "etymology": "Deutsche Umstellung des Wortes Arabinose",
+   "function": "Zucker mit fünf Kohlenstoffatomen in RNA, ATP und mehreren Coenzymen.",
+   "images": [],
+   "en": "Ribose"
+  },
+  {
+   "id": "deoxyribose",
+   "name": "Desoxyribose",
+   "parent": "monosaccharide",
+   "etymology": "Lateinisch de 'weg' + griechisch oxys 'scharf'",
+   "function": "Zucker der DNA, dem gegenüber der Ribose ein Sauerstoffatom fehlt.",
+   "images": [],
+   "en": "Deoxyribose"
+  },
+  {
+   "id": "disaccharide",
+   "name": "Disaccharid",
+   "parent": "bc_carbs",
+   "etymology": "Griechisch di 'zwei' + sakcharon 'Zucker'",
+   "function": "Zwei Zuckerbausteine, die durch eine glykosidische Bindung verbunden sind.",
+   "images": [],
+   "en": "Disaccharide",
+   "synonyms": [
+    "Zweifachzucker"
+   ]
+  },
+  {
+   "id": "sucrose",
+   "name": "Saccharose",
+   "parent": "disaccharide",
+   "etymology": "Französisch sucre 'Zucker'",
+   "function": "Haushaltszucker aus Glukose und Fruktose.",
+   "images": [],
+   "en": "Sucrose",
+   "synonyms": [
+    "Rohrzucker"
+   ]
+  },
+  {
+   "id": "lactose",
+   "name": "Laktose",
+   "parent": "disaccharide",
+   "etymology": "Lateinisch lac 'Milch'",
+   "function": "Milchzucker aus Galaktose und Glukose, im Dünndarm von der Laktase gespalten.",
+   "images": [],
+   "en": "Lactose",
+   "synonyms": [
+    "Milchzucker"
+   ]
+  },
+  {
+   "id": "maltose",
+   "name": "Maltose",
+   "parent": "disaccharide",
+   "etymology": "Altenglisch mealt 'Malz'",
+   "function": "Zwei Glukosebausteine, ein Zwischenprodukt der Stärkeverdauung.",
+   "images": [],
+   "en": "Maltose",
+   "synonyms": [
+    "Malzzucker"
+   ]
+  },
+  {
+   "id": "glycosidic_bond",
+   "name": "Glykosidische Bindung",
+   "parent": "disaccharide",
+   "etymology": "Griechisch glykys 'süß'",
+   "function": "Bindung zwischen Zuckern, benannt nach der Stellung Alpha oder Beta und den verknüpften C-Atomen.",
+   "images": [],
+   "en": "Glycosidic bond"
+  },
+  {
+   "id": "polysaccharide",
+   "name": "Polysaccharid",
+   "parent": "bc_carbs",
+   "etymology": "Griechisch polys 'viele' + sakcharon 'Zucker'",
+   "function": "Lange Ketten aus vielen Zuckern als Speicher oder Gerüst.",
+   "images": [],
+   "en": "Polysaccharide",
+   "synonyms": [
+    "Vielfachzucker"
+   ]
+  },
+  {
+   "id": "glycogen",
+   "name": "Glykogen",
+   "parent": "polysaccharide",
+   "etymology": "Griechisch glykys 'süß' + genes 'geboren'",
+   "function": "Stark verzweigter Glukosespeicher von Leber und Muskel.",
+   "images": [],
+   "en": "Glycogen"
+  },
+  {
+   "id": "starch",
+   "name": "Stärke",
+   "parent": "polysaccharide",
+   "etymology": "Altenglisch stearc 'steif'",
+   "function": "Glukosespeicher der Pflanzen und das wichtigste Kohlenhydrat der Nahrung.",
+   "images": [],
+   "en": "Starch"
+  },
+  {
+   "id": "cellulose",
+   "name": "Zellulose",
+   "parent": "polysaccharide",
+   "etymology": "Lateinisch cellula 'kleiner Raum'",
+   "function": "Pflanzenfaser mit Beta-Bindungen, die menschliche Enzyme nicht spalten können.",
+   "images": [],
+   "en": "Cellulose"
+  },
+  {
+   "id": "glycosaminoglycan",
+   "name": "Glykosaminoglykan",
+   "parent": "polysaccharide",
+   "etymology": "Griechisch glykys 'süß' + ammoniakos 'des Gottes Ammon'",
+   "function": "Lange negativ geladene Zuckerkette, die in Knorpel und Bindegewebe Wasser bindet.",
+   "images": [],
+   "en": "Glycosaminoglycan"
+  },
+  {
+   "id": "hyaluronic_acid",
+   "name": "Hyaluronsäure",
+   "parent": "polysaccharide",
+   "etymology": "Griechisch hyalos 'Glas'",
+   "function": "Unsulfatierte Kette, die Gelenkschmiere zäh macht und den Glaskörper füllt.",
+   "images": [],
+   "en": "Hyaluronic acid",
+   "synonyms": [
+    "Hyaluronan"
+   ]
+  },
+  {
+   "id": "heparin",
+   "name": "Heparin",
+   "parent": "polysaccharide",
+   "etymology": "Griechisch hepar 'Leber'",
+   "function": "Stark geladene Kette, die Antithrombin aktiviert und so die Gerinnung hemmt.",
+   "images": [],
+   "en": "Heparin"
+  },
+  {
+   "id": "glycoconjugates",
+   "name": "Glykokonjugate",
+   "parent": "bc_carbs",
+   "etymology": "Lateinisch conjugare 'zusammenjochen'",
+   "function": "Zuckerketten an Proteinen oder Lipiden, meist auf Zelloberflächen.",
+   "images": [],
+   "en": "Glycoconjugates"
+  },
+  {
+   "id": "glycoprotein",
+   "name": "Glykoprotein",
+   "parent": "glycoconjugates",
+   "etymology": "Griechisch glykys 'süß' + proteios 'von erster Bedeutung'",
+   "function": "Protein mit kurzen Zuckerketten, häufig auf Zelloberflächen und in Sekreten.",
+   "images": [],
+   "en": "Glycoprotein"
+  },
+  {
+   "id": "proteoglycan",
+   "name": "Proteoglykan",
+   "parent": "glycoconjugates",
+   "etymology": "Griechisch proteios 'von erster Bedeutung' + glykys 'süß'",
+   "function": "Kernprotein mit vielen langen Zuckerketten, das Gewebe druckfest macht.",
+   "images": [],
+   "en": "Proteoglycan"
+  },
+  {
+   "id": "blood_group_antigens",
+   "name": "AB0-Blutgruppenantigene",
+   "parent": "glycoconjugates",
+   "etymology": "Griechisch anti 'gegen' + genes 'geboren'",
+   "function": "Zuckerketten auf roten Blutkörperchen, die sich im letzten Baustein unterscheiden und die Verträglichkeit bestimmen.",
+   "images": [],
+   "en": "ABO blood group antigens"
+  },
+  {
+   "id": "bc_lipids",
+   "name": "Lipide und Membranen",
+   "parent": "biochemistry",
+   "etymology": "Griechisch lipos 'Fett'",
+   "function": "Wasserunlösliche Moleküle für Energiespeicher, Membranen und Signale.",
+   "images": [],
+   "en": "Lipids and membranes"
+  },
+  {
+   "id": "fatty_acid",
+   "name": "Fettsäure",
+   "parent": "bc_lipids",
+   "etymology": "Lateinisch acidus 'sauer'",
+   "function": "Kohlenwasserstoffkette mit Carboxylgruppe; Brennstoff und Teil der meisten Lipide.",
+   "images": [],
+   "en": "Fatty acid"
+  },
+  {
+   "id": "saturated_fa",
+   "name": "Gesättigte Fettsäure",
+   "parent": "fatty_acid",
+   "etymology": "Lateinisch saturare 'füllen'",
+   "function": "Kette ohne Doppelbindungen, die sich dicht packt und bei Raumtemperatur fest ist.",
+   "images": [],
+   "en": "Saturated fatty acid"
+  },
+  {
+   "id": "unsaturated_fa",
+   "name": "Ungesättigte Fettsäure",
+   "parent": "fatty_acid",
+   "etymology": "Lateinisch saturare 'füllen'",
+   "function": "Kette mit einer oder mehreren Doppelbindungen, deren Knicke Membranen flüssiger machen.",
+   "images": [],
+   "en": "Unsaturated fatty acid"
+  },
+  {
+   "id": "essential_fa",
+   "name": "Essenzielle Fettsäuren",
+   "parent": "fatty_acid",
+   "etymology": "Lateinisch essentia 'Wesen'",
+   "function": "Linolsäure und Alpha-Linolensäure, die der Mensch nicht bilden kann und essen muss.",
+   "images": [],
+   "en": "Essential fatty acids"
+  },
+  {
+   "id": "omega3",
+   "name": "Omega-3-Fettsäuren",
+   "parent": "fatty_acid",
+   "etymology": "Griechisch omega 'letzter Buchstabe'",
+   "function": "Ungesättigte Säuren mit Doppelbindung am dritten Kohlenstoff vom Ende; Vorstufen entzündungshemmender Botenstoffe.",
+   "images": [],
+   "en": "Omega-3 fatty acids"
+  },
+  {
+   "id": "arachidonic_acid",
+   "name": "Arachidonsäure",
+   "parent": "fatty_acid",
+   "etymology": "Griechisch arakis 'Erdnuss'",
+   "function": "Fettsäure mit 20 Kohlenstoffatomen, aus Membranen freigesetzt zur Bildung der Eicosanoide.",
+   "images": [],
+   "en": "Arachidonic acid"
+  },
+  {
+   "id": "storage_lipids",
+   "name": "Speicher- und Membranlipide",
+   "parent": "bc_lipids",
+   "etymology": "Griechisch lipos 'Fett'",
+   "function": "Lipide auf der Grundlage von Glycerin, Sphingosin oder einem Sterinring.",
+   "images": [],
+   "en": "Storage and membrane lipids"
+  },
+  {
+   "id": "triglyceride",
+   "name": "Triglyzerid",
+   "parent": "storage_lipids",
+   "etymology": "Griechisch tri 'drei' + glykys 'süß'",
+   "function": "Glycerin mit drei Fettsäuren; der wichtigste Energiespeicher im Fettgewebe.",
+   "images": [],
+   "en": "Triglyceride",
+   "synonyms": [
+    "Triacylglycerin",
+    "Neutralfett"
+   ]
+  },
+  {
+   "id": "glycerol",
+   "name": "Glycerin",
+   "parent": "storage_lipids",
+   "etymology": "Griechisch glykys 'süß'",
+   "function": "Alkohol mit drei Kohlenstoffatomen, den die Leber nach dem Fettabbau zu Glukose umbaut.",
+   "images": [],
+   "en": "Glycerol",
+   "synonyms": [
+    "Glycerol"
+   ]
+  },
+  {
+   "id": "phospholipid",
+   "name": "Phospholipid",
+   "parent": "storage_lipids",
+   "etymology": "Griechisch phosphoros 'Lichtträger' + lipos 'Fett'",
+   "function": "Lipid mit wasserliebendem Kopf und zwei wasserabweisenden Schwänzen; Grundstoff der Membranen.",
+   "images": [],
+   "en": "Phospholipid"
+  },
+  {
+   "id": "sphingolipid",
+   "name": "Sphingolipid",
+   "parent": "storage_lipids",
+   "etymology": "Griechisch sphinx 'Rätsel'",
+   "function": "Lipid auf Sphingosingrundgerüst, reichlich in Myelin und Lipidflößen.",
+   "images": [],
+   "en": "Sphingolipid"
+  },
+  {
+   "id": "cholesterol",
+   "name": "Cholesterin",
+   "parent": "storage_lipids",
+   "etymology": "Griechisch chole 'Galle' + stereos 'fest'",
+   "function": "Sterin, das die Membranfluidität regelt und Ausgangsstoff von Gallensäuren und Steroidhormonen ist.",
+   "images": [],
+   "en": "Cholesterol",
+   "synonyms": [
+    "Cholesterol"
+   ]
+  },
+  {
+   "id": "steroid_hormone",
+   "name": "Steroidhormone",
+   "parent": "storage_lipids",
+   "etymology": "Griechisch stereos 'fest' + horman 'in Bewegung setzen'",
+   "function": "Cortisol, Aldosteron und Geschlechtshormone, alle aus Cholesterin gebildet.",
+   "images": [],
+   "en": "Steroid hormones"
+  },
+  {
+   "id": "bile_acid",
+   "name": "Gallensäuren",
+   "parent": "storage_lipids",
+   "etymology": "Lateinisch bilis 'Galle' + acidus 'sauer'",
+   "function": "In der Leber aus Cholesterin gebildet; sie emulgieren Nahrungsfett und bilden Mizellen.",
+   "images": [],
+   "en": "Bile acids"
+  },
+  {
+   "id": "membrane",
+   "name": "Membranaufbau",
+   "parent": "bc_lipids",
+   "etymology": "Lateinisch membrana 'dünne Haut'",
+   "function": "Wie Lipide und Proteine die Grenzen von Zellen und Organellen bilden.",
+   "images": [],
+   "en": "Membrane structure"
+  },
+  {
+   "id": "phospholipid_bilayer",
+   "name": "Phospholipid-Doppelschicht",
+   "parent": "membrane",
+   "etymology": "Lateinisch bi- 'zweimal'",
+   "function": "Doppelte Lage mit nach innen zeigenden Schwänzen, die Ionen und polare Moleküle abhält.",
+   "images": [],
+   "en": "Phospholipid bilayer"
+  },
+  {
+   "id": "micelle",
+   "name": "Mizelle",
+   "parent": "membrane",
+   "etymology": "Lateinisch mica 'Krume'",
+   "function": "Kleine Kugel amphipathischer Moleküle mit fettigem Inneren, die Lipide in Wasser transportiert.",
+   "images": [],
+   "en": "Micelle",
+   "synonyms": [
+    "Mizellen"
+   ]
+  },
+  {
+   "id": "fluid_mosaic",
+   "name": "Flüssig-Mosaik-Modell",
+   "parent": "membrane",
+   "etymology": "Lateinisch fluere 'fließen'",
+   "function": "Vorstellung der Membran als flüssiger Lipidfilm, in dem Proteine treiben.",
+   "images": [],
+   "en": "Fluid mosaic model"
+  },
+  {
+   "id": "membrane_transporter",
+   "name": "Transportproteine der Membran",
+   "parent": "membrane",
+   "etymology": "Lateinisch transportare 'hinübertragen'",
+   "function": "Kanäle, Carrier und Pumpen, die Stoffe durch die Doppelschicht befördern.",
+   "images": [],
+   "en": "Membrane transport proteins"
+  },
+  {
+   "id": "glut_transporter",
+   "name": "GLUT-Transporter",
+   "parent": "membrane",
+   "etymology": "Englisch glucose transporter",
+   "function": "Carrier, die Glukose entlang des Gefälles befördern; GLUT4 wird durch Insulin an die Oberfläche gebracht.",
+   "images": [],
+   "en": "GLUT transporters",
+   "synonyms": [
+    "GLUT4"
+   ]
+  },
+  {
+   "id": "sodium_potassium_pump",
+   "name": "Natrium-Kalium-Pumpe",
+   "parent": "membrane",
+   "etymology": "Lateinisch natrium 'Soda'",
+   "function": "Befördert mit einem ATP 3 Natriumionen aus der Zelle und 2 Kaliumionen hinein.",
+   "images": [],
+   "en": "Sodium-potassium pump",
+   "synonyms": [
+    "Na+/K+-ATPase"
+   ]
+  },
+  {
+   "id": "lipid_signals",
+   "name": "Lipidbotenstoffe",
+   "parent": "bc_lipids",
+   "etymology": "Griechisch lipos 'Fett'",
+   "function": "Signale mit kurzer Reichweite, die aus Membranlipiden entstehen.",
+   "images": [],
+   "en": "Lipid messengers"
+  },
+  {
+   "id": "eicosanoid",
+   "name": "Eicosanoide",
+   "parent": "lipid_signals",
+   "etymology": "Griechisch eikosi 'zwanzig'",
+   "function": "Gewebshormone aus Säuren mit 20 Kohlenstoffatomen, die Entzündung, Schmerz, Fieber und Gerinnung steuern.",
+   "images": [],
+   "en": "Eicosanoids"
+  },
+  {
+   "id": "prostaglandin",
+   "name": "Prostaglandine",
+   "parent": "lipid_signals",
+   "etymology": "Griechisch prostates 'Vorsteher'",
+   "function": "Verursachen Schmerz, Fieber und Gefäßerweiterung und schützen die Magenschleimhaut.",
+   "images": [],
+   "en": "Prostaglandins"
+  },
+  {
+   "id": "thromboxane",
+   "name": "Thromboxan",
+   "parent": "lipid_signals",
+   "etymology": "Griechisch thrombos 'Gerinnsel'",
+   "function": "Von Blutplättchen gebildet; lässt sie verklumpen und verengt Gefäße.",
+   "images": [],
+   "en": "Thromboxane"
+  },
+  {
+   "id": "leukotriene",
+   "name": "Leukotriene",
+   "parent": "lipid_signals",
+   "etymology": "Griechisch leukos 'weiß' + tri 'drei'",
+   "function": "Verengen die Bronchien und locken bei Asthma und Allergie weiße Blutzellen an.",
+   "images": [],
+   "en": "Leukotrienes"
+  },
+  {
+   "id": "cyclooxygenase",
+   "name": "Cyclooxygenase",
+   "parent": "lipid_signals",
+   "etymology": "Griechisch kyklos 'Kreis' + oxys 'scharf'",
+   "function": "Macht aus Arachidonsäure Vorstufen der Prostaglandine und Thromboxane; wird von Acetylsalicylsäure gehemmt.",
+   "images": [],
+   "en": "Cyclooxygenase",
+   "synonyms": [
+    "COX"
+   ]
+  },
+  {
+   "id": "bc_vitamins",
+   "name": "Vitamine und Spurenelemente",
+   "parent": "biochemistry",
+   "etymology": "Lateinisch vita 'Leben'",
+   "function": "Stoffe, die in kleinen Mengen nötig sind, meist als Teile von Coenzymen.",
+   "images": [],
+   "en": "Vitamins and trace elements"
+  },
+  {
+   "id": "water_soluble_vitamins",
+   "name": "Wasserlösliche Vitamine",
+   "parent": "bc_vitamins",
+   "etymology": "Lateinisch solvere 'lösen'",
+   "function": "B-Vitamine und Vitamin C, die kaum gespeichert werden und mit dem Harn ausgeschieden werden.",
+   "images": [],
+   "en": "Water-soluble vitamins"
+  },
+  {
+   "id": "thiamine",
+   "name": "Vitamin B1",
+   "parent": "water_soluble_vitamins",
+   "etymology": "Griechisch theion 'Schwefel'",
+   "function": "Wird zu Thiaminpyrophosphat, das die Pyruvatdehydrogenase braucht; Mangel führt zu Beriberi.",
+   "images": [],
+   "en": "Vitamin B1",
+   "synonyms": [
+    "Thiamin"
+   ]
+  },
+  {
+   "id": "riboflavin",
+   "name": "Vitamin B2",
+   "parent": "water_soluble_vitamins",
+   "etymology": "Lateinisch flavus 'gelb'",
+   "function": "Ausgangsstoff der Elektronenüberträger FAD und FMN.",
+   "images": [],
+   "en": "Vitamin B2",
+   "synonyms": [
+    "Riboflavin"
+   ]
+  },
+  {
+   "id": "niacin",
+   "name": "Vitamin B3",
+   "parent": "water_soluble_vitamins",
+   "etymology": "Gekürzt aus englisch nicotinic acid vitamin, Nikotinsäure-Vitamin",
+   "function": "Ausgangsstoff von NAD und NADP; schwerer Mangel führt zu Pellagra.",
+   "images": [],
+   "en": "Vitamin B3",
+   "synonyms": [
+    "Niacin"
+   ]
+  },
+  {
+   "id": "pantothenic_acid",
+   "name": "Vitamin B5",
+   "parent": "water_soluble_vitamins",
+   "etymology": "Griechisch pantothen 'von allen Seiten'",
+   "function": "Baustein von Coenzym A und der Fettsäuresynthase.",
+   "images": [],
+   "en": "Vitamin B5",
+   "synonyms": [
+    "Pantothensäure"
+   ]
+  },
+  {
+   "id": "pyridoxine",
+   "name": "Vitamin B6",
+   "parent": "water_soluble_vitamins",
+   "etymology": "Griechisch pyr 'Feuer' + oxys 'scharf'",
+   "function": "Wird zu Pyridoxalphosphat, dem Coenzym der Transaminierung und vieler Aminosäurereaktionen.",
+   "images": [],
+   "en": "Vitamin B6",
+   "synonyms": [
+    "Pyridoxin"
+   ]
+  },
+  {
+   "id": "biotin",
+   "name": "Biotin",
+   "parent": "water_soluble_vitamins",
+   "etymology": "Griechisch bios 'Leben'",
+   "function": "Überträgt Kohlendioxid bei Carboxylierungen wie der Pyruvatcarboxylase.",
+   "images": [],
+   "en": "Biotin",
+   "synonyms": [
+    "Vitamin B7"
+   ]
+  },
+  {
+   "id": "folate",
+   "name": "Folsäure",
+   "parent": "water_soluble_vitamins",
+   "etymology": "Lateinisch folium 'Blatt'",
+   "function": "Überträgt einzelne Kohlenstoffeinheiten für die DNA-Bildung; vor der Schwangerschaft wichtig für das Neuralrohr.",
+   "images": [],
+   "en": "Folate",
+   "synonyms": [
+    "Folat",
+    "Vitamin B9"
+   ]
+  },
+  {
+   "id": "vitamin_b12",
+   "name": "Vitamin B12",
+   "parent": "water_soluble_vitamins",
+   "etymology": "Lateinisch vita 'Leben'",
+   "function": "Kobalthaltiges Vitamin für DNA-Bildung und Nervenscheiden; wird mit dem Intrinsic Factor aufgenommen.",
+   "images": [],
+   "en": "Vitamin B12",
+   "synonyms": [
+    "Cobalamin"
+   ]
+  },
+  {
+   "id": "vitamin_c",
+   "name": "Vitamin C",
+   "parent": "water_soluble_vitamins",
+   "etymology": "Lateinisch vita 'Leben'",
+   "function": "Antioxidans, nötig zur Hydroxylierung von Kollagen; Mangel führt zu Skorbut.",
+   "images": [],
+   "en": "Vitamin C",
+   "synonyms": [
+    "Ascorbinsäure"
+   ]
+  },
+  {
+   "id": "fat_soluble_vitamins",
+   "name": "Fettlösliche Vitamine",
+   "parent": "bc_vitamins",
+   "etymology": "Lateinisch solvere 'lösen'",
+   "function": "Vitamine A, D, E und K, mit Fett aufgenommen, gespeichert und deshalb überdosierbar.",
+   "images": [],
+   "en": "Fat-soluble vitamins"
+  },
+  {
+   "id": "vitamin_a",
+   "name": "Vitamin A",
+   "parent": "fat_soluble_vitamins",
+   "etymology": "Lateinisch vita 'Leben'",
+   "function": "Liefert Retinal für das Sehen und steuert Wachstum und Reifung der Epithelien.",
+   "images": [],
+   "en": "Vitamin A",
+   "synonyms": [
+    "Retinol"
+   ]
+  },
+  {
+   "id": "vitamin_d",
+   "name": "Vitamin D",
+   "parent": "fat_soluble_vitamins",
+   "etymology": "Lateinisch vita 'Leben'",
+   "function": "Entsteht durch Sonnenlicht in der Haut, wird in Leber und Niere aktiviert; steigert die Kalziumaufnahme.",
+   "images": [],
+   "en": "Vitamin D",
+   "synonyms": [
+    "Cholecalciferol"
+   ]
+  },
+  {
+   "id": "vitamin_e",
+   "name": "Vitamin E",
+   "parent": "fat_soluble_vitamins",
+   "etymology": "Lateinisch vita 'Leben'",
+   "function": "Antioxidans, das die ungesättigten Fettsäuren der Membranen schützt.",
+   "images": [],
+   "en": "Vitamin E",
+   "synonyms": [
+    "Tocopherol"
+   ]
+  },
+  {
+   "id": "vitamin_k",
+   "name": "Vitamin K",
+   "parent": "fat_soluble_vitamins",
+   "etymology": "Deutsch Koagulation",
+   "function": "Nötig, damit die Leber wirksame Gerinnungsfaktoren II, VII, IX und X bildet.",
+   "images": [],
+   "en": "Vitamin K",
+   "synonyms": [
+    "Phyllochinon"
+   ]
+  },
+  {
+   "id": "coenzymes_carriers",
+   "name": "Wichtige Coenzyme",
+   "parent": "bc_vitamins",
+   "etymology": "Lateinisch co- 'zusammen'",
+   "function": "Überträger von Energie, Elektronen und Gruppen, die immer wieder verwendet werden.",
+   "images": [],
+   "en": "Important coenzymes"
+  },
+  {
+   "id": "atp",
+   "name": "Adenosintriphosphat",
+   "parent": "coenzymes_carriers",
+   "etymology": "Griechisch tri 'drei' + phosphoros 'Lichtträger'",
+   "function": "Allgemeine Energiewährung; die Abspaltung von Phosphat treibt Arbeit und Aufbau an.",
+   "images": [],
+   "en": "Adenosine triphosphate",
+   "synonyms": [
+    "ATP"
+   ]
+  },
+  {
+   "id": "adp",
+   "name": "Adenosindiphosphat",
+   "parent": "coenzymes_carriers",
+   "etymology": "Griechisch di 'zwei'",
+   "function": "Bleibt, wenn ATP ein Phosphat abgegeben hat; sein Anstieg beschleunigt die Atmungskette.",
+   "images": [],
+   "en": "Adenosine diphosphate",
+   "synonyms": [
+    "ADP"
+   ]
+  },
+  {
+   "id": "amp",
+   "name": "Adenosinmonophosphat",
+   "parent": "coenzymes_carriers",
+   "etymology": "Griechisch monos 'einzeln'",
+   "function": "Signal für Energiemangel, das energieliefernde Wege anschaltet.",
+   "images": [],
+   "en": "Adenosine monophosphate",
+   "synonyms": [
+    "AMP"
+   ]
+  },
+  {
+   "id": "gtp",
+   "name": "Guanosintriphosphat",
+   "parent": "coenzymes_carriers",
+   "etymology": "After guanine von guano",
+   "function": "Energiequelle der Proteinbildung und Schalter der G-Proteine.",
+   "images": [],
+   "en": "Guanosine triphosphate",
+   "synonyms": [
+    "GTP"
+   ]
+  },
+  {
+   "id": "creatine_phosphate",
+   "name": "Kreatinphosphat",
+   "parent": "coenzymes_carriers",
+   "etymology": "Griechisch kreas 'Fleisch'",
+   "function": "Schnelle Reserve des Muskels, die in den ersten Sekunden einer Belastung ATP nachbildet.",
+   "images": [],
+   "en": "Creatine phosphate",
+   "synonyms": [
+    "Phosphokreatin"
+   ]
+  },
+  {
+   "id": "nad",
+   "name": "NAD+",
+   "parent": "coenzymes_carriers",
+   "etymology": "Englisch nicotinamide Adenin dinucleotide",
+   "function": "Nimmt in Abbauwegen Elektronen auf und wird zu NADH.",
+   "images": [],
+   "en": "NAD+",
+   "synonyms": [
+    "Nicotinamidadenindinukleotid"
+   ]
+  },
+  {
+   "id": "nadh",
+   "name": "NADH",
+   "parent": "coenzymes_carriers",
+   "etymology": "Reduzierte Form des NAD",
+   "function": "Liefert Elektronen an Komplex I der Atmungskette.",
+   "images": [],
+   "en": "NADH"
+  },
+  {
+   "id": "nadph",
+   "name": "NADPH",
+   "parent": "coenzymes_carriers",
+   "etymology": "Reduzierte Form des NADP",
+   "function": "Elektronenspender für die Fettsynthese und den Schutz vor oxidativem Stress.",
+   "images": [],
+   "en": "NADPH"
+  },
+  {
+   "id": "fad",
+   "name": "FAD",
+   "parent": "coenzymes_carriers",
+   "etymology": "Englisch flavin Adenin dinucleotide",
+   "function": "Flavin-Coenzym, das zu FADH2 wird und Elektronen an Komplex II weitergibt.",
+   "images": [],
+   "en": "FAD",
+   "synonyms": [
+    "Flavinadenindinukleotid"
+   ]
+  },
+  {
+   "id": "coenzyme_a",
+   "name": "Coenzym A",
+   "parent": "coenzymes_carriers",
+   "etymology": "Coenzym der Acetylierung (daher das A)",
+   "function": "Trägt an seinem Thiolende Acylreste, vor allem Acetyl.",
+   "images": [],
+   "en": "Coenzyme A",
+   "synonyms": [
+    "CoA"
+   ]
+  },
+  {
+   "id": "glutathione",
+   "name": "Glutathion",
+   "parent": "coenzymes_carriers",
+   "etymology": "Lateinisch gluten 'Leim' + griechisch theion 'Schwefel'",
+   "function": "Tripeptid, das Peroxide unschädlich macht und in der Leber Gifte bindet.",
+   "images": [],
+   "en": "Glutathione",
+   "synonyms": [
+    "GSH"
+   ]
+  },
+  {
+   "id": "sam",
+   "name": "S-Adenosylmethionin",
+   "parent": "coenzymes_carriers",
+   "etymology": "Nach Methionin und Adenosin",
+   "function": "Wichtigster Spender von Methylgruppen bei Aufbaureaktionen.",
+   "images": [],
+   "en": "S-adenosylmethionine",
+   "synonyms": [
+    "SAM"
+   ]
+  },
+  {
+   "id": "trace_elements",
+   "name": "Mineralstoffe und Spurenelemente",
+   "parent": "bc_vitamins",
+   "etymology": "Lateinisch minera 'Erz'",
+   "function": "Anorganische Ionen, die als Kofaktoren oder Baustoff dienen.",
+   "images": [],
+   "en": "Minerals and trace elements"
+  },
+  {
+   "id": "iron",
+   "name": "Eisen",
+   "parent": "trace_elements",
+   "etymology": "Altenglisch iren 'Eisen'",
+   "function": "Bindet Sauerstoff im Häm und überträgt Elektronen; Mangel ist die häufigste Ursache der Blutarmut.",
+   "images": [],
+   "en": "Iron"
+  },
+  {
+   "id": "calcium",
+   "name": "Kalzium",
+   "parent": "trace_elements",
+   "etymology": "Lateinisch calx 'Kalk'",
+   "function": "Mineral des Knochens und Signal für Muskelkontraktion, Sekretion und Gerinnung.",
+   "images": [],
+   "en": "Calcium"
+  },
+  {
+   "id": "magnesium",
+   "name": "Magnesium",
+   "parent": "trace_elements",
+   "etymology": "Nach der griechischen Landschaft Magnesia",
+   "function": "Ion, das ATP bindet und deshalb von allen Kinasen gebraucht wird.",
+   "images": [],
+   "en": "Magnesium"
+  },
+  {
+   "id": "zinc",
+   "name": "Zink",
+   "parent": "trace_elements",
+   "etymology": "Deutsch Zinke 'Zacke'",
+   "function": "Kofaktor vieler Enzyme und DNA-bindender Proteine.",
+   "images": [],
+   "en": "Zinc"
+  },
+  {
+   "id": "copper",
+   "name": "Kupfer",
+   "parent": "trace_elements",
+   "etymology": "Lateinisch cuprum 'Metall aus Zypern'",
+   "function": "Nötig für Komplex IV und zur Quervernetzung des Kollagens.",
+   "images": [],
+   "en": "Copper"
+  },
+  {
+   "id": "iodine",
+   "name": "Jod",
+   "parent": "trace_elements",
+   "etymology": "Griechisch iodes 'Veilchen'",
+   "function": "Spurenelement, das ein Baustein der Schilddrüsenhormone ist.",
+   "images": [],
+   "en": "Iodine"
+  },
+  {
+   "id": "selenium",
+   "name": "Selen",
+   "parent": "trace_elements",
+   "etymology": "Griechisch selene 'Mond'",
+   "function": "Eingebaut in die Glutathionperoxidase und in Enzyme, die Schilddrüsenhormon aktivieren.",
+   "images": [],
+   "en": "Selenium"
+  },
+  {
+   "id": "bc_nucleic",
+   "name": "Nukleinsäuren und Erbinformation",
+   "parent": "biochemistry",
+   "etymology": "Lateinisch nucleus 'Kern' + acidus 'sauer'",
+   "function": "Wie DNA und RNA gebaut, kopiert, abgelesen und in Protein übersetzt werden.",
+   "images": [],
+   "en": "Nucleic acids and genetic information"
+  },
+  {
+   "id": "nucleotides",
+   "name": "Nukleotide und Basen",
+   "parent": "bc_nucleic",
+   "etymology": "Lateinisch nucleus 'Kern'",
+   "function": "Die Bausteine der Nukleinsäuren DNA und RNA.",
+   "images": [],
+   "en": "Nucleotides and bases"
+  },
+  {
+   "id": "nucleotide",
+   "name": "Nukleotid",
+   "parent": "nucleotides",
+   "etymology": "Lateinisch nucleus 'Kern'",
+   "function": "Baueinheit aus einer Base, einem Zucker und mindestens einem Phosphat.",
+   "images": [],
+   "en": "Nucleotide"
+  },
+  {
+   "id": "nucleoside",
+   "name": "Nukleosid",
+   "parent": "nucleotides",
+   "etymology": "Lateinisch nucleus 'Kern'",
+   "function": "An einen Zucker gebundene Base ohne Phosphat.",
+   "images": [],
+   "en": "Nucleoside"
+  },
+  {
+   "id": "purine",
+   "name": "Purinbasen",
+   "parent": "nucleotides",
+   "etymology": "Lateinisch purum 'rein' + uricum 'harnsauer'",
+   "function": "Adenin und Guanin, aus zwei Ringen gebaut und zu Harnsäure abgebaut.",
+   "images": [],
+   "en": "Purine bases"
+  },
+  {
+   "id": "pyrimidine",
+   "name": "Pyrimidinbasen",
+   "parent": "nucleotides",
+   "etymology": "Deutsch Pyridin und Amidin",
+   "function": "Cytosin, Thymin und Uracil, aus einem Ring gebaut.",
+   "images": [],
+   "en": "Pyrimidine bases"
+  },
+  {
+   "id": "adenine",
+   "name": "Adenin",
+   "parent": "nucleotides",
+   "etymology": "Griechisch aden 'Drüse'",
+   "function": "Purinbase, die mit Thymin oder Uracil paart.",
+   "images": [],
+   "en": "Adenine"
+  },
+  {
+   "id": "guanine",
+   "name": "Guanin",
+   "parent": "nucleotides",
+   "etymology": "Spanisch guano 'Vogelkot'",
+   "function": "Purinbase, die mit Cytosin über drei Wasserstoffbrücken paart.",
+   "images": [],
+   "en": "Guanine"
+  },
+  {
+   "id": "cytosine",
+   "name": "Cytosin",
+   "parent": "nucleotides",
+   "etymology": "Griechisch kytos 'Zelle'",
+   "function": "Pyrimidinbase, die mit Guanin paart und methyliert werden kann.",
+   "images": [],
+   "en": "Cytosine"
+  },
+  {
+   "id": "thymine",
+   "name": "Thymin",
+   "parent": "nucleotides",
+   "etymology": "Nach der Thymusdrüse",
+   "function": "Pyrimidinbase, die in der DNA, aber nicht in der RNA vorkommt.",
+   "images": [],
+   "en": "Thymine"
+  },
+  {
+   "id": "uracil",
+   "name": "Uracil",
+   "parent": "nucleotides",
+   "etymology": "Nach Harnstoff (Urea) und Essigsäure (Acetum)",
+   "function": "Pyrimidinbase, die in der RNA das Thymin ersetzt.",
+   "images": [],
+   "en": "Uracil"
+  },
+  {
+   "id": "camp",
+   "name": "Zyklisches AMP",
+   "parent": "nucleotides",
+   "etymology": "Griechisch kyklos 'Kreis'",
+   "function": "Aus ATP gebildeter zweiter Botenstoff, der die Proteinkinase A aktiviert.",
+   "images": [],
+   "en": "Cyclic AMP",
+   "synonyms": [
+    "cAMP"
+   ]
+  },
+  {
+   "id": "dna",
+   "name": "DNA",
+   "parent": "bc_nucleic",
+   "etymology": "Englisch deoxyribonucleic acid, Desoxyribonukleinsäure",
+   "function": "Doppelstrang, der die Erbinformation in der Reihenfolge seiner Basen speichert.",
+   "images": [],
+   "en": "DNA",
+   "synonyms": [
+    "DNS",
+    "Desoxyribonukleinsäure"
+   ]
+  },
+  {
+   "id": "double_helix",
+   "name": "Doppelhelix",
+   "parent": "dna",
+   "etymology": "Griechisch helix 'Spirale'",
+   "function": "Zwei gegenläufige, umeinander gewundene Stränge, 1953 von Watson und Crick beschrieben.",
+   "images": [],
+   "en": "Double helix"
+  },
+  {
+   "id": "base_pairing",
+   "name": "Basenpaarung",
+   "parent": "dna",
+   "etymology": "Griechisch basis 'Fundament'",
+   "function": "Adenin paart mit Thymin über 2 und Guanin mit Cytosin über 3 Wasserstoffbrücken.",
+   "images": [],
+   "en": "Base pairing"
+  },
+  {
+   "id": "histone",
+   "name": "Histon",
+   "parent": "dna",
+   "etymology": "Griechisch histos 'Gewebe'",
+   "function": "Basisches Protein, um das DNA gewickelt ist; seine Veränderung regelt den Zugang zu Genen.",
+   "images": [],
+   "en": "Histone"
+  },
+  {
+   "id": "gene",
+   "name": "Gen",
+   "parent": "dna",
+   "etymology": "Griechisch genos 'Geburt'",
+   "function": "DNA-Abschnitt mit dem Bauplan für eine RNA oder ein Protein.",
+   "images": [],
+   "en": "Gene"
+  },
+  {
+   "id": "replication",
+   "name": "Replikation",
+   "parent": "bc_nucleic",
+   "etymology": "Lateinisch replicare 'zurückfalten'",
+   "function": "Verdopplung der gesamten DNA vor der Zellteilung; jede neue Doppelhelix behält einen alten Strang.",
+   "images": [],
+   "en": "Replication",
+   "synonyms": [
+    "DNA-Replikation"
+   ]
+  },
+  {
+   "id": "helicase",
+   "name": "Helikase",
+   "parent": "replication",
+   "etymology": "Griechisch helix 'Spirale'",
+   "function": "Entwindet die Doppelhelix, indem sie die Wasserstoffbrücken löst.",
+   "images": [],
+   "en": "Helicase"
+  },
+  {
+   "id": "topoisomerase",
+   "name": "Topoisomerase",
+   "parent": "replication",
+   "etymology": "Griechisch topos 'Ort' + isos 'gleich'",
+   "function": "Schneidet und verknüpft DNA, um Verdrillungsspannung abzubauen; Ziel mancher Antibiotika.",
+   "images": [],
+   "en": "Topoisomerase"
+  },
+  {
+   "id": "primase",
+   "name": "Primase",
+   "parent": "replication",
+   "etymology": "Lateinisch primus 'erster'",
+   "function": "Bildet den kurzen RNA-Primer, an dem die DNA-Synthese beginnen kann.",
+   "images": [],
+   "en": "Primase"
+  },
+  {
+   "id": "dna_polymerase",
+   "name": "DNA-Polymerase",
+   "parent": "replication",
+   "etymology": "Griechisch polys 'viele' + meros 'Teil'",
+   "function": "Baut den neuen Strang in Richtung 5 nach 3 und liest dabei Korrektur.",
+   "images": [],
+   "en": "DNA polymerase"
+  },
+  {
+   "id": "okazaki_fragments",
+   "name": "Okazaki-Fragmente",
+   "parent": "replication",
+   "etymology": "Nach den japanischen Biologen Reiji und Tsuneko Okazaki",
+   "function": "Kurze Stücke, in denen der Folgestrang entsteht.",
+   "images": [],
+   "en": "Okazaki fragments",
+   "synonyms": [
+    "Okazaki-Fragment"
+   ]
+  },
+  {
+   "id": "dna_ligase",
+   "name": "DNA-Ligase",
+   "parent": "replication",
+   "etymology": "Lateinisch ligare 'binden'",
+   "function": "Verschließt die Lücken zwischen benachbarten DNA-Stücken eines Strangs.",
+   "images": [],
+   "en": "DNA ligase"
+  },
+  {
+   "id": "telomerase",
+   "name": "Telomerase",
+   "parent": "replication",
+   "etymology": "Griechisch telos 'Ende' + meros 'Teil'",
+   "function": "Verlängert die Chromosomenenden in Keim-, Stamm- und vielen Krebszellen.",
+   "images": [],
+   "en": "Telomerase"
+  },
+  {
+   "id": "pcr",
+   "name": "Polymerase-Kettenreaktion",
+   "parent": "replication",
+   "etymology": "Griechisch polys 'viele' + meros 'Teil'",
+   "function": "Laborverfahren, das einen ausgewählten DNA-Abschnitt millionenfach vervielfältigt.",
+   "images": [],
+   "en": "Polymerase chain reaction",
+   "synonyms": [
+    "PCR"
+   ]
+  },
+  {
+   "id": "dna_repair",
+   "name": "DNA-Reparatur und Mutation",
+   "parent": "bc_nucleic",
+   "etymology": "Lateinisch reparare 'wiederherstellen'",
+   "function": "Veränderungen der DNA und die Systeme, die sie beheben.",
+   "images": [],
+   "en": "DNA repair and mutation"
+  },
+  {
+   "id": "mutation",
+   "name": "Mutation",
+   "parent": "dna_repair",
+   "etymology": "Lateinisch mutare 'ändern'",
+   "function": "Bleibende Änderung der Basenfolge, stumm, schädlich oder selten nützlich.",
+   "images": [],
+   "en": "Mutation"
+  },
+  {
+   "id": "excision_repair",
+   "name": "Exzisionsreparatur",
+   "parent": "dna_repair",
+   "etymology": "Lateinisch excidere 'herausschneiden'",
+   "function": "Schneidet geschädigte Basen oder Abschnitte heraus und füllt sie nach dem Gegenstrang auf.",
+   "images": [],
+   "en": "Excision repair"
+  },
+  {
+   "id": "mismatch_repair",
+   "name": "Mismatch-Reparatur",
+   "parent": "dna_repair",
+   "etymology": "Altenglisch mis 'falsch'",
+   "function": "Berichtigt falsch gepaarte Basen nach der Replikation; ihr Ausfall erhöht das Darmkrebsrisiko.",
+   "images": [],
+   "en": "Mismatch repair"
+  },
+  {
+   "id": "double_strand_repair",
+   "name": "Doppelstrangbruch-Reparatur",
+   "parent": "dna_repair",
+   "etymology": "Lateinisch duplus 'doppelt'",
+   "function": "Fügt gebrochene Chromosomen zusammen, genau über die Schwesterkopie oder grob durch Verkleben der Enden.",
+   "images": [],
+   "en": "Double-strand break repair"
+  },
+  {
+   "id": "transcription",
+   "name": "Transkription",
+   "parent": "bc_nucleic",
+   "etymology": "Lateinisch transcribere 'überschreiben'",
+   "function": "Umschreiben eines Gens in RNA im Zellkern.",
+   "images": [],
+   "en": "Transcription"
+  },
+  {
+   "id": "rna",
+   "name": "RNA",
+   "parent": "transcription",
+   "etymology": "Englisch Ribonukleinsäure",
+   "function": "Meist einzelsträngig mit Ribose und Uracil; liest die Erbinformation ab und nutzt sie.",
+   "images": [],
+   "en": "RNA",
+   "synonyms": [
+    "RNS",
+    "Ribonukleinsäure"
+   ]
+  },
+  {
+   "id": "mrna",
+   "name": "Boten-RNA",
+   "parent": "transcription",
+   "etymology": "Altfranzösisch messagier 'Bote'",
+   "function": "Bringt den Bauplan eines Proteins vom Zellkern zum Ribosom.",
+   "images": [],
+   "en": "Messenger RNA",
+   "synonyms": [
+    "mRNA"
+   ]
+  },
+  {
+   "id": "trna",
+   "name": "Transfer-RNA",
+   "parent": "transcription",
+   "etymology": "Lateinisch transferre 'hinübertragen'",
+   "function": "Bringt die passende Aminosäure und erkennt das Codon mit seinem Anticodon.",
+   "images": [],
+   "en": "Transfer RNA",
+   "synonyms": [
+    "tRNA"
+   ]
+  },
+  {
+   "id": "rrna",
+   "name": "Ribosomale RNA",
+   "parent": "transcription",
+   "etymology": "Nach Ribose und griechisch soma 'Körper'",
+   "function": "Bildet den Kern des Ribosoms und verknüpft die Aminosäuren.",
+   "images": [],
+   "en": "Ribosomal RNA",
+   "synonyms": [
+    "rRNA"
+   ]
+  },
+  {
+   "id": "mirna",
+   "name": "MikroRNA",
+   "parent": "transcription",
+   "etymology": "Griechisch mikros 'klein'",
+   "function": "Kurze RNA, die bestimmte Boten-RNAs stilllegt.",
+   "images": [],
+   "en": "MicroRNA",
+   "synonyms": [
+    "miRNA"
+   ]
+  },
+  {
+   "id": "rna_polymerase",
+   "name": "RNA-Polymerase",
+   "parent": "transcription",
+   "etymology": "Griechisch polys 'viele' + meros 'Teil'",
+   "function": "Liest den Matrizenstrang und baut RNA ohne Primer auf.",
+   "images": [],
+   "en": "RNA polymerase"
+  },
+  {
+   "id": "promoter",
+   "name": "Promotor",
+   "parent": "transcription",
+   "etymology": "Lateinisch promovere 'vorwärtsbewegen'",
+   "function": "DNA-Abschnitt vor einem Gen, an dem die Transkription beginnt.",
+   "images": [],
+   "en": "Promoter"
+  },
+  {
+   "id": "transcription_factor",
+   "name": "Transkriptionsfaktor",
+   "parent": "transcription",
+   "etymology": "Lateinisch transcribere 'überschreiben'",
+   "function": "Protein, das an DNA bindet und Gene an- oder abschaltet.",
+   "images": [],
+   "en": "Transcription factor"
+  },
+  {
+   "id": "splicing",
+   "name": "Spleißen",
+   "parent": "transcription",
+   "etymology": "Niederländisch splitsen 'spalten'",
+   "function": "Entfernt Introns und verbindet Exons; Varianten liefern mehrere Proteine aus einem Gen.",
+   "images": [],
+   "en": "Splicing"
+  },
+  {
+   "id": "rna_processing",
+   "name": "5'-Kappe und Poly-A-Schwanz",
+   "parent": "transcription",
+   "etymology": "Altenglisch caeppe 'Haube'",
+   "function": "Anhänge an beiden Enden, die Boten-RNA schützen und ihr Ablesen erleichtern.",
+   "images": [],
+   "en": "5' cap and poly-A tail"
+  },
+  {
+   "id": "translation",
+   "name": "Translation",
+   "parent": "bc_nucleic",
+   "etymology": "Lateinisch translatio 'Hinübertragen'",
+   "function": "Aufbau eines Proteins am Ribosom nach der Reihenfolge der Codons.",
+   "images": [],
+   "en": "Translation",
+   "synonyms": [
+    "Proteinbiosynthese"
+   ]
+  },
+  {
+   "id": "genetic_code",
+   "name": "Genetischer Code",
+   "parent": "translation",
+   "etymology": "Lateinisch codex 'Buch'",
+   "function": "Zuordnung von Basentripletts zu Aminosäuren, in fast allen Lebewesen gleich.",
+   "images": [],
+   "en": "Genetic code"
+  },
+  {
+   "id": "codon",
+   "name": "Codon",
+   "parent": "translation",
+   "etymology": "Lateinisch codex 'Buch'",
+   "function": "Drei Basen der Boten-RNA, die für eine Aminosäure oder einen Stopp stehen.",
+   "images": [],
+   "en": "Codon"
+  },
+  {
+   "id": "anticodon",
+   "name": "Anticodon",
+   "parent": "translation",
+   "etymology": "Griechisch anti 'gegen'",
+   "function": "Drei Basen der Transfer-RNA, die mit dem Codon paaren.",
+   "images": [],
+   "en": "Anticodon"
+  },
+  {
+   "id": "ribosome",
+   "name": "Ribosom",
+   "parent": "translation",
+   "etymology": "After Ribose + griechisch soma 'Körper'",
+   "function": "Maschine aus RNA und Protein, die Aminosäuren zu Ketten verknüpft.",
+   "images": [],
+   "en": "Ribosome"
+  },
+  {
+   "id": "trna_synthetase",
+   "name": "Aminoacyl-tRNA-Synthetase",
+   "parent": "translation",
+   "etymology": "Griechisch synthesis 'Zusammensetzen'",
+   "function": "Belädt jede Transfer-RNA unter ATP-Verbrauch mit der richtigen Aminosäure.",
+   "images": [],
+   "en": "Aminoacyl-tRNA synthetase"
+  },
+  {
+   "id": "antibiotic_translation",
+   "name": "Antibiotika gegen die Proteinbildung",
+   "parent": "translation",
+   "etymology": "Griechisch anti 'gegen' + bios 'Leben'",
+   "function": "Wirkstoffe wie Tetrazykline und Makrolide, die das andersartige Bakterienribosom blockieren.",
+   "images": [],
+   "en": "Antibiotics against protein synthesis"
+  },
+  {
+   "id": "ubiquitin_proteasome",
+   "name": "Ubiquitin-Proteasom-System",
+   "parent": "translation",
+   "etymology": "Lateinisch ubique 'überall'",
+   "function": "Markiert unerwünschte Proteine mit Ubiquitin und zerlegt sie im Proteasom.",
+   "images": [],
+   "en": "Ubiquitin-proteasome system"
+  },
+  {
+   "id": "bc_metabolism",
+   "name": "Kohlenhydrat- und Energiestoffwechsel",
+   "parent": "biochemistry",
+   "etymology": "Griechisch metabole 'Wechsel'",
+   "function": "Wege, die Zucker abbauen, aufbauen und speichern und aus Brennstoff ATP machen.",
+   "images": [],
+   "en": "Carbohydrate and energy metabolism"
+  },
+  {
+   "id": "metabolism_principles",
+   "name": "Grundlagen des Stoffwechsels",
+   "parent": "bc_metabolism",
+   "etymology": "Griechisch metabole 'Wechsel'",
+   "function": "Begriffe und Grundideen, die alle Stoffwechselwege der Zelle beschreiben.",
+   "images": [],
+   "en": "Principles of metabolism"
+  },
+  {
+   "id": "catabolism",
+   "name": "Katabolismus",
+   "parent": "metabolism_principles",
+   "etymology": "Griechisch kata 'abwärts' + ballein 'werfen'",
+   "function": "Abbau von Molekülen, der Energie und reduzierte Coenzyme liefert.",
+   "images": [],
+   "en": "Catabolism"
+  },
+  {
+   "id": "anabolism",
+   "name": "Anabolismus",
+   "parent": "metabolism_principles",
+   "etymology": "Griechisch ana 'auf' + ballein 'werfen'",
+   "function": "Aufbau größerer Moleküle unter Verbrauch von ATP und NADPH.",
+   "images": [],
+   "en": "Anabolism"
+  },
+  {
+   "id": "compartmentation",
+   "name": "Kompartimentierung",
+   "parent": "metabolism_principles",
+   "etymology": "Lateinisch compartiri 'teilen'",
+   "function": "Trennung der Wege auf Zytosol, Mitochondrien und andere Räume, damit sie getrennt steuerbar sind.",
+   "images": [],
+   "en": "Compartmentation"
+  },
+  {
+   "id": "mitochondrion",
+   "name": "Mitochondrium",
+   "parent": "metabolism_principles",
+   "etymology": "Griechisch mitos 'Faden' + chondrion 'Körnchen'",
+   "function": "Organell des Citratzyklus, des Fettsäureabbaus und der Atmungskette.",
+   "images": [],
+   "en": "Mitochondrion"
+  },
+  {
+   "id": "cytosol",
+   "name": "Zytosol",
+   "parent": "metabolism_principles",
+   "etymology": "Griechisch kytos 'Zelle' + lateinisch solutio 'Lösung'",
+   "function": "Zellflüssigkeit, in der Glykolyse und Fettsäuresynthese ablaufen.",
+   "images": [],
+   "en": "Cytosol"
+  },
+  {
+   "id": "glycolysis",
+   "name": "Glykolyse",
+   "parent": "bc_metabolism",
+   "etymology": "Griechisch glykys 'süß' + lysis 'Lösung'",
+   "function": "Spaltet im Zytosol eine Glukose in zwei Pyruvat mit einem Reingewinn von 2 ATP.",
+   "images": [],
+   "en": "Glycolysis"
+  },
+  {
+   "id": "g6p",
+   "name": "Glukose-6-phosphat",
+   "parent": "glycolysis",
+   "etymology": "Griechisch gleukos 'süßer Wein'",
+   "function": "In der Zelle gefangene Form der Glukose am Verzweigungspunkt mehrerer Wege.",
+   "images": [],
+   "en": "Glucose 6-phosphate"
+  },
+  {
+   "id": "f6p",
+   "name": "Fruktose-6-phosphat",
+   "parent": "glycolysis",
+   "etymology": "Lateinisch fructus 'Frucht'",
+   "function": "Isomer des Glukose-6-phosphats, das ein zweites Mal phosphoryliert wird.",
+   "images": [],
+   "en": "Fructose 6-phosphate"
+  },
+  {
+   "id": "f16bp",
+   "name": "Fruktose-1,6-bisphosphat",
+   "parent": "glycolysis",
+   "etymology": "Lateinisch fructus 'Frucht' + bis 'zweimal'",
+   "function": "Zucker mit zwei Phosphaten, der in zwei Stücke mit drei Kohlenstoffatomen gespalten wird.",
+   "images": [],
+   "en": "Fructose 1,6-bisphosphate"
+  },
+  {
+   "id": "dhap",
+   "name": "Dihydroxyacetonphosphat",
+   "parent": "glycolysis",
+   "etymology": "Lateinisch acetum 'Essig'",
+   "function": "Zucker mit drei Kohlenstoffatomen, der Glykolyse und Glycerinstoffwechsel verbindet.",
+   "images": [],
+   "en": "Dihydroxyacetone phosphate",
+   "synonyms": [
+    "DHAP"
+   ]
+  },
+  {
+   "id": "gap3p",
+   "name": "Glyceraldehyd-3-phosphat",
+   "parent": "glycolysis",
+   "etymology": "Griechisch glykys 'süß' + deutsch Aldehyd",
+   "function": "Zucker mit drei Kohlenstoffatomen, dessen Oxidation NADH liefert.",
+   "images": [],
+   "en": "Glyceraldehyde 3-phosphate",
+   "synonyms": [
+    "GAP"
+   ]
+  },
+  {
+   "id": "bpg13",
+   "name": "1,3-Bisphosphoglycerat",
+   "parent": "glycolysis",
+   "etymology": "Lateinisch bis 'zweimal'",
+   "function": "Energiereiches Zwischenprodukt, das ein Phosphat direkt auf ADP überträgt.",
+   "images": [],
+   "en": "1,3-Bisphosphoglycerate"
+  },
+  {
+   "id": "pg3",
+   "name": "3-Phosphoglycerat",
+   "parent": "glycolysis",
+   "etymology": "Griechisch phosphoros 'Lichtträger'",
+   "function": "Zwischenprodukt, das auch Ausgangspunkt der Serinbildung ist.",
+   "images": [],
+   "en": "3-Phosphoglycerate"
+  },
+  {
+   "id": "pep",
+   "name": "Phosphoenolpyruvat",
+   "parent": "glycolysis",
+   "etymology": "Griechisch pyr 'Feuer' + lateinisch uva 'Traube'",
+   "function": "Sehr energiereiche Verbindung, die das letzte ATP der Glykolyse liefert.",
+   "images": [],
+   "en": "Phosphoenolpyruvate",
+   "synonyms": [
+    "PEP"
+   ]
+  },
+  {
+   "id": "pyruvate",
+   "name": "Pyruvat",
+   "parent": "glycolysis",
+   "etymology": "Griechisch pyr 'Feuer' + lateinisch uva 'Traube'",
+   "function": "Endprodukt der Glykolyse, das zu Acetyl-CoA, Laktat, Alanin oder Oxalacetat werden kann.",
+   "images": [],
+   "en": "Pyruvate",
+   "synonyms": [
+    "Brenztraubensäure"
+   ]
+  },
+  {
+   "id": "lactate",
+   "name": "Laktat",
+   "parent": "glycolysis",
+   "etymology": "Lateinisch lac 'Milch'",
+   "function": "Entsteht ohne Sauerstoff zur Rückgewinnung von NAD+; die Leber macht daraus wieder Glukose.",
+   "images": [],
+   "en": "Lactate",
+   "synonyms": [
+    "Milchsäure"
+   ]
+  },
+  {
+   "id": "hexokinase",
+   "name": "Hexokinase",
+   "parent": "glycolysis",
+   "etymology": "Griechisch hex 'sechs' + kinein 'bewegen'",
+   "function": "Erster Schritt in den meisten Geweben; hohe Affinität, durch sein Produkt gehemmt.",
+   "images": [],
+   "en": "Hexokinase"
+  },
+  {
+   "id": "glucokinase",
+   "name": "Glukokinase",
+   "parent": "glycolysis",
+   "etymology": "Griechisch gleukos 'süßer Wein' + kinein 'bewegen'",
+   "function": "Form in Leber und Bauchspeicheldrüse mit niedriger Affinität, die bei hohem Blutzucker arbeitet.",
+   "images": [],
+   "en": "Glucokinase"
+  },
+  {
+   "id": "pfk1",
+   "name": "Phosphofruktokinase 1",
+   "parent": "glycolysis",
+   "etymology": "Lateinisch fructus 'Frucht' + griechisch kinein 'bewegen'",
+   "function": "Schrittmacher der Glykolyse, gebremst durch ATP und Citrat und angetrieben durch AMP.",
+   "images": [],
+   "en": "Phosphofructokinase 1",
+   "synonyms": [
+    "PFK-1"
+   ]
+  },
+  {
+   "id": "pyruvate_kinase",
+   "name": "Pyruvatkinase",
+   "parent": "glycolysis",
+   "etymology": "Griechisch pyr 'Feuer' + kinein 'bewegen'",
+   "function": "Letzter Schritt der Glykolyse; erblicher Mangel zerstört rote Blutkörperchen.",
+   "images": [],
+   "en": "Pyruvate kinase"
+  },
+  {
+   "id": "f26bp",
+   "name": "Fruktose-2,6-bisphosphat",
+   "parent": "glycolysis",
+   "etymology": "Lateinisch fructus 'Frucht' + bis 'zweimal'",
+   "function": "Signalmolekül der Leber, das nach dem Essen die Glykolyse beschleunigt.",
+   "images": [],
+   "en": "Fructose 2,6-bisphosphate"
+  },
+  {
+   "id": "gluconeogenesis",
+   "name": "Glukoneogenese",
+   "parent": "bc_metabolism",
+   "etymology": "Griechisch gleukos 'süßer Wein' + neos 'neu' + genesis 'Ursprung'",
+   "function": "Neubildung von Glukose aus Laktat, Glycerin und Aminosäuren, beim Fasten vor allem in der Leber.",
+   "images": [],
+   "en": "Gluconeogenesis"
+  },
+  {
+   "id": "pyruvate_carboxylase",
+   "name": "Pyruvatcarboxylase",
+   "parent": "gluconeogenesis",
+   "etymology": "Lateinisch carbo 'Kohle'",
+   "function": "Macht mit Biotin aus Pyruvat Oxalacetat und wird durch Acetyl-CoA aktiviert.",
+   "images": [],
+   "en": "Pyruvate carboxylase"
+  },
+  {
+   "id": "pepck",
+   "name": "PEP-Carboxykinase",
+   "parent": "gluconeogenesis",
+   "etymology": "Lateinisch carbo 'Kohle' + griechisch kinein 'bewegen'",
+   "function": "Macht unter GTP-Verbrauch aus Oxalacetat Phosphoenolpyruvat.",
+   "images": [],
+   "en": "PEP carboxykinase",
+   "synonyms": [
+    "PEPCK"
+   ]
+  },
+  {
+   "id": "fbpase",
+   "name": "Fruktose-1,6-bisphosphatase",
+   "parent": "gluconeogenesis",
+   "etymology": "Lateinisch fructus 'Frucht'",
+   "function": "Umgeht die Phosphofruktokinase und ist Schrittmacher der Glukoseneubildung.",
+   "images": [],
+   "en": "Fructose 1,6-bisphosphatase"
+  },
+  {
+   "id": "g6pase",
+   "name": "Glukose-6-phosphatase",
+   "parent": "gluconeogenesis",
+   "etymology": "Griechisch gleukos 'süßer Wein'",
+   "function": "Setzt freie Glukose ins Blut frei; in Leber und Niere vorhanden, nicht im Muskel.",
+   "images": [],
+   "en": "Glucose 6-phosphatase"
+  },
+  {
+   "id": "cori_cycle",
+   "name": "Cori-Zyklus",
+   "parent": "gluconeogenesis",
+   "etymology": "Nach den Biochemikern Carl und Gerty Cori",
+   "function": "Der Muskel schickt Laktat zur Leber und bekommt Glukose zurück.",
+   "images": [],
+   "en": "Cori cycle"
+  },
+  {
+   "id": "glycogen_metabolism",
+   "name": "Glykogenstoffwechsel",
+   "parent": "bc_metabolism",
+   "etymology": "Griechisch glykys 'süß'",
+   "function": "Auffüllen und Entleeren des Glukosespeichers.",
+   "images": [],
+   "en": "Glycogen metabolism"
+  },
+  {
+   "id": "glycogenesis",
+   "name": "Glykogensynthese",
+   "parent": "glycogen_metabolism",
+   "etymology": "Griechisch glykys 'süß' + genesis 'Ursprung'",
+   "function": "Speichern von Glukose nach dem Essen, gefördert durch Insulin.",
+   "images": [],
+   "en": "Glycogen synthesis",
+   "synonyms": [
+    "Glykogenese"
+   ]
+  },
+  {
+   "id": "glycogenolysis",
+   "name": "Glykogenabbau",
+   "parent": "glycogen_metabolism",
+   "etymology": "Griechisch glykys 'süß' + lysis 'Lösung'",
+   "function": "Freisetzen von Glukosebausteinen, gefördert durch Glukagon und Adrenalin.",
+   "images": [],
+   "en": "Glycogen breakdown",
+   "synonyms": [
+    "Glykogenolyse"
+   ]
+  },
+  {
+   "id": "g1p",
+   "name": "Glukose-1-phosphat",
+   "parent": "glycogen_metabolism",
+   "etymology": "Griechisch gleukos 'süßer Wein'",
+   "function": "Bindeglied zwischen Glykogen und Glukose-6-phosphat.",
+   "images": [],
+   "en": "Glucose 1-phosphate"
+  },
+  {
+   "id": "udp_glucose",
+   "name": "UDP-Glukose",
+   "parent": "glycogen_metabolism",
+   "etymology": "Englisch uridine diphosphate",
+   "function": "Aktivierte Glukose, die an die wachsende Glykogenkette angehängt wird.",
+   "images": [],
+   "en": "UDP-glucose"
+  },
+  {
+   "id": "glycogen_synthase",
+   "name": "Glykogensynthase",
+   "parent": "glycogen_metabolism",
+   "etymology": "Griechisch synthesis 'Zusammensetzen'",
+   "function": "Schrittmacher der Speicherung; dephosphoryliert aktiv.",
+   "images": [],
+   "en": "Glycogen synthase"
+  },
+  {
+   "id": "glycogen_phosphorylase",
+   "name": "Glykogenphosphorylase",
+   "parent": "glycogen_metabolism",
+   "etymology": "Griechisch phosphoros 'Lichtträger'",
+   "function": "Schrittmacher des Abbaus; phosphoryliert aktiv.",
+   "images": [],
+   "en": "Glycogen phosphorylase"
+  },
+  {
+   "id": "ppp",
+   "name": "Pentosephosphatweg",
+   "parent": "bc_metabolism",
+   "etymology": "Griechisch pente 'fünf'",
+   "function": "Nebenweg der Glukose, der NADPH und Ribose liefert.",
+   "images": [],
+   "en": "Pentose phosphate pathway"
+  },
+  {
+   "id": "g6pdh",
+   "name": "Glukose-6-phosphat-Dehydrogenase",
+   "parent": "ppp",
+   "etymology": "Lateinisch de 'weg' + griechisch hydor 'Wasser'",
+   "function": "Schrittmacher des Wegs; sein Mangel lässt rote Blutkörperchen bei oxidativem Stress platzen.",
+   "images": [],
+   "en": "Glucose 6-phosphate dehydrogenase",
+   "synonyms": [
+    "G6PDH"
+   ]
+  },
+  {
+   "id": "ribose5p",
+   "name": "Ribose-5-phosphat",
+   "parent": "ppp",
+   "etymology": "Griechisch phosphoros 'Lichtträger'",
+   "function": "Aktivierter Zucker, der zum Aufbau aller Nukleotide nötig ist.",
+   "images": [],
+   "en": "Ribose 5-phosphate"
+  },
+  {
+   "id": "pdh_complex",
+   "name": "Pyruvatoxidation",
+   "parent": "bc_metabolism",
+   "etymology": "Griechisch pyr 'Feuer' + oxys 'scharf'",
+   "function": "Brücke von der Glykolyse zum Citratzyklus im Mitochondrium.",
+   "images": [],
+   "en": "Pyruvate oxidation"
+  },
+  {
+   "id": "pyruvate_dehydrogenase",
+   "name": "Pyruvatdehydrogenase",
+   "parent": "pdh_complex",
+   "etymology": "Lateinisch de 'weg' + griechisch hydor 'Wasser'",
+   "function": "Komplex mit fünf Coenzymen, der Pyruvat unumkehrbar zu Acetyl-CoA macht.",
+   "images": [],
+   "en": "Pyruvate dehydrogenase",
+   "synonyms": [
+    "PDH"
+   ]
+  },
+  {
+   "id": "acetyl_coa",
+   "name": "Acetyl-CoA",
+   "parent": "pdh_complex",
+   "etymology": "Lateinisch acetum 'Essig'",
+   "function": "Sammelpunkt des Abbaus von Zucker, Fett und Protein.",
+   "images": [],
+   "en": "Acetyl-CoA",
+   "synonyms": [
+    "Acetyl-Coenzym A",
+    "aktivierte Essigsäure"
+   ]
+  },
+  {
+   "id": "tca_cycle",
+   "name": "Citratzyklus",
+   "parent": "bc_metabolism",
+   "etymology": "Lateinisch citrus 'Zitronenbaum'",
+   "function": "Oxidiert Acetylreste zu Kohlendioxid und belädt NADH und FADH2.",
+   "images": [],
+   "en": "Citric acid cycle",
+   "synonyms": [
+    "Zitronensäurezyklus",
+    "Krebszyklus"
+   ]
+  },
+  {
+   "id": "citrate",
+   "name": "Citrat",
+   "parent": "tca_cycle",
+   "etymology": "Lateinisch citrus 'Zitronenbaum'",
+   "function": "Entsteht aus Oxalacetat und Acetyl-CoA; verlässt zur Fettsynthese auch das Mitochondrium.",
+   "images": [],
+   "en": "Citrate"
+  },
+  {
+   "id": "isocitrate",
+   "name": "Isocitrat",
+   "parent": "tca_cycle",
+   "etymology": "Griechisch isos 'gleich' + lateinisch citrus 'Zitronenbaum'",
+   "function": "Isomer des Citrats, bei dessen Oxidation das erste Kohlendioxid frei wird.",
+   "images": [],
+   "en": "Isocitrate"
+  },
+  {
+   "id": "alpha_ketoglutarate",
+   "name": "Alpha-Ketoglutarat",
+   "parent": "tca_cycle",
+   "etymology": "Lateinisch gluten 'Leim'",
+   "function": "Drehscheibe zwischen Zyklus und Aminosäurestoffwechsel.",
+   "images": [],
+   "en": "Alpha-ketoglutarate",
+   "synonyms": [
+    "2-Oxoglutarat"
+   ]
+  },
+  {
+   "id": "succinyl_coa",
+   "name": "Succinyl-CoA",
+   "parent": "tca_cycle",
+   "etymology": "Lateinisch succinum 'Bernstein'",
+   "function": "Energiereiches Zwischenprodukt und Ausgangsstoff des Häms.",
+   "images": [],
+   "en": "Succinyl-CoA"
+  },
+  {
+   "id": "succinate",
+   "name": "Succinat",
+   "parent": "tca_cycle",
+   "etymology": "Lateinisch succinum 'Bernstein'",
+   "function": "Wird direkt am Komplex II der Atmungskette oxidiert.",
+   "images": [],
+   "en": "Succinate"
+  },
+  {
+   "id": "fumarate",
+   "name": "Fumarat",
+   "parent": "tca_cycle",
+   "etymology": "Nach der Pflanze Erdrauch (lateinisch Fumaria)",
+   "function": "Zwischenprodukt, das auch im Harnstoffzyklus anfällt.",
+   "images": [],
+   "en": "Fumarate"
+  },
+  {
+   "id": "malate",
+   "name": "Malat",
+   "parent": "tca_cycle",
+   "etymology": "Lateinisch malum 'Apfel'",
+   "function": "Zwischenprodukt, das die Mitochondrienmembran durchqueren und Elektronen tragen kann.",
+   "images": [],
+   "en": "Malate"
+  },
+  {
+   "id": "oxaloacetate",
+   "name": "Oxalacetat",
+   "parent": "tca_cycle",
+   "etymology": "Griechisch oxalis 'Sauerklee'",
+   "function": "Nimmt den Acetylrest auf und wird am Ende jeder Runde zurückgebildet.",
+   "images": [],
+   "en": "Oxaloacetate"
+  },
+  {
+   "id": "isocitrate_dehydrogenase",
+   "name": "Isocitratdehydrogenase",
+   "parent": "tca_cycle",
+   "etymology": "Lateinisch de 'weg' + griechisch hydor 'Wasser'",
+   "function": "Schrittmacher des Zyklus, durch ADP und Kalzium aktiviert und durch NADH gebremst.",
+   "images": [],
+   "en": "Isocitrate dehydrogenase"
+  },
+  {
+   "id": "respiratory_chain",
+   "name": "Atmungskette",
+   "parent": "bc_metabolism",
+   "etymology": "Lateinisch respirare 'atmen'",
+   "function": "Komplexe der inneren Mitochondrienmembran, die Elektronen auf Sauerstoff übertragen und Protonen pumpen.",
+   "images": [],
+   "en": "Respiratory chain",
+   "synonyms": [
+    "Elektronentransportkette"
+   ]
+  },
+  {
+   "id": "complex_1",
+   "name": "Komplex I",
+   "parent": "respiratory_chain",
+   "etymology": "Lateinisch complexus 'Umfassen'",
+   "function": "NADH-Dehydrogenase, die Elektronen von NADH annimmt und Protonen pumpt.",
+   "images": [],
+   "en": "Complex I",
+   "synonyms": [
+    "NADH-Dehydrogenase"
+   ]
+  },
+  {
+   "id": "complex_2",
+   "name": "Komplex II",
+   "parent": "respiratory_chain",
+   "etymology": "Lateinisch complexus 'Umfassen'",
+   "function": "Succinatdehydrogenase, die Elektronen einspeist, ohne Protonen zu pumpen.",
+   "images": [],
+   "en": "Complex II",
+   "synonyms": [
+    "Succinatdehydrogenase"
+   ]
+  },
+  {
+   "id": "ubiquinone",
+   "name": "Ubichinon",
+   "parent": "respiratory_chain",
+   "etymology": "Lateinisch ubique 'überall'",
+   "function": "Beweglicher Träger in der Membran, der Elektronen der Komplexe I und II einsammelt.",
+   "images": [],
+   "en": "Ubiquinone",
+   "synonyms": [
+    "Coenzym Q10"
+   ]
+  },
+  {
+   "id": "complex_3",
+   "name": "Komplex III",
+   "parent": "respiratory_chain",
+   "etymology": "Lateinisch complexus 'Umfassen'",
+   "function": "Gibt Elektronen vom Ubichinon an Cytochrom c weiter und pumpt Protonen.",
+   "images": [],
+   "en": "Complex III"
+  },
+  {
+   "id": "cytochrome_c",
+   "name": "Cytochrom c",
+   "parent": "respiratory_chain",
+   "etymology": "Griechisch kytos 'Zelle' + chroma 'Farbe'",
+   "function": "Kleines Häm-Protein; ins Zytosol freigesetzt, löst es den programmierten Zelltod aus.",
+   "images": [],
+   "en": "Cytochrome c"
+  },
+  {
+   "id": "complex_4",
+   "name": "Komplex IV",
+   "parent": "respiratory_chain",
+   "etymology": "Lateinisch complexus 'Umfassen'",
+   "function": "Reduziert Sauerstoff zu Wasser; wird durch Zyanid und Kohlenmonoxid blockiert.",
+   "images": [],
+   "en": "Complex IV",
+   "synonyms": [
+    "Cytochrom-c-Oxidase"
+   ]
+  },
+  {
+   "id": "atp_synthase",
+   "name": "ATP-Synthase",
+   "parent": "respiratory_chain",
+   "etymology": "Griechisch synthesis 'Zusammensetzen'",
+   "function": "Drehendes Enzym, das aus dem Rückstrom der Protonen ATP bildet.",
+   "images": [],
+   "en": "ATP synthase",
+   "synonyms": [
+    "Komplex V"
+   ]
+  },
+  {
+   "id": "proton_gradient",
+   "name": "Protonengradient",
+   "parent": "respiratory_chain",
+   "etymology": "Griechisch protos 'erster' + lateinisch gradus 'Stufe'",
+   "function": "Protonengefälle über die innere Membran, das die Energie der Elektronen speichert.",
+   "images": [],
+   "en": "Proton gradient"
+  },
+  {
+   "id": "uncoupling",
+   "name": "Entkopplung",
+   "parent": "respiratory_chain",
+   "etymology": "Lateinisch copula 'Band'",
+   "function": "Protonen fließen an der ATP-Synthase vorbei zurück, sodass Wärme entsteht, wie im braunen Fett.",
+   "images": [],
+   "en": "Uncoupling"
+  },
+  {
+   "id": "reactive_oxygen_species",
+   "name": "Reaktive Sauerstoffspezies",
+   "parent": "respiratory_chain",
+   "etymology": "Lateinisch reagere 'zurückwirken'",
+   "function": "Aggressive Nebenprodukte von Atmung und Abwehr, die Lipide, Proteine und DNA schädigen.",
+   "images": [],
+   "en": "Reactive oxygen species",
+   "synonyms": [
+    "ROS",
+    "Sauerstoffradikale"
+   ]
+  },
+  {
+   "id": "bc_lipid_metabolism",
+   "name": "Lipidstoffwechsel",
+   "parent": "biochemistry",
+   "etymology": "Griechisch lipos 'Fett' + metabole 'Wechsel'",
+   "function": "Abbau, Aufbau und Transport von Fetten und Cholesterin.",
+   "images": [],
+   "en": "Lipid metabolism",
+   "synonyms": [
+    "Fettstoffwechsel"
+   ]
+  },
+  {
+   "id": "fat_breakdown",
+   "name": "Fettabbau",
+   "parent": "bc_lipid_metabolism",
+   "etymology": "Griechisch lipos 'Fett' + lysis 'Lösung'",
+   "function": "Freisetzen der Fettsäuren aus dem Fettgewebe und ihre Oxidation.",
+   "images": [],
+   "en": "Fat breakdown"
+  },
+  {
+   "id": "lipolysis",
+   "name": "Lipolyse",
+   "parent": "fat_breakdown",
+   "etymology": "Griechisch lipos 'Fett' + lysis 'Lösung'",
+   "function": "Spaltung von Speicherfett in Glycerin und Fettsäuren, durch Adrenalin angetrieben und durch Insulin gehemmt.",
+   "images": [],
+   "en": "Lipolysis"
+  },
+  {
+   "id": "hormone_sensitive_lipase",
+   "name": "Hormonsensitive Lipase",
+   "parent": "fat_breakdown",
+   "etymology": "Griechisch horman 'in Bewegung setzen' + lipos 'Fett'",
+   "function": "Schlüsselenzym des Fettgewebes, das durch Phosphorylierung angeschaltet wird.",
+   "images": [],
+   "en": "Hormone-sensitive lipase"
+  },
+  {
+   "id": "acyl_coa",
+   "name": "Acyl-CoA",
+   "parent": "fat_breakdown",
+   "etymology": "Lateinisch acidus 'sauer'",
+   "function": "An Coenzym A gebundene, aktivierte Fettsäure.",
+   "images": [],
+   "en": "Acyl-CoA",
+   "synonyms": [
+    "aktivierte Fettsäure"
+   ]
+  },
+  {
+   "id": "carnitine_shuttle",
+   "name": "Carnitin-Shuttle",
+   "parent": "fat_breakdown",
+   "etymology": "Lateinisch caro 'Fleisch'",
+   "function": "Schleust lange Fettsäuren ins Mitochondrium und wird durch Malonyl-CoA gehemmt.",
+   "images": [],
+   "en": "Carnitine shuttle"
+  },
+  {
+   "id": "beta_oxidation",
+   "name": "Beta-Oxidation",
+   "parent": "fat_breakdown",
+   "etymology": "Griechisch beta 'zweiter Buchstabe' + oxys 'scharf'",
+   "function": "Zerlegt Fettsäuren in Schritten von zwei Kohlenstoffatomen zu Acetyl-CoA und liefert NADH und FADH2.",
+   "images": [],
+   "en": "Beta oxidation"
+  },
+  {
+   "id": "ketone_metabolism",
+   "name": "Ketonkörper",
+   "parent": "bc_lipid_metabolism",
+   "etymology": "Deutsch Keton von Aketon 'Aceton'",
+   "function": "Wasserlöslicher Brennstoff, den die Leber beim Fasten aus Fett bildet.",
+   "images": [],
+   "en": "Ketone bodies"
+  },
+  {
+   "id": "ketogenesis",
+   "name": "Ketogenese",
+   "parent": "ketone_metabolism",
+   "etymology": "Deutsch Keton + griechisch genesis 'Ursprung'",
+   "function": "Bildung in den Lebermitochondrien, wenn sich Acetyl-CoA staut.",
+   "images": [],
+   "en": "Ketogenesis"
+  },
+  {
+   "id": "acetoacetate",
+   "name": "Acetoacetat",
+   "parent": "ketone_metabolism",
+   "etymology": "Lateinisch acetum 'Essig'",
+   "function": "Erster Ketonkörper, genutzt von Muskel, Herz und nach Anpassung vom Gehirn.",
+   "images": [],
+   "en": "Acetoacetate"
+  },
+  {
+   "id": "beta_hydroxybutyrate",
+   "name": "Beta-Hydroxybutyrat",
+   "parent": "ketone_metabolism",
+   "etymology": "Lateinisch butyrum 'Butter'",
+   "function": "Häufigster Ketonkörper im Blut während des Fastens.",
+   "images": [],
+   "en": "Beta-hydroxybutyrate"
+  },
+  {
+   "id": "acetone",
+   "name": "Aceton",
+   "parent": "ketone_metabolism",
+   "etymology": "Lateinisch acetum 'Essig'",
+   "function": "Entsteht spontan und wird abgeatmet; verursacht den Obstgeruch bei der Ketoazidose.",
+   "images": [],
+   "en": "Acetone"
+  },
+  {
+   "id": "ketoacidosis",
+   "name": "Ketoazidose",
+   "parent": "ketone_metabolism",
+   "etymology": "Deutsch Keton + lateinisch acidus 'sauer'",
+   "function": "Gefährliche Übersäuerung durch Ketonkörper, typisch bei Insulinmangel.",
+   "images": [],
+   "en": "Ketoacidosis"
+  },
+  {
+   "id": "fat_synthesis",
+   "name": "Fettsynthese",
+   "parent": "bc_lipid_metabolism",
+   "etymology": "Griechisch synthesis 'Zusammensetzen'",
+   "function": "Bildung von Fettsäuren und Fett aus überschüssiger Energie.",
+   "images": [],
+   "en": "Fat synthesis"
+  },
+  {
+   "id": "lipogenesis",
+   "name": "Fettsäuresynthese",
+   "parent": "fat_synthesis",
+   "etymology": "Griechisch lipos 'Fett' + genesis 'Ursprung'",
+   "function": "Aufbau von Fettsäuren aus Acetyl-CoA im Zytosol mit NADPH.",
+   "images": [],
+   "en": "Fatty acid synthesis",
+   "synonyms": [
+    "Lipogenese"
+   ]
+  },
+  {
+   "id": "acetyl_coa_carboxylase",
+   "name": "Acetyl-CoA-Carboxylase",
+   "parent": "fat_synthesis",
+   "etymology": "Lateinisch acetum 'Essig' + carbo 'Kohle'",
+   "function": "Schrittmacher der Fettsynthese, durch Citrat und Insulin aktiviert.",
+   "images": [],
+   "en": "Acetyl-CoA carboxylase"
+  },
+  {
+   "id": "malonyl_coa",
+   "name": "Malonyl-CoA",
+   "parent": "fat_synthesis",
+   "etymology": "Lateinisch malum 'Apfel'",
+   "function": "Baueinheit der Synthese, die zugleich den Fettsäureabbau stoppt.",
+   "images": [],
+   "en": "Malonyl-CoA"
+  },
+  {
+   "id": "fatty_acid_synthase",
+   "name": "Fettsäuresynthase",
+   "parent": "fat_synthesis",
+   "etymology": "Griechisch synthesis 'Zusammensetzen'",
+   "function": "Multienzym, das die Kette je Runde um zwei Kohlenstoffatome bis zum Palmitat verlängert.",
+   "images": [],
+   "en": "Fatty acid synthase"
+  },
+  {
+   "id": "palmitate",
+   "name": "Palmitat",
+   "parent": "fat_synthesis",
+   "etymology": "Französisch palme 'Palme'",
+   "function": "Gesättigte Fettsäure mit 16 Kohlenstoffatomen, das Hauptprodukt der Synthese.",
+   "images": [],
+   "en": "Palmitate",
+   "synonyms": [
+    "Palmitinsäure"
+   ]
+  },
+  {
+   "id": "cholesterol_metabolism",
+   "name": "Cholesterinstoffwechsel",
+   "parent": "bc_lipid_metabolism",
+   "etymology": "Griechisch chole 'Galle' + stereos 'fest'",
+   "function": "Bildung, Nutzung, Transport und Entfernung von Cholesterin.",
+   "images": [],
+   "en": "Cholesterol metabolism"
+  },
+  {
+   "id": "hmg_coa_reductase",
+   "name": "HMG-CoA-Reduktase",
+   "parent": "cholesterol_metabolism",
+   "etymology": "Lateinisch reducere 'zurückführen'",
+   "function": "Schrittmacher der Cholesterinbildung und Angriffspunkt der Statine.",
+   "images": [],
+   "en": "HMG-CoA reductase"
+  },
+  {
+   "id": "mevalonate",
+   "name": "Mevalonat",
+   "parent": "cholesterol_metabolism",
+   "etymology": "Nach der Mevalonsäure",
+   "function": "Frühes Zwischenprodukt, aus dem Cholesterin und Ubichinon entstehen.",
+   "images": [],
+   "en": "Mevalonate"
+  },
+  {
+   "id": "statins",
+   "name": "Statine",
+   "parent": "cholesterol_metabolism",
+   "etymology": "Griechisch statos 'stehend'",
+   "function": "Medikamente, die LDL-Cholesterin senken, indem sie die Bildung in der Leber hemmen.",
+   "images": [],
+   "en": "Statins"
+  },
+  {
+   "id": "srebp",
+   "name": "SREBP",
+   "parent": "cholesterol_metabolism",
+   "etymology": "Englisch Sterol regulatory element-binding protein",
+   "function": "Transkriptionsfaktor, der Bildung und Aufnahme steigert, wenn der Zelle Cholesterin fehlt.",
+   "images": [],
+   "en": "SREBP"
+  },
+  {
+   "id": "lipoproteins",
+   "name": "Lipoproteine",
+   "parent": "bc_lipid_metabolism",
+   "etymology": "Griechisch lipos 'Fett' + proteios 'von erster Bedeutung'",
+   "function": "Teilchen aus Fett und Protein, die Fette im Blut transportieren.",
+   "images": [],
+   "en": "Lipoproteins"
+  },
+  {
+   "id": "chylomicron",
+   "name": "Chylomikron",
+   "parent": "lipoproteins",
+   "etymology": "Griechisch chylos 'Saft' + mikros 'klein'",
+   "function": "Bringt Nahrungsfett vom Darm über die Lymphe zu den Geweben.",
+   "images": [],
+   "en": "Chylomicron",
+   "synonyms": [
+    "Chylomikronen"
+   ]
+  },
+  {
+   "id": "vldl",
+   "name": "VLDL",
+   "parent": "lipoproteins",
+   "etymology": "Englisch very low density lipoprotein",
+   "function": "Exportiert das in der Leber gebildete Fett zu den Geweben.",
+   "images": [],
+   "en": "VLDL"
+  },
+  {
+   "id": "ldl",
+   "name": "LDL",
+   "parent": "lipoproteins",
+   "etymology": "Englisch low density lipoprotein",
+   "function": "Liefert Cholesterin an Zellen; hohe Spiegel fördern die Arteriosklerose.",
+   "images": [],
+   "en": "LDL"
+  },
+  {
+   "id": "hdl",
+   "name": "HDL",
+   "parent": "lipoproteins",
+   "etymology": "Englisch high density lipoprotein",
+   "function": "Sammelt überschüssiges Cholesterin und bringt es zur Leber zurück.",
+   "images": [],
+   "en": "HDL"
+  },
+  {
+   "id": "lipoprotein_lipase",
+   "name": "Lipoproteinlipase",
+   "parent": "lipoproteins",
+   "etymology": "Griechisch lipos 'Fett'",
+   "function": "Enzym an der Gefäßwand, das aus den Teilchen im Blut Fettsäuren freisetzt.",
+   "images": [],
+   "en": "Lipoprotein lipase"
+  },
+  {
+   "id": "ldl_receptor",
+   "name": "LDL-Rezeptor",
+   "parent": "lipoproteins",
+   "etymology": "Lateinisch recipere 'empfangen'",
+   "function": "Nimmt LDL in Zellen auf; sein erblicher Defekt führt zu sehr hohem Cholesterin.",
+   "images": [],
+   "en": "LDL receptor"
+  },
+  {
+   "id": "bc_nitrogen",
+   "name": "Stickstoffstoffwechsel",
+   "parent": "biochemistry",
+   "etymology": "Griechisch nitron 'Soda' + genes 'geboren'",
+   "function": "Abbau der Aminosäuren, Entsorgung des Stickstoffs und Aufbau stickstoffhaltiger Stoffe.",
+   "images": [],
+   "en": "Nitrogen metabolism"
+  },
+  {
+   "id": "aa_breakdown",
+   "name": "Aminosäureabbau",
+   "parent": "bc_nitrogen",
+   "etymology": "Lateinisch degradare 'herabsteigen'",
+   "function": "Abtrennen der Aminogruppe und Verwertung des Kohlenstoffgerüsts.",
+   "images": [],
+   "en": "Amino acid breakdown"
+  },
+  {
+   "id": "transamination",
+   "name": "Transaminierung",
+   "parent": "aa_breakdown",
+   "etymology": "Lateinisch trans 'quer über'",
+   "function": "Überträgt mit Pyridoxalphosphat eine Aminogruppe auf eine Ketosäure.",
+   "images": [],
+   "en": "Transamination"
+  },
+  {
+   "id": "alt_enzyme",
+   "name": "Alanin-Aminotransferase",
+   "parent": "aa_breakdown",
+   "etymology": "Lateinisch trans 'quer über'",
+   "function": "Leberenzym, dessen Anstieg im Blut geschädigte Leberzellen anzeigt.",
+   "images": [],
+   "en": "Alanine aminotransferase",
+   "synonyms": [
+    "ALT",
+    "GPT"
+   ]
+  },
+  {
+   "id": "ast_enzyme",
+   "name": "Aspartat-Aminotransferase",
+   "parent": "aa_breakdown",
+   "etymology": "Lateinisch trans 'quer über'",
+   "function": "Überträgt Stickstoff auf Oxalacetat; steigt bei Schäden an Leber, Herz oder Muskel.",
+   "images": [],
+   "en": "Aspartate aminotransferase",
+   "synonyms": [
+    "AST",
+    "GOT"
+   ]
+  },
+  {
+   "id": "oxidative_deamination",
+   "name": "Oxidative Desaminierung",
+   "parent": "aa_breakdown",
+   "etymology": "Lateinisch de 'weg' + griechisch oxys 'scharf'",
+   "function": "Die Glutamatdehydrogenase setzt in den Lebermitochondrien Ammoniak aus Glutamat frei.",
+   "images": [],
+   "en": "Oxidative deamination"
+  },
+  {
+   "id": "ammonia",
+   "name": "Ammoniak",
+   "parent": "aa_breakdown",
+   "etymology": "Griechisch ammoniakos 'des Gottes Ammon'",
+   "function": "Giftig für das Gehirn; die Leber wandelt es in Harnstoff um.",
+   "images": [],
+   "en": "Ammonia"
+  },
+  {
+   "id": "glucogenic_aa",
+   "name": "Glukogene und ketogene Aminosäuren",
+   "parent": "aa_breakdown",
+   "etymology": "Griechisch gleukos 'süßer Wein' + genesis 'Ursprung'",
+   "function": "Die Kohlenstoffgerüste liefern entweder Glukosevorstufen oder Ketonkörpervorstufen.",
+   "images": [],
+   "en": "Glucogenic and ketogenic amino acids"
+  },
+  {
+   "id": "urea_cycle",
+   "name": "Harnstoffzyklus",
+   "parent": "bc_nitrogen",
+   "etymology": "Griechisch ouron 'Harn'",
+   "function": "Weg in der Leber, der zwei Stickstoffatome in ungiftigen Harnstoff verpackt.",
+   "images": [],
+   "en": "Urea cycle"
+  },
+  {
+   "id": "carbamoyl_phosphate",
+   "name": "Carbamoylphosphat",
+   "parent": "urea_cycle",
+   "etymology": "Lateinisch carbo 'Kohle' + griechisch phosphoros 'Lichtträger'",
+   "function": "Erstes Produkt aus Ammoniak und Kohlendioxid im Mitochondrium.",
+   "images": [],
+   "en": "Carbamoyl phosphate"
+  },
+  {
+   "id": "cps1",
+   "name": "Carbamoylphosphat-Synthetase I",
+   "parent": "urea_cycle",
+   "etymology": "Griechisch synthesis 'Zusammensetzen'",
+   "function": "Schrittmacher des Harnstoffzyklus, der N-Acetylglutamat benötigt.",
+   "images": [],
+   "en": "Carbamoyl phosphate synthetase I"
+  },
+  {
+   "id": "ornithine",
+   "name": "Ornithin",
+   "parent": "urea_cycle",
+   "etymology": "Griechisch ornis 'Vogel'",
+   "function": "Trägermolekül des Zyklus, das Carbamoylphosphat aufnimmt.",
+   "images": [],
+   "en": "Ornithine"
+  },
+  {
+   "id": "citrulline",
+   "name": "Citrullin",
+   "parent": "urea_cycle",
+   "etymology": "Lateinisch citrullus 'Wassermelone'",
+   "function": "Verlässt das Mitochondrium und verbindet sich mit Aspartat.",
+   "images": [],
+   "en": "Citrulline"
+  },
+  {
+   "id": "argininosuccinate",
+   "name": "Argininosuccinat",
+   "parent": "urea_cycle",
+   "etymology": "Griechisch argyros 'Silber' + lateinisch succinum 'Bernstein'",
+   "function": "Zwischenprodukt, das in Arginin und Fumarat gespalten wird.",
+   "images": [],
+   "en": "Argininosuccinate"
+  },
+  {
+   "id": "urea",
+   "name": "Harnstoff",
+   "parent": "urea_cycle",
+   "etymology": "Griechisch ouron 'Harn'",
+   "function": "Wasserlösliches Endprodukt des Eiweißstoffwechsels, das die Niere ausscheidet.",
+   "images": [],
+   "en": "Urea"
+  },
+  {
+   "id": "nucleotide_metabolism",
+   "name": "Nukleotidstoffwechsel",
+   "parent": "bc_nitrogen",
+   "etymology": "Lateinisch nucleus 'Kern'",
+   "function": "Aufbau, Wiederverwertung und Abbau der Basen.",
+   "images": [],
+   "en": "Nucleotide metabolism"
+  },
+  {
+   "id": "purine_synthesis",
+   "name": "Purinsynthese",
+   "parent": "nucleotide_metabolism",
+   "etymology": "Lateinisch purum 'rein'",
+   "function": "Baut den Ring schrittweise auf Ribosephosphat auf.",
+   "images": [],
+   "en": "Purine synthesis"
+  },
+  {
+   "id": "pyrimidine_synthesis",
+   "name": "Pyrimidinsynthese",
+   "parent": "nucleotide_metabolism",
+   "etymology": "Griechisch synthesis 'Zusammensetzen'",
+   "function": "Baut zuerst den Ring und hängt ihn dann an Ribosephosphat.",
+   "images": [],
+   "en": "Pyrimidine synthesis"
+  },
+  {
+   "id": "salvage_pathway",
+   "name": "Wiederverwertungsweg",
+   "parent": "nucleotide_metabolism",
+   "etymology": "Lateinisch salvare 'retten'",
+   "function": "Verwendet freie Basen erneut und spart viel Energie.",
+   "images": [],
+   "en": "Salvage pathway",
+   "synonyms": [
+    "Salvage-Weg"
+   ]
+  },
+  {
+   "id": "ribonucleotide_reductase",
+   "name": "Ribonukleotidreduktase",
+   "parent": "nucleotide_metabolism",
+   "etymology": "Lateinisch reducere 'zurückführen'",
+   "function": "Macht aus Ribonukleotiden die für DNA nötigen Desoxyformen.",
+   "images": [],
+   "en": "Ribonucleotide reductase"
+  },
+  {
+   "id": "thymidylate_synthase",
+   "name": "Thymidylatsynthase",
+   "parent": "nucleotide_metabolism",
+   "etymology": "Nach der Thymusdrüse",
+   "function": "Bildet mit Folat den Thyminbaustein; Ziel mancher Krebsmedikamente.",
+   "images": [],
+   "en": "Thymidylate synthase"
+  },
+  {
+   "id": "xanthine_oxidase",
+   "name": "Xanthinoxidase",
+   "parent": "nucleotide_metabolism",
+   "etymology": "Griechisch xanthos 'gelb'",
+   "function": "Bildet Harnsäure; Allopurinol hemmt das Enzym.",
+   "images": [],
+   "en": "Xanthine oxidase"
+  },
+  {
+   "id": "uric_acid",
+   "name": "Harnsäure",
+   "parent": "nucleotide_metabolism",
+   "etymology": "Griechisch ouron 'Harn'",
+   "function": "Schwer lösliches Endprodukt der Purine; ein Zuviel führt zu Gicht.",
+   "images": [],
+   "en": "Uric acid"
+  },
+  {
+   "id": "heme_metabolism",
+   "name": "Hämstoffwechsel",
+   "parent": "bc_nitrogen",
+   "etymology": "Griechisch haima 'Blut'",
+   "function": "Aufbau des sauerstoffbindenden Rings und sein Abbau zu Gallenfarbstoffen.",
+   "images": [],
+   "en": "Haem metabolism"
+  },
+  {
+   "id": "heme",
+   "name": "Häm",
+   "parent": "heme_metabolism",
+   "etymology": "Griechisch haima 'Blut'",
+   "function": "Ring mit zentralem Eisenion in Hämoglobin, Myoglobin und Cytochromen.",
+   "images": [],
+   "en": "Haem"
+  },
+  {
+   "id": "porphyrin",
+   "name": "Porphyrine",
+   "parent": "heme_metabolism",
+   "etymology": "Griechisch porphyra 'Purpur'",
+   "function": "Ringverbindungen, aus denen Häm entsteht; stauen sie sich, entsteht eine Porphyrie.",
+   "images": [],
+   "en": "Porphyrins"
+  },
+  {
+   "id": "ala_synthase",
+   "name": "ALA-Synthase",
+   "parent": "heme_metabolism",
+   "etymology": "Griechisch synthesis 'Zusammensetzen'",
+   "function": "Erster und geschwindigkeitsbestimmender Schritt der Hämbildung aus Succinyl-CoA und Glycin.",
+   "images": [],
+   "en": "ALA synthase"
+  },
+  {
+   "id": "biliverdin",
+   "name": "Biliverdin",
+   "parent": "heme_metabolism",
+   "etymology": "Lateinisch bilis 'Galle' + viridis 'grün'",
+   "function": "Grünes erstes Produkt, wenn der Hämring geöffnet wird.",
+   "images": [],
+   "en": "Biliverdin"
+  },
+  {
+   "id": "bilirubin",
+   "name": "Bilirubin",
+   "parent": "heme_metabolism",
+   "etymology": "Lateinisch bilis 'Galle' + ruber 'rot'",
+   "function": "Gelber Farbstoff, der an Albumin zur Leber reist; hohe Spiegel verursachen Gelbsucht.",
+   "images": [],
+   "en": "Bilirubin"
+  },
+  {
+   "id": "glucuronidation",
+   "name": "Glucuronidierung",
+   "parent": "heme_metabolism",
+   "etymology": "Griechisch gleukos 'süßer Wein' + ouron 'Harn'",
+   "function": "Die Kopplung an Glucuronsäure macht Bilirubin und Medikamente wasserlöslich.",
+   "images": [],
+   "en": "Glucuronidation"
+  },
+  {
+   "id": "aa_derivatives",
+   "name": "Produkte aus Aminosäuren",
+   "parent": "bc_nitrogen",
+   "etymology": "Lateinisch derivare 'ableiten'",
+   "function": "Botenstoffe und andere Verbindungen aus einzelnen Aminosäuren.",
+   "images": [],
+   "en": "Products from amino acids"
+  },
+  {
+   "id": "dopamine",
+   "name": "Dopamin",
+   "parent": "aa_derivatives",
+   "etymology": "Aus DOPA und Amin",
+   "function": "Aus Tyrosin gebildet; steuert Bewegung und Belohnung.",
+   "images": [],
+   "en": "Dopamine"
+  },
+  {
+   "id": "adrenaline",
+   "name": "Adrenalin",
+   "parent": "aa_derivatives",
+   "etymology": "Lateinisch ad 'bei' + ren 'Niere'",
+   "function": "Stresshormon des Nebennierenmarks, das Zucker und Fett bereitstellt.",
+   "images": [],
+   "en": "Adrenaline",
+   "synonyms": [
+    "Epinephrin"
+   ]
+  },
+  {
+   "id": "noradrenaline",
+   "name": "Noradrenalin",
+   "parent": "aa_derivatives",
+   "etymology": "Lateinisch ad 'bei' + ren 'Niere'",
+   "function": "Botenstoff der sympathischen Nerven, der den Blutdruck hebt.",
+   "images": [],
+   "en": "Noradrenaline",
+   "synonyms": [
+    "Norepinephrin"
+   ]
+  },
+  {
+   "id": "serotonin",
+   "name": "Serotonin",
+   "parent": "aa_derivatives",
+   "etymology": "Lateinisch serum 'Molke' + griechisch tonos 'Spannung'",
+   "function": "Aus Tryptophan gebildet; beeinflusst Stimmung, Darmbewegung und Blutplättchen.",
+   "images": [],
+   "en": "Serotonin"
+  },
+  {
+   "id": "melatonin",
+   "name": "Melatonin",
+   "parent": "aa_derivatives",
+   "etymology": "Griechisch melas 'schwarz' + tonos 'Spannung'",
+   "function": "Nachts aus Serotonin gebildet und taktet den Schlafrhythmus.",
+   "images": [],
+   "en": "Melatonin"
+  },
+  {
+   "id": "gaba",
+   "name": "GABA",
+   "parent": "aa_derivatives",
+   "etymology": "Englisch gamma-aminobutyric acid, Gamma-Aminobuttersäure",
+   "function": "Wichtigster hemmender Botenstoff des Gehirns, aus Glutamat gebildet.",
+   "images": [],
+   "en": "GABA",
+   "synonyms": [
+    "Gamma-Aminobuttersäure"
+   ]
+  },
+  {
+   "id": "histamine",
+   "name": "Histamin",
+   "parent": "aa_derivatives",
+   "etymology": "Griechisch histos 'Gewebe' + deutsch Amin",
+   "function": "Aus Histidin gebildet; wirkt bei Allergien und regt die Magensäure an.",
+   "images": [],
+   "en": "Histamine"
+  },
+  {
+   "id": "nitric_oxide",
+   "name": "Stickstoffmonoxid",
+   "parent": "aa_derivatives",
+   "etymology": "Griechisch nitron 'Soda' + oxys 'scharf'",
+   "function": "Aus Arginin gebildetes Gas, das Blutgefäße erweitert.",
+   "images": [],
+   "en": "Nitric oxide",
+   "synonyms": [
+    "NO"
+   ]
+  },
+  {
+   "id": "creatine",
+   "name": "Kreatin",
+   "parent": "aa_derivatives",
+   "etymology": "Griechisch kreas 'Fleisch'",
+   "function": "Aus Arginin, Glycin und Methionin gebildet als Energiepuffer des Muskels.",
+   "images": [],
+   "en": "Creatine"
+  },
+  {
+   "id": "creatinine",
+   "name": "Kreatinin",
+   "parent": "aa_derivatives",
+   "etymology": "Griechisch kreas 'Fleisch'",
+   "function": "Abbauprodukt des Kreatins; sein Blutspiegel dient als Maß der Nierenfunktion.",
+   "images": [],
+   "en": "Creatinine"
+  },
+  {
+   "id": "melanin",
+   "name": "Melanin",
+   "parent": "aa_derivatives",
+   "etymology": "Griechisch melas 'schwarz'",
+   "function": "Dunkler Farbstoff aus Tyrosin, der die Haut vor UV-Licht schützt.",
+   "images": [],
+   "en": "Melanin"
+  },
+  {
+   "id": "thyroid_hormones",
+   "name": "Schilddrüsenhormone",
+   "parent": "aa_derivatives",
+   "etymology": "Griechisch thyreos 'Schild'",
+   "function": "Aus Tyrosin und Jod gebildet; sie bestimmen den Grundumsatz.",
+   "images": [],
+   "en": "Thyroid hormones"
+  },
+  {
+   "id": "bc_integration",
+   "name": "Steuerung des Stoffwechsels",
+   "parent": "biochemistry",
+   "etymology": "Lateinisch integrare 'ganz machen'",
+   "function": "Wie Hormone und Organe den Brennstoff im satten und nüchternen Zustand aufteilen.",
+   "images": [],
+   "en": "Regulation of metabolism",
+   "synonyms": [
+    "Stoffwechselintegration"
+   ]
+  },
+  {
+   "id": "signal_molecules",
+   "name": "Stoffwechselhormone und Signale",
+   "parent": "bc_integration",
+   "etymology": "Griechisch horman 'in Bewegung setzen'",
+   "function": "Hormone und Signale in der Zelle, die ganze Stoffwechselwege umschalten.",
+   "images": [],
+   "en": "Metabolic hormones and signals"
+  },
+  {
+   "id": "insulin",
+   "name": "Insulin",
+   "parent": "signal_molecules",
+   "etymology": "Lateinisch insula 'Insel'",
+   "function": "Speicherhormon der Betazellen, das den Blutzucker senkt und den Aufbau fördert.",
+   "images": [],
+   "en": "Insulin"
+  },
+  {
+   "id": "glucagon",
+   "name": "Glukagon",
+   "parent": "signal_molecules",
+   "etymology": "Griechisch gleukos 'süßer Wein' + agein 'führen'",
+   "function": "Hungerhormon der Alphazellen, das über die Leber den Blutzucker anhebt.",
+   "images": [],
+   "en": "Glucagon"
+  },
+  {
+   "id": "cortisol",
+   "name": "Cortisol",
+   "parent": "signal_molecules",
+   "etymology": "Lateinisch cortex 'Rinde'",
+   "function": "Stresshormon, das über Stunden durch Eiweiß- und Fettabbau Glukose bereitstellt.",
+   "images": [],
+   "en": "Cortisol",
+   "synonyms": [
+    "Kortisol"
+   ]
+  },
+  {
+   "id": "insulin_receptor",
+   "name": "Insulinrezeptor",
+   "parent": "signal_molecules",
+   "etymology": "Lateinisch recipere 'empfangen'",
+   "function": "Tyrosinkinase an der Zelloberfläche, die das Insulinsignal weiterleitet.",
+   "images": [],
+   "en": "Insulin receptor"
+  },
+  {
+   "id": "g_protein",
+   "name": "G-Protein",
+   "parent": "signal_molecules",
+   "etymology": "Englisch guanine nucleotide-binding protein",
+   "function": "Schalter, der mit GTP an ist und Rezeptoren mit Enzymen verbindet.",
+   "images": [],
+   "en": "G protein"
+  },
+  {
+   "id": "adenylate_cyclase",
+   "name": "Adenylylzyklase",
+   "parent": "signal_molecules",
+   "etymology": "Griechisch aden 'Drüse' + kyklos 'Kreis'",
+   "function": "Membranenzym, das aus ATP zyklisches AMP bildet.",
+   "images": [],
+   "en": "Adenylyl cyclase",
+   "synonyms": [
+    "Adenylatzyklase"
+   ]
+  },
+  {
+   "id": "protein_kinase_a",
+   "name": "Proteinkinase A",
+   "parent": "signal_molecules",
+   "etymology": "Griechisch kinein 'bewegen'",
+   "function": "Durch zyklisches AMP aktiviert; phosphoryliert die Schlüsselenzyme der Energiebereitstellung.",
+   "images": [],
+   "en": "Protein kinase A",
+   "synonyms": [
+    "PKA"
+   ]
+  },
+  {
+   "id": "ampk",
+   "name": "AMP-aktivierte Proteinkinase",
+   "parent": "signal_molecules",
+   "etymology": "Griechisch kinein 'bewegen'",
+   "function": "Energiefühler, der bei ATP-Mangel den Aufbau stoppt und den Abbau startet.",
+   "images": [],
+   "en": "AMP-activated protein kinase",
+   "synonyms": [
+    "AMPK"
+   ]
+  },
+  {
+   "id": "mtor",
+   "name": "mTOR",
+   "parent": "signal_molecules",
+   "etymology": "Englisch mechanistic target of rapamycin, Zielprotein von Rapamycin",
+   "function": "Wachstumsschalter, der bei reichlich Nährstoffen den Protein- und Lipidaufbau fördert.",
+   "images": [],
+   "en": "mTOR"
+  },
+  {
+   "id": "fed_fasting",
+   "name": "Sattheit und Fasten",
+   "parent": "bc_integration",
+   "etymology": "Altenglisch faestan 'festhalten'",
+   "function": "Abfolge der Energieversorgung nach dem Essen und im Hunger.",
+   "images": [],
+   "en": "Fed and fasting states"
+  },
+  {
+   "id": "fed_state",
+   "name": "Resorptive Phase",
+   "parent": "fed_fasting",
+   "etymology": "Lateinisch resorbere 'zurücksaugen'",
+   "function": "Insulin überwiegt, Glukose wird verbrannt oder als Glykogen und Fett gespeichert.",
+   "images": [],
+   "en": "Fed state",
+   "synonyms": [
+    "Sattphase"
+   ]
+  },
+  {
+   "id": "early_fasting",
+   "name": "Postresorptive Phase",
+   "parent": "fed_fasting",
+   "etymology": "Lateinisch post 'nach' + resorbere 'zurücksaugen'",
+   "function": "Leberglykogen hält den Blutzucker etwa einen Tag lang.",
+   "images": [],
+   "en": "Fasting state",
+   "synonyms": [
+    "Nüchternphase"
+   ]
+  },
+  {
+   "id": "starvation",
+   "name": "Hungerstoffwechsel",
+   "parent": "fed_fasting",
+   "etymology": "Altenglisch steorfan 'sterben'",
+   "function": "Fett und Ketonkörper werden zum Hauptbrennstoff und schonen das Muskeleiweiß.",
+   "images": [],
+   "en": "Prolonged starvation"
+  },
+  {
+   "id": "exercise_metabolism",
+   "name": "Stoffwechsel bei Belastung",
+   "parent": "fed_fasting",
+   "etymology": "Lateinisch exercere 'beschäftigt halten'",
+   "function": "Kreatinphosphat, dann Glykolyse und schließlich Oxidation von Zucker und Fett liefern ATP.",
+   "images": [],
+   "en": "Metabolism during exercise"
+  },
+  {
+   "id": "organ_metabolism",
+   "name": "Arbeitsteilung der Organe",
+   "parent": "bc_integration",
+   "etymology": "Lateinisch species 'Art'",
+   "function": "Jedes Organ bevorzugt bestimmte Brennstoffe und übernimmt bestimmte Aufgaben.",
+   "images": [],
+   "en": "Organ specialisation"
+  },
+  {
+   "id": "liver",
+   "name": "Leber",
+   "parent": "organ_metabolism",
+   "etymology": "Altenglisch lifer 'Leber'",
+   "function": "Zentrales Organ, das Nährstoffe speichert, umbaut und verteilt und entgiftet.",
+   "images": [],
+   "en": "Liver"
+  },
+  {
+   "id": "brain",
+   "name": "Gehirn",
+   "parent": "organ_metabolism",
+   "etymology": "Altenglisch braegen 'Gehirn'",
+   "function": "Nutzt vor allem Glukose und bei langem Fasten auch Ketonkörper.",
+   "images": [],
+   "en": "Brain"
+  },
+  {
+   "id": "skeletal_muscle",
+   "name": "Skelettmuskel",
+   "parent": "organ_metabolism",
+   "etymology": "Lateinisch musculus 'Mäuschen'",
+   "function": "Größter Glukoseverbraucher nach dem Essen und Eiweißreserve im Hunger.",
+   "images": [],
+   "en": "Skeletal muscle",
+   "synonyms": [
+    "Skelettmuskulatur"
+   ]
+  },
+  {
+   "id": "adipose_tissue",
+   "name": "Fettgewebe",
+   "parent": "organ_metabolism",
+   "etymology": "Lateinisch adeps 'Fett'",
+   "function": "Speichert Triglyzeride und gibt Hormone wie Leptin ab.",
+   "images": [],
+   "en": "Adipose tissue"
+  },
+  {
+   "id": "red_blood_cell",
+   "name": "Rotes Blutkörperchen",
+   "parent": "organ_metabolism",
+   "etymology": "Griechisch erythros 'rot'",
+   "function": "Hat keine Mitochondrien und lebt allein von der Glykolyse.",
+   "images": [],
+   "en": "Red blood cell",
+   "synonyms": [
+    "Erythrozyt"
+   ]
+  },
+  {
+   "id": "cytochrome_p450",
+   "name": "Cytochrom P450",
+   "parent": "organ_metabolism",
+   "etymology": "Griechisch kytos 'Zelle' + chroma 'Farbe'",
+   "function": "Familie von Leberenzymen, die Medikamente und andere Fremdstoffe oxidieren.",
+   "images": [],
+   "en": "Cytochrome P450",
+   "synonyms": [
+    "CYP450"
+   ]
+  },
+  {
+   "id": "alcohol_metabolism",
+   "name": "Alkoholabbau",
+   "parent": "organ_metabolism",
+   "etymology": "Arabisch al-kuhl 'feines Pulver'",
+   "function": "Die Leber macht aus Ethanol Acetaldehyd und Acetat, wodurch NADH ansteigt.",
+   "images": [],
+   "en": "Alcohol breakdown",
+   "synonyms": [
+    "Ethanolabbau"
+   ]
+  },
+  {
+   "id": "metabolic_disorders",
+   "name": "Stoffwechselkrankheiten",
+   "parent": "bc_integration",
+   "etymology": "Griechisch metabole 'Wechsel'",
+   "function": "Krankheiten, die durch einen gestörten Schritt im Stoffwechsel entstehen.",
+   "images": [],
+   "en": "Metabolic disorders"
+  },
+  {
+   "id": "diabetes",
+   "name": "Diabetes mellitus",
+   "parent": "metabolic_disorders",
+   "etymology": "Griechisch diabetes 'Durchläufer' + lateinisch mellitus 'honigsüß'",
+   "function": "Mangel oder schwache Wirkung des Insulins hält den Blutzucker hoch.",
+   "images": [],
+   "en": "Diabetes mellitus"
+  },
+  {
+   "id": "phenylketonuria",
+   "name": "Phenylketonurie",
+   "parent": "metabolic_disorders",
+   "etymology": "Griechisch phainein 'scheinen' + ouron 'Harn'",
+   "function": "Mangel an Phenylalaninhydroxylase; Neugeborenenscreening und Diät verhindern Hirnschäden.",
+   "images": [],
+   "en": "Phenylketonuria",
+   "synonyms": [
+    "PKU"
+   ]
+  },
+  {
+   "id": "galactosemia",
+   "name": "Galaktosämie",
+   "parent": "metabolic_disorders",
+   "etymology": "Griechisch gala 'Milch' + haima 'Blut'",
+   "function": "Galaktose kann nicht umgebaut werden; Milch macht betroffene Säuglinge krank.",
+   "images": [],
+   "en": "Galactosaemia"
+  },
+  {
+   "id": "lactose_intolerance",
+   "name": "Laktoseintoleranz",
+   "parent": "metabolic_disorders",
+   "etymology": "Lateinisch lac 'Milch' + tolerare 'tragen'",
+   "function": "Nachlassende Laktaseaktivität führt nach Milch zu Blähungen und Durchfall.",
+   "images": [],
+   "en": "Lactose intolerance"
+  },
+  {
+   "id": "glycogen_storage_disease",
+   "name": "Glykogenspeicherkrankheiten",
+   "parent": "metabolic_disorders",
+   "etymology": "Griechisch glykys 'süß'",
+   "function": "Enzymdefekte, bei denen Glykogen in Leber oder Muskel liegen bleibt.",
+   "images": [],
+   "en": "Glycogen storage diseases",
+   "synonyms": [
+    "Glykogenosen"
+   ]
+  },
+  {
+   "id": "mcad_deficiency",
+   "name": "MCAD-Mangel",
+   "parent": "metabolic_disorders",
+   "etymology": "Englisch medium-chain Acyl-CoA dehydrogenase",
+   "function": "Mittelkettige Fette können nicht abgebaut werden, sodass Fasten zu Unterzuckerung führt.",
+   "images": [],
+   "en": "MCAD deficiency"
+  },
+  {
+   "id": "familial_hypercholesterolemia",
+   "name": "Familiäre Hypercholesterinämie",
+   "parent": "metabolic_disorders",
+   "etymology": "Griechisch hyper 'über' + chole 'Galle'",
+   "function": "Erblich hohes LDL-Cholesterin mit frühen Herzinfarkten.",
+   "images": [],
+   "en": "Familial hypercholesterolaemia"
+  },
+  {
+   "id": "gout",
+   "name": "Gicht",
+   "parent": "metabolic_disorders",
+   "etymology": "Lateinisch gutta 'Tropfen'",
+   "function": "Harnsäurekristalle entzünden Gelenke, klassisch die große Zehe.",
+   "images": [],
+   "en": "Gout"
+  },
+  {
+   "id": "jaundice",
+   "name": "Gelbsucht",
+   "parent": "metabolic_disorders",
+   "etymology": "Französisch jaune 'gelb'",
+   "function": "Gelbe Haut und Augen durch zu viel Bilirubin im Blut.",
+   "images": [],
+   "en": "Jaundice",
+   "synonyms": [
+    "Ikterus"
+   ]
+  },
+  {
+   "id": "urea_cycle_defect",
+   "name": "Harnstoffzyklusdefekte",
+   "parent": "metabolic_disorders",
+   "etymology": "Griechisch ouron 'Harn'",
+   "function": "Erbliche Enzymfehler, durch die Ammoniak ansteigt und das Gehirn schädigt.",
+   "images": [],
+   "en": "Urea cycle defects"
+  },
+  {
+   "id": "lab_methods",
+   "name": "Methoden der Biochemie",
+   "parent": "bc_integration",
+   "etymology": "Griechisch methodos 'Verfolgung'",
+   "function": "Verfahren, um Biomoleküle zu trennen und zu messen.",
+   "images": [],
+   "en": "Methods of biochemistry"
+  },
+  {
+   "id": "electrophoresis",
+   "name": "Elektrophorese",
+   "parent": "lab_methods",
+   "etymology": "Griechisch elektron 'Bernstein' + pherein 'tragen'",
+   "function": "Trennt geladene Moleküle wie Proteine oder DNA im elektrischen Feld.",
+   "images": [],
+   "en": "Electrophoresis"
+  },
+  {
+   "id": "chromatography",
+   "name": "Chromatographie",
+   "parent": "lab_methods",
+   "etymology": "Griechisch chroma 'Farbe' + graphein 'schreiben'",
+   "function": "Trennt Gemische danach, wie stark ihre Bestandteile an einem Träger haften.",
+   "images": [],
+   "en": "Chromatography"
+  },
+  {
+   "id": "photometry",
+   "name": "Photometrie",
+   "parent": "lab_methods",
+   "etymology": "Griechisch phos 'Licht' + metron 'Maß'",
+   "function": "Misst die Konzentration an dem Licht, das eine Lösung aufnimmt.",
+   "images": [],
+   "en": "Photometry"
+  },
+  {
+   "id": "elisa",
+   "name": "ELISA",
+   "parent": "lab_methods",
+   "etymology": "Englisch enzyme-linked immunosorbent assay",
+   "function": "Weist einen Stoff mit Antikörpern nach, die ein Enzym tragen.",
+   "images": [],
+   "en": "ELISA"
+  },
+  {
+   "id": "mass_spectrometry",
+   "name": "Massenspektrometrie",
+   "parent": "lab_methods",
+   "etymology": "Lateinisch spectrum 'Bild'",
+   "function": "Bestimmt Moleküle anhand von Masse und Ladung.",
+   "images": [],
+   "en": "Mass spectrometry"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "glucose",
+   "to": "g6p",
+   "name": "Phosphorylierung der Glukose",
+   "etymology": "",
+   "function": "Hexokinase oder Glukokinase verbraucht ein ATP und hält die Glukose in der Zelle fest.",
+   "images": [],
+   "en": "Phosphorylation of glucose"
+  },
+  {
+   "id": "e2",
+   "from": "g6p",
+   "to": "f6p",
+   "name": "Umlagerung zu Fruktose",
+   "etymology": "",
+   "function": "Eine Isomerase macht aus der Aldose eine Ketose.",
+   "images": [],
+   "en": "Isomerisation to fructose"
+  },
+  {
+   "id": "e3",
+   "from": "f6p",
+   "to": "f16bp",
+   "name": "Zweite Phosphorylierung",
+   "etymology": "",
+   "function": "Die Phosphofruktokinase 1 verbraucht ein weiteres ATP; damit ist der Zucker auf die Glykolyse festgelegt.",
+   "images": [],
+   "en": "Second phosphorylation"
+  },
+  {
+   "id": "e4",
+   "from": "f16bp",
+   "to": "gap3p",
+   "name": "Spaltung durch die Aldolase",
+   "etymology": "",
+   "function": "Die Aldolase teilt den Zucker mit sechs Kohlenstoffatomen; eine Hälfte ist Glyceraldehyd-3-phosphat.",
+   "images": [],
+   "en": "Splitting by aldolase"
+  },
+  {
+   "id": "e5",
+   "from": "f16bp",
+   "to": "dhap",
+   "name": "Zweites Produkt der Aldolase",
+   "etymology": "",
+   "function": "Die andere Hälfte ist Dihydroxyacetonphosphat.",
+   "images": [],
+   "en": "Second product of aldolase"
+  },
+  {
+   "id": "e6",
+   "from": "dhap",
+   "to": "gap3p",
+   "name": "Triosen-Umlagerung",
+   "etymology": "",
+   "function": "Die Triosephosphatisomerase wandelt um, sodass beide Hälften denselben Weg nehmen.",
+   "images": [],
+   "en": "Triose isomerisation"
+  },
+  {
+   "id": "e7",
+   "from": "gap3p",
+   "to": "bpg13",
+   "name": "Oxidation mit NADH-Gewinn",
+   "etymology": "",
+   "function": "Eine Dehydrogenase oxidiert den Zucker, fügt Phosphat an und reduziert NAD+.",
+   "images": [],
+   "en": "Oxidation with NADH gain"
+  },
+  {
+   "id": "e8",
+   "from": "bpg13",
+   "to": "pg3",
+   "name": "Erster ATP-Gewinn",
+   "etymology": "",
+   "function": "Die Phosphoglyceratkinase überträgt ein Phosphat auf ADP.",
+   "images": [],
+   "en": "First ATP gain"
+  },
+  {
+   "id": "e9",
+   "from": "pg3",
+   "to": "pep",
+   "name": "Bildung des Enols",
+   "etymology": "",
+   "function": "Verschiebung des Phosphats und Wasserabspaltung erzeugen eine sehr energiereiche Verbindung.",
+   "images": [],
+   "en": "Formation of the enol"
+  },
+  {
+   "id": "e10",
+   "from": "pep",
+   "to": "pyruvate",
+   "name": "Zweiter ATP-Gewinn",
+   "etymology": "",
+   "function": "Die Pyruvatkinase überträgt unumkehrbar das letzte Phosphat auf ADP.",
+   "images": [],
+   "en": "Second ATP gain"
+  },
+  {
+   "id": "e11",
+   "from": "pyruvate",
+   "to": "lactate",
+   "name": "Milchsäuregärung",
+   "etymology": "",
+   "function": "Bei Sauerstoffmangel verbraucht die Laktatdehydrogenase NADH und setzt NAD+ frei.",
+   "images": [],
+   "en": "Lactic fermentation"
+  },
+  {
+   "id": "e12",
+   "from": "pyruvate",
+   "to": "acetyl_coa",
+   "name": "Oxidative Decarboxylierung",
+   "etymology": "",
+   "function": "Die Pyruvatdehydrogenase spaltet Kohlendioxid ab und bildet NADH.",
+   "images": [],
+   "en": "Oxidative decarboxylation"
+  },
+  {
+   "id": "e13",
+   "from": "pyruvate",
+   "to": "oxaloacetate",
+   "name": "Carboxylierung",
+   "etymology": "",
+   "function": "Die Pyruvatcarboxylase hängt Kohlendioxid an und füllt so den Zyklus oder startet die Glukosebildung.",
+   "images": [],
+   "en": "Carboxylation"
+  },
+  {
+   "id": "e14",
+   "from": "oxaloacetate",
+   "to": "pep",
+   "name": "Umgehung der Pyruvatkinase",
+   "etymology": "",
+   "function": "Die PEP-Carboxykinase spaltet unter GTP-Verbrauch Kohlendioxid ab.",
+   "images": [],
+   "en": "Bypass of pyruvate kinase"
+  },
+  {
+   "id": "e15",
+   "from": "g6p",
+   "to": "glucose",
+   "name": "Freisetzung freier Glukose",
+   "etymology": "",
+   "function": "Die Glukose-6-phosphatase in Leber und Niere entfernt das Phosphat, sodass Glukose austreten kann.",
+   "images": [],
+   "en": "Release of free glucose"
+  },
+  {
+   "id": "e16",
+   "from": "lactate",
+   "to": "pyruvate",
+   "name": "Rückoxidation in der Leber",
+   "etymology": "",
+   "function": "Die Leber macht aus Laktat wieder Pyruvat für neue Glukose.",
+   "images": [],
+   "en": "Reoxidation in the liver"
+  },
+  {
+   "id": "e17",
+   "from": "alanine",
+   "to": "pyruvate",
+   "name": "Alaninzyklus",
+   "etymology": "",
+   "function": "In der Leber gibt Alanin seinen Stickstoff ab und hinterlässt Pyruvat für die Glukoneogenese.",
+   "images": [],
+   "en": "Alanine cycle"
+  },
+  {
+   "id": "e18",
+   "from": "glycerol",
+   "to": "dhap",
+   "name": "Einschleusung des Glycerins",
+   "etymology": "",
+   "function": "Glycerin aus dem Fettabbau wird phosphoryliert und oxidiert.",
+   "images": [],
+   "en": "Entry of glycerol"
+  },
+  {
+   "id": "e19",
+   "from": "g6p",
+   "to": "g1p",
+   "name": "Verschiebung auf Position 1",
+   "etymology": "",
+   "function": "Eine Mutase verschiebt das Phosphat als Vorbereitung der Glykogenbildung.",
+   "images": [],
+   "en": "Shift to position 1"
+  },
+  {
+   "id": "e20",
+   "from": "g1p",
+   "to": "udp_glucose",
+   "name": "Aktivierung mit UTP",
+   "etymology": "",
+   "function": "Die Glukose wird auf einen Träger geladen, der die Kettenverlängerung antreibt.",
+   "images": [],
+   "en": "Activation with UTP"
+  },
+  {
+   "id": "e21",
+   "from": "udp_glucose",
+   "to": "glycogen",
+   "name": "Kettenverlängerung",
+   "etymology": "",
+   "function": "Die Glykogensynthase hängt die Glukose über eine Alpha-1,4-Bindung an.",
+   "images": [],
+   "en": "Chain extension"
+  },
+  {
+   "id": "e22",
+   "from": "glycogen",
+   "to": "g1p",
+   "name": "Phosphorolyse",
+   "etymology": "",
+   "function": "Die Glykogenphosphorylase spaltet Bausteine mit anorganischem Phosphat ab.",
+   "images": [],
+   "en": "Phosphorolysis"
+  },
+  {
+   "id": "e23",
+   "from": "g6p",
+   "to": "ribose5p",
+   "name": "Einstieg in den Pentosephosphatweg",
+   "etymology": "",
+   "function": "Die Oxidation liefert NADPH und setzt Kohlendioxid frei.",
+   "images": [],
+   "en": "Entry into the pentose pathway"
+  },
+  {
+   "id": "e24",
+   "from": "acetyl_coa",
+   "to": "citrate",
+   "name": "Start des Zyklus",
+   "etymology": "",
+   "function": "Die Citratsynthase verbindet den Acetylrest mit Oxalacetat.",
+   "images": [],
+   "en": "Start of the cycle"
+  },
+  {
+   "id": "e25",
+   "from": "oxaloacetate",
+   "to": "citrate",
+   "name": "Aufnahme des Acetylrests",
+   "etymology": "",
+   "function": "Aus dem Träger mit vier Kohlenstoffatomen wird eine Säure mit sechs.",
+   "images": [],
+   "en": "Uptake of the acetyl group"
+  },
+  {
+   "id": "e26",
+   "from": "citrate",
+   "to": "isocitrate",
+   "name": "Umlagerung durch die Aconitase",
+   "etymology": "",
+   "function": "Die Hydroxylgruppe wandert an eine Stelle, an der sie oxidiert werden kann.",
+   "images": [],
+   "en": "Rearrangement by aconitase"
+  },
+  {
+   "id": "e27",
+   "from": "isocitrate",
+   "to": "alpha_ketoglutarate",
+   "name": "Erste Decarboxylierung",
+   "etymology": "",
+   "function": "Setzt Kohlendioxid frei und bildet NADH.",
+   "images": [],
+   "en": "First decarboxylation"
+  },
+  {
+   "id": "e28",
+   "from": "alpha_ketoglutarate",
+   "to": "succinyl_coa",
+   "name": "Zweite Decarboxylierung",
+   "etymology": "",
+   "function": "Ein großer Komplex setzt das zweite Kohlendioxid frei und bildet NADH.",
+   "images": [],
+   "en": "Second decarboxylation"
+  },
+  {
+   "id": "e29",
+   "from": "succinyl_coa",
+   "to": "succinate",
+   "name": "GTP-Gewinn",
+   "etymology": "",
+   "function": "Die Abspaltung von Coenzym A liefert direkt GTP oder ATP.",
+   "images": [],
+   "en": "Gain of GTP"
+  },
+  {
+   "id": "e30",
+   "from": "succinate",
+   "to": "fumarate",
+   "name": "Oxidation mit FAD",
+   "etymology": "",
+   "function": "Die Succinatdehydrogenase bildet eine Doppelbindung und belädt FAD.",
+   "images": [],
+   "en": "Oxidation with FAD"
+  },
+  {
+   "id": "e31",
+   "from": "fumarate",
+   "to": "malate",
+   "name": "Anlagerung von Wasser",
+   "etymology": "",
+   "function": "Die Fumarase lagert Wasser an die Doppelbindung an.",
+   "images": [],
+   "en": "Addition of water"
+  },
+  {
+   "id": "e32",
+   "from": "malate",
+   "to": "oxaloacetate",
+   "name": "Schließen des Zyklus",
+   "etymology": "",
+   "function": "Die Malatdehydrogenase bildet das letzte NADH und stellt den Träger wieder her.",
+   "images": [],
+   "en": "Closing of the cycle"
+  },
+  {
+   "id": "e33",
+   "from": "nadh",
+   "to": "complex_1",
+   "name": "Elektronen aus NADH",
+   "etymology": "",
+   "function": "NADH gibt seine Elektronen an den ersten Komplex ab.",
+   "images": [],
+   "en": "Electrons from NADH"
+  },
+  {
+   "id": "e34",
+   "from": "succinate",
+   "to": "complex_2",
+   "name": "Elektronen aus Succinat",
+   "etymology": "",
+   "function": "Die Elektronen treten über FAD ein und umgehen Komplex I.",
+   "images": [],
+   "en": "Electrons from succinate"
+  },
+  {
+   "id": "e35",
+   "from": "complex_1",
+   "to": "ubiquinone",
+   "name": "Beladung des Ubichinons",
+   "etymology": "",
+   "function": "Die Elektronen werden an den beweglichen Träger übergeben.",
+   "images": [],
+   "en": "Loading of ubiquinone"
+  },
+  {
+   "id": "e36",
+   "from": "complex_2",
+   "to": "ubiquinone",
+   "name": "Zweiter Zustrom",
+   "etymology": "",
+   "function": "Komplex II belädt denselben Träger.",
+   "images": [],
+   "en": "Second inflow"
+  },
+  {
+   "id": "e37",
+   "from": "ubiquinone",
+   "to": "complex_3",
+   "name": "Lieferung an Komplex III",
+   "etymology": "",
+   "function": "Der reduzierte Träger gibt seine Elektronen weiter.",
+   "images": [],
+   "en": "Delivery to complex III"
+  },
+  {
+   "id": "e38",
+   "from": "complex_3",
+   "to": "cytochrome_c",
+   "name": "Beladung von Cytochrom c",
+   "etymology": "",
+   "function": "Jeweils ein Elektron geht auf das kleine Häm-Protein über.",
+   "images": [],
+   "en": "Loading of cytochrome c"
+  },
+  {
+   "id": "e39",
+   "from": "cytochrome_c",
+   "to": "complex_4",
+   "name": "Lieferung zum Sauerstoff",
+   "etymology": "",
+   "function": "Cytochrom c versorgt den Komplex, der Sauerstoff reduziert.",
+   "images": [],
+   "en": "Delivery to oxygen"
+  },
+  {
+   "id": "e40",
+   "from": "proton_gradient",
+   "to": "atp_synthase",
+   "name": "Antrieb des Rotors",
+   "etymology": "",
+   "function": "Zurückströmende Protonen drehen das Enzym und ermöglichen die ATP-Bildung.",
+   "images": [],
+   "en": "Drive of the rotor"
+  },
+  {
+   "id": "e41",
+   "from": "adp",
+   "to": "atp",
+   "name": "Oxidative Phosphorylierung",
+   "etymology": "",
+   "function": "Mit Energie aus der Atmungskette wird Phosphat an ADP gehängt.",
+   "images": [],
+   "en": "Oxidative phosphorylation"
+  },
+  {
+   "id": "e42",
+   "from": "atp",
+   "to": "camp",
+   "name": "Bildung des zweiten Botenstoffs",
+   "etymology": "",
+   "function": "Die Adenylatzyklase schließt einen Ring und spaltet zwei Phosphate ab.",
+   "images": [],
+   "en": "Formation of the second messenger"
+  },
+  {
+   "id": "e43",
+   "from": "insulin",
+   "to": "insulin_receptor",
+   "name": "Insulinbindung",
+   "etymology": "",
+   "function": "Die Bindung aktiviert die Tyrosinkinase im Zellinneren.",
+   "images": [],
+   "en": "Insulin binding"
+  },
+  {
+   "id": "e44",
+   "from": "insulin_receptor",
+   "to": "glut_transporter",
+   "name": "Einbau von GLUT4",
+   "etymology": "",
+   "function": "In Muskel und Fettgewebe wandern mehr Transporter in die Membran.",
+   "images": [],
+   "en": "Insertion of GLUT4"
+  },
+  {
+   "id": "e45",
+   "from": "insulin",
+   "to": "glycogenesis",
+   "name": "Förderung der Glykogenspeicherung",
+   "etymology": "",
+   "function": "Insulin führt zur Dephosphorylierung und aktiviert so die Glykogensynthase.",
+   "images": [],
+   "en": "Promotion of glycogen storage"
+  },
+  {
+   "id": "e46",
+   "from": "insulin",
+   "to": "lipolysis",
+   "name": "Hemmung der Fettfreisetzung",
+   "etymology": "",
+   "function": "Insulin senkt zyklisches AMP und hält das Fett im Speicher.",
+   "images": [],
+   "en": "Inhibition of fat release"
+  },
+  {
+   "id": "e47",
+   "from": "glucagon",
+   "to": "g_protein",
+   "name": "Bindung an der Leberzelle",
+   "etymology": "",
+   "function": "Der Glukagonrezeptor aktiviert ein stimulierendes G-Protein.",
+   "images": [],
+   "en": "Binding at the liver cell"
+  },
+  {
+   "id": "e48",
+   "from": "adrenaline",
+   "to": "g_protein",
+   "name": "Adrenerges Signal",
+   "etymology": "",
+   "function": "Beta-Rezeptoren koppeln an dasselbe stimulierende G-Protein.",
+   "images": [],
+   "en": "Adrenergic signal"
+  },
+  {
+   "id": "e49",
+   "from": "g_protein",
+   "to": "adenylate_cyclase",
+   "name": "Aktivierung der Zyklase",
+   "etymology": "",
+   "function": "Die Alpha-Untereinheit mit GTP schaltet das Enzym an.",
+   "images": [],
+   "en": "Activation of the cyclase"
+  },
+  {
+   "id": "e50",
+   "from": "camp",
+   "to": "protein_kinase_a",
+   "name": "Aktivierung der Proteinkinase A",
+   "etymology": "",
+   "function": "Zyklisches AMP setzt die aktiven Untereinheiten der Kinase frei.",
+   "images": [],
+   "en": "Activation of protein kinase A"
+  },
+  {
+   "id": "e51",
+   "from": "protein_kinase_a",
+   "to": "glycogenolysis",
+   "name": "Start des Glykogenabbaus",
+   "etymology": "",
+   "function": "Eine Kinasekaskade aktiviert die Glykogenphosphorylase.",
+   "images": [],
+   "en": "Start of glycogen breakdown"
+  },
+  {
+   "id": "e52",
+   "from": "protein_kinase_a",
+   "to": "hormone_sensitive_lipase",
+   "name": "Aktivierung der Lipase",
+   "etymology": "",
+   "function": "Die Phosphorylierung startet die Freisetzung der Fettsäuren.",
+   "images": [],
+   "en": "Activation of the lipase"
+  },
+  {
+   "id": "e53",
+   "from": "f26bp",
+   "to": "pfk1",
+   "name": "Stimulation der Glykolyse",
+   "etymology": "",
+   "function": "Das Signalmolekül aktiviert die Phosphofruktokinase stark.",
+   "images": [],
+   "en": "Stimulation of glycolysis"
+  },
+  {
+   "id": "e54",
+   "from": "acetyl_coa",
+   "to": "pyruvate_carboxylase",
+   "name": "Aktivierung beim Fasten",
+   "etymology": "",
+   "function": "Viel Acetyl-CoA aus Fett schaltet den Weg zur Glukoseneubildung an.",
+   "images": [],
+   "en": "Activation during fasting"
+  },
+  {
+   "id": "e55",
+   "from": "citrate",
+   "to": "acetyl_coa_carboxylase",
+   "name": "Signal des Überflusses",
+   "etymology": "",
+   "function": "Citrat im Zytosol aktiviert die Fettsynthese.",
+   "images": [],
+   "en": "Signal of plenty"
+  },
+  {
+   "id": "e56",
+   "from": "acetyl_coa",
+   "to": "malonyl_coa",
+   "name": "Carboxylierung zu Malonyl",
+   "etymology": "",
+   "function": "Die Acetyl-CoA-Carboxylase hängt mit Biotin und ATP Kohlendioxid an.",
+   "images": [],
+   "en": "Carboxylation to malonyl"
+  },
+  {
+   "id": "e57",
+   "from": "malonyl_coa",
+   "to": "palmitate",
+   "name": "Kettenaufbau",
+   "etymology": "",
+   "function": "Die Fettsäuresynthase hängt Einheit um Einheit an.",
+   "images": [],
+   "en": "Chain building"
+  },
+  {
+   "id": "e58",
+   "from": "malonyl_coa",
+   "to": "carnitine_shuttle",
+   "name": "Bremse des Fettabbaus",
+   "etymology": "",
+   "function": "Malonyl-CoA sperrt den Transport, damit neues Fett nicht sofort verbrannt wird.",
+   "images": [],
+   "en": "Brake on fat breakdown"
+  },
+  {
+   "id": "e59",
+   "from": "fatty_acid",
+   "to": "acyl_coa",
+   "name": "Aktivierung der Fettsäure",
+   "etymology": "",
+   "function": "Eine Synthetase hängt unter ATP-Verbrauch Coenzym A an.",
+   "images": [],
+   "en": "Activation of the fatty acid"
+  },
+  {
+   "id": "e60",
+   "from": "acyl_coa",
+   "to": "carnitine_shuttle",
+   "name": "Übertragung auf Carnitin",
+   "etymology": "",
+   "function": "Der Acylrest wechselt den Träger, um die innere Membran zu passieren.",
+   "images": [],
+   "en": "Transfer onto carnitine"
+  },
+  {
+   "id": "e61",
+   "from": "carnitine_shuttle",
+   "to": "beta_oxidation",
+   "name": "Versorgung des Mitochondriums",
+   "etymology": "",
+   "function": "Innen wird die Fettsäure wieder an Coenzym A gebunden.",
+   "images": [],
+   "en": "Supply of the mitochondrion"
+  },
+  {
+   "id": "e62",
+   "from": "beta_oxidation",
+   "to": "acetyl_coa",
+   "name": "Ertrag an Acetyleinheiten",
+   "etymology": "",
+   "function": "Jede Runde setzt ein Acetyl-CoA frei.",
+   "images": [],
+   "en": "Yield of acetyl units"
+  },
+  {
+   "id": "e63",
+   "from": "acetyl_coa",
+   "to": "acetoacetate",
+   "name": "Ketonkörperbildung",
+   "etymology": "",
+   "function": "In den Lebermitochondrien werden überschüssige Acetylreste verknüpft.",
+   "images": [],
+   "en": "Ketone body formation"
+  },
+  {
+   "id": "e64",
+   "from": "acetoacetate",
+   "to": "beta_hydroxybutyrate",
+   "name": "Reduktion mit NADH",
+   "etymology": "",
+   "function": "Eine Dehydrogenase wandelt es umkehrbar um.",
+   "images": [],
+   "en": "Reduction with NADH"
+  },
+  {
+   "id": "e65",
+   "from": "acetoacetate",
+   "to": "acetone",
+   "name": "Spontane Decarboxylierung",
+   "etymology": "",
+   "function": "Kohlendioxid spaltet sich ohne Enzym ab.",
+   "images": [],
+   "en": "Spontaneous decarboxylation"
+  },
+  {
+   "id": "e66",
+   "from": "acetyl_coa",
+   "to": "mevalonate",
+   "name": "Weg zum Cholesterin",
+   "etymology": "",
+   "function": "Nach dem Verknüpfen von drei Acetyleinheiten bildet die HMG-CoA-Reduktase Mevalonat.",
+   "images": [],
+   "en": "Way to cholesterol"
+  },
+  {
+   "id": "e67",
+   "from": "mevalonate",
+   "to": "cholesterol",
+   "name": "Ringschluss",
+   "etymology": "",
+   "function": "Viele weitere Schritte bauen das Sterin mit vier Ringen auf.",
+   "images": [],
+   "en": "Ring closure"
+  },
+  {
+   "id": "e68",
+   "from": "statins",
+   "to": "hmg_coa_reductase",
+   "name": "Hemmung durch Statine",
+   "etymology": "",
+   "function": "Die Medikamente konkurrieren mit dem Substrat um das aktive Zentrum.",
+   "images": [],
+   "en": "Inhibition by statins"
+  },
+  {
+   "id": "e69",
+   "from": "cholesterol",
+   "to": "bile_acid",
+   "name": "Umbau zu Gallensäuren",
+   "etymology": "",
+   "function": "Der wichtigste Weg, auf dem der Körper Cholesterin loswird.",
+   "images": [],
+   "en": "Conversion to bile acids"
+  },
+  {
+   "id": "e70",
+   "from": "cholesterol",
+   "to": "steroid_hormone",
+   "name": "Hormonbildung",
+   "etymology": "",
+   "function": "Nebennieren und Keimdrüsen kürzen und verändern die Seitenkette.",
+   "images": [],
+   "en": "Hormone synthesis"
+  },
+  {
+   "id": "e71",
+   "from": "chylomicron",
+   "to": "lipoprotein_lipase",
+   "name": "Entladen des Nahrungsfetts",
+   "etymology": "",
+   "function": "Das Enzym an der Gefäßwand spaltet die Triglyzeride des Teilchens.",
+   "images": [],
+   "en": "Unloading of dietary fat"
+  },
+  {
+   "id": "e72",
+   "from": "vldl",
+   "to": "ldl",
+   "name": "Abgabe von Fett",
+   "etymology": "",
+   "function": "Nach Abgabe der Triglyzeride wird das Teilchen cholesterinreich.",
+   "images": [],
+   "en": "Loss of fat"
+  },
+  {
+   "id": "e73",
+   "from": "ldl",
+   "to": "ldl_receptor",
+   "name": "Aufnahme in die Zelle",
+   "etymology": "",
+   "function": "Das Teilchen wird durch rezeptorvermittelte Endozytose aufgenommen.",
+   "images": [],
+   "en": "Uptake into the cell"
+  },
+  {
+   "id": "e74",
+   "from": "hdl",
+   "to": "liver",
+   "name": "Rücktransport des Cholesterins",
+   "etymology": "",
+   "function": "Cholesterin aus der Peripherie gelangt zurück zur Leber.",
+   "images": [],
+   "en": "Reverse cholesterol transport"
+  },
+  {
+   "id": "e75",
+   "from": "liver",
+   "to": "vldl",
+   "name": "Export von Fett",
+   "etymology": "",
+   "function": "Die Leber verpackt selbst gebildetes Fett in Teilchen.",
+   "images": [],
+   "en": "Export of fat"
+  },
+  {
+   "id": "e76",
+   "from": "glutamate",
+   "to": "alpha_ketoglutarate",
+   "name": "Freisetzung von Ammoniak",
+   "etymology": "",
+   "function": "Die Glutamatdehydrogenase spaltet die Aminogruppe ab.",
+   "images": [],
+   "en": "Release of ammonia"
+  },
+  {
+   "id": "e77",
+   "from": "alpha_ketoglutarate",
+   "to": "glutamate",
+   "name": "Aufnahme von Aminogruppen",
+   "etymology": "",
+   "function": "Transaminasen verschieben Stickstoff vieler Aminosäuren hierher.",
+   "images": [],
+   "en": "Uptake of amino groups"
+  },
+  {
+   "id": "e78",
+   "from": "glutamate",
+   "to": "glutamine",
+   "name": "Bindung von Ammoniak",
+   "etymology": "",
+   "function": "Die Glutaminsynthetase bildet die ungiftige Transportform.",
+   "images": [],
+   "en": "Binding of ammonia"
+  },
+  {
+   "id": "e79",
+   "from": "ammonia",
+   "to": "carbamoyl_phosphate",
+   "name": "Erster Schritt der Entgiftung",
+   "etymology": "",
+   "function": "Die Carbamoylphosphat-Synthetase I verbraucht 2 ATP.",
+   "images": [],
+   "en": "First step of detoxification"
+  },
+  {
+   "id": "e80",
+   "from": "carbamoyl_phosphate",
+   "to": "citrulline",
+   "name": "Übertragung auf Ornithin",
+   "etymology": "",
+   "function": "Der Carbamoylrest wird an das Trägermolekül gehängt.",
+   "images": [],
+   "en": "Transfer to ornithine"
+  },
+  {
+   "id": "e81",
+   "from": "ornithine",
+   "to": "citrulline",
+   "name": "Aufnahme durch den Träger",
+   "etymology": "",
+   "function": "Die Ornithin-Transcarbamylase bildet Citrullin.",
+   "images": [],
+   "en": "Uptake by the carrier"
+  },
+  {
+   "id": "e82",
+   "from": "citrulline",
+   "to": "argininosuccinate",
+   "name": "Anlagerung von Aspartat",
+   "etymology": "",
+   "function": "ATP treibt die Verknüpfung im Zytosol an.",
+   "images": [],
+   "en": "Addition of aspartate"
+  },
+  {
+   "id": "e83",
+   "from": "aspartate",
+   "to": "argininosuccinate",
+   "name": "Zweiter Stickstoff",
+   "etymology": "",
+   "function": "Aspartat bringt den zweiten Stickstoff des Harnstoffs ein.",
+   "images": [],
+   "en": "Second nitrogen"
+  },
+  {
+   "id": "e84",
+   "from": "argininosuccinate",
+   "to": "arginine",
+   "name": "Spaltung",
+   "etymology": "",
+   "function": "Eine Lyase setzt Arginin und Fumarat frei.",
+   "images": [],
+   "en": "Cleavage"
+  },
+  {
+   "id": "e85",
+   "from": "argininosuccinate",
+   "to": "fumarate",
+   "name": "Verbindung zum Citratzyklus",
+   "etymology": "",
+   "function": "Das Fumarat kann in den Energiestoffwechsel zurückkehren.",
+   "images": [],
+   "en": "Link to the citric acid cycle"
+  },
+  {
+   "id": "e86",
+   "from": "arginine",
+   "to": "urea",
+   "name": "Freisetzung des Harnstoffs",
+   "etymology": "",
+   "function": "Die Arginase spaltet Harnstoff ab und bildet Ornithin zurück.",
+   "images": [],
+   "en": "Release of urea"
+  },
+  {
+   "id": "e87",
+   "from": "arginine",
+   "to": "nitric_oxide",
+   "name": "Bildung von Stickstoffmonoxid",
+   "etymology": "",
+   "function": "Die NO-Synthase macht aus Arginin Citrullin und das Gas.",
+   "images": [],
+   "en": "Formation of nitric oxide"
+  },
+  {
+   "id": "e88",
+   "from": "phenylalanine",
+   "to": "tyrosine",
+   "name": "Hydroxylierung",
+   "etymology": "",
+   "function": "Die Phenylalaninhydroxylase fügt eine Hydroxylgruppe an; sie fällt bei Phenylketonurie aus.",
+   "images": [],
+   "en": "Hydroxylation"
+  },
+  {
+   "id": "e89",
+   "from": "tyrosine",
+   "to": "dopamine",
+   "name": "Katecholaminbildung",
+   "etymology": "",
+   "function": "Hydroxylierung und Abspaltung von Kohlendioxid führen über DOPA.",
+   "images": [],
+   "en": "Catecholamine synthesis"
+  },
+  {
+   "id": "e90",
+   "from": "dopamine",
+   "to": "noradrenaline",
+   "name": "Weitere Hydroxylierung",
+   "etymology": "",
+   "function": "Ein Kupferenzym fügt mit Vitamin C eine Hydroxylgruppe an.",
+   "images": [],
+   "en": "Further hydroxylation"
+  },
+  {
+   "id": "e91",
+   "from": "noradrenaline",
+   "to": "adrenaline",
+   "name": "Methylierung",
+   "etymology": "",
+   "function": "S-Adenosylmethionin spendet im Nebennierenmark eine Methylgruppe.",
+   "images": [],
+   "en": "Methylation"
+  },
+  {
+   "id": "e92",
+   "from": "tyrosine",
+   "to": "melanin",
+   "name": "Pigmentbildung",
+   "etymology": "",
+   "function": "Die Tyrosinase startet die Kette in den Melanozyten.",
+   "images": [],
+   "en": "Pigment formation"
+  },
+  {
+   "id": "e93",
+   "from": "tryptophan",
+   "to": "serotonin",
+   "name": "Serotoninbildung",
+   "etymology": "",
+   "function": "Hydroxylierung und Abspaltung von Kohlendioxid ergeben den Botenstoff.",
+   "images": [],
+   "en": "Serotonin synthesis"
+  },
+  {
+   "id": "e94",
+   "from": "serotonin",
+   "to": "melatonin",
+   "name": "Nächtliche Umwandlung",
+   "etymology": "",
+   "function": "Die Zirbeldrüse acetyliert und methyliert Serotonin.",
+   "images": [],
+   "en": "Night-time conversion"
+  },
+  {
+   "id": "e95",
+   "from": "glutamate",
+   "to": "gaba",
+   "name": "Decarboxylierung zu GABA",
+   "etymology": "",
+   "function": "Ein Enzym mit Vitamin B6 spaltet Kohlendioxid ab.",
+   "images": [],
+   "en": "Decarboxylation to GABA"
+  },
+  {
+   "id": "e96",
+   "from": "histidine",
+   "to": "histamine",
+   "name": "Decarboxylierung zu Histamin",
+   "etymology": "",
+   "function": "Die Abspaltung von Kohlendioxid ergibt den Botenstoff.",
+   "images": [],
+   "en": "Decarboxylation to histamine"
+  },
+  {
+   "id": "e97",
+   "from": "creatine",
+   "to": "creatine_phosphate",
+   "name": "Laden der Reserve",
+   "etymology": "",
+   "function": "Die Kreatinkinase speichert in Ruhe ein Phosphat aus ATP.",
+   "images": [],
+   "en": "Charging the reserve"
+  },
+  {
+   "id": "e98",
+   "from": "creatine_phosphate",
+   "to": "creatinine",
+   "name": "Spontaner Ringschluss",
+   "etymology": "",
+   "function": "Täglich zerfällt ein gleichbleibend kleiner Anteil.",
+   "images": [],
+   "en": "Spontaneous ring closure"
+  },
+  {
+   "id": "e99",
+   "from": "succinyl_coa",
+   "to": "heme",
+   "name": "Beginn der Hämbildung",
+   "etymology": "",
+   "function": "Die ALA-Synthase verbindet Succinyl-CoA mit Glycin.",
+   "images": [],
+   "en": "Start of haem synthesis"
+  },
+  {
+   "id": "e100",
+   "from": "heme",
+   "to": "biliverdin",
+   "name": "Öffnen des Rings",
+   "etymology": "",
+   "function": "Die Hämoxygenase setzt Eisen und Kohlenmonoxid frei.",
+   "images": [],
+   "en": "Opening of the ring"
+  },
+  {
+   "id": "e101",
+   "from": "biliverdin",
+   "to": "bilirubin",
+   "name": "Reduktion",
+   "etymology": "",
+   "function": "Eine Reduktase macht aus dem grünen den gelben Farbstoff.",
+   "images": [],
+   "en": "Reduction"
+  },
+  {
+   "id": "e102",
+   "from": "bilirubin",
+   "to": "glucuronidation",
+   "name": "Konjugation in der Leber",
+   "etymology": "",
+   "function": "Die Leber koppelt den Farbstoff, damit er mit der Galle ausgeschieden werden kann.",
+   "images": [],
+   "en": "Conjugation in the liver"
+  },
+  {
+   "id": "e103",
+   "from": "purine",
+   "to": "uric_acid",
+   "name": "Abbau der Purine",
+   "etymology": "",
+   "function": "Die Basen werden über Xanthin zum Endprodukt oxidiert.",
+   "images": [],
+   "en": "Breakdown of purines"
+  },
+  {
+   "id": "e104",
+   "from": "xanthine_oxidase",
+   "to": "uric_acid",
+   "name": "Letzter Oxidationsschritt",
+   "etymology": "",
+   "function": "Das Enzym oxidiert Xanthin zu Harnsäure.",
+   "images": [],
+   "en": "Last oxidation step"
+  },
+  {
+   "id": "e105",
+   "from": "uric_acid",
+   "to": "gout",
+   "name": "Kristallablagerung",
+   "etymology": "",
+   "function": "Hohe Spiegel lassen Urat in Gelenken auskristallisieren.",
+   "images": [],
+   "en": "Crystal deposits"
+  },
+  {
+   "id": "e106",
+   "from": "ribose5p",
+   "to": "purine_synthesis",
+   "name": "Zucker für Purine",
+   "etymology": "",
+   "function": "Der aktivierte Zucker ist das Gerüst des neuen Rings.",
+   "images": [],
+   "en": "Sugar for purines"
+  },
+  {
+   "id": "e107",
+   "from": "ribose5p",
+   "to": "pyrimidine_synthesis",
+   "name": "Zucker für Pyrimidine",
+   "etymology": "",
+   "function": "Der fertige Ring wird an den aktivierten Zucker gehängt.",
+   "images": [],
+   "en": "Sugar for pyrimidines"
+  },
+  {
+   "id": "e108",
+   "from": "dna",
+   "to": "mrna",
+   "name": "Abschreiben eines Gens",
+   "etymology": "",
+   "function": "Die RNA-Polymerase überträgt die Information eines Gens in Boten-RNA.",
+   "images": [],
+   "en": "Transcription of a gene"
+  },
+  {
+   "id": "e109",
+   "from": "mrna",
+   "to": "ribosome",
+   "name": "Export und Andocken",
+   "etymology": "",
+   "function": "Die reife Botschaft verlässt den Zellkern und wird von Ribosomen gelesen.",
+   "images": [],
+   "en": "Export and docking"
+  },
+  {
+   "id": "e110",
+   "from": "trna",
+   "to": "ribosome",
+   "name": "Anlieferung der Aminosäuren",
+   "etymology": "",
+   "function": "Beladene Transfer-RNAs bringen die Bausteine in der Reihenfolge der Codons.",
+   "images": [],
+   "en": "Delivery of amino acids"
+  },
+  {
+   "id": "e111",
+   "from": "rrna",
+   "to": "ribosome",
+   "name": "Zusammenbau des Ribosoms",
+   "etymology": "",
+   "function": "Ribosomale RNA bildet mit Proteinen die beiden Untereinheiten.",
+   "images": [],
+   "en": "Assembly of the ribosome"
+  },
+  {
+   "id": "e112",
+   "from": "amino_acid",
+   "to": "trna",
+   "name": "Beladen der Transfer-RNA",
+   "etymology": "",
+   "function": "Eine spezifische Synthetase koppelt jede Aminosäure an ihren Träger.",
+   "images": [],
+   "en": "Loading of transfer RNA"
+  },
+  {
+   "id": "e113",
+   "from": "thiamine",
+   "to": "pyruvate_dehydrogenase",
+   "name": "Coenzym aus Vitamin B1",
+   "etymology": "",
+   "function": "Ohne Thiaminpyrophosphat staut sich Pyruvat.",
+   "images": [],
+   "en": "Coenzyme from vitamin B1"
+  },
+  {
+   "id": "e114",
+   "from": "riboflavin",
+   "to": "fad",
+   "name": "Vorstufe von FAD",
+   "etymology": "",
+   "function": "Das Vitamin liefert den Flavinring.",
+   "images": [],
+   "en": "Precursor of FAD"
+  },
+  {
+   "id": "e115",
+   "from": "niacin",
+   "to": "nad",
+   "name": "Vorstufe von NAD+",
+   "etymology": "",
+   "function": "Das Vitamin liefert den Nicotinamidanteil.",
+   "images": [],
+   "en": "Precursor of NAD+"
+  },
+  {
+   "id": "e116",
+   "from": "pantothenic_acid",
+   "to": "coenzyme_a",
+   "name": "Vorstufe von Coenzym A",
+   "etymology": "",
+   "function": "Das Vitamin wird in den Trägerarm eingebaut.",
+   "images": [],
+   "en": "Precursor of coenzyme A"
+  },
+  {
+   "id": "e117",
+   "from": "pyridoxine",
+   "to": "transamination",
+   "name": "Coenzym der Transaminasen",
+   "etymology": "",
+   "function": "Pyridoxalphosphat hält die Aminogruppe kurz fest.",
+   "images": [],
+   "en": "Coenzyme of transaminases"
+  },
+  {
+   "id": "e118",
+   "from": "biotin",
+   "to": "pyruvate_carboxylase",
+   "name": "Überträger von Kohlendioxid",
+   "etymology": "",
+   "function": "Das am Enzym gebundene Biotin gibt die Carboxylgruppe weiter.",
+   "images": [],
+   "en": "Carrier of carbon dioxide"
+  },
+  {
+   "id": "e119",
+   "from": "folate",
+   "to": "thymidylate_synthase",
+   "name": "Kohlenstoffspender für Thymin",
+   "etymology": "",
+   "function": "Ein Folatabkömmling liefert die Methylgruppe.",
+   "images": [],
+   "en": "Carbon donor for thymine"
+  },
+  {
+   "id": "e120",
+   "from": "vitamin_c",
+   "to": "collagen",
+   "name": "Hydroxylierung des Kollagens",
+   "etymology": "",
+   "function": "Das Vitamin hält das Enzymeisen aktiv, damit stabile Fasern entstehen.",
+   "images": [],
+   "en": "Hydroxylation of collagen"
+  },
+  {
+   "id": "e121",
+   "from": "vitamin_d",
+   "to": "calcium",
+   "name": "Aufnahme von Kalzium",
+   "etymology": "",
+   "function": "Die aktive Form steigert die Aufnahme im Darm.",
+   "images": [],
+   "en": "Uptake of calcium"
+  },
+  {
+   "id": "e122",
+   "from": "nadph",
+   "to": "glutathione",
+   "name": "Regeneration von Glutathion",
+   "etymology": "",
+   "function": "Die Glutathionreduktase stellt die schützende Form wieder her.",
+   "images": [],
+   "en": "Regeneration of glutathione"
+  },
+  {
+   "id": "e123",
+   "from": "glutathione",
+   "to": "reactive_oxygen_species",
+   "name": "Entsorgung der Peroxide",
+   "etymology": "",
+   "function": "Die Glutathionperoxidase mit Selen reduziert sie zu Wasser.",
+   "images": [],
+   "en": "Disposal of peroxides"
+  },
+  {
+   "id": "e124",
+   "from": "arachidonic_acid",
+   "to": "cyclooxygenase",
+   "name": "Weg zu den Prostaglandinen",
+   "etymology": "",
+   "function": "Das Enzym schließt einen Ring und baut Sauerstoff ein.",
+   "images": [],
+   "en": "Way to prostaglandins"
+  },
+  {
+   "id": "e125",
+   "from": "cyclooxygenase",
+   "to": "prostaglandin",
+   "name": "Bildung der Prostaglandine",
+   "etymology": "",
+   "function": "Gewebespezifische Enzyme bilden die verschiedenen Typen.",
+   "images": [],
+   "en": "Formation of prostaglandins"
+  },
+  {
+   "id": "e126",
+   "from": "cyclooxygenase",
+   "to": "thromboxane",
+   "name": "Bildung von Thromboxan",
+   "etymology": "",
+   "function": "Blutplättchen wandeln die Vorstufe in Thromboxan um.",
+   "images": [],
+   "en": "Formation of thromboxane"
+  },
+  {
+   "id": "e127",
+   "from": "arachidonic_acid",
+   "to": "leukotriene",
+   "name": "Lipoxygenaseweg",
+   "etymology": "",
+   "function": "Weiße Blutzellen nutzen dafür ein zweites Enzym.",
+   "images": [],
+   "en": "Lipoxygenase pathway"
+  },
+  {
+   "id": "e128",
+   "from": "skeletal_muscle",
+   "to": "liver",
+   "name": "Laktat und Alanin zur Leber",
+   "etymology": "",
+   "function": "Der Muskel schickt Kohlenstoff und Stickstoff zur Verarbeitung.",
+   "images": [],
+   "en": "Lactate and alanine to the liver"
+  },
+  {
+   "id": "e129",
+   "from": "adipose_tissue",
+   "to": "liver",
+   "name": "Fettsäuren und Glycerin",
+   "etymology": "",
+   "function": "Beim Fasten liefert das Fettgewebe Brennstoff und Glukosevorstufen.",
+   "images": [],
+   "en": "Fatty acids and glycerol"
+  },
+  {
+   "id": "e130",
+   "from": "liver",
+   "to": "brain",
+   "name": "Glukose und Ketonkörper",
+   "etymology": "",
+   "function": "Die Leber versorgt das Gehirn zwischen den Mahlzeiten.",
+   "images": [],
+   "en": "Glucose and ketone bodies"
+  },
+  {
+   "id": "e131",
+   "from": "liver",
+   "to": "red_blood_cell",
+   "name": "Glukoseversorgung",
+   "etymology": "",
+   "function": "Rote Blutkörperchen hängen ganz von der Blutglukose ab.",
+   "images": [],
+   "en": "Glucose supply"
+  },
+  {
+   "id": "e132",
+   "from": "adenylate_cyclase",
+   "to": "camp",
+   "name": "Freisetzung von zyklischem AMP",
+   "etymology": "",
+   "function": "Das aktivierte Enzym bildet den Botenstoff, der das Signal in der Zelle verbreitet.",
+   "images": [],
+   "en": "Release of cyclic AMP"
+  }
+ ]
+}

@@ -7,9 +7,9 @@ import threading,functools,http.server
 ROOT=Path(__file__).resolve().parent.parent
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
-srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=str(ROOT)))
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=str(ROOT.parent)))
 threading.Thread(target=srv.serve_forever,daemon=True).start()
-URL='http://127.0.0.1:%d/index.html'%srv.server_port   # OPFS (the mock folder) needs http, not file://
+URL='http://127.0.0.1:%d/learning-app/index.html'%srv.server_port   # OPFS (the mock folder) needs http, not file://
 PNG=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==')
 CORS={'access-control-allow-origin':'*'}
 FIXTURE=(Path(__file__).resolve().parent/'fixtures'/'brain_example.json').read_text(encoding='utf-8')

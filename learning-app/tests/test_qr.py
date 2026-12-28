@@ -13,7 +13,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     seen=[]
     def do_GET(s): H.seen.append(s.path); super().do_GET()
     def log_message(s,*a): pass
-web=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(APP))); threading.Thread(target=web.serve_forever,daemon=True).start(); U='http://127.0.0.1:%d/'%web.server_address[1]
+web=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(APP.parent))); threading.Thread(target=web.serve_forever,daemon=True).start(); U='http://127.0.0.1:%d/learning-app/'%web.server_address[1]
 srv=subprocess.Popen(['node',str(APP/'server/lernstand.mjs')],env={**os.environ,'PORT':'0','DIR':str(Path(tempfile.mkdtemp())/'s')},stdout=subprocess.PIPE,text=True); C='http://127.0.0.1:%d/api/lernstand'%int(srv.stdout.readline().split()[1])
 def read(png): return cv2.QRCodeDetector().detectAndDecode(cv2.imdecode(np.frombuffer(png,np.uint8),1))[0]
 try:

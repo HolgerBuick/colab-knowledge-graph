@@ -28,7 +28,7 @@ Getestet im Browser (Chromium, Handygröße): Karten durchspielen, Fortschritt n
 
 ## Datensatz und Start (seit 2026-12-08, Abend)
 
-- Der **Beispielgraph und der Button „Load example" sind entfernt.** Datensätze sind **nicht mehr in die App eingebaut**: Die App startet leer und lädt JSON-Dateien über ⚙ Mehr → „Import dataset" (mehrere Dateien auf einmal). Der erste Datensatz ist „Human Nervous System" (488 Strukturen, 159 Verbindungen), siehe `datasets/README.md`.
+- Der **Beispielgraph und der Button „Load example" sind entfernt.** Datensätze sind **nicht mehr in die App eingebaut**: Die App startet leer und lädt JSON-Dateien über ⚙ Mehr → „Import dataset" (mehrere Dateien auf einmal). Der erste Datensatz ist „Human Nervous System" (488 Strukturen, 159 Verbindungen), siehe `buecher/README.md`.
 - Themen (⚙ Mehr → Themen): ein Eintrag je Datensatz. Gleicher Titel beim Import → wird ohne Rückfrage zusammengeführt, Eigenes bleibt, ein Schritt zurück ist möglich. Wechseln: Tippen auf den Titel über der Gliederung.
 - Große Graphen starten eingeklappt (ab der dritten Ebene).
 - **Quiz:** Falsche Antworten kommen jetzt teils aus der Nachbarschaft (Geschwister, Verwandte), nicht nur zufällig.

@@ -18,16 +18,16 @@ V2['edges']=[{'id':'e1','from':'n','to':'b','name':'Newcomer to beta','etymology
 SHA={i:hashlib.sha1(json.dumps(v).encode()).hexdigest()[:12] for i,v in ((1,V1),(2,V2))}
 state={'v':1}
 class H(http.server.SimpleHTTPRequestHandler):
-    def __init__(s,*a,**k): super().__init__(*a,directory=str(APP),**k)
+    def __init__(s,*a,**k): super().__init__(*a,directory=str(APP.parent),**k)
     def log_message(s,*a): pass
     def do_GET(s):
         path=s.path.split('?')[0]; body=None
-        if path=='/datasets/index.json': body={'version':1,'datasets':[{'title':'Mini','file':'mini.json','structures':5,'connections':2,'sha1':SHA[state['v']]}]}
-        if path=='/datasets/mini.json': body=V1 if state['v']==1 else V2
+        if path=='/buecher/index.json': body={'version':1,'datasets':[{'title':'Mini','file':'mini.json','structures':5,'connections':2,'sha1':SHA[state['v']]}]}
+        if path=='/buecher/mini.json': body=V1 if state['v']==1 else V2
         if body is None: return super().do_GET()
         b=json.dumps(body).encode(); s.send_response(200); s.send_header('Content-Type','application/json'); s.send_header('Content-Length',str(len(b))); s.end_headers(); s.wfile.write(b)
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),H); threading.Thread(target=srv.serve_forever,daemon=True).start()
-URL='http://127.0.0.1:%d/index.html'%srv.server_address[1]
+URL='http://127.0.0.1:%d/learning-app/index.html'%srv.server_address[1]
 with sync_playwright() as pw:
     b=pw.chromium.launch(); ctx=b.new_context(viewport={'width':390,'height':800},service_workers='block'); pg=ctx.new_page(); je=[]
     pg.on('pageerror',lambda e:je.append(str(e)))
@@ -63,7 +63,7 @@ with sync_playwright() as pw:
     check('older copy without version: own entry and note kept, texts new',r==[['a','b','c','d','g','mine','n'],'note','New text of alpha.'],r)
     # --- search with the real datasets
     for f in ('skeletal-system','cardiovascular-system'):
-        ev("async f=>{const d=await (await fetch('datasets/'+f+'.json')).json();await addDataset(d)}",f)
+        ev("async f=>{const d=await (await fetch('../buecher/'+f+'.json')).json();await addDataset(d)}",f)
     ev("load(clone(lib['Human Cardiovascular System'].data),true,true)")
     top=lambda s:ev("s=>{const h=searchHits(s)[0];return h?(h.n||h.e).name:null}",s)
     check('search: everyday and other names',top('red blood cells')=='Erythrocytes (red blood cells)' and top('LAD')=='Left anterior descending artery' and top('vasopressin')=='Antidiuretic hormone (vasopressin)' and top('sinus node')=='Sinoatrial (SA) node',[top('LAD'),top('sinus node')])

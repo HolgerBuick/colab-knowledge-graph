@@ -11,16 +11,16 @@ def check(name,cond,extra=''):
 src=(APP/'index.html').read_text(encoding='utf-8'); code=src[src.index('<script>\n'):]
 bad=re.findall(r'(?i)\b(?:diseases?|patients?|diagnosis|treatment|danger signs|krankheit\w*|warnzeichen|fahrrad|bicycle)\b',re.sub(r'/\*.*?\*/','',code,flags=re.S))
 check('no words of a subject in the program',not bad,bad[:5])
-BIKE=(APP/'datasets/examples/fahrrad.json').read_text(encoding='utf-8'); D=json.loads(BIKE); C=D['cases']['list']
+BIKE=(APP/'tests/fixtures/fahrrad.json').read_text(encoding='utf-8'); D=json.loads(BIKE); C=D['cases']['list']
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a): pass
-srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(APP))); threading.Thread(target=srv.serve_forever,daemon=True).start()
-BASE='http://127.0.0.1:%d/'%srv.server_address[1]; SHOT=Path(sys.argv[1]) if len(sys.argv)>1 else None
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(APP.parent))); threading.Thread(target=srv.serve_forever,daemon=True).start()
+BASE='http://127.0.0.1:%d/learning-app/'%srv.server_address[1]; SHOT=Path(sys.argv[1]) if len(sys.argv)>1 else None
 with sync_playwright() as pw:
     b=pw.chromium.launch(); ctx=b.new_context(viewport={'width':390,'height':800},service_workers='block',device_scale_factor=1); je=[]
     pg=ctx.new_page(); pg.on('pageerror',lambda e:je.append(str(e))); ev=pg.evaluate; txt=lambda:pg.inner_text('#detail')
     shot=lambda n:SHOT and pg.screenshot(path=str(SHOT/(n+'.png')))
-    ctx.route('**/datasets/index.json',lambda r:r.abort())   # no catalog: the bicycle is all there is
+    ctx.route('**/buecher/index.json',lambda r:r.abort())   # no catalog: the bicycle is all there is
     def boot(p='de.html'): pg.goto(BASE+p); pg.wait_for_selector('html[data-ready]'); ev("extraQ=false;FUZZ=false")
     boot(); ev("t=>importTexts([{name:'x',text:t}])",BIKE); pg.wait_for_function("curTitle==='Fahrrad'")
     pg.click('[data-tab=l]'); check('the tile takes the words of the dataset','Pannen & Fälle' in txt() and 'Krankheiten' not in txt()); shot('1')
@@ -37,8 +37,8 @@ with sync_playwright() as pw:
       cases:{words:{steps:['1']},list:[{id:'ok',title:'T',story:'S',qs:[{q:'q',o:[['a','b'],['c','d']],refs:[]}],chain:[[['','a','A'],'one'],[['','b','B'],'two']],dx:['only']},{id:'bad id',title:'T'},null,7]}};
       validate(d);lib.X={data:d};load(JSON.parse(JSON.stringify(d)),true);selectNode('a');const a=document.querySelectorAll('#detail .fnp').length,img=document.querySelectorAll('#detail img[onerror]').length;selectNode('b');const n=document.querySelector('.npat').textContent;showCases();const c=allCases().find(c=>c.systems[0]==='X');showCase(c.id,true);return [d.cases.list.length,'dx' in d.cases.list[0],a,img+document.querySelectorAll('#detail img[onerror]').length,n.includes('<img'),c.w.steps.length,document.querySelectorAll('#cq0').length]}""")
     check('a foreign file with damaged parts does no harm',r==[1,False,1,0,True,4,1],r)
-    ctx.unroute('**/datasets/index.json'); ctx2=b.new_context(viewport={'width':390,'height':800},service_workers='block'); pg=ctx2.new_page(); pg.on('pageerror',lambda e:je.append(str(e))); ev=pg.evaluate
-    boot(); pg.wait_for_function("catItems.length>0"); ev("t=>importTexts([{name:'x',text:t}])",BIKE); pg.wait_for_function("curTitle==='Fahrrad'"); ev("async()=>{await loadCases();showCases()}"); check('two subjects side by side: neutral title, both kinds of cases',pg.inner_text('#detail h2').endswith('Fälle') and 'Krankheiten' not in pg.inner_text('#detail h2') and ev("caseAll().areas.length")==2 and pg.locator('[data-act=patget]').count()==1 and pg.locator('.cgo[data-case]').count()==len(C)+len(json.loads((APP/'datasets/de/cases.json').read_text())['cases']))
+    ctx.unroute('**/buecher/index.json'); ctx2=b.new_context(viewport={'width':390,'height':800},service_workers='block'); pg=ctx2.new_page(); pg.on('pageerror',lambda e:je.append(str(e))); ev=pg.evaluate
+    boot(); pg.wait_for_function("catItems.length>0"); ev("t=>importTexts([{name:'x',text:t}])",BIKE); pg.wait_for_function("curTitle==='Fahrrad'"); ev("async()=>{await loadCases(true);showCases()}"); check('two subjects side by side: neutral title, both kinds of cases',pg.inner_text('#detail h2').endswith('Fälle') and 'Krankheiten' not in pg.inner_text('#detail h2') and ev("caseAll().areas.length")==2 and pg.locator('[data-act=patget]').count()==1 and pg.locator('.cgo[data-case]').count()==len(C)+len(json.loads((APP.parent/'buecher/zugaben/beispiele-patientenfaelle-de.json').read_text())['cases']))
     pg.click('[data-act=patget]'); pg.wait_for_function("document.querySelectorAll('.patbox').length===2&&!document.querySelector('[data-act=patget]')"); check('the medical patterns come as a second box','Nachschlagen: Krankheiten (275)' in pg.text_content('#detail')); shot('6')
     ev("(async()=>{const c=allCases().find(c=>c.id==='infarct');showCase(c.id,true);caseSus(0);for(const q of c.qs){casePick(0);caseNext()}for(let i=0;i<c.chain.length-1;i++)caseOrder(i)})()"); check('medicine keeps its own steps',all(w in pg.inner_text('#detail') for w in ('Anamnese','Untersuchung','Diagnose','Therapie'))); shot('7')
     pg.locator('#cdx').scroll_into_view_if_needed(); shot('8'); check('no page overflow',ev("document.documentElement.scrollWidth")<=390)

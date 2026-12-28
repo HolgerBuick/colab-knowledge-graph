@@ -9,7 +9,7 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - **2026-12-09 Claude darf getestete Änderungen selbst nach `main` bringen** (Fast-Forward, kein Force-Push). Pages liest `main`.
 
 ## Datenmodell
-- **„Enthält / Teil von“ nur in `parent`, nie als Kante.** Frühere Datensätze hatten es als Kanten; das machte Verbindungen unbrauchbar. Datencheck und `build_dataset.py` melden Verstöße. Analyse: `learning-app/REVIEW.md` Abschnitt 10.
+- **„Enthält / Teil von“ nur in `parent`, nie als Kante.** Frühere Datensätze hatten es als Kanten; das machte Verbindungen unbrauchbar. Datencheck und `buecher/bauen.py` melden Verstöße. Analyse: `learning-app/REVIEW.md` Abschnitt 10.
 - **Verweise auf nicht geladene Strukturen bleiben erhalten.** Sonst gehen bei Themen aus mehreren Dateien still Daten verloren.
 - **Keine erfundenen Bild-URLs.** Bilder nur aus echten Quellen über „Suggest images“.
 
@@ -202,3 +202,5 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 - 2026-12-26: Online-Abgleich: Ein eigenes Thema überschreibt nie ein gleichnamiges Thema der App. Sind bei einem Thema der App über die Hälfte der Einträge „gelöscht“ und andere an ihrer Stelle, gilt das als Fehlerrest; nur Notizen und Bilder werden übernommen.
 - **Ein Aussehen für alle Apps (2026-12-27, Holger: „was optisch noch nicht zusammenpasst“):** Dunkel ist der Anfang (dunkelblau wie HumanMed, Chemie, ChronoGlobe); hell und automatisch bleiben unter „Mehr“ wählbar. Das Menü trägt in allen Apps das Zeichen ⋯.
 - **Hell oder dunkel gilt für alle Apps gemeinsam (2026-12-27, Holger):** Gemerkt unter `hb:aussehen` statt `wg_theme`; die `aussehen.js` aus dem Baukasten steht unverändert in `index.html`, damit die Seite auch allein läuft. Umschalten hier oder in jeder anderen App wirkt überall.
+- **Ein gemeinsames Regal für alle Bücher (2026-12-28, Holger: „keine Sonderbehandlungen“, „ein einheitliches Konzept“):** Alle Bücher liegen in `buecher/` und gehören keiner App, auch die Geschichtsbücher, die vorher bei ChronoGlobe ein eigenes Bauprogramm hatten. Ersetzt „Inhalte anderer Apps“ vom 25.12. Lernen und Nachschlagen bleiben vorerst in einer App; eine zweite könnte dasselbe Regal lesen.
+- **Verknüpfungen stehen in einer Liste, nicht im Namen (2026-12-28):** Gleiche Namen wurden bisher ungeprüft gleichgesetzt („Foramen ovale“ im Herzen und im Schädel). Jetzt entscheidet eine durchgesehene Liste, und die Prüfung meldet jeden unentschiedenen Fall. Nur selbst angelegte Themen werden weiter nach Namen verknüpft, weil sie in keiner Liste stehen können. Der Baukasten bleibt davon getrennt: Er verbindet Apps, nicht Wissen.

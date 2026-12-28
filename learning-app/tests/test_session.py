@@ -13,7 +13,7 @@ with sync_playwright() as pw:
     ev=pg.evaluate
     def boot(): pg.wait_for_selector('html[data-ready]'); ev("extraQ=false;FUZZ=false")
     pg.goto((ROOT/'index.html').as_uri()); boot()
-    ev("d=>load(d)",json.loads((ROOT/'datasets/muscular-system.json').read_text()))
+    ev("d=>load(d)",json.loads((ROOT.parent/'buecher/muscular-system.json').read_text()))
     # new cards: overview first
     ev("learnMode='mix';showLearn(false)")
     dep="(()=>{const d=i=>{let k=0;for(let p=N[i].parent;p;p=N[p].parent)k++;return k};return Math.max(...ls.queue.filter(c=>c.kind==='n').map(c=>d(c.id)))})()"

@@ -8,7 +8,7 @@ errs=[]
 def check(name,cond,extra=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))
     if not cond: errs.append(name)
-D=json.loads((ROOT/'datasets'/'urinary-system.json').read_text(encoding='utf-8'))
+D=json.loads((ROOT.parent/'buecher'/'urinary-system.json').read_text(encoding='utf-8'))
 with sync_playwright() as pw:
     b=pw.chromium.launch(); pg=b.new_context(viewport={'width':390,'height':800}).new_page(); je=[]; pg.on('pageerror',lambda e:je.append(str(e)))
     ev=pg.evaluate

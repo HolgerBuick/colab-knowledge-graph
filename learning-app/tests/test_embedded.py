@@ -12,12 +12,12 @@ def check(name,cond,extra=''):
 HOST='''<!doctype html><html><body style="margin:0"><script>window.got=[];addEventListener('message',e=>got.push(e.data));
 function put(h){document.querySelector('iframe')?.remove();got=[];const f=document.createElement('iframe');f.style='width:100%;height:560px;border:0';f.src='de.html'+h;document.body.append(f)}</script></body></html>'''
 class H(http.server.SimpleHTTPRequestHandler):
-    def __init__(s,*a,**k): super().__init__(*a,directory=str(APP),**k)
+    def __init__(s,*a,**k): super().__init__(*a,directory=str(APP.parent),**k)
     def log_message(s,*a): pass
     def do_GET(s):
-        if s.path=='/host': b=HOST.encode(); s.send_response(200); s.send_header('Content-Type','text/html'); s.end_headers(); s.wfile.write(b); return
+        if s.path=='/learning-app/host': b=HOST.encode(); s.send_response(200); s.send_header('Content-Type','text/html'); s.end_headers(); s.wfile.write(b); return
         super().do_GET()
-srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),H); threading.Thread(target=srv.serve_forever,daemon=True).start(); URL='http://127.0.0.1:%d/'%srv.server_address[1]
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),H); threading.Thread(target=srv.serve_forever,daemon=True).start(); URL='http://127.0.0.1:%d/learning-app/'%srv.server_address[1]
 with sync_playwright() as pw:
     b=pw.chromium.launch(); ctx=b.new_context(viewport={'width':390,'height':600},locale='de-DE'); pg=ctx.new_page(); je=[]
     pg.on('pageerror',lambda e:je.append(str(e)))
@@ -50,7 +50,7 @@ with sync_playwright() as pw:
         f.click('#warnGo'); check(mode+': one tap opens it',ev("[selId,curView.k]")==['femur','n'] and ev("$('#warn').hidden"))
     # ---- for offline use: files are kept, the library stays as it is
     n=ev("Object.keys(lib).length"); pg.evaluate("put('')"); pg.wait_for_function("got.some(m=>m.method==='offline'&&(m.params.fehler||m.params.fertig===m.params.gesamt))",timeout=60000)
-    last=pg.evaluate("got.filter(m=>m.method==='offline').pop().params"); f=frame(); ev=f.evaluate; check('keeps all files, adds nothing',last=={'fertig':15,'gesamt':15} and ev("Object.keys(lib).length")==n,last)
+    last=pg.evaluate("got.filter(m=>m.method==='offline').pop().params"); f=frame(); ev=f.evaluate; check('keeps all files, adds nothing',last=={'fertig':18,'gesamt':18} and ev("Object.keys(lib).length")==n,last)
     ctx.set_offline(True); ev("location.replace('#id=nervous-system/'+encodeURIComponent('brain'))"); f.wait_for_function("curTitle==='Human Nervous System'",timeout=15000); check('a new dataset opens without internet',ev("selId")=='brain'); ctx.set_offline(False)
     # ---- two windows, one progress
     p2=ctx.new_page(); p2.on('pageerror',lambda e:je.append(str(e))); p2.goto(URL+'de.html#id=skeletal-system/femur'); p2.wait_for_selector('html[data-ready]'); e2=p2.evaluate
