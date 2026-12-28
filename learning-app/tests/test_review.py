@@ -122,8 +122,9 @@ with sync_playwright() as pw:
     # ---- text size, status-bar colour
     pg.click('[data-tab=m]'); pg.click('#more [data-m=fz]'); fs=ev(pg,"parseFloat(getComputedStyle(document.body).fontSize)")
     check('text size: Large makes the text bigger',fs>16 and ev(pg,"localStorage.getItem('wg_fz')")=='1.13',fs)
-    ev(pg,"theme='auto';cycleTheme()"); check('dark theme colours the phone\'s status bar',ev(pg,"[...document.querySelectorAll('meta[name=theme-color]')].every(m=>m.content==='#1b1e26')"))
-    ev(pg,"cycleTheme();cycleTheme()"); check('auto theme: one colour per mode',ev(pg,"[...document.querySelectorAll('meta[name=theme-color]')].map(m=>m.content).join()")=='#ffffff,#1b1e26')
+    metas="[...document.querySelectorAll('meta[name=theme-color]')].map(m=>m.content).join()"
+    ev(pg,"Aussehen.setze('dunkel')"); check('dark theme colours the phone\'s status bar',set(ev(pg,metas).split(','))=={'#0d1320'},ev(pg,metas))
+    ev(pg,"Aussehen.setze('hell')"); check('light theme colours the phone\'s status bar',set(ev(pg,metas).split(','))=={'#eef1f8'},ev(pg,metas)); ev(pg,"Aussehen.setze('dunkel')")
     # ---- storage line
     ev(pg,"openImgSt()"); pg.wait_for_function("document.querySelector('#ist_quota').textContent.length>10",timeout=5000)
     check('storage dialog says how much the app uses','This app uses' in pg.inner_text('#ist_quota'),pg.inner_text('#ist_quota'))
@@ -218,7 +219,7 @@ with sync_playwright() as pw:
     check('match pairs never shows two identical descriptions',pairs_ok)
     # ---- share the app: link dialog, share sheet, copy
     pg3.evaluate("window.__sh=null;navigator.share=d=>{window.__sh=d;return Promise.resolve()};window.__cp=null;Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>{window.__cp=t;return Promise.resolve()}},configurable:true})")
-    pg3.evaluate("showMore()"); pg3.click('[data-m=shareapp]'); pg3.wait_for_selector('#dShareApp[open]')
+    pg3.evaluate("showMore()"); pg3.click('hb-menue .hb-teilen'); pg3.wait_for_selector('#dShareApp[open]')
     url=pg3.input_value('#saUrl')
     check('share: the dialog shows the app address (Pages address when opened from a file)',url=='https://holgerbuick.github.io/colab-knowledge-graph/learning-app/',url)
     pg3.click('#saShare'); pg3.wait_for_timeout(200)

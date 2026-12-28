@@ -107,6 +107,9 @@ def load():
 CODE = re.compile(r'^(?:[#.\[]|data-|[a-z][\w-]*(?:[ ,:.][#.\[]?[a-z][\w-]*)*$|[\w-]+=|https?:|&\w+;$|[a-z]+[A-Z]\w*$|[A-Z]?[\w./-]*[_/\\][\w./\\-]*$)')
 def build(listonly=False):
     src = (HERE / 'index.html').read_text(encoding='utf-8'); raw, seg, keep, errs = load(); used = set(); miss = {}
+    # menue.js (aus dem Baukasten) bringt seine zwei Sprachen selbst mit und bleibt Zeichen für Zeichen gleich
+    block = re.search(r'// Das Gemeinsame im Menü.*?(?=\n</script>)', src, re.S).group(0)
+    src = src.replace(block, '/*MENUE*/')
     for ln, a, b in raw:
         if a not in src: errs.append(f'Zeile {ln}: Codestelle kommt nicht vor: {a[:80]}')
         src = src.replace(a, b)
@@ -136,7 +139,7 @@ def build(listonly=False):
     ti = re.search(r'<title>.*?</title>', head)
     head = head[:ti.start()] + conv(ti.group(0), 1, '') + head[ti.end():] if ti else head
     out = head + conv(body, 0, '') + js + tail
-    out = out.replace('<html lang="en"', '<html lang="de"')
+    out = out.replace('<html lang="en"', '<html lang="de"').replace('/*MENUE*/', block)
     for t in sorted(set(seg) - used): errs.append(f'unbenutzter Baustein: {t[:80]}')
     if listonly:
         for t, w in sorted(miss.items(), key=lambda x: x[1]): print(f'{w}\t{t}')

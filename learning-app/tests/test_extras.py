@@ -42,9 +42,9 @@ with sync_playwright() as pw:
     check('"with my note" filter',pg.locator('#tree .tl').count()>=1 and any('Heart' in n for n in pg.locator('#tree .tl').all_inner_texts()))
     # theme
     check('theme starts dark, like the other apps',pg.evaluate("document.documentElement.dataset.theme")=='dark')
-    pg.evaluate("cycleTheme()"); check('theme -> light',pg.evaluate("document.documentElement.dataset.theme")=='light')
-    pg.evaluate("cycleTheme()"); check('theme -> auto',pg.evaluate("document.documentElement.dataset.theme")==None)
-    pg.evaluate("cycleTheme()"); check('theme -> dark',pg.evaluate("document.documentElement.dataset.theme")=='dark')
+    pg.evaluate("Aussehen.setze('hell')"); check('theme -> light',pg.evaluate("document.documentElement.dataset.theme")=='light')
+    pg.evaluate("Aussehen.setze('auto')"); check('theme -> auto follows the phone',pg.evaluate("Aussehen.wahl()")=='auto')
+    pg.evaluate("Aussehen.setze('dunkel')"); check('theme -> dark',pg.evaluate("document.documentElement.dataset.theme")=='dark')
     # goal / streak / history
     pg.evaluate("showToday()"); check('Today shows goal line','answers today' in pg.inner_text('#detail'))
     pg.evaluate("showLearn()"); pg.wait_for_timeout(300)
