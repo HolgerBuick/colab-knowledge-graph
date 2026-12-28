@@ -20,7 +20,7 @@ with sync_playwright() as pw:
     # where am I: every page belongs to one of four places and has a way up
     ev("ACT.helpok();showToday()"); check('the explanation goes away for good',pg.locator('#helpBox').count()==0)
     for js,tab,up in (("showToday()",'t',''),("showPractice()",'l',''),("showMore()",'m',''),("showLearn()",'l','‹ Learn'),("showCards()",'l','‹ Learn'),("showQuiz()",'l','‹ Learn'),("showStudy()",'l','‹ Learn'),("showProgress()",'l','‹ Learn'),("showCases()",'l','‹ Learn'),("showRoots()",'l','‹ Learn'),("showConf()",'l','‹ Learn'),("showHear()",'l','‹ Learn'),("showPractice('speed')",'l','‹ Learn'),("selectNode('humerus')",'o','‹ Browse'),("showMap('humerus')",'o','‹ Humerus'),("showRoute('humerus')",'o','‹ Humerus'),("showSummary('humerus')",'o','‹ Humerus'),("showCmp('humerus')",'o','‹ Humerus'),("showEdge(data.edges[0].id)",'o','‹ ')):
-        ev(js); on=ev("[...document.querySelectorAll('.tabs .on')].map(x=>x.dataset.tab).join()"); c=pg.inner_text('#crumbs') if pg.is_visible('#crumbs') else ''
+        ev(js); on=ev("[...document.querySelectorAll('.tabs .on,.top .on')].map(x=>x.dataset.tab).join()"); c=pg.inner_text('#crumbs') if pg.is_visible('#crumbs') else ''
         check('place and way up: '+js,on==tab and (c.startswith(up) if up else c==''),(on,c))
     ev("showMore()"); ev("saveEntry(curTitle,lib[curTitle])"); check('an update in the background does not leave the page More',ev("curView.k")=='a' and pg.is_visible('#more'))
     ev("showCards()"); pg.click('#crumbs .lk'); check('the line on top leads to the start page of Learn',ev("curView.k")=='g'); ev("selectNode('humerus')"); pg.click('#crumbs .root'); check('or to the outline, structure still marked',ev("curView.k")=='o' and pg.is_visible('.tr.sel'))

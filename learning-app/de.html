@@ -28,7 +28,9 @@
   male();
 })();
 </script>
-<script>// Das Gemeinsame im Menü ⋯ jeder App (baukasten VERTRAG.md, „Gemeinsame Bedienung“). Diese Datei ist in jeder App gleich.
+<script>// Das Gemeinsame im Menü ⋯ und in der Leiste oben jeder App (baukasten VERTRAG.md, „Gemeinsame Bedienung“). Diese Datei ist in jeder App gleich.
+// Die Leiste: links der Name (Klasse hb-name), rechts Lego-Knopf (bk-knopf) und ⋯ (hb-mehr), Knöpfe mit Klasse hb-rund.
+// Maße und Schrift stehen hier; wo die Leiste liegt und welche Farben sie hat, sagt die App: oben 8px (plus Rand des Geräts), seitlich 10px, Abstand 8px.
 // <hb-menue name="…"> zeigt immer in derselben Reihenfolge: Als App installieren · Als Datei herunterladen · App teilen ·
 // Hell oder dunkel · Impressum. Was nur eine App hat, steht daneben, nicht hier drin.
 // Merkmale: name, adresse (zum Teilen), datei und datei-zusatz (Download), recht (eigene Impressum-Seite).
@@ -50,6 +52,9 @@ hb-menue .hb-wort{font-size:13px;opacity:.75;margin-top:4px}
 hb-menue .hb-melde:empty{display:none}hb-menue .hb-melde{margin:0;font-size:14px}
 hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-decoration:underline}`;
   const drin = window.parent !== window;
+  const LEISTE = `.hb-name{box-sizing:border-box!important;height:44px!important;margin:0!important;padding:0!important;font:700 16px/44px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;white-space:nowrap!important;flex:none!important}
+.hb-name *{color:inherit!important;font:inherit!important}
+.hb-rund,.bk-knopf{box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border-radius:50%!important;flex:none!important;font-size:20px!important;line-height:1!important;text-align:center!important}` + (drin ? '.hb-name{display:none!important}' : '');
   const installiert = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const apfel = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   let angebot = null, fertig = false;
@@ -57,7 +62,7 @@ hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-d
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); angebot = e; });
   addEventListener('appinstalled', () => { angebot = null; fertig = true; neu(); });
   new MutationObserver(neu).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: STIL }));
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: STIL + LEISTE }));
 
   window.customElements.define('hb-menue', class extends HTMLElement {
     connectedCallback() { alle.add(this); this.male(); }
@@ -125,7 +130,8 @@ button.p:hover{color:var(--pt);border-color:var(--ac)}
 button.d{color:var(--dng)}
 .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .hint{color:var(--mut)}.pad{padding:14px}
-.top{display:flex;gap:8px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--bd)}
+.top #q{box-sizing:border-box;height:44px;min-height:44px}
+.top{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:var(--card);border-bottom:1px solid var(--bd)}
 #warn{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;background:var(--bad);border-bottom:1px solid var(--badb);font-size:calc(14px*var(--fz,1))}#warn[hidden]{display:none}#upd{display:flex;gap:10px;align-items:center;padding:9px 12px;background:var(--acl);border-bottom:1px solid var(--ac);font-size:calc(14px*var(--fz,1))}#upd[hidden]{display:none}#inst{display:flex;gap:8px;align-items:center;padding:9px 12px;background:var(--acl);border-bottom:1px solid var(--ac);font-size:calc(14px*var(--fz,1))}#inst[hidden]{display:none}#inst span{flex:1}#inst button{min-height:32px;padding:2px 10px}.steps{margin:8px 0 0;padding-left:20px}.steps li{margin:6px 0}#upd span{flex:1}#upd button{min-height:32px;padding:2px 10px}#warn span{flex:1}#warn button{min-height:32px;padding:2px 10px}
 #sugg{position:relative;flex:1}
 #list{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px #0003;z-index:20;max-height:50vh;overflow:auto;display:none}
@@ -272,18 +278,23 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 .ways.two{grid-template-columns:repeat(auto-fill,minmax(calc(150px*var(--fz,1)),1fr))}.ways.two button{align-items:flex-start;gap:7px;padding:10px 8px}.ways.two i{font-size:calc(18px*var(--fz,1));width:1.2em}.ways.two b{font-size:calc(14px*var(--fz,1))}
 #csys{margin:8px 0 0}.exr{padding:8px 0 2px}.exr small{display:block;color:var(--mut);font-size:calc(13px*var(--fz,1))}#help p{margin:6px 0}
 /* shown inside another page with little height: that page has a search of its own, the room goes to the card */
-@media(max-height:520px){#dSug>.hint:not(#sstat){display:none}.hosted .top:not(:focus-within),.hosted .tabs i,.hosted #detail:has(.lp)>h2,.hosted #detail:has(.lp)>.sbt{display:none}.hosted .tabs button{min-height:38px;font-size:13px;padding:2px}.hosted #crumbs{padding-block:6px}.hosted #detail:has(.lp){padding-top:6px}}
+@media(max-height:520px){#dSug>.hint:not(#sstat){display:none}.hosted .tabs i,.hosted #detail:has(.lp)>h2,.hosted #detail:has(.lp)>.sbt{display:none}.hosted .tabs button{min-height:38px;font-size:13px;padding:2px}.hosted #crumbs{padding-block:6px}.hosted #detail:has(.lp){padding-top:6px}}
 @media(min-width:801px){.top{order:-2}.tabs{order:-1;border-top:0;border-bottom:1px solid var(--bd)}.tabs button{flex:0 1 150px;flex-direction:row;gap:8px;font-size:14px;min-height:44px}}
 /* The button into "Baukasten" looks the same in all apps (there: VERTRAG.md, "Gemeinsame Bedienung") */
 .bk-knopf {display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box; width:44px; height:44px; padding:0; border-radius:50%; font-size:20px; line-height:1; text-decoration:none;} .bk-knopf[hidden] {display:none;}
 .bk-knopf{border:1px solid var(--bd);background:var(--card);color:inherit;align-self:center}
+.hb-mehr{border:1px solid var(--bd);background:var(--card);color:inherit;align-self:center}.top .hb-mehr.on{color:var(--ac);border-color:var(--ac)}
+@media(max-height:520px){.hosted .top:not(:focus-within){position:fixed;right:0;top:0;z-index:4;padding:2px;border:0;background:none}.hosted .top:not(:focus-within)>:not(.hb-mehr){display:none}
+.hosted .top:not(:focus-within)~* #crumbs{padding-right:54px}}
 </style>
 </head>
 <body>
 <div id="app">
 <header class="top">
+  <b class="hb-name">Lern-App</b>
   <div id="sugg"><input id="q" type="search" placeholder="Alles durchsuchen…" autocomplete="off"><div id="list"></div></div>
   <a class="bk-knopf" id="bkKnopf" target="_blank" rel="noopener" aria-label="Im Baukasten öffnen" title="Im Baukasten öffnen" href="https://holgerbuick.github.io/baukasten/?apps=lernen"><svg viewBox="0 0 512 512" aria-hidden="true" style="width:28px;height:28px;flex:none;stroke:none"><rect width="512" height="512" rx="112" fill="#1f5fbf"/><path fill="#ffc93c" d="M142 116h78v38h72v-38h78v38h36v116H106V154h36z"/><path fill="#fff" d="M106 270h150v116H106z"/><path fill="#c8302b" d="M256 270h150v116H256z"/></svg></a>
+  <button type="button" class="hb-rund hb-mehr" data-tab="m" aria-label="Mehr" title="Mehr">⋯</button>
 </header>
 <div id="warn" role="alert" hidden><span id="warnTx"></span><button id="warnGo" class="p" hidden></button><button id="warnX" aria-label="Ausblenden">✕</button></div>
 <div id="upd" role="status" hidden><span>Eine neue Version der App ist bereit.</span><button class="p" id="updGo">Aktualisieren</button><button id="updX" aria-label="Später">✕</button></div>
@@ -329,7 +340,7 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 <button data-m="unlink" id="mUnlink" style="display:none"><i aria-hidden="true">✖</i><span><b>Verknüpfung lösen</b><small>Nicht mehr dort speichern</small></span></button></div></details>
 </div></section>
 </div>
-<nav class="tabs"><button data-tab="t"><i aria-hidden="true">🏠</i><span>Heute</span></button><button data-tab="l"><i aria-hidden="true">🎓</i><span>Lernen</span></button><button data-tab="o"><i aria-hidden="true">📖</i><span>Nachschlagen</span></button><button data-tab="m"><i aria-hidden="true">⋯</i><span>Mehr</span></button></nav>
+<nav class="tabs"><button data-tab="t"><i aria-hidden="true">🏠</i><span>Heute</span></button><button data-tab="l"><i aria-hidden="true">🎓</i><span>Lernen</span></button><button data-tab="o"><i aria-hidden="true">📖</i><span>Nachschlagen</span></button></nav>
 </div>
 
 <div id="toast" role="status"></div>
@@ -737,7 +748,7 @@ function load(d,noSave,keep){
 /* ---------- Navigation ---------- */
 /* four places, each with a start page: t Today, l Learn, o Browse (outline; 'd' = a page inside it), m More.
    Every page below a start page has a line on top that leads one step up (upTo) */
-const goTab=t=>{const on=t==='d'?'o':t==='o'&&!curTitle?'t':t;$('#app').classList.toggle('detail',t!=='o');$('#app').classList.toggle('more',t==='m');document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===on);b.dataset.tab===on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})};
+const goTab=t=>{const on=t==='d'?'o':t==='o'&&!curTitle?'t':t;$('#app').classList.toggle('detail',t!=='o');$('#app').classList.toggle('more',t==='m');document.querySelectorAll('.tabs button,.top [data-tab]').forEach(b=>{b.classList.toggle('on',b.dataset.tab===on);b.dataset.tab===on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})};
 const upTo=(at,l)=>{$('#crumbs').innerHTML=`<span class="lk" ${at} tabindex="0" role="link">‹ ${l}</span>`},upLearn=()=>upTo('data-m="practice"','Lernen'),upNode=id=>N[id]?upTo(`data-go="${esc(id)}"`,esc(N[id].name)):upTo('data-act="outline"','Nachschlagen');
 const HELP=()=>'<p>🏠 <b>Heute</b>: was heute dran ist und wie weit du bist.</p><p>🎓 <b>Lernen</b>: Karten, Quiz, Fälle, Spiele, dein Fortschritt.</p><p>📖 <b>Nachschlagen</b>: alles geordnet. Antippen zeigt die Erklärung.</p><p>⋯ <b>Mehr</b>: Datensätze, Sprache, Schriftgröße, Sicherung.</p><p class="hint">Die blaue Zeile oben auf einer Seite (‹) führt eine Stufe zurück.</p>';
 function showMore(){selE=null;ed=null;$('#helpTx').innerHTML=HELP();goTab('m');$('#pDetail').scrollTop=0;pushView({k:'a'})}

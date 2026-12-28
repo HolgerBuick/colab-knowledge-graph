@@ -26,7 +26,7 @@ with sync_playwright() as pw:
     pg.add_init_script("document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.add('cfg'))")   # choices above the card are open
     pg.on('pageerror',lambda e:je.append(str(e)))
     pg.goto(URL); ready(pg)
-    check('four places: Today, Learn, Browse, More',pg.locator('.tabs button span').all_inner_texts()==['Today','Learn','Browse','More'])
+    check('four places: Today, Learn, Browse below, More at the top',pg.locator('.tabs button span').all_inner_texts()==['Today','Learn','Browse'] and pg.is_visible('.top .hb-mehr'))
     pg.click('[data-tab=l]'); check('empty start: Learn asks for a dataset first',pg.is_visible('#toast') and 'Import a dataset' in pg.inner_text('#toast'))
     pg.click('[data-wel]'); pg.set_input_files('#file',[str(fa),str(fb)]); pg.wait_for_function("document.querySelector('#title').textContent==='Alpha set'")
     pg.wait_for_function("Object.keys(lib).length===2")
