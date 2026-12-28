@@ -79,7 +79,7 @@ with sync_playwright() as pw:
     check('tap on the name: a short list, the open one marked',pg.locator('#dTop [data-lload]').count()==3 and pg.inner_text('#dTop .on').strip().endswith('Topic A (2)') and pg.locator('#dTop [data-ldel]').count()==0)
     pg.click('#dTop [data-lload="Topic B"]'); wait_title(pg,'Topic B'); pg.wait_for_timeout(500)
     check('one tap changes the topic and stays in the outline',pg.evaluate("curView.k")=='o' and not pg.is_visible('#dTop') and pg.is_visible('#tree'))
-    pg.click('#title'); pg.mouse.click(200,780); pg.wait_for_timeout(500); check('a tap beside the list closes it',not pg.is_visible('#dTop') and pg.inner_text('#title')=='Topic B')
+    pg.click('#title'); pg.mouse.click(200,30); pg.wait_for_timeout(500); check('a tap beside the list closes it',not pg.is_visible('#dTop') and pg.inner_text('#title')=='Topic B')
     pg.click('#title'); pg.go_back(); pg.wait_for_timeout(500); check('the back button closes it',not pg.is_visible('#dTop') and pg.evaluate("curView.k")=='o')
     pg.click('#title'); pg.click('#dTop [data-lcat]'); pg.wait_for_timeout(600); check('the last line leads to the page with all topics',pg.is_visible('#dCat') and not pg.is_visible('#dTop')); pg.click('#dCat [data-close]'); pg.wait_for_timeout(500)
 

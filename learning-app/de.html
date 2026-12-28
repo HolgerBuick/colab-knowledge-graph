@@ -34,6 +34,8 @@
 // <hb-menue name="…"> zeigt immer in derselben Reihenfolge: Als App installieren · Als Datei herunterladen · App teilen ·
 // Hell oder dunkel · Impressum. Was nur eine App hat, steht daneben, nicht hier drin.
 // Merkmale: name, adresse (zum Teilen), datei und datei-zusatz (Download), recht (eigene Impressum-Seite).
+// Fenster: Am Handy kommt jedes von unten (jeder modale <dialog>, sonst Klasse hb-blatt), zu geht es mit ✕ oben rechts (hb-zu)
+// oder durch Antippen daneben. Kopfzeile mit Titel: <div class="hb-kopf"><b class="hb-titel">…</b><button class="hb-zu">✕</button></div>
 // Eine App, die beim Teilen oder Installieren mehr kann, fängt 'hb-teilen' oder 'hb-installieren' mit preventDefault() ab.
 (() => {
   if (window.customElements.get('hb-menue')) return;
@@ -57,12 +59,24 @@ hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-d
 .hb-rund,.bk-knopf{box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border-radius:50%!important;flex:none!important;font-size:20px!important;line-height:1!important;text-align:center!important}` + (drin ? '.hb-name{display:none!important}' : '');
   const installiert = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const apfel = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const FENSTER = `@media (max-width:700px){dialog:modal,.hb-blatt{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;margin:0!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;max-height:88dvh!important;border-radius:18px 18px 0 0!important;overflow:auto!important;transform:none!important;overscroll-behavior:contain}.hb-blatt{z-index:40!important}}
+.hb-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;grid-column:1/-1}.hb-titel{font:700 18px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0}
+.hb-zu{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border:1px solid color-mix(in srgb,currentColor 28%,transparent)!important;border-radius:50%!important;background:transparent!important;color:inherit!important;font:18px/1 system-ui,sans-serif!important;flex:none!important;cursor:pointer;box-shadow:none!important}
+.hb-zu[hidden]{display:none!important}.hb-zu.hb-schwebt{float:right!important;position:sticky!important;top:0!important;z-index:2;background:inherit!important;margin:-6px -6px 4px 8px!important}`;
   let angebot = null, fertig = false;
+  // Antippen neben ein Fenster schließt es, außer man hat dort etwas zum Tippen (nichts soll verloren gehen)
+  let unten = null;
+  addEventListener('pointerdown', e => { unten = e.target; }, true);
+  addEventListener('click', e => {
+    const d = e.target; if (d !== unten || !(d instanceof window.HTMLDialogElement) || !d.open || d.querySelector('textarea')) return;
+    const r = d.getBoundingClientRect(); if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) return;
+    if (d.dispatchEvent(new Event('cancel', { cancelable: true }))) d.close();
+  });
   const alle = new Set(), neu = () => alle.forEach(m => m.male());
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); angebot = e; });
   addEventListener('appinstalled', () => { angebot = null; fertig = true; neu(); });
   new MutationObserver(neu).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: STIL + LEISTE }));
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: STIL + LEISTE + FENSTER }));
 
   window.customElements.define('hb-menue', class extends HTMLElement {
     connectedCallback() { alle.add(this); this.male(); }
@@ -344,7 +358,7 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 </div>
 
 <div id="toast" role="status"></div>
-<dialog id="dImgSt"><h3>Speicher und Bilder</h3>
+<dialog id="dImgSt"><button type="button" class="hb-zu hb-schwebt" data-close aria-label="Schließen">✕</button><h3>Speicher und Bilder</h3>
   <p class="hint" id="ist_quota" style="margin-top:0"></p>
   <p id="ist_now"></p><p class="hint" id="ist_stat"></p>
   <div class="row"><button class="p" id="ist_dir">📁 Ordner / SD-Karte wählen</button><button id="ist_perm" hidden>🔓 Zugriff erlauben</button><button id="ist_db">Browser-Speicher verwenden</button></div>
@@ -355,27 +369,27 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
   <div class="box"><b>Unbenutzte Bilder</b>
     <p class="hint">Jedes Bild wird einmal unter seiner Internetadresse gespeichert. Löschst du einen Datensatz, bleiben seine Bilder da und sind bei einem neuen Import wieder verfügbar. Hier entfernst du die Bilder, die kein Datensatz deiner Bibliothek verwendet.</p>
     <button id="ist_clean">🧹 Unbenutzte Bilder entfernen</button></div>
-  <div class="row"><button data-close>Schließen</button></div></dialog>
-<dialog id="dImg"><img id="zimg" alt="" data-close><p id="zcap"></p><div class="row"><a id="zopen" class="lk" target="_blank" rel="noopener">Original öffnen ↗</a><button data-close>Schließen</button></div></dialog>
+  </dialog>
+<dialog id="dImg"><button type="button" class="hb-zu hb-schwebt" data-close aria-label="Schließen">✕</button><img id="zimg" alt="" data-close><p id="zcap"></p><div class="row"><a id="zopen" class="lk" target="_blank" rel="noopener">Original öffnen ↗</a></div></dialog>
 
-<dialog id="dSug"><h3 id="sugT" tabindex="-1" autofocus>Bildvorschläge</h3>
+<dialog id="dSug"><button type="button" class="hb-zu hb-schwebt" data-close aria-label="Schließen">✕</button><h3 id="sugT" tabindex="-1" autofocus>Bildvorschläge</h3>
   <details id="sMore" class="adv"><summary>Mit anderen Worten suchen</summary>
   <input id="sq" type="search" enterkeyhint="search" autocomplete="off" aria-label="Suchwort" placeholder="Suchwort" style="width:100%">
   <label style="margin-top:6px">Quelle</label><select id="sSrc"><option value="all">Alle Quellen</option><option value="wikipedia">Wikipedia (Bilder aus dem Artikel)</option><option value="drawings">Lehrbilder (OpenStax, Blausen, Servier, Gray)</option><option value="wikidata">Wikidata (passt am besten, wenige Treffer)</option><option value="commons">Wikimedia Commons (alles)</option><option value="wellcome">Wellcome Collection (historische Anatomiezeichnungen)</option></select></details>
   <p class="hint" style="font-size:12px;margin:6px 0 0">Tippe auf ein Bild, um es anzufügen. Link, Urheber und Lizenz werden mitgespeichert.</p>
   <div id="sstat" class="hint" aria-live="polite"></div><div id="sgrid"></div>
-  <div class="row"><button data-close>Schließen</button></div></dialog>
+  </dialog>
 
 <dialog id="dAsk"><p id="askMsg" style="margin-top:0"></p><div class="row"><button id="askYes" class="p">OK</button><button id="askNo">Abbrechen</button></div></dialog>
 
-<dialog id="dChk"><h3>Datenprüfung</h3><div id="chkBody"></div><div class="row"><button data-close>Schließen</button></div></dialog>
+<dialog id="dChk"><button type="button" class="hb-zu hb-schwebt" data-close aria-label="Schließen">✕</button><h3>Datenprüfung</h3><div id="chkBody"></div></dialog>
 
-<dialog id="dInst"><h3>App installieren</h3>
+<dialog id="dInst"><button type="button" class="hb-zu hb-schwebt" data-close aria-label="Schließen">✕</button><h3>App installieren</h3>
   <p id="instWhy" class="hint" style="margin-top:0">Installiert öffnet sich die App wie jede andere, startet ohne Internet und behält Datensätze, Lernstand und Bilder auf diesem Gerät.</p>
   <div id="instSteps"></div>
-  <div class="row"><button class="p" id="instNow" hidden>Jetzt installieren</button><button data-close>Schließen</button></div></dialog>
+  <div class="row"><button class="p" id="instNow" hidden>Jetzt installieren</button></div></dialog>
 
-<dialog id="dSrs"><h3>Lerneinstellungen</h3>
+<dialog id="dSrs"><button type="button" class="hb-zu hb-schwebt" data-close aria-label="Schließen">✕</button><h3>Lerneinstellungen</h3>
   <div class="sgrp"><b>1 · Wie du lernst</b>
     <label for="s_mode">Lernmethode (für 🎓 Lernen)</label><select id="s_mode"></select>
     <p class="hint" id="s_modeinfo"></p>
@@ -400,23 +414,23 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
     </details>
   </div>
   <div id="s_err" style="color:var(--dng);margin-top:8px"></div>
-  <div class="row"><button class="p" id="bSrs">Speichern</button><button id="bSrsDef">Standardwerte</button><button data-close>Schließen</button></div></dialog>
+  <div class="row"><button class="p" id="bSrs">Speichern</button><button id="bSrsDef">Standardwerte</button></div></dialog>
 
-<dialog id="dPlan"><h3>📅 Lernplan bis zu einem Datum</h3>
+<dialog id="dPlan"><button type="button" class="hb-zu hb-schwebt" data-close aria-label="Schließen">✕</button><h3>📅 Lernplan bis zu einem Datum</h3>
   <p class="hint" style="margin-top:0">Zum Beispiel für eine Prüfung. Die App rechnet aus, wie viele neue Karten pro Tag nötig sind, und hält die letzten Tage zum Wiederholen frei.</p>
   <label for="p_date">Datum</label><input type="date" id="p_date">
   <label class="chk" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="p_core" style="width:20px;height:20px;flex:none"> Nur das ⭐ Wichtigste</label>
   <details class="adv"><summary id="p_sum"></summary><div id="p_ds"></div></details>
   <p id="p_info" class="sec note" aria-live="polite"></p>
-  <div class="row"><button class="p" id="p_ok">Speichern</button><button class="d" id="p_end">Plan beenden</button><button data-close>Schließen</button></div></dialog>
+  <div class="row"><button class="p" id="p_ok">Speichern</button><button class="d" id="p_end">Plan beenden</button></div></dialog>
 
-<dialog id="dSave"><h3>💾 Fortschritt sichern</h3>
+<dialog id="dSave"><button type="button" class="hb-zu hb-schwebt" data-close aria-label="Schließen">✕</button><h3>💾 Fortschritt sichern</h3>
   <p id="cl_where" style="margin:0 0 10px"></p>
   <div class="box" id="cl_box" hidden><b>☁ Online: für mehrere Geräte</b><div id="cl_in"></div><p id="cl_msg" class="hint" aria-live="polite" style="margin:8px 0 0"></p></div>
   <div class="box"><b>📄 Als kleine Datei</b><p class="hint" style="margin:6px 0">Enthält deinen Fortschritt, Notizen, Bildlinks und eigene Einträge. Bewahre sie woanders auf, zum Beispiel in Google Drive oder in einer Mail an dich selbst.</p>
   <div class="row"><button data-m="share" id="mShare" style="display:none">📤 Datei verschicken</button><button data-m="backup">⬇ In Downloads speichern</button><button data-m="restore">📂 Aus Datei zurückholen</button></div></div>
-  <div class="row"><button data-close>Schließen</button></div></dialog>
-<dialog id="dPics"><h3>🤝 Zusammen lernen</h3>
+  </dialog>
+<dialog id="dPics"><button type="button" class="hb-zu hb-schwebt" data-close aria-label="Schließen">✕</button><h3>🤝 Zusammen lernen</h3>
   <div class="box"><b id="gr_t">👥 Lerngruppe</b><div id="gr_in"></div><p id="gr_msg" class="hint" aria-live="polite" style="margin:8px 0 0"></p></div>
   <details class="adv" id="shBox" hidden><summary>Bilder mit allen teilen</summary>
   <p class="hint">Wer ein gutes Bild gefunden hat, kann anderen damit helfen. Beides ist freiwillig und lässt sich jederzeit abschalten.</p>
@@ -425,28 +439,28 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
   <div class="box"><label class="chk" style="display:flex;gap:10px;align-items:center;margin:0"><input type="checkbox" id="shTake" style="width:22px;height:22px;flex:none;margin:0"> <b style="font-size:calc(15px*var(--fz,1));color:var(--tx)">Bilder von anderen zeigen</b></label>
   <p class="hint" style="margin:8px 0 0">Sie erscheinen auf der Seite der Struktur. Du entscheidest, welche du übernimmst. Niemand prüft die Bilder vorher.</p><p id="shTakeSt" style="margin:8px 0 0"></p><div class="row"><button class="p" id="shAll" hidden></button></div></div>
   <p id="shMsg" class="hint" aria-live="polite"></p></details>
-  <div class="row"><button data-close>Schließen</button></div></dialog>
-<dialog id="dShareApp"><h3>App teilen</h3>
+  </dialog>
+<dialog id="dShareApp"><button type="button" class="hb-zu hb-schwebt" data-close aria-label="Schließen">✕</button><h3>App teilen</h3>
   <p class="hint" style="margin-top:0">Verschicke diesen Link. Er öffnet die App im Browser; auf Android auf ⋮ → „App installieren“ (oder „Zum Startbildschirm hinzufügen“) tippen, dann bleibt sie wie eine App. Die App startet leer: Was gelernt werden soll, wählt man dort aus. Deine eigenen Datensätze und dein Lernstand werden nicht mitgeschickt (dafür gibt es 💾 Fortschritt sichern).</p>
   <div id="saQr"></div><p class="hint" style="text-align:center;margin:0 0 10px">Wer neben dir sitzt, kann das mit der Kamera scannen.</p>
   <input id="saUrl" readonly aria-label="Link zur App" style="width:100%">
-  <div class="row"><button class="p" id="saShare" hidden>📤 Teilen…</button><button id="saCopy">📋 Link kopieren</button><button data-close>Schließen</button></div></dialog>
-<dialog id="dCat"><h3>Themen</h3><div id="catList"></div><div class="row"><button data-close>Schließen</button></div></dialog>
+  <div class="row"><button class="p" id="saShare" hidden>📤 Teilen…</button><button id="saCopy">📋 Link kopieren</button></div></dialog>
+<dialog id="dCat"><button type="button" class="hb-zu hb-schwebt" data-close aria-label="Schließen">✕</button><h3>Themen</h3><div id="catList"></div></dialog>
 
 <dialog id="dTop" aria-label="Thema wechseln"></dialog>
 
-<dialog id="dData">
+<dialog id="dData"><button type="button" class="hb-zu hb-schwebt" data-close aria-label="Schließen">✕</button>
   <h3>Datensatz importieren</h3>
   <label>Wähle eine oder mehrere JSON-Dateien (Datensätze oder eine Datei aus „Fortschritt sichern“)</label><input type="file" id="file" accept=".json,.txt,application/json,text/plain" multiple>
   <label>…oder JSON hier einfügen</label>
   <textarea id="paste" placeholder='{"meta":{...},"nodes":[...],"edges":[...]}'></textarea>
   <div id="err"></div>
-  <div class="row"><button class="p" data-lcat>🌐 Fertige Themen</button><button id="bLoad">Eingefügtes JSON importieren</button><button id="bCur">Aktuellen Datensatz einfügen</button><button data-close>Schließen</button></div>
+  <div class="row"><button class="p" data-lcat>🌐 Fertige Themen</button><button id="bLoad">Eingefügtes JSON importieren</button><button id="bCur">Aktuellen Datensatz einfügen</button></div>
 </dialog>
 
 
 
-<dialog id="dPrompt"><h3>✨ Eigenes Thema erstellen</h3>
+<dialog id="dPrompt"><button type="button" class="hb-zu hb-schwebt" data-close aria-label="Schließen">✕</button><h3>✨ Eigenes Thema erstellen</h3>
   <p class="hint" style="margin-top:0">Eine KI wie ChatGPT oder Claude schreibt die Karten, diese App macht daraus ein Thema zum Lernen.</p>
   <div class="box"><b>1. Worum geht es?</b>
     <div class="row" role="group"><button data-pk="topic" aria-pressed="true">💡 Ein Thema</button><button data-pk="doc" aria-pressed="false">📄 Mein Dokument</button></div>
@@ -462,7 +476,7 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
     <textarea id="pans" aria-label="Antwort der KI" placeholder="Antwort einfügen" style="min-height:70px"></textarea>
     <div id="pErr" role="alert" style="color:var(--dng);margin-top:6px"></div>
     <div class="row"><button id="bMake" class="p">✓ Thema erstellen</button><button data-m="restore">📂 Die Antwort ist eine Datei</button></div></div>
-  <div class="row"><button data-close>Schließen</button></div>
+  
 </dialog>
 
 <script>
@@ -2569,7 +2583,7 @@ async function openTop(){
   if(!catItems.length)try{await loadIndex(true)}catch(e){}
   if(dlg.top.open)return;
   const g=topicGroups(),r=$('#title').getBoundingClientRect(),d=dlg.top,row=t=>`<button data-lload="${esc(t)}"${t===curTitle?' class="on" aria-current="true"':''}><i aria-hidden="true">${t===curTitle?'✓':''}</i><span>${esc(isBackup(t)?dsN(t):dsHead(t))}</span></button>`;
-  d.innerHTML=(isBackup(curTitle)?row(curTitle):'')+g.map(x=>(g.length>1&&x.name?`<div class="hint">${esc(x.name)}</div>`:'')+x.titles.map(row).join('')).join('')+'<button class="mg_" data-lcat><i aria-hidden="true">＋</i><span>Weitere Themen, eigenes erstellen</span></button>';
+  d.innerHTML='<button type="button" class="hb-zu hb-schwebt" data-close aria-label="Schließen">✕</button>'+(isBackup(curTitle)?row(curTitle):'')+g.map(x=>(g.length>1&&x.name?`<div class="hint">${esc(x.name)}</div>`:'')+x.titles.map(row).join('')).join('')+'<button class="mg_" data-lcat><i aria-hidden="true">＋</i><span>Weitere Themen, eigenes erstellen</span></button>';
   d.style.left=Math.max(10,r.left-6)+'px';d.style.top=r.bottom+6+'px';d.style.maxHeight='calc(100dvh - '+Math.round(r.bottom+20)+'px)';
   d.showModal();const on=d.querySelector('.on');if(on){on.focus({preventScroll:true});on.scrollIntoView({block:'nearest'})}
 }
