@@ -1,0 +1,1663 @@
+{
+ "meta": {
+  "title": "World History Across the Continents",
+  "label": "Weltgeschichte der Kontinente",
+  "language": "Deutsch",
+  "description": "Afrika, Asien, Amerika und der Pazifik: 56 Ereignisse mit Ort, Jahr, Ursachen und Folgen.",
+  "words": {
+   "top": "Hauptthema",
+   "about": "Was geschah",
+   "how": "Wie es dazu kam",
+   "consists": "Enthält",
+   "links": "Ursachen & Folgen",
+   "out": "Führte zu",
+   "in": "Ursachen",
+   "link": "Ursache und Folge",
+   "qlinkcard": "Was hat hier was bewirkt, und wie?",
+   "which": "Welches Ereignis ist das?",
+   "qpic": "Welches Ereignis zeigt dieses Bild?",
+   "qname": "Welches Ereignis wird hier beschrieben?",
+   "qpart": "Zu welchem Thema gehört {a}?",
+   "qlink": "Wie trug {a} zu {b} bei?",
+   "qto": "{a} → {c}: Wozu trug das bei?",
+   "qfrom": "{c}: Welches Ereignis trug so zu {a} bei?"
+  },
+  "open": {
+   "name": "Auf dem Globus zeigen",
+   "url": "https://holgerbuick.github.io/chronoglobe/?lang=de#{id}"
+  }
+ },
+ "nodes": [
+  {
+   "id": "thema-afrika",
+   "name": "Afrika",
+   "parent": null,
+   "etymology": "",
+   "function": "Königreiche, Handel, Eroberung und Unabhängigkeit südlich und nördlich der Sahara.",
+   "images": [],
+   "en": "Africa",
+   "kat": "macht"
+  },
+  {
+   "id": "thema-asien",
+   "name": "Asien",
+   "parent": null,
+   "etymology": "",
+   "function": "Frühe Städte, große Reiche, Erfindungen und neue Staaten von Indien bis Japan.",
+   "images": [],
+   "en": "Asia",
+   "kat": "macht"
+  },
+  {
+   "id": "thema-amerika",
+   "name": "Amerika",
+   "parent": null,
+   "etymology": "",
+   "function": "Kulturen vor Kolumbus und die Staaten, die auf die Kolonialzeit folgten.",
+   "images": [],
+   "en": "The Americas",
+   "kat": "macht"
+  },
+  {
+   "id": "thema-ozeanien",
+   "name": "Australien & Pazifik",
+   "parent": null,
+   "etymology": "",
+   "function": "Die Besiedlung der fernsten Länder und was nach der Ankunft der Europäer geschah.",
+   "images": [],
+   "en": "Australia & Pacific",
+   "kat": "entdecken"
+  },
+  {
+   "id": "erste-australier",
+   "name": "Menschen erreichen Australien",
+   "parent": "thema-ozeanien",
+   "etymology": "",
+   "function": "Trotz niedrigen Meeresspiegels braucht die Überfahrt Boote. Die Vorfahren der Aborigines begründen eine der ältesten noch lebenden Kulturen der Erde.",
+   "images": [],
+   "en": "People Reach Australia",
+   "synonyms": [
+    "Aborigines",
+    "Ureinwohner Australiens"
+   ],
+   "year": -50000,
+   "place": "Nordaustralien",
+   "geo": [
+    -12.5,
+    132.9
+   ],
+   "wiki": "Aborigines",
+   "kat": "entdecken"
+  },
+  {
+   "id": "keilschrift",
+   "name": "In Sumer entsteht die Schrift",
+   "parent": "thema-asien",
+   "etymology": "",
+   "function": "In der Stadt Uruk drückt man Zeichen in feuchten Ton, zuerst um Getreide und Vieh festzuhalten. Daraus wird die Keilschrift, die rund dreitausend Jahre benutzt wird.",
+   "images": [],
+   "en": "Writing Is Invented in Sumer",
+   "synonyms": [
+    "Sumer",
+    "Uruk"
+   ],
+   "year": -3200,
+   "place": "Uruk, Irak",
+   "geo": [
+    31.32,
+    45.64
+   ],
+   "wiki": "Keilschrift",
+   "kat": "wissen"
+  },
+  {
+   "id": "caral",
+   "name": "Die Stadt Caral",
+   "parent": "thema-amerika",
+   "etymology": "",
+   "function": "In einem Flusstal Perus bauen Menschen Stufenhügel und versenkte runde Plätze, etwa zur Zeit der ersten Pyramiden in Ägypten. Es ist eine der ältesten Städte Amerikas.",
+   "images": [],
+   "en": "The City of Caral",
+   "synonyms": [
+    "Norte-Chico-Kultur"
+   ],
+   "year": -2600,
+   "place": "Supe-Tal, Peru",
+   "geo": [
+    -10.89,
+    -77.52
+   ],
+   "q": "Q219279",
+   "wiki": "Caral",
+   "kat": "kunst"
+  },
+  {
+   "id": "mohenjo-daro",
+   "name": "Die Städte am Indus",
+   "parent": "thema-asien",
+   "etymology": "",
+   "function": "Mohenjo-Daro hat gerade Straßen, Ziegelhäuser, Brunnen und abgedeckte Abwasserkanäle. Die Schrift dieser Kultur ist bis heute nicht entziffert.",
+   "images": [],
+   "en": "The Cities of the Indus",
+   "synonyms": [
+    "Indus-Kultur",
+    "Harappa-Kultur"
+   ],
+   "year": -2500,
+   "place": "Sindh, Pakistan",
+   "geo": [
+    27.33,
+    68.14
+   ],
+   "q": "Q5725",
+   "wiki": "Mohenjo-Daro",
+   "kat": "kunst"
+  },
+  {
+   "id": "hammurapi",
+   "name": "Die Gesetze des Hammurapi",
+   "parent": "thema-asien",
+   "etymology": "",
+   "function": "Der König von Babylon lässt fast 300 Gesetze in einen hohen Stein meißeln, über Lohn, Handel, Ehe und Strafen. Die Strafe richtet sich nach dem Stand der Person.",
+   "images": [],
+   "en": "The Laws of Hammurabi",
+   "synonyms": [
+    "Codex Hammurapi"
+   ],
+   "year": -1754,
+   "place": "Babylon, Irak",
+   "geo": [
+    32.54,
+    44.42
+   ],
+   "q": "Q93304",
+   "wiki": "Codex Hammurapi",
+   "kat": "wissen"
+  },
+  {
+   "id": "olmeken",
+   "name": "Die Riesenköpfe der Olmeken",
+   "parent": "thema-amerika",
+   "etymology": "",
+   "function": "Am Golf von Mexiko werden meterhohe Herrscherköpfe gemeißelt und viele Kilometer weit geschleppt. Spätere Kulturen übernehmen aus dieser Gegend Ballspiel, Götter und Ideen zum Kalender.",
+   "images": [],
+   "en": "The Colossal Heads of the Olmecs",
+   "synonyms": [
+    "Olmeken-Kultur"
+   ],
+   "year": -1200,
+   "place": "San Lorenzo, Mexiko",
+   "geo": [
+    17.75,
+    -94.76
+   ],
+   "wiki": "Olmeken",
+   "kat": "kunst"
+  },
+  {
+   "id": "lapita",
+   "name": "Die Lapita-Leute besiedeln den Pazifik",
+   "parent": "thema-ozeanien",
+   "etymology": "",
+   "function": "Seefahrer mit fein verzierter Keramik erreichen Inseln von Neuguinea bis Tonga und Samoa. Sie sind Vorfahren der Polynesier.",
+   "images": [],
+   "en": "The Lapita People Settle the Pacific",
+   "year": -1000,
+   "place": "Vanuatu",
+   "geo": [
+    -17.7,
+    168.3
+   ],
+   "wiki": "Lapita-Kultur",
+   "kat": "entdecken"
+  },
+  {
+   "id": "kusch",
+   "name": "Kusch herrscht über Ägypten",
+   "parent": "thema-afrika",
+   "etymology": "",
+   "function": "König Pije zieht aus Nubien nach Norden und erobert Ägypten. Rund siebzig Jahre lang regieren Pharaonen aus dem Sudan das ganze Niltal und bauen wieder Pyramiden.",
+   "images": [],
+   "en": "Kush Rules Egypt",
+   "synonyms": [
+    "Schwarze Pharaonen",
+    "25. Dynastie"
+   ],
+   "year": -727,
+   "place": "Napata, Sudan",
+   "geo": [
+    18.54,
+    31.83
+   ],
+   "wiki": "Reich von Kusch",
+   "kat": "macht"
+  },
+  {
+   "id": "qin-kaiser",
+   "name": "Der erste Kaiser Chinas",
+   "parent": "thema-asien",
+   "etymology": "",
+   "function": "Der König von Qin erobert alle Nachbarreiche und nennt sich Kaiser. Er vereinheitlicht Schrift, Münzen und Maße und wird mit einem Heer aus Tausenden Tonsoldaten begraben.",
+   "images": [],
+   "en": "The First Emperor of China",
+   "synonyms": [
+    "Terrakottaarmee",
+    "Qin Shihuangdi"
+   ],
+   "year": -221,
+   "place": "Bei Xi'an, China",
+   "geo": [
+    34.34,
+    108.94
+   ],
+   "wiki": "Qin Shihuangdi",
+   "kat": "macht"
+  },
+  {
+   "id": "seidenstrasse",
+   "name": "Die Seidenstraße entsteht",
+   "parent": "thema-asien",
+   "etymology": "",
+   "function": "Der Gesandte Zhang Qian reist weit nach Zentralasien und berichtet von reichen Ländern. Danach bringen Karawanen Seide nach Westen; Pferde, Glas, Ideen und Seuchen wandern mit.",
+   "images": [],
+   "en": "The Silk Road Opens",
+   "synonyms": [
+    "Zhang Qian"
+   ],
+   "year": -138,
+   "place": "Dunhuang, China",
+   "geo": [
+    40.14,
+    94.66
+   ],
+   "wiki": "Seidenstraße",
+   "kat": "entdecken"
+  },
+  {
+   "id": "papier",
+   "name": "Papier aus China",
+   "parent": "thema-asien",
+   "etymology": "",
+   "function": "Der Hofbeamte Cai Lun stellt ein verbessertes Papier aus Rinde, Lumpen und alten Netzen vor. Es ist billiger als Seide und Bambus und erreicht Europa über tausend Jahre später.",
+   "images": [],
+   "en": "Paper from China",
+   "synonyms": [
+    "Erfindung des Papiers"
+   ],
+   "year": 105,
+   "place": "Luoyang, China",
+   "geo": [
+    34.62,
+    112.45
+   ],
+   "wiki": "Cai Lun",
+   "kat": "wissen"
+  },
+  {
+   "id": "teotihuacan",
+   "name": "Die Pyramiden von Teotihuacán",
+   "parent": "thema-amerika",
+   "etymology": "",
+   "function": "Um die Sonnenpyramide wächst eine geplante Stadt mit über 100.000 Menschen. Wer sie regierte, ist bis heute unbekannt; Jahrhunderte später nennen die Azteken sie den Ort der Götter.",
+   "images": [],
+   "en": "Pyramids of Teotihuacan",
+   "synonyms": [
+    "Sonnenpyramide"
+   ],
+   "year": 200,
+   "place": "Bei Mexiko-Stadt",
+   "geo": [
+    19.69,
+    -98.84
+   ],
+   "q": "Q172613",
+   "wiki": "Teotihuacán",
+   "kat": "kunst"
+  },
+  {
+   "id": "maya-klassik",
+   "name": "Die Blütezeit der Maya",
+   "parent": "thema-amerika",
+   "etymology": "",
+   "function": "Stadtstaaten wie Tikal und Palenque bauen Tempel im Regenwald. Die Maya haben eine vollständige Schrift, rechnen mit der Null und berechnen Finsternisse voraus.",
+   "images": [],
+   "en": "The Classic Age of the Maya",
+   "synonyms": [
+    "Maya",
+    "Tikal"
+   ],
+   "year": 300,
+   "place": "Tikal, Guatemala",
+   "geo": [
+    17.22,
+    -89.62
+   ],
+   "wiki": "Maya",
+   "kat": "wissen"
+  },
+  {
+   "id": "gupta",
+   "name": "Das Reich der Gupta",
+   "parent": "thema-asien",
+   "etymology": "",
+   "function": "Unter den Gupta-Königen erlebt Nordindien eine Blütezeit von Dichtung, Kunst und Wissenschaft. Gelehrte arbeiten an Sternkunde, Heilkunde und Mathematik.",
+   "images": [],
+   "en": "The Gupta Empire",
+   "year": 320,
+   "place": "Patna, Indien",
+   "geo": [
+    25.61,
+    85.14
+   ],
+   "wiki": "Gupta-Reich",
+   "kat": "wissen"
+  },
+  {
+   "id": "aksum",
+   "name": "Aksum wird christlich",
+   "parent": "thema-afrika",
+   "etymology": "",
+   "function": "König Ezana nimmt das Christentum an und setzt das Kreuz auf seine Münzen. Sein Handelsreich am Roten Meer ist einer der ersten christlichen Staaten; Äthiopiens Kirche besteht bis heute.",
+   "images": [],
+   "en": "Aksum Becomes Christian",
+   "synonyms": [
+    "Ezana",
+    "Reich von Aksum"
+   ],
+   "year": 330,
+   "place": "Aksum, Äthiopien",
+   "geo": [
+    14.13,
+    38.72
+   ],
+   "wiki": "Aksumitisches Reich",
+   "kat": "glaube"
+  },
+  {
+   "id": "null-indien",
+   "name": "Indien rechnet mit der Null",
+   "parent": "thema-asien",
+   "etymology": "",
+   "function": "Der Gelehrte Brahmagupta schreibt Regeln für das Rechnen mit der Null und mit negativen Zahlen auf. Über arabische Mathematiker kommen diese Ziffern später nach Europa.",
+   "images": [],
+   "en": "India Calculates with Zero",
+   "synonyms": [
+    "Erfindung der Null"
+   ],
+   "year": 628,
+   "place": "Bhinmal, Indien",
+   "geo": [
+    25.0,
+    72.3
+   ],
+   "wiki": "Brahmagupta",
+   "kat": "wissen"
+  },
+  {
+   "id": "ghana-gold",
+   "name": "Goldhandel im Reich Ghana",
+   "parent": "thema-afrika",
+   "etymology": "",
+   "function": "Das Reich Ghana beherrscht die Wege, auf denen Kamelkarawanen Gold nach Norden und Salz nach Süden bringen. Seine Könige verzollen jede Ladung und sind bis Bagdad berühmt.",
+   "images": [],
+   "en": "Gold Trade of the Ghana Empire",
+   "synonyms": [
+    "Wagadu",
+    "Transsaharahandel"
+   ],
+   "year": 800,
+   "place": "Koumbi Saleh, Mauretanien",
+   "geo": [
+    15.77,
+    -7.97
+   ],
+   "wiki": "Reich von Ghana",
+   "kat": "entdecken"
+  },
+  {
+   "id": "borobudur",
+   "name": "Borobudur auf Java",
+   "parent": "thema-asien",
+   "etymology": "",
+   "function": "Ein Berg aus Stein mit Hunderten Buddhafiguren und langen Bilderwänden entsteht. Pilger steigen ihn im Kreis hinauf, von der Welt der Wünsche bis zur Leere.",
+   "images": [],
+   "en": "Borobudur on Java",
+   "year": 825,
+   "place": "Java, Indonesien",
+   "geo": [
+    -7.61,
+    110.2
+   ],
+   "q": "Q42798",
+   "wiki": "Borobudur",
+   "kat": "glaube"
+  },
+  {
+   "id": "genji",
+   "name": "Die Geschichte vom Prinzen Genji",
+   "parent": "thema-asien",
+   "etymology": "",
+   "function": "Die Hofdame Murasaki Shikibu erzählt vom Leben und Lieben eines Prinzen. Das Werk gilt oft als der erste Roman der Welt.",
+   "images": [],
+   "en": "The Tale of Genji",
+   "synonyms": [
+    "Genji Monogatari",
+    "Murasaki Shikibu"
+   ],
+   "year": 1010,
+   "place": "Kyoto, Japan",
+   "geo": [
+    35.01,
+    135.77
+   ],
+   "q": "Q8269",
+   "wiki": "Genji Monogatari",
+   "kat": "klang"
+  },
+  {
+   "id": "cahokia",
+   "name": "Cahokia am Mississippi",
+   "parent": "thema-amerika",
+   "etymology": "",
+   "function": "Um einen riesigen Erdhügel entsteht die größte Stadt nördlich von Mexiko. Tausende leben vom Mais; rund dreihundert Jahre später ist der Ort verlassen.",
+   "images": [],
+   "en": "Cahokia on the Mississippi",
+   "synonyms": [
+    "Mississippi-Kultur",
+    "Mound Builders"
+   ],
+   "year": 1050,
+   "place": "Bei St. Louis, USA",
+   "geo": [
+    38.66,
+    -90.06
+   ],
+   "q": "Q333661",
+   "wiki": "Cahokia",
+   "kat": "kunst"
+  },
+  {
+   "id": "kilwa",
+   "name": "Handelsstädte der Swahili-Küste",
+   "parent": "thema-afrika",
+   "etymology": "",
+   "function": "Städte wie Kilwa und Mombasa tauschen über den Indischen Ozean Gold und Elfenbein gegen Stoffe und Porzellan. Swahili, eine afrikanische Sprache mit arabischen Wörtern, verbreitet sich.",
+   "images": [],
+   "en": "Trading Cities of the Swahili Coast",
+   "synonyms": [
+    "Swahili-Küste",
+    "Kilwa"
+   ],
+   "year": 1100,
+   "place": "Kilwa, Tansania",
+   "geo": [
+    -8.96,
+    39.51
+   ],
+   "wiki": "Kilwa Kisiwani",
+   "kat": "entdecken"
+  },
+  {
+   "id": "lalibela",
+   "name": "Felsenkirchen von Lalibela",
+   "parent": "thema-afrika",
+   "etymology": "",
+   "function": "Unter König Lalibela werden Kirchen aus dem Felsen nach unten herausgehauen, jede aus einem Stück. Bis heute kommen Pilger zum Feiern dorthin.",
+   "images": [],
+   "en": "Rock Churches of Lalibela",
+   "year": 1200,
+   "place": "Lalibela, Äthiopien",
+   "geo": [
+    12.03,
+    39.04
+   ],
+   "q": "Q207590",
+   "wiki": "Lalibela",
+   "kat": "kunst"
+  },
+  {
+   "id": "dschingis-khan",
+   "name": "Temüdschin wird Dschingis Khan",
+   "parent": "thema-asien",
+   "etymology": "",
+   "function": "Eine Versammlung der Steppenvölker macht Temüdschin zum Herrscher aller Mongolen. Seine Reiter und seine Nachkommen schaffen das größte zusammenhängende Landreich der Geschichte.",
+   "images": [],
+   "en": "Temujin Becomes Genghis Khan",
+   "synonyms": [
+    "Mongolenreich"
+   ],
+   "year": 1206,
+   "place": "Fluss Onon, Mongolei",
+   "geo": [
+    47.2,
+    109.6
+   ],
+   "wiki": "Dschingis Khan",
+   "kat": "macht"
+  },
+  {
+   "id": "rapa-nui",
+   "name": "Die Steinfiguren der Osterinsel",
+   "parent": "thema-ozeanien",
+   "etymology": "",
+   "function": "Auf einer der abgelegensten bewohnten Inseln meißeln Menschen Hunderte riesige Ahnenfiguren und bringen sie auf Plattformen an der Küste.",
+   "images": [],
+   "en": "The Stone Figures of Easter Island",
+   "synonyms": [
+    "Rapa Nui",
+    "Moai"
+   ],
+   "year": 1250,
+   "place": "Osterinsel",
+   "geo": [
+    -27.12,
+    -109.35
+   ],
+   "wiki": "Moai",
+   "kat": "kunst"
+  },
+  {
+   "id": "maori-ankunft",
+   "name": "Die Māori besiedeln Neuseeland",
+   "parent": "thema-ozeanien",
+   "etymology": "",
+   "function": "Polynesier erreichen in großen Doppelkanus die letzte große Landmasse ohne Menschen. Sie nennen sie Aotearoa.",
+   "images": [],
+   "en": "Māori Settle New Zealand",
+   "synonyms": [
+    "Aotearoa"
+   ],
+   "year": 1280,
+   "place": "Bay of Plenty, Neuseeland",
+   "geo": [
+    -37.69,
+    176.17
+   ],
+   "wiki": "Maori",
+   "kat": "entdecken"
+  },
+  {
+   "id": "simbabwe",
+   "name": "Groß-Simbabwe",
+   "parent": "thema-afrika",
+   "etymology": "",
+   "function": "Mauern aus Granitsteinen ohne Mörtel umgeben den Sitz eines reichen Rinder- und Goldreichs. Gefundenes Porzellan aus China zeigt, wie weit sein Handel reicht.",
+   "images": [],
+   "en": "Great Zimbabwe",
+   "synonyms": [
+    "Great Zimbabwe"
+   ],
+   "year": 1300,
+   "place": "Groß-Simbabwe",
+   "geo": [
+    -20.27,
+    30.93
+   ],
+   "q": "Q209217",
+   "wiki": "Groß-Simbabwe",
+   "kat": "kunst"
+  },
+  {
+   "id": "mansa-musa",
+   "name": "Mansa Musas Pilgerfahrt nach Mekka",
+   "parent": "thema-afrika",
+   "etymology": "",
+   "function": "Der Herrscher von Mali reist mit Tausenden Begleitern und so viel Gold, dass dessen Preis in Kairo jahrelang fällt. Danach steht Mali auf europäischen Karten, und Timbuktu wird zur Gelehrtenstadt.",
+   "images": [],
+   "en": "Mansa Musa's Pilgrimage to Mecca",
+   "synonyms": [
+    "Hadsch des Mansa Musa",
+    "Reich Mali"
+   ],
+   "year": 1324,
+   "place": "Timbuktu, Mali",
+   "geo": [
+    16.77,
+    -3.01
+   ],
+   "wiki": "Mansa Musa",
+   "kat": "glaube"
+  },
+  {
+   "id": "tenochtitlan-gruendung",
+   "name": "Die Azteken gründen Tenochtitlan",
+   "parent": "thema-amerika",
+   "etymology": "",
+   "function": "Auf einer Insel in einem See bauen die Mexica ihre Hauptstadt. Mit Dämmen, Kanälen und schwimmenden Gärten wird sie zu einer der größten Städte ihrer Zeit.",
+   "images": [],
+   "en": "The Aztecs Found Tenochtitlan",
+   "synonyms": [
+    "Gründung der Aztekenhauptstadt"
+   ],
+   "year": 1325,
+   "place": "Mexiko-Stadt",
+   "geo": [
+    19.43,
+    -99.13
+   ],
+   "wiki": "Tenochtitlan",
+   "kat": "macht"
+  },
+  {
+   "id": "hangul",
+   "name": "Korea bekommt eine eigene Schrift",
+   "parent": "thema-asien",
+   "etymology": "",
+   "function": "König Sejong lässt ein Alphabet entwickeln, dessen Zeichen die Stellung von Mund und Zunge nachbilden. Anders als die chinesischen Zeichen können einfache Leute es schnell lernen.",
+   "images": [],
+   "en": "Korea Gets Its Own Script",
+   "synonyms": [
+    "Hangeul",
+    "König Sejong"
+   ],
+   "year": 1443,
+   "place": "Seoul, Korea",
+   "geo": [
+    37.57,
+    126.98
+   ],
+   "q": "Q8222",
+   "wiki": "Koreanisches Alphabet",
+   "kat": "wissen"
+  },
+  {
+   "id": "benin",
+   "name": "Die Kunst des Königreichs Benin",
+   "parent": "thema-afrika",
+   "etymology": "",
+   "function": "Unter Oba Ewuare erhält die Stadt riesige Wälle, und Handwerkerzünfte gießen Messingreliefs für den Palast. Britische Truppen rauben sie 1897; heute werden viele zurückgegeben.",
+   "images": [],
+   "en": "The Art of the Kingdom of Benin",
+   "synonyms": [
+    "Benin-Bronzen"
+   ],
+   "year": 1450,
+   "place": "Benin-Stadt, Nigeria",
+   "geo": [
+    6.34,
+    5.62
+   ],
+   "wiki": "Benin-Bronzen",
+   "kat": "kunst"
+  },
+  {
+   "id": "machu-picchu",
+   "name": "Machu Picchu",
+   "parent": "thema-amerika",
+   "etymology": "",
+   "function": "Hoch über dem Fluss Urubamba bauen die Inka eine Anlage aus passgenauen Steinen, wohl für den Herrscher Pachacútec. Die Spanier finden sie nie.",
+   "images": [],
+   "en": "Machu Picchu",
+   "year": 1450,
+   "place": "Peru",
+   "geo": [
+    -13.16,
+    -72.55
+   ],
+   "q": "Q676203",
+   "wiki": "Machu Picchu",
+   "kat": "kunst"
+  },
+  {
+   "id": "kongo-taufe",
+   "name": "Der König des Kongo lässt sich taufen",
+   "parent": "thema-afrika",
+   "etymology": "",
+   "function": "König Nzinga a Nkuwu nimmt den Namen João an und verbündet sich mit Portugal. Sein Sohn Afonso beklagt später in Briefen, dass Händler sogar freie Menschen als Sklaven verschleppen.",
+   "images": [],
+   "en": "The King of Kongo Is Baptised",
+   "year": 1491,
+   "place": "M'banza-Kongo, Angola",
+   "geo": [
+    -6.27,
+    14.25
+   ],
+   "wiki": "Königreich Kongo",
+   "kat": "glaube"
+  },
+  {
+   "id": "sklavenhandel",
+   "name": "Der atlantische Sklavenhandel",
+   "parent": "thema-afrika",
+   "etymology": "",
+   "function": "Spanien erlaubt, Menschen direkt aus Afrika nach Amerika zu bringen. In über drei Jahrhunderten werden etwa zwölfeinhalb Millionen verschleppt, viele sterben bei der Überfahrt.",
+   "images": [],
+   "en": "The Atlantic Slave Trade",
+   "synonyms": [
+    "Sklavenhandel",
+    "Dreieckshandel"
+   ],
+   "year": 1518,
+   "place": "Küste Westafrikas",
+   "geo": [
+    5.1,
+    -1.25
+   ],
+   "q": "Q10701282",
+   "wiki": "Atlantischer Sklavenhandel",
+   "kat": "freiheit"
+  },
+  {
+   "id": "erste-flotte",
+   "name": "Die erste Flotte landet in Australien",
+   "parent": "thema-ozeanien",
+   "etymology": "",
+   "function": "Elf britische Schiffe bringen Sträflinge und Soldaten, um eine Kolonie zu gründen. Für die Aborigines beginnt eine Zeit von Seuchen, Landraub und Gewalt.",
+   "images": [],
+   "en": "The First Fleet Lands in Australia",
+   "synonyms": [
+    "Gründung Sydneys",
+    "Sträflingskolonie"
+   ],
+   "year": 1788,
+   "place": "Sydney, Australien",
+   "geo": [
+    -33.86,
+    151.21
+   ],
+   "wiki": "First Fleet",
+   "kat": "macht"
+  },
+  {
+   "id": "haiti",
+   "name": "Haiti wird unabhängig",
+   "parent": "thema-amerika",
+   "etymology": "",
+   "function": "Nach langem Aufstand der Versklavten ruft Dessalines den ersten Staat aus, den befreite Sklaven gegründet haben. Frankreich verlangt später eine riesige Zahlung für die Anerkennung.",
+   "images": [],
+   "en": "Haiti Declares Independence",
+   "synonyms": [
+    "Toussaint Louverture",
+    "Haitianische Revolution"
+   ],
+   "year": 1804,
+   "place": "Gonaïves, Haiti",
+   "geo": [
+    19.45,
+    -72.69
+   ],
+   "q": "Q689128",
+   "wiki": "Haitianische Revolution",
+   "kat": "freiheit"
+  },
+  {
+   "id": "argentinien-1816",
+   "name": "Südamerika löst sich von Spanien",
+   "parent": "thema-amerika",
+   "etymology": "",
+   "function": "In Tucumán erklären Abgeordnete die Unabhängigkeit. San Martín führt danach ein Heer über die Anden und befreit Chile; Bolívar kämpft von Norden her.",
+   "images": [],
+   "en": "South America Breaks Away from Spain",
+   "synonyms": [
+    "San Martín",
+    "Unabhängigkeit Argentiniens"
+   ],
+   "year": 1816,
+   "place": "Tucumán, Argentinien",
+   "geo": [
+    -26.83,
+    -65.2
+   ],
+   "wiki": "Geschichte Argentiniens",
+   "kat": "freiheit"
+  },
+  {
+   "id": "shaka",
+   "name": "Shaka baut das Zulureich auf",
+   "parent": "thema-afrika",
+   "etymology": "",
+   "function": "Mit neuer Kampfweise und stehendem Heer macht Shaka aus einem kleinen Fürstentum die stärkste Macht im Südosten Afrikas. Seine Kriege treiben viele Völker in die Flucht.",
+   "images": [],
+   "en": "Shaka Builds the Zulu Kingdom",
+   "synonyms": [
+    "Zulureich",
+    "Mfecane"
+   ],
+   "year": 1818,
+   "place": "KwaZulu-Natal, Südafrika",
+   "geo": [
+    -28.33,
+    31.42
+   ],
+   "wiki": "Shaka",
+   "kat": "macht"
+  },
+  {
+   "id": "mexiko-unabhaengig",
+   "name": "Mexiko wird unabhängig",
+   "parent": "thema-amerika",
+   "etymology": "",
+   "function": "Nach elf Jahren Krieg verliert Spanien seine reichste Kolonie. Großgrundbesitzer und Kirche behalten ihre Macht, die meisten Bauern bleiben arm.",
+   "images": [],
+   "en": "Mexico Becomes Independent",
+   "synonyms": [
+    "Hidalgo"
+   ],
+   "year": 1821,
+   "place": "Mexiko-Stadt",
+   "geo": [
+    19.43,
+    -99.13
+   ],
+   "q": "Q68750",
+   "wiki": "Mexikanischer Unabhängigkeitskrieg",
+   "kat": "freiheit"
+  },
+  {
+   "id": "monroe",
+   "name": "Die Monroe-Doktrin",
+   "parent": "thema-amerika",
+   "etymology": "",
+   "function": "Präsident Monroe warnt die europäischen Mächte vor neuen Eroberungen in Amerika. Später beansprucht die USA mit diesem Gedanken selbst die Führung dort.",
+   "images": [],
+   "en": "The Monroe Doctrine",
+   "year": 1823,
+   "place": "Washington, USA",
+   "geo": [
+    38.9,
+    -77.04
+   ],
+   "q": "Q181026",
+   "wiki": "Monroe-Doktrin",
+   "kat": "macht"
+  },
+  {
+   "id": "grosser-trek",
+   "name": "Der Große Trek der Buren",
+   "parent": "thema-afrika",
+   "etymology": "",
+   "function": "Tausende niederländisch sprechende Siedler verlassen mit Ochsenwagen die britische Kapkolonie. Sie gründen eigene Republiken, oft auf Land, dessen Bewohner gerade vor Krieg geflohen waren.",
+   "images": [],
+   "en": "The Great Trek of the Boers",
+   "synonyms": [
+    "Voortrekker",
+    "Buren"
+   ],
+   "year": 1836,
+   "place": "Natal, Südafrika",
+   "geo": [
+    -28.6,
+    29.8
+   ],
+   "q": "Q338949",
+   "wiki": "Großer Treck",
+   "kat": "macht"
+  },
+  {
+   "id": "opiumkrieg",
+   "name": "Der Opiumkrieg",
+   "parent": "thema-asien",
+   "etymology": "",
+   "function": "China vernichtet britisches Opium, das Millionen süchtig macht. Großbritannien antwortet mit Kriegsschiffen, erzwingt die Öffnung von Häfen und nimmt Hongkong.",
+   "images": [],
+   "en": "The Opium War",
+   "synonyms": [
+    "Erster Opiumkrieg"
+   ],
+   "year": 1839,
+   "place": "Guangzhou, China",
+   "geo": [
+    23.13,
+    113.26
+   ],
+   "q": "Q191282",
+   "wiki": "Erster Opiumkrieg",
+   "kat": "macht"
+  },
+  {
+   "id": "waitangi",
+   "name": "Der Vertrag von Waitangi",
+   "parent": "thema-ozeanien",
+   "etymology": "",
+   "function": "Die britische Krone und viele Häuptlinge der Māori unterzeichnen einen Vertrag. Der englische und der Māori-Text sagen Verschiedenes darüber, wer die Macht behält; darum wird bis heute gestritten.",
+   "images": [],
+   "en": "The Treaty of Waitangi",
+   "synonyms": [
+    "Te Tiriti o Waitangi"
+   ],
+   "year": 1840,
+   "place": "Waitangi, Neuseeland",
+   "geo": [
+    -35.27,
+    174.08
+   ],
+   "q": "Q472802",
+   "wiki": "Vertrag von Waitangi",
+   "kat": "freiheit"
+  },
+  {
+   "id": "meiji",
+   "name": "Japans Meiji-Erneuerung",
+   "parent": "thema-asien",
+   "etymology": "",
+   "function": "Die Herrschaft des Shoguns endet, der junge Kaiser zieht nach Tokio. In wenigen Jahrzehnten baut Japan Eisenbahnen, Schulen, Fabriken und ein modernes Heer.",
+   "images": [],
+   "en": "Japan's Meiji Restoration",
+   "synonyms": [
+    "Meiji-Restauration"
+   ],
+   "year": 1868,
+   "place": "Tokio, Japan",
+   "geo": [
+    35.68,
+    139.69
+   ],
+   "q": "Q8707",
+   "wiki": "Meiji-Restauration",
+   "kat": "macht"
+  },
+  {
+   "id": "berliner-konferenz",
+   "name": "Die Berliner Afrikakonferenz",
+   "parent": "thema-afrika",
+   "etymology": "",
+   "function": "Europäische Staaten vereinbaren die Regeln, nach denen sie Afrika unter sich aufteilen. Kein Afrikaner sitzt am Tisch. Den Kongo erhält König Leopold II. von Belgien als Privatbesitz.",
+   "images": [],
+   "en": "The Berlin Conference on Africa",
+   "synonyms": [
+    "Kongokonferenz",
+    "Wettlauf um Afrika"
+   ],
+   "year": 1884,
+   "place": "Berlin, Deutschland",
+   "geo": [
+    52.51,
+    13.38
+   ],
+   "q": "Q13582",
+   "wiki": "Kongokonferenz",
+   "kat": "macht"
+  },
+  {
+   "id": "brasilien-1888",
+   "name": "Brasilien schafft die Sklaverei ab",
+   "parent": "thema-amerika",
+   "etymology": "",
+   "function": "Prinzessin Isabel unterschreibt das Goldene Gesetz. Brasilien beendet als letztes Land Amerikas die Sklaverei; Land oder Hilfe bekommen die Befreiten nicht.",
+   "images": [],
+   "en": "Brazil Abolishes Slavery",
+   "synonyms": [
+    "Goldenes Gesetz"
+   ],
+   "year": 1888,
+   "place": "Rio de Janeiro, Brasilien",
+   "geo": [
+    -22.91,
+    -43.17
+   ],
+   "wiki": "Lei Áurea",
+   "kat": "freiheit"
+  },
+  {
+   "id": "australien-bund",
+   "name": "Australien wird ein Bundesstaat",
+   "parent": "thema-ozeanien",
+   "etymology": "",
+   "function": "Sechs Kolonien schließen sich zum Australischen Bund zusammen. Das erste Parlament tagt in Melbourne; die Aborigines bleiben weitgehend ausgeschlossen.",
+   "images": [],
+   "en": "Australia Becomes a Federation",
+   "synonyms": [
+    "Australische Föderation"
+   ],
+   "year": 1901,
+   "place": "Melbourne, Australien",
+   "geo": [
+    -37.81,
+    144.96
+   ],
+   "radio": "1901",
+   "wiki": "Geschichte Australiens",
+   "kat": "freiheit"
+  },
+  {
+   "id": "mexiko-revolution",
+   "name": "Die Mexikanische Revolution",
+   "parent": "thema-amerika",
+   "etymology": "",
+   "function": "Der Aufstand gegen die lange Herrschaft von Porfirio Díaz wird zu zehn Jahren Bürgerkrieg. Zapata und Villa fordern Land für die Bauern; die Verfassung von 1917 nimmt vieles davon auf.",
+   "images": [],
+   "en": "The Mexican Revolution",
+   "synonyms": [
+    "Zapata",
+    "Pancho Villa"
+   ],
+   "year": 1910,
+   "place": "Ciudad Juárez, Mexiko",
+   "geo": [
+    31.69,
+    -106.49
+   ],
+   "radio": "1910",
+   "q": "Q214426",
+   "wiki": "Mexikanische Revolution",
+   "kat": "freiheit"
+  },
+  {
+   "id": "china-republik",
+   "name": "Das Ende des chinesischen Kaiserreichs",
+   "parent": "thema-asien",
+   "etymology": "",
+   "function": "Ein Soldatenaufstand in Wuchang ergreift das ganze Land. Sun Yat-sen wird vorläufiger Präsident, nach mehr als zweitausend Jahren endet das Kaiserreich.",
+   "images": [],
+   "en": "The End of China's Empire",
+   "synonyms": [
+    "Xinhai-Revolution",
+    "Sun Yat-sen"
+   ],
+   "year": 1911,
+   "place": "Wuhan, China",
+   "geo": [
+    30.59,
+    114.31
+   ],
+   "radio": "1911",
+   "q": "Q190517",
+   "wiki": "Xinhai-Revolution",
+   "kat": "freiheit"
+  },
+  {
+   "id": "panamakanal",
+   "name": "Der Panamakanal wird eröffnet",
+   "parent": "thema-amerika",
+   "etymology": "",
+   "function": "Schiffe kommen nun vom Atlantik in den Pazifik, ohne Südamerika zu umrunden. Zehntausende haben ihn gebaut, Tausende starben an Fieber und Unfällen.",
+   "images": [],
+   "en": "The Panama Canal Opens",
+   "year": 1914,
+   "place": "Panama",
+   "geo": [
+    9.08,
+    -79.68
+   ],
+   "radio": "1914",
+   "q": "Q7350",
+   "wiki": "Panamakanal",
+   "kat": "entdecken"
+  },
+  {
+   "id": "bikini",
+   "name": "Atomtests auf dem Bikini-Atoll",
+   "parent": "thema-ozeanien",
+   "etymology": "",
+   "function": "Die USA siedeln die Bewohner um und zünden Atom- und später Wasserstoffbomben. Der Niederschlag schädigt Menschen weit umher, das Atoll bleibt jahrzehntelang unbewohnbar.",
+   "images": [],
+   "en": "Nuclear Tests on Bikini Atoll",
+   "synonyms": [
+    "Castle Bravo",
+    "Kernwaffentests im Pazifik"
+   ],
+   "year": 1946,
+   "place": "Bikini-Atoll",
+   "geo": [
+    11.6,
+    165.4
+   ],
+   "radio": "1946",
+   "wiki": "Bikini-Atoll",
+   "kat": "natur"
+  },
+  {
+   "id": "apartheid",
+   "name": "Apartheid in Südafrika",
+   "parent": "thema-afrika",
+   "etymology": "",
+   "function": "Eine Regierung der weißen Minderheit macht die strenge Trennung der Menschen nach Hautfarbe zum Gesetz: Wohnen, Schule, Ehe und Arbeit. Widerstand wird jahrzehntelang niedergeschlagen.",
+   "images": [],
+   "en": "Apartheid in South Africa",
+   "synonyms": [
+    "Rassentrennung in Südafrika"
+   ],
+   "year": 1948,
+   "place": "Pretoria, Südafrika",
+   "geo": [
+    -25.75,
+    28.19
+   ],
+   "radio": "1948",
+   "q": "Q11409",
+   "wiki": "Apartheid",
+   "kat": "freiheit"
+  },
+  {
+   "id": "bandung",
+   "name": "Die Konferenz von Bandung",
+   "parent": "thema-asien",
+   "etymology": "",
+   "function": "Neunundzwanzig Staaten aus Asien und Afrika treffen sich ohne die alten Kolonialmächte. Sie verurteilen den Kolonialismus und wollen im Kalten Krieg zu keinem Block gehören.",
+   "images": [],
+   "en": "The Bandung Conference",
+   "synonyms": [
+    "Blockfreie Staaten"
+   ],
+   "year": 1955,
+   "place": "Bandung, Indonesien",
+   "geo": [
+    -6.92,
+    107.61
+   ],
+   "radio": "1955",
+   "q": "Q208191",
+   "wiki": "Bandung-Konferenz",
+   "kat": "freiheit"
+  },
+  {
+   "id": "ghana-unabhaengig",
+   "name": "Ghana wird unabhängig",
+   "parent": "thema-afrika",
+   "etymology": "",
+   "function": "Unter Kwame Nkrumah befreit sich die Goldküste als erste Kolonie südlich der Sahara. Das Land nimmt den Namen des alten Reiches an und macht anderen Mut.",
+   "images": [],
+   "en": "Ghana Becomes Independent",
+   "synonyms": [
+    "Unabhängigkeit der Goldküste",
+    "Nkrumah"
+   ],
+   "year": 1957,
+   "place": "Accra, Ghana",
+   "geo": [
+    5.55,
+    -0.2
+   ],
+   "radio": "1957",
+   "wiki": "Geschichte Ghanas",
+   "kat": "freiheit"
+  },
+  {
+   "id": "afrikanisches-jahr",
+   "name": "Das Afrikanische Jahr",
+   "parent": "thema-afrika",
+   "etymology": "",
+   "function": "Innerhalb weniger Monate werden siebzehn Kolonien unabhängige Staaten, die meisten französische. Die von Europäern gezogenen Grenzen bleiben meist bestehen.",
+   "images": [],
+   "en": "The Year of Africa",
+   "synonyms": [
+    "Entkolonialisierung Afrikas"
+   ],
+   "year": 1960,
+   "place": "Afrika",
+   "geo": [
+    9.06,
+    7.49
+   ],
+   "radio": "1960",
+   "q": "Q387647",
+   "wiki": "Afrikanisches Jahr",
+   "kat": "freiheit"
+  },
+  {
+   "id": "mabo",
+   "name": "Das Mabo-Urteil zu Landrechten",
+   "parent": "thema-ozeanien",
+   "etymology": "",
+   "function": "Australiens höchstes Gericht entscheidet, dass das Land vor Ankunft der Briten nicht niemandem gehörte. Eddie Mabo, der geklagt hatte, erlebte das Urteil nicht mehr.",
+   "images": [],
+   "en": "The Mabo Decision on Land Rights",
+   "synonyms": [
+    "Terra nullius",
+    "Eddie Mabo"
+   ],
+   "year": 1992,
+   "place": "Insel Mer, Australien",
+   "geo": [
+    -9.92,
+    144.05
+   ],
+   "q": "Q1501525",
+   "wiki": "Mabo v. Queensland (No. 2)",
+   "kat": "freiheit"
+  },
+  {
+   "id": "ruanda",
+   "name": "Völkermord in Ruanda",
+   "parent": "thema-afrika",
+   "etymology": "",
+   "function": "In etwa hundert Tagen ermorden extremistische Hutu-Milizen rund 800.000 Menschen, meist Tutsi. Die Vereinten Nationen haben Soldaten vor Ort und halten das Morden nicht auf.",
+   "images": [],
+   "en": "Genocide in Rwanda",
+   "synonyms": [
+    "Genozid an den Tutsi"
+   ],
+   "year": 1994,
+   "place": "Kigali, Ruanda",
+   "geo": [
+    -1.95,
+    30.06
+   ],
+   "q": "Q131297",
+   "wiki": "Völkermord in Ruanda",
+   "kat": "freiheit"
+  }
+ ],
+ "edges": [
+  {
+   "id": "ghana-gold--mansa-musa",
+   "from": "ghana-gold",
+   "to": "mansa-musa",
+   "name": "Goldwege Westafrikas",
+   "etymology": "",
+   "function": "Mali übernimmt von Ghana die Herrschaft über den Goldhandel; er macht die Reise seines Herrschers möglich.",
+   "images": [],
+   "en": "Gold routes of West Africa"
+  },
+  {
+   "id": "kongo-taufe--sklavenhandel",
+   "from": "kongo-taufe",
+   "to": "sklavenhandel",
+   "name": "Handel mit Portugal",
+   "etymology": "",
+   "function": "Das Bündnis bringt Waren und Priester, aber auch Menschenhändler. Der Kongo wird zu einem der großen Herkunftsgebiete.",
+   "images": [],
+   "en": "Trade ties with Portugal"
+  },
+  {
+   "id": "sklavenhandel--haiti",
+   "from": "sklavenhandel",
+   "to": "haiti",
+   "name": "Aufstand der Versklavten",
+   "etymology": "",
+   "function": "Die Zuckerkolonie lebt von den aus Afrika Verschleppten. Sie erheben sich und erkämpfen ihre Freiheit.",
+   "images": [],
+   "en": "Revolt of the enslaved"
+  },
+  {
+   "id": "sklavenhandel--brasilien-1888",
+   "from": "sklavenhandel",
+   "to": "brasilien-1888",
+   "name": "Langer Weg zum Verbot",
+   "etymology": "",
+   "function": "Kein Land nimmt mehr Verschleppte auf als Brasilien, und dort hält sich die Sklaverei am längsten.",
+   "images": [],
+   "en": "A long road to abolition"
+  },
+  {
+   "id": "berliner-konferenz--ghana-unabhaengig",
+   "from": "berliner-konferenz",
+   "to": "ghana-unabhaengig",
+   "name": "Widerstand gegen die Kolonialherrschaft",
+   "etymology": "",
+   "function": "Aus den Jahrzehnten fremder Herrschaft über den aufgeteilten Erdteil wachsen Unabhängigkeitsbewegungen.",
+   "images": [],
+   "en": "Resistance to colonial rule"
+  },
+  {
+   "id": "ghana-unabhaengig--afrikanisches-jahr",
+   "from": "ghana-unabhaengig",
+   "to": "afrikanisches-jahr",
+   "name": "Ghana als Vorbild",
+   "etymology": "",
+   "function": "Der Erfolg zeigt, dass Unabhängigkeit möglich ist; drei Jahre später folgen viele Kolonien.",
+   "images": [],
+   "en": "Ghana sets an example"
+  },
+  {
+   "id": "berliner-konferenz--ruanda",
+   "from": "berliner-konferenz",
+   "to": "ruanda",
+   "name": "Spaltung aus der Kolonialzeit",
+   "etymology": "",
+   "function": "Die deutsche und vor allem die belgische Herrschaft verfestigen die Trennung in Hutu und Tutsi und schreiben sie in Ausweise. Es ist eine Wurzel unter mehreren.",
+   "images": [],
+   "en": "Divisions from colonial times"
+  },
+  {
+   "id": "seidenstrasse--papier",
+   "from": "seidenstrasse",
+   "to": "papier",
+   "name": "Papier wandert nach Westen",
+   "etymology": "",
+   "function": "Über die Karawanenwege gelangt die Kunst des Papiermachens später nach Samarkand und Bagdad.",
+   "images": [],
+   "en": "Paper travels west"
+  },
+  {
+   "id": "qin-kaiser--seidenstrasse",
+   "from": "qin-kaiser",
+   "to": "seidenstrasse",
+   "name": "Ein geeintes Reich greift aus",
+   "etymology": "",
+   "function": "Das geeinte Reich, das die Han übernehmen, ist stark genug, Gesandte zu schicken und Wege weit nach Westen zu sichern.",
+   "images": [],
+   "en": "A united empire reaches out"
+  },
+  {
+   "id": "opiumkrieg--china-republik",
+   "from": "opiumkrieg",
+   "to": "china-republik",
+   "name": "Ein geschwächtes Reich",
+   "etymology": "",
+   "function": "Niederlagen und ungleiche Verträge zerstören das Vertrauen in das Kaiserhaus.",
+   "images": [],
+   "en": "A weakened empire"
+  },
+  {
+   "id": "opiumkrieg--meiji",
+   "from": "opiumkrieg",
+   "to": "meiji",
+   "name": "Warnung für Japan",
+   "etymology": "",
+   "function": "Japan sieht, wie es China ergeht, und beschließt, den Westen rasch einzuholen.",
+   "images": [],
+   "en": "Warning for Japan"
+  },
+  {
+   "id": "olmeken--maya-klassik",
+   "from": "olmeken",
+   "to": "maya-klassik",
+   "name": "Frühe Wurzeln",
+   "etymology": "",
+   "function": "Ideen von der Golfküste leben bei den Maya weiter.",
+   "images": [],
+   "en": "Early roots"
+  },
+  {
+   "id": "haiti--argentinien-1816",
+   "from": "haiti",
+   "to": "argentinien-1816",
+   "name": "Hilfe für Bolívar",
+   "etymology": "",
+   "function": "Haiti nimmt Bolívar auf und gibt ihm Schiffe und Waffen, unter der Bedingung, dass er die Versklavten befreit.",
+   "images": [],
+   "en": "Support for Bolívar"
+  },
+  {
+   "id": "lapita--maori-ankunft",
+   "from": "lapita",
+   "to": "maori-ankunft",
+   "name": "Von Insel zu Insel",
+   "etymology": "",
+   "function": "Aus den Lapita-Leuten gehen die Polynesier hervor, die schließlich Neuseeland erreichen.",
+   "images": [],
+   "en": "From island to island"
+  },
+  {
+   "id": "erste-flotte--australien-bund",
+   "from": "erste-flotte",
+   "to": "australien-bund",
+   "name": "Kolonien wachsen zusammen",
+   "etymology": "",
+   "function": "Aus der Sträflingskolonie und weiteren Siedlungen werden sechs Kolonien, die sich später vereinen.",
+   "images": [],
+   "en": "Colonies grow together"
+  },
+  {
+   "id": "erste-flotte--mabo",
+   "from": "erste-flotte",
+   "to": "mabo",
+   "name": "Land ohne Vertrag genommen",
+   "etymology": "",
+   "function": "Die Briten behandeln den Erdteil, als gehöre er niemandem. Zweihundert Jahre später verwirft ein Gericht das.",
+   "images": [],
+   "en": "Land taken without a treaty"
+  },
+  {
+   "id": "maori-ankunft--waitangi",
+   "from": "maori-ankunft",
+   "to": "waitangi",
+   "name": "Vertrag mit den ersten Bewohnern",
+   "etymology": "",
+   "function": "Als britische Siedler kommen, sucht die Krone eine Vereinbarung mit den Häuptlingen.",
+   "images": [],
+   "en": "Treaty with the first inhabitants"
+  },
+  {
+   "id": "maya-klassik--tenochtitlan-gruendung",
+   "from": "maya-klassik",
+   "to": "tenochtitlan-gruendung",
+   "name": "Gemeinsames Erbe Mittelamerikas",
+   "etymology": "",
+   "function": "Die Azteken übernehmen Kalender und Ballspiel, die bei ihren Nachbarn, auch den Maya, längst üblich waren.",
+   "images": [],
+   "en": "Shared heritage of Mesoamerica"
+  },
+  {
+   "id": "seidenstrasse--dschingis-khan",
+   "from": "seidenstrasse",
+   "to": "dschingis-khan",
+   "name": "Eine Karawane als Kriegsgrund",
+   "etymology": "",
+   "function": "Als in Zentralasien eine mongolische Handelskarawane niedergemacht wird, zieht Dschingis Khan mit seinem Heer nach Westen. Danach beherrschen er und seine Erben die alten Wege.",
+   "images": [],
+   "en": "A caravan as cause of war"
+  },
+  {
+   "id": "kusch--aksum",
+   "from": "kusch",
+   "to": "aksum",
+   "name": "Neue Macht an Nil und Rotem Meer",
+   "etymology": "",
+   "function": "Das Reich Kusch besteht im Süden noch Jahrhunderte, bis Aksum aufsteigt und Ezanas Heer gegen es zieht.",
+   "images": [],
+   "en": "A new power on the Nile and Red Sea"
+  },
+  {
+   "id": "aksum--lalibela",
+   "from": "aksum",
+   "to": "lalibela",
+   "name": "Eine dauerhafte Kirche",
+   "etymology": "",
+   "function": "Das in Aksum angenommene Christentum wurzelt im Hochland und prägt auch die späteren Könige.",
+   "images": [],
+   "en": "A lasting church"
+  },
+  {
+   "id": "kilwa--simbabwe",
+   "from": "kilwa",
+   "to": "simbabwe",
+   "name": "Gold zur Küste",
+   "etymology": "",
+   "function": "Gold aus dem Landesinneren geht zur Küste und von dort übers Meer; dieser Handel macht Groß-Simbabwe reich.",
+   "images": [],
+   "en": "Gold to the coast"
+  },
+  {
+   "id": "benin--sklavenhandel",
+   "from": "benin",
+   "to": "sklavenhandel",
+   "name": "Früher Handel mit Portugal",
+   "etymology": "",
+   "function": "Benin handelt mit den Portugiesen Pfeffer, Elfenbein und auch Gefangene, schränkt den Verkauf von Menschen später aber lange ein.",
+   "images": [],
+   "en": "Early trade with Portugal"
+  },
+  {
+   "id": "shaka--grosser-trek",
+   "from": "shaka",
+   "to": "grosser-trek",
+   "name": "Krieg leert das Land",
+   "etymology": "",
+   "function": "Die Kriege um das Zulureich vertreiben viele Menschen. Die Siedler ziehen in Gegenden, die ihnen leer erscheinen.",
+   "images": [],
+   "en": "War empties the land"
+  },
+  {
+   "id": "grosser-trek--apartheid",
+   "from": "grosser-trek",
+   "to": "apartheid",
+   "name": "Ein nationaler Mythos",
+   "etymology": "",
+   "function": "Spätere burische Nationalisten feiern den Trek als Gründungsgeschichte und leiten daraus einen Herrschaftsanspruch ab.",
+   "images": [],
+   "en": "A national legend"
+  },
+  {
+   "id": "berliner-konferenz--apartheid",
+   "from": "berliner-konferenz",
+   "to": "apartheid",
+   "name": "Herrschaft einer Minderheit",
+   "etymology": "",
+   "function": "Das koloniale Denken, das Europäern Rechte über Afrikaner zuspricht, trägt auch das System in Südafrika.",
+   "images": [],
+   "en": "Rule of a minority"
+  },
+  {
+   "id": "keilschrift--hammurapi",
+   "from": "keilschrift",
+   "to": "hammurapi",
+   "name": "Recht wird aufgeschrieben",
+   "etymology": "",
+   "function": "Ohne die in Sumer entstandene Schrift hätten die Gesetze nicht in Stein festgehalten werden können.",
+   "images": [],
+   "en": "Law set in writing"
+  },
+  {
+   "id": "keilschrift--mohenjo-daro",
+   "from": "keilschrift",
+   "to": "mohenjo-daro",
+   "name": "Handel über das Meer",
+   "etymology": "",
+   "function": "Texte aus Mesopotamien berichten von Waren aus einem Land Meluhha, sehr wahrscheinlich dem Indusgebiet.",
+   "images": [],
+   "en": "Trade by sea"
+  },
+  {
+   "id": "gupta--null-indien",
+   "from": "gupta",
+   "to": "null-indien",
+   "name": "Blühende Gelehrsamkeit",
+   "etymology": "",
+   "function": "Auf der Mathematik der Gupta-Zeit baut Brahmagupta auf.",
+   "images": [],
+   "en": "Flourishing scholarship"
+  },
+  {
+   "id": "gupta--borobudur",
+   "from": "gupta",
+   "to": "borobudur",
+   "name": "Kunst wandert übers Meer",
+   "etymology": "",
+   "function": "Buddhistische Lehre und der Stil indischer Bildwerke gelangen mit Händlern und Mönchen nach Java.",
+   "images": [],
+   "en": "Art crosses the sea"
+  },
+  {
+   "id": "papier--genji",
+   "from": "papier",
+   "to": "genji",
+   "name": "Ein Roman auf Papier",
+   "etymology": "",
+   "function": "Die Papiermacherei kommt nach Japan, wo feines Papier am Hof geschätzt wird und lange Erzählungen aufgeschrieben werden.",
+   "images": [],
+   "en": "A novel on paper"
+  },
+  {
+   "id": "qin-kaiser--hangul",
+   "from": "qin-kaiser",
+   "to": "hangul",
+   "name": "Zeichen aus China",
+   "etymology": "",
+   "function": "Die in China vereinheitlichte Schrift war lange auch in Korea die einzige und schwer zu lernen.",
+   "images": [],
+   "en": "Characters from China"
+  },
+  {
+   "id": "bandung--afrikanisches-jahr",
+   "from": "bandung",
+   "to": "afrikanisches-jahr",
+   "name": "Ermutigung aus Asien",
+   "etymology": "",
+   "function": "Der gemeinsame Auftritt der jungen Staaten stärkt die Bewegungen in Afrika.",
+   "images": [],
+   "en": "Encouragement from Asia"
+  },
+  {
+   "id": "bikini--bandung",
+   "from": "bikini",
+   "to": "bandung",
+   "name": "Angst vor der Bombe",
+   "etymology": "",
+   "function": "Nach den Bombentests fordern die Staaten in Bandung auch Abrüstung und ein Verbot von Kernwaffen.",
+   "images": [],
+   "en": "Fear of the bomb"
+  },
+  {
+   "id": "caral--machu-picchu",
+   "from": "caral",
+   "to": "machu-picchu",
+   "name": "Frühe Wurzeln in den Anden",
+   "etymology": "",
+   "function": "Jahrtausende vor den Inka bauten Menschen in Peru schon große Plattformen aus Stein.",
+   "images": [],
+   "en": "Early roots in the Andes"
+  },
+  {
+   "id": "teotihuacan--maya-klassik",
+   "from": "teotihuacan",
+   "to": "maya-klassik",
+   "name": "Eingriff in Tikal",
+   "etymology": "",
+   "function": "Im vierten Jahrhundert erscheinen Gesandte und Krieger aus Teotihuacán in Tikal, eine neue Herrscherreihe beginnt.",
+   "images": [],
+   "en": "Intervention in Tikal"
+  },
+  {
+   "id": "teotihuacan--cahokia",
+   "from": "teotihuacan",
+   "to": "cahokia",
+   "name": "Mais aus dem Süden",
+   "etymology": "",
+   "function": "Der in Mexiko gezüchtete Mais wandert über Jahrhunderte nach Norden und ernährt die große Siedlung.",
+   "images": [],
+   "en": "Maize from the south"
+  },
+  {
+   "id": "argentinien-1816--monroe",
+   "from": "argentinien-1816",
+   "to": "monroe",
+   "name": "Neue Staaten, neue Ansprüche",
+   "etymology": "",
+   "function": "Weil die jungen Republiken zurückerobert werden könnten, erklären die USA Amerika für neue Kolonien geschlossen.",
+   "images": [],
+   "en": "New states, new claims"
+  },
+  {
+   "id": "monroe--panamakanal",
+   "from": "monroe",
+   "to": "panamakanal",
+   "name": "Die USA übernehmen",
+   "etymology": "",
+   "function": "Der Führungsanspruch bringt Washington dazu, Panamas Abspaltung zu stützen und den Kanal selbst zu bauen.",
+   "images": [],
+   "en": "The United States takes the lead"
+  },
+  {
+   "id": "haiti--mexiko-unabhaengig",
+   "from": "haiti",
+   "to": "mexiko-unabhaengig",
+   "name": "Das Beispiel des Aufstands",
+   "etymology": "",
+   "function": "Der Erfolg in Haiti erschreckt die Herren und ermutigt die Unterdrückten im ganzen Raum.",
+   "images": [],
+   "en": "The example of revolt"
+  },
+  {
+   "id": "mexiko-unabhaengig--mexiko-revolution",
+   "from": "mexiko-unabhaengig",
+   "to": "mexiko-revolution",
+   "name": "Das Land bleibt ungerecht verteilt",
+   "etymology": "",
+   "function": "Die Unabhängigkeit ändert wenig daran, wem das Land gehört; hundert Jahre später bricht das auf.",
+   "images": [],
+   "en": "Land stays unfairly shared"
+  },
+  {
+   "id": "lapita--rapa-nui",
+   "from": "lapita",
+   "to": "rapa-nui",
+   "name": "Weit nach Osten",
+   "etymology": "",
+   "function": "Nachkommen der Lapita-Leute segeln weiter bis zur Osterinsel.",
+   "images": [],
+   "en": "To the far east"
+  },
+  {
+   "id": "erste-australier--mabo",
+   "from": "erste-australier",
+   "to": "mabo",
+   "name": "Uralte Bindung ans Land",
+   "etymology": "",
+   "function": "Die lange Besiedlung und die überlieferten Regeln über Land sind es, die das Gericht anerkennt.",
+   "images": [],
+   "en": "Ancient ties to the land"
+  }
+ ]
+}
