@@ -74,5 +74,22 @@ with sync_playwright() as pw:
     f.evaluate("location.replace('#id=skeletal-system/femur')"); f.wait_for_function("curTitle==='Human Skeletal System'"); f.evaluate("location.replace('#id=%s/beet')"%own); f.wait_for_function("curTitle==='Mein Garten'&&selId==='beet'"); check('and open by address',True)
     f.evaluate("location.replace('#id=skeletal-system/femur')"); f.wait_for_function("curTitle==='Human Skeletal System'"); f.evaluate("location.replace('#id=%s/_alles')"%own); f.wait_for_function("curTitle==='Mein Garten'"); check('the whole own dataset by address',True)
     p4=c3.new_page(); p4.goto(URL+'de.html#own'); p4.wait_for_selector('html[data-ready]'); check('also in an own window',p4.evaluate("[curTitle,location.hash]")==['Mein Garten',''])
+    # ---- only one half of the app: the library, or the learning
+    c5=b.new_context(viewport={'width':390,'height':700},locale='de-DE'); pg=c5.new_page(); pg.on('pageerror',lambda e:je.append(str(e))); pg.goto(URL+'host'); vis=lambda q:f.evaluate("q=>!!$(q)?.checkVisibility()",q)
+    pg.evaluate("put('?part=read#id=skeletal-system/femur')"); f=frame(); ev=f.evaluate
+    check('library: the entry, nothing that asks',ev("[selId,curView.k,$('.hb-name').textContent]")==['femur','n','Bibliothek'] and not any(map(vis,('.tabs','[data-act=learn-here]','[data-act=study-toggle]','#qbox'))))
+    if len(sys.argv)>2: pg.screenshot(path=sys.argv[2])
+    f.click('#crumbs .root'); check('library: one step up is the outline',ev("curView.k")=='o' and vis('#tree') and not vis('#bSel'))
+    f.click('.hb-mehr'); check('library: More has a way back',vis('#more') and vis('.tabs [data-tab=o]') and not vis('.tabs [data-tab=t]')); f.click('.tabs [data-tab=o]'); check('library: and it leads to the outline',ev("curView.k")=='o' and not vis('.tabs'))
+    ev("showToday()"); check('library: no Today page',ev("curView.k")=='o')
+    pg.evaluate("put('?part=learn#id=skeletal-system/femur')"); f=frame(); ev=f.evaluate
+    check('learn: what there is to learn about the entry',ev("[selId,curView.k,cardScopeNow(),$('.hb-name').textContent]")==['femur','g','branch','Lernen'] and 'Oberschenkelknochen' in f.inner_text('#about') and vis('.tabs [data-tab=t]') and not vis('.tabs [data-tab=o]'),f.inner_text('#about'))
+    if len(sys.argv)>3: pg.screenshot(path=sys.argv[3])
+    ev("location.replace('#id=skeletal-system/humerus')"); f.wait_for_function("selId==='humerus'"); check('learn: follows at once',ev("curView.k")=='g' and not vis('#warn') and ids()==[])
+    f.click('#about [data-go]'); check('learn: the text is one tap away',ev("[selId,curView.k]")==['humerus','n'] and ids()==[])
+    ev("location.replace('#id=skeletal-system/femur')"); f.wait_for_function("selId==='femur'"); f.click('[data-pg=learn]'); f.wait_for_function("curView.k==='l'"); check('learn: a round about the entry and its parts',ev("(b=>ls.queue.length>0&&ls.queue.every(c=>(c.kind==='n'?[c.id]:[E[c.id].from,E[c.id].to]).some(i=>b.includes(i))))(branchIds('femur'))"))
+    ev("location.replace('#id=skeletal-system/humerus')"); f.wait_for_function("!$('#warn').hidden"); check('learn: a round is not torn away',ev("curView.k")=='l'); f.click('#warnGo'); check('learn: one tap leads on',ev("[selId,curView.k]")==['humerus','g'])
+    ev("setTimeout(()=>setLang('en'))&&0"); pg.wait_for_function("frames[0].location.pathname.endsWith('index.html')&&frames[0].document.documentElement?.dataset.ready"); f=next(f for f in pg.frames if f.parent_frame); check('a change of language keeps the half',f.evaluate("part")=='learn')
+    p6=c5.new_page(); p6.goto(URL+'index.html?part=read'); p6.wait_for_selector('html[data-ready]'); check('alone the app is always whole',p6.evaluate("part===''&&$('.tabs').checkVisibility()"))
     check('no errors',je==[],je); b.close()
 srv.shutdown(); print('FAILED:',errs or 'none'); sys.exit(bool(errs))

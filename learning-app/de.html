@@ -161,7 +161,7 @@ hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-d
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Lern-App</title>
-<script>/* the language chosen last */try{var l=localStorage.getItem('wg_lang'),h=document.documentElement.lang;if(l&&l!==h&&/^(de|en)$/.test(l)&&/^http/.test(location.protocol))location.replace((l==='de'?'de.html':'index.html')+location.hash);else if(!l&&h==='de')localStorage.setItem('wg_lang','de')}catch(e){}</script>
+<script>/* the language chosen last */try{var l=localStorage.getItem('wg_lang'),h=document.documentElement.lang;if(l&&l!==h&&/^(de|en)$/.test(l)&&/^http/.test(location.protocol))location.replace((l==='de'?'de.html':'index.html')+location.search+location.hash);else if(!l&&h==='de')localStorage.setItem('wg_lang','de')}catch(e){}</script>
 <meta name="claude:search" content="A study app for any subject, with ready-made topics on the human body and on history. Browse an outline tree of entries, read details such as function and etymology, practise with multiple-choice quizzes and spaced-repetition flashcards, and track your progress. Works on phones. Loads and exports JSON datasets. Similar to a flashcard and mind-map study tool.">
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--ac:#45608f;--pb:#dce5f3;--pbb:#c3d1e8;--pt:#27426d;--acl:#edf1f8;--bd:#e5e7eb;--ok:#dcfce7;--okb:#22c55e;--bad:#fee2e2;--badb:#ef4444;--dng:#b91c1c}
@@ -335,6 +335,8 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 #csys{margin:8px 0 0}.exr{padding:8px 0 2px}.exr small{display:block;color:var(--mut);font-size:calc(13px*var(--fz,1))}#help p{margin:6px 0}
 /* shown inside another page with little height: that page has a search of its own, the room goes to the card */
 @media(max-height:520px){#dSug>.hint:not(#sstat){display:none}.hosted .tabs i,.hosted #detail:has(.lp)>h2,.hosted #detail:has(.lp)>.sbt{display:none}.hosted .tabs button{min-height:38px;font-size:13px;padding:2px}.hosted #crumbs{padding-block:6px}.hosted #detail:has(.lp){padding-top:6px}}
+/* one half of the app (see part): the library has no bar at the bottom, only More needs a way back */
+.part-learn .tabs [data-tab=o],.part-read :is([data-tab=t],[data-tab=l],[data-act=learn-here],[data-act=study-toggle],[data-act=study-branch],#bSel,#bStar,#qbox),.part-read #app:not(.more) .tabs{display:none}
 @media(min-width:801px){.top{order:-2}.tabs{order:-1;border-top:0;border-bottom:1px solid var(--bd)}.tabs button{flex:0 1 150px;flex-direction:row;gap:8px;font-size:14px;min-height:44px}}
 /* The button into "Baukasten" looks the same in all apps (there: VERTRAG.md, "Gemeinsame Bedienung") */
 .bk-knopf {display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box; width:44px; height:44px; padding:0; border-radius:50%; font-size:20px; line-height:1; text-decoration:none;} .bk-knopf[hidden] {display:none;}
@@ -550,6 +552,10 @@ const webVersion=()=>location.protocol==='http:'||location.protocol==='https:';
 /* shown inside another page (same site, or called with a structure): that page has the back button, the installation and its own hints */
 const hosted=webVersion()&&parent!==window&&(()=>{if(/^#id=/.test(location.hash))return true;try{return parent.location.origin===location.origin}catch(e){return false}})();
 if(hosted)document.documentElement.classList.add('hosted');
+/* the page around may show only one half of the app (…?part=read or ?part=learn): the library or the learning. One storage, one progress; alone the app always has both.
+   read: the outline and the entries, nothing that asks. learn: Today and Learn; an entry chosen outside opens what there is to learn about it, its text is one tap away */
+const part=hosted?(/^(?:read|learn)$/.exec(new URLSearchParams(location.search).get('part')||'')||[''])[0]:'';
+if(part){document.documentElement.classList.add('part-'+part);document.querySelector('.hb-name').textContent=part==='read'?'Bibliothek':'Lernen'}
 const CL_KEYS=/^(g:.*|prog|srs|hist|caseProg|roots)$/;   /* a change of these goes online at once */
 let cloud=null;   /* online saving: {code,ver,base,own,at,skip} */
 let caseSets={},caseProg={};   /* collections of cases from the shelf {id:{sha,list,words}}; allCases() adds those inside datasets */
@@ -2052,6 +2058,7 @@ const slim=i=>Object.keys(lib).length>3&&i.title!==curTitle;
 const slimDeck=i=>`<div class="deck slim"><div><h3>${esc(dsHead(i.title))}${i.core?' ⭐':''}${i.listed?` <button class="tag" data-slist="${esc(i.title)}">★ Studienliste</button>`:''}</h3><span class="hint">${i.learned?(i.learning+i.review?`<button class="tag" data-lonly="${esc(i.title)}|${i.review?'review':'learning'}">${i.learning+i.review} zu wiederholen</button>`:i.learned+' / '+i.total):i.total+' Karten'}${i.capped&&!i.due?' · Tagesmenge erreicht ✓':''}</span></div><button data-open="${esc(i.title)}" aria-label="${esc(dsN(i.title))} ansehen">☰</button>${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 neue</button>`:!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}">⏩ Voraus</button>`:`<button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'} aria-label="${esc(dsN(i.title))} lernen">🎓 Lernen</button>`}</div>`;
 const helpSeen=()=>{try{return !!localStorage.getItem('wg_help')}catch(e){return true}};
 function showToday(){
+  if(part==='read')return browse();
   if(!autoBusy&&!(langSt&&langSt.fail)&&catItems.some(e=>langOff(e)&&turnable(e)))setTimeout(autoUpdate,300);   /* the change of language was interrupted: go on */
   selE=null;ed=null;
   const titles=Object.keys(lib).sort((a,b)=>(b===curTitle)-(a===curTitle));
@@ -4193,11 +4200,13 @@ async function caseGet(b){
   try{await loadIndex();await loadCases(true);if(!allCases().length)throw new Error('keine Fälle gefunden');showCases()}
   catch(e){b.disabled=false;b.textContent='⬇ Fälle holen';$('#caseMsg').innerHTML='<p style="color:var(--dng)">Die Fälle konnten nicht geladen werden'+(navigator.onLine===false?' (du bist offline)':'')+': '+esc(e.message)+'</p>'}
 }
+/* only the learning is shown: which entry it is about, and the way to its text */
+const aboutHtml=()=>part==='learn'&&N[selId]?`<div class="row" id="about" style="align-items:center;margin-bottom:12px"><b style="flex:1">${esc(N[selId].name)}</b><button data-go="${esc(selId)}">📖 Text dazu</button></div>`:'';
 function drawPractice(){
   const sc=cardScopeNow(),o=scopeOptions(!!(selId&&N[selId])),P_=pg_;
   if(pg_.g==='menu')$('#crumbs').textContent='Lernen';else upLearn();
   const inTest=P_.g==='test',rnd={pair:'🔀 Unterscheiden',root:'🏛 Wortstämme',ear:'👂 Nach Gehör'}[P_.g];
-  const head=inTest?'<h2>📝 Test</h2>':rnd?`<h2>${rnd}</h2>`:(P_.g==='menu'?'<h2>Lernen</h2>':'<h2>🎮 Üben</h2>')+scopeBarHtml(P_.g==='menu'?'m':'')+'<div class="qh cfgx"><span class="hint">Umfang</span>'+scopeSel('pscope','Umfang beim Üben',sc,o)+'</div>';
+  const head=inTest?'<h2>📝 Test</h2>':rnd?`<h2>${rnd}</h2>`:(P_.g==='menu'?'<h2>Lernen</h2>'+aboutHtml():'<h2>🎮 Üben</h2>')+scopeBarHtml(P_.g==='menu'?'m':'')+'<div class="qh cfgx"><span class="hint">Umfang</span>'+scopeSel('pscope','Umfang beim Üben',sc,o)+'</div>';
   let h=head;
   if(P_.g==='menu'){
     const aw=areaW(),ts=(P().tests||[]).slice(-5),sp=P().speed|0,way=(at,ic,t,d)=>`<button ${at}><i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${d}</small></span></button>`,
@@ -4614,7 +4623,7 @@ async function setLang(l){
       ls:ls&&ls.queue.length?{...ls,step:null,cur:null,undo:null,missed:[...ls.missed.entries()]}:null}));
   }catch(e){}
   await Promise.race([kvGet('last'),new Promise(r=>setTimeout(r,800))]);   /* what was just saved must be written first */
-  location.replace(pageFor(l)+(hosted?location.hash:''));
+  location.replace(pageFor(l)+(hosted?location.search+location.hash:''));
 }
 function readBack(){
   try{const b=JSON.parse(sessionStorage.getItem('wg_back')||'null');sessionStorage.removeItem('wg_back');if(b&&b.v&&Date.now()-b.at<12e4&&lib[b.v.t])backTo=b}catch(e){}
@@ -4780,7 +4789,7 @@ let hostId='',hostNo=0;
 const hostSay=(method,params)=>{if(hosted)parent.postMessage({jsonrpc:'2.0',method,params},'*')};
 /* alone, the button at the top takes the open structure along */
 $('#bkKnopf').hidden=parent!==window;
-$('#bkKnopf').addEventListener('click',()=>{const id=curView&&curView.k==='n'&&N[curView.id]&&curView.id,e=id&&catItems.find(e=>e.title===curTitle);$('#bkKnopf').href='https://holgerbuick.github.io/baukasten/?apps=lernen'+(e?'#'+slugOf(e)+'/'+encodeURIComponent(id):'')});
+$('#bkKnopf').addEventListener('click',()=>{const id=curView&&curView.k==='n'&&N[curView.id]&&curView.id,e=id&&catItems.find(e=>e.title===curTitle);$('#bkKnopf').href='https://holgerbuick.github.io/baukasten/?apps='+(e?'bibliothek#'+slugOf(e)+'/'+encodeURIComponent(id):'lernen')});
 function hostTell(id){
   const e=hosted&&N[id]&&catItems.find(e=>e.title===curTitle),f=hosted&&N[id]&&(e?slugOf(e):ownTitles().includes(curTitle)&&ownSlug(curTitle));if(!f||f+'/'+id===hostId)return;
   hostId=f+'/'+id;$('#warn').hidden=true;
@@ -4796,9 +4805,10 @@ async function hostOwn(){
 /* id '': only the dataset */
 function hostShow(no,key,title,id,name){
   if(no!==hostNo)return;
-  const open=()=>{if(switchTo(title)&&(!id||N[id])){hostId=key;if(id)selectNode(id)}};
+  const open=()=>{if(!switchTo(title)||id&&!N[id])return;hostId=key;
+    if(part==='learn'){if(id){selId=id;cardScope='branch'}showPractice()}else if(id)selectNode(id)};
   /* a session, a test or a window that is open is not torn away */
-  if(curView&&(clQuiet()||curView.k==='m'))open();else warn(name,'',{label:'Öffnen',fn:open});
+  if(curView&&(clQuiet()||curView.k==='m'||curView.k==='g'&&!curView.g))open();else warn(name,'',{label:'Öffnen',fn:open});
 }
 async function hostOpen(){
   if(location.hash==='#own')return hostOwn();
