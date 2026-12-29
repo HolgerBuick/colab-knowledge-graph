@@ -1,6 +1,7 @@
 """Tests with the Human Cardiovascular System dataset, imported from buecher/cardiovascular-system.json.
 Run: python3 tests/test_cardiovascular.py"""
 import json
+from finder import find, FIELD, LIST, HIT
 from collections import defaultdict, deque
 from playwright.sync_api import sync_playwright
 from pathlib import Path
@@ -62,9 +63,7 @@ with sync_playwright() as pw:
     check('almost every structure has a quiz question',qs['noQ']<=len(N)*0.1,qs)
     cards=pg.evaluate("cardList('all').length")
     check('flashcards cover structures and connections',cards>=500,cards)
-    pg.fill('#q','sinoatrial') if pg.query_selector('#q') else None
-    res=pg.evaluate("typeof search==='function'?search('sinoatrial').length:-1")
-    check('search finds the sinoatrial node',res!=0,res)
+    res=find(pg,'sinoatrial'); check('search finds the sinoatrial node','Sinoatrial' in res,res); pg.press(FIELD,'Escape')
     check('no JS errors',not logs,logs)
     ctx.close(); b.close()
 print('FAILED:',', '.join(errs) if errs else 'none')

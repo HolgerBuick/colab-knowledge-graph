@@ -1,6 +1,7 @@
 """Dataset updates that keep own work, undo, search (other names, US spelling, other datasets), automatic folder backup,
 practice counting for the daily goal. Run: python3 tests/test_update_search.py"""
 import hashlib, json, threading, http.server, functools, copy
+from finder import find, FIELD, LIST, HIT
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 APP=Path(__file__).resolve().parent.parent
@@ -69,10 +70,10 @@ with sync_playwright() as pw:
     check('search: everyday and other names',top('red blood cells')=='Erythrocytes (red blood cells)' and top('LAD')=='Left anterior descending artery' and top('vasopressin')=='Antidiuretic hormone (vasopressin)' and top('sinus node')=='Sinoatrial (SA) node',[top('LAD'),top('sinus node')])
     check('search: US spelling',top('hemoglobin')=='Haemoglobin' and top('celiac trunk')=='Coeliac trunk' and top('purkinje fibers')=='Purkinje fibres' and top('hemog')=='Haemoglobin',[top('hemoglobin'),top('celiac trunk'),top('purkinje fibers')])
     check('search: prefix while typing',top('purkinje fibr')=='Purkinje fibres' and top('left ventr')=='Left ventricle')
-    pg.fill('#q','heart attack'); t=pg.inner_text('#sugg') if pg.locator('#sugg').count() else ''
-    check('search: no full match offers similar names','No match' in t and 'Heart' in t,t[:80])
-    pg.fill('#q','shin bone'); pg.wait_for_selector('[data-xgo="tibia"]'); check('search: other datasets',"Human Skeletal System" in pg.inner_text('[data-xgo="tibia"]'))
-    pg.click('[data-xgo="tibia"]'); check('search: opens the other dataset at the structure',ev("curTitle")=='Human Skeletal System' and pg.inner_text('#detail h2').startswith('Tibia') and 'Also called: shin bone' in pg.inner_text('#detail'))
+    find(pg,'heart attack'); pg.wait_for_function("document.querySelector('.hb-funde').innerText.includes('Similar')"); t=pg.inner_text(LIST)
+    check('search: no full match offers similar names','Nothing found. Similar:' in t and 'Heart' in t,t[:80])
+    find(pg,'shin bone'); hit=pg.locator(HIT,has_text='Tibia').first; check('search: other datasets','Human Skeletal System' in hit.inner_text(),hit.inner_text())
+    hit.click(); pg.wait_for_function("selId==='tibia'"); check('search: opens the other dataset at the structure',ev("curTitle")=='Human Skeletal System' and pg.inner_text('#detail h2').startswith('Tibia') and 'Also called: shin bone' in pg.inner_text('#detail'))
     ms=ev("(()=>{const t=performance.now();for(const s of ['hae','ven','bone','nerve'])for(let i=0;i<5;i++)searchAll(s);return (performance.now()-t)/20})()"); check('search stays fast',ms<60,round(ms,1))
     ty=lambda a,i:ev("([a,i])=>typedOk(a,N[i].name,synOf(N[i]))",[a,i])
     check('typed answers accept other names',ty('shin bone','tibia') and ty('Kneecap','patella') and ty('growth plate','epiphyseal_plate') and not ty('kneecap','tibia') and not ty('acl','pcl'))

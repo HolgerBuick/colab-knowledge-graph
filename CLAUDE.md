@@ -84,3 +84,6 @@ Siehe `STAND.md` (aktueller Stand und offene Punkte).
 1. `git pull`, diese Datei und `STAND.md` lesen, Tests laufen lassen (Abschnitt 6).
 2. Holger kurz sagen, was ansteht, und anfangen; nur bei echten Weggabelungen fragen.
 3. Am Ende neue Entscheidungen in `ENTSCHEIDUNGEN.md` ergänzen und `STAND.md` aktuell halten (keine Chronik mehr führen; Git-Log genügt).
+
+## Suche
+Die Lupe oben (`<hb-suche>` aus `menue.js`) und das Suchfeld des Baukastens fragen beide `window.hbSuche` und finden dasselbe. Ein eigenes Suchfeld gibt es nicht mehr; in Lernen ist die Lupe ausgeblendet. Andere Namen (`synonyms`) stehen in den Büchern hier, die anderen Apps übernehmen sie beim Bauen. In Tests: `learning-app/tests/finder.py`. Regeln: im Baukasten `VERTRAG.md`, „Ein Suchfeld für alles“.

@@ -10,7 +10,7 @@ Fehlt ein Baustein, bricht der Bau ab und nennt ihn (--list: nur alle fehlenden 
 import re, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
-ATTR = re.compile(r'((?:aria-label|title|placeholder|alt|content)=")([^"<>]*)(")?')
+ATTR = re.compile(r'((?:aria-label|title|placeholder|platz|alt|content)=")([^"<>]*)(")?')
 
 def tokens(js):
     """Liefert (start, ende) aller Textstücke in Zeichenketten und Vorlagen, dazu ob es eine Vorlage ist."""

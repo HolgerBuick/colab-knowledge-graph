@@ -2,6 +2,7 @@
 keyboard, text size, status-bar colour, pronunciation, progress forecast and hardest cards, speed round, storage line,
 clean-up of progress when something is deleted. Run: python3 tests/test_review.py"""
 import json, tempfile
+from finder import find, FIELD, LIST, HIT
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
@@ -73,17 +74,17 @@ with sync_playwright() as pw:
     ev(pg,"quizScope='node';selectNode('ra')"); pg.wait_for_selector('#qc .qo'); pg.click('#qc .qo >> nth=0')
     check('on the structure\'s own page there is no link to itself',pg.locator('#qc .fdb').count()==1 and pg.locator('#qc .fdb > [data-go]').count()==0)
     # ---- search
-    pg.click('[data-tab=o]'); pg.fill('#q','right'); pg.wait_for_selector('#list [data-go]')
-    hits=pg.eval_on_selector_all('#list > div','e=>e.map(x=>x.firstChild.textContent)')
+    pg.click('[data-tab=o]'); find(pg,'right')
+    hits=pg.eval_on_selector_all(HIT,'e=>e.map(x=>x.firstChild.textContent)')
     check('search: names that start with the words come first, shortest first',hits[:2]==['Right atrium','Right ventricle'],hits)
-    check('search: shows where a structure sits',pg.locator('#list [data-go="ra"] small').inner_text()=='in Heart')
-    pg.fill('#q','cafe'); check('search ignores accents',pg.locator('#list [data-go="cafe"]').count()==1)
-    pg.fill('#q','ventricle right'); check('search ignores word order',pg.locator('#list [data-go="rv"]').count()==1)
-    pg.fill('#q','lungs'); check('search finds a word in the description',pg.locator('#list [data-go="la"]').count()==1 and 'description' in pg.inner_text('#list'))
-    pg.fill('#q','mitral'); check('search finds connections with their ends','Left atrium → Left ventricle <LV>' in pg.inner_text('#list'))
-    pg.fill('#q','xyzzy'); check('search says when nothing matches','No match' in pg.inner_text('#list'))
-    pg.fill('#q','right'); pg.press('#q','Enter'); check('Enter opens the best match',ev(pg,"selId")=='ra')
-    pg.fill('#q','left'); pg.press('#q','Escape'); check('Escape clears the search',pg.input_value('#q')=='' and not pg.is_visible('#list'))
+    check('search: shows where a structure sits',pg.locator(HIT+' small').first.inner_text().startswith('Heart'))
+    check('search ignores accents','Café' in find(pg,'cafe'),find(pg,'cafe'))
+    check('search ignores word order','Right ventricle' in find(pg,'ventricle right'))
+    t=find(pg,'lungs'); check('search finds a word in the description','Left atrium' in t and 'found in the description' in t,t)
+    check('search finds connections with their ends','Left atrium → Left ventricle <LV>' in find(pg,'mitral'))
+    find(pg,'xyzzy'); pg.wait_for_function("document.querySelector('.hb-funde').innerText.includes('Nothing found')"); check('search says when nothing matches',pg.locator(HIT).count()==0)
+    find(pg,'right'); pg.press(FIELD,'Enter'); check('Enter opens the best match',ev(pg,"selId")=='ra' and not pg.is_visible(FIELD))
+    find(pg,'left'); pg.press(FIELD,'Escape'); check('Escape closes the search',not pg.is_visible(FIELD))
     # ---- data check: a name used twice
     check('data check reports a name used twice',any('more than one structure' in t for t in ev(pg,"dataIssues()")))
     # ---- keyboard: learn, flashcards, quiz, outline

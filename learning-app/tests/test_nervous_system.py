@@ -1,5 +1,6 @@
 """Tests with the real dataset (Human Nervous System), imported from buecher/nervous-system.json. Run: python3 tests/test_nervous_system.py"""
 import json
+from finder import find, FIELD, LIST, HIT
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
@@ -58,12 +59,12 @@ with sync_playwright() as pw:
     check('flashcard session is limited to 20 cards',int(pg.inner_text('#fbox .qh .hint').split()[0])>=600 and pg.evaluate("cs&&cs.queue.length")<=20,pg.evaluate("cs&&cs.queue.length"))
 
     # search finds structures and connections
-    pg.click('[data-tab=o]'); pg.fill('#q','vagus'); pg.wait_for_selector('#list div')
-    check('search finds the vagus nerve',any('Vagus' in t for t in pg.eval_on_selector_all('#list div','e=>e.map(x=>x.textContent)')))
+    pg.click('[data-tab=o]'); t=find(pg,'vagus')
+    check('search finds the vagus nerve','Vagus' in t,t)
 
     # library lists the dataset once; edits stay in the saved copy
     check('menu has no "Load example"','Load example' not in pg.evaluate("document.querySelector('#more').innerText"))
-    pg.fill('#q',''); pg.keyboard.press('Escape')
+    pg.press(FIELD,'Escape')
     pg.evaluate("data.nodes[0].function='My own edit';persist()"); kv(pg,'last')
     pg.click('[data-tab=m]'); pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); pg.click('#more [data-m=cat]')
     txt=pg.inner_text('#libList')

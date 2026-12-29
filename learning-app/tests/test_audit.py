@@ -2,6 +2,7 @@
 offline pictures of every dataset, dataset names in the search.
 Run: python3 tests/test_audit.py"""
 import json, tempfile
+from finder import find, FIELD, LIST, HIT
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
@@ -45,7 +46,7 @@ with sync_playwright() as pw:
     pg.evaluate("switchTo('One');showToday()")
 
     # the search names other datasets as they are shown
-    pg.fill('#q','Due alpha'); t=pg.inner_text('#list')
+    t=find(pg,'Due alpha')
     check('search: a hit elsewhere names the dataset by its shown name','Zweiter Satz' in t and 'in dataset Two' not in t,t)
 
     # offline pictures from the menu: every dataset

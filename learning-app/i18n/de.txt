@@ -511,8 +511,6 @@ They are all in your study list already. => Sie stehen schon alle auf deiner Stu
 Reset all flashcard and quiz progress for " => Lernstand von Karten und Quiz zurücksetzen für "
 "? Your study list stays. => "? Deine Studienliste bleibt.
 Reset => Zurücksetzen
-in dataset => im Datensatz
-No match => Kein Treffer
 ! ".…
 Copied ✓ => Kopiert ✓
 Auto-saved to => Automatisch gespeichert in
@@ -779,7 +777,6 @@ not an image => kein Bild
 storage unavailable => Speicher nicht verfügbar
 found in the description => in der Beschreibung gefunden
 == ${n} structure${n>1?'s':''} chosen · ==> ${n} Struktur${n>1?'en':''} gewählt ·
-. Similar: => . Ähnlich:
 # ---- Codewörter und Namen, die bleiben
 ! OK
 ! .tabs button
@@ -920,7 +917,6 @@ found in the description => in der Beschreibung gefunden
 ! Bei Englisch bleiben
 == '📁 Folder “'+IMG.dir.name+'”' ==> '📁 Ordner „'+IMG.dir.name+'“'
 == toast('Pictures are now stored in “'+h.name+'”. '+ ==> toast('Bilder liegen jetzt in „'+h.name+'“. '+
-== 'also called “'+esc(h.syn)+'”' ==> 'auch genannt „'+esc(h.syn)+'“'
 Tip for the SD card: in the picker tap the menu at the top left, choose the SD card, create a new folder (for example “Images”) and confirm “Use this folder”. Pictures that are already saved are moved there. After a restart Android may ask for access again; then tap “Allow access”. => Tipp für die SD-Karte: Tippe in der Auswahl oben links auf das Menü, wähle die SD-Karte, lege einen neuen Ordner an (zum Beispiel „Bilder“) und bestätige mit „Diesen Ordner verwenden“. Schon gespeicherte Bilder ziehen dorthin um. Nach einem Neustart fragt Android vielleicht noch einmal nach dem Zugriff; tippe dann auf „Zugriff erlauben“.
 cards. Learn, flashcards and quiz can use this list (choose “My study list” in their scope menu). ✕ removes only that one structure. => Karten. Lernen, Karteikarten und Quiz können diese Liste verwenden (im Feld Umfang „Meine Studienliste“ wählen). ✕ entfernt nur diese eine Struktur.
 Your list is empty, so Learn, flashcards and quiz use the whole dataset. Choose structures to focus on exactly what you want to learn: tap ☑ in the outline, or “☆ Study list” on a structure page. => Deine Liste ist leer, deshalb verwenden Lernen, Karteikarten und Quiz den ganzen Datensatz. Wähle Strukturen aus, um genau das zu lernen, was du willst: Tippe in der Gliederung auf ☑ oder auf einer Strukturseite auf „☆ Studienliste“.
