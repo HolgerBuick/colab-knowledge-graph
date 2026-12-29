@@ -65,7 +65,7 @@ with sync_playwright() as pw:
     for f in ('skeletal-system','cardiovascular-system'):
         ev("async f=>{const d=await (await fetch('../buecher/'+f+'.json')).json();await addDataset(d)}",f)
     ev("load(clone(lib['Human Cardiovascular System'].data),true,true)")
-    top=lambda s:ev("s=>{const h=searchHits(s)[0];return h?(h.n||h.e).name:null}",s)
+    top=lambda s:ev("s=>{const h=searchAll(s)[0];return h?(h.n||h.e).name:null}",s)
     check('search: everyday and other names',top('red blood cells')=='Erythrocytes (red blood cells)' and top('LAD')=='Left anterior descending artery' and top('vasopressin')=='Antidiuretic hormone (vasopressin)' and top('sinus node')=='Sinoatrial (SA) node',[top('LAD'),top('sinus node')])
     check('search: US spelling',top('hemoglobin')=='Haemoglobin' and top('celiac trunk')=='Coeliac trunk' and top('purkinje fibers')=='Purkinje fibres' and top('hemog')=='Haemoglobin',[top('hemoglobin'),top('celiac trunk'),top('purkinje fibers')])
     check('search: prefix while typing',top('purkinje fibr')=='Purkinje fibres' and top('left ventr')=='Left ventricle')
@@ -73,7 +73,7 @@ with sync_playwright() as pw:
     check('search: no full match offers similar names','No match' in t and 'Heart' in t,t[:80])
     pg.fill('#q','shin bone'); pg.wait_for_selector('[data-xgo="tibia"]'); check('search: other datasets',"Human Skeletal System" in pg.inner_text('[data-xgo="tibia"]'))
     pg.click('[data-xgo="tibia"]'); check('search: opens the other dataset at the structure',ev("curTitle")=='Human Skeletal System' and pg.inner_text('#detail h2').startswith('Tibia') and 'Also called: shin bone' in pg.inner_text('#detail'))
-    ms=ev("(()=>{const t=performance.now();for(const s of ['hae','ven','bone','nerve'])for(let i=0;i<5;i++){searchHits(s);otherHits(s)}return (performance.now()-t)/20})()"); check('search stays fast',ms<60,round(ms,1))
+    ms=ev("(()=>{const t=performance.now();for(const s of ['hae','ven','bone','nerve'])for(let i=0;i<5;i++)searchAll(s);return (performance.now()-t)/20})()"); check('search stays fast',ms<60,round(ms,1))
     ty=lambda a,i:ev("([a,i])=>typedOk(a,N[i].name,synOf(N[i]))",[a,i])
     check('typed answers accept other names',ty('shin bone','tibia') and ty('Kneecap','patella') and ty('growth plate','epiphyseal_plate') and not ty('kneecap','tibia') and not ty('acl','pcl'))
     check('typed answers accept US spelling',ev("typedOk('hemostasis','Haemostasis')&&typedOk('purkinje fibers','Purkinje fibres')&&!typedOk('vein','Vena')"))

@@ -40,7 +40,10 @@
 // Zurück-Taste: 1. schließt das zuletzt Geöffnete (Fenster wie oben; alles andere mit data-hb-zurueck="Wähler des Knopfs, der es schließt"),
 // 2. geht durch die Ansichten rückwärts (history.pushState, das macht die App selbst), 3. verlässt die installierte App erst beim zweiten Mal.
 // Suche: Im Baukasten gibt es nur ein Suchfeld, das oben. Das der App (Klasse hb-suche) ist dort weg. Damit nichts verloren geht, fragt der Baukasten sie mit:
-// window.hbSuche = text => [{ name, text, id, tu }] (auch als Promise), `id` wie bei `gewaehlt`, `tu` öffnet den Fund und meldet ihn wie nach dem Antippen.
+// window.hbSuche = text => [{ name, text, id, tu, guete, auch }] (auch als Promise), das Beste zuerst. `id` wie bei `gewaehlt`, `tu` öffnet den Fund und meldet ihn
+// wie nach dem Antippen. `guete` (0 = genau so heißt es, je höher, desto schlechter) rechnet hbGuete aus, `auch` ist der andere Name, unter dem es gefunden wurde.
+// Kommt noch mehr, weil gerade geladen wird, trägt die Liste `laedt = true`: Der Baukasten zeigt sie schon und fragt gleich noch einmal.
+// window.hbSuche.alles = true sagt: Hier ist alles dabei, was die App zeigen kann, allein findet sie dasselbe. Fehlt es, hilft der Baukasten mit den Büchern aus.
 // Eine App, die das Dritte selbst macht, setzt vorher window.hbZurueckSelbst = true.
 // Eine App, die beim Teilen oder Installieren mehr kann, fängt 'hb-teilen' oder 'hb-installieren' mit preventDefault() ab.
 (() => {
@@ -116,6 +119,30 @@ hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-d
     const r = d.getBoundingClientRect(); if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) return;
     if (d.dispatchEvent(new Event('cancel', { cancelable: true }))) d.close();
   });
+  // Was ein guter Treffer ist, gilt in allen Apps gleich: hbWort bereitet Name oder Frage vor, hbGuete vergleicht beide.
+  // 0 genau, 1 der Name fängt so an, 2 ein Wort darin, 3 mittendrin, 4 alle Wörter irgendwo, -1 nichts davon.
+  // Dreimal geschrieben: ohne Striche (Mohacs, Muller), mit ae/oe/ue (Mueller), britisch und amerikanisch gleich (haemoglobin, hemoglobin).
+  const glatt = s => s.replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  window.hbWort = text => {
+    const t = String(text ?? '').normalize('NFC').toLowerCase(), p = glatt(t);
+    return { p, a: /[äöü]/.test(t) ? glatt(t.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')) : p,
+      u: p.replace(/ae|oe/g, 'e').replace(/our\b/g, 'or').replace(/([bt])re\b/g, '$1er').replace(/([bt])res\b/g, '$1ers').replace(/grey/g, 'gray').replace(/sulph/g, 'sulf').replace(/([iy])s(e|ed|es|ing|ation)\b/g, '$1z$2').replace(/ll(ing|ed)\b/g, 'l$1') };
+  };
+  window.hbGuete = (name, frage) => {
+    let best = -1; if (!frage.p) return best;
+    for (const k of ['p', 'a', 'u']) {
+      const x = name[k], y = frage[k]; if (k !== 'p' && x === name.p && y === frage.p) continue;
+      const g = x.includes(y) ? x === y ? 0 : x.startsWith(y) ? 1 : x.includes(' ' + y) ? 2 : 3 : y.includes(' ') && y.split(' ').every(w => x.includes(w)) ? 4 : -1;
+      if (g >= 0 && (best < 0 || g < best)) best = g;
+    }
+    return best;
+  };
+  /** Der beste von mehreren Namen, der erste ist der eigentliche: { guete, nr } oder null. `nr` 0: Der eigentliche Name passt selbst, dann braucht der andere keine Erwähnung */
+  window.hbBester = (namen, frage) => {
+    let b = null;
+    namen.forEach((n, i) => { const g = n ? window.hbGuete(typeof n === 'string' ? window.hbWort(n) : n, frage) : -1; if (g >= 0 && (!b || g + (i ? .2 : 0) < b.guete)) b = { guete: g + (i ? .2 : 0), nr: b?.nr === 0 ? 0 : i }; });
+    return b;
+  };
   // Der Baukasten sucht hier mit. Nur Seiten derselben Adresse dürfen fragen: Die Funde können Eigenes enthalten.
   const funde = new Map(); let fund = 0;
   if (drin) addEventListener('message', async e => {
@@ -123,9 +150,9 @@ hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-d
     if (method === 'oeffne') funde.get(params?.nr)?.();
     if (method !== 'suche' || id == null) return;
     let l = []; try { l = await window.hbSuche?.(String(params?.text ?? '')) ?? []; } catch (f) { console.error(f); }
-    const treffer = l.slice(0, params?.anzahl || 20).map(({ name, text, id, tu }) => { funde.set(++fund, tu); return { nr: fund, name, text, id }; });
+    const treffer = l.slice(0, params?.anzahl || 20).map(({ name, text, id, tu, guete, auch }) => { funde.set(++fund, tu); return { nr: fund, name, text, id, guete, auch }; });
     for (const nr of funde.keys()) { if (funde.size <= 200) break; funde.delete(nr); }
-    window.parent.postMessage({ jsonrpc: '2.0', id, result: { treffer } }, e.origin);
+    window.parent.postMessage({ jsonrpc: '2.0', id, result: { treffer, laedt: !!l.laedt, alles: !!window.hbSuche?.alles } }, e.origin);
   });
   const alle = new Set(), neu = () => alle.forEach(m => m.male());
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); angebot = e; });
@@ -2518,55 +2545,82 @@ const ACT={
 
 /* ---------- Search ---------- */
 const q=$('#q'),list=$('#list');
-/* rank: exact name, name starts with it, a word starts with it, contained, all words contained; then a match in the description */
-/* name score: 0 exact … 4 all words somewhere, -1 no match; tried in both spellings (British and American) */
-const nameScore=(v,s)=>{let best=-1;for(const [x,y] of [[v.p,s.p],[v.u,s.u]]){const k=x===y?0:x.startsWith(y)?1:(' '+x).includes(' '+y)?2:x.includes(y)?3:y.split(' ').every(w=>x.includes(w))?4:-1;if(k>=0&&(best<0||k<best))best=k}return best};
-const both=s=>{const p=normTxt(s);return{p,u:usTxt(p)}};
-/* prepared names of a whole dataset; rebuilt when its data object changes */
+/* rank: exact name, name starts with it, a word starts with it, contained, all words contained (menue.js, the same in every app);
+   another name counts a little less; then a match in the description. 8: only one of the words */
+const nameScore=hbGuete,both=hbWort,SEARCH_N=20;
+/* prepared names of a whole dataset; rebuilt when its data object changes. The name in the other language counts too */
 const searchIdx=new WeakMap();
+const otherNames=n=>[...synOf(n),...isStr(n.en)&&n.en!==n.name?[n.en]:[]];
 function idxOf(g){
   let x=searchIdx.get(g);
-  if(!x){x=g.nodes.map(n=>({n,names:[n.name,...synOf(n)].map(both)}));searchIdx.set(g,x)}
+  if(!x){x=g.nodes.map(n=>({n,syn:otherNames(n),names:[n.name,...otherNames(n)].map(both)}));searchIdx.set(g,x)}
   return x;
 }
-function searchHits(raw){
-  const s=both(raw);if(!s.p||!data)return [];
-  const ws=s.p.split(' '),uw=s.u.split(' '),out=[];
-  data.nodes.forEach(n=>{
-    let k=nameScore(both(n.name),s),syn='';
-    synOf(n).forEach(y=>{const j=nameScore(both(y),s);if(j>=0&&(k<0||j<k)){k=j+.2;syn=y}});
-    if(k<0&&s.p.length>=3&&n.function){const f=both(n.function+' '+n.etymology);if(ws.every(w=>f.p.includes(w))||uw.every(w=>f.u.includes(w)))k=6}
-    if(k>=0)out.push({s:k,n,syn});
-  });
-  data.edges.forEach(e=>{const k=nameScore(both(e.name),s);if(k>=0)out.push({s:k+.5,e})});
+/* the open dataset may be edited at any moment, so its names are prepared anew */
+const idxNow=t=>t===curTitle?data.nodes.map(n=>({n,syn:otherNames(n),names:[n.name,...otherNames(n)].map(both)})):idxOf(setOf(t));
+/* The search covers every book of the shelf, also those that are not on this device yet: they are read once, only for searching (kept by fetchDataset),
+   and come into the library when something in them is opened. So the app finds the same alone and inside Baukasten. */
+const shelfSets=new Map();let shelfRun=null,shelfOk=false;
+const setOf=t=>t===curTitle?data:lib[t]?lib[t].data:shelfSets.get(t);
+function loadShelf(){
+  return shelfRun??=(async()=>{
+    let ok=true;
+    try{await catReady();await loadLinks().catch(()=>{});
+      await Promise.all(catItems.filter(e=>!lib[e.title]&&!shelfSets.has(e.title)).map(async e=>{try{const d=parseDataset(await fetchDataset(e));d.meta.title=e.title;shelfSets.set(e.title,d)}catch(x){ok=false}}));
+    }catch(x){ok=false}
+    shelfOk=true;if(!ok)setTimeout(()=>{shelfRun=null},5000);   /* no internet: what is here has to do, a later search tries again */
+  })();
+}
+/* open something in any book; one from the shelf is put into the library first */
+async function withBook(t,fn){
+  if(t!==curTitle&&!lib[t]){
+    const e=catItems.find(e=>e.title===t);if(!e)return;
+    try{await bringBook(e)}catch(x){toast('Could not load this dataset. The app needs the internet once for this.');return}
+  }
+  if(switchTo(t))fn();
+}
+function searchAll(raw){
+  const s=both(raw);if(s.p.length<2)return [];
+  const ts=[...new Set([...data&&curTitle?[curTitle]:[],...Object.keys(lib).filter(t=>!isBackup(t)),...shelfSets.keys()])],ws=s.p.split(' '),out=[],taken=new Set();
+  const add=h=>{h.o=h.t===curTitle?0:1;out.push(h)};
+  const sets=ts.map(t=>[t,idxNow(t)]);
+  for(const [t,ix] of sets){
+    for(const x of ix){const b=hbBester(x.names,s);if(b){taken.add(x.n);add({s:b.guete,n:x.n,t,syn:b.nr?x.syn[b.nr-1]:''})}}
+    for(const e of setOf(t).edges){const k=nameScore(both(e.name),s);if(k>=0)add({s:k+.5,e,t})}
+  }
+  if(out.length<SEARCH_N&&s.p.length>2)for(const [t] of sets)for(const n of setOf(t).nodes)if(n.function&&!taken.has(n)){
+    const f=both(n.function+' '+(n.etymology||''));if(ws.every(w=>f.p.includes(w))||s.u.split(' ').every(w=>f.u.includes(w)))add({s:6,n,t,syn:''})}
   /* nothing has all the words: offer names that contain one of them */
-  if(!out.length&&ws.length>1)data.nodes.forEach(n=>{const v=both([n.name,...synOf(n)].join(' ')),c=uw.filter(w=>w.length>2&&(' '+v.u).includes(' '+w)).length;if(c)out.push({s:8-c*.1,n,syn:''})});
-  return out.sort((a,b)=>a.s-b.s||(a.n||a.e).name.length-(b.n||b.e).name.length).slice(0,12);
+  if(!out.length&&ws.length>1)for(const [t,ix] of sets)for(const x of ix){const c=s.u.split(' ').filter(w=>w.length>2&&x.names.some(v=>(' '+v.u).includes(' '+w))).length;if(c)add({s:8-c*.1,n:x.n,t,syn:''})}
+  out.sort((a,b)=>a.s-b.s||a.o-b.o||(a.n||a.e).name.length-(b.n||b.e).name.length);
+  /* the same thing in several books stands here once (link list of the shelf) */
+  const seen=new Set();
+  return out.filter(h=>{const g=h.n&&lkGrp.get(h.t+'|'+h.n.id);if(g===undefined)return true;if(seen.has(g))return false;seen.add(g);return true}).slice(0,SEARCH_N);
 }
-/* the same names in the other datasets of the library */
-function otherHits(raw){
-  const s=both(raw),out=[];if(s.p.length<3)return out;
-  Object.keys(lib).forEach(t=>{if(t!==curTitle&&!/ \(backup \d{4}-/.test(t))idxOf(lib[t].data).forEach(x=>{let k=-1;x.names.forEach(v=>{const j=nameScore(v,s);if(j>=0&&(k<0||j<k))k=j});if(k>=0)out.push({s:k,n:x.n,t})})});
-  return out.sort((a,b)=>a.s-b.s||a.n.name.length-b.n.name.length).slice(0,4);
-}
-q.addEventListener('input',()=>{
-  const hits=searchHits(q.value),oth=otherHits(q.value),part=hits.length&&hits[0].s>7;
+function showSearch(){
+  const hits=searchAll(q.value),part=hits.length&&hits[0].s>7;
   const rows=hits.map(h=>{
-    if(h.e)return `<div data-edge="${esc(h.e.id)}">↔ ${esc(h.e.name)}<small>${esc(nm(h.e.from))} → ${esc(nm(h.e.to))}</small></div>`;
-    const inf=[h.n.parent&&N[h.n.parent]?'in '+esc(N[h.n.parent].name):'',h.syn?'also called “'+esc(h.syn)+'”':'',h.s===6?'found in the description':''].filter(Boolean).join(' · ');
-    return `<div data-go="${esc(h.n.id)}">${esc(h.n.name)}${inf?`<small>${inf}</small>`:''}</div>`;
+    const away=h.t!==curTitle,tag=(k,id)=>away?`<div data-x${k}="${esc(id)}" data-xt="${esc(h.t)}">`:`<div data-${k}="${esc(id)}">`,book=away?'in dataset '+esc(dsN(h.t)):'';
+    if(h.e){const l=Object.fromEntries(setOf(h.t).nodes.map(n=>[n.id,n.name]));return tag('edge',h.e.id)+`↔ ${esc(h.e.name)}<small>${esc(l[h.e.from]||h.e.from)} → ${esc(l[h.e.to]||h.e.to)}${book?' · '+book:''}</small></div>`}
+    const inf=[book||(h.n.parent&&N[h.n.parent]?'in '+esc(N[h.n.parent].name):''),h.syn?'also called “'+esc(h.syn)+'”':'',h.s===6?'found in the description':''].filter(Boolean).join(' · ');
+    return tag('go',h.n.id)+`${esc(h.n.name)}${inf?`<small>${inf}</small>`:''}</div>`;
   }).join('');
-  const orow=oth.map(h=>`<div data-xgo="${esc(h.n.id)}" data-xt="${esc(h.t)}">${esc(h.n.name)}<small>in dataset ${esc(dsN(h.t))}</small></div>`).join('');
-  const none=q.value.trim()&&(!hits.length||part)?`<div class="none">No match${curTitle?' in '+esc(dsN(curTitle)):''}${part?'. Similar:':orow?'. Found elsewhere:':''}</div>`:'';
-  list.innerHTML=none+(part?orow+rows:rows+orow);
+  const none=both(q.value).p.length>1&&(!hits.length||part)?`<div class="none">${shelfOk?'No match'+(part?'. Similar:':''):'Searching…'}</div>`:'';
+  list.innerHTML=none+rows;
   list.style.display=list.innerHTML?'block':'none';
-});
-q.addEventListener('keydown',e=>{if(e.key==='Enter')list.querySelector('[data-go],[data-edge],[data-xgo]')?.click();if(e.key==='Escape'){q.value='';list.style.display='none'}});
+}
+q.addEventListener('input',()=>{showSearch();if(!shelfOk||!shelfRun)loadShelf().then(()=>{if(q.value&&list.style.display==='block')showSearch()})});
+q.addEventListener('keydown',e=>{if(e.key==='Enter')list.querySelector('[data-go],[data-edge],[data-xgo],[data-xedge]')?.click();if(e.key==='Escape'){q.value='';list.style.display='none'}});
 
-/* Baukasten has one search field for all apps and asks here (menue.js) */
-if(part!=='learn')window.hbSuche=raw=>[
-  ...searchHits(raw).map(h=>h.e?{name:h.e.name,text:nm(h.e.from)+' → '+nm(h.e.to),tu:()=>showEdge(h.e.id)}:{name:h.n.name,text:dsN(curTitle),id:hostKey(h.n.id),tu:()=>selectNode(h.n.id)}),
-  ...otherHits(raw).map(h=>({name:h.n.name,text:dsN(h.t),id:hostKey(h.n.id,h.t),tu:()=>{if(switchTo(h.t))selectNode(h.n.id)}}))];
+/* Baukasten has one search field for all apps and asks here (menue.js). The learning half has nothing of its own: it always comes with the library */
+window.hbSuche=raw=>{
+  if(part==='learn'||both(raw).p.length<2)return [];
+  if(!shelfRun)loadShelf();
+  const l=searchAll(raw).map(h=>h.e?{name:h.e.name,text:dsN(h.t),guete:h.s,tu:()=>withBook(h.t,()=>showEdge(h.e.id))}
+    :{name:h.n.name,text:dsN(h.t),id:hostKey(h.n.id,h.t),guete:h.s,auch:h.syn||undefined,tu:()=>withBook(h.t,()=>selectNode(h.n.id))});
+  l.laedt=!shelfOk;return l;
+};
+window.hbSuche.alles=true;
 
 /* ---------- Own topic with an AI: request, answer, import in one dialog ---------- */
 let pKind='topic';
@@ -3546,6 +3600,8 @@ async function fetchDataset(e){
   if(can){if(!await same(b))throw new Error('the new version has not arrived yet, try again in a few minutes');keepFile(e.file,b.slice(0))}
   return new TextDecoder().decode(b);
 }
+/* a book of the shelf into the library of this device */
+async function bringBook(e){const d=parseDataset(await fetchDataset(e));d.meta.title=e.title;if(!lib[e.title])await addDataset(d,e.sha1)}
 /* one structure in the other language, below its name; the app itself stays in its language */
 let catOther={},othC={t:'',m:null};
 const hasOther=n=>{const x=lib[curTitle];if(n.tr)return !!n.tr[OLANG];return !!(webVersion()&&x&&x.src&&x.src.base&&x.src.base[nkey(n)]!==undefined)};
@@ -4766,7 +4822,7 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-act]'))return ACT[x.dataset.act]?.();
   if(selMode&&(x=t.closest('#tree [data-branch]'))){toggleBranch(x.dataset.branch);renderTree();selUpdate();return}
   if(selMode&&(x=t.closest('#tree .tr[data-go]'))){toggleOne(x.dataset.go);renderTree();selUpdate();return}
-  if(x=t.closest('[data-xedge]')){const id=x.dataset.xedge;if(part==='learn')return toLib((lib[x.dataset.xt]?.data.edges||[]).find(e=>e.id===id)?.from,x.dataset.xt);if(switchTo(x.dataset.xt)){renderTree();showEdge(id)}return}
+  if(x=t.closest('[data-xedge]')){const id=x.dataset.xedge;if(part==='learn')return toLib((setOf(x.dataset.xt)?.edges||[]).find(e=>e.id===id)?.from,x.dataset.xt);withBook(x.dataset.xt,()=>{q.value='';list.style.display='none';renderTree();showEdge(id)});return}
   if(!t.closest('[data-go]')&&(x=t.closest('.cov [data-uncov]'))){x.classList.toggle('open');return}
   if(x=t.closest('[data-cmp]')){const d=x.dataset;if(d.xt&&!switchTo(d.xt))return;return showCmp(d.cmp,d.cmpb||'')}
   if(x=t.closest('[data-root]'))return showRoots(x.dataset.root);
@@ -4783,7 +4839,7 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-mapmore]')){mapAll.add(x.dataset.mapmore);return drawMap()}
   if(x=t.closest('[data-mapedge]')){mapE=x.dataset.mapedge;return drawMap(true)}
   if(x=t.closest('[data-snd]')){sndPlay(x);return}
-  if(x=t.closest('[data-xgo]')){const id=x.dataset.xgo;if(part==='learn')return toLib(id,x.dataset.xt);if(switchTo(x.dataset.xt)){q.value='';list.style.display='none';selectNode(id)}return}
+  if(x=t.closest('[data-xgo]')){const id=x.dataset.xgo;if(part==='learn')return toLib(id,x.dataset.xt);withBook(x.dataset.xt,()=>{q.value='';list.style.display='none';selectNode(id)});return}
   if(x=t.closest('[data-go]')){
     /* from the map on the page to the next structure: the new map stands where the old one was */
     const m=t.closest('#mapbox[data-in]'),y=m&&m.getBoundingClientRect().top;selectNode(x.dataset.go);
@@ -4868,7 +4924,7 @@ async function hostOpen(){
     const own=m[1].startsWith('eigen-')&&ownTitles().find(t=>ownSlug(t)===m[1]);
     if(own){const n=lib[own].data.nodes.find(n=>n.id===id);return hostShow(no,m[1]+'/'+id,own,n?id:'',n?n.name:own)}
     const f=()=>catItems.find(e=>slugOf(e)===m[1]);let e=f();if(!e){await loadIndex();e=f()}if(!e)return;
-    if(!lib[e.title]){const j=parseDataset(await fetchDataset(e));j.meta.title=e.title;if(!lib[e.title])await addDataset(j,e.sha1)}
+    if(!lib[e.title])await bringBook(e);
     const n=lib[e.title].data.nodes.find(n=>n.id===id);if(n)hostShow(no,m[1]+'/'+id,e.title,id,n.name);
   }catch(e){toast('Could not load this dataset. The app needs the internet once for this.')}
 }
