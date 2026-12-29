@@ -81,4 +81,4 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 5. Phase 3: Mehrdatei-Themen mit globalen IDs, `type` an Kanten. Mögliche weitere Themen: Blut, Stoffwechsel als eigene Quellordner (Muster: `buecher/quellen/skeletal-system/`, Test `test_skeletal.py`).
 6. Android-APK nur falls der Browser-Speicher nicht reicht.
 7. Online-Speicher: regelmäßige Sicherung von `/opt/lernapp/data` auf dem Server; Satz zum Datenschutz.
-- 2026-12-29: Neues Buch **Weltgeschichte der Kontinente** (Afrika, Asien, Amerika, Ozeanien; 56 Ereignisse, 18 Bücher insgesamt). Aus Fachwissen, nicht gegen ein Lehrbuch geprüft; noch ohne Bilder.
+- 2026-12-29: Neues Buch **Weltgeschichte der Kontinente** (Afrika, Asien, Amerika, Ozeanien; 56 Ereignisse, 18 Bücher insgesamt). Aus Fachwissen, nicht gegen ein Lehrbuch geprüft; 40 Bilder von Wikimedia Commons (angesehen, frei lizenziert).
