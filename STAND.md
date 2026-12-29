@@ -82,3 +82,4 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 6. Android-APK nur falls der Browser-Speicher nicht reicht.
 7. Online-Speicher: regelmäßige Sicherung von `/opt/lernapp/data` auf dem Server; Satz zum Datenschutz.
 - 2026-12-29: Neues Buch **Weltgeschichte der Kontinente** (Afrika, Asien, Amerika, Ozeanien; 56 Ereignisse, 18 Bücher insgesamt). Aus Fachwissen, nicht gegen ein Lehrbuch geprüft; 40 Bilder von Wikimedia Commons (angesehen, frei lizenziert).
+- 2026-12-29: **Bibliothek im Baukasten** (Holger: Lern-Sachen im Menü, Herauskommen ungewöhnlich): Mehr hat oben „‹ Zurück“, der Knopf ⋯ schließt es wieder, man landet auf der Seite, auf der man war (gilt auch allein). In der Bibliothek keine untere Leiste mehr; ohne „Zusammen lernen“, „In Fällen“ und Abfrage-Knöpfe, „Fortschritt sichern“ heißt dort „Sichern“. Lerngruppe und Bilder teilen nur über „Lernen“ oder die App allein. Test `test_embedded.py`. Auf dem Handy ungeprüft.

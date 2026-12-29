@@ -121,7 +121,7 @@ with sync_playwright() as pw:
     ev(pg,"showPractice('speed')"); pg.wait_for_selector('#spdT'); ev(pg,"showToday()"); pg.wait_for_timeout(400)
     check('leaving the page stops the round',ev(pg,"pg_.over")==True)
     # ---- text size, status-bar colour
-    pg.click('[data-tab=m]'); pg.click('#more [data-m=fz]'); fs=ev(pg,"parseFloat(getComputedStyle(document.body).fontSize)")
+    pg.evaluate("document.querySelector('#app.more')||document.querySelector('.hb-mehr').click()"); pg.click('#more [data-m=fz]'); fs=ev(pg,"parseFloat(getComputedStyle(document.body).fontSize)")
     check('text size: Large makes the text bigger',fs>16 and ev(pg,"localStorage.getItem('wg_fz')")=='1.13',fs)
     metas="[...document.querySelectorAll('meta[name=theme-color]')].map(m=>m.content).join()"
     ev(pg,"Aussehen.setze('dunkel')"); check('dark theme colours the phone\'s status bar',set(ev(pg,metas).split(','))=={'#0d1320'},ev(pg,metas))
@@ -132,7 +132,7 @@ with sync_playwright() as pw:
     ev(pg,"document.querySelectorAll('dialog[open]').forEach(d=>d.close())"); pg.wait_for_timeout(500)
     # ---- full backup: download, then restore on a fresh device
     ev(pg,"hist[dayKeyAgo(3)]=11;kvSet('hist',hist);P().speed=7;saveProg()"); ev(pg,"kvGet('last')")
-    with pg.expect_download() as dl: pg.click('[data-tab=m]'); pg.click('#more [data-m=save]'); pg.click('#dSave [data-m=backup]')
+    with pg.expect_download() as dl: pg.evaluate("document.querySelector('#app.more')||document.querySelector('.hb-mehr').click()"); pg.click('#more [data-m=save]'); pg.click('#dSave [data-m=backup]')
     bf=tmp/'backup.json'; dl.value.save_as(str(bf)); j=json.loads(bf.read_text())
     check('backup file: type, every dataset, progress, history, settings',j['type']=='wg-backup' and 'd|'+TITLE in j['own'] and TITLE in j['progress'] and j['history'].get(ev(pg,"dayKeyAgo(3)"))==11 and 'srs' in json.loads(j['own']['set']))
     check('backup file name has the date',dl.value.suggested_filename.startswith('study-backup-20') and dl.value.suggested_filename.endswith('.json'),dl.value.suggested_filename)

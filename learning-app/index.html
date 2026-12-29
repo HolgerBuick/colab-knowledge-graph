@@ -435,13 +435,13 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 #crumbs:not(:has(*)){display:none}
 #crumbs{white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px}.tabs i{font-style:normal;font-size:20px;line-height:1.15}
-#more{display:none;max-width:820px;padding:16px}#more h2{margin:0 0 6px;font-size:calc(20px*var(--fz,1))}.tfilter[hidden]{display:none!important}#crumbs .root{position:sticky;left:-16px;margin-left:-16px;padding:0 6px 0 16px;background:var(--card)}#crumbs .root::after{content:'';position:absolute;left:100%;top:0;bottom:0;width:22px;background:linear-gradient(90deg,var(--card),transparent);pointer-events:none}#app.more #more{display:block}#app.more #crumbs,#app.more #detail{display:none}
+#moreUp{margin:0 0 8px}#moreUp .lk{display:inline-block;padding:8px 12px 8px 0}#more{display:none;max-width:820px;padding:16px}#more h2{margin:0 0 6px;font-size:calc(20px*var(--fz,1))}.tfilter[hidden]{display:none!important}#crumbs .root{position:sticky;left:-16px;margin-left:-16px;padding:0 6px 0 16px;background:var(--card)}#crumbs .root::after{content:'';position:absolute;left:100%;top:0;bottom:0;width:22px;background:linear-gradient(90deg,var(--card),transparent);pointer-events:none}#app.more #more{display:block}#app.more #crumbs,#app.more #detail{display:none}
 .ways.two{grid-template-columns:repeat(auto-fill,minmax(calc(150px*var(--fz,1)),1fr))}.ways.two button{align-items:flex-start;gap:7px;padding:10px 8px}.ways.two i{font-size:calc(18px*var(--fz,1));width:1.2em}.ways.two b{font-size:calc(14px*var(--fz,1))}
 #csys{margin:8px 0 0}.exr{padding:8px 0 2px}.exr small{display:block;color:var(--mut);font-size:calc(13px*var(--fz,1))}#help p{margin:6px 0}
 /* shown inside another page with little height: that page has a search of its own, the room goes to the card */
 @media(max-height:520px){#dSug>.hint:not(#sstat){display:none}.hosted .tabs i,.hosted #detail:has(.lp)>h2,.hosted #detail:has(.lp)>.sbt{display:none}.hosted .tabs button{min-height:38px;font-size:13px;padding:2px}.hosted #crumbs{padding-block:6px}.hosted #detail:has(.lp){padding-top:6px}}
-/* one half of the app (see part): the library has no bar at the bottom, only More needs a way back */
-.part-learn :is(.tabs [data-tab=o],hb-suche,#pOutline:not(.selmode),[data-act=studytree],[data-m=cat],[data-m=prompt],#more details:has([data-m=img],[data-m=data])),.part-read :is([data-tab=t],[data-tab=l],[data-act=learn-here],[data-act=study-toggle],[data-act=study-branch],#bSel,#bStar,#qbox),.part-read #app:not(.more) .tabs{display:none}
+/* one half of the app (see part): the library has no bar at the bottom, More has its own way back. Nothing that asks or counts belongs into it */
+.part-learn :is(.tabs [data-tab=o],hb-suche,#pOutline:not(.selmode),[data-act=studytree],[data-m=cat],[data-m=prompt],#more details:has([data-m=img],[data-m=data])),.part-read :is([data-tab=t],[data-tab=l],[data-act=learn-here],[data-act=study-toggle],[data-act=study-branch],#bSel,#bStar,#qbox,.tabs,[data-m=pics],[data-pg0],#ncases,.rknown){display:none}
 @media(min-width:801px){.top{order:-2}.tabs{order:-1;border-top:0;border-bottom:1px solid var(--bd)}.tabs button{flex:0 1 150px;flex-direction:row;gap:8px;font-size:14px;min-height:44px}}
 /* The button into "Baukasten" looks the same in all apps (there: VERTRAG.md, "Gemeinsame Bedienung") */
 .bk-knopf {display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box; width:44px; height:44px; padding:0; border-radius:50%; font-size:20px; line-height:1; text-decoration:none;} .bk-knopf[hidden] {display:none;}
@@ -476,15 +476,15 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
     <div id="tree"></div>
     <div id="selbar"><span id="selTx"></span><button data-act="studymgr">List</button><button data-act="selall">All</button><button data-act="selnone">None</button><button class="p" data-act="seldone">Done</button></div>
   </section>
-  <section id="pDetail"><div id="crumbs">Overview</div><div id="detail"></div><div id="more"><h2>More</h2>
+  <section id="pDetail"><div id="crumbs">Overview</div><div id="detail"></div><div id="more"><p id="moreUp"><span class="lk" data-act="closemore" tabindex="0" role="link">‹ Back</span></p><h2>More</h2>
 <details class="dsec" id="help"><summary>How to find your way around</summary><div id="helpTx"></div></details>
 <div class="sec"><b>Datasets</b><div class="ways two">
 <button data-m="cat"><i aria-hidden="true">🌐</i><span><b>Topics</b><small>Get new ones, open, delete</small></span></button>
 <button data-m="prompt"><i aria-hidden="true">✨</i><span><b>Make your own topic</b><small>With an AI, also from your lecture notes</small></span></button>
-<button data-m="save"><i aria-hidden="true">💾</i><span><b>Save progress</b><small>So that nothing gets lost</small></span></button>
+<button data-m="save"><i aria-hidden="true">💾</i><span><b id="mSave">Save progress</b><small>So that nothing gets lost</small></span></button>
 <button data-m="pics" id="mPics" hidden><i aria-hidden="true">🤝</i><span><b>Learn together</b><small>Study group, share pictures</small></span></button></div></div>
 <div class="sec"><b>App</b><div class="ways two">
-<button data-m="lang"><i aria-hidden="true">🌍</i><span><b lang="de">App auf Deutsch</b><small>Progress and notes stay</small></span></button>
+<button data-m="lang"><i aria-hidden="true">🌍</i><span><b lang="de">App auf Deutsch</b><small id="mLangNote">Progress and notes stay</small></span></button>
 <button data-m="fz"><i aria-hidden="true">🔠</i><span><b id="mFz">Text size: Normal</b><small>Tap to change</small></span></button>
 <button data-m="upd"><i aria-hidden="true">🔄</i><span><b>Check for updates</b><small>App and datasets</small></span></button>
 </div><hb-menue name="Study app"></hb-menue></div>
@@ -493,7 +493,7 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 <button data-m="imgst"><i aria-hidden="true">📁</i><span><b>Storage &amp; SD card</b><small>Where pictures are kept</small></span></button>
 <button data-m="imgclear"><i aria-hidden="true">🗑</i><span><b>Clear all images</b><small>Frees space on the device</small></span></button>
 <button data-m="fresh"><i aria-hidden="true">♻</i><span><b>Reload app files</b><small>If something looks broken</small></span></button></div></details>
-<details class="dsec"><summary>For experts: own datasets</summary><p class="hint">You do not need this for learning.</p><div class="ways two">
+<details class="dsec"><summary>For experts: own datasets</summary><p class="hint" id="mExpert">You do not need this for learning.</p><div class="ways two">
 <button data-m="data"><i aria-hidden="true">📂</i><span><b>Import dataset</b><small>From a file or pasted text</small></span></button>
 <button data-m="addN"><i aria-hidden="true">＋</i><span><b>Structure</b><small>Add your own entry</small></span></button>
 <button data-m="addE"><i aria-hidden="true">＋</i><span><b>Connection</b><small>Link two structures</small></span></button>
@@ -663,6 +663,7 @@ if(hosted)document.documentElement.classList.add('hosted');
    whatever would show one goes to the library (toLib). The learning half is never shown without the library, the page around sees to that */
 const part=hosted?(/^(?:read|learn)$/.exec(new URLSearchParams(location.search).get('part')||'')||[''])[0]:'';
 if(part){document.documentElement.classList.add('part-'+part);document.querySelector('.hb-name').textContent=part==='read'?'Library':'Learn'}
+if(part==='read'){$('#mSave').textContent='Back up';$('#mSave').nextElementSibling.textContent='Notes and own topics';$('#mLangNote').textContent='Notes stay';$('#mExpert').textContent='You do not need this to read.'}
 const CL_KEYS=/^(g:.*|prog|srs|hist|caseProg|roots)$/;   /* a change of these goes online at once */
 let cloud=null;   /* online saving: {code,ver,base,own,at,skip} */
 let caseSets={},caseProg={};   /* collections of cases from the shelf {id:{sha,list,words}}; allCases() adds those inside datasets */
@@ -927,9 +928,16 @@ function load(d,noSave,keep){
 /* four places, each with a start page: t Today, l Learn, o Browse (outline; 'd' = a page inside it), m More.
    Every page below a start page has a line on top that leads one step up (upTo) */
 const goTab=t=>{const on=t==='d'?'o':t==='o'&&!curTitle?'t':t;$('#app').classList.toggle('detail',t!=='o');$('#app').classList.toggle('more',t==='m');document.querySelectorAll('.tabs button,.top [data-tab]').forEach(b=>{b.classList.toggle('on',b.dataset.tab===on);b.dataset.tab===on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})};
-const upTo=(at,l)=>{$('#crumbs').innerHTML=`<span class="lk" ${at} tabindex="0" role="link">‹ ${l}</span>`},upLearn=()=>upTo('data-m="practice"','Learn'),upNode=id=>N[id]?upTo(`data-go="${esc(id)}"`,esc(N[id].name)):upTo('data-act="outline"','Browse');
-const HELP=()=>'<p>🏠 <b>Today</b>: what is due today, and how far you are.</p><p>🎓 <b>Learn</b>: cards, quiz, cases, games, your progress.</p><p>📖 <b>Browse</b>: everything in its order. Tap an entry to read about it.</p><p>⋯ <b>More</b>: datasets, language, text size, backup.</p><p class="hint">The blue line at the top of a page (‹) leads one step up.</p>';
-function showMore(){selE=null;ed=null;$('#helpTx').innerHTML=HELP();goTab('m');$('#pDetail').scrollTop=0;pushView({k:'a'})}
+const upTo=(at,l)=>{$('#crumbs').innerHTML=`<span class="lk" ${at} tabindex="0" role="link">‹ ${l}</span>`},upLearn=()=>part==='read'?upTo('data-act="outline"','Browse'):upTo('data-m="practice"','Learn'),upNode=id=>N[id]?upTo(`data-go="${esc(id)}"`,esc(N[id].name)):upTo('data-act="outline"','Browse');
+const HELP=()=>(part==='read'?'<p>📖 <b>Browse</b>: everything in its order. Tap an entry to read about it.</p><p>⋯ <b>More</b>: datasets, language, text size, backup.</p>':'<p>🏠 <b>Today</b>: what is due today, and how far you are.</p><p>🎓 <b>Learn</b>: cards, quiz, cases, games, your progress.</p>'+(part?'':'<p>📖 <b>Browse</b>: everything in its order. Tap an entry to read about it.</p>')+'<p>⋯ <b>More</b>: datasets, language, text size, backup.</p>')+'<p class="hint">The blue line at the top of a page (‹) leads one step up.</p>';
+/* More lies over the page one was on; the same button or the line on top leads back there */
+let moreFrom=null,moreTop=0;
+function showMore(){if(!$('#app').classList.contains('more')){moreFrom=curView;moreTop=$('#pDetail').scrollTop}selE=null;ed=null;$('#helpTx').innerHTML=HELP();goTab('m');$('#pDetail').scrollTop=0;pushView({k:'a'})}
+function closeMore(){
+  const v=moreFrom;if(!v||v.k==='a'||v.k==='o'||v.t&&!lib[v.t])return browse();
+  restoreView(v);if($('#app').classList.contains('more'))return browse();
+  $('#pDetail').scrollTop=moreTop;pushView(v);
+}
 /* Browse: the outline; on a wide screen it is always there, so the last structure comes back next to it */
 function browse(){
   if(part==='learn')return toLib(topOf(curTitle));
@@ -2564,7 +2572,7 @@ const ACT={
   cases:showCases,casenext:caseNext,casestudy:caseStudy,caseagain:()=>showCase(cr.id,true),caseget:()=>caseGet($('[data-act=caseget]')),patget:()=>patGet($('[data-act=patget]')),
   mapx:()=>{mapX=!mapX;try{localStorage.setItem('wg_mapx',mapX?'1':'0')}catch(e){}mapAll=new Set();showMap(mapId)},
   corescope:()=>{cardScope=cardScope==='core'?'all':'core';try{localStorage.setItem('wg_cscope',cardScope)}catch(e){}showToday()},
-  outline:browse,helpok:()=>{try{localStorage.setItem('wg_help','1')}catch(e){}$('#helpBox')?.remove()},
+  closemore:closeMore,outline:browse,helpok:()=>{try{localStorage.setItem('wg_help','1')}catch(e){}$('#helpBox')?.remove()},
   rswap:()=>{const v=curView;if(v&&v.k==='r'&&v.to)showRoute(v.to,v.id)},route:()=>showRoute(mapId),
   sum:()=>{if(selId)showSummary(selId)},sumhide:()=>{sumHide=!sumHide;const y=$('#pDetail').scrollTop;showSummary(sumId);$('#pDetail').scrollTop=y},sumprint:()=>{try{window.print()}catch(e){toast('Printing is not available here.')}},
   othl:showOther,next:nextQ,sug:openSug,edgemap:()=>{const e=E[selE];if(e)showMap(e.from,e.id)},
@@ -4585,7 +4593,7 @@ function showRoots(k){
   }else{
     k='';const l=rootList(),kn=l.filter(x=>rootKnown(x.k)).length;upLearn();
     $('#detail').innerHTML='<h2>🏛 Word roots</h2><p class="hint">Medical words are built from Greek and Latin pieces. Learn the frequent ones and you can read words you have never seen.</p>'+
-      (l.length?`<div class="bar"><i style="width:${Math.round(kn/l.length*100)}%"></i></div><p class="hint">${kn} of ${l.length} roots known</p>${l.length>=8?'<div class="row"><button class="p" data-pg0="root" style="flex:1;min-height:48px">🏛 Practise 10 roots</button></div>':''}<input id="rootq" type="search" autocomplete="off" placeholder="Root, meaning or term…" aria-label="Search word roots" value="${esc(rootQ)}" style="margin:12px 0 6px"><div id="rootl">${rootRows()}</div>`:'<p>The structures in your datasets have no origins written like: Greek haima \'blood\'.</p>');
+      (l.length?`<div class="rknown"><div class="bar"><i style="width:${Math.round(kn/l.length*100)}%"></i></div><p class="hint">${kn} of ${l.length} roots known</p></div>${l.length>=8?'<div class="row"><button class="p" data-pg0="root" style="flex:1;min-height:48px">🏛 Practise 10 roots</button></div>':''}<input id="rootq" type="search" autocomplete="off" placeholder="Root, meaning or term…" aria-label="Search word roots" value="${esc(rootQ)}" style="margin:12px 0 6px"><div id="rootl">${rootRows()}</div>`:'<p>The structures in your datasets have no origins written like: Greek haima \'blood\'.</p>');
   }
   goTab('l');$('#pDetail').scrollTop=0;pushView({k:'w',id:k||''});
 }
@@ -4900,7 +4908,7 @@ document.addEventListener('click',e=>{
     return;
   }
   if(x=t.closest('[data-edge]'))return showEdge(x.dataset.edge);
-  if(x=t.closest('[data-tab]')){const tb=x.dataset.tab;if(tb==='t'||part==='learn'&&!curTitle&&tb!=='m')return curTitle||part?showToday():browse();if(tb==='l')return need(goHub)();return tb==='m'?showMore():browse()}
+  if(x=t.closest('[data-tab]')){const tb=x.dataset.tab;if(tb==='t'||part==='learn'&&!curTitle&&tb!=='m')return curTitle||part?showToday():browse();if(tb==='l')return need(goHub)();return tb!=='m'?browse():$('#app').classList.contains('more')?closeMore():showMore()}
   if(x=t.closest('[data-m]')){if(x.closest('#dCat'))dlg.cat.close();return MENU[x.dataset.m]()}
   if(t.closest('[data-limp]')){dlg.cat.close();MENU.data();return}
   if(t.closest('[data-wel]')){MENU.data();return}

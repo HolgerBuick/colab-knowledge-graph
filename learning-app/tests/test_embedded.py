@@ -80,7 +80,9 @@ with sync_playwright() as pw:
     check('library: the entry, nothing that asks',ev("[selId,curView.k,$('.hb-name').textContent]")==['femur','n','Bibliothek'] and not any(map(vis,('.tabs','[data-act=learn-here]','[data-act=study-toggle]','#qbox'))))
     if len(sys.argv)>2: pg.screenshot(path=sys.argv[2])
     f.click('#crumbs .root'); check('library: one step up is the outline',ev("curView.k")=='o' and vis('#tree') and not vis('#bSel'))
-    f.click('.hb-mehr'); check('library: More has a way back',vis('#more') and vis('.tabs [data-tab=o]') and not vis('.tabs [data-tab=t]')); f.click('.tabs [data-tab=o]'); check('library: and it leads to the outline',ev("curView.k")=='o' and not vis('.tabs'))
+    f.click('.hb-mehr'); check('library: More has a way back, no bar',vis('#more') and vis('#moreUp') and not vis('.tabs')); f.click('#moreUp .lk'); check('library: and it leads back to where one was',ev("curView.k")=='o' and not vis('#more') and vis('#tree'))
+    ev("selectNode('femur')"); f.click('.hb-mehr'); check('library: nothing about learning in More',not vis('[data-m=pics]') and 'Lern' not in f.inner_text('#more .ways') and vis('[data-m=save]')); f.click('.hb-mehr'); check('library: the same button closes it, the entry is there again',ev("[curView.k,selId]")==['n','femur'] and not vis('#more'))
+    check('library: no questions on a page',not vis('#ncases')); ev("showRoots()"); check('library: word roots are for reading',not vis('[data-pg0]') and not vis('.rknown') and 'Nachschlagen' in f.inner_text('#crumbs')); ev("browse()")
     ev("showToday()"); check('library: no Today page',ev("curView.k")=='o')
     pg.evaluate("put('?part=learn#id=skeletal-system/femur')"); f=frame(); ev=f.evaluate
     check('learn: what there is to learn about the entry',ev("[selId,curView.k,cardScopeNow(),$('.hb-name').textContent]")==['femur','g','branch','Lernen'] and 'Oberschenkelknochen' in f.inner_text('#about') and vis('.tabs [data-tab=t]') and not vis('.tabs [data-tab=o]'),f.inner_text('#about'))
