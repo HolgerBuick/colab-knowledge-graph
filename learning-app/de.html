@@ -901,7 +901,7 @@ function renderTree(){
     $('#tcount').textContent=hit.length+' von '+data.nodes.length+' Strukturen angezeigt';
   }else $('#tcount').textContent='';
   $('#bStar').classList.toggle('on',!!treeOnly);$('#bFlt').classList.toggle('on',!!(qq||ff.length));
-  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Willkommen 👋</h2><p>Lerne mit Karteikarten, Quiz und Übersichtskarten. Was möchtest du lernen?</p><div id="welInfo">'+welInfo()+'</div><div class="ways"><button data-m="prompt"><i aria-hidden="true">✨</i><span><b>Eigenes Thema erstellen</b><small>Mit einer KI, auch aus deiner Vorlesung</small></span></button></div><div class="row"><button data-wcat>🌐 Aus dem Katalog wählen</button><button data-wel>📂 Datei(en) importieren</button></div><p class="hint">Danach geht alles ohne Internet.</p><p id="welCloud" hidden><span class="lk" data-m="save" tabindex="0" role="button">☁ Ich habe einen Code von einem anderen Gerät</span></p><div id="welMsg" aria-live="polite"></div></div>':wall||data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||(treeVis?'<p class="hint pad">Mit diesem Filter wurde nichts gefunden.</p>':'<p class="hint pad">Noch keine Strukturen. Nutze Mehr → ＋ Struktur.</p>');
+  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Willkommen 👋</h2><p>'+(part==='read'?'Was möchtest du nachschlagen?':'Lerne mit Karteikarten, Quiz und Übersichtskarten. Was möchtest du lernen?')+'</p><div id="welInfo">'+welInfo()+'</div><div class="ways"><button data-m="prompt"><i aria-hidden="true">✨</i><span><b>Eigenes Thema erstellen</b><small>Mit einer KI, auch aus deiner Vorlesung</small></span></button></div><div class="row"><button data-wcat>🌐 Aus dem Katalog wählen</button><button data-wel>📂 Datei(en) importieren</button></div><p class="hint">Danach geht alles ohne Internet.</p><p id="welCloud" hidden><span class="lk" data-m="save" tabindex="0" role="button">☁ Ich habe einen Code von einem anderen Gerät</span></p><div id="welMsg" aria-live="polite"></div></div>':wall||data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||(treeVis?'<p class="hint pad">Mit diesem Filter wurde nichts gefunden.</p>':'<p class="hint pad">Noch keine Strukturen. Nutze Mehr → ＋ Struktur.</p>');
   t.scrollTop=st;if(wall)hydrateImgs();
 }
 function clearDetail(){
@@ -4929,7 +4929,7 @@ document.addEventListener('close',e=>{
 /* ---------- Start ---------- */
 function showEmpty(){
   data={meta:{title:''},nodes:[],edges:[]};curTitle='';loadNotes=[];collapsed=new Set();ed=null;fh=null;setSv();
-  index();$('#title').textContent='Lern-App';renderTree();clearDetail();if(webVersion())cloudUp().then(ok=>{const e=$('#welCloud');if(e&&ok&&!cloud)e.hidden=false});
+  index();$('#title').textContent=part==='read'?'Bibliothek':part==='learn'?'Lernen':'Lern-App';renderTree();clearDetail();if(webVersion())cloudUp().then(ok=>{const e=$('#welCloud');if(e&&ok&&!cloud)e.hidden=false});
 }
 (async()=>{
   await initStore();

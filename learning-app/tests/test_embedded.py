@@ -90,6 +90,9 @@ with sync_playwright() as pw:
     ev("location.replace('#id=skeletal-system/femur')"); f.wait_for_function("selId==='femur'"); f.click('[data-pg=learn]'); f.wait_for_function("curView.k==='l'"); check('learn: a round about the entry and its parts',ev("(b=>ls.queue.length>0&&ls.queue.every(c=>(c.kind==='n'?[c.id]:[E[c.id].from,E[c.id].to]).some(i=>b.includes(i))))(branchIds('femur'))"))
     ev("location.replace('#id=skeletal-system/humerus')"); f.wait_for_function("!$('#warn').hidden"); check('learn: a round is not torn away',ev("curView.k")=='l'); f.click('#warnGo'); check('learn: one tap leads on',ev("[selId,curView.k]")==['humerus','g'])
     ev("setTimeout(()=>setLang('en'))&&0"); pg.wait_for_function("frames[0].location.pathname.endsWith('index.html')&&frames[0].document.documentElement?.dataset.ready"); f=next(f for f in pg.frames if f.parent_frame); check('a change of language keeps the half',f.evaluate("part")=='learn')
+    c7=b.new_context(viewport={'width':390,'height':700},locale='de-DE'); pg=c7.new_page(); pg.on('pageerror',lambda e:je.append(str(e))); pg.goto(URL+'host')
+    for part,name,word in (('read','Bibliothek','nachschlagen?'),('learn','Lernen','lernen?')):
+        pg.evaluate("p=>put('?part='+p)",part); f=frame(); check('first time, '+part+': its own name and question',f.inner_text('#title')==name and word in f.inner_text('#tree'),f.inner_text('#tree')[:120])
     p6=c5.new_page(); p6.goto(URL+'index.html?part=read'); p6.wait_for_selector('html[data-ready]'); check('alone the app is always whole',p6.evaluate("part===''&&$('.tabs').checkVisibility()"))
     check('no errors',je==[],je); b.close()
 srv.shutdown(); print('FAILED:',errs or 'none'); sys.exit(bool(errs))

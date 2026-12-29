@@ -901,7 +901,7 @@ function renderTree(){
     $('#tcount').textContent=hit.length+' of '+data.nodes.length+' structures shown';
   }else $('#tcount').textContent='';
   $('#bStar').classList.toggle('on',!!treeOnly);$('#bFlt').classList.toggle('on',!!(qq||ff.length));
-  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Welcome 👋</h2><p>Learn with flashcards, quizzes and maps. What would you like to learn?</p><div id="welInfo">'+welInfo()+'</div><div class="ways"><button data-m="prompt"><i aria-hidden="true">✨</i><span><b>Make your own topic</b><small>With an AI, also from your lecture notes</small></span></button></div><div class="row"><button data-wcat>🌐 Choose from the catalog</button><button data-wel>📂 Import file(s)</button></div><p class="hint">Afterwards everything works without internet.</p><p id="welCloud" hidden><span class="lk" data-m="save" tabindex="0" role="button">☁ I have a code from another device</span></p><div id="welMsg" aria-live="polite"></div></div>':wall||data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||(treeVis?'<p class="hint pad">Nothing found with this filter.</p>':'<p class="hint pad">No structures yet. Use More → ＋ Structure.</p>');
+  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Welcome 👋</h2><p>'+(part==='read'?'What would you like to look up?':'Learn with flashcards, quizzes and maps. What would you like to learn?')+'</p><div id="welInfo">'+welInfo()+'</div><div class="ways"><button data-m="prompt"><i aria-hidden="true">✨</i><span><b>Make your own topic</b><small>With an AI, also from your lecture notes</small></span></button></div><div class="row"><button data-wcat>🌐 Choose from the catalog</button><button data-wel>📂 Import file(s)</button></div><p class="hint">Afterwards everything works without internet.</p><p id="welCloud" hidden><span class="lk" data-m="save" tabindex="0" role="button">☁ I have a code from another device</span></p><div id="welMsg" aria-live="polite"></div></div>':wall||data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||(treeVis?'<p class="hint pad">Nothing found with this filter.</p>':'<p class="hint pad">No structures yet. Use More → ＋ Structure.</p>');
   t.scrollTop=st;if(wall)hydrateImgs();
 }
 function clearDetail(){
@@ -4929,7 +4929,7 @@ document.addEventListener('close',e=>{
 /* ---------- Start ---------- */
 function showEmpty(){
   data={meta:{title:''},nodes:[],edges:[]};curTitle='';loadNotes=[];collapsed=new Set();ed=null;fh=null;setSv();
-  index();$('#title').textContent='Study app';renderTree();clearDetail();if(webVersion())cloudUp().then(ok=>{const e=$('#welCloud');if(e&&ok&&!cloud)e.hidden=false});
+  index();$('#title').textContent=part==='read'?'Library':part==='learn'?'Learn':'Study app';renderTree();clearDetail();if(webVersion())cloudUp().then(ok=>{const e=$('#welCloud');if(e&&ok&&!cloud)e.hidden=false});
 }
 (async()=>{
   await initStore();
