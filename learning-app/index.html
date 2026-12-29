@@ -336,7 +336,7 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 /* shown inside another page with little height: that page has a search of its own, the room goes to the card */
 @media(max-height:520px){#dSug>.hint:not(#sstat){display:none}.hosted .tabs i,.hosted #detail:has(.lp)>h2,.hosted #detail:has(.lp)>.sbt{display:none}.hosted .tabs button{min-height:38px;font-size:13px;padding:2px}.hosted #crumbs{padding-block:6px}.hosted #detail:has(.lp){padding-top:6px}}
 /* one half of the app (see part): the library has no bar at the bottom, only More needs a way back */
-.part-learn .tabs [data-tab=o],.part-read :is([data-tab=t],[data-tab=l],[data-act=learn-here],[data-act=study-toggle],[data-act=study-branch],#bSel,#bStar,#qbox),.part-read #app:not(.more) .tabs{display:none}
+.part-learn :is(.tabs [data-tab=o],#sugg,#pOutline:not(.selmode),[data-act=studytree],[data-m=cat],[data-m=prompt],#more details:has([data-m=img],[data-m=data])),.part-read :is([data-tab=t],[data-tab=l],[data-act=learn-here],[data-act=study-toggle],[data-act=study-branch],#bSel,#bStar,#qbox),.part-read #app:not(.more) .tabs{display:none}
 @media(min-width:801px){.top{order:-2}.tabs{order:-1;border-top:0;border-bottom:1px solid var(--bd)}.tabs button{flex:0 1 150px;flex-direction:row;gap:8px;font-size:14px;min-height:44px}}
 /* The button into "Baukasten" looks the same in all apps (there: VERTRAG.md, "Gemeinsame Bedienung") */
 .bk-knopf {display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box; width:44px; height:44px; padding:0; border-radius:50%; font-size:20px; line-height:1; text-decoration:none;} .bk-knopf[hidden] {display:none;}
@@ -553,7 +553,8 @@ const webVersion=()=>location.protocol==='http:'||location.protocol==='https:';
 const hosted=webVersion()&&parent!==window&&(()=>{if(/^#id=/.test(location.hash))return true;try{return parent.location.origin===location.origin}catch(e){return false}})();
 if(hosted)document.documentElement.classList.add('hosted');
 /* the page around may show only one half of the app (…?part=read or ?part=learn): the library or the learning. One storage, one progress; alone the app always has both.
-   read: the outline and the entries, nothing that asks. learn: Today and Learn; an entry chosen outside opens what there is to learn about it, its text is one tap away */
+   Everything has one place. read: the books: choose, search, read, make your own; nothing that asks. learn: Today and Learn, no page of a book and no choice of books:
+   whatever would show one goes to the library (toLib). The learning half is never shown without the library, the page around sees to that */
 const part=hosted?(/^(?:read|learn)$/.exec(new URLSearchParams(location.search).get('part')||'')||[''])[0]:'';
 if(part){document.documentElement.classList.add('part-'+part);document.querySelector('.hb-name').textContent=part==='read'?'Library':'Learn'}
 const CL_KEYS=/^(g:.*|prog|srs|hist|caseProg|roots)$/;   /* a change of these goes online at once */
@@ -593,6 +594,7 @@ async function kvDel(k){
   try{
     const d=kvH||await kvOpen();
     await new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('aborted'))});
+    if(bus&&CL_KEYS.test(k))bus.postMessage('-'+k);
   }catch(e){saveFail(e)}
 }
 /* the app can be open twice (own window and inside another page). What one window saves, the others read back at once: progress is saved
@@ -605,11 +607,17 @@ async function busTake(k){
   else{
     const t=k.slice(2);if(!v.data||!Array.isArray(v.data.nodes))return;
     lib[t]=localEntry(v);
-    if(t===curTitle&&!ed){if(clQuiet())redrawEntry(v);else{data=clone(v.data);index()}}   /* a running session is not redrawn */
+    if(part==='learn'&&!curTitle)load(clone(v.data),true,true);   /* the first book has come to the library */
+    else if(t===curTitle&&!ed){if(clQuiet())redrawEntry(v);else{data=clone(v.data);index()}}   /* a running session is not redrawn */
   }
   if(atHome())showToday();
 }
-if(bus)bus.onmessage=e=>busTake(String(e.data));
+/* a book deleted in another window: gone here too, unless it is being learned right now */
+function busGone(k){
+  const t=k.slice(2);if(k[1]!==':'||!lib[t]||t===curTitle&&(ed||!clQuiet()))return;
+  delete lib[t];if(t===curTitle){const n=Object.keys(lib)[0];if(n){load(clone(lib[n].data),true,true);showToday()}else showEmpty()}else if(atHome())showToday();
+}
+if(bus)bus.onmessage=e=>{const k=String(e.data);k[0]==='-'?busGone(k.slice(1)):busTake(k)};
 async function kvAll(){
   const d=await kvOpen();
   return new Promise((res,rej)=>{const out={},c=d.transaction('kv').objectStore('kv').openCursor();c.onsuccess=()=>{const cur=c.result;if(cur){out[cur.key]=cur.value;cur.continue()}else res(out)};c.onerror=()=>rej(c.error)});
@@ -818,6 +826,8 @@ const HELP=()=>'<p>🏠 <b>Today</b>: what is due today, and how far you are.</p
 function showMore(){selE=null;ed=null;$('#helpTx').innerHTML=HELP();goTab('m');$('#pDetail').scrollTop=0;pushView({k:'a'})}
 /* Browse: the outline; on a wide screen it is always there, so the last structure comes back next to it */
 function browse(){
+  if(part==='learn')return toLib(topOf(curTitle));
+  if(part==='read')hostTellBook();
   if(matchMedia('(min-width:801px)').matches&&curTitle&&!'onemruv'.includes((curView||{}).k))return selId&&N[selId]?selectNode(selId):clearDetail();
   goTab('o');pushView({k:'o'});$('#tree').querySelector('.tr.sel')?.scrollIntoView({block:'nearest'});
 }
@@ -901,17 +911,18 @@ function renderTree(){
     $('#tcount').textContent=hit.length+' of '+data.nodes.length+' structures shown';
   }else $('#tcount').textContent='';
   $('#bStar').classList.toggle('on',!!treeOnly);$('#bFlt').classList.toggle('on',!!(qq||ff.length));
-  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Welcome 👋</h2><p>'+(part==='read'?'What would you like to look up?':'Learn with flashcards, quizzes and maps. What would you like to learn?')+'</p><div id="welInfo">'+welInfo()+'</div><div class="ways"><button data-m="prompt"><i aria-hidden="true">✨</i><span><b>Make your own topic</b><small>With an AI, also from your lecture notes</small></span></button></div><div class="row"><button data-wcat>🌐 Choose from the catalog</button><button data-wel>📂 Import file(s)</button></div><p class="hint">Afterwards everything works without internet.</p><p id="welCloud" hidden><span class="lk" data-m="save" tabindex="0" role="button">☁ I have a code from another device</span></p><div id="welMsg" aria-live="polite"></div></div>':wall||data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||(treeVis?'<p class="hint pad">Nothing found with this filter.</p>':'<p class="hint pad">No structures yet. Use More → ＋ Structure.</p>');
+  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Welcome 👋</h2><p>'+(part?'Which books would you like to have?':'Learn with flashcards, quizzes and maps. What would you like to learn?')+'</p><div id="welInfo">'+welInfo()+'</div><div class="ways"><button data-m="prompt"><i aria-hidden="true">✨</i><span><b>Make your own topic</b><small>With an AI, also from your lecture notes</small></span></button></div><div class="row"><button data-wcat>🌐 Choose from the catalog</button><button data-wel>📂 Import file(s)</button></div><p class="hint">Afterwards everything works without internet.</p><p id="welCloud" hidden><span class="lk" data-m="save" tabindex="0" role="button">☁ I have a code from another device</span></p><div id="welMsg" aria-live="polite"></div></div>':wall||data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||(treeVis?'<p class="hint pad">Nothing found with this filter.</p>':'<p class="hint pad">No structures yet. Use More → ＋ Structure.</p>');
   t.scrollTop=st;if(wall)hydrateImgs();
 }
 function clearDetail(){
-  selId=selE=null;ed=null;
+  selId=selE=null;ed=null;if(part==='learn')return showToday();
   $('#detail').innerHTML=curTitle?'<p class="hint">Select a structure from the outline to see its details and quiz questions.</p>':'<p class="hint">Import a dataset to see its structures here.</p>';
   $('#crumbs').textContent='Overview';goTab('o');
   pushView({k:'o'});
 }
 function selectNode(id){
   if(!N[id])return;
+  if(part==='learn')return toLib(id);
   for(let p=N[id].parent;p;p=N[p]?.parent)collapsed.delete(p);
   selId=id;selE=null;q.value='';list.style.display='none';q.blur();
   renderTree();showNode(id);
@@ -1182,6 +1193,7 @@ function pathRows(e){
 }
 function showEdge(id){
   const e=E[id];if(!e)return;
+  if(part==='learn')return toLib(N[e.from]?e.from:e.to);
   selE=id;selId=null;ed=null;q.value='';list.style.display='none';q.blur();
   upNode(N[e.from]?e.from:e.to);
   $('#detail').innerHTML=`<h2>${esc(e.name)}</h2><span class="tag">${W('link','Connection / pathway')}</span>
@@ -2059,6 +2071,10 @@ const slimDeck=i=>`<div class="deck slim"><div><h3>${esc(dsHead(i.title))}${i.co
 const helpSeen=()=>{try{return !!localStorage.getItem('wg_help')}catch(e){return true}};
 function showToday(){
   if(part==='read')return browse();
+  if(part==='learn'&&!curTitle){
+    $('#crumbs').textContent='Today';$('#detail').innerHTML='<h2>Learn</h2><p>You learn from the books in your library. Choose one there, or make your own.</p><div class="row"><button class="p" data-act="outline">📖 To the library</button></div>';
+    goTab('t');return pushView({k:'t'});
+  }
   if(!autoBusy&&!(langSt&&langSt.fail)&&catItems.some(e=>langOff(e)&&turnable(e)))setTimeout(autoUpdate,300);   /* the change of language was interrupted: go on */
   selE=null;ed=null;
   const titles=Object.keys(lib).sort((a,b)=>(b===curTitle)-(a===curTitle));
@@ -2095,6 +2111,7 @@ function nextDeck(){
 }
 const nextBtn=()=>{const n=nextDeck();return n?`<button class="p" data-learn="${esc(n.title)}">Next: ${esc(dsN(n.title))} (${n.learning+n.review} to repeat)</button>`:''};
 function openDeck(title,thenLearn,only){
+  if(part==='learn'&&!thenLearn)return toLib(topOf(title),title);
   if(!switchTo(title))return;
   if(thenLearn)showLearn(false,only);else{goTab('o');pushView({k:'o'})}
 }
@@ -2460,6 +2477,7 @@ const ACT={
     const n=studySet().size;setSelMode(false);
     if(n){cardScope='list';try{localStorage.setItem('wg_cscope','list')}catch(e){}toast('Study list saved: '+n+' structure'+(n>1?'s':'')+'. Learn, flashcards and quiz use it.')}
     else toast('Study list is empty. Everything is used.');
+    if(part==='learn')showStudy();
   },
   lshow:()=>{if(!ls||!ls.queue.length)return;const c=ls.queue[0];c.kind==='n'?selectNode(c.id):showEdge(c.id)},
   crestart:()=>startCards(),cstart:showCards,cprog:showProgress,today:showToday,lagain:againLearn,learnall:()=>showMix(true),
@@ -4729,7 +4747,7 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-act]'))return ACT[x.dataset.act]?.();
   if(selMode&&(x=t.closest('#tree [data-branch]'))){toggleBranch(x.dataset.branch);renderTree();selUpdate();return}
   if(selMode&&(x=t.closest('#tree .tr[data-go]'))){toggleOne(x.dataset.go);renderTree();selUpdate();return}
-  if(x=t.closest('[data-xedge]')){const id=x.dataset.xedge;if(switchTo(x.dataset.xt)){renderTree();showEdge(id)}return}
+  if(x=t.closest('[data-xedge]')){const id=x.dataset.xedge;if(part==='learn')return toLib((lib[x.dataset.xt]?.data.edges||[]).find(e=>e.id===id)?.from,x.dataset.xt);if(switchTo(x.dataset.xt)){renderTree();showEdge(id)}return}
   if(!t.closest('[data-go]')&&(x=t.closest('.cov [data-uncov]'))){x.classList.toggle('open');return}
   if(x=t.closest('[data-cmp]')){const d=x.dataset;if(d.xt&&!switchTo(d.xt))return;return showCmp(d.cmp,d.cmpb||'')}
   if(x=t.closest('[data-root]'))return showRoots(x.dataset.root);
@@ -4746,7 +4764,7 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-mapmore]')){mapAll.add(x.dataset.mapmore);return drawMap()}
   if(x=t.closest('[data-mapedge]')){mapE=x.dataset.mapedge;return drawMap(true)}
   if(x=t.closest('[data-snd]')){sndPlay(x);return}
-  if(x=t.closest('[data-xgo]')){const id=x.dataset.xgo;if(switchTo(x.dataset.xt)){q.value='';list.style.display='none';selectNode(id)}return}
+  if(x=t.closest('[data-xgo]')){const id=x.dataset.xgo;if(part==='learn')return toLib(id,x.dataset.xt);if(switchTo(x.dataset.xt)){q.value='';list.style.display='none';selectNode(id)}return}
   if(x=t.closest('[data-go]')){
     /* from the map on the page to the next structure: the new map stands where the old one was */
     const m=t.closest('#mapbox[data-in]'),y=m&&m.getBoundingClientRect().top;selectNode(x.dataset.go);
@@ -4754,7 +4772,7 @@ document.addEventListener('click',e=>{
     return;
   }
   if(x=t.closest('[data-edge]'))return showEdge(x.dataset.edge);
-  if(x=t.closest('[data-tab]')){const tb=x.dataset.tab;if(tb==='t')return curTitle?showToday():browse();if(tb==='l')return need(goHub)();return tb==='m'?showMore():browse()}
+  if(x=t.closest('[data-tab]')){const tb=x.dataset.tab;if(tb==='t'||part==='learn'&&!curTitle&&tb!=='m')return curTitle||part?showToday():browse();if(tb==='l')return need(goHub)();return tb==='m'?showMore():browse()}
   if(x=t.closest('[data-m]')){if(x.closest('#dCat'))dlg.cat.close();return MENU[x.dataset.m]()}
   if(t.closest('[data-limp]')){dlg.cat.close();MENU.data();return}
   if(t.closest('[data-wel]')){MENU.data();return}
@@ -4790,9 +4808,19 @@ const hostSay=(method,params)=>{if(hosted)parent.postMessage({jsonrpc:'2.0',meth
 /* alone, the button at the top takes the open structure along */
 $('#bkKnopf').hidden=parent!==window;
 $('#bkKnopf').addEventListener('click',()=>{const id=curView&&curView.k==='n'&&N[curView.id]&&curView.id,e=id&&catItems.find(e=>e.title===curTitle);$('#bkKnopf').href='https://holgerbuick.github.io/baukasten/?apps='+(e?'bibliothek#'+slugOf(e)+'/'+encodeURIComponent(id):'lernen')});
-function hostTell(id){
-  const e=hosted&&N[id]&&catItems.find(e=>e.title===curTitle),f=hosted&&N[id]&&(e?slugOf(e):ownTitles().includes(curTitle)&&ownSlug(curTitle));if(!f||f+'/'+id===hostId)return;
-  hostId=f+'/'+id;$('#warn').hidden=true;
+/* address of a structure for everybody else: book/structure */
+const hostKey=(id,t=curTitle)=>{const e=catItems.find(e=>e.title===t),f=e?slugOf(e):ownTitles().includes(t)&&ownSlug(t);return f&&id?f+'/'+id:''};
+/* the top of a book: its one main entry, or the book as such */
+const topOf=t=>{const l=(lib[t]?.data.nodes||[]),d=new Set(l.map(n=>n.id)),r=l.filter(n=>!d.has(n.parent));return r.length===1?r[0].id:r.length?'_alles':''};
+/* the learning half needs a page of a book, or any book: the page around brings the library to the front with it */
+function toLib(id,t){const k=hostKey(id,t);q.value='';list.style.display='none';hostSay('voraus',k?{id:k}:{})}
+/* another book opened in the library: the others follow */
+function hostTellBook(){
+  const k=document.documentElement.dataset.ready&&hosted&&hostKey(topOf(curTitle));if(k&&k.split('/')[0]!==hostId.split('/')[0])hostTold(k);
+}
+function hostTell(id){const k=hosted&&N[id]&&hostKey(id);if(k&&k!==hostId)hostTold(k)}
+function hostTold(k){
+  hostId=k;$('#warn').hidden=true;
   history.replaceState(history.state,'','#id='+hostId.split('/').map(encodeURIComponent).join('/'));   /* so the same structure can be chosen again from outside */
   hostSay('gewaehlt',{id:hostId});
 }
@@ -4815,7 +4843,7 @@ async function hostOpen(){
   const m=/^#id=([\w-]+)\/([^/]+)$/.exec(location.hash);if(!m)return;
   const no=++hostNo;let id;try{id=decodeURIComponent(m[2])}catch(e){return}
   if(!hosted)history.replaceState(history.state,'',location.pathname+location.search);
-  if(m[1]+'/'+id===hostId&&N[id])return;   /* N: one of the user's own datasets may be open by now */
+  if(m[1]+'/'+id===hostId&&N[id]&&(part!=='read'||curView?.k==='n'))return;   /* N: one of the user's own datasets may be open by now */
   try{
     await catReady();
     const own=m[1].startsWith('eigen-')&&ownTitles().find(t=>ownSlug(t)===m[1]);
