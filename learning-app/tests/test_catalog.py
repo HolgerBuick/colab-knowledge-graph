@@ -99,7 +99,7 @@ with sync_playwright() as pw:
     ctx=b.new_context(viewport={'width':390,'height':800}); pg=ctx.new_page()
     pg.add_init_script("const _m=window.matchMedia.bind(window);window.matchMedia=q=>q.includes('display-mode: standalone')?{matches:true,media:q,addEventListener(){},removeEventListener(){}}:_m(q)")
     pg.goto(URL); ready(pg); pg.wait_for_timeout(300)
-    check('install: no banner and no menu entry inside the installed app',pg.evaluate("document.querySelector('#inst').hidden&&document.querySelector('hb-menue .hb-inst').hidden"))
+    check('install: no banner and no menu entry inside the installed app',pg.evaluate("document.querySelector('#inst').hidden&&!!document.querySelector('hb-menue .hb-ist')&&!document.querySelector('hb-menue .hb-inst')"))
     ctx.close()
 
     # 2) web version
