@@ -36,7 +36,7 @@ check('manifest: icon files exist',all((APP/i['src']).is_file() for i in man['ic
 cat=json.loads((APP.parent/'buecher/index.json').read_text())
 TITLES=[e['title'] for e in cat['datasets']]
 NS=TITLES.index('Human Nervous System')   # position of the nervous-system entry in the catalog list
-check('catalog lists all books, each in a subject',len(TITLES)==18 and 'Biochemistry' in TITLES and 'Common Diseases' in TITLES and all(e['subject'] in cat['subjects'] for e in cat['datasets']),TITLES)
+check('catalog lists all books, each in a subject',len(TITLES)==19 and 'Biochemistry' in TITLES and 'Common Diseases' in TITLES and all(e['subject'] in cat['subjects'] for e in cat['datasets']),TITLES)
 
 with sync_playwright() as pw:
     b=pw.chromium.launch()
