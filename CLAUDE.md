@@ -30,6 +30,7 @@ Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Rep
 - **Eine einzige Datei `learning-app/index.html`** (Vanilla JS, kein Build, offline). Kein eingebauter Datensatz: sie liest das Regal `buecher/`, eigene Dateien über ⚙ Mehr. (`learning-app/datasets/index.json` ist nur noch ein Wegweiser für alte Fassungen auf Geräten.) Was auf dem Handy liegt, gehört dem Nutzer (neue Fassungen aus dem Katalog kommen seit 2026-12-23 auf Holgers Wunsch von selbst, abschaltbar im Katalog; eigene Einträge, Notizen, Bilder und Lernstand bleiben, siehe `mergeUpdate`, `autoUpdate`). Beim ersten Öffnen: „Get all datasets“.
 - Speicher: IndexedDB (`wg_main`, `wg_images`), Fallback localStorage. PWA mit `sw.js`; **`stamp_sw.py` nach jeder Änderung an index.html/Manifest/Symbolen.**
 - Lernen: Today, einheitliche Lernsitzung, Spaced Repetition (Anki V2), Studienliste, Quiz/Karten/Practice, Karte der Verbindungen und Weg zwischen zwei Strukturen (auch über Datensätze hinweg), „⭐ Essentials“ (das Wichtigste jedes Datensatzes), Themen-Zusammenfassung, Test mit Auswertung, **Krankheiten & Fälle** (🩺, Nachschlagen in Büchern mit Mustern, dazu Fallbeispiele über mehrere Systeme), Verwechslungen (🔀 Mix-ups) mit Gegenüberstellung (⚖ Compare), Wortstämme (🏛 Word roots), Vorlesen (🎧 Listen), Bilder-Vorschläge.
+- **`bibliothek/`** (Wurzel): die Bibliothek als eigene App (nur lesen). Erzeugt von `learning-app/build_library.py` (läuft mit `stamp_sw.py`), nie von Hand ändern, immer mit committen. Test `test_library_app.py`.
 - **Stolperfallen (nicht vergessen):** Tests warten auf `html[data-ready]`; **vier Orte** in der unteren Leiste (`[data-tab=t|l|o|m]`: Heute, Lernen, Nachschlagen, Mehr), jede Seite gehört zu genau einem und hat oben eine Zeile eine Stufe zurück (`upTo`, `upLearn`, `upNode`); neue Funktionen kommen als Kachel auf die Lernen-Seite (`showPractice()`) oder auf `#more`, nie an zwei Stellen; Seltenes ist dort eingeklappt; Tests klicken `#bSel`, `#bStar`, `#bFlt`; die Auswahl über den Karten ist eingeklappt (`#sbTog`, Klasse `cfg` am `html`, Tests setzen sie); `FUZZ` ist in Tests abschaltbar; keine erfundenen Bild-URLs.
 - **Details (Funktionsnamen, Speicherschlüssel, Navigation, Bilderquellen, Tests): `learning-app/ARCHITEKTUR.md` — bei Bedarf gezielt mit `grep` lesen.**
 
@@ -59,7 +60,7 @@ Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Rep
 ## 6. Befehle
 
 ```
-for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 59 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
+for t in learning-app/tests/test_*.py; do python3 $t | tail -1; done   # 60 Testdateien (neue Tests pinnen `extraQ=false`, wenn sie vier Antwortknöpfe erwarten), jede endet mit "FAILED: none"
 python3 buecher/bauen.py               # alle Bücher, Verknüpfungen, Bilder, Fälle: bauen und prüfen
 python3 learning-app/build_de.py        # deutsche Seite de.html, nach jeder Änderung an index.html oder i18n/de.txt
 python3 learning-app/stamp_sw.py        # danach; nach JEDER Änderung an index.html/Manifest/Symbolen

@@ -808,8 +808,12 @@ if(hosted)document.documentElement.classList.add('hosted');
 /* the page around may show only one half of the app (…?part=read or ?part=learn): the library or the learning. One storage, one progress; alone the app always has both.
    Everything has one place. read: the books: choose, search, read, make your own; nothing that asks. learn: Today and Learn, no page of a book and no choice of books:
    whatever would show one goes to the library (toLib). The learning half is never shown without the library, the page around sees to that */
-const part=hosted?(/^(?:read|learn)$/.exec(new URLSearchParams(location.search).get('part')||'')||[''])[0]:'';
+/* …/bibliothek/ is the library installed as an app of its own (build_library.py): read only, also alone */
+const library=!!window.hbBibliothek;
+const part=hosted?(/^(?:read|learn)$/.exec(new URLSearchParams(location.search).get('part')||'')||[''])[0]:library?'read':'';
 if(part){document.documentElement.classList.add('part-'+part);document.querySelector('.hb-name').textContent=part==='read'?'Library':'Learn'}
+/* "install on its own" and "share" of the library lead to its own address */
+if(part==='read'){const m=$('hb-menue');m.setAttribute('name','Library');if(!library)m.setAttribute('adresse',new URL('../bibliothek/'+(LANG==='de'?'de.html':''),location.href).href);m.male?.()}
 if(part==='read'){$('#mSave').textContent='Back up';$('#mSave').nextElementSibling.textContent='Notes and own topics';$('#mLangNote').textContent='Notes stay';$('#mExpert').textContent='You do not need this to read.'}
 const CL_KEYS=/^(g:.*|prog|srs|hist|caseProg|roots)$/;   /* a change of these goes online at once */
 let cloud=null;   /* online saving: {code,ver,base,own,at,skip} */
@@ -5097,7 +5101,7 @@ let hostId='',hostNo=0;
 const hostSay=(method,params)=>{if(hosted)parent.postMessage({jsonrpc:'2.0',method,params},'*')};
 /* alone, the button at the top takes the open structure along */
 $('#bkKnopf').hidden=parent!==window;
-$('#bkKnopf').addEventListener('click',()=>{const id=curView&&curView.k==='n'&&N[curView.id]&&curView.id,e=id&&catItems.find(e=>e.title===curTitle);$('#bkKnopf').href='https://holgerbuick.github.io/baukasten/?apps='+(e?'bibliothek#'+slugOf(e)+'/'+encodeURIComponent(id):'lernen')});
+$('#bkKnopf').addEventListener('click',()=>{const id=curView&&curView.k==='n'&&N[curView.id]&&curView.id,e=id&&catItems.find(e=>e.title===curTitle);$('#bkKnopf').href='https://holgerbuick.github.io/baukasten/?apps='+(e?'bibliothek#'+slugOf(e)+'/'+encodeURIComponent(id):part==='read'?'bibliothek':'lernen')});
 /* address of a structure for everybody else: book/structure */
 const hostKey=(id,t=curTitle)=>{const e=catItems.find(e=>e.title===t),f=e?slugOf(e):ownTitles().includes(t)&&ownSlug(t);return f&&id?f+'/'+id:''};
 /* the top of a book: its one main entry, or the book as such */

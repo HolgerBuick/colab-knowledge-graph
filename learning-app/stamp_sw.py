@@ -13,6 +13,8 @@ def main():
     sw = HERE / 'sw.js'; t = sw.read_text(encoding='utf-8'); new = stamp()
     cur = re.search(r"const VERSION='([^']*)'", t).group(1)
     if '--check' in sys.argv:
-        print('ok' if cur == new else f'STALE: sw.js hat {cur}, richtig waere {new} (python3 learning-app/stamp_sw.py)'); sys.exit(0 if cur == new else 1)
+        import build_library; lib = build_library.main(True)
+        print('ok' if cur == new and lib else f'STALE: sw.js hat {cur}, richtig waere {new} (python3 learning-app/stamp_sw.py)'); sys.exit(0 if cur == new and lib else 1)
     sw.write_text(re.sub(r"const VERSION='[^']*'", f"const VERSION='{new}'", t), encoding='utf-8'); print('stamped', new)
+    import build_library; build_library.main()
 if __name__ == '__main__': main()
