@@ -526,6 +526,30 @@ html:not(.cfg) .sbt~.sbar,html:not(.cfg) .sbt~.cfgx,html:not(.cfg) .sbt~* .cfgx{
 /* Wide screen with nothing loaded yet: the welcome takes the whole page instead of a narrow column beside an empty one */
 @media(min-width:801px){#app:not(.more):has(#welInfo):has(#detail>p.hint:only-child) :is(#pDetail,#pOutline .ph){display:none}#app:not(.more):has(#welInfo):has(#detail>p.hint:only-child) #pOutline{flex:1;width:auto;max-width:none;border:0;background:none}#app:not(.more):has(#welInfo):has(#detail>p.hint:only-child) #tree>.pad{max-width:640px;margin:4vh auto;padding:28px 32px;background:var(--card);border:1px solid var(--bd);border-radius:12px;box-shadow:0 12px 40px #0002}}
 @media(min-width:801px){.top{order:-2}.tabs{order:-1;border-top:0;border-bottom:1px solid var(--bd)}.tabs button{flex:0 1 150px;flex-direction:row;gap:8px;font-size:14px;min-height:44px}}
+/* like bought software: everything that can be tapped answers, briefly and softly */
+button,.tr,.ways button,.deck,.over button,.chips .lk{transition:background-color .15s,border-color .15s,color .15s,transform .1s,box-shadow .15s}
+button:not(:disabled):active{transform:scale(.98)}button:disabled{cursor:default;opacity:.55}
+.ways button:hover,.over button:hover{background:var(--acl);color:var(--tx)}
+.over{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(min-width:801px){
+ #pOutline{width:360px}
+ /* Today, Learn and More have the page to themselves: the outline belongs to Browse */
+ #app:not(:has(#welInfo)):is([data-at=t],[data-at=l],[data-at=m]) #pOutline:not(.selmode){display:none}
+ #app:is([data-at=t],[data-at=l],[data-at=m]):not(:has(#welInfo)) #pDetail{--w:860px}
+ #app[data-at=t]:not(:has(#welInfo)) #pDetail{--w:1120px}
+ #app:is([data-at=t],[data-at=l],[data-at=m]):not(:has(#welInfo)) #pDetail :is(#detail,#more){max-width:var(--w);margin-inline:auto;padding:24px 24px 48px}
+ #app:is([data-at=t],[data-at=l]) #crumbs{padding-inline:max(24px,calc((100% - var(--w,860px))/2 + 24px))}
+ .decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;margin:14px 0;align-items:stretch}
+ .decks>*{margin:0!important}.decks>.deck:not(.slim){display:flex;flex-direction:column}.decks>.deck:not(.slim)>.row:last-child{margin-top:auto;padding-top:12px}.decks>.slim{min-height:76px}
+ .deck:hover{border-color:var(--pbb);box-shadow:0 8px 28px #0003}
+ .over{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:16px}
+ .over button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;text-align:left;padding:14px 16px}
+ .over small{color:var(--mut);font-weight:400;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .ways.two{grid-template-columns:repeat(auto-fill,minmax(calc(190px*var(--fz,1)),1fr))}
+ #help,#helpBox{max-width:640px}
+ #app:is([data-at=o],[data-at=d]) :is(#detail,#more){margin-inline:auto;padding:24px 24px 48px}
+}
 /* The button into "Baukasten" looks the same in all apps (there: VERTRAG.md, "Gemeinsame Bedienung") */
 .bk-knopf {display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box; width:44px; height:44px; padding:0; border-radius:50%; font-size:20px; line-height:1; text-decoration:none;} .bk-knopf[hidden] {display:none;}
 .bk-knopf{border:1px solid var(--bd);background:var(--card);color:inherit;align-self:center}
@@ -1010,7 +1034,7 @@ function load(d,noSave,keep){
 /* ---------- Navigation ---------- */
 /* four places, each with a start page: t Today, l Learn, o Browse (outline; 'd' = a page inside it), m More.
    Every page below a start page has a line on top that leads one step up (upTo) */
-const goTab=t=>{const on=t==='d'?'o':t==='o'&&!curTitle?'t':t;$('#app').classList.toggle('detail',t!=='o');$('#app').classList.toggle('more',t==='m');document.querySelectorAll('.tabs button,.top [data-tab]').forEach(b=>{b.classList.toggle('on',b.dataset.tab===on);b.dataset.tab===on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})};
+const goTab=t=>{const on=t==='d'?'o':t==='o'&&!curTitle?'t':t;$('#app').classList.toggle('detail',t!=='o');$('#app').classList.toggle('more',t==='m');$('#app').dataset.at=t;document.querySelectorAll('.tabs button,.top [data-tab]').forEach(b=>{b.classList.toggle('on',b.dataset.tab===on);b.dataset.tab===on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})};
 const upTo=(at,l)=>{$('#crumbs').innerHTML=`<span class="lk" ${at} tabindex="0" role="link">‹ ${l}</span>`},upLearn=()=>part==='read'?upTo('data-act="outline"','Nachschlagen'):upTo('data-m="practice"','Lernen'),upNode=id=>N[id]?upTo(`data-go="${esc(id)}"`,esc(N[id].name)):upTo('data-act="outline"','Nachschlagen');
 const HELP=()=>(part==='read'?'<p><hb-z n="buch"></hb-z> <b>Nachschlagen</b>: alles geordnet. Antippen zeigt die Erklärung.</p><p>⋯ <b>Mehr</b>: Datensätze, Sprache, Schriftgröße, Sicherung.</p>':'<p><hb-z n="heim"></hb-z> <b>Heute</b>: was heute dran ist und wie weit du bist.</p><p><hb-z n="lernen"></hb-z> <b>Lernen</b>: Karten, Quiz, Fälle, Spiele, dein Fortschritt.</p>'+(part?'':'<p><hb-z n="buch"></hb-z> <b>Nachschlagen</b>: alles geordnet. Antippen zeigt die Erklärung.</p>')+'<p>⋯ <b>Mehr</b>: Datensätze, Sprache, Schriftgröße, Sicherung.</p>')+'<p class="hint">Die blaue Zeile oben auf einer Seite (‹) führt eine Stufe zurück.</p>';
 /* More lies over the page one was on; the same button or the line on top leads back there */
@@ -1111,9 +1135,15 @@ function renderTree(){
   t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Willkommen </h2><p>'+(part?'Welche Bücher möchtest du haben?':'Lerne mit Karteikarten, Quiz und Übersichtskarten. Was möchtest du lernen?')+'</p><div id="welInfo">'+welInfo()+'</div><div class="ways"><button data-m="prompt"><i aria-hidden="true"><hb-z n="funkeln"></hb-z></i><span><b>Eigenes Thema erstellen</b><small>Mit einer KI, auch aus deiner Vorlesung</small></span></button></div><div class="row"><button data-wcat><hb-z n="welt"></hb-z> Aus dem Katalog wählen</button><button data-wel><hb-z n="ordner"></hb-z> Datei(en) importieren</button></div><p class="hint">Danach geht alles ohne Internet.</p><p id="welCloud" hidden><span class="lk" data-m="save" tabindex="0" role="button"><hb-z n="wolke"></hb-z> Ich habe einen Code von einem anderen Gerät</span></p><div id="welMsg" aria-live="polite"></div></div>':wall||data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||(treeVis?'<p class="hint pad">Mit diesem Filter wurde nichts gefunden.</p>':'<p class="hint pad">Noch keine Strukturen. Nutze Mehr → ＋ Struktur.</p>');
   t.scrollTop=st;if(wall)hydrateImgs();
 }
+/* the main parts of the open dataset as tiles (wide screen: beside the outline) */
+function overviewHtml(){
+  let top=data.nodes.filter(n=>!n.parent||!N[n.parent]).map(n=>n.id);
+  while(top.length===1&&(kids[top[0]]||[]).length)top=kids[top[0]].filter(i=>N[i]);
+  return '<div class="over">'+top.map(i=>`<button data-go="${esc(i)}"><b>${esc(N[i].name)}</b>${N[i].function?`<small>${esc(N[i].function)}</small>`:''}</button>`).join('')+'</div>';
+}
 function clearDetail(){
   selId=selE=null;ed=null;if(part==='learn')return showToday();
-  $('#detail').innerHTML=curTitle?'<p class="hint">Wähle in der Gliederung eine Struktur, um Einzelheiten und Fragen dazu zu sehen.</p>':'<p class="hint">Importiere einen Datensatz, dann stehen hier seine Strukturen.</p>';
+  $('#detail').innerHTML=curTitle?'<p class="hint">Wähle in der Gliederung eine Struktur, um Einzelheiten und Fragen dazu zu sehen.</p>'+overviewHtml():'<p class="hint">Importiere einen Datensatz, dann stehen hier seine Strukturen.</p>';
   $('#crumbs').textContent='Übersicht';goTab('o');
   pushView({k:'o'});
 }
@@ -2287,13 +2317,13 @@ function showToday(){
       `<span class="hint">${i.learned} von ${i.total} Karten begonnen · ${i.mastered} sicher${!i.due&&i.next<Infinity?' · nächste Karte in '+inWords(i.next-Date.now()):''}</span>`+
       `<div class="row"><button class="p" data-learn="${esc(i.title)}"${i.due?'':' disabled'}><hb-z n="lernen"></hb-z> Lernen${i.due?' ('+Math.min(i.due,20)+')':''}</button>${!i.due&&i.ahead?`<button data-ahead="${esc(i.title)}"><hb-z n="vorspulen"></hb-z> Vorauslernen (${Math.min(i.ahead,20)})</button>`:''}${!i.due&&i.capped?`<button data-more="${esc(i.title)}">＋ 20 weitere neue</button>`:''}<button data-open="${esc(i.title)}"><hb-z n="buch"></hb-z> Nachschlagen</button></div></div>`;
   const mix=infos.length>1?mixPlan():null,pl=planOn(),rest=infos.filter(i=>slim(i)&&!i.learned&&!i.listed&&!(pl&&pl.titles.includes(i.title))),first=infos.filter(i=>!rest.includes(i));
-  $('#detail').innerHTML='<h2>Heute</h2>'+(helpSeen()||hosted?'':'<div class="box" id="helpBox"><b>So findest du dich zurecht</b>'+HELP()+'<div class="row"><button class="p" data-act="helpok">Verstanden</button></div></div>')+'<div class="goal"><div class="bar" title="Tagesziel"><i style="width:'+goalPct+'%"></i></div><span class="hint">'+(dn>=srs.goal?'✓ Ziel erreicht: ':'')+dn+' von '+srs.goal+' Antworten heute'+(sk?' · <hb-z n="flamme"></hb-z> '+sk+' Tag'+(sk>1?'e':'')+' in Folge':'')+'</span></div>'+planLine()+
+  $('#detail').innerHTML='<h2>Heute</h2>'+'<div class="goal"><div class="bar" title="Tagesziel"><i style="width:'+goalPct+'%"></i></div><span class="hint">'+(dn>=srs.goal?'✓ Ziel erreicht: ':'')+dn+' von '+srs.goal+' Antworten heute'+(sk?' · <hb-z n="flamme"></hb-z> '+sk+' Tag'+(sk>1?'e':'')+' in Folge':'')+'</span></div>'+planLine()+
     '<p class="hint" style="margin-top:4px">'+(totalDue?(repeat?repeat+' zu wiederholen · ':'')+newLeft+' neue heute':'Nichts fällig. Komm später wieder oder stöbere ein wenig.')+'</p>'+
     (mix&&mix.due&&mix.decks>1?'<div class="row" style="margin:0 0 12px"><button class="p" data-act="learnall" style="flex:1;min-height:50px;font-weight:600"><hb-z n="lernen"></hb-z> Alles zusammen lernen ('+Math.min(mix.due,20)+')</button></div><p class="hint" style="margin:-6px 0 12px">Mischt die Karten aller Datensätze, die du begonnen hast. Die Knöpfe darunter fragen nur einen ab.</p>':'')+
-    '<div id="updn">'+updHtml()+'</div>'+first.map(deck).join('')+caseBox()+confBox()+
-    (rest.length?`<details class="dsec" id="unstarted"${first.some(i=>i.learned)?'':' open'}><summary>Noch nicht begonnen (${rest.length})</summary>${rest.map(deck).join('')}</details>`:'')+
+    '<div id="updn">'+updHtml()+'</div><div class="decks">'+first.map(deck).join('')+caseBox()+confBox()+'</div>'+
+    (rest.length?`<details class="dsec" id="unstarted"${first.some(i=>i.learned)?'':' open'}><summary>Noch nicht begonnen (${rest.length})</summary><div class="decks">${rest.map(deck).join('')}</div></details>`:'')+
     (infos.length?`<div class="row" style="align-items:center"><button data-act="corescope" aria-pressed="${cardScope==='core'}">${cardScope==='core'?'<hb-z n="stern-voll"></hb-z> Nur das Wichtigste · auf alles umschalten':'<hb-z n="stern-voll"></hb-z> Mit dem Wichtigsten anfangen'}</button>${srs.plan?'':'<button data-m="plan"><hb-z n="kalender"></hb-z> Lernplan bis zu einem Datum</button>'}</div>${cardScope==='core'?'<p class="hint">'+coreNote(infos)+'</p>':''}`:'<p class="hint">Noch keine Datensätze.</p>')+
-    '';
+    (helpSeen()||hosted?'':'<div class="box" id="helpBox"><b>So findest du dich zurecht</b>'+HELP()+'<div class="row"><button class="p" data-act="helpok">Verstanden</button></div></div>');
   goTab('t');$('#pDetail').scrollTop=0;
   pushView({k:'t'});
 }

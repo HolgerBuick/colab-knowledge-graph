@@ -118,7 +118,7 @@ with sync_playwright() as pw:
     pg.on('pageerror',lambda e:je.append(str(e)))
     pg.goto(URL); ready(pg); pg.click('[data-wel]'); pg.set_input_files('#file',str(BRAIN)); pg.wait_for_function("document.querySelector('#title').textContent.length>0&&document.querySelector('#title').textContent!=='Study app'")
     check('desktop: the four places are at the top',pg.is_visible('.tabs') and pg.evaluate("document.querySelector('.tabs').getBoundingClientRect().bottom<=document.querySelector('#panes').getBoundingClientRect().top"))
-    pg.click('[data-tab=t]'); check('desktop: Today opens next to the outline',pg.inner_text('#crumbs')=='Today' and pg.is_visible('#tree'))
+    pg.click('[data-tab=t]'); check('desktop: Today has the page to itself, the outline belongs to Browse',pg.inner_text('#crumbs')=='Today' and not pg.is_visible('#tree'))
     pg.click('[data-tab=l]'); pg.click('[data-pg=learn]'); pg.wait_for_selector('#lbox'); check('desktop: Learn opens',pg.inner_text('#detail h2')=='Study round')
     pg.click('[data-tab=o]'); check('desktop: Browse leaves the learning page',pg.locator('#lbox').count()==0 and pg.is_visible('#tree'))
     check('desktop: no JS errors',not je,je)
