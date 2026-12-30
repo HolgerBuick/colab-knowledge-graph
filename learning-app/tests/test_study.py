@@ -61,7 +61,7 @@ with sync_playwright() as pw:
     check('bar shows the number of structures and cards','3 structures' in pg.inner_text('#selTx') and '4 cards' in pg.inner_text('#selTx'),pg.inner_text('#selTx'))
     check('choosing does not open the structure',ev(pg,"selId")=='b')
     pg.click('#tree .tr[data-go="a1"]')
-    check('tapping a chosen structure removes only it; the parent stays chosen and offers ＋ again',sorted(pg.evaluate("[...studySet()]"))==['a','a2'] and '☑' in pg.locator('#tree .tr[data-go="a"] .ck').inner_text() and '＋' in pg.locator('#tree .tr[data-go="a"] .inc').inner_text())
+    check('tapping a chosen structure removes only it; the parent stays chosen and offers ＋ again',sorted(pg.evaluate("[...studySet()]"))==['a','a2'] and pg.locator('#tree .tr[data-go="a"] .ck hb-z[n=pruefen]').count()==1 and '＋' in pg.locator('#tree .tr[data-go="a"] .inc').inner_text())
     check('the list is saved with the progress at once',sorted(ev(pg,"prog['Heart test'].study.ids"))==['a','a2'])
     pg.click('[data-act=seldone]')
     check('Done leaves the mode and makes the list the scope',not pg.is_visible('#selbar') and ev(pg,"cardScopeNow()")=='list')
@@ -83,9 +83,9 @@ with sync_playwright() as pw:
 
     # ---- node page buttons
     pg.evaluate("selectNode('a1')")
-    check('node page: add button for a structure outside the list','☆ Study list' in pg.inner_text('[data-act=study-toggle]'))
+    check('node page: add button for a structure outside the list','Study list' in pg.inner_text('[data-act=study-toggle]') and pg.locator('[data-act=study-toggle] hb-z[n=stern]').count()==1)
     pg.click('[data-act=study-toggle]')
-    check('node page: adding works and the button flips',ev(pg,"studySet().has('a1')") and '★ In study list' in pg.inner_text('[data-act=study-toggle]'))
+    check('node page: adding works and the button flips',ev(pg,"studySet().has('a1')") and 'In study list' in pg.inner_text('[data-act=study-toggle]') and pg.locator('[data-act=study-toggle] hb-z[n=stern-voll]').count()==1)
     pg.click('[data-act=study-toggle]'); check('node page: removing works',not ev(pg,"studySet().has('a1')"))
     pg.evaluate("selectNode('c')"); pg.click('[data-act=learn-here]'); pg.wait_for_selector('#lbox .fc')
     check('"Learn this" opens a session for this structure and what is below it',ev(pg,"cardScopeNow()")=='branch' and sorted(pg.evaluate("ls.queue.map(c=>c.key)"))==['n:c'],pg.evaluate("ls.queue.map(c=>c.key)"))

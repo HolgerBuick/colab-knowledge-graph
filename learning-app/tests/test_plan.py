@@ -55,7 +55,7 @@ with sync_playwright() as pw:
     # German
     g=cx.new_page(); g.on('pageerror',lambda e:je.append(str(e))); g.goto((APP/'de.html').as_uri()); g.wait_for_selector('html[data-ready]'); g.evaluate("d=>{addDataset(d);load(clone(lib[d.meta.title].data),true)}",json.loads((APP.parent/'buecher/de/skeletal-system.json').read_text(encoding='utf-8'))); g.evaluate("openPlan()"); g.fill('#p_date','2030-01-01')
     x=g.inner_text('#dPlan'); check('German dialog','Neue Karten am Tag' in x and 'Datensätze: Skelet' in x and not any(w in x for w in ('Date\n',' the ','cards')),x)
-    g.click('#p_ok'); g.wait_for_timeout(300); g.evaluate("showToday()"); check('German line',g.inner_text('#planLn').startswith('📅 Noch ') and 'noch neu' in g.inner_text('#planLn'),g.inner_text('#planLn'))
+    g.click('#p_ok'); g.wait_for_timeout(300); g.evaluate("showToday()"); check('German line',g.inner_text('#planLn').strip().startswith('Noch ') and 'noch neu' in g.inner_text('#planLn'),g.inner_text('#planLn'))
     g.screenshot(path='/tmp/plan_de.png'); g.evaluate("openPlan()"); g.screenshot(path='/tmp/plan_de2.png')
     check('no page errors',not je,je); b.close()
 print('FAILED:',errs if errs else 'none')
