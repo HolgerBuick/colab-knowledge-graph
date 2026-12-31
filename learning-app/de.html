@@ -37,6 +37,8 @@
 // <hb-menue name="…"> zeigt immer in derselben Reihenfolge: Als App installieren · Als Datei herunterladen · App teilen ·
 // Auf allen Geräten (wenn die App stand.js lädt) · Hell oder dunkel · Impressum. Was nur eine App hat, steht daneben, nicht hier drin.
 // Der erste Platz bleibt nie leer: installieren, in der Console „Allein öffnen und installieren“, danach „Ist als App installiert“.
+// Er steht in jeder App an derselben Stelle, ganz oben im Menü, auch wenn die App eigene Knöpfe davor hat: hb-menue setzt ihn selbst
+// unter die Kopfzeile des Fensters (die Zeile mit hb-zu). Ist das Menü eine Seite, trägt sie die Klasse hb-menuseite und sagt mit hb-erster, wo.
 // Merkmale: name, adresse (zum Teilen), datei und datei-zusatz (Download), recht (eigene Impressum-Seite).
 // Fenster: Am Handy kommt jedes von unten (jeder modale <dialog>, sonst Klasse hb-blatt), zu geht es mit ✕ oben rechts (hb-zu)
 // oder durch Antippen daneben. Kopfzeile mit Titel: <div class="hb-kopf"><b class="hb-titel">…</b><button class="hb-zu">✕</button></div>
@@ -53,7 +55,7 @@
 // window.hbSuche.alles = true sagt: Hier ist alles dabei, was die App zeigen kann, allein findet sie dasselbe. Fehlt es, hilft die Console mit den Büchern aus.
 // hbRegister(dinge, namen) sucht in einer Liste nach diesen Regeln, dann braucht hbSuche nur noch die Funde zu beschriften.
 // Eine App, die das Dritte selbst macht, setzt vorher window.hbZurueckSelbst = true.
-// Eine App, die beim Teilen oder Installieren mehr kann, fängt 'hb-teilen' oder 'hb-installieren' mit preventDefault() ab.
+// Eine App, die beim Teilen mehr kann, fängt 'hb-teilen' mit preventDefault() ab. Installieren ist überall gleich.
 (() => {
   if (window.customElements.get('hb-menue')) return;
   const WORTE = {
@@ -78,7 +80,8 @@ html[data-theme=light] .hb-werk.hb-werk.hb-werk>:is(button,a,#_):hover{backgroun
 html[data-theme=light] .hb-werk.hb-werk.hb-werk>:is([aria-pressed=true],[aria-expanded=true],.on,#_){background:color-mix(in srgb,var(--hb-ton) 18%,transparent)}`;
   const STIL = `hb-menue{display:flex;flex-direction:column;gap:8px;margin:8px 0;text-align:center}
 .hb-k{display:flex!important;align-items:center;justify-content:center;gap:6px;box-sizing:border-box!important;width:100%!important;min-height:48px!important;margin:0!important;padding:8px 12px!important;border:1px solid color-mix(in srgb,currentColor 28%,transparent)!important;border-radius:8px!important;background:transparent!important;color:inherit!important;font:inherit!important;font-size:15px!important;line-height:1.25!important;text-align:center!important;text-decoration:none!important;cursor:pointer;box-shadow:none!important}
-.hb-k[hidden]{display:none!important}:not(hb-menue,.hb-ton)>.hb-k{margin:8px 0 0!important}
+.hb-k[hidden]{display:none!important}:not(hb-menue,.hb-ton,.hb-oben)>.hb-k{margin:8px 0 0!important}
+.hb-oben{display:flex;flex-direction:column;gap:8px;margin:8px 0;text-align:center;grid-column:1/-1}.hb-oben .hb-melde{margin:0;font-size:14px}.hb-oben .hb-melde:empty{display:none}.hb-oben .hb-ist{margin:0;font-size:13px;opacity:.75}
 hb-menue .hb-ton{display:flex;gap:6px}hb-menue .hb-ton .hb-k{flex:1;min-width:0;padding:8px 4px!important}
 hb-menue .hb-k[aria-pressed=true]{background:color-mix(in srgb,currentColor 18%,transparent)!important;border-color:currentColor!important;font-weight:700!important}
 hb-menue .hb-wort{font-size:13px;opacity:.75;margin-top:4px}
@@ -362,16 +365,16 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
 
   window.customElements.define('hb-menue', class extends HTMLElement {
     connectedCallback() { alle.add(this); this.male(); }
-    disconnectedCallback() { alle.delete(this); }
+    disconnectedCallback() { alle.delete(this); this.oben?.remove(); this.oben = null; }
     male() {
       const w = WORTE[(document.documentElement.lang || 'de').startsWith('en') ? 'en' : 'de'];
       const neues = (art, merkmale, text) => { const e = Object.assign(document.createElement(art), merkmale); if (text) e.textContent = text; return e; };
       const knopf = (klasse, text, tun) => neues('button', { type: 'button', className: 'hb-k ' + klasse, onclick: tun }, text);
       const melde = neues('p', { className: 'hb-melde' }); melde.setAttribute('role', 'status');
       const nimmtAb = art => !this.dispatchEvent(new CustomEvent(art, { bubbles: true, cancelable: true }));
+      const hinweis = neues('p', { className: 'hb-melde' }); hinweis.setAttribute('role', 'status');
       const inst = knopf('hb-inst', w.inst, async () => {
-        if (nimmtAb('hb-installieren')) return;
-        if (!angebot) { melde.textContent = apfel() ? w.ios : w.weg; return; }
+        if (!angebot) { hinweis.textContent = apfel() ? w.ios : w.weg; return; }
         const a = angebot; angebot = null; await a.prompt();
         if ((await a.userChoice).outcome === 'accepted') { fertig = true; neu(); }
       });
@@ -398,7 +401,15 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
       const ton = neues('div', { className: 'hb-ton' }); ton.setAttribute('role', 'group'); ton.setAttribute('aria-label', w.ton);
       for (const t of ['dunkel', 'hell', 'auto']) { const k = knopf('', w[t]); k.dataset.aussehen = t; ton.append(k); }
       const recht = neues('a', { className: 'hb-recht', href: this.getAttribute('recht') || 'https://tsoo.de/impressum.html' }, w.recht);
-      this.replaceChildren(...[platz, laden, teilen, geraete, melde, neues('div', { className: 'hb-wort' }, w.ton), ton, recht].filter(Boolean));
+      // Installieren steht in jeder App ganz oben, der Rest dort, wo die App den Block hinsetzt
+      const fenster = this.closest('dialog, .hb-blatt, .hb-menuseite');
+      const erster = fenster?.querySelector('.hb-erster');
+      const kopf = fenster && [...fenster.children].find(k => k.querySelector(':scope > .hb-zu'));
+      this.oben?.remove();
+      this.oben = platz && (erster || kopf) ? neues('div', { className: 'hb-oben' }) : null;
+      this.oben?.append(platz, hinweis);
+      if (this.oben) { if (erster) erster.append(this.oben); else kopf.after(this.oben); }
+      this.replaceChildren(...[...this.oben ? [] : [platz, hinweis], laden, teilen, geraete, melde, neues('div', { className: 'hb-wort' }, w.ton), ton, recht].filter(Boolean));
       window.Aussehen?.male();
     }
   });
@@ -813,14 +824,14 @@ button.d{color:var(--dng)}
 .top{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:var(--card);border-bottom:1px solid var(--bd)}
 #warn{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;background:var(--bad);border-bottom:1px solid var(--badb);font-size:calc(14px*var(--fz,1))}#warn[hidden]{display:none}#upd{display:flex;gap:10px;align-items:center;padding:9px 12px;background:var(--acl);border-bottom:1px solid var(--ac);font-size:calc(14px*var(--fz,1))}#upd[hidden]{display:none}#inst{display:flex;gap:8px;align-items:center;padding:9px 12px;background:var(--acl);border-bottom:1px solid var(--ac);font-size:calc(14px*var(--fz,1))}#inst[hidden]{display:none}#inst span{flex:1}#inst button{min-height:32px;padding:2px 10px}.steps{margin:8px 0 0;padding-left:20px}.steps li{margin:6px 0}#upd span{flex:1}#upd button{min-height:32px;padding:2px 10px}#news{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:9px 12px;background:var(--acl);border-bottom:1px solid var(--ac);font-size:calc(14px*var(--fz,1))}#news[hidden]{display:none}#news span{flex:1 1 170px}#news button{min-height:32px;padding:2px 10px}#warn span{flex:1}#warn button{min-height:32px;padding:2px 10px}
 /* offers below the head (new books, new version, install): one quiet card, one filled button, a plain ✕; everything in one row also on a narrow phone */
-#upd,#inst,#news{margin:8px 10px;padding:8px 6px 8px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);box-shadow:0 4px 16px #0002;line-height:1.35}
-#upd,#inst{gap:6px}#upd span,#inst span{flex:1;min-width:0}
-#news{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:6px;row-gap:0}#news[hidden],#upd[hidden],#inst[hidden]{display:none}
+#upd,#news{margin:8px 10px;padding:8px 6px 8px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);box-shadow:0 4px 16px #0002;line-height:1.35}
+#upd{gap:6px}#upd span{flex:1;min-width:0}
+#news{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:6px;row-gap:0}#news[hidden],#upd[hidden]{display:none}
 #news #newsTx{grid-column:1;grid-row:1;min-width:0}#news #newsTx .hint{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #news #newsShow{grid-column:1;grid-row:2;justify-self:start;border:0;background:none;box-shadow:none;padding:2px 0;min-height:28px;color:var(--ac);font-weight:600}
 #news #newsGo{grid-column:2;grid-row:1/3;align-self:center}#news #newsX{grid-column:3;grid-row:1/3;align-self:center}
-#news #newsGo,#upd #updGo,#inst #instHow{flex:none;min-height:40px;padding:4px 18px;border-radius:12px;border-color:var(--ac);background:var(--ac);color:var(--bg);font-weight:700}
-#news #newsX,#upd #updX,#inst #instX{flex:none;width:40px;min-height:40px;padding:0;border:0;border-radius:8px;background:none;box-shadow:none;color:var(--mut)}
+#news #newsGo,#upd #updGo{flex:none;min-height:40px;padding:4px 18px;border-radius:12px;border-color:var(--ac);background:var(--ac);color:var(--bg);font-weight:700}
+#news #newsX,#upd #updX{flex:none;width:40px;min-height:40px;padding:0;border:0;border-radius:8px;background:none;box-shadow:none;color:var(--mut)}
 .hb-lupe{border:1px solid var(--bd);background:var(--card);color:inherit}
 #panes{flex:1;display:flex;min-height:0}
 #pOutline{width:340px;flex:none;background:var(--card);border-right:1px solid var(--bd);display:flex;flex-direction:column;min-height:0}
@@ -1014,7 +1025,6 @@ button:not(:disabled):active{transform:scale(.98)}button:disabled{cursor:default
 <div id="warn" role="alert" hidden><span id="warnTx"></span><button id="warnGo" class="p" hidden></button><button id="warnX" aria-label="Ausblenden">✕</button></div>
 <div id="upd" role="status" hidden><span>Eine neue Version der App ist bereit.</span><button class="p" id="updGo">Aktualisieren</button><button id="updX" aria-label="Später">✕</button></div>
 <div id="news" role="status" hidden><span id="newsTx"></span><button class="p" id="newsGo">Laden</button><button id="newsShow">Zeigen</button><button id="newsX" aria-label="Später">✕</button></div>
-<div id="inst" role="status" hidden><span><hb-z n="laden"></hb-z> App installieren: geht auch ohne Internet.</span><button class="p" id="instHow">Wie?</button><button id="instX" aria-label="Ausblenden">✕</button></div>
 <div id="panes">
   <section id="pOutline">
     <div class="ph"><h1 id="title" role="button" tabindex="0" aria-haspopup="dialog">Wissensgraph</h1><div class="b">
@@ -1028,7 +1038,7 @@ button:not(:disabled):active{transform:scale(.98)}button:disabled{cursor:default
     <div id="tree"></div>
     <div id="selbar"><span id="selTx"></span><button data-act="studymgr">Liste</button><button data-act="selall">Alle</button><button data-act="selnone">Keine</button><button class="p" data-act="seldone">Erledigt</button></div>
   </section>
-  <section id="pDetail"><div id="crumbs">Übersicht</div><div id="detail"></div><div id="more"><p id="moreUp"><span class="lk" data-act="closemore" tabindex="0" role="link">‹ Zurück</span></p><h2>Mehr</h2>
+  <section id="pDetail"><div id="crumbs">Übersicht</div><div id="detail"></div><div id="more" class="hb-menuseite"><p id="moreUp"><span class="lk" data-act="closemore" tabindex="0" role="link">‹ Zurück</span></p><h2>Mehr</h2><div class="hb-erster"></div>
 <details class="dsec" id="help"><summary>So findest du dich zurecht</summary><div id="helpTx"></div></details>
 <div class="sec"><b>Datensätze</b><div class="ways two">
 <button data-m="cat"><i aria-hidden="true"><hb-z n="welt"></hb-z></i><span><b>Themen</b><small>Neue holen, öffnen, löschen</small></span></button>
@@ -1086,10 +1096,6 @@ button:not(:disabled):active{transform:scale(.98)}button:disabled{cursor:default
 
 <dialog id="dChk"><button type="button" class="hb-zu hb-schwebt" data-close aria-label="Schließen">✕</button><h3>Datenprüfung</h3><div id="chkBody"></div></dialog>
 
-<dialog id="dInst"><button type="button" class="hb-zu hb-schwebt" data-close aria-label="Schließen">✕</button><h3>App installieren</h3>
-  <p id="instWhy" class="hint" style="margin-top:0">Installiert öffnet sich die App wie jede andere, startet ohne Internet und behält Datensätze, Lernstand und Bilder auf diesem Gerät.</p>
-  <div id="instSteps"></div>
-  <div class="row"><button class="p" id="instNow" hidden>Jetzt installieren</button></div></dialog>
 
 <dialog id="dSrs"><button type="button" class="hb-zu hb-schwebt" data-close aria-label="Schließen">✕</button><h3>Lerneinstellungen</h3>
   <div class="sgrp"><b>1 · Wie du lernst</b>
@@ -3362,7 +3368,7 @@ async function linkFile(){
 function unlinkFile(){fh=null;permWait=false;clearTimeout(wt);idbSet(curTitle,null);setSv()}
 
 /* ---------- Library, load, export ---------- */
-const dlg={share:$('#dShareApp'),inst:$('#dInst'),top:$('#dTop'),cat:$('#dCat'),data:$('#dData'),prompt:$('#dPrompt')};
+const dlg={share:$('#dShareApp'),top:$('#dTop'),cat:$('#dCat'),data:$('#dData'),prompt:$('#dPrompt')};
 /* the topics on this device by subject, own ones last: [{name, titles}] */
 function topicGroups(){
   const at=new Map(catItems.map((e,i)=>[e.title,i])),ts=Object.keys(lib).filter(t=>!isBackup(t)),
@@ -4432,7 +4438,6 @@ async function reloadFresh(){
 }
 /* share and install in the common menu block (menue.js) open this app's own dialogs with the QR code and the steps */
 addEventListener('hb-teilen',e=>{e.preventDefault();openShareApp()});
-addEventListener('hb-installieren',e=>{e.preventDefault();showInstall()});
 /* text size for reading on the phone: Normal, Large, Larger */
 const FZ={'1':'Normal','1.13':'Groß','1.27':'Größer'};
 let fz='1';try{fz=localStorage.getItem('wg_fz')||'1'}catch(e){}
@@ -4457,32 +4462,6 @@ function setupSW(){
   }).catch(()=>{});
 }
 $('#updX').onclick=()=>{$('#upd').hidden=true};
-/* ---------- Install help (shown in the browser, not in the installed app) ---------- */
-let instEvt=null;
-const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-function instSteps(){
-  const ua=navigator.userAgent;
-  if(/iPhone|iPad|iPod/.test(ua))return '<p><b>iPhone / iPad (Safari)</b></p><ol class="steps"><li>Tippe auf <b>Teilen</b> (Quadrat mit Pfeil).</li><li>Wähle <b>Zum Home-Bildschirm</b>.</li><li>Tippe auf <b>Hinzufügen</b>. Öffne die App dann vom Home-Bildschirm.</li></ol><p class="hint">Nimm Safari; andere Browser auf dem iPhone bieten das eventuell nicht an.</p>';
-  if(/Android/.test(ua))return '<p><b>Android (Chrome)</b></p><ol class="steps"><li>Tippe auf <b>⋮ (Menü)</b> oben rechts im Browser.</li><li>Wähle <b>App installieren</b> (oder <b>Zum Startbildschirm hinzufügen</b>).</li><li>Bestätige mit <b>Installieren</b>. Öffne die App dann vom Startbildschirm oder aus der App-Liste.</li></ol><p class="hint">Andere Browser (Firefox, Samsung Internet) haben einen ähnlichen Eintrag im Menü.</p>';
-  return '<p><b>Computer (Chrome, Edge)</b></p><ol class="steps"><li>Klicke auf das <b>Installieren-Symbol</b> rechts in der Adressleiste, oder öffne das Menü <b>⋮ (Menü)</b>.</li><li>Wähle <b>Flashcards installieren</b>.</li></ol>';
-}
-function showInstall(){
-  $('#instSteps').innerHTML=instSteps();$('#instNow').hidden=!instEvt;dlg.inst.showModal();
-}
-async function instHide(save){$('#inst').hidden=true;if(save)await kvSet('instHint',1)}
-async function setupInstall(){
-  if(!webVersion()||isStandalone()||hosted)return;
-  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e});
-  window.addEventListener('appinstalled',()=>{instHide(true);if(dlg.inst.open)dlg.inst.close()});
-  if(!(await kvGet('instHint')))$('#inst').hidden=false;
-}
-$('#instHow').onclick=showInstall;
-$('#instX').onclick=()=>instHide(true);
-$('#instNow').onclick=async()=>{
-  if(!instEvt)return;
-  const e=instEvt;instEvt=null;$('#instNow').hidden=true;
-  try{await e.prompt();const c=await e.userChoice;if(c&&c.outcome==='accepted'){dlg.inst.close()}}catch(err){}
-};
 /* ---------- Study settings ---------- */
 const PRESETS={relaxed:{newPerDay:10,revPerDay:100,ease:2.5},standard:{newPerDay:20,revPerDay:200,ease:2.5},exam:{newPerDay:40,revPerDay:400,ease:2.0}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-preset]');if(!b)return;const q=PRESETS[b.dataset.preset];$('#s_new').value=q.newPerDay;$('#s_rev').value=q.revPerDay;$('#s_ease').value=Math.round(q.ease*100);$('#s_steps').value='1 10';$('#s_relearn').value='10';$('#s_grad').value=1;$('#s_easy').value=4;toast('Werte eingetragen. Tippe auf Speichern, um sie zu behalten.')});
@@ -5681,7 +5660,7 @@ function showEmpty(){
   autoBackup().then(backupReminder);if(grLink)setTimeout(grByLink,600);setTimeout(clInit,300);setTimeout(shStart,1200);readBack();const back=backTo;goBack();
   const chosen=/^#(id=|own$)/.test(location.hash);if(hosted)catReady().catch(()=>{});if(chosen&&!back)await hostOpen();
   hbSoon();
-  lookForDataUpdates().then(goBack);setupSW();setupInstall();if(hosted&&!chosen)hostKeep();
+  lookForDataUpdates().then(goBack);setupSW();if(hosted&&!chosen)hostKeep();
   if(canShareFiles())$('#mShare').style.display='';
   $('#saShare').onclick=shareApp;$('#saCopy').onclick=()=>copyText(appUrl(),'Link kopiert: '+appUrl());$('#saUrl').onfocus=e=>e.target.select();
   document.documentElement.dataset.ready='1';hostSay('bereit');

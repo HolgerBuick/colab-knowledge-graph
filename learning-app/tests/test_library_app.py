@@ -44,7 +44,7 @@ with sync_playwright() as pw:
     # inside another page: "open on its own and install" leads to the library
     p3=b.new_context(viewport={'width':390,'height':800},locale='de-DE',service_workers='block').new_page(); p3.goto(URL+'learning-app/host'); p3.wait_for_timeout(3000)
     f=next(x for x in p3.frames if x.parent_frame); f.wait_for_selector('html[data-ready]')
-    href=f.evaluate("$('hb-menue a.hb-inst').href"); check('leads to the library',href==URL+'bibliothek/de.html',href)
+    href=f.evaluate("$('a.hb-inst').href"); check('leads to the library',href==URL+'bibliothek/de.html',href)
     check('no page errors',not je,je)
     b.close()
 print('FAILED:',errs or 'none')

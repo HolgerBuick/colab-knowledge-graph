@@ -14,7 +14,7 @@ def page(name, title, long_name):
     t = (HERE / name).read_text(encoding='utf-8')
     for old, new in [('<meta charset="utf-8">', '<meta charset="utf-8">\n<script>window.hbBibliothek=1</script>'),
                      ('<title>' + long_name + '</title>', '<title>' + title + '</title>'),
-                     (long_name, title), ("k.startsWith('wg-shell-')", "k.startsWith('bib-shell-')"), ("'instHint'", "'instHintBib'")]:
+                     (long_name, title), ("k.startsWith('wg-shell-')", "k.startsWith('bib-shell-')")]:
         if old not in t: sys.exit(f'build_library: "{old}" fehlt in {name}')
         t = t.replace(old, new)
     return t
