@@ -22,7 +22,7 @@ def holen(url, roh=False):
             warte = int(e.headers.get('Retry-After') or 10)
         except OSError:
             warte = 10
-        time.sleep(min(warte, 90) + versuch)
+        time.sleep(min(warte, 900) + versuch)
     raise OSError('gibt auf: ' + url)
 
 def api(host, **p):
