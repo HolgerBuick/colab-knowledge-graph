@@ -30,13 +30,13 @@
 })();
 </script>
 <script>window.hbZurueckSelbst=true;/* Zurück am Anfang macht die Bibliothek selbst */</script>
-<script>// Das Gemeinsame im Menü ⋯ und in der Leiste oben jeder App (baukasten VERTRAG.md, „Gemeinsame Bedienung“). Diese Datei ist in jeder App gleich.
+<script>// Das Gemeinsame im Menü ⋯ und in der Leiste oben jeder App (baukasten VERTRAG.md, „Gemeinsame Bedienung“). Liegt nur im Baukasten, die Apps laden sie von /baukasten/.
 // Die Leiste: links der Name (Klasse hb-name), rechts Lego-Knopf (bk-knopf) und ⋯ (hb-mehr), Knöpfe mit Klasse hb-rund.
 // Maße und Schrift stehen hier; wo die Leiste liegt und welche Farben sie hat, sagt die App: oben 8px (plus Rand des Geräts), seitlich 10px, Abstand 8px.
 // Werkzeugleisten tragen die Klasse hb-werk (siehe WERKSTIL).
 // Eigene Knöpfe einer App im Menü ⋯ bekommen die Klasse hb-k, dann sehen sie aus wie die gemeinsamen.
 // <hb-menue name="…"> zeigt immer in derselben Reihenfolge: Als App installieren · Als Datei herunterladen · App teilen ·
-// Hell oder dunkel · Impressum. Was nur eine App hat, steht daneben, nicht hier drin.
+// Auf allen Geräten (wenn die App stand.js lädt) · Hell oder dunkel · Impressum. Was nur eine App hat, steht daneben, nicht hier drin.
 // Der erste Platz bleibt nie leer: installieren, im Baukasten „Allein öffnen und installieren“, danach „Ist als App installiert“.
 // Merkmale: name, adresse (zum Teilen), datei und datei-zusatz (Download), recht (eigene Impressum-Seite).
 // Fenster: Am Handy kommt jedes von unten (jeder modale <dialog>, sonst Klasse hb-blatt), zu geht es mit ✕ oben rechts (hb-zu)
@@ -59,9 +59,9 @@
   if (window.customElements.get('hb-menue')) return;
   const WORTE = {
     de: { inst: 'Als App installieren', allein: 'Allein öffnen und installieren', ist: 'Ist als App installiert', datei: 'Als Datei herunterladen', teilen: 'App teilen', ton: 'Hell oder dunkel', dunkel: 'Dunkel', hell: 'Hell', auto: 'Wie Handy', recht: 'Impressum · Datenschutz',
-      kopiert: 'Link kopiert', ios: 'In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.', weg: 'Im Menü des Browsers (⋮) „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.' },
+      alle: 'Auf allen Geräten', kopiert: 'Link kopiert', ios: 'In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.', weg: 'Im Menü des Browsers (⋮) „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.' },
     en: { inst: 'Install as app', allein: 'Open on its own and install', ist: 'Installed as app', datei: 'Download as a file', teilen: 'Share app', ton: 'Light or dark', dunkel: 'Dark', hell: 'Light', auto: 'Like the phone', recht: 'Legal notice · Privacy',
-      kopiert: 'Link copied', ios: 'In Safari tap “Share”, then “Add to Home Screen”.', weg: 'In the browser menu (⋮) choose “Install app” or “Add to Home screen”.' }
+      alle: 'On all devices', kopiert: 'Link copied', ios: 'In Safari tap “Share”, then “Add to Home Screen”.', weg: 'In the browser menu (⋮) choose “Install app” or “Add to Home screen”.' }
   };
   // Die Werkzeugleiste, für alle Apps: eine schwebende Tafel (hb-werk), darin Knöpfe ohne eigenen Rand.
   // Gewählt oder offen (aria-pressed, aria-expanded, .on) ist in der Farbe der App getönt. Lage und Farbe (--akzent) sagt die App.
@@ -168,6 +168,21 @@ hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-d
   const LEISTE = `.hb-name{box-sizing:border-box!important;height:44px!important;margin:0!important;padding:0!important;font:700 16px/44px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;white-space:nowrap!important;flex:none!important}
 .hb-name *{color:inherit!important;font:inherit!important}
 .hb-rund,.bk-knopf{box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border-radius:50%!important;flex:none!important;font-size:20px!important;line-height:1!important;text-align:center!important}` + (drin ? '.hb-name,.hb-suche,hb-suche{display:none!important}' : '');
+  // Die heruntergeladene Datei muss für sich allein laufen: was die Seite aus /baukasten/ lädt, kommt mit hinein
+  async function ganzeDatei(adresse, name) {
+    const lies = async a => { const r = await fetch(a); if (!r.ok) throw new Error(a); return r.text(); };
+    let link = adresse;
+    try {
+      let t = await lies(adresse);
+      for (const [ganz, src, mehr] of [...t.matchAll(/<script src="(\/baukasten\/[^"]+)"([^>]*)><\/script>/g)]) {
+        const js = (await lies(src)).replace(/<\/(script)/gi, '<\\/$1');
+        t = t.replace(ganz, () => '<script' + mehr + '>' + js + '</scr' + 'ipt>');
+      }
+      link = URL.createObjectURL(new Blob([t], { type: 'text/html' }));
+    } catch { /* ohne Netz und Speicher: die Datei, wie sie ist */ }
+    const a = document.createElement('a'); a.href = link; a.download = name; a.click();
+    if (link !== adresse) setTimeout(() => URL.revokeObjectURL(link), 60000);
+  }
   const installiert = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const apfel = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   // Aufklapp-Listen: in jeder App dieselbe. Am Handy kommt sie von unten, sonst hängt sie am Knopf. Wie der Knopf selbst aussieht (Farbe, Breite), sagt die App.
@@ -369,6 +384,7 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
       const datei = this.getAttribute('datei');
       const laden = datei && neues('a', { className: 'hb-k hb-datei', href: datei, hidden: drin || location.protocol === 'file:' }, [w.datei, this.getAttribute('datei-zusatz')].filter(Boolean).join(' '));
       if (laden) laden.setAttribute('download', datei === 'index.html' ? (this.getAttribute('name') || 'App') + '.html' : datei);
+      if (laden) laden.addEventListener('click', e => { e.preventDefault(); ganzeDatei(datei, laden.getAttribute('download')); });
       const teilen = knopf('hb-teilen', w.teilen, async () => {
         if (nimmtAb('hb-teilen')) return;
         const url = adresse();
@@ -378,10 +394,12 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
         } catch (f) { if (f.name !== 'AbortError') melde.textContent = url; }
       });
       teilen.hidden = drin;
+      // In jeder App derselbe Weg zum Abgleich (stand.js). Im Baukasten steht er einmal, in dessen Menü.
+      const geraete = window.hbStand && !drin && location.protocol !== 'file:' && knopf('hb-geraete', w.alle, () => { this.closest('dialog')?.close(); window.hbStand.oeffne(); });
       const ton = neues('div', { className: 'hb-ton' }); ton.setAttribute('role', 'group'); ton.setAttribute('aria-label', w.ton);
       for (const t of ['dunkel', 'hell', 'auto']) { const k = knopf('', w[t]); k.dataset.aussehen = t; ton.append(k); }
       const recht = neues('a', { className: 'hb-recht', href: this.getAttribute('recht') || 'https://tsoo.de/impressum.html' }, w.recht);
-      this.replaceChildren(...[platz, laden, teilen, melde, neues('div', { className: 'hb-wort' }, w.ton), ton, recht].filter(Boolean));
+      this.replaceChildren(...[platz, laden, teilen, geraete, melde, neues('div', { className: 'hb-wort' }, w.ton), ton, recht].filter(Boolean));
       window.Aussehen?.male();
     }
   });
