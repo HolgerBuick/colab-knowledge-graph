@@ -1231,7 +1231,7 @@ function warn(msg,key,act){
   $('#warnTx').textContent=msg;$('#warn').hidden=false;
   const g=$('#warnGo');g.hidden=!act;if(act){g.textContent=act.label;g.onclick=()=>{$('#warn').hidden=true;act.fn()}}
 }
-function saveFail(e){warn('<hb-z n="warnung"></hb-z> Deine Änderungen konnten auf diesem Gerät nicht gespeichert werden ('+((e&&e.name)||'error')+'). Öffne „Mehr“ und nutze jetzt „JSON kopieren“ oder „Datensatz speichern“, damit nichts verloren geht.')}
+function saveFail(e){warn('Deine Änderungen konnten auf diesem Gerät nicht gespeichert werden ('+((e&&e.name)||'error')+'). Öffne „Mehr“ und nutze jetzt „JSON kopieren“ oder „Datensatz speichern“, damit nichts verloren geht.')}
 function lsSaveAll(){try{localStorage.setItem('wg_lib',JSON.stringify(lib));localStorage.setItem('wg_prog',JSON.stringify(prog));localStorage.setItem('wg_last',curTitle);return true}catch(e){saveFail(e);return false}}
 async function kvSet(k,v){
   if(CL_KEYS.test(k)){cloudSoon();if(k[1]===':')grSoon()}
@@ -1494,7 +1494,7 @@ function browse(){
   if(matchMedia('(min-width:801px)').matches&&curTitle&&!'onemruv'.includes((curView||{}).k))return selId&&N[selId]?selectNode(selId):clearDetail();
   goTab('o');pushView({k:'o'});$('#tree').querySelector('.tr.sel')?.scrollIntoView({block:'nearest'});
 }
-const link=(id,t)=>`<span class="lk" data-go="${esc(id)}" tabindex="0" role="link">${esc(t||id)}</span>`;
+const link=(id,t,z)=>`<span class="lk" data-go="${esc(id)}" tabindex="0" role="link">${z?`<hb-z n="${z}"></hb-z> `:''}${esc(t||id)}</span>`;
 const nm=id=>N[id]?N[id].name:String(id);
 const plink=id=>N[id]?link(id,N[id].name):`<span class="hint">${esc(id)} · nicht geladen</span>`;
 const elink=(id,t)=>`<span class="lk" data-edge="${esc(id)}" tabindex="0" role="link">${esc(t)}</span>`;
@@ -2150,7 +2150,7 @@ function answer(btn){
   $('#qs').textContent=scoreText();
   const n=N[curQ.id],here=curView&&curView.k==='n'&&curView.id===curQ.id,fb=document.createElement('div');
   fb.className='fdb '+(i===curQ.ok?'ok':'no');
-  fb.innerHTML=(i===curQ.ok?'<b>✓ Richtig</b>':'<b>✗ Nicht ganz.</b> Richtig ist <b>'+esc(curQ.correct)+'</b>.'+whyNot(curQ.q,curQ.opts[i],curQ.id))+(n&&!here?'<br>'+link(n.id,'<hb-z n="buch"></hb-z> '+n.name):'');
+  fb.innerHTML=(i===curQ.ok?'<b>✓ Richtig</b>':'<b>✗ Nicht ganz.</b> Richtig ist <b>'+esc(curQ.correct)+'</b>.'+whyNot(curQ.q,curQ.opts[i],curQ.id))+(n&&!here?'<br>'+link(n.id,n.name,'buch'):'');
   const qf=$('#qc .qf');if(qf)qf.before(fb);
 }
 
@@ -2300,7 +2300,7 @@ async function renderImgSt(){
   $('#ist_perm').hidden=!(dirM&&IMG.need);$('#ist_db').hidden=!dirM;$('#ist_dir').hidden=!sup;
   $('#ist_dir').innerHTML=dirM?'<hb-z n="ordner"></hb-z> Anderen Ordner wählen':'<hb-z n="ordner"></hb-z> Ordner / SD-Karte wählen';
   $('#ist_help').textContent=sup?'Tipp für die SD-Karte: Tippe in der Auswahl oben links auf das Menü, wähle die SD-Karte, lege einen neuen Ordner an (zum Beispiel „Bilder“) und bestätige mit „Diesen Ordner verwenden“. Schon gespeicherte Bilder ziehen dorthin um. Nach einem Neustart fragt Android vielleicht noch einmal nach dem Zugriff; tippe dann auf „Zugriff erlauben“.':'Dieser Browser kann keinen Ordner auswählen. Unter Android geht es in Chrome oder Edge mit der installierten App (Mehr → App installieren).';
-  $('#ist_auto').textContent=!sup?'':!dirM?'Mit einem Ordner legt die App dort auch einmal am Tag eine Sicherung von allem ab.':IMG.need?'':autoLast?'<hb-z n="sichern"></hb-z> Automatische Sicherung: einmal am Tag in diesen Ordner. Zuletzt: '+autoLast+'. Zurückholen: Mehr → Fortschritt sichern.':'<hb-z n="sichern"></hb-z> Automatische Sicherung: einmal am Tag in diesen Ordner.';
+  $('#ist_auto').textContent=!sup?'':!dirM?'Mit einem Ordner legt die App dort auch einmal am Tag eine Sicherung von allem ab.':IMG.need?'':autoLast?'Automatische Sicherung: einmal am Tag in diesen Ordner. Zuletzt: '+autoLast+'. Zurückholen: Mehr → Fortschritt sichern.':'Automatische Sicherung: einmal am Tag in diesen Ordner.';
   if(dirM&&IMG.need){$('#ist_stat').textContent='Der Ordner braucht deine Erlaubnis. Tippe auf „Zugriff erlauben“. Bis dahin kommen die Bilder aus dem Internet.';$('#ist_clean').disabled=true;return}
   $('#ist_clean').disabled=false;
   $('#ist_stat').textContent='Zähle…';
@@ -2544,7 +2544,7 @@ function coreOf(g){
 const coreIds=()=>data.nodes.map(n=>n.id).filter(i=>coreOf(data).has(i));
 function scopeOptions(has){
   const o=[['all','Ganzer Datensatz']];
-  if(data.nodes.length>60)o.push(['core','<hb-z n="stern-voll"></hb-z> Das Wichtigste ('+coreOf(data).size+')']);
+  if(data.nodes.length>60)o.push(['core','Das Wichtigste ('+coreOf(data).size+')']);
   if(hasList(curTitle))o.push(['list','Meine Studienliste ('+studySet().size+')']);
   if(has){const t=nm(selId),c=t.length>26?t.slice(0,25)+'…':t;o.push(['branch',c+' + Unterstrukturen'],['node','nur '+c])}
   return o;
@@ -3360,7 +3360,7 @@ function topicGroups(){
   const at=new Map(catItems.map((e,i)=>[e.title,i])),ts=Object.keys(lib).filter(t=>!isBackup(t)),
     by=(a,b)=>dsHead(a).localeCompare(dsHead(b)),g=subjects().map(s=>({name:s.name,titles:s.items.map(e=>e.title).filter(t=>lib[t]).sort(by)})),
     own=ts.filter(t=>!at.has(t)).sort(by);
-  if(own.length)g.push({name:catItems.length?'<hb-z n="funkeln"></hb-z> Eigene Themen':'',titles:own});
+  if(own.length)g.push({name:catItems.length?'Eigene Themen':'',titles:own});
   return g.filter(x=>x.titles.length);
 }
 /* tap on the name above the outline: a short list to change the topic, nothing else */
@@ -3828,7 +3828,7 @@ const GR_ACT={
     if(grp){if(grp.code===code){grMode='';grSay('Du bist schon in dieser Gruppe.');return grDraw()}if(!(await grLeave()))return no('Geht gerade nicht.')}
     if(!Object.keys(lib).length)await getAll();
     grDoc=how==='new'?{type:'wg-group',name,m:{}}:null;grVer='';grErr='';grp={code,id:clNew(),me,...f,got:{},sum:''};
-    if(!(await grSync(how))){const e=grErr;grp=grDoc=null;grErr='';return no(e==='gone'?'Diesen Code gibt es nicht. Bitte prüfe ihn.':e==='big'?'<hb-z n="warnung"></hb-z> Das ist zu viel für eine Gruppe. Bitte teile weniger eigene Themen.':'Das hat nicht geklappt. Hast du Internet? Bitte versuche es noch einmal.')}
+    if(!(await grSync(how))){const e=grErr;grp=grDoc=null;grErr='';return no(e==='gone'?'Diesen Code gibt es nicht. Bitte prüfe ihn.':e==='big'?'Das ist zu viel für eine Gruppe. Bitte teile weniger eigene Themen.':'Das hat nicht geklappt. Hast du Internet? Bitte versuche es noch einmal.')}
     await grSave();grMode='';grLoop();$('#mPics').hidden=false;if(curTitle&&atHome())showToday();
     grSay(how==='new'?'Die Gruppe ist da. Lade jetzt jemanden ein.':'Willkommen in der Gruppe!');shDraw();
   },
@@ -4614,7 +4614,7 @@ function testHtml(T){
   T.qs.forEach(x=>{const k=topicOf(x.id);if(!k)return;const v=by.get(k)||[0,0];v[1]++;if(x.picked===x.ok)v[0]++;by.set(k,v)});
   return `<div class="fdb ${pct>=60?'ok':'no'}"><h2>${T.right} von ${T.qs.length} richtig (${pct}%)</h2><span class="hint">${pct>=90?'Ausgezeichnet.':pct>=75?'Gut. Ein paar Lücken sind noch da.':pct>=60?'Bestanden. Sieh dir unten die schwächeren Themen an.':'Noch nicht geschafft. Lerne die Themen unten und versuche es noch einmal.'}</span></div>`+
     `<div class="sec"><b>Nach Themen</b>${[...by].sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([k,v])=>`<div class="tpr"><div>${link(k,nm(k))}<span class="hint">${v[0]} von ${v[1]}</span></div><div class="bar"><i style="width:${Math.round(v[0]/v[1]*100)}%"></i></div></div>`).join('')}</div>`+
-    (bad.length?`<div class="sec"><b>Noch einmal ansehen (${bad.length})</b>${bad.map(x=>`<div class="fc" style="min-height:0;padding:12px"><div>${x.q.q}</div><div style="margin-top:6px">✓ <b>${esc(x.q.correct)}</b></div><div class="hint">${x.picked<0?'Nicht beantwortet':'Deine Antwort: '+esc(x.opts[x.picked])}</div>${x.picked<0?'':whyNot(x.q,x.opts[x.picked],x.id)}<div>${N[x.id]?link(x.id,'<hb-z n="buch"></hb-z> '+nm(x.id)):''}</div></div>`).join('')}<div class="row"><button data-pg="tl"><hb-z n="stern-voll"></hb-z> Auf meine Studienliste</button></div></div>`:'')+
+    (bad.length?`<div class="sec"><b>Noch einmal ansehen (${bad.length})</b>${bad.map(x=>`<div class="fc" style="min-height:0;padding:12px"><div>${x.q.q}</div><div style="margin-top:6px">✓ <b>${esc(x.q.correct)}</b></div><div class="hint">${x.picked<0?'Nicht beantwortet':'Deine Antwort: '+esc(x.opts[x.picked])}</div>${x.picked<0?'':whyNot(x.q,x.opts[x.picked],x.id)}<div>${N[x.id]?link(x.id,nm(x.id),'buch'):''}</div></div>`).join('')}<div class="row"><button data-pg="tl"><hb-z n="stern-voll"></hb-z> Auf meine Studienliste</button></div></div>`:'')+
     `<div class="row"><button class="p" data-pg="start-test" data-n="${T.n}">Neuer Test</button><button data-pg="menu">Zurück</button></div>`;
 }
 /* the start page of Learn; a test that is running is not dropped without asking */
@@ -5247,7 +5247,7 @@ function hearDraw(){
   const b=$('#hear');if(!b||!he)return;
   const n=N[he.ids[he.i]],fin=he.i>=he.ids.length,nf=hp.dir==='nf',show=he.open||!he.on;
   b.innerHTML=!he.ids.length?'<p class="hint">In diesem Umfang gibt es keine Strukturen mit Beschreibung.</p>':fin?`<div class="fc"><h2>Alle ${he.ids.length} gehört ✓</h2><div class="rt"><button class="p" data-hear="again"><hb-z n="start"></hb-z> Von vorn</button></div></div>`:
-    `<div class="lp"><i style="width:${Math.round(he.i/he.ids.length*100)}%"></i></div><p class="hint" style="margin:0">${he.i+1} von ${he.ids.length}</p><div class="fc" style="min-height:190px">${nf||show?`<h2>${esc(n.name)}</h2>`:'<h2 class="hint">?</h2>'}${!nf||show?`<p>${esc(nf||show?n.function:maskPhrase(n))}</p>`:'<p class="hint">Was ist es? Überleg zuerst …</p>'}<div>${link(n.id,'<hb-z n="buch"></hb-z> Öffnen')}</div></div>`+
+    `<div class="lp"><i style="width:${Math.round(he.i/he.ids.length*100)}%"></i></div><p class="hint" style="margin:0">${he.i+1} von ${he.ids.length}</p><div class="fc" style="min-height:190px">${nf||show?`<h2>${esc(n.name)}</h2>`:'<h2 class="hint">?</h2>'}${!nf||show?`<p>${esc(nf||show?n.function:maskPhrase(n))}</p>`:'<p class="hint">Was ist es? Überleg zuerst …</p>'}<div>${link(n.id,'Öffnen','buch')}</div></div>`+
     `<div class="rt"><button data-hear="prev" aria-label="Zurück"${he.i?'':' disabled'}><hb-z n="vorher"></hb-z></button><button class="p" data-hear="play">${he.on?'<hb-z n="pause"></hb-z> Pause':'<hb-z n="start"></hb-z> Abspielen'}</button><button data-hear="next" aria-label="Weiter"><hb-z n="nachher"></hb-z></button></div><div class="row"><button data-hear="star">${studySet().has(n.id)?'<hb-z n="stern-voll"></hb-z> Auf der Studienliste':'<hb-z n="stern"></hb-z> Auf die Studienliste'}</button></div>`;
 }
 function showHear(){
