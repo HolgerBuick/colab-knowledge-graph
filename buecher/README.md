@@ -1,6 +1,6 @@
 # Das gemeinsame Regal: Regeln für alle Bücher
 
-Hier liegen alle Lernbücher, ihre Verknüpfungen, Bilder, Töne und Beispiele. **Das Regal gehört keiner App.** Apps lesen daraus, wie Leser in einer Bücherei: heute die Lern-App (lernen und nachschlagen, vorerst in einer App), ChronoGlobe, der Fernseher und der Baukasten. Es liegt nur deshalb neben der Lern-App, weil beide im selben Projekt gespeichert sind.
+Hier liegen alle Lernbücher, ihre Verknüpfungen, Bilder, Töne, Bewegungen und Beispiele. **Das Regal gehört keiner App.** Apps lesen daraus, wie Leser in einer Bücherei: heute die Lern-App (lernen und nachschlagen, vorerst in einer App), ChronoGlobe, der Fernseher und der Baukasten. Es liegt nur deshalb neben der Lern-App, weil beide im selben Projekt gespeichert sind.
 
 **Grundsatz (Holger, 28.12.2026):** Es werden viele Bücher und viele Apps. Darum gilt für jedes Buch dasselbe, keines bekommt eine Sonderbehandlung. „Buch“ heißt hier, was früher auch Datensatz oder Bibliothek genannt wurde.
 
@@ -50,6 +50,7 @@ Er verbindet Apps, nicht Wissen. Er merkt sich nur, welche Kennungen zusammengeh
 | `beispiele/<sammlung>/` | Beispiele über mehrere Bücher |
 | `faecher.json` | die Fächer: Zeichen, Name, freiwillig eigene Wörter und ein Knopf in eine andere App |
 | `sounds/` | Aufnahmen; Herkunft und Lizenz in `sources.txt` (Pflicht) |
+| `moves/` | Bewegungen als kurze Filme ohne Ton (WebM); in `moves.txt` Name, Merkmale, „kommt vor bei“ und wie sie entstanden sind. `stand.json` schreibt HumanMed beim Drehen, `index.json` ist erzeugt |
 | `etym_de.py`, `de_words.txt` | übersetzen die Herkunftsangaben; neue Wörter in `de_words.txt` |
 | `index.json`, `*.json`, `de/`, `zugaben/` | **erzeugt**, nie von Hand ändern; das lesen die Apps |
 
@@ -66,6 +67,7 @@ Eine Angabe je Zeile, Teile mit `|` getrennt, `#` am Anfang = Bemerkung. Pflicht
 - **`synonyms.txt`:** `id | Name; Name` (englische Zweitnamen, für Suche und getippte Antworten).
 - **`zeit_ort.txt`:** `id | Jahr | Breite Länge | Ort (en) | Ort (de) | kat=…; q=…; wiki_en=…; wiki_de=…; radio=…`. Vor Christus negativ, `-` = keine Angabe. Bei gleichem Jahr zählt die Reihenfolge der Zeilen. `kat` ist die Farbgruppe auf dem Globus; steht sie beim Thema, gilt sie für alles darunter. Was Jahr und Ort hat, erscheint nach dem nächsten Bau von ChronoGlobe dort von selbst.
 - **`sounds.txt`:** `id | Datei in sounds/ | Beschriftung en | de`. Der erste Ton eines Eintrags ist der typische. „For comparison:“ = nie eine Antwort. Geänderte Aufnahme = neuer Dateiname, weil Geräte die alte behalten.
+- **`moves.txt`:** `id | Bewegung; Bewegung` (Kennungen aus `moves/moves.txt`). Die erste ist die typische, weitere stehen zum Vergleich daneben und sind nie eine Antwort. Eine Bewegung darf zu mehreren Einträgen gehören. Ähnliche tragen in `moves/moves.txt` dieselbe Gruppe und stehen in Fragen nie gegeneinander.
 - **`bilder.txt`:** `id | Datei auf Wikimedia Commons | Beschriftung en | de | Urheber | Lizenz | Angaben`. Regeln: nur freie Lizenzen; **jedes Bild vorher ansehen**, keine erkennbaren Patienten; die Reihenfolge zählt, das beste zuerst. Angaben (freiwillig): `many` = beschriftet oder mehrere Dinge, wird nicht abgefragt; `orig` = Original ist höchstens 500 Punkte breit; `w500` = Original ist 501 bis 960 Punkte breit (nicht bei SVG). Wikimedia drosselt stark: wenige Abrufe, `Retry-After` einhalten.
 
 ## Verknüpfungen

@@ -221,7 +221,7 @@ def namen_pruefen(B, N):
     nm = lambda k: ' / '.join((B[k.split('/')[0]].ids if l == 'en' else B[k.split('/')[0]].ids_de)[k.split('/')[1]]['name'] for l in SPRACHE)
     for (a, b), wie in sorted(paare.items()): offen.append(f'{wie}: {a} ≠ {b} | „{nm(a)}“ – „{nm(b)}“')
 
-# ---------- Zugaben: Töne, Bilder, Beispiele ----------
+# ---------- Zugaben: Töne, Bewegungen, Bilder, Beispiele ----------
 def toene(B):
     q = {t[0]: t for t in (teile(z) for _, z in zeilen(HIER / 'sounds/sources.txt')) if len(t) in (6, 7)}
     puppe = {'en': 'Recorded on a training manikin (edited)', 'de': 'An einer Übungspuppe aufgenommen (bearbeitet)'}; sonst = {'en': 'Recording (edited)', 'de': 'Aufnahme (bearbeitet)'}
@@ -232,6 +232,26 @@ def toene(B):
             s = q[t[1]]
             for l, i, m in (('en', 2, b.ids), ('de', 3, b.ids_de)):
                 m[t[0]].setdefault('sounds', []).append({**({'grp': s[6]} if len(s) > 6 else {}), **({'cmp': 1} if t[2].startswith('For comparison:') else {}), 'url': 'sounds/' + t[1], 'caption': t[i], 'credit': f'{(puppe if s[4].startswith("doi.org") else sonst)[l]}: {s[2]}, {s[3]}, {s[4]}'})
+def bewegungen(B):
+    """moves/moves.txt: die Filme und was sie zeigen; quellen/<buch>/moves.txt: id | Bewegung[; zum Vergleich …]   (Bedeutung: README.md)"""
+    M, art, ort = {}, {}, HIER / 'moves'; bei = {'en': 'Seen in: ', 'de': 'Kommt vor bei: '}; vgl = {'en': 'For comparison: ', 'de': 'Zum Vergleich: '}
+    for nr, z in zeilen(ort / 'moves.txt'):
+        t = teile(z.lstrip('= ')); f = lambda x: fehler.append(f'moves/moves.txt:{nr} {x}')
+        if z[0] == '=': art[t[0]] = dict(zip(SPRACHE, t[1:])) if len(t) == 3 else f('falsche Zeile'); continue
+        if len(t) not in (8, 9) or t[0] in M or t[7] not in art: f('falsche Zeile, Kennung doppelt oder Art unbekannt'); continue
+        if not (ort / f'{t[0]}.webm').is_file(): f(f'Film fehlt: {t[0]}.webm (in humanmed: node build/filme.mjs {t[0]})'); continue
+        M[t[0]] = {'v': hashlib.sha1((ort / f'{t[0]}.webm').read_bytes()).hexdigest()[:8], 'eintraege': [], **({'grp': t[8]} if len(t) > 8 else {}), **{l: {k: t[i + j] for k, i in (('name', 1), ('zeichen', 3), ('bei', 5)) if t[i + j] != '-'} | {'herkunft': art[t[7]][l]} for j, l in enumerate(SPRACHE)}}
+    for b in B.values():
+        for nr, z in zeilen(b.q / 'moves.txt'):
+            t = teile(z); l_ = [x.strip() for x in t[1].split(';')] if len(t) == 2 else []
+            if not l_ or t[0] not in b.ids or any(x not in M for x in l_): b.f('moves.txt', nr, 'falsche Zeile, unbekannter Eintrag oder unbekannte Bewegung'); continue
+            M[l_[0]]['eintraege'].append(f'{b.id}/{t[0]}')
+            for l, m in (('en', b.ids), ('de', b.ids_de)):
+                m[t[0]]['moves'] = [{'url': f"moves/{x}.webm?v={M[x]['v']}", 'caption': vgl[l] + M[x][l]['name'] if i else M[x][l]['name'], **({'cmp': 1} if i else {'text': ' '.join(filter(None, [M[x][l].get('zeichen'), M[x][l].get('bei') and bei[l] + M[x][l]['bei'] + '.']))}),
+                                     **({'grp': M[x]['grp']} if 'grp' in M[x] else {}), 'credit': M[x][l]['herkunft'] + ' ' + art['*'][l]} for i, x in enumerate(l_)]
+    for p in ort.glob('*.webm'):
+        if p.stem not in M: hinweise.append(f'Film ohne Zeile in moves.txt: {p.name}')
+    if M: schreibe(ort / 'index.json', M)
 def bilder(B):
     """bilder.txt: id | Datei auf Wikimedia Commons | caption | Beschriftung | Urheber | Lizenz [| many orig w500]   (Bedeutung: README.md)"""
     out = {l: {} for l in SPRACHE}
@@ -356,7 +376,7 @@ def main():
     for b in B.values():
         if b.schild.get('fach') not in F: fehler.append(f'{b.id}: unbekanntes Fach')
     c = Counter(b.titel for b in B.values()); fehler.extend(f'Titel doppelt: {t}' for t, k in c.items() if k > 1); abbruch()
-    N = Netz(B); toene(B); abbruch(); pics = bilder(B); samml = [x for x in (beispiele(p, B, N) for p in sorted((HIER / 'beispiele').iterdir()) if (p / 'sammlung.json').exists()) if x]; abbruch()
+    N = Netz(B); toene(B); bewegungen(B); abbruch(); pics = bilder(B); samml = [x for x in (beispiele(p, B, N) for p in sorted((HIER / 'beispiele').iterdir()) if (p / 'sammlung.json').exists()) if x]; abbruch()
     namen_pruefen(B, N)
     reihe = sorted(B.values(), key=lambda b: (list(F).index(b.schild['fach']), b.schild.get('platz', 999), b.id)); index = []
     for b in reihe:
