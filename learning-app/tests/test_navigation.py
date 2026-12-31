@@ -38,7 +38,7 @@ with sync_playwright() as pw:
     pg.select_option('#sb_ds',first); pg.wait_for_timeout(300)
     check('switching dataset keeps the practice page',pg.evaluate("curTitle")==first and pg.locator('[data-pg=start-match]').count()==1)
     # same bar on the other pages
-    for fn,name in [("showLearn()",'Learn'),("showCards()",'Flashcards'),("showQuiz()",'Quiz')]:
+    for fn,name in [("showLearn()",'Learn'),("showCards()",'Flash cards'),("showQuiz()",'Quiz')]:
         pg.evaluate(fn); pg.wait_for_timeout(200)
         check(name+' has the dataset and structure chooser',pg.locator('#sb_ds').count()==1 and pg.locator('#sb_t').count()==1)
     pg.evaluate("showLearn()"); pg.click('#sb_t'); pg.fill('#sb_t','part 2'); pg.click('#sb_l [data-sbpick=n2]')

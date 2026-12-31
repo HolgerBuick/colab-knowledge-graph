@@ -77,7 +77,7 @@ with sync_playwright() as pw:
     # ---- only one half of the app: the library, or the learning
     c5=b.new_context(viewport={'width':390,'height':700},locale='de-DE'); pg=c5.new_page(); pg.on('pageerror',lambda e:je.append(str(e))); pg.goto(URL+'host'); vis=lambda q:f.evaluate("q=>!!$(q)?.checkVisibility()",q)
     pg.evaluate("put('?part=read#id=skeletal-system/femur')"); f=frame(); ev=f.evaluate
-    check('library: the entry, nothing that asks',ev("[selId,curView.k,$('.hb-name').textContent]")==['femur','n','Bibliothek'] and not any(map(vis,('.tabs','[data-act=learn-here]','[data-act=study-toggle]','#qbox'))))
+    check('library: the entry, nothing that asks',ev("[selId,curView.k,$('.hb-name').textContent]")==['femur','n','Library'] and not any(map(vis,('.tabs','[data-act=learn-here]','[data-act=study-toggle]','#qbox'))))
     if len(sys.argv)>2: pg.screenshot(path=sys.argv[2])
     f.click('#crumbs .root'); check('library: one step up is the outline',ev("curView.k")=='o' and vis('#tree') and not vis('#bSel'))
     f.click('.hb-mehr'); check('library: More has a way back, no bar',vis('#more') and vis('#moreUp') and not vis('.tabs')); f.click('#moreUp .lk'); check('library: and it leads back to where one was',ev("curView.k")=='o' and not vis('#more') and vis('#tree'))
@@ -85,7 +85,7 @@ with sync_playwright() as pw:
     check('library: no questions on a page',not vis('#ncases')); ev("showRoots()"); check('library: word roots are for reading',not vis('[data-pg0]') and not vis('.rknown') and 'Nachschlagen' in f.inner_text('#crumbs')); ev("browse()")
     ev("showToday()"); check('library: no Today page',ev("curView.k")=='o')
     pg.evaluate("put('?part=learn#id=skeletal-system/femur')"); f=frame(); ev=f.evaluate
-    check('learn: what there is to learn about the entry',ev("[selId,curView.k,cardScopeNow(),$('.hb-name').textContent]")==['femur','g','branch','Lernen'] and 'Oberschenkelknochen' in f.inner_text('#about') and vis('.tabs [data-tab=t]') and not vis('.tabs [data-tab=o]'),f.inner_text('#about'))
+    check('learn: what there is to learn about the entry',ev("[selId,curView.k,cardScopeNow(),$('.hb-name').textContent]")==['femur','g','branch','Flashcards'] and 'Oberschenkelknochen' in f.inner_text('#about') and vis('.tabs [data-tab=t]') and not vis('.tabs [data-tab=o]'),f.inner_text('#about'))
     if len(sys.argv)>3: pg.screenshot(path=sys.argv[3])
     ev("location.replace('#id=skeletal-system/humerus')"); f.wait_for_function("selId==='humerus'"); check('learn: follows at once',ev("curView.k")=='g' and not vis('#warn') and ids()==[])
     asks=lambda:pg.evaluate("got.filter(m=>m.method==='voraus').map(m=>m.params.id||'')")
@@ -97,7 +97,7 @@ with sync_playwright() as pw:
     ev("location.replace('#id=skeletal-system/humerus')"); f.wait_for_function("!$('#warn').hidden"); check('learn: a round is not torn away',ev("curView.k")=='l'); f.click('#warnGo'); check('learn: one tap leads on',ev("[selId,curView.k]")==['humerus','g'])
     ev("setTimeout(()=>setLang('en'))&&0"); pg.wait_for_function("frames[0].location.pathname.endsWith('index.html')&&frames[0].document.documentElement?.dataset.ready"); f=next(f for f in pg.frames if f.parent_frame); check('a change of language keeps the half',f.evaluate("part")=='learn')
     c7=b.new_context(viewport={'width':390,'height':700},locale='de-DE'); pg=c7.new_page(); pg.on('pageerror',lambda e:je.append(str(e))); pg.goto(URL+'host')
-    pg.evaluate("put('?part=read')"); f=frame(); check('first time, library: its name, and which books',f.inner_text('#title')=='Bibliothek' and 'Welche Bücher' in f.inner_text('#tree'),f.inner_text('#tree')[:80])
+    pg.evaluate("put('?part=read')"); f=frame(); check('first time, library: its name, and which books',f.inner_text('#title')=='Library' and 'Welche Bücher' in f.inner_text('#tree'),f.inner_text('#tree')[:80])
     # ---- both halves side by side
     pg.evaluate("()=>{put('?part=read');window.lib2=document.querySelector('iframe');document.body.insertAdjacentHTML('beforeend','<iframe id=\"zwei\" style=\"width:100%;height:400px\" src=\"de.html?part=learn\"></iframe>')}")
     pg.wait_for_function("got.filter(m=>m.method==='bereit').length===2"); a,z=[next(f for f in pg.frames if 'part='+k in f.url) for k in ('read','learn')]

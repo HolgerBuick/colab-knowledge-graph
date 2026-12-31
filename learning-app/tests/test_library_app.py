@@ -23,9 +23,9 @@ with sync_playwright() as pw:
     ctx=b.new_context(viewport={'width':390,'height':800},locale='de-DE'); pg=ctx.new_page(); pg.on('pageerror',lambda e:je.append(str(e))); ev=pg.evaluate
     pg.goto(URL+'bibliothek/de.html#id=skeletal-system/femur'); pg.wait_for_selector('html[data-ready]',timeout=30000)
     check('opens the structure, alone',ev("[selId,part,hosted]")==['femur','read',False],ev("[selId,part,hosted]"))
-    check('its own name',ev("[document.title,$('.hb-name').textContent]")==['Bibliothek','Bibliothek'],ev("[document.title,$('.hb-name').textContent]"))
+    check('its own name',ev("[document.title,$('.hb-name').textContent]")==['Library','Library'],ev("[document.title,$('.hb-name').textContent]"))
     m=ev("fetch(document.querySelector('link[rel=manifest]').href).then(r=>r.json())")
-    check('its own manifest, outside the study app',m['name']=='Bibliothek' and ev("new URL('./',location.href).pathname")=='/bibliothek/',m['name'])
+    check('its own manifest, outside the study app',m['name']=='Library' and ev("new URL('./',location.href).pathname")=='/bibliothek/',m['name'])
     check('icons are there',all(ev("u=>fetch(u).then(r=>r.ok)",i['src']) for i in m['icons']))
     check('nothing that asks',ev("!$('.tabs').checkVisibility()&&!$('[data-act=study-toggle]')?.checkVisibility()&&!$('#bStar').checkVisibility()"))
     check('the lego button leads to the library of Konsole',ev("$('#bkKnopf').click(),$('#bkKnopf').href").endswith('?apps=bibliothek#skeletal-system/femur'))

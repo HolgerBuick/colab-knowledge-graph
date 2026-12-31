@@ -29,28 +29,28 @@
 })();
 </script>
 <script>window.hbZurueckSelbst=true;/* Zurück am Anfang macht die Lern-App selbst */</script>
-<script>// Das Gemeinsame im Menü ⋯ und in der Leiste oben jeder App (baukasten VERTRAG.md, „Gemeinsame Bedienung“). Liegt nur in der Konsole, die Apps laden sie von /baukasten/.
-// Die Leiste: links der Name (Klasse hb-name), rechts Konsolen-Knopf (bk-knopf) und ⋯ (hb-mehr), Knöpfe mit Klasse hb-rund.
+<script>// Das Gemeinsame im Menü ⋯ und in der Leiste oben jeder App (baukasten VERTRAG.md, „Gemeinsame Bedienung“). Liegt nur in der Console, die Apps laden sie von /baukasten/.
+// Die Leiste: links der Name (Klasse hb-name), rechts Consolen-Knopf (bk-knopf) und ⋯ (hb-mehr), Knöpfe mit Klasse hb-rund.
 // Maße und Schrift stehen hier; wo die Leiste liegt und welche Farben sie hat, sagt die App: oben 8px (plus Rand des Geräts), seitlich 10px, Abstand 8px.
 // Werkzeugleisten tragen die Klasse hb-werk (siehe WERKSTIL).
 // Eigene Knöpfe einer App im Menü ⋯ bekommen die Klasse hb-k, dann sehen sie aus wie die gemeinsamen.
 // <hb-menue name="…"> zeigt immer in derselben Reihenfolge: Als App installieren · Als Datei herunterladen · App teilen ·
 // Auf allen Geräten (wenn die App stand.js lädt) · Hell oder dunkel · Impressum. Was nur eine App hat, steht daneben, nicht hier drin.
-// Der erste Platz bleibt nie leer: installieren, in der Konsole „Allein öffnen und installieren“, danach „Ist als App installiert“.
+// Der erste Platz bleibt nie leer: installieren, in der Console „Allein öffnen und installieren“, danach „Ist als App installiert“.
 // Merkmale: name, adresse (zum Teilen), datei und datei-zusatz (Download), recht (eigene Impressum-Seite).
 // Fenster: Am Handy kommt jedes von unten (jeder modale <dialog>, sonst Klasse hb-blatt), zu geht es mit ✕ oben rechts (hb-zu)
 // oder durch Antippen daneben. Kopfzeile mit Titel: <div class="hb-kopf"><b class="hb-titel">…</b><button class="hb-zu">✕</button></div>
 // Aufklapp-Listen (<select>) sehen in jeder App gleich aus und kommen am Handy von unten.
 // Zurück-Taste: 1. schließt das zuletzt Geöffnete (Fenster wie oben; alles andere mit data-hb-zurueck="Wähler des Knopfs, der es schließt"),
 // 2. geht durch die Ansichten rückwärts (history.pushState, das macht die App selbst), 3. verlässt die installierte App erst beim zweiten Mal.
-// Suche: <hb-suche platz="Struktur suchen"> links vom Konsolen-Knopf ist in jeder App dieselbe Lupe mit demselben Fenster: Sie fragt window.hbSuche und zeigt die Funde.
+// Suche: <hb-suche platz="Struktur suchen"> links vom Consolen-Knopf ist in jeder App dieselbe Lupe mit demselben Fenster: Sie fragt window.hbSuche und zeigt die Funde.
 // Mit dem Merkmal `breit` steht neben der Lupe, was man suchen kann. window.hbSuche.mehr = text => Element hängt unten etwas an (z. B. „im Internet suchen“).
-// In der Konsole gibt es nur ein Suchfeld, das oben. Das der App (hb-suche als Element oder Klasse) ist dort weg. Damit nichts verloren geht, fragt die Konsole sie mit:
+// In der Console gibt es nur ein Suchfeld, das oben. Das der App (hb-suche als Element oder Klasse) ist dort weg. Damit nichts verloren geht, fragt die Console sie mit:
 // window.hbSuche = text => [{ name, text, id, tu, guete, auch }] (auch als Promise), das Beste zuerst. `id` wie bei `gewaehlt`, `tu` öffnet den Fund und meldet ihn
 // wie nach dem Antippen. `guete` (0 = genau so heißt es, je höher, desto schlechter) rechnet hbGuete aus, `auch` ist der andere Name, unter dem es gefunden wurde.
-// Kommt noch mehr, weil gerade geladen wird, trägt die Liste `laedt = true`: Die Konsole zeigt sie schon und fragt gleich noch einmal.
+// Kommt noch mehr, weil gerade geladen wird, trägt die Liste `laedt = true`: Die Console zeigt sie schon und fragt gleich noch einmal.
 // `aehnlich` an der Liste sagt: Genau das gibt es nicht, aber Ähnliches.
-// window.hbSuche.alles = true sagt: Hier ist alles dabei, was die App zeigen kann, allein findet sie dasselbe. Fehlt es, hilft die Konsole mit den Büchern aus.
+// window.hbSuche.alles = true sagt: Hier ist alles dabei, was die App zeigen kann, allein findet sie dasselbe. Fehlt es, hilft die Console mit den Büchern aus.
 // hbRegister(dinge, namen) sucht in einer Liste nach diesen Regeln, dann braucht hbSuche nur noch die Funde zu beschriften.
 // Eine App, die das Dritte selbst macht, setzt vorher window.hbZurueckSelbst = true.
 // Eine App, die beim Teilen oder Installieren mehr kann, fängt 'hb-teilen' oder 'hb-installieren' mit preventDefault() ab.
@@ -292,7 +292,7 @@ ${WAHL} option{min-height:48px;font-size:16px}}}`;
       return aus.sort((a, b) => a.guete - b.guete || a.lang - b.lang || a.i - b.i).slice(0, anzahl);
     };
   };
-  // Die Konsole sucht hier mit. Nur Seiten derselben Adresse dürfen fragen: Die Funde können Eigenes enthalten.
+  // Die Console sucht hier mit. Nur Seiten derselben Adresse dürfen fragen: Die Funde können Eigenes enthalten.
   const funde = new Map(); let fund = 0;
   if (drin) addEventListener('message', async e => {
     const { jsonrpc, id, method, params } = e.data ?? {}; if (jsonrpc !== '2.0' || e.source !== window.parent || e.origin !== location.origin) return;
@@ -304,7 +304,7 @@ ${WAHL} option{min-height:48px;font-size:16px}}}`;
     window.parent.postMessage({ jsonrpc: '2.0', id, result: { treffer, laedt: !!l.laedt, alles: !!window.hbSuche?.alles } }, e.origin);
   });
   const alle = new Set(), neu = () => alle.forEach(m => m.male());
-  // Die Lupe allein: dasselbe hbSuche, das auch die Konsole fragt, also dieselben Funde
+  // Die Lupe allein: dasselbe hbSuche, das auch die Console fragt, also dieselben Funde
   const SUCHE = { de: { suchen: 'Suchen', zu: 'Schließen', nichts: 'Nichts gefunden.', aehnlich: 'Nichts gefunden. Ähnlich:', laedt: 'Suche …', auch: 'auch' }, en: { suchen: 'Search', zu: 'Close', nichts: 'Nothing found.', aehnlich: 'Nothing found. Similar:', laedt: 'Searching …', auch: 'also' } };
   const LUPE = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>';
   const SUCHSTIL = `hb-suche{display:block;flex:none;pointer-events:auto}hb-suche[breit]{flex:0 1 420px;min-width:44px;margin-left:auto}
@@ -375,7 +375,7 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
         const a = angebot; angebot = null; await a.prompt();
         if ((await a.userChoice).outcome === 'accepted') { fertig = true; neu(); }
       });
-      // Nie einfach weg, sonst sucht man den Knopf: In der Konsole führt er zur App allein, ist sie installiert, steht das da.
+      // Nie einfach weg, sonst sucht man den Knopf: In der Console führt er zur App allein, ist sie installiert, steht das da.
       const adresse = () => this.getAttribute('adresse') || location.origin + location.pathname.replace(/index\.html$/, '');
       const platz = location.protocol === 'file:' ? null
         : drin ? neues('a', { className: 'hb-k hb-inst', href: adresse(), target: '_blank', rel: 'noopener' }, w.allein)
@@ -393,7 +393,7 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
         } catch (f) { if (f.name !== 'AbortError') melde.textContent = url; }
       });
       teilen.hidden = drin;
-      // In jeder App derselbe Weg zum Abgleich (stand.js). In der Konsole steht er einmal, in dessen Menü.
+      // In jeder App derselbe Weg zum Abgleich (stand.js). In der Console steht er einmal, in dessen Menü.
       const geraete = window.hbStand && !drin && location.protocol !== 'file:' && knopf('hb-geraete', w.alle, () => { this.closest('dialog')?.close(); window.hbStand.oeffne(); });
       const ton = neues('div', { className: 'hb-ton' }); ton.setAttribute('role', 'group'); ton.setAttribute('aria-label', w.ton);
       for (const t of ['dunkel', 'hell', 'auto']) { const k = knopf('', w[t]); k.dataset.aussehen = t; ton.append(k); }
@@ -407,7 +407,7 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Knowledge &amp; Study App</title>
+<title>Flashcards</title>
 <script>/* the language chosen last */try{var l=localStorage.getItem('wg_lang'),h=document.documentElement.lang;if(l&&l!==h&&/^(de|en)$/.test(l)&&/^http/.test(location.protocol))location.replace((l==='de'?'de.html':'index.html')+location.search+location.hash);else if(!l&&h==='de')localStorage.setItem('wg_lang','de')}catch(e){}</script>
 <script id="stand" data-app="lernapp">
 // Speichern und Abgleichen für alle Apps (VERTRAG.md, „Speichern und Abgleichen“). Liegt nur hier, die Apps laden sie von /baukasten/:
@@ -437,7 +437,7 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
     chemie: { mit:{ 'chemie:netz':{ liste:'id' } }, geraet:['chemie:art', 'chemie:buchstaben', 'chemie:zuletzt'] },
     globus: { mit:{}, geraet:['sprache', 'name'] },
     sternwarte: { mit:{}, geraet:[] },
-    // Die Lern-App speichert in IndexedDB, darum mischt sie ihren Stand selbst (hbStand.quelle). Code, Server, Verschlüsselung,
+    // Die Flashcards speichert in IndexedDB, darum mischt sie ihren Stand selbst (hbStand.quelle). Code, Server, Verschlüsselung,
     // Live und Fenster sind dieselben. `eigen`: Name ihrer Datei beim Server, `auch`: was sie dort sonst noch ablegt
     lernapp: { mit:{}, geraet:['wg_*'], eigen:'lernapp', auch:['lernapp-share:'] },
   };
@@ -612,7 +612,7 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
       if (anders && sieh(name).neu) bald(name);
     }
   }
-  // Live: Die sichtbare App wartet beim Server, bis ein anderes Gerät etwas speichert. Was alle teilen, holt in der Konsole nur das äußere Fenster.
+  // Live: Die sichtbare App wartet beim Server, bis ein anderes Gerät etwas speichert. Was alle teilen, holt in der Console nur das äußere Fenster.
   const warte = ms => new Promise(ja => setTimeout(ja, ms)), wartet = new Set();
   const sichtbar = () => document.visibilityState === 'visible';
   const live = () => window.HB_LIVE !== false;   // Prüfungen stellen ihn ab und gleichen von Hand ab
@@ -997,9 +997,9 @@ button:not(:disabled):active{transform:scale(.98)}button:disabled{cursor:default
 <body>
 <div id="app">
 <header class="top">
-  <b class="hb-name">Study app</b>
+  <b class="hb-name">Flashcards</b>
   <hb-suche breit platz="Search everything…"></hb-suche>
-  <a class="bk-knopf" id="bkKnopf" target="_blank" rel="noopener" aria-label="Open in Konsole" title="Open in Konsole" href="https://holgerbuick.github.io/baukasten/?apps=lernen"><svg viewBox="0 0 512 512" aria-hidden="true" style="width:28px;height:28px;flex:none;stroke:none"><rect width="512" height="512" rx="112" fill="#1f5fbf"/><rect x="80" y="100" width="164" height="224" rx="30" fill="#fff"/><rect x="268" y="100" width="164" height="224" rx="30" fill="#ffc93c"/><rect x="80" y="356" width="236" height="60" rx="30" fill="#fff"/><circle cx="390" cy="386" r="42" fill="#c8302b"/></svg></a>
+  <a class="bk-knopf" id="bkKnopf" target="_blank" rel="noopener" aria-label="Open in Console" title="Open in Console" href="https://holgerbuick.github.io/baukasten/?apps=lernen"><svg viewBox="0 0 500 500" aria-hidden="true" style="width:28px;height:28px;flex:none;stroke:none;fill:none"><rect width="500" height="500" rx="112" fill="#223249"/><g fill="#6f88a8"><rect x="80" y="108" width="92" height="150" rx="18"/><rect x="204" y="108" width="92" height="150" rx="18"/><rect x="328" y="108" width="92" height="150" rx="18"/></g><path d="M126 262V330Q126 376 172 376H328Q374 376 374 330V262M250 262V376M160 184H216M284 184H340" fill="none" style="stroke:#45dcf5;stroke-width:22;stroke-linecap:round"/><circle cx="250" cy="376" r="40" fill="#45dcf5"/><circle cx="250" cy="376" r="15" fill="#0c3a55"/></svg></a>
   <button type="button" class="hb-rund hb-mehr" data-tab="m" aria-label="More" title="More">⋯</button>
 </header>
 <div id="warn" role="alert" hidden><span id="warnTx"></span><button id="warnGo" class="p" hidden></button><button id="warnX" aria-label="Dismiss">✕</button></div>
@@ -1030,7 +1030,7 @@ button:not(:disabled):active{transform:scale(.98)}button:disabled{cursor:default
 <button data-m="lang"><i aria-hidden="true"><hb-z n="welt"></hb-z></i><span><b lang="de">App auf Deutsch</b><small id="mLangNote">Progress and notes stay</small></span></button>
 <button data-m="fz"><i aria-hidden="true"><hb-z n="schrift"></hb-z></i><span><b id="mFz">Text size: Normal</b><small>Tap to change</small></span></button>
 <button data-m="upd"><i aria-hidden="true"><hb-z n="erneuern"></hb-z></i><span><b>Check for updates</b><small>App and datasets</small></span></button>
-</div><hb-menue name="Study app"></hb-menue></div>
+</div><hb-menue name="Flashcards"></hb-menue></div>
 <details class="dsec"><summary>Images and storage</summary><div class="ways two">
 <button data-m="img"><i aria-hidden="true"><hb-z n="bild"></hb-z></i><span><b id="mImg">Offline images</b><small>Save all pictures for use without internet</small></span></button>
 <button data-m="imgst"><i aria-hidden="true"><hb-z n="ordner"></hb-z></i><span><b>Storage &amp; SD card</b><small>Where pictures are kept</small></span></button>
@@ -1207,7 +1207,7 @@ if(hosted)document.documentElement.classList.add('hosted');
 /* …/bibliothek/ is the library installed as an app of its own (build_library.py): read only, also alone */
 const library=!!window.hbBibliothek;
 const part=hosted?(/^(?:read|learn)$/.exec(new URLSearchParams(location.search).get('part')||'')||[''])[0]:library?'read':'';
-if(part){document.documentElement.classList.add('part-'+part);document.querySelector('.hb-name').textContent=part==='read'?'Library':'Learn'}
+if(part){document.documentElement.classList.add('part-'+part);document.querySelector('.hb-name').textContent=part==='read'?'Library':'Flashcards'}
 /* "install on its own" and "share" of the library lead to its own address */
 if(part==='read'){const m=$('hb-menue');m.setAttribute('name','Library');if(!library)m.setAttribute('adresse',new URL('../bibliothek/'+(LANG==='de'?'de.html':''),location.href).href);m.male?.()}
 if(part==='read'){$('#mSave').textContent='Back up';$('#mSave').nextElementSibling.textContent='Notes and own topics';$('#mLangNote').textContent='Notes stay';$('#mExpert').textContent='You do not need this to read.'}
@@ -2601,7 +2601,7 @@ function cardBack(c){
 function showCards(){
   selE=null;ed=null;
   upLearn();
-  $('#detail').innerHTML='<h2>Flashcards</h2>'+scopeBarHtml()+'<div id="fbox"></div>';
+  $('#detail').innerHTML='<h2>Flash cards</h2>'+scopeBarHtml()+'<div id="fbox"></div>';
   startCards();goTab('l');$('#pDetail').scrollTop=0;
   pushView({k:'f'});
 }
@@ -2685,7 +2685,7 @@ function showProgress(){
   const hard=all.map(c=>({c,n:normCard(pc[c.key])})).filter(x=>(x.n.lapses|0)>0&&(x.c.kind==='n'?N[x.c.id]:E[x.c.id])).sort((a,b)=>b.n.lapses-a.n.lapses).slice(0,10);
   upLearn();
   $('#detail').innerHTML=`<h2>Progress</h2><p class="hint">${esc(dsN(curTitle))}: ${all.length} flashcards, ${di.due} due today (${di.fresh} new, ${di.learning} learning, ${di.review} to review).</p>`+
-    `<div class="sec"><b>Flashcards</b>${cnt.map((n,i)=>`<div class="pb"><span>${lbl[i]}</span><i style="width:${Math.round(n/max*60)}%"></i><em>${n}</em></div>`).join('')}`+
+    `<div class="sec"><b>Flash cards</b>${cnt.map((n,i)=>`<div class="pb"><span>${lbl[i]}</span><i style="width:${Math.round(n/max*60)}%"></i><em>${n}</em></div>`).join('')}`+
     `<span class="hint">${lapses} lapse${lapses===1?'':'s'}</span>${cnt[0]&&newAmt()?`<br><span class="hint">At ${newAmt()} new cards a day you will have seen everything in ${daysFor(cnt[0])}${(k=>k?`, the essentials in ${daysFor(k)}`:'')(cardList('core').filter(c=>normCard(pc[c.key]).st==='new').length)}.</span>`:''}</div>`+
     topicProgress(all,pc)+
     (fc.some(n=>n)?`<div class="sec"><b>Coming up (next 7 days)</b>${fc.map((n,i)=>`<div class="pb"><span>${flab(i)}</span><i style="width:${Math.round(n/fmax*60)}%"></i><em>${n}</em></div>`).join('')}<span class="hint">Cards you have already started; new cards come on top, up to ${newAmt()} a day.</span></div>`:'')+
@@ -3432,7 +3432,7 @@ const appUrl=()=>webVersion()&&!/^(localhost|127\.|\[::1\])/.test(location.hostn
 const SHARE_TXT='A free study app for any subject: flashcards, quizzes and spaced repetition, works offline.';
 function openShareApp(){$('#saQr').innerHTML=qrSvg(appUrl(),'QR code with the link to the app');$('#saUrl').value=appUrl();$('#saShare').hidden=!navigator.share;dlg.share.showModal()}
 async function shareApp(){
-  try{await navigator.share({title:'Study app',text:SHARE_TXT,url:appUrl()})}
+  try{await navigator.share({title:'Flashcards',text:SHARE_TXT,url:appUrl()})}
   catch(e){if(!e||e.name!=='AbortError')toast('Sharing did not work here. Use “Copy link” instead.')}
 }
 async function shareBackup(){
@@ -4455,7 +4455,7 @@ function instSteps(){
   const ua=navigator.userAgent;
   if(/iPhone|iPad|iPod/.test(ua))return '<p><b>iPhone / iPad (Safari)</b></p><ol class="steps"><li>Tap the <b>Share</b> button (square with an arrow).</li><li>Choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Then open the app from your home screen.</li></ol><p class="hint">Use Safari; other browsers on iPhone may not offer this.</p>';
   if(/Android/.test(ua))return '<p><b>Android (Chrome)</b></p><ol class="steps"><li>Tap the <b>⋮ menu</b> at the top right of the browser.</li><li>Choose <b>Install app</b> (or <b>Add to Home screen</b>).</li><li>Confirm with <b>Install</b>. Then open the app from your home screen or app list.</li></ol><p class="hint">Other browsers (Firefox, Samsung Internet) have a similar entry in their menu.</p>';
-  return '<p><b>Computer (Chrome, Edge)</b></p><ol class="steps"><li>Click the <b>install icon</b> at the right end of the address bar, or open the <b>⋮ menu</b>.</li><li>Choose <b>Install Knowledge &amp; Study App</b>.</li></ol>';
+  return '<p><b>Computer (Chrome, Edge)</b></p><ol class="steps"><li>Click the <b>install icon</b> at the right end of the address bar, or open the <b>⋮ menu</b>.</li><li>Choose <b>Install Flashcards</b>.</li></ol>';
 }
 function showInstall(){
   $('#instSteps').innerHTML=instSteps();$('#instNow').hidden=!instEvt;dlg.inst.showModal();
@@ -4935,7 +4935,7 @@ function drawPractice(){
       on=ls&&ls.queue.length&&ls.done&&(canResumeMix()||canResume()),di=deckInfo(curTitle),group=(t,...w)=>`<div class="sec"><b>${t}</b><div class="ways two">${w.join('')}</div></div>`;
     h+=(P_.msg?`<p class="hint">${esc(P_.msg)}</p>`:'')+
       `<div class="row"><button class="p" data-pg="learn" style="flex:1;min-height:56px;font-weight:600"><hb-z n="lernen"></hb-z> ${on?'Go on with your round ('+ls.queue.length+' left)':'Start a study round'}</button></div><p class="hint">${di&&di.due?di.due+' cards are due today in this dataset.':'Cards and questions, chosen by your schedule.'}</p>`+
-      group('Cards and questions',way('data-m="cards"','<hb-z n="karten"></hb-z>','Flashcards','Think, turn over, rate yourself'),way('data-m="quiz"','<hb-z n="wuerfel"></hb-z>','Quiz','Endless questions with four answers'),...(!catItems.length||caseSrc.some(forMe)||allCases().length?[way('data-m="cases"',zi(aw.icon),esc(aw.title),esc(aw.lead))]:[]),way('data-m="hear"','<hb-z n="hoeren"></hb-z>','Listen','Hear it read aloud, hands free'))+
+      group('Cards and questions',way('data-m="cards"','<hb-z n="karten"></hb-z>','Flash cards','Think, turn over, rate yourself'),way('data-m="quiz"','<hb-z n="wuerfel"></hb-z>','Quiz','Endless questions with four answers'),...(!catItems.length||caseSrc.some(forMe)||allCases().length?[way('data-m="cases"',zi(aw.icon),esc(aw.title),esc(aw.lead))]:[]),way('data-m="hear"','<hb-z n="hoeren"></hb-z>','Listen','Hear it read aloud, hands free'))+
       '<div class="sec"><b>Test yourself</b><p class="hint" style="margin:0">Like an exam: all questions first, then the result with your weak topics.</p><div class="row r3">'+[10,20,40].map(n=>`<button data-pg="start-test" data-n="${n}">${n} questions</button>`).join('')+'</div>'+(ts.length?'<p class="hint">Your last results: '+ts.map(x=>Math.round(x.r/x.n*100)+'%').join(' · ')+'</p>':'')+'</div>'+
       group('Games and names',way('data-pg="start-match"','<hb-z n="link"></hb-z>','Match pairs','Name and description'),way('data-pg="start-path"','<hb-z n="kompass"></hb-z>','Order the path','In which order does the blood or the signal flow?'),way('data-pg="start-speed"','<hb-z n="stoppuhr"></hb-z>','Speed round','As many as you can in '+Math.round(SPEED_MS/1000)+' seconds'+(sp?' · your best: '+sp:'')),way('data-m="conf"','<hb-z n="mischen"></hb-z>','Mix-ups','What you have confused, side by side'),way('data-m="roots"','<hb-z n="museum"></hb-z>','Word roots','Understand Greek and Latin names'),...(earOk()?[way('data-pg0="ear"','<hb-z n="ohr"></hb-z>','By ear','Recognise heart, lungs and more by their sound')]:[]),...(movOk()?[way('data-pg0="mov"','<hb-z n="gehen"></hb-z>','By movement',medAll('mov').slice(0,2).map(x=>esc(x.s.caption)).join(', ')+' …')]:[]))+
       group('Plan and progress',way('data-m="prog"','<hb-z n="diagramm"></hb-z>','Progress','What you know, what is still weak'),way('data-m="study"','<hb-z n="stern-voll"></hb-z>','My study list','Learn only what you choose'),way('data-m="plan"','<hb-z n="kalender"></hb-z>','Learn up to a date','For an exam: how much per day'),way('data-m="srs"','<hb-z n="rad"></hb-z>','Study settings','New cards per day, daily goal'))+
@@ -5663,7 +5663,7 @@ document.addEventListener('close',e=>{
 /* ---------- Start ---------- */
 function showEmpty(){
   data={meta:{title:''},nodes:[],edges:[]};curTitle='';loadNotes=[];collapsed=new Set();ed=null;fh=null;setSv();
-  index();$('#title').textContent=part==='read'?'Library':part==='learn'?'Learn':'Study app';renderTree();clearDetail();if(webVersion()&&window.hbStand&&!hosted)cloudUp().then(ok=>{const e=$('#welCloud');if(e&&ok&&!cloud)e.hidden=false});
+  index();$('#title').textContent=part==='read'?'Library':'Flashcards';renderTree();clearDetail();if(webVersion()&&window.hbStand&&!hosted)cloudUp().then(ok=>{const e=$('#welCloud');if(e&&ok&&!cloud)e.hidden=false});
 }
 (async()=>{
   await initStore();

@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     pg.goto(URL); ready(pg)
 
     # ---- empty start
-    check('starts empty with welcome text and import button',pg.inner_text('#title')=='Study app' and pg.is_visible('[data-wel]') and 'Welcome' in pg.inner_text('#tree'))
+    check('starts empty with welcome text and import button',pg.inner_text('#title')=='Flashcards' and pg.is_visible('[data-wel]') and 'Welcome' in pg.inner_text('#tree'))
     check('nothing saved yet',titles(pg)==[])
     pg.click('[data-tab=l]')
     check('learning without a dataset only explain what to do','Import a dataset first' in pg.inner_text('#toast'),pg.inner_text('#toast'))
@@ -107,17 +107,17 @@ with sync_playwright() as pw:
     pg.evaluate("document.querySelector('#app.more')||document.querySelector('.hb-mehr').click()"); pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); pg.click('#more [data-m=cat]')
     check('library lists every dataset once',pg.inner_text('#libList').count('Topic B')==1)
     pg.click('[data-ldel="Pasted"]'); pg.click('#askYes')
-    check('deleting the open dataset opens another one',pg.inner_text('#title')!='Pasted' and 'Pasted' not in titles(pg) and pg.inner_text('#title')!='Study app',pg.inner_text('#title'))
+    check('deleting the open dataset opens another one',pg.inner_text('#title')!='Pasted' and 'Pasted' not in titles(pg) and pg.inner_text('#title')!='Flashcards',pg.inner_text('#title'))
     check('deleted dataset is gone from the device',kv(pg,'g:Pasted') is None)
     check('learning progress of a deleted dataset is kept',pg.evaluate("'Topic A' in prog"))
     for t in titles(pg):
         if not pg.is_visible('#dCat'): pg.evaluate("document.querySelector('#app.more')||document.querySelector('.hb-mehr').click()"); pg.evaluate("document.querySelectorAll('#more details').forEach(d=>d.open=true)"); pg.click('#more [data-m=cat]')
         pg.click('[data-ldel=%s]'%json.dumps(t)); pg.click('#askYes')
-    check('deleting everything returns to the empty start',pg.inner_text('#title')=='Study app' and titles(pg)==[] and pg.is_visible('#dCat'))
+    check('deleting everything returns to the empty start',pg.inner_text('#title')=='Flashcards' and titles(pg)==[] and pg.is_visible('#dCat'))
     pg.click('#dCat [data-close]')
     check('and the welcome text is back','Welcome' in pg.inner_text('#tree'))
     pg.wait_for_timeout(500); pg.reload(); ready(pg)   # closing a dialog goes back in history; let that settle first
-    check('empty after restart too',pg.inner_text('#title')=='Study app' and titles(pg)==[])
+    check('empty after restart too',pg.inner_text('#title')=='Flashcards' and titles(pg)==[])
 
     check('no JS errors (library)',not logs,logs)
     b.close()

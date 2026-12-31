@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     logs=[]; pg.on('pageerror',lambda e:logs.append('pageerror: '+str(e)))
     pg.goto(URL); pg.wait_for_selector('html[data-ready]'); pg.evaluate('extraQ=false')
 
-    check('app starts empty',pg.inner_text('#title')=='Study app')
+    check('app starts empty',pg.inner_text('#title')=='Flashcards')
     pg.click('[data-wel]'); pg.set_input_files('#file',str(JSON_FILE)); pg.wait_for_function("document.querySelector('#title').textContent==='Human Nervous System'")
     check('importing the dataset file opens it',pg.inner_text('#title')=='Human Nervous System')
     d=pg.evaluate("({n:data.nodes.length,e:data.edges.length})")

@@ -8,7 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / 'bibliothek'
 ICONS = ['icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png']
-NAMES = {'manifest.webmanifest': ('Library', 'Look up and read, offline.'), 'manifest-de.webmanifest': ('Bibliothek', 'Nachschlagen und lesen, auch ohne Internet.')}
+NAMES = {'manifest.webmanifest': ('Library', 'Look up and read, offline.'), 'manifest-de.webmanifest': ('Library', 'Nachschlagen und lesen, auch ohne Internet.')}
 
 def page(name, title, long_name):
     t = (HERE / name).read_text(encoding='utf-8')
@@ -20,7 +20,7 @@ def page(name, title, long_name):
     return t
 
 def build():
-    files = {'index.html': page('index.html', 'Library', 'Knowledge &amp; Study App'), 'de.html': page('de.html', 'Bibliothek', 'Lern-App')}
+    files = {'index.html': page('index.html', 'Library', 'Flashcards'), 'de.html': page('de.html', 'Library', 'Flashcards')}
     for f, (name, text) in NAMES.items():
         m = json.loads((HERE / f).read_text(encoding='utf-8'))
         m.update(name=name, short_name=name, description=text)

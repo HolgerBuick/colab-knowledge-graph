@@ -85,8 +85,7 @@
 == 'True' ==> 'Richtig'
 == 'False' ==> 'Falsch'
 == >You picked ==> >Du hast gewählt:
-== Install Knowledge &amp; Study App ==> Lern-App installieren
-== <title>Knowledge &amp; Study App</title> ==> <title>Lern-App</title>
+== Install Flashcards ==> Flashcards installieren
 == 'Loading '+(i+1)+' of '+l.length+'…' ==> 'Lade '+(i+1)+' von '+l.length+'…'
 == Question ${T.i+1} of ${T.qs.length} ==> Frage ${T.i+1} von ${T.qs.length}
 # ---- Bausteine
@@ -126,7 +125,7 @@ Storage and images => Speicher und Bilder
 Allow access => Zugriff erlauben
 Use browser storage => Browser-Speicher verwenden
 Unused images => Unbenutzte Bilder
-A picture is kept under its web address, once. If you delete a dataset, its pictures stay, so they are there again when you import it again. This removes the pictures that no dataset in your library uses. => Jedes Bild wird einmal unter seiner Internetadresse gespeichert. Löschst du einen Datensatz, bleiben seine Bilder da und sind bei einem neuen Import wieder verfügbar. Hier entfernst du die Bilder, die kein Datensatz deiner Bibliothek verwendet.
+A picture is kept under its web address, once. If you delete a dataset, its pictures stay, so they are there again when you import it again. This removes the pictures that no dataset in your library uses. => Jedes Bild wird einmal unter seiner Internetadresse gespeichert. Löschst du einen Datensatz, bleiben seine Bilder da und sind bei einem neuen Import wieder verfügbar. Hier entfernst du die Bilder, die kein Datensatz deiner Library verwendet.
 Remove unused images => Unbenutzte Bilder entfernen
 Open original ↗ => Original öffnen ↗
 Image suggestions => Bildvorschläge
@@ -212,8 +211,8 @@ Unfold => Aufklappen
 Structures inside => Strukturen darin
 Welcome => Willkommen 
 Which books would you like to have? => Welche Bücher möchtest du haben?
-You learn from the books in your library. Choose one there, or make your own. => Gelernt wird aus den Büchern in deiner Bibliothek. Wähle dort eins aus oder lege ein eigenes an.
-To the library => Zur Bibliothek
+You learn from the books in your library. Choose one there, or make your own. => Gelernt wird aus den Büchern in deiner Library. Wähle dort eins aus oder lege ein eigenes an.
+To the library => Zur Library
 Learn with flashcards, quizzes and maps. What would you like to learn? => Lerne mit Karteikarten, Quiz und Übersichtskarten. Was möchtest du lernen?
 Get all datasets => Alle Datensätze holen
 Choose from the catalog => Aus dem Katalog wählen
@@ -324,7 +323,7 @@ Automatic backup: once a day into this folder. => Automatische Sicherung: einmal
 The folder needs your permission. Tap “Allow access”. Until then pictures are loaded from the web. => Der Ordner braucht deine Erlaubnis. Tippe auf „Zugriff erlauben“. Bis dahin kommen die Bilder aus dem Internet.
 Counting… => Zähle…
 pictures ( => Bilder (
-of them not used by any dataset in your library. => davon verwendet kein Datensatz deiner Bibliothek.
+of them not used by any dataset in your library. => davon verwendet kein Datensatz deiner Library.
 Could not read the storage. => Der Speicher konnte nicht gelesen werden.
 could not be moved (they stay and are downloaded again when needed) => konnten nicht verschoben werden (sie bleiben und werden bei Bedarf neu geladen)
 The folder could not be chosen. Create a new folder on the SD card and choose exactly that one. => Der Ordner konnte nicht gewählt werden. Lege auf der SD-Karte einen neuen Ordner an und wähle genau den.
@@ -337,7 +336,7 @@ Allow access to the folder first, so the pictures can be moved back. => Erlaube 
 Pictures are now stored in the browser. => Die Bilder liegen jetzt im Browser-Speicher.
 No unused pictures. => Keine unbenutzten Bilder.
 Remove => Entfernen
-) that no dataset in your library uses? If you import such a dataset again, its pictures are downloaded again. => ), die kein Datensatz deiner Bibliothek verwendet? Importierst du so einen Datensatz wieder, werden seine Bilder neu geladen.
+) that no dataset in your library uses? If you import such a dataset again, its pictures are downloaded again. => ), die kein Datensatz deiner Library verwendet? Importierst du so einen Datensatz wieder, werden seine Bilder neu geladen.
 unused pictures removed. => unbenutzte Bilder entfernt.
 My study list => Meine Studienliste
 Learn this list => Diese Liste lernen
@@ -356,7 +355,9 @@ Which structure is this? => Welche Struktur ist das?
 Name it, then show the answer => Nenne sie, dann zeige die Antwort
 Where does it start, where does it lead, and what does it do? => Wo beginnt sie, wohin führt sie, und was bewirkt sie?
 Connections => Verbindungen
-Flashcards => Karteikarten
+Flash cards => Karteikarten
+! Flashcards
+! Library
 cards · => Karten ·
 due => fällig
 Flashcard scope => Umfang der Karteikarten
@@ -440,7 +441,6 @@ Word roots => Wortstämme
 Next: => Weiter:
 to repeat) => zu wiederholen)
 Learn => Lernen
-Library => Bibliothek
 Read about it => Text dazu
 Cards + questions => Karten + Fragen
 Flashcards only => Nur Karteikarten
@@ -529,7 +529,7 @@ connections => Verbindungen
 Go back to the version before the last update => Zurück zur Fassung vor der letzten Aktualisierung
 ↩ Undo update => ↩ Aktualisierung zurücknehmen
 Open => Öffnen
-Open in Konsole => In der Konsole öffnen
+Open in Console => In der Console öffnen
 Saving was not possible here. Use Copy instead. => Speichern ging hier nicht. Nutze stattdessen Kopieren.
 Copy was blocked. Select the text and copy it by hand. => Kopieren wurde verhindert. Markiere den Text und kopiere ihn von Hand.
 JSON copied to the clipboard => JSON in die Zwischenablage kopiert
@@ -768,7 +768,6 @@ Offline images deleted. => Offline-Bilder gelöscht.
 Your study list is empty. Tick structures to choose them. => Deine Studienliste ist leer. Hake Strukturen an, um sie zu wählen.
 Remove this image from the entry? => Dieses Bild vom Eintrag entfernen?
 Press back again to leave the app => Noch einmal zurück, um die App zu verlassen
-Study app => Lern-App
 Link copied: => Link kopiert:
 ! Englisch:
 folder not allowed => Ordner nicht erlaubt
