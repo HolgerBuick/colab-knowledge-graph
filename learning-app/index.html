@@ -78,6 +78,10 @@
 html[data-theme=light] .hb-werk{background:#ffffffeb;border-color:#c6cfe2;box-shadow:0 8px 24px #1b22341f}
 html[data-theme=light] .hb-werk.hb-werk.hb-werk>:is(button,a,#_):hover{background:#1b223410}
 html[data-theme=light] .hb-werk.hb-werk.hb-werk>:is([aria-pressed=true],[aria-expanded=true],.on,#_){background:color-mix(in srgb,var(--hb-ton) 18%,transparent)}`;
+  // Antippen: Android malt sonst kurz ein Rechteck über den Knopf. Stattdessen antwortet der Knopf selbst, in seiner eigenen Form.
+  const DRUCK = `html{-webkit-tap-highlight-color:transparent}
+:where(button,summary,[role=button],a.knopf):not(:disabled):active{filter:brightness(1.3);scale:.97}
+html[data-theme=light] :where(button,summary,[role=button],a.knopf):not(:disabled):active{filter:brightness(.92)}`;
   const STIL = `hb-menue{display:flex;flex-direction:column;gap:8px;margin:8px 0;text-align:center}
 .hb-k{display:flex!important;align-items:center;justify-content:center;gap:6px;box-sizing:border-box!important;width:100%!important;min-height:48px!important;margin:0!important;padding:8px 12px!important;border:1px solid color-mix(in srgb,currentColor 28%,transparent)!important;border-radius:8px!important;background:transparent!important;color:inherit!important;font:inherit!important;font-size:15px!important;line-height:1.25!important;text-align:center!important;text-decoration:none!important;cursor:pointer;box-shadow:none!important}
 .hb-k[hidden]{display:none!important}:not(hb-menue,.hb-ton,.hb-oben)>.hb-k{margin:8px 0 0!important}
@@ -361,7 +365,7 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); angebot = e; });
   addEventListener('appinstalled', () => { angebot = null; fertig = true; neu(); });
   new MutationObserver(neu).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: ZSTIL + STIL + WERKSTIL + SUCHSTIL + LEISTE + FENSTER + LISTE }));
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: DRUCK + ZSTIL + STIL + WERKSTIL + SUCHSTIL + LEISTE + FENSTER + LISTE }));
 
   window.customElements.define('hb-menue', class extends HTMLElement {
     connectedCallback() { alle.add(this); this.male(); }
