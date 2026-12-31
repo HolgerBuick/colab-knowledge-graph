@@ -44,9 +44,8 @@
 == n+' dataset'+(n>1?'s':'')+' added. They now work without internet.' ==> n+' Datens'+(n>1?'ätze':'atz')+' hinzugefügt. Das geht jetzt auch ohne Internet.'
 == <b>${ups} update${ups>1?'s':''} available</b> ==> <b>${ups} Aktualisierung${ups>1?'en':''} verfügbar</b>
 == s.changed+' text'+(s.changed===1?'':'s')+' improved',s.added?s.added+' new':'',s.removed?s.removed+' removed':'',s.kept?s.kept+' own kept':'' ==> s.changed+' Text'+(s.changed===1?'':'e')+' verbessert',s.added?s.added+' neu':'',s.removed?s.removed+' entfernt':'',s.kept?s.kept+' eigene behalten':''
-== <b>${updCount} dataset update${updCount>1?'s':''}</b> ==> <b>${updCount} Datens${updCount>1?'ätze':'atz'}</b>
-== <b>${f.length} more dataset${f.length>1?'s':''}</b> ==> <b>${f.length} weitere${f.length>1?' Datensätze':'r Datensatz'}</b>
-== <hb-z n="laden"></hb-z> Get ${f.length>1?'all':'it'} ==> <hb-z n="laden"></hb-z> ${f.length>1?'Alle holen':'Holen'}
+== <b>${f.length} new dataset${f.length>1?'s':''}</b> ==> <b>${f.length} neue${f.length>1?' Datensätze':'r Datensatz'}</b>
+== <b>${u.length} dataset update${u.length>1?'s':''}</b> ==> <b>${u.length} Datens${u.length>1?'ätze':'atz'} verbessert</b>
 == ' '+open+' question'+(open>1?'s are':' is')+' still open.' ==> ' '+open+' Frage'+(open>1?'n sind':' ist')+' noch offen.'
 == o+' question'+(o>1?'s are':' is')+' still open. Finish anyway?' ==> o+' Frage'+(o>1?'n sind':' ist')+' noch offen. Trotzdem beenden?'
 == <hb-z n="stern-voll"></hb-z> Add ${n} structure${n>1?'s':''} to my study list ==> <hb-z n="stern-voll"></hb-z> ${n} Struktur${n>1?'en':''} auf meine Studienliste
@@ -92,6 +91,8 @@
 == Question ${T.i+1} of ${T.qs.length} ==> Frage ${T.i+1} von ${T.qs.length}
 # ---- Bausteine
 A new version of the app is ready. => Eine neue Version der App ist bereit.
+Not everything could be loaded. The app needs the internet for this. => Nicht alles konnte geladen werden. Dafür braucht die App Internet.
+The new texts are there. Your notes and progress stay. => Die neuen Texte sind da. Notizen und Lernstand bleiben.
 Update => Aktualisieren
 Later => Später
 How? => Wie?
@@ -573,9 +574,7 @@ The app needs the internet once for this. => Dafür braucht die App einmal Inter
 Try again => Noch einmal versuchen
 Improved texts loaded => Neue Texte geladen
 Dismiss => Ausblenden
-with improved texts. => mit neuen Texten.
 Show => Zeigen
-Not now => Jetzt nicht
 Could not get " => Nicht erhalten: "
 Updates only work when the app is opened from its web address (or installed from there). => Neue Versionen gibt es nur, wenn die App über ihre Internetadresse geöffnet oder von dort installiert wurde.
 You are offline. Try again with internet. => Du bist offline. Versuche es mit Internet noch einmal.

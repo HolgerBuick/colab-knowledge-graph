@@ -71,6 +71,7 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 
 - 2026-12-26: **Gelöschtes eigenes Thema kam zurück** (Holger: alte Biochemie von Grok ersetzte die neue der App): Der Online-Abgleich holte ein eigenes Thema wieder, wenn ein Thema gleichen Namens aus der App neu geladen wurde. Behoben, auch für schon vermischte Stände (einmal löschen und neu hinzufügen). Prüfungen in `test_cloud.py`. Auf dem Handy ungeprüft.
 - 2026-12-28: **Umbau auf ein gemeinsames Regal** (`buecher/`, Regeln in `buecher/README.md`): alle 17 Bücher, auch Geschichte, ein Bauprogramm, eine Prüfung. Verknüpfungen zwischen Büchern stehen in einer durchgesehenen Liste statt über gleiche Namen; neue Zusammenhänge zeigt die Seite eines Eintrags („Hängt zusammen mit“), Karte und Weg nutzen sie, „Weg ordnen“ geht auch durch mehrere Bücher. ChronoGlobe, Fernseher, Baukasten, HumanMed und Cube Swap lesen aus dem Regal. Ältere Einträge hier nennen noch alte Ordner (`datasets/…`). Tests `test_links.py`, `test_subjects.py`. Auf dem Handy ungeprüft.
+- 2026-12-31: **Hinweis auf neue und verbesserte Bücher** wie beim App-Update (Lern-App, Bibliothek, Baukasten). Auf dem Handy und im echten Baukasten ungeprüft.
 
 ## Offen / nächste Schritte
 

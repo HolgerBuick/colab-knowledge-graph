@@ -32,6 +32,11 @@ with sync_playwright() as pw:
     ev("navigator.serviceWorker.ready"); pg.wait_for_timeout(1500)
     keys=ev("caches.keys()"); check('keeps itself for offline use, under its own name',any(k.startswith('bib-shell-') for k in keys),keys)
     ctx.set_offline(True); pg.reload(); pg.wait_for_selector('html[data-ready]',timeout=20000); check('opens without internet',ev("part")=='read'); ctx.set_offline(False)
+    # a new book of the shelf is offered in the library too, as soon as it comes back into view
+    pg.reload(); pg.wait_for_selector("html[data-ready]"); pg.wait_for_function("catItems.length&&seenReady")
+    ev("async()=>{const t=catItems[catItems.length-1].title;delete lib[t];await kvDel('g:'+t);catSeen=catItems.map(e=>e.title).filter(x=>x!==t);lookedAt=0;document.dispatchEvent(new Event('visibilitychange'))}")
+    pg.wait_for_selector('#news'); check('new book is offered in the library','neue' in pg.inner_text('#news').lower(),pg.inner_text('#news'))
+    pg.click("#newsGo"); pg.wait_for_function("!newsBusy&&!!lib[catItems[catItems.length-1].title]",timeout=60000); check('and loaded with one tap',not pg.is_visible('#news'))
     # the study app beside it keeps the cache of the library
     p2=ctx.new_page(); p2.goto(URL+'learning-app/de.html'); p2.wait_for_selector('html[data-ready]'); p2.evaluate("navigator.serviceWorker.ready"); p2.wait_for_timeout(1500)
     keys=p2.evaluate("caches.keys()"); check('both caches side by side',any(k.startswith('bib-shell-') for k in keys) and any(k.startswith('wg-shell-') for k in keys),keys)

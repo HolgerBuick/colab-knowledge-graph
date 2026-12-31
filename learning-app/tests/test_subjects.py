@@ -76,10 +76,10 @@ with sync_playwright() as pw:
         ev(f"extraQ=true;learnMode='{m}';showLearn(false,'',true)"); pg.wait_for_timeout(250); check('session runs: '+m,ev("!!(ls&&ls.step)"))
     # pictures and cases about the body are not fetched for a reader of history
     check('nothing that belongs to other books is loaded',ev("!apDoc&&!allCases().length"))
-    # a new book of the chosen subject is offered, the other subject is not
-    ev("markSeen(catItems.filter(e=>lib[e.title]).map(e=>e.title))"); check('the other subject is not pushed',ev("freshSets().length")==0)
-    state['more']=True; ev('loadIndex().then(updNote).then(showToday)'); pg.wait_for_function("$('#updn')&&$('#updn').textContent.includes('Second History')"); check('a new book of the subject is offered',ev("freshSets().map(e=>e.title).join()")=='Second History')
-    pg.click('#updn [data-getall]'); pg.wait_for_function("lib['Second History']&&!getting"); check('and fetched alone',ev("Object.keys(lib).length")==2); state['more']=False
+    # what has been seen is not offered again, a new book is
+    ev("markSeen(catItems.map(e=>e.title))"); check('seen books are not pushed',ev("freshSets().length")==0)
+    state['more']=True; ev('loadIndex().then(updNote).then(showToday)'); pg.wait_for_function("!$('#news').hidden&&$('#news').textContent.includes('Second History')"); check('a new book is offered',ev("freshSets().map(e=>e.title).join()")=='Second History')
+    pg.click('#newsGo'); pg.wait_for_function("lib['Second History']&&!getting"); check('and fetched alone',ev("Object.keys(lib).length")==2); state['more']=False
     ev("(async()=>{delete lib['Second History'];await kvDel('g:Second History')})()")
     # the other language
     state['down']=False; go(pg,'de.html'); ev('loadIndex().then(autoUpdate)'); pg.wait_for_function("lib['Test History']&&lib['Test History'].data.meta.language==='Deutsch'",timeout=20000)

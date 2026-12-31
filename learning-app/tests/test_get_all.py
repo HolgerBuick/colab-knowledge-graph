@@ -42,12 +42,12 @@ with sync_playwright() as pw:
     check('one tap loads them and opens Today',ev("curView.k")=='t' and bool(ev("curTitle")) and 'Today' in pg.inner_text('#detail')); check('a failed one is named, the others stay',ALL[2] in pg.inner_text('#detail') and 'Not loaded' in pg.inner_text('#detail'))
     state['fail']=set(); ev("openCatalog()"); pg.wait_for_selector('#catList .li'); check('the catalog can fetch the missing one',pg.locator('#catList [data-cadd]').count()==1)
     pg.click('#catList [data-cadd]'); pg.wait_for_function("Object.keys(lib).length===%d"%(len(ALL)-1)); ev("kvGet('last')"); pg.wait_for_timeout(500)
-    boot(); pg.wait_for_timeout(500); check('everything is still there after a restart, nothing to announce',ev("Object.keys(lib).length")==len(ALL)-1 and pg.inner_text('#updn').strip()=='')
+    boot(); pg.wait_for_timeout(500); check('everything is still there after a restart, nothing to announce',ev("Object.keys(lib).length")==len(ALL)-1 and pg.inner_text('#updn').strip()=='' and not pg.is_visible('#news'))
     # ---- a deleted dataset is not pushed again, a new one is offered
     gone=ALL[1]; ev("async t=>{delete lib[t];await kvDel('g:'+t)}",gone); state['only']=None
-    boot(); pg.wait_for_selector('#updn [data-getall]'); s=pg.inner_text('#updn'); short=lambda t:t.replace('Human ','').replace(' System','')
-    check('a new dataset is offered, a deleted one is not','1 more dataset' in s and short(HELD) in s and short(gone) not in s,s)
-    pg.click('#updn [data-seen]'); pg.wait_for_timeout(200); check('"Not now" hides the offer',pg.inner_text('#updn').strip()==''); boot(); pg.wait_for_timeout(500); check('also after a restart',pg.inner_text('#updn').strip()=='')
+    boot(); pg.wait_for_selector('#news'); s=pg.inner_text('#news'); short=lambda t:t.replace('Human ','').replace(' System','')
+    check('a new dataset is offered, a deleted one is not','1 new dataset' in s and short(HELD) in s and short(gone) not in s,s)
+    pg.click('#newsX'); pg.wait_for_timeout(200); check('✕ hides the offer',not pg.is_visible('#news')); boot(); pg.wait_for_timeout(500); check('also after a restart',not pg.is_visible('#news'))
     ev("openCatalog()"); pg.wait_for_selector('#catList [data-getall]'); pg.click('#catList [data-getall]'); pg.wait_for_function("Object.keys(lib).length===%d&&!getting"%len(ALL)); check('"Get all" in the catalog completes the library',True); pg.wait_for_timeout(500)
     # ---- updates by themselves
     A=ev("curTitle"); B=next(t for t in ALL if t!=A)
@@ -57,14 +57,16 @@ with sync_playwright() as pw:
     boot(); pg.wait_for_function("document.querySelector('#updn').textContent.includes('Improved texts loaded')&&!autoBusy")
     check('newer version arrives without a tap',ev("data.nodes[0].function").startswith('Better:') and ev("curTitle")==A and ev("curView.k")=='t')
     check('own text, note and progress stay',ev("data.nodes[1].function+data.nodes[1].note")=='My own textmine' and ev("P().cards['n:'+data.nodes[1].id].ivl")==9)
-    check('an old copy of a file does not count as the new version',not ev("t=>lib[t].data.nodes[0].function",B).startswith('Better:') and '1 dataset update' in pg.inner_text('#updn')); pg.click('[data-updok]'); check('the message can be closed','Improved' not in pg.inner_text('#updn'))
+    check('an old copy of a file does not count as the new version',not ev("t=>lib[t].data.nodes[0].function",B).startswith('Better:') and '1 dataset update' in pg.inner_text('#news')); pg.click('[data-updok]'); check('the message can be closed','Improved' not in pg.inner_text('#updn'))
     state['stale']={}; boot(); pg.wait_for_function("t=>lib[t].data.nodes[0].function.startsWith('Better:')&&!autoBusy",arg=B); check('it arrives as soon as the file is there',True)
     ev("()=>{undoUpdate(%s)}"%json.dumps(B)); pg.click('dialog[open] >> text="Go back"'); pg.wait_for_function("t=>!lib[t].data.nodes[0].function.startsWith('Better:')",arg=B); ev("kvGet('last')"); pg.wait_for_timeout(500)
     boot(); pg.wait_for_timeout(800); check('after going back the update is not repeated by itself',not ev("t=>lib[t].data.nodes[0].function",B).startswith('Better:'))
     # ---- not while learning, and it can be switched off
     state['body'][FILE[A]]=version(A,'Third:'); ev("curTitle"); boot(); ev("()=>{showLearn()}"); pg.wait_for_timeout(800); busy=ev("autoUpdate().then(()=>data.nodes[0].function)"); check('texts are not exchanged in the middle of learning',not busy.startswith('Third:') or ev("updDone.length")==1,busy[:30])
     state['body'][FILE[A]]=version(A,'Fourth:'); ev("()=>{showToday();return openCatalog()}"); pg.wait_for_selector('#autoUpd'); pg.uncheck('#autoUpd'); pg.wait_for_timeout(300); boot(); pg.wait_for_timeout(800)
-    check('switched off: only a notice',not ev("data.nodes[0].function").startswith('Fourth:') and 'dataset update' in pg.inner_text('#updn'))
+    check('switched off: only a notice',not ev("data.nodes[0].function").startswith('Fourth:') and 'dataset update' in pg.inner_text('#news'))
+    pg.click('#newsGo'); pg.wait_for_function("data.nodes[0].function.startsWith('Fourth:')&&!newsBusy"); check('one tap on the line brings the new texts',not pg.is_visible('#news'))
+    state['body'][FILE[A]]=version(A,'Fifth:'); ev("lookedAt=0;document.dispatchEvent(new Event('visibilitychange'))"); pg.wait_for_selector('#news'); check('coming back to the open app finds them too','1 dataset update' in pg.inner_text('#news')); state['body'][FILE[A]]=version(A,'Fourth:'); pg.click('#newsX')
     ev("openCatalog()"); pg.wait_for_selector('#autoUpd'); pg.check('#autoUpd'); pg.wait_for_function("data.nodes[0].function.startsWith('Fourth:')"); check('switched on again: arrives at once',True)
     check('no page overflow',ev("document.documentElement.scrollWidth")<=390); check('no JS errors',not je,je[:3]); ctx.close()
     # ---- without internet
