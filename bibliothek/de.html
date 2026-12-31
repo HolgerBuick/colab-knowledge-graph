@@ -1965,7 +1965,7 @@ $('#ist_clean').onclick=async()=>{
 
 /* ---------- Progress & flashcards ---------- */
 let prog={};
-const saveProg=()=>kvSet('prog',prog);
+const saveProg=()=>{hbSoon();return kvSet('prog',prog)};
 const P=()=>{const o=(prog[curTitle]??={});o.cards??={};o.quiz??={right:0,total:0};return o};
 /* ---- Spaced repetition (the scheme used by Anki): new cards go through learning steps, then review intervals grow by an
    ease factor; a forgotten card lapses into relearning. Ratings: 1 Again, 2 Hard, 3 Good, 4 Easy. ---- */
@@ -3252,7 +3252,7 @@ function cloudSync(){
         }
         await kvSet('cloud',cloud);
         if(changed&&atHome())showToday();
-        shPush();
+        shPush();hbSoon();
         return true;
       }
       throw new Error('busy');
@@ -3283,7 +3283,7 @@ async function openSave(){
   $('#cl_msg').textContent='';$('#cl_in').dataset.s='';$('#cl_box').hidden=!cloud;$('#dSave').showModal();clDraw();
   if(!cloud&&await cloudUp())$('#cl_box').hidden=false;
 }
-async function clStart(code){cloud={code,ver:'',base:{},at:0};clErr='';clDraw();const ok=await cloudSync();if(!ok&&!clErr)clErr='net';if(ok)clWatch();return ok}
+async function clStart(code){cloud={code,ver:'',base:{},at:0};clErr='';clDraw();const ok=await cloudSync();if(!ok&&!clErr)clErr='net';if(ok){hbSet('hb:code',code);clWatch()}return ok}
 const clSay=t=>{$('#cl_msg').textContent=t};   /* a toast would lie behind the dialog */
 /* the app was opened through the QR code of another device: ask, then connect. The code leaves the address line at once */
 let clLink='',grLink='';
@@ -3319,13 +3319,49 @@ const CL_ACT={
       say('Dein Fortschritt ist da.');if(curTitle)showToday();
     }catch(e){cloud=null;b.disabled=false;say('Das hat nicht geklappt. Hast du Internet? Bitte versuche es noch einmal.')}
   },
-  off:()=>{shSum='';shSet(false,shTake);cloud=null;kvDel('cloud');clearTimeout(clT);clT=0;clDraw();clSay('Hier wird nicht mehr online gespeichert. Dein Fortschritt bleibt auf diesem Gerät.')},
+  off:()=>{hbSet('hb:code','');shSum='';shSet(false,shTake);cloud=null;kvDel('cloud');clearTimeout(clT);clT=0;clDraw();clSay('Hier wird nicht mehr online gespeichert. Dein Fortschritt bleibt auf diesem Gerät.')},
   del:async()=>{
     const c=cloud;if(!(await ask('Online-Kopie löschen? Dein Fortschritt bleibt auf diesem Gerät. Andere Geräte mit diesem Code würden sie wieder anlegen.','Löschen'))||cloud!==c)return;
     if(clBusy)await clBusy;
     try{if(shGive||shSum){const h=await clFetch('/bilder/'+await shId(c.code),{method:'DELETE'});if(!h.ok)throw 0}const g=await clFetch('/'+await clId(c.code),{method:'DELETE'});if(!g.ok)throw 0;CL_ACT.off()}catch(e){clSay('Geht gerade nicht.')}
   }
 };
+/* ---------- One code for all apps, and the study list shared with HumanMed (project "baukasten", VERTRAG.md) ----------
+   The apps have one address, so they share localStorage: hb:code is the code ('' = switched off everywhere),
+   hb:kartensets the study lists offered to others, hb:lernliste structures another app wants added. */
+function hbGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function hbSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+async function hbFollow(){
+  const h=hbGet('hb:code');
+  if(h===null){if(cloud)hbSet('hb:code',cloud.code);return}
+  if(!h){if(cloud)CL_ACT.off();return}
+  const c=clRead(h);if(!c||cloud&&cloud.code===c||!(await cloudUp()))return;
+  if(clBusy)await clBusy;cloud=null;shSum='';await clStart(c);
+}
+var hbT;
+function hbSoon(){clearTimeout(hbT);hbT=setTimeout(hbCards,600)}
+async function hbCards(){
+  const queue=()=>{try{const q=JSON.parse(hbGet('hb:lernliste'));return Array.isArray(q)?q.filter(k=>typeof k==='string'):[]}catch(e){return[]}};
+  const listed=()=>Object.keys(prog).filter(t=>!isBackup(t)&&((prog[t].study||{}).ids||[]).length);
+  const want=queue();if(!want.length&&!listed().length&&hbGet('hb:kartensets')===null)return;
+  try{await catReady()}catch(e){return}
+  const done=new Set();
+  for(const key of want){
+    const i=key.indexOf('/'),f=key.slice(0,i),id=key.slice(i+1),e=catItems.find(e=>slugOf(e)===f),t=e?e.title:ownTitles().find(t=>ownSlug(t)===f);
+    if(!t||!id)continue;
+    if(e&&!lib[t])try{await bringBook(e)}catch(x){continue}
+    const p=prog[t]??={};p.study={ids:[...new Set([...((p.study||{}).ids||[]),id])]};done.add(key);
+  }
+  if(done.size){
+    hbSet('hb:lernliste',JSON.stringify(queue().filter(k=>!done.has(k))));await saveProg();cloudSoon();
+    if(curTitle)renderTree();toast('Zur Studienliste hinzugefügt.');
+  }
+  const sets=listed().map(t=>{const e=catItems.find(e=>e.title===t),ids=prog[t].study.ids.map(id=>hostKey(id,t)).filter(Boolean);return{id:e?slugOf(e):ownSlug(t),name:dsN(t),ids}}).filter(x=>x.ids.length);
+  if(sets.length>1)sets.unshift({id:'_all',name:'Alle Lernlisten',ids:sets.flatMap(x=>x.ids)});
+  const txt=JSON.stringify(sets);if(txt!==hbGet('hb:kartensets'))hbSet('hb:kartensets',txt);
+}
+window.addEventListener('storage',e=>{if(e.key==='hb:code')hbFollow();if(e.key==='hb:lernliste')hbSoon()});
+
 /* ---------- Study group ----------
    One encrypted file for the whole group, kept like the online copy of a person (server/lernstand.mjs), file name and key come from the group code.
    {type, name, m:{member:{n:name, p:{dataset:{key:[pictures]}}, o:{dataset:{key:note}}, t:{title:own dataset}}}}
@@ -5326,6 +5362,7 @@ function showEmpty(){
   if(t){load(clone(lib[t].data),true);showToday()}else showEmpty();
   autoBackup().then(backupReminder);if(clLink||grLink)setTimeout(clByLink,600);if(cloud)setTimeout(()=>cloudSync().then(clWatch),1500);setTimeout(shStart,1200);readBack();const back=backTo;goBack();
   const chosen=/^#(id=|own$)/.test(location.hash);if(hosted)catReady().catch(()=>{});if(chosen&&!back)await hostOpen();
+  hbFollow().then(hbSoon);
   lookForDataUpdates().then(goBack);setupSW();setupInstall();if(hosted&&!chosen)hostKeep();
   if(canShareFiles())$('#mShare').style.display='';
   $('#saShare').onclick=shareApp;$('#saCopy').onclick=()=>copyText(appUrl(),'Link kopiert: '+appUrl());$('#saUrl').onfocus=e=>e.target.select();
