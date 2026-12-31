@@ -19,6 +19,7 @@ Stand: 2026-12-28.
 2. **Wissensdatenbank** (Knowledge Graph 2.0: Aussagen mit Quellen) — pausiert. Dateien: `schemas/`, `data/`, `tools/`, `tests/`, `docs/`, `Knowledge_Graph_2_Starter*`, Notebook (Archiv). Siehe Archiv `docs/archiv/MASTERPLAN_wissensdatenbank_1-31.md` und `learning-app/REVIEW.md` Abschnitt 10.
 
 **Vertrag** (Konsole, `VERTRAG.md`, „Die Konsole und ihre Apps“): Diese App läuft auch allein, wird aber zuerst für die Konsole entworfen und geprüft. Fertig ist sie erst, wenn sie dort läuft.
+**Daten ergänzen** (Texte, Bilder, Videos, Ton, Modelle, Aufnahmen): erst `DATEN.md` in der Konsole (`HolgerBuick/baukasten`) lesen. Dort stehen die Schritte, was in den anderen Apps nachzuziehen ist, und was noch fehlt.
 
 **Gehört zur Konsole** (`HolgerBuick/baukasten`): Sie verbindet die Apps (welche: dort `katalog.json`); Module sprechen nur mit ihr, nie miteinander. Architektur und Schnittstelle: dort `VERTRAG.md` (Regeln) und `UEBERGABE.md` (Gründe, Offenes); vor Änderungen am Zusammenspiel lesen. Von hier nutzt sie `#id=<Datei>/<Struktur>`, die Meldungen aus `hostTell`/`hostSay`, `buecher/index.json` und die ids der Strukturen: nicht umbenennen, ohne dort mitzuändern. Nach Änderungen an Kennungen dort `python3 tests/bezuege.py` (bei Körperteilen vorher hier fertig bauen, in HumanMed `npm run verweise`, dort `python3 inhalte/bau.py`).
 Auch **Neues** zählt, nicht nur Umbenanntes: Nach einem neuen Buch dort `python3 tests/bezuege.py` (mit `--hier` schon vor dem Hochladen); es sagt, ob etwas fehlt.
