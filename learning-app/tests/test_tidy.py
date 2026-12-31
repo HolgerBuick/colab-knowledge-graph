@@ -25,7 +25,7 @@ with sync_playwright() as pw:
     ev("showMore()"); ev("saveEntry(curTitle,lib[curTitle])"); check('an update in the background does not leave the page More',ev("curView.k")=='a' and pg.is_visible('#more'))
     ev("showCards()"); pg.click('#crumbs .lk'); check('the line on top leads to the start page of Learn',ev("curView.k")=='g'); ev("selectNode('humerus')"); pg.click('#crumbs .root'); check('or to the outline, structure still marked',ev("curView.k")=='o' and pg.is_visible('.tr.sel'))
     every=set(ev("Object.keys(MENU)")); ev("showPractice()"); ways=set(ev("[...document.querySelectorAll('#detail .ways [data-m]')].map(x=>x.dataset.m)"))
-    hid=set(ev("[...document.querySelectorAll('#more [data-m]')].map(x=>x.dataset.m)")); check('nothing got lost: every action is on the page More or Learn',every-{'more','practice','backup','share','restore'}==hid|ways,every^(hid|ways))
+    hid=set(ev("[...document.querySelectorAll('#more [data-m]')].map(x=>x.dataset.m)")); check('nothing got lost: every action is on the page More or Learn',every-{'more','practice','backup','share','restore','geraete'}==hid|ways,every^(hid|ways))
     # one line instead of five fields
     for fn,sel in (("showLearn()",'#lscope'),("showCards()",'#cscope'),("quizScope='all';showQuiz()",'#qscope'),("showPractice()",'#pscope')):
         ev(fn); pg.wait_for_timeout(150); check(fn+': choices are folded, one line tells them',not pg.is_visible(sel) and not pg.is_visible('#sb_ds') and 'Skeletal' in pg.inner_text('#sbTx'),pg.inner_text('#sbTx'))

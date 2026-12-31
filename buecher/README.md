@@ -1,6 +1,6 @@
 # Das gemeinsame Regal: Regeln für alle Bücher
 
-Hier liegen alle Lernbücher, ihre Verknüpfungen, Bilder, Töne, Bewegungen und Beispiele. **Das Regal gehört keiner App.** Apps lesen daraus, wie Leser in einer Bücherei: heute die Lern-App (lernen und nachschlagen, vorerst in einer App), ChronoGlobe, der Fernseher und der Baukasten. Es liegt nur deshalb neben der Lern-App, weil beide im selben Projekt gespeichert sind.
+Hier liegen alle Lernbücher, ihre Verknüpfungen, Bilder, Töne, Bewegungen und Beispiele. **Das Regal gehört keiner App.** Apps lesen daraus, wie Leser in einer Bücherei: heute die Lern-App (lernen und nachschlagen, vorerst in einer App), ChronoGlobe, der Fernseher und die Konsole. Es liegt nur deshalb neben der Lern-App, weil beide im selben Projekt gespeichert sind.
 
 **Grundsatz (Holger, 28.12.2026):** Es werden viele Bücher und viele Apps. Darum gilt für jedes Buch dasselbe, keines bekommt eine Sonderbehandlung. „Buch“ heißt hier, was früher auch Datensatz oder Bibliothek genannt wurde.
 
@@ -35,9 +35,9 @@ Fertig ist es, wenn am Ende „Alles entschieden.“ steht. Die Prüfung findet 
 - `FEHLER`: Der Aufbau stimmt nicht, Deutsch und Englisch passen nicht zusammen, eine Verknüpfung führt ins Leere, eine Lizenz ist nicht frei.
 - `NOCH OFFEN`: Ein gleicher oder auffällig ähnlicher Name in zwei Büchern ist nicht entschieden. Verglichen werden beide Sprachen und die Zweitnamen.
 
-Ob ein Text oder eine Verknüpfung fachlich stimmt, kann die Prüfung nicht wissen. Auch ein fehlender Zusammenhang zwischen verschieden benannten Dingen fällt ihr nicht auf. **Darum liest Claude jedes neue Buch einmal gegen die anderen** und trägt Zusammenhänge ein. Danach laufen die Tests der Lern-App (`learning-app/tests/`) und im Baukasten `python3 tests/bezuege.py`.
+Ob ein Text oder eine Verknüpfung fachlich stimmt, kann die Prüfung nicht wissen. Auch ein fehlender Zusammenhang zwischen verschieden benannten Dingen fällt ihr nicht auf. **Darum liest Claude jedes neue Buch einmal gegen die anderen** und trägt Zusammenhänge ein. Danach laufen die Tests der Lern-App (`learning-app/tests/`) und in der Konsole `python3 tests/bezuege.py`.
 
-## Der Baukasten ist davon getrennt
+## Die Konsole ist davon getrennt
 
 Er verbindet Apps, nicht Wissen. Er merkt sich nur, welche Kennungen zusammengehören, damit die Apps einander folgen (`VERTRAG.md` im Projekt „baukasten“). Apps können dort zusammenkommen, müssen aber nicht. Eine eigene App nur zum Nachschlagen läse dasselbe Regal, ohne dass sich hier etwas ändert.
 

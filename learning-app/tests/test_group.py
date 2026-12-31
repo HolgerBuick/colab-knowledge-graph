@@ -21,7 +21,7 @@ try:
         b=pw.chromium.launch(); je=[]
         def dev(path='index.html',load=True):
             p=b.new_context(viewport={'width':390,'height':800},service_workers='block',locale='en-GB',device_scale_factor=2 if SHOT else 1).new_page(); p.set_default_timeout(15000); p.on('pageerror',lambda e:je.append(str(e))); p.route(re.compile('^https://'),lambda r:r.abort())
-            p.goto(U+path); p.wait_for_selector('html[data-ready]'); p.evaluate('u=>{CLOUD_URL=u;GR_MS=1500;shStart()}',C)
+            p.add_init_script('window.HB_SERVER=%r'%C); p.goto(U+path); p.wait_for_selector('html[data-ready]'); p.evaluate('GR_MS=1500;shStart()')
             if load: p.evaluate("async t=>{await getAll();switchTo(t)}",SK)
             return p
         def until(p,js,arg=None,ms=15000):

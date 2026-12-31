@@ -28,7 +28,7 @@ with sync_playwright() as pw:
     check('its own manifest, outside the study app',m['name']=='Bibliothek' and ev("new URL('./',location.href).pathname")=='/bibliothek/',m['name'])
     check('icons are there',all(ev("u=>fetch(u).then(r=>r.ok)",i['src']) for i in m['icons']))
     check('nothing that asks',ev("!$('.tabs').checkVisibility()&&!$('[data-act=study-toggle]')?.checkVisibility()&&!$('#bStar').checkVisibility()"))
-    check('the lego button leads to the library of Baukasten',ev("$('#bkKnopf').click(),$('#bkKnopf').href").endswith('?apps=bibliothek#skeletal-system/femur'))
+    check('the lego button leads to the library of Konsole',ev("$('#bkKnopf').click(),$('#bkKnopf').href").endswith('?apps=bibliothek#skeletal-system/femur'))
     ev("navigator.serviceWorker.ready"); pg.wait_for_timeout(1500)
     keys=ev("caches.keys()"); check('keeps itself for offline use, under its own name',any(k.startswith('bib-shell-') for k in keys),keys)
     ctx.set_offline(True); pg.reload(); pg.wait_for_selector('html[data-ready]',timeout=20000); check('opens without internet',ev("part")=='read'); ctx.set_offline(False)

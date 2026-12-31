@@ -16,7 +16,8 @@ def check(name,ok,more=''):
 with sync_playwright() as p:
     b=p.chromium.launch(); ctx=b.new_context(viewport={'width':390,'height':800}); errs=[]
     ctx.route('https://**',lambda r:r.abort())
-    g=ctx.new_page(); g.on('pageerror',lambda e:errs.append(str(e))); g.goto(URL); g.wait_for_selector('html[data-ready]'); g.evaluate(f"CLOUD_URL='{C}'")
+    ctx.add_init_script('window.HB_SERVER=%r'%C)
+    g=ctx.new_page(); g.on('pageerror',lambda e:errs.append(str(e))); g.goto(URL); g.wait_for_selector('html[data-ready]')
     g.evaluate("localStorage.setItem('hb:lernliste',JSON.stringify(['skeletal-system/femur','nothing/here']))")
     g.wait_for_function("(localStorage.getItem('hb:kartensets')||'').includes('skeletal-system/femur')",timeout=20000)
     check('the noted structure is in the study list',g.evaluate("Object.values(prog).some(x=>x.study&&x.study.ids.includes('femur'))"))

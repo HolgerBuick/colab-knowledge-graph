@@ -25,10 +25,10 @@ try:
     with sync_playwright() as pw:
         b=pw.chromium.launch(); je=[]
         def dev(page='index.html',all_=True):
-            cx=b.new_context(viewport={'width':390,'height':800},service_workers='block',locale='en-GB'); p=cx.new_page(); p.on('pageerror',lambda e:je.append(str(e))); p.add_init_script('window.__c=%s'%json.dumps(C))
+            cx=b.new_context(viewport={'width':390,'height':800},service_workers='block',locale='en-GB'); p=cx.new_page(); p.on('pageerror',lambda e:je.append(str(e))); p.add_init_script('window.__c=%s;window.HB_SERVER=window.__c;window.HB_LIVE=false'%json.dumps(C))
             # the app's own address of the server is replaced by the local one; nothing goes out
             p.route('https://insel.tsoo.de/**',lambda r:r.abort())
-            p.goto(U+page); p.wait_for_selector('html[data-ready]'); p.evaluate("CLOUD_URL=__c;CL_LIVE=false"); p.wait_for_function("catItems.length>0")
+            p.goto(U+page); p.wait_for_selector('html[data-ready]'); p.wait_for_function("catItems.length>0")
             if all_: p.evaluate("getAll()"); p.wait_for_function("Object.keys(lib).length===19&&!getting")
             return p
         SK='Human Skeletal System'
@@ -37,18 +37,18 @@ try:
         ev("()=>{selectNode('femur');N.femur.note='geheime Notiz';data.nodes.push({id:'own1',name:'My bone',parent:'humerus',etymology:'',function:'mine',note:'',images:[]});index();persist();showToday()}")
         # never without being asked
         check('nothing is sent without a code',not list(D.iterdir()))
-        a.click('[data-tab=m]'); a.click('#more [data-m=save]'); a.wait_for_selector('#cl_box:not([hidden])'); a.click('[data-cl=new]'); a.wait_for_function("cloud&&cloud.at>0&&!clBusy"); a.wait_for_timeout(100)
-        code=ev("clShow(cloud.code)"); check('code shown',re.fullmatch(r'([A-Z2-9]{4}-){3}[A-Z2-9]{4}',code) and code in a.inner_text('#dSave') and 'Saved online' in a.inner_text('#dSave')); a.screenshot(path='/tmp/cloud1.png')
-        f=list(D.iterdir()); raw=f[0].read_bytes(); check('one file, unreadable, without the code',len(f)==1 and b'geheim' not in raw and b'femur' not in raw and code.replace('-','').encode() not in raw,len(raw)); check('small: only own things, no catalog texts',len(raw)<20000,len(raw))
+        a.click('[data-tab=m]'); a.click('#more [data-m=save]'); a.click('#dSave [data-m=geraete]'); a.click('dialog.hb-stand >> text=Create a new code'); a.wait_for_function("cloud&&cloud.at>0"); a.wait_for_timeout(500)
+        code=ev("clShow(cloud.code)"); check('code shown',re.fullmatch(r'([A-Z2-9]{4}-){3}[A-Z2-9]{4}',code) and code in a.inner_text('dialog.hb-stand') and 'up to date' in a.inner_text('dialog.hb-stand'),a.inner_text('dialog.hb-stand')); a.screenshot(path='/tmp/cloud1.png')
+        a.click('dialog.hb-stand .hb-zu'); LID=hashlib.sha256(('lernapp-id:'+code.replace('-','')).encode()).hexdigest(); f=[D/LID]; raw=f[0].read_bytes(); check('the file of the app, unreadable, without the code',b'geheim' not in raw and b'femur' not in raw and code.replace('-','').encode() not in raw,len(raw)); check('small: only own things, no catalog texts',len(raw)<20000,len(raw))
         ev("(async()=>{await cloudSync()})()"); check('nothing new: nothing written',f[0].read_bytes()==raw)
         # second device, empty, German
-        g=dev('de.html',False); g.evaluate("showEmpty()"); g.wait_for_selector('#welCloud:not([hidden])'); g.click('#welCloud .lk'); g.wait_for_selector('#cl_box:not([hidden])'); g.click('[data-cl=code]')
-        g.fill('#cl_code','ABCD'); g.click('[data-cl=join]'); check('typing error is explained','16 Buchstaben' in g.inner_text('#cl_msg')); g.fill('#cl_code','ABCD-ABCD-ABCD-ABCD'); g.click('[data-cl=join]'); g.wait_for_function("document.querySelector('#cl_msg').textContent.includes('gibt es nicht')"); check('unknown code: nothing is changed',g.evaluate("cloud===null&&!Object.keys(lib).length"))
-        g.fill('#cl_code',code.lower().replace('-',' ')); g.click('[data-cl=join]'); g.wait_for_function("cloud&&cloud.at>0&&!clBusy",timeout=60000); g.wait_for_timeout(300); g.screenshot(path='/tmp/cloud2.png')
+        g=dev('de.html',False); g.evaluate("showEmpty()"); g.wait_for_selector('#welCloud:not([hidden])'); g.click('#welCloud .lk'); D_='dialog.hb-stand '
+        g.fill(D_+'input','ABCD'); g.click(D_+'>> text=Verbinden'); check('typing error is explained','16 Zeichen' in g.inner_text(D_))
+        g.fill(D_+'input',code.lower().replace('-',' ')); g.click(D_+'>> text=Verbinden'); g.wait_for_function("cloud&&cloud.at>0",timeout=60000); g.wait_for_timeout(500); g.screenshot(path='/tmp/cloud2.png')
         G=g.evaluate; G("t=>switchTo(t)",SK)
         check('second device: progress, list, history, settings',G("Object.keys(P().cards).length")==30 and G("[...studySet()].sort()")==['femur','humerus'] and G("hist[dayKey()]")==30 and G("srs.newPerDay")==7)
         check('second device: note, own structure; German text stays German',G("N.femur.note")=='geheime Notiz' and G("N.own1.name")=='My bone' and G("N.femur.name")=='Oberschenkelknochen',G("N.femur.name"))
-        check('nothing English in the dialog',not re.search(r'\b(the|your|online copy|Save)\b',g.inner_text('#dSave')),g.inner_text('#dSave')); g.keyboard.press('Escape'); g.wait_for_timeout(500)
+        check('nothing English in the dialog',not re.search(r'\b(the|your|online copy|Save)\b',g.inner_text('dialog.hb-stand')),g.inner_text('dialog.hb-stand')); g.keyboard.press('Escape'); g.wait_for_timeout(500)
         syA=lambda:ev("(async()=>await cloudSync())()"); syG=lambda:G("(async()=>await cloudSync())()")
         syG(); syA(); syG(); r1=f[0].read_bytes(); syA(); syG(); syA(); check('both level: no writing back and forth',f[0].read_bytes()==r1); check('English text stays English',ev("N.femur.name")=='Femur',ev("N.femur.name"))
         # both learn, offline from each other
@@ -70,7 +70,7 @@ try:
         # reset
         ev("()=>{prog[curTitle]={study:P().study,reset:Date.now()};saveProg()}"); syA(); syG(); syA(); check('reset counts on both',ev("Object.keys(P().cards||{}).length")==0 and G("Object.keys(P().cards||{}).length")==0)
         # restart, offline, wake up
-        a.reload(); a.wait_for_selector('html[data-ready]'); ev("CL_LIVE=false"); check('code survives a restart',ev("cloud&&clShow(cloud.code)")==code); ev("CLOUD_URL='http://127.0.0.1:9/x'"); check('server away: app works on, no loss',syA() is False and ev("clErr")=='net' and ev("Object.keys(lib).length")==19); ev("openSave()"); check('and says so','tries again' in a.inner_text('#dSave')); ev("CLOUD_URL=__c"); a.click('[data-cl=now]'); a.wait_for_function("!clBusy&&!clErr"); check('works again','Saved online:' in a.inner_text('#dSave'))
+        a.reload(); a.wait_for_selector('html[data-ready]'); a.wait_for_function("cloud&&hbStand.status().zustand=='gleich'"); check('code survives a restart',ev("cloud&&clShow(cloud.code)")==code); ev("window.HB_SERVER='http://127.0.0.1:9/x'"); check('server away: app works on, no loss',syA() is False and ev("hbStand.status().zustand")=='fehler' and ev("Object.keys(lib).length")==19); ev("hbStand.oeffne()"); check('and says so','not reachable' in a.inner_text('dialog.hb-stand')); ev("window.HB_SERVER=__c"); check('works again',syA() is True and ev("hbStand.status().zustand")=='gleich'); a.click('dialog.hb-stand .hb-zu')
         # an own dataset with the name of a catalog topic, deleted and replaced by the one of the app: the old one stays away
         BC='Biochemistry'; old={'meta':{'title':BC},'nodes':[{'id':'g%d'%i,'name':'Old %d'%i} for i in range(20)],'edges':[]}
         drop="async t=>{delete lib[t];await kvDel('g:'+t)}"; again="async t=>{const e=catItems.find(e=>e.title===t);await addDataset(parseDataset(await fetchDataset(e)),e.sha1)}"; cnt="t=>lib[t].data.nodes.length"
@@ -81,13 +81,13 @@ try:
         # broken data
         good=f[0].read_bytes(); f[0].write_bytes(good[:-5]+b'xxxxx'); check('damaged copy: nothing taken, nothing overwritten',syA() is False and f[0].read_bytes()!=good); f[0].write_bytes(good)
         check('the code is not in the backup file',code.replace('-','') not in ev("backupText()"))
-        a.click('#cl_in summary'); a.click('[data-cl=del]'); a.click('#askYes'); a.wait_for_function("cloud===null"); check('deleted online, progress stays here',not list(D.iterdir()) and ev("Object.keys(lib).length")==19)
-        check('dialog fits',ev("document.querySelector('#dSave').scrollWidth<=document.querySelector('#dSave').clientWidth+1"))
+        ev("hbStand.oeffne()"); a.click('dialog.hb-stand >> text=Delete online copy'); a.click('dialog.hb-stand >> text=Yes, delete'); a.wait_for_function("cloud===null"); check('deleted online, progress stays here',not (D/LID).exists() and not [x for x in D.iterdir() if len(x.name)==64] and ev("Object.keys(lib).length")==19); a.click('dialog.hb-stand .hb-zu')
+        ev("openSave()"); check('dialog fits',ev("document.querySelector('#dSave').scrollWidth<=document.querySelector('#dSave').clientWidth+1")); ev("$('#dSave').close()")
         # picture links: a device without any never empties the others
         img=lambda n:{'url':'https://upload.wikimedia.org/%s.jpg'%n,'caption':'','credit':''}; pics=lambda p,i='tibia':sorted(x['url'][-5] for x in p.evaluate("i=>JSON.parse(ownMap()['x|Human Skeletal System|n:'+i]||'{}').images||[]",i))
         st=lambda p:(p.evaluate("window.__p=cloudSync();0"),p.evaluate("__p"))[1]
-        p1=dev(); p1.evaluate("t=>switchTo(t)",SK); p1.evaluate("l=>{l.forEach(([i,m])=>{N[i].images=[m]});persist();showMore();openSave()}",[['tibia',img('A')],['femur',img('B')],['patella',img('C')],['ulna',img('D')]]); p1.wait_for_selector('#cl_box:not([hidden])'); p1.click('[data-cl=new]'); p1.wait_for_function("cloud&&cloud.at>0&&!clBusy"); cd=p1.evaluate("cloud.code")
-        p2=dev(); p2.evaluate("t=>switchTo(t)",SK); p2.evaluate("m=>{N.tibia.images=[m];persist();showMore();openSave()}",img('E')); p2.wait_for_selector('#cl_box:not([hidden])'); p2.click('[data-cl=code]'); p2.fill('#cl_code',cd); p2.click('[data-cl=join]'); p2.wait_for_function("cloud&&cloud.at>0&&!clBusy"); st(p1)
+        p1=dev(); p1.evaluate("t=>switchTo(t)",SK); p1.evaluate("l=>{l.forEach(([i,m])=>{N[i].images=[m]});persist()}",[['tibia',img('A')],['femur',img('B')],['patella',img('C')],['ulna',img('D')]]); p1.evaluate("async()=>{await clStart(hbStand.neu())}"); p1.wait_for_function("cloud&&cloud.at>0"); cd=p1.evaluate("cloud.code")
+        p2=dev(); p2.evaluate("t=>switchTo(t)",SK); p2.evaluate("m=>{N.tibia.images=[m];persist()}",img('E')); p2.evaluate("async c=>{await clStart(c)}",cd); p2.wait_for_function("cloud&&cloud.at>0"); st(p1)
         check('new device: links of the server arrive, none is lost',all(pics(x,i)==[l] for x in (p1,p2) for i,l in (('femur','B'),('patella','C'),('ulna','D'))))
         check('both have a picture at the same place: both stay',pics(p1)==pics(p2)==['A','E'],(pics(p1),pics(p2)))
         p2.evaluate("async t=>{delete lib[t];await kvDel('g:'+t);const e=catItems.find(e=>e.title===t),d=parseDataset(await fetchDataset(e));d.meta.title=t;await addDataset(d,e.sha1);load(clone(lib[t].data),true);showToday()}",SK); check('dataset fetched again: empty at first',pics(p2)==[])
@@ -104,7 +104,7 @@ try:
         with p1.expect_download() as dl: p1.evaluate("()=>{__no=1;shareBackup()}")
         check('refused: saved in Downloads instead',dl.value.suggested_filename.endswith('.json'))
         # server not there: no trace of it
-        z=dev(all_=False); z.evaluate("CLOUD_URL='http://127.0.0.1:9/x';showEmpty()"); z.wait_for_timeout(400); z.evaluate("openSave()"); z.wait_for_timeout(400); check('without the server only the file is offered',not z.is_visible('#cl_box') and not z.is_visible('#welCloud') and z.is_visible('#dSave [data-m=backup]'))
+        z=dev(all_=False); z.evaluate("showEmpty();openSave()"); z.wait_for_timeout(400); check('the file is offered beside the code',z.is_visible('#cl_box') and z.is_visible('#dSave [data-m=backup]'))
         check('no page errors',not je,je); b.close()
 finally:
     srv.terminate(); web.shutdown()

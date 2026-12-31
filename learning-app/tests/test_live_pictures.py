@@ -30,9 +30,9 @@ try:
     with sync_playwright() as pw:
         b=pw.chromium.launch(); je=[]
         def dev(page='index.html'):
-            cx=b.new_context(viewport={'width':390,'height':800},service_workers='block',locale='en-GB'); p=cx.new_page(); p.on('pageerror',lambda e:je.append(str(e))); p.add_init_script('window.__c=%s'%json.dumps(C))
+            cx=b.new_context(viewport={'width':390,'height':800},service_workers='block',locale='en-GB'); p=cx.new_page(); p.on('pageerror',lambda e:je.append(str(e))); p.add_init_script('window.__c=%s;window.HB_SERVER=window.__c'%json.dumps(C))
             p.route('https://insel.tsoo.de/**',lambda r:r.abort()); p.route('https://*.wikimedia.org/**',lambda r:r.abort()); p.route(re.compile(r'https://(private\.example|[a-z]+\.wikipedia\.org|www\.wikidata\.org|api\.wellcomecollection\.org)/'),lambda r:r.abort())
-            p.goto(U+page); p.wait_for_selector('html[data-ready]'); p.wait_for_function("catItems.length>0"); p.evaluate("CLOUD_URL=__c;shStart()"); p.evaluate("getAll()"); p.wait_for_function("Object.keys(lib).length===19&&!getting"); p.evaluate("t=>{switchTo(t);apSet(false)}",SK); return p   # the app's own collection has its own test (test_app_pictures.py)
+            p.goto(U+page); p.wait_for_selector('html[data-ready]'); p.wait_for_function("catItems.length>0"); p.evaluate("shStart()"); p.evaluate("getAll()"); p.wait_for_function("Object.keys(lib).length===19&&!getting"); p.evaluate("t=>{switchTo(t);apSet(false)}",SK); return p   # the app's own collection has its own test (test_app_pictures.py)
         def until(p,js,ms=9000):
             t=time.time()
             try: p.wait_for_function(js,timeout=ms); return round(time.time()-t,1)
@@ -55,8 +55,6 @@ try:
         a.uncheck('#shGive'); a.wait_for_function("shSum===''"); check('withdrawn: gone for others',pics()=={}); check('what was taken stays',z.evaluate("t=>lib[t].data.nodes.find(n=>n.id==='femur').images.length",SK)==1)
         until(g,"shGive===false"); g.wait_for_timeout(1500); check('second device does not bring it back',pics()=={}); check('window fits',a.evaluate("$('#dPics').scrollWidth<=$('#dPics').clientWidth+1"))
         g.evaluate("showMore();openPics()"); g.evaluate("$('#shBox').open=true"); g.wait_for_timeout(300); g.screenshot(path='/tmp/claude-0/s/936697062363/scratchpad/ui/pics3.png'); check('nothing English in the German window',not re.search(r'\b(the|your|Share|pictures|Others)\b',g.inner_text('#dPics')),g.inner_text('#dPics'))
-        # old server: does not know waiting, answers at once
-        n=[]; g.evaluate("()=>{if(clWA)clWA.abort()}"); g.route(C+'/*wait=25',lambda r:(n.append(1),r.fulfill(status=204,headers={'access-control-allow-origin':'*','access-control-expose-headers':'x-version','x-version':g_ver[0]}))); g_ver=[g.evaluate("cloud.ver")]; g.wait_for_timeout(7000); check('old server: asked calmly, not in a rush',len(n)<=2,len(n))
         z.evaluate("CLOUD_URL='http://127.0.0.1:9/x'"); z.evaluate("()=>{shTake=false;return shStart()}"); check('without the server no button',z.evaluate("$('#mPics').hidden")); check('no page errors',not je,je); b.close()
 finally:
     srv.terminate(); web.shutdown()

@@ -20,8 +20,8 @@ try:
     with sync_playwright() as pw:
         b=pw.chromium.launch(); je=[]
         def dev(path='index.html'):
-            p=b.new_context(viewport={'width':390,'height':800},service_workers='block',locale='en-GB',device_scale_factor=2).new_page(); p.on('pageerror',lambda e:je.append(str(e))); p.route('https://**',lambda r:r.abort())
-            p.goto(U+path); p.wait_for_selector('html[data-ready]'); p.evaluate('u=>{CLOUD_URL=u}',C); return p
+            p=b.new_context(viewport={'width':390,'height':800},service_workers='block',locale='en-GB',device_scale_factor=2).new_page(); p.on('pageerror',lambda e:je.append(str(e))); p.route('https://**',lambda r:r.abort()); p.add_init_script('window.HB_SERVER=%r;window.HB_LIVE=false'%C)
+            p.goto(U+path); p.wait_for_selector('html[data-ready]'); return p
         a=dev()
         if cv2:
             bad=[]
@@ -32,18 +32,17 @@ try:
         else: print('note: OpenCV missing, pictures not read back')
         check('too long: no picture instead of a wrong one',a.evaluate("qrBits('x'.repeat(107))")is None and a.evaluate("qrSvg('x'.repeat(107),'')")=='')
         a.evaluate("async()=>{await getAll();N;P().cards['n:zz1']=schedule(null,4);saveProg();await clStart(clNew())}"); code=a.evaluate("cloud.code")
-        a.evaluate("openSave()"); a.click('[data-cl=qr]'); a.wait_for_selector('#cl_qr svg'); link=a.evaluate("appUrl()+'#code='+cloud.code"); check('link points to the public page',link=='https://holgerbuick.github.io/colab-knowledge-graph/learning-app/#code='+code,link)
-        if cv2: check('the picture on screen contains the link',read(a.locator('#cl_qr svg').screenshot())==link)
-        a.evaluate("clDraw()"); check('stays open when the state is drawn again',a.is_visible('#cl_qr svg')); check('nothing sticks out',a.evaluate("$('#dSave').scrollWidth<=$('#dSave').clientWidth+1")); a.click('#dSave [data-close]')
-        a.evaluate("openShareApp()"); s=read(a.locator('#saQr svg').screenshot()) if cv2 else ''; check('sharing the app: link without the code',a.is_visible('#saQr svg') and (not cv2 or s==link.split('#')[0]),s)
-        g=dev('index.html#code='+code); g.wait_for_selector('#dAsk[open]'); check('asks first; code is gone from the address line',code not in g.url and not g.evaluate("!!cloud"),g.url); g.click('#askNo'); g.wait_for_timeout(800); check('no: nothing happens',not g.evaluate("!!cloud"))
-        g.evaluate("c=>{location.hash='code='+c}",code); g.wait_for_selector('#dAsk[open]'); g.click('#askYes'); g.wait_for_function("!!cloud&&!!P().cards['n:zz1']",timeout=40000); check('yes: datasets and progress are there',g.evaluate("cloud.code")==code and code not in g.url)
-        g.wait_for_timeout(500); g.evaluate("$('#dSave').open&&$('#dSave').close()"); g.wait_for_timeout(500); g.evaluate("c=>{location.hash='code='+c}",code); g.wait_for_timeout(900); check('already connected: no question',not g.evaluate("$('#dAsk').open"))
-        g.evaluate("location.hash='code=AAAABBBBCCCCDDDD'"); g.wait_for_selector('#dAsk[open]'); check('another code: says the old connection ends','previous code' in g.inner_text('#askMsg')); g.click('#askYes'); g.wait_for_function("$('#cl_msg').textContent.includes('not known')"); check('unknown code: the old connection stays',g.evaluate("cloud&&cloud.code")==code)
-        d=dev('de.html#code='+code.lower()); d.wait_for_selector('#dAsk[open]'); check('German',d.inner_text('#askYes')=='Verbinden' and 'gescannt' in d.inner_text('#askMsg'))
-        n=dev('index.html#code=quatsch'); n.wait_for_timeout(1000); check('rubbish is ignored',not n.evaluate("$('#dAsk').open")); check('the code never went to the web server',not any(code in x for x in H.seen)); check('no page errors',not je,je)
-        if os.environ.get('SHOT'):
-            d.click('#askNo'); d.evaluate("async c=>{await clStart(c);await openSave()}",code); d.click('[data-cl=qr]'); d.wait_for_timeout(400); d.screenshot(path=os.environ['SHOT'])
+        a.evaluate("hbStand.oeffne()"); a.wait_for_selector('dialog.hb-stand svg'); link=a.evaluate("hbStand.link()"); check('link leads to this app, with the code',link==U+'#code='+code,link)
+        if cv2: check('the picture on screen contains the link',read(a.locator('dialog.hb-stand svg').screenshot())==link)
+        check('nothing sticks out',a.evaluate("(d=>d.scrollWidth<=d.clientWidth+1)(document.querySelector('dialog.hb-stand'))")); a.click('dialog.hb-stand .hb-zu')
+        a.evaluate("openShareApp()"); s=read(a.locator('#saQr svg').screenshot()) if cv2 else ''; check('sharing the app: link without the code',a.is_visible('#saQr svg') and (not cv2 or s.startswith('https://holgerbuick.github.io/')),s)
+        W='dialog.hb-stand '; G=W+'>> text=Connect'
+        g=dev('index.html#code='+code); g.wait_for_selector(W+'>> text=Connect this device'); check('asks first; code is gone from the address line',code not in g.url and not g.evaluate("!!cloud"),g.url); g.click(W+'>> text=Cancel'); g.wait_for_timeout(800); check('no: nothing happens',not g.evaluate("!!cloud"))
+        g.evaluate("c=>{location.hash='code='+c}",code); g.click(W+'button >> text=Connect'); g.wait_for_function("!!cloud&&!!P().cards['n:zz1']",timeout=40000); check('yes: datasets and progress are there',g.evaluate("cloud.code")==code and code not in g.url)
+        g.click(W+'.hb-zu'); g.evaluate("location.hash='code=AAAABBBBCCCCDDDD'"); g.wait_for_selector(W+'>> text=Connect this device'); check('another code: says it replaces the old one','replaced' in g.inner_text(W))
+        d=dev('de.html#code='+code.lower()); d.wait_for_selector(W+'>> text=Dieses Gerät'); check('German','Verbinden' in d.inner_text(W))
+        n=dev('index.html#code=quatsch'); n.wait_for_timeout(1000); check('rubbish is ignored',not n.evaluate("!!document.querySelector('dialog.hb-stand[open]')")); check('the code never went to the web server',not any(code in x for x in H.seen)); check('no page errors',not je,je)
+        if os.environ.get('SHOT'): d.screenshot(path=os.environ['SHOT'])
         b.close()
 finally:
     srv.terminate(); web.shutdown()

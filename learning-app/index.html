@@ -9,7 +9,7 @@
 // Alle Apps liegen unter derselben Adresse und teilen sich darum die Wahl; offene Fenster ziehen sofort mit.
 // Knöpfe mit data-aussehen="dunkel|hell|auto" schalten um. Die Farben macht jede App selbst: html[data-theme=light].
 (() => {
-  // Im Baukasten braucht keine App den Knopf dorthin. Hier, weil diese Datei vor dem ersten Bild läuft: So blitzt er nie auf.
+  // In der Konsole braucht keine App den Knopf dorthin. Hier, weil diese Datei vor dem ersten Bild läuft: So blitzt er nie auf.
   if (window.parent !== window) document.head.appendChild(Object.assign(document.createElement('style'), { textContent: '.bk-knopf{display:none!important}' }));
   const NAME = 'hb:aussehen', geraet = matchMedia('(prefers-color-scheme: light)'), wurzel = document.documentElement;
   let bisZu;   // gilt, wenn der Browser nichts speichern darf
@@ -29,28 +29,28 @@
 })();
 </script>
 <script>window.hbZurueckSelbst=true;/* Zurück am Anfang macht die Lern-App selbst */</script>
-<script>// Das Gemeinsame im Menü ⋯ und in der Leiste oben jeder App (baukasten VERTRAG.md, „Gemeinsame Bedienung“). Liegt nur im Baukasten, die Apps laden sie von /baukasten/.
-// Die Leiste: links der Name (Klasse hb-name), rechts Lego-Knopf (bk-knopf) und ⋯ (hb-mehr), Knöpfe mit Klasse hb-rund.
+<script>// Das Gemeinsame im Menü ⋯ und in der Leiste oben jeder App (baukasten VERTRAG.md, „Gemeinsame Bedienung“). Liegt nur in der Konsole, die Apps laden sie von /baukasten/.
+// Die Leiste: links der Name (Klasse hb-name), rechts Konsolen-Knopf (bk-knopf) und ⋯ (hb-mehr), Knöpfe mit Klasse hb-rund.
 // Maße und Schrift stehen hier; wo die Leiste liegt und welche Farben sie hat, sagt die App: oben 8px (plus Rand des Geräts), seitlich 10px, Abstand 8px.
 // Werkzeugleisten tragen die Klasse hb-werk (siehe WERKSTIL).
 // Eigene Knöpfe einer App im Menü ⋯ bekommen die Klasse hb-k, dann sehen sie aus wie die gemeinsamen.
 // <hb-menue name="…"> zeigt immer in derselben Reihenfolge: Als App installieren · Als Datei herunterladen · App teilen ·
 // Auf allen Geräten (wenn die App stand.js lädt) · Hell oder dunkel · Impressum. Was nur eine App hat, steht daneben, nicht hier drin.
-// Der erste Platz bleibt nie leer: installieren, im Baukasten „Allein öffnen und installieren“, danach „Ist als App installiert“.
+// Der erste Platz bleibt nie leer: installieren, in der Konsole „Allein öffnen und installieren“, danach „Ist als App installiert“.
 // Merkmale: name, adresse (zum Teilen), datei und datei-zusatz (Download), recht (eigene Impressum-Seite).
 // Fenster: Am Handy kommt jedes von unten (jeder modale <dialog>, sonst Klasse hb-blatt), zu geht es mit ✕ oben rechts (hb-zu)
 // oder durch Antippen daneben. Kopfzeile mit Titel: <div class="hb-kopf"><b class="hb-titel">…</b><button class="hb-zu">✕</button></div>
 // Aufklapp-Listen (<select>) sehen in jeder App gleich aus und kommen am Handy von unten.
 // Zurück-Taste: 1. schließt das zuletzt Geöffnete (Fenster wie oben; alles andere mit data-hb-zurueck="Wähler des Knopfs, der es schließt"),
 // 2. geht durch die Ansichten rückwärts (history.pushState, das macht die App selbst), 3. verlässt die installierte App erst beim zweiten Mal.
-// Suche: <hb-suche platz="Struktur suchen"> links vom Lego-Knopf ist in jeder App dieselbe Lupe mit demselben Fenster: Sie fragt window.hbSuche und zeigt die Funde.
+// Suche: <hb-suche platz="Struktur suchen"> links vom Konsolen-Knopf ist in jeder App dieselbe Lupe mit demselben Fenster: Sie fragt window.hbSuche und zeigt die Funde.
 // Mit dem Merkmal `breit` steht neben der Lupe, was man suchen kann. window.hbSuche.mehr = text => Element hängt unten etwas an (z. B. „im Internet suchen“).
-// Im Baukasten gibt es nur ein Suchfeld, das oben. Das der App (hb-suche als Element oder Klasse) ist dort weg. Damit nichts verloren geht, fragt der Baukasten sie mit:
+// In der Konsole gibt es nur ein Suchfeld, das oben. Das der App (hb-suche als Element oder Klasse) ist dort weg. Damit nichts verloren geht, fragt die Konsole sie mit:
 // window.hbSuche = text => [{ name, text, id, tu, guete, auch }] (auch als Promise), das Beste zuerst. `id` wie bei `gewaehlt`, `tu` öffnet den Fund und meldet ihn
 // wie nach dem Antippen. `guete` (0 = genau so heißt es, je höher, desto schlechter) rechnet hbGuete aus, `auch` ist der andere Name, unter dem es gefunden wurde.
-// Kommt noch mehr, weil gerade geladen wird, trägt die Liste `laedt = true`: Der Baukasten zeigt sie schon und fragt gleich noch einmal.
+// Kommt noch mehr, weil gerade geladen wird, trägt die Liste `laedt = true`: Die Konsole zeigt sie schon und fragt gleich noch einmal.
 // `aehnlich` an der Liste sagt: Genau das gibt es nicht, aber Ähnliches.
-// window.hbSuche.alles = true sagt: Hier ist alles dabei, was die App zeigen kann, allein findet sie dasselbe. Fehlt es, hilft der Baukasten mit den Büchern aus.
+// window.hbSuche.alles = true sagt: Hier ist alles dabei, was die App zeigen kann, allein findet sie dasselbe. Fehlt es, hilft die Konsole mit den Büchern aus.
 // hbRegister(dinge, namen) sucht in einer Liste nach diesen Regeln, dann braucht hbSuche nur noch die Funde zu beschriften.
 // Eine App, die das Dritte selbst macht, setzt vorher window.hbZurueckSelbst = true.
 // Eine App, die beim Teilen oder Installieren mehr kann, fängt 'hb-teilen' oder 'hb-installieren' mit preventDefault() ab.
@@ -292,7 +292,7 @@ ${WAHL} option{min-height:48px;font-size:16px}}}`;
       return aus.sort((a, b) => a.guete - b.guete || a.lang - b.lang || a.i - b.i).slice(0, anzahl);
     };
   };
-  // Der Baukasten sucht hier mit. Nur Seiten derselben Adresse dürfen fragen: Die Funde können Eigenes enthalten.
+  // Die Konsole sucht hier mit. Nur Seiten derselben Adresse dürfen fragen: Die Funde können Eigenes enthalten.
   const funde = new Map(); let fund = 0;
   if (drin) addEventListener('message', async e => {
     const { jsonrpc, id, method, params } = e.data ?? {}; if (jsonrpc !== '2.0' || e.source !== window.parent || e.origin !== location.origin) return;
@@ -304,7 +304,7 @@ ${WAHL} option{min-height:48px;font-size:16px}}}`;
     window.parent.postMessage({ jsonrpc: '2.0', id, result: { treffer, laedt: !!l.laedt, alles: !!window.hbSuche?.alles } }, e.origin);
   });
   const alle = new Set(), neu = () => alle.forEach(m => m.male());
-  // Die Lupe allein: dasselbe hbSuche, das auch der Baukasten fragt, also dieselben Funde
+  // Die Lupe allein: dasselbe hbSuche, das auch die Konsole fragt, also dieselben Funde
   const SUCHE = { de: { suchen: 'Suchen', zu: 'Schließen', nichts: 'Nichts gefunden.', aehnlich: 'Nichts gefunden. Ähnlich:', laedt: 'Suche …', auch: 'auch' }, en: { suchen: 'Search', zu: 'Close', nichts: 'Nothing found.', aehnlich: 'Nothing found. Similar:', laedt: 'Searching …', auch: 'also' } };
   const LUPE = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>';
   const SUCHSTIL = `hb-suche{display:block;flex:none;pointer-events:auto}hb-suche[breit]{flex:0 1 420px;min-width:44px;margin-left:auto}
@@ -375,7 +375,7 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
         const a = angebot; angebot = null; await a.prompt();
         if ((await a.userChoice).outcome === 'accepted') { fertig = true; neu(); }
       });
-      // Nie einfach weg, sonst sucht man den Knopf: Im Baukasten führt er zur App allein, ist sie installiert, steht das da.
+      // Nie einfach weg, sonst sucht man den Knopf: In der Konsole führt er zur App allein, ist sie installiert, steht das da.
       const adresse = () => this.getAttribute('adresse') || location.origin + location.pathname.replace(/index\.html$/, '');
       const platz = location.protocol === 'file:' ? null
         : drin ? neues('a', { className: 'hb-k hb-inst', href: adresse(), target: '_blank', rel: 'noopener' }, w.allein)
@@ -393,7 +393,7 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
         } catch (f) { if (f.name !== 'AbortError') melde.textContent = url; }
       });
       teilen.hidden = drin;
-      // In jeder App derselbe Weg zum Abgleich (stand.js). Im Baukasten steht er einmal, in dessen Menü.
+      // In jeder App derselbe Weg zum Abgleich (stand.js). In der Konsole steht er einmal, in dessen Menü.
       const geraete = window.hbStand && !drin && location.protocol !== 'file:' && knopf('hb-geraete', w.alle, () => { this.closest('dialog')?.close(); window.hbStand.oeffne(); });
       const ton = neues('div', { className: 'hb-ton' }); ton.setAttribute('role', 'group'); ton.setAttribute('aria-label', w.ton);
       for (const t of ['dunkel', 'hell', 'auto']) { const k = knopf('', w[t]); k.dataset.aussehen = t; ton.append(k); }
@@ -409,6 +409,383 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Knowledge &amp; Study App</title>
 <script>/* the language chosen last */try{var l=localStorage.getItem('wg_lang'),h=document.documentElement.lang;if(l&&l!==h&&/^(de|en)$/.test(l)&&/^http/.test(location.protocol))location.replace((l==='de'?'de.html':'index.html')+location.search+location.hash);else if(!l&&h==='de')localStorage.setItem('wg_lang','de')}catch(e){}</script>
+<script id="stand" data-app="lernapp">
+// Speichern und Abgleichen für alle Apps (VERTRAG.md, „Speichern und Abgleichen“). Liegt nur hier, die Apps laden sie von /baukasten/:
+//   als <script src="/baukasten/stand.js" data-app="cubeswap"> vor menue.js, so steht im Menü ⋯ „Auf allen Geräten“.
+// Eine App speichert wie immer in localStorage. Was davon auf alle Geräte mitwandert und wie zwei Stände zusammenkommen,
+// steht unten im Verzeichnis, nirgends sonst. Ändert sich etwas von außen, meldet das Fenster `hb-stand` ({ keys }):
+// Die App liest dann neu, was sie davon im Arbeitsspeicher hält, sonst schreibt sie den alten Stand zurück.
+// Ohne Konto: ein Code (hb:code) für alle Apps. Zum Server gehen nur unlesbare Daten
+// (colab-knowledge-graph/learning-app/server/lernstand.mjs), eine Datei je App und eine für das, was alle teilen (`alle`).
+(() => {
+  if (window.hbStand) return;
+  // Wie zwei Stände zusammenkommen:
+  //   'wert'          ein Ganzes, das Neuere gilt        { wert:1, ohne:[…] }  ebenso, diese Felder allein zählen nicht als Änderung
+  //   'je'            je Eigenschaft das Neuere           'menge'               Liste ohne Doppeltes: beides zusammen, Gelöschtes bleibt weg
+  //   { liste:'id' }  Liste von Dingen mit Kennung        { feld:…, … }         nur diese Felder eines Gegenstands
+  // `geraet`: bleibt auf diesem Gerät (mit * am Ende: alle, die so anfangen). Jeder Schlüssel einer App steht in einem von beiden.
+  const APPS = {
+    alle: { mit:{ 'hb:kartensets':'wert', 'hb:lernliste':'menge' }, geraet:['hb:code', 'hb:aussehen', 'hb:stand:*'] },
+    baukasten: { mit:{ 'baukasten:gruppen':{ eigene:'menge', weg:'menge', namen:'je' }, 'baukasten:gleich':{ ja:'je', nein:'je' }, 'baukasten:ohneHand':'menge' },
+      geraet:['baukasten:zuletzt', 'baukasten:fenster', 'baukasten:ansichten:*', 'baukasten:teiler', 'baukasten:drehverbunden'] },
+    humanmed: { mit:{ 'humanmed-puzzle':{ wahl:'wert', 'stände':'je', weiter:'wert' } }, geraet:['humanmed-deckkraft'] },
+    cubeswap: { mit:{ 'cubeswap-done':'menge', 'cubeswap-album':'je', 'cubeswap-best':'je', 'cubeswap-daily':'wert', 'cubeswap-save':{ wert:1, ohne:['elapsed'] }, 'cubeswap-looks':'je' },
+      geraet:['cubeswap-ball', 'cubeswap-game', 'cubeswap-game-baukasten', 'cubeswap-view', 'cubeswap-see', 'cubeswap-sound', 'cubeswap-lang', 'cubeswap-tour', 'cubeswap-heavy', 'cubeswap-mode', 'cubeswap-size', 'cubeswap-relax', 'cubeswap-photo', 'cubeswap-look'] },
+    radio: { mit:{ 'rtm-merk':{ liste:'id' }, 'rtm-hist':{ liste:'id' }, 'rtm-heard':'menge', 'rtm-favs':{ liste:'uuid' } },
+      geraet:['rtm-last', 'rtm-vol', 'rtm-lang', 'rtm-dead', 'rtm-nocors2', 'rtm-globe', 'rtm-globe-dots', 'rtm-presets'] },
+    fernseher: { mit:{ 'fernseher:eigen':'je', 'fernseher:design':'wert', 'fernseher:youtube':'wert' }, geraet:['fernseher:nurvideo', 'fernseher:filme', 'fernseher:behalten'] },
+    chemie: { mit:{ 'chemie:netz':{ liste:'id' } }, geraet:['chemie:art', 'chemie:buchstaben', 'chemie:zuletzt'] },
+    globus: { mit:{}, geraet:['sprache', 'name'] },
+    sternwarte: { mit:{}, geraet:[] },
+    // Die Lern-App speichert in IndexedDB, darum mischt sie ihren Stand selbst (hbStand.quelle). Code, Server, Verschlüsselung,
+    // Live und Fenster sind dieselben. `eigen`: Name ihrer Datei beim Server, `auch`: was sie dort sonst noch ablegt
+    lernapp: { mit:{}, geraet:['wg_*'], eigen:'lernapp', auch:['lernapp-share:'] },
+  };
+
+  const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', CODE = 'hb:code', ALT = 200 * 864e5;
+  const server = () => window.HB_SERVER || 'https://insel.tsoo.de/api/lernstand';
+  const skript = document.currentScript, app = skript?.dataset.app || '', drin = window.parent !== window;
+  const namen = ['alle', app].filter(n => APPS[n] && Object.keys(APPS[n].mit).length);
+  const lade = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const setze = (k, w) => { try { w == null ? localStorage.removeItem(k) : localStorage.setItem(k, w); return true; } catch { return false; } };
+  const json = t => { try { return JSON.parse(t); } catch { return undefined; } };
+  const fest = x => JSON.stringify(x, (_, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v);
+  const summe = x => { let h = 2166136261; const t = fest(x); for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return t.length.toString(36) + '.' + (h >>> 0).toString(36); };
+  const dings = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  const felder = a => typeof a === 'object' && !a.liste && !a.wert;
+
+  // ---------- Stand <-> einzelne Einträge ----------
+  // Ein Eintrag: Weg (Schlüssel, Feld, …) -> Wert. Jeder trägt seine eigene Uhrzeit, so gehen zwei Änderungen nie gegeneinander verloren.
+  function zerlege(art, x, weg, aus) {
+    if (x === undefined || x === null) return;
+    if (art === 'wert' || art.wert) aus.set(JSON.stringify(weg), x);
+    else if (art === 'je') for (const [k, v] of Object.entries(dings(x))) aus.set(JSON.stringify([...weg, k]), v);
+    else if (art === 'menge') for (const v of Array.isArray(x) ? x : []) aus.set(JSON.stringify([...weg, JSON.stringify(v)]), 1);
+    else if (art.liste) for (const v of Array.isArray(x) ? x : []) { if (v?.[art.liste] != null) aus.set(JSON.stringify([...weg, String(v[art.liste])]), v); }
+    else for (const [f, a] of Object.entries(art)) zerlege(a, dings(x)[f], [...weg, f], aus);
+  }
+  function baue(art, alt, weg, da) {
+    const eins = JSON.stringify(weg), unter = () => { const vorn = eins.slice(0, -1) + ',', l = []; for (const [k, v] of da) if (k.startsWith(vorn)) l.push([JSON.parse(k).at(-1), v]); return l; };
+    if (art === 'wert' || art.wert) return da.get(eins);
+    if (art === 'je') {
+      const m = new Map(unter()), l = Object.keys(dings(alt)).filter(k => m.has(k)).map(k => [k, m.get(k)]);
+      return Object.fromEntries([...l, ...[...m].filter(([k]) => !(k in dings(alt)))]);
+    }
+    if (art === 'menge' || art.liste) {   // Reihenfolge wie hier, Neues von anderswo nach vorn (die Listen haben das Neueste oben)
+      const kennung = v => art.liste ? String(v?.[art.liste]) : JSON.stringify(v), m = new Map(unter()), hier = Array.isArray(alt) ? alt : [], schon = new Set(hier.map(kennung));
+      const wert = (k, v) => art.liste ? v : json(k);
+      return [...[...m].filter(([k]) => !schon.has(k)).map(([k, v]) => wert(k, v)), ...hier.filter(v => m.has(kennung(v))).map(v => wert(kennung(v), m.get(kennung(v))))];
+    }
+    const aus = { ...dings(alt) };
+    for (const [f, a] of Object.entries(art)) { const v = baue(a, aus[f], [...weg, f], da); if (v === undefined) delete aus[f]; else aus[f] = v; }
+    return aus;
+  }
+  const kennt = (mit, weg) => { let a = mit[weg[0]]; let i = 1; while (a && felder(a)) a = a[weg[i++]]; return !!a; };
+  const wertVon = (art, roh) => roh === null ? undefined : art === 'wert' ? roh : json(roh);
+  const rohVon = (art, x) => x === undefined ? null : art === 'wert' ? x : JSON.stringify(x);
+  const abdruck = (name, k, v) => { const art = APPS[name].mit[JSON.parse(k)[0]]; if (art?.ohne && v && typeof v === 'object') v = Object.fromEntries(Object.entries(v).filter(([f]) => !art.ohne.includes(f))); return summe(v); };
+
+  // Was auf diesem Gerät liegt, mit den gemerkten Uhrzeiten (hb:stand:<App>: { c: abgeglichen mit, e: { Weg: [Zeit, Abdruck] | [Zeit] gelöscht } })
+  function sieh(name) {
+    const merk = json(lade('hb:stand:' + name)), erst = !merk?.e, s = { c:merk?.c ?? '', e:merk?.e ?? {} }, da = new Map(), unklar = new Set();
+    for (const [key, art] of Object.entries(APPS[name].mit)) { const roh = lade(key), x = wertVon(art, roh); if (roh !== null && x === undefined) unklar.add(key); else zerlege(art, x, [key], da); }
+    let neu = false; const jetzt = erst ? 0 : Date.now();
+    for (const [k, v] of da) { const h = abdruck(name, k, v); if (s.e[k]?.[1] !== h) { s.e[k] = [jetzt, h]; neu = true; } }
+    for (const [k, v] of Object.entries(s.e)) {
+      const weg = JSON.parse(k);
+      if (v.length > 1 && !da.has(k) && !unklar.has(weg[0]) && kennt(APPS[name].mit, weg)) { s.e[k] = [Date.now()]; neu = true; }
+      else if (v.length === 1 && Date.now() - v[0] > ALT) delete s.e[k];
+    }
+    if (neu || erst) setze('hb:stand:' + name, JSON.stringify(s));
+    return { s, da, neu:neu && !erst };
+  }
+  /** Fremden Stand mit dem eigenen zusammenführen, das Ergebnis speichern. Gibt den Stand zum Hochladen. */
+  function fuege(name, fremd, id) {
+    const { s, da } = sieh(name), mit = APPS[name].mit, erstes = s.c !== id;   // zum ersten Mal mit diesem Code: was dort liegt, geht vor
+    const holen = new Set();
+    for (const [k, r] of Object.entries(fremd)) {
+      const weg = JSON.parse(k); if (!kennt(mit, weg)) continue;
+      const h = s.e[k], lebt = r.length > 1;
+      const gilt = !h ? true : erstes ? lebt || h.length === 1 : r[0] > h[0] || r[0] === h[0] && lebt && h[1] !== abdruck(name, k, r[1]);
+      if (!gilt) continue;
+      if (lebt) { da.set(k, r[1]); s.e[k] = [r[0], abdruck(name, k, r[1])]; } else { da.delete(k); s.e[k] = [r[0]]; }
+      holen.add(weg[0]);
+    }
+    const keys = [];
+    for (const key of holen) {
+      const art = mit[key], roh = lade(key), alt = wertVon(art, roh), x = baue(art, alt, [key], da), leer = x !== null && typeof x === 'object' && !Object.keys(x).length;
+      if (roh === null && leer || fest(alt) === fest(x)) continue;
+      if (!setze(key, rohVon(art, x))) throw Error('speicher voll');
+      keys.push(key);
+    }
+    setze('hb:stand:' + name, JSON.stringify(s));
+    const oben = { ...fremd };
+    for (const [k, v] of Object.entries(s.e)) if (v.length === 1) oben[k] = v; else if (da.has(k)) oben[k] = [v[0], da.get(k)];
+    if (keys.length) melde(keys);
+    return oben;
+  }
+  const melde = keys => { gesehen.clear(); dispatchEvent(new CustomEvent('hb-stand', { detail:{ keys } })); };
+
+  // ---------- Verschlüsselt zum Server ----------
+  const lies = t => { const c = String(t ?? '').toUpperCase().replace(/[\s-]/g, ''); return c.length === 16 && [...c].every(x => ABC.includes(x)) ? c : ''; };
+  const code = () => lies(lade(CODE)), zeige = c => c.match(/.{4}/g)?.join('-') ?? '';
+  const sha = async t => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
+  const durch = async (b, s) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
+  const stamm = name => APPS[name].eigen ?? 'hb-stand-' + name;
+  const hex = async t => [...await sha(t)].map(b => b.toString(16).padStart(2, '0')).join('');
+  const kennung = (name, c) => hex(`${stamm(name)}-id:${c}`);
+  const schluessel = async (name, c) => crypto.subtle.importKey('raw', await sha(`${stamm(name)}-key:${c}`), 'AES-GCM', false, ['encrypt', 'decrypt']);
+  async function hole(pfad, o = {}, frist = 20000) {
+    const a = new AbortController(), t = setTimeout(() => a.abort(), frist);
+    try { return await fetch(server() + '/' + pfad, { ...o, signal:a.signal, credentials:'omit', referrerPolicy:'no-referrer' }); } finally { clearTimeout(t); }
+  }
+  async function auf(name, c, u) {
+    const b = new Uint8Array(await crypto.subtle.decrypt({ name:'AES-GCM', iv:u.slice(1, 13) }, await schluessel(name, c), u.slice(13)));
+    return JSON.parse(new TextDecoder().decode(u[0] ? await durch(b, new DecompressionStream('gzip')) : b));
+  }
+  async function zu(name, c, daten) {
+    const b = await durch(new TextEncoder().encode(JSON.stringify(daten)), new CompressionStream('gzip')), iv = crypto.getRandomValues(new Uint8Array(12));
+    const d = new Uint8Array(await crypto.subtle.encrypt({ name:'AES-GCM', iv }, await schluessel(name, c), b)), u = new Uint8Array(13 + d.length);
+    u[0] = 1; u.set(iv, 1); u.set(d, 13); return u;
+  }
+
+  // ---------- Ablauf ----------
+  const laeuft = new Map(), nochmal = new Set(), uhr = new Map(), fassung = new Map(), zuletzt = new Map(), fehler = new Set(), gesehen = new Map();
+  const quellen = new Map(), zuGross = new Set();
+  let abgeglichen = 0;
+  const status = () => ({ code:code(), zustand:!code() ? 'aus' : zuGross.size ? 'gross' : fehler.size ? 'fehler' : laeuft.size || uhr.size ? 'laeuft' : 'gleich', zeit:abgeglichen });
+  const neuerStatus = () => dispatchEvent(new CustomEvent('hb-stand-status', { detail:status() }));
+  // Eine App mit eigenem Speicher: Sie mischt, hier laufen Holen, Entschlüsseln, Speichern und das Wiederholen bei Gleichzeitigkeit
+  async function einmalEigen(name, q, c) {
+    const id = await kennung(name, c);
+    for (let i = 0; i < 4; i++) {
+      if (q.gesperrt?.()) return false;
+      const stand = q.fassung(c), g = await hole(id, { headers:stand ? { 'x-version':stand } : {} });
+      if (!g.ok && g.status !== 404) throw Error('http ' + g.status);
+      const ver = g.status === 404 ? 'new' : g.headers.get('x-version');
+      const fern = g.status === 200 ? await auf(name, c, new Uint8Array(await g.arrayBuffer())) : g.status === 404 ? null : undefined;   // undefined: unverändert
+      if (code() !== c) return false;
+      const r = await q.mische(fern, c); if (!r) return false;
+      if (r.hoch === null) { fassung.set(name, ver); await r.fertig(ver); return true; }
+      const u = await zu(name, c, r.hoch); if (u.length > 4e6) throw Error('zu gross');
+      if (code() !== c) return false;
+      const p = await hole(id, { method:'PUT', headers:{ 'x-version':ver }, body:u });
+      zuletzt.set(name, Date.now());
+      if (p.ok) { const neu = p.headers.get('x-version'); fassung.set(name, neu); await r.fertig(neu); return true; }
+      if (p.status !== 409) throw Error('http ' + p.status);
+    }
+    throw Error('belegt');
+  }
+  async function einmal(name) {
+    const c = code(); if (!c) return false;
+    if (APPS[name].eigen) { const q = quellen.get(name); return q ? einmalEigen(name, q, c) : false; }
+    const id = await kennung(name, c);
+    for (let i = 0; i < 4; i++) {
+      const g = await hole(id); if (!g.ok && g.status !== 404) throw Error('http ' + g.status);
+      const ver = g.ok ? g.headers.get('x-version') : 'new';
+      const fremd = g.ok ? (await auf(name, c, new Uint8Array(await g.arrayBuffer()))).e ?? {} : {};
+      if (code() !== c) return false;
+      const oben = fuege(name, fremd, id.slice(0, 16));
+      const merk = () => { const s = json(lade('hb:stand:' + name)); s.c = id.slice(0, 16); setze('hb:stand:' + name, JSON.stringify(s)); };
+      if (fest(oben) === fest(fremd) || !g.ok && !Object.keys(oben).length) { fassung.set(name, ver); merk(); return true; }
+      const p = await hole(id, { method:'PUT', headers:{ 'x-version':ver }, body:await zu(name, c, { e:oben }) });
+      zuletzt.set(name, Date.now());
+      if (p.ok) { fassung.set(name, p.headers.get('x-version')); merk(); return true; }
+      if (p.status !== 409) throw Error('http ' + p.status);
+    }
+    throw Error('belegt');
+  }
+  function gleiche(name) {
+    clearTimeout(uhr.get(name)); uhr.delete(name);
+    if (laeuft.has(name)) { nochmal.add(name); return laeuft.get(name); }
+    const p = einmal(name).then(ok => { fehler.delete(name); zuGross.delete(name); if (ok) abgeglichen = Date.now(); return ok; }, f => { console.warn('stand', name, f); fehler.add(name); if (f.message === 'zu gross') zuGross.add(name); return false; })
+      .finally(() => { laeuft.delete(name); if (nochmal.delete(name)) bald(name); neuerStatus(); });
+    laeuft.set(name, p); neuerStatus(); return p;
+  }
+  const alles = () => code() ? Promise.all(namen.map(gleiche)).then(l => l.every(Boolean)) : Promise.resolve(false);
+  // Gesammelt hochladen, höchstens alle 4 Sekunden, auch wenn eine App laufend speichert
+  function bald(name) { if (live() && code() && !uhr.has(name)) { uhr.set(name, setTimeout(() => gleiche(name), Math.max(800, (zuletzt.get(name) ?? 0) + 4000 - Date.now()))); neuerStatus(); } }
+  function pruefe() {
+    for (const name of namen) {
+      let anders = false;
+      for (const key of Object.keys(APPS[name].mit)) { const roh = lade(key); if (!gesehen.has(key) || gesehen.get(key) !== roh) { gesehen.set(key, roh); anders = true; } }
+      if (anders && sieh(name).neu) bald(name);
+    }
+  }
+  // Live: Die sichtbare App wartet beim Server, bis ein anderes Gerät etwas speichert. Was alle teilen, holt in der Konsole nur das äußere Fenster.
+  const warte = ms => new Promise(ja => setTimeout(ja, ms)), wartet = new Set();
+  const sichtbar = () => document.visibilityState === 'visible';
+  const live = () => window.HB_LIVE !== false;   // Prüfungen stellen ihn ab und gleichen von Hand ab
+  async function lausche(name) {
+    if (wartet.has(name) || drin && name === 'alle' && app !== 'alle') return;
+    wartet.add(name);
+    try {
+      while (live() && code() && sichtbar()) {
+        if (quellen.get(name)?.faellig?.()) await gleiche(name);
+        const v = fassung.get(name);
+        if (!v || v === 'new' || fehler.has(name) || navigator.onLine === false) { await warte(20000); if (code() && sichtbar()) await gleiche(name); continue; }
+        let gehalten = false, jetzt = '';
+        try { const g = await hole(await kennung(name, code()) + '?wait=25', { headers:{ 'x-version':v } }, 40000); gehalten = !!g.headers.get('x-wait'); jetzt = g.ok ? g.headers.get('x-version') : ''; }
+        catch { await warte(5000); continue; }
+        if (jetzt && jetzt !== v) { await gleiche(name); if (fassung.get(name) !== jetzt) await warte(3000); }
+        else if (!gehalten) await warte(15000);
+      }
+    } finally { wartet.delete(name); }
+  }
+  const los = () => { if (code()) alles().then(() => namen.forEach(lausche)); };
+  const vergiss = () => { fassung.clear(); fehler.clear(); zuGross.clear(); };
+  /** Alles löschen, was unter diesem Code beim Server liegt, von allen Apps. Auf den Geräten bleibt alles. */
+  async function loesche() {
+    const c = code(); if (!c) return;
+    await Promise.all(laeuft.values());
+    const weg = async pfad => { const g = await hole(pfad, { method:'DELETE' }); if (!g.ok && g.status !== 404) throw Error('http ' + g.status); };
+    for (const [name, a] of Object.entries(APPS)) {
+      for (const vorn of a.auch ?? []) await weg('bilder/' + await hex(vorn + c));
+      if (a.eigen || Object.keys(a.mit).length) await weg(await kennung(name, c));
+    }
+    window.hbStand.abmelden();
+  }
+
+  function qrBits(text){
+    const by=[...new TextEncoder().encode(text)],CAP=[19,34,55,80,108],EC=[7,10,15,20,26],v=CAP.findIndex(c=>by.length+2<=c)+1;if(!v)return null;
+    const n=17+4*v,cap=CAP[v-1],ec=EC[v-1],bits=[],add=(x,l)=>{for(let i=l-1;i>=0;i--)bits.push(x>>i&1)};
+    add(4,4);add(by.length,8);by.forEach(b=>add(b,8));add(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);
+    const d=[];for(let i=0;i<bits.length;i+=8)d.push(parseInt(bits.slice(i,i+8).join(''),2));for(let i=0;d.length<cap;i++)d.push(i%2?17:236);
+    const ex=[],lg=[];for(let i=0,x=1;i<255;i++){ex[i]=x;lg[x]=i;x<<=1;if(x>255)x^=285}
+    const mul=(a,b)=>a&&b?ex[(lg[a]+lg[b])%255]:0;let g=[1];
+    for(let i=0;i<ec;i++){const t=[...g,0];g.forEach((c,j)=>t[j+1]^=mul(c,ex[i]));g=t}
+    const rem=[...d,...Array(ec).fill(0)];for(let i=0;i<cap;i++){const c=rem[i];if(c)g.forEach((y,j)=>rem[i+j]^=mul(y,c))}
+    const all=[...d,...rem.slice(cap)],m=[...Array(n)].map(()=>Array(n).fill(null)),fix=[...Array(n)].map(()=>Array(n).fill(false)),set=(y,x,b)=>{if(y>=0&&x>=0&&y<n&&x<n){m[y][x]=b?1:0;fix[y][x]=true}};
+    [[3,3],[3,n-4],[n-4,3]].forEach(([y,x])=>{for(let a=-4;a<5;a++)for(let b=-4;b<5;b++){const k=Math.max(Math.abs(a),Math.abs(b));set(y+a,x+b,k!==2&&k!==4)}});
+    if(v>1)for(let a=-2;a<3;a++)for(let b=-2;b<3;b++)set(n-7+a,n-7+b,Math.max(Math.abs(a),Math.abs(b))!==1);
+    for(let i=8;i<n-8;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+    const fmt=k=>{let q=(1<<3|k)<<10,w=q;for(let i=14;i>9;i--)if(w>>i&1)w^=0x537<<(i-10);q=(q|w)^0x5412;const b=i=>q>>i&1;
+      for(let i=0;i<6;i++)set(i,8,b(i));set(7,8,b(6));set(8,8,b(7));set(8,7,b(8));for(let i=9;i<15;i++)set(8,14-i,b(i));
+      for(let i=0;i<8;i++)set(8,n-1-i,b(i));for(let i=8;i<15;i++)set(n-15+i,8,b(i));set(n-8,8,1)};
+    fmt(0);
+    let i=0,up=true;for(let x=n-1;x>0;x-=2){if(x===6)x--;for(let k=0;k<n;k++){const y=up?n-1-k:k;for(const c of[x,x-1])if(!fix[y][c]){m[y][c]=i<all.length*8?all[i>>3]>>(7-i%8)&1:0;i++}}up=!up}
+    const MASK=[(y,x)=>(y+x)%2,y=>y%2,(y,x)=>x%3,(y,x)=>(y+x)%3,(y,x)=>((y>>1)+Math.floor(x/3))%2,(y,x)=>y*x%2+y*x%3,(y,x)=>(y*x%2+y*x%3)%2,(y,x)=>((y+x)%2+y*x%3)%2];
+    const bad=q=>{let p=0;const T=q[0].map((_,x)=>q.map(l=>l[x]));for(const l of[...q,...T]){const t=l.join('');(t.match(/0{5,}|1{5,}/g)||[]).forEach(z=>p+=z.length-2);p+=40*((t.match(/(?=00001011101|10111010000)/g)||[]).length)}
+      for(let y=1;y<n;y++)for(let x=1;x<n;x++)if(q[y][x]===q[y-1][x]&&q[y][x]===q[y][x-1]&&q[y][x]===q[y-1][x-1])p+=3;
+      return p+10*Math.floor(Math.abs(q.flat().filter(Boolean).length/n/n*20-10))};
+    const base=m.map(l=>[...l]);let best=null,min=1/0;
+    MASK.forEach((f,k)=>{fmt(k);const q=m.map((l,y)=>l.map((b,x)=>fix[y][x]?b:base[y][x]^(f(y,x)?0:1))),p=bad(q);if(p<min){min=p;best=q}});
+    return best;
+  }
+  /* always dark on white, also in the dark design: cameras need it */
+  const qrSvg = (text, label) => { const q = qrBits(text); if (!q) return ''; const n = q.length + 8; return `<svg viewBox="0 0 ${n} ${n}" role="img" aria-label="${label}" shape-rendering="crispEdges" style="display:block;width:min(220px,70%);height:auto;aspect-ratio:1;flex:none;margin:8px auto;background:#fff;border-radius:8px"><path fill="#000" d="${q.map((l, y) => l.map((b, x) => b ? `M${x + 4} ${y + 4}h1v1h-1z` : '').join('')).join('')}"/></svg>`; };
+
+  // ---------- Fenster „Auf allen Geräten“ (Menü ⋯, Knopf in menue.js) ----------
+  const STIL = `dialog.hb-stand{box-sizing:border-box;width:min(400px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow:auto;padding:12px 16px 18px;border:1px solid #ffffff2e;border-radius:12px;background:#141c31;color:#eef2fb;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;box-shadow:0 14px 50px #000a}
+dialog.hb-stand::backdrop{background:#05080fb0}
+dialog.hb-stand .hb-kopf{text-align:left;margin-bottom:6px}dialog.hb-stand p{margin:8px 0}dialog.hb-stand .hb-leise{font-size:13px;opacity:.75}
+dialog.hb-stand .hb-k{margin:8px 0 0!important}dialog.hb-stand .hb-haupt{background:#7aa2ff!important;border-color:#7aa2ff!important;color:#0b1020!important;font-weight:700!important}
+dialog.hb-stand .hb-zustand{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
+dialog.hb-stand .hb-code{font:700 20px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;user-select:all;-webkit-user-select:all}
+dialog.hb-stand input{box-sizing:border-box;width:100%;min-height:48px;margin:8px 0 0;padding:0 12px;border:1px solid #ffffff40;border-radius:8px;background:transparent;color:inherit;font:600 17px ui-monospace,Menlo,Consolas,monospace;text-align:center;text-transform:uppercase;user-select:text;-webkit-user-select:text}
+dialog.hb-stand input::placeholder{color:inherit;opacity:.4}
+html[data-theme=light] dialog.hb-stand{background:#fff;color:#1b2234;border-color:#c6cfe2;box-shadow:0 14px 50px #1b223440}
+html[data-theme=light] dialog.hb-stand input{border-color:#c6cfe2}
+html[data-theme=light] dialog.hb-stand .hb-haupt{background:#2f5fd0!important;border-color:#2f5fd0!important;color:#fff!important}`;
+  const ZEICHEN = { gleich:'haken', laeuft:'erneuern', fehler:'warnung', gross:'warnung' };
+  const WORTE = {
+    de: { titel:'Auf allen Geräten', zu:'Schließen', gleich:'Alles ist abgeglichen', laeuft:'Gleiche ab …', fehler:'Server gerade nicht erreichbar. Wird nachgeholt.', gross:'Zu viel, um es online zu speichern. Bitte als Datei sichern.',
+      qr:'QR-Code zum Verbinden eines weiteren Geräts', frage:'Dieses Gerät mit dem Code verbinden?', ersetzt:'Hier ist schon ein anderer Code verbunden. Er wird dadurch ersetzt.', bleibt:'Was auf diesem Gerät schon gespeichert ist, bleibt und kommt dazu.',
+      verbinden:'Verbinden', abbrechen:'Abbrechen', fremd:'Code vom anderen Gerät', falsch:'Ein Code hat 16 Zeichen (nie O, I, 0 oder 1).',
+      was:'Ein Code verbindet deine Geräte: Lernstände, Spielstände, Listen und Gemerktes sind dann überall gleich, in allen Apps. Ohne Konto, verschlüsselt.', neu:'Neuen Code erstellen', oder:'Oder den Code von einem anderen Gerät eingeben:',
+      scan:'Mit dem anderen Gerät scannen oder dort diesen Code eingeben:', kopiere:'Code kopieren', kopiert:'Code kopiert', link:'Link kopieren', linkKopiert:'Link kopiert', ging:'Kopieren ging nicht. Bitte von Hand markieren.',
+      ab:'Auf diesem Gerät abmelden', loesche:'Online-Kopie löschen', sicher:'Alles löschen, was unter diesem Code online liegt, von allen Apps? Auf diesem Gerät bleibt alles. Andere Geräte mit dem Code würden die Kopie neu anlegen.', ja:'Ja, löschen', nein:'Ging gerade nicht. Bitte später noch einmal.',
+      wer:'Wer den Code kennt, sieht deinen Stand. Abmelden gilt für alle Apps hier, deine Sachen bleiben auf dem Gerät.' },
+    en: { titel:'On all devices', zu:'Close', gleich:'Everything is up to date', laeuft:'Syncing …', fehler:'Server not reachable right now. Will be caught up.', gross:'Too much to save online. Please back up to a file.',
+      qr:'QR code to connect another device', frage:'Connect this device with the code?', ersetzt:'Another code is connected here. It will be replaced.', bleibt:'What is already saved on this device stays and is added.',
+      verbinden:'Connect', abbrechen:'Cancel', fremd:'Code from the other device', falsch:'A code has 16 characters (never O, I, 0 or 1).',
+      was:'One code connects your devices: progress, games, lists and saved things are then the same everywhere, in all apps. No account, encrypted.', neu:'Create a new code', oder:'Or enter the code from another device:',
+      scan:'Scan with the other device or enter this code there:', kopiere:'Copy code', kopiert:'Code copied', link:'Copy link', linkKopiert:'Link copied', ging:'Copying did not work. Please select it by hand.',
+      ab:'Disconnect this device', loesche:'Delete online copy', sicher:'Delete everything saved online under this code, from all apps? Everything stays on this device. Other devices with the code would create the copy again.', ja:'Yes, delete', nein:'Not possible right now. Please try again later.',
+      wer:'Whoever knows the code sees your data. Disconnecting applies to all apps here, your things stay on the device.' } };
+  const worte = () => WORTE[document.documentElement.lang.startsWith('en') ? 'en' : 'de'];
+  let blatt = null;
+  const link = () => location.origin + location.pathname.replace(/index\.html$/, '') + location.search + '#code=' + code();
+  function el(art, merkmale = {}, ...kinder) { const x = Object.assign(document.createElement(art), merkmale); x.append(...kinder.filter(Boolean)); return x; }
+  const taste = (text, tu, klasse = '') => el('button', { type:'button', className:'hb-k ' + klasse, onclick:tu }, text);
+  function male(vorschlag) {
+    const w = worte(), c = code(), inhalt = blatt.querySelector('.hb-inhalt'), melde = el('p', { className:'hb-leise hb-melde' }); melde.setAttribute('role', 'status');
+    const kopiere = (text, was) => navigator.clipboard.writeText(text).then(() => melde.textContent = was, () => melde.textContent = w.ging);
+    blatt.querySelector('.hb-titel').textContent = w.titel; blatt.querySelector('.hb-zu').ariaLabel = w.zu; blatt.setAttribute('aria-label', w.titel);
+    blatt.dataset.code = c; blatt.dataset.vorschlag = vorschlag ?? '';
+    if (vorschlag && vorschlag !== c) return inhalt.replaceChildren(
+      el('p', {}, w.frage), el('p', { className:'hb-code', textContent:zeige(vorschlag) }),
+      el('p', { className:'hb-leise', textContent:c ? w.ersetzt : w.bleibt }),
+      taste(w.verbinden, () => { window.hbStand.verbinde(vorschlag); male(); }, 'hb-haupt'), taste(w.abbrechen, () => blatt.close()));
+    if (!c) {
+      const feld = el('input', { placeholder:'ABCD-EFGH-JKLM-NPQR', autocomplete:'off', spellcheck:false, maxLength:23 }); feld.setAttribute('aria-label', w.fremd); feld.setAttribute('autocapitalize', 'characters');
+      const an = () => { const n = lies(feld.value); if (!n) { melde.textContent = w.falsch; return; } window.hbStand.verbinde(n); male(); };
+      feld.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); an(); } };
+      return inhalt.replaceChildren(el('p', {}, w.was), taste(w.neu, () => { window.hbStand.verbinde(window.hbStand.neu()); male(); }, 'hb-haupt'),
+        el('p', { className:'hb-leise', textContent:w.oder }), feld, taste(w.verbinden, an), melde);
+    }
+    const qr = el('div'); qr.innerHTML = qrSvg(link(), w.qr);
+    const loeschen = taste(w.loesche, () => inhalt.replaceChildren(el('p', {}, w.sicher),
+      taste(w.ja, async () => { try { await loesche(); male(); } catch { inhalt.append(el('p', { className:'hb-leise', textContent:w.nein })); } }), taste(w.abbrechen, () => male(), 'hb-haupt')));
+    inhalt.replaceChildren(el('p', { className:'hb-zustand' }), qr, el('p', { className:'hb-leise', textContent:w.scan }), el('p', { className:'hb-code', textContent:zeige(c) }),
+      taste(w.kopiere, () => kopiere(zeige(c), w.kopiert)), taste(w.link, () => kopiere(link(), w.linkKopiert)),
+      taste(w.ab, () => { window.hbStand.abmelden(); male(); }), loeschen, melde, el('p', { className:'hb-leise', textContent:w.wer }));
+    maleZustand();
+  }
+  function maleZustand() {
+    const p = blatt?.querySelector('.hb-zustand'), z = status().zustand;
+    if (p && ZEICHEN[z]) { p.innerHTML = window.hbZ?.(ZEICHEN[z]) ?? ''; p.append(worte()[z]); }
+  }
+  function oeffne(vorschlag) {
+    if (!blatt) {
+      document.head.append(el('style', { textContent:STIL }));
+      blatt = el('dialog', { className:'hb-stand' }, el('div', { className:'hb-kopf' }, el('b', { className:'hb-titel', textContent:'Auf allen Geräten' }), el('button', { type:'button', className:'hb-zu', textContent:'✕', ariaLabel:'Schließen', onclick:() => blatt.close() })), el('div', { className:'hb-inhalt' }));
+      blatt.setAttribute('aria-label', 'Auf allen Geräten');
+      blatt.addEventListener('click', e => { if (e.target === blatt && e.offsetY < 0) blatt.close(); });
+      for (const art of ['keydown', 'keyup']) blatt.addEventListener(art, e => e.stopPropagation());   // die Tasten der App gelten hier nicht
+      document.body.append(blatt);
+    }
+    male(lies(vorschlag)); if (!blatt.open) blatt.showModal();
+    if (code()) alles();
+  }
+  addEventListener('hb-stand-status', () => { if (!blatt?.open) return; if (blatt.dataset.code !== code()) male(); else maleZustand(); });
+  // Ein Link oder QR-Code mit #code=… fragt, ob dieses Gerät verbunden werden soll. Der Code verschwindet sofort aus der Adresse.
+  function ausAdresse() {
+    const m = /^#code=([A-Z0-9-]{16,19})$/i.exec(location.hash); if (!m) return;
+    history.replaceState(history.state, '', location.pathname + location.search);
+    const c = lies(m[1]); if (!c) return;
+    const zeig = () => oeffne(c); if (document.body) zeig(); else addEventListener('DOMContentLoaded', zeig);
+  }
+
+  window.hbStand = {
+    oeffne, link,
+    APPS, app, lies, code, zeige, status, loesche,
+    /** Für eine App mit eigenem Speicher (APPS `eigen`): { fassung(code), mische(fern, code) -> { hoch, fertig(version) }, gesperrt?(), faellig?() }.
+        fern: was beim Server liegt, null = noch nichts, undefined = unverändert. hoch: null = nichts hochzuladen. */
+    quelle(name, q) { if (!APPS[name]?.eigen) return; quellen.set(name, q); if (!namen.includes(name)) namen.push(name); if (code()) gleiche(name).then(() => lausche(name)); },
+    geaendert:bald,
+    neu:() => [...crypto.getRandomValues(new Uint8Array(16))].map(b => ABC[b & 31]).join(''),
+    async verbinde(c) { setze(CODE, lies(c)); vergiss(); neuerStatus(); const ok = await alles(); namen.forEach(lausche); return ok; },
+    abmelden() { setze(CODE, ''); vergiss(); neuerStatus(); },
+    gleiche:() => code() ? alles() : Promise.resolve(false),
+  };
+
+  if (typeof document === 'undefined') return;
+  if (!drin) { ausAdresse(); addEventListener('hashchange', ausAdresse); }
+  if (!namen.length && !APPS[app]?.eigen) return;
+  pruefe();
+  setInterval(() => { if (sichtbar()) pruefe(); }, 1500);
+  addEventListener('online', los);
+  addEventListener('pagehide', () => { pruefe(); for (const n of [...uhr.keys()]) gleiche(n); });
+  document.addEventListener('visibilitychange', () => { pruefe(); if (sichtbar()) los(); else for (const n of [...uhr.keys()]) gleiche(n); });
+  addEventListener('storage', e => {
+    if (e.key === CODE) { fassung.clear(); neuerStatus(); los(); }
+    else if (namen.some(n => e.key in APPS[n].mit)) melde([e.key]);   // ein anderes Fenster derselben Adresse hat gespeichert
+  });
+  // Erst wenn die App steht, damit sie `hb-stand` schon hört
+  if (document.readyState === 'complete') los(); else addEventListener('load', los);
+})();
+</script>
 <meta name="claude:search" content="A study app for any subject, with ready-made topics on the human body and on history. Browse an outline tree of entries, read details such as function and etymology, practise with multiple-choice quizzes and spaced-repetition flashcards, and track your progress. Works on phones. Loads and exports JSON datasets. Similar to a flashcard and mind-map study tool.">
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--ac:#45608f;--pb:#dce5f3;--pbb:#c3d1e8;--pt:#27426d;--acl:#edf1f8;--bd:#e5e7eb;--ok:#dcfce7;--okb:#22c55e;--bad:#fee2e2;--badb:#ef4444;--dng:#b91c1c}
@@ -608,11 +985,11 @@ button:not(:disabled):active{transform:scale(.98)}button:disabled{cursor:default
  #help,#helpBox{max-width:640px}
  #app:is([data-at=o],[data-at=d]) :is(#detail,#more){margin-inline:auto;padding:24px 24px 48px}
 }
-/* The button into "Baukasten" looks the same in all apps (there: VERTRAG.md, "Gemeinsame Bedienung") */
+/* The button into "Konsole" looks the same in all apps (there: VERTRAG.md, "Gemeinsame Bedienung") */
 .bk-knopf {display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box; width:44px; height:44px; padding:0; border-radius:50%; font-size:20px; line-height:1; text-decoration:none;} .bk-knopf[hidden] {display:none;}
 .bk-knopf{border:1px solid var(--bd);background:var(--card);color:inherit;align-self:center}
 .hb-mehr{border:1px solid var(--bd);background:var(--card);color:inherit;align-self:center}.top .hb-mehr.on{color:var(--ac);border-color:var(--ac)}
-/* inside Baukasten the search is the one of Baukasten, so only the menu button is left of the bar */
+/* inside Konsole the search is the one of Konsole, so only the menu button is left of the bar */
 .hosted .top{position:fixed;right:0;top:0;z-index:4;padding:2px;border:0;background:none}
 .hosted .top~* #crumbs{padding-right:54px}
 </style>
@@ -622,7 +999,7 @@ button:not(:disabled):active{transform:scale(.98)}button:disabled{cursor:default
 <header class="top">
   <b class="hb-name">Study app</b>
   <hb-suche breit platz="Search everything…"></hb-suche>
-  <a class="bk-knopf" id="bkKnopf" target="_blank" rel="noopener" aria-label="Open in Baukasten" title="Open in Baukasten" href="https://holgerbuick.github.io/baukasten/?apps=lernen"><svg viewBox="0 0 512 512" aria-hidden="true" style="width:28px;height:28px;flex:none;stroke:none"><rect width="512" height="512" rx="112" fill="#1f5fbf"/><path fill="#ffc93c" d="M142 116h78v38h72v-38h78v38h36v116H106V154h36z"/><path fill="#fff" d="M106 270h150v116H106z"/><path fill="#c8302b" d="M256 270h150v116H256z"/></svg></a>
+  <a class="bk-knopf" id="bkKnopf" target="_blank" rel="noopener" aria-label="Open in Konsole" title="Open in Konsole" href="https://holgerbuick.github.io/baukasten/?apps=lernen"><svg viewBox="0 0 512 512" aria-hidden="true" style="width:28px;height:28px;flex:none;stroke:none"><rect width="512" height="512" rx="112" fill="#1f5fbf"/><rect x="80" y="100" width="164" height="224" rx="30" fill="#fff"/><rect x="268" y="100" width="164" height="224" rx="30" fill="#ffc93c"/><rect x="80" y="356" width="236" height="60" rx="30" fill="#fff"/><circle cx="390" cy="386" r="42" fill="#c8302b"/></svg></a>
   <button type="button" class="hb-rund hb-mehr" data-tab="m" aria-label="More" title="More">⋯</button>
 </header>
 <div id="warn" role="alert" hidden><span id="warnTx"></span><button id="warnGo" class="p" hidden></button><button id="warnX" aria-label="Dismiss">✕</button></div>
@@ -742,7 +1119,7 @@ button:not(:disabled):active{transform:scale(.98)}button:disabled{cursor:default
 
 <dialog id="dSave"><button type="button" class="hb-zu hb-schwebt" data-close aria-label="Close">✕</button><h3><hb-z n="sichern"></hb-z> Save progress</h3>
   <p id="cl_where" style="margin:0 0 10px"></p>
-  <div class="box" id="cl_box" hidden><b><hb-z n="wolke"></hb-z> Online: for several devices</b><div id="cl_in"></div><p id="cl_msg" class="hint" aria-live="polite" style="margin:8px 0 0"></p></div>
+  <div class="box" id="cl_box" hidden><b><hb-z n="wolke"></hb-z> On all devices</b><p class="hint" style="margin:6px 0">Progress, notes and own topics are then the same on every device, within seconds.</p><div class="row"><button class="p" data-m="geraete">On all devices</button></div></div>
   <div class="box"><b><hb-z n="datei"></hb-z> As a small file</b><p class="hint" style="margin:6px 0">Contains your progress, notes, picture links and own entries. Keep it somewhere else, for example in Google Drive or in a mail to yourself.</p>
   <div class="row"><button data-m="share" id="mShare" style="display:none"><hb-z n="teilen"></hb-z> Send the file</button><button data-m="backup"><hb-z n="laden"></hb-z> Save to Downloads</button><button data-m="restore"><hb-z n="ordner"></hb-z> Bring back from a file</button></div></div>
   </dialog>
@@ -751,7 +1128,7 @@ button:not(:disabled):active{transform:scale(.98)}button:disabled{cursor:default
   <details class="adv" id="shBox" hidden><summary>Share pictures with everybody</summary>
   <p class="hint">Whoever has found a good picture can help others with it. Both are voluntary and can be switched off at any time.</p>
   <div class="box"><label class="chk" style="display:flex;gap:10px;align-items:center;margin:0"><input type="checkbox" id="shGive" style="width:22px;height:22px;flex:none;margin:0"> <b style="font-size:calc(15px*var(--fz,1));color:var(--tx)">Others may use my pictures</b></label>
-  <p class="hint" style="margin:8px 0 0">Everybody who uses the app can then see: the link, its caption and source, and the structure. Not visible: who you are, your notes, your progress. Only pictures from Wikimedia and Wellcome are passed on, because they may be used freely. Switching off removes them for others; what somebody has already taken over stays there.</p><p id="shGiveSt" style="margin:8px 0 0"></p><div id="shNeed"><p style="margin:8px 0 0">For this, first switch on online saving.</p><div class="row"><button data-m="save"><hb-z n="sichern"></hb-z> Save progress</button></div></div></div>
+  <p class="hint" style="margin:8px 0 0">Everybody who uses the app can then see: the link, its caption and source, and the structure. Not visible: who you are, your notes, your progress. Only pictures from Wikimedia and Wellcome are passed on, because they may be used freely. Switching off removes them for others; what somebody has already taken over stays there.</p><p id="shGiveSt" style="margin:8px 0 0"></p><div id="shNeed"><p style="margin:8px 0 0">For this, first connect your devices with a code.</p><div class="row"><button data-m="geraete"><hb-z n="wolke"></hb-z> On all devices</button></div></div></div>
   <div class="box"><label class="chk" style="display:flex;gap:10px;align-items:center;margin:0"><input type="checkbox" id="shTake" style="width:22px;height:22px;flex:none;margin:0"> <b style="font-size:calc(15px*var(--fz,1));color:var(--tx)">Show me pictures from others</b></label>
   <p class="hint" style="margin:8px 0 0">They appear on the page of the structure. You decide which ones you take over. The pictures are not checked by anybody.</p><p id="shTakeSt" style="margin:8px 0 0"></p><div class="row"><button class="p" id="shAll" hidden></button></div></div>
   <p id="shMsg" class="hint" aria-live="polite"></p></details>
@@ -1196,7 +1573,7 @@ function renderTree(){
     $('#tcount').textContent=hit.length+' of '+data.nodes.length+' structures shown';
   }else $('#tcount').textContent='';
   $('#bStar').classList.toggle('on',!!treeOnly);$('#bFlt').classList.toggle('on',!!(qq||ff.length));
-  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Welcome </h2><p>'+(part?'Which books would you like to have?':'Learn with flashcards, quizzes and maps. What would you like to learn?')+'</p><div id="welInfo">'+welInfo()+'</div><div class="ways"><button data-m="prompt"><i aria-hidden="true"><hb-z n="funkeln"></hb-z></i><span><b>Make your own topic</b><small>With an AI, also from your lecture notes</small></span></button></div><div class="row"><button data-wcat><hb-z n="welt"></hb-z> Choose from the catalog</button><button data-wel><hb-z n="ordner"></hb-z> Import file(s)</button></div><p class="hint">Afterwards everything works without internet.</p><p id="welCloud" hidden><span class="lk" data-m="save" tabindex="0" role="button"><hb-z n="wolke"></hb-z> I have a code from another device</span></p><div id="welMsg" aria-live="polite"></div></div>':wall||data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||(treeVis?'<p class="hint pad">Nothing found with this filter.</p>':'<p class="hint pad">No structures yet. Use More → ＋ Structure.</p>');
+  t.innerHTML=!curTitle?'<div class="pad"><div id="welLang">'+langHint()+'</div><h2 style="margin-top:8px">Welcome </h2><p>'+(part?'Which books would you like to have?':'Learn with flashcards, quizzes and maps. What would you like to learn?')+'</p><div id="welInfo">'+welInfo()+'</div><div class="ways"><button data-m="prompt"><i aria-hidden="true"><hb-z n="funkeln"></hb-z></i><span><b>Make your own topic</b><small>With an AI, also from your lecture notes</small></span></button></div><div class="row"><button data-wcat><hb-z n="welt"></hb-z> Choose from the catalog</button><button data-wel><hb-z n="ordner"></hb-z> Import file(s)</button></div><p class="hint">Afterwards everything works without internet.</p><p id="welCloud" hidden><span class="lk" data-m="geraete" tabindex="0" role="button"><hb-z n="wolke"></hb-z> I have a code from another device</span></p><div id="welMsg" aria-live="polite"></div></div>':wall||data.nodes.filter(n=>(!n.parent||!N[n.parent])&&(!treeVis||treeVis.has(n.id))).map(n=>treeRow(n.id)).join('')||(treeVis?'<p class="hint pad">Nothing found with this filter.</p>':'<p class="hint pad">No structures yet. Use More → ＋ Structure.</p>');
   t.scrollTop=st;if(wall)hydrateImgs();
 }
 /* the main parts of the open dataset as tiles (wide screen: beside the outline) */
@@ -2811,7 +3188,7 @@ function idxOf(g){
 /* the open dataset may be edited at any moment, so its names are prepared anew */
 const idxNow=t=>t===curTitle?data.nodes.map(n=>({n,syn:otherNames(n),names:[n.name,...otherNames(n)].map(both)})):idxOf(setOf(t));
 /* The search covers every book of the shelf, also those that are not on this device yet: they are read once, only for searching (kept by fetchDataset),
-   and come into the library when something in them is opened. So the app finds the same alone and inside Baukasten. */
+   and come into the library when something in them is opened. So the app finds the same alone and inside Konsole. */
 const shelfSets=new Map();let shelfRun=null,shelfOk=false;
 const setOf=t=>t===curTitle?data:lib[t]?lib[t].data:shelfSets.get(t);
 function loadShelf(){
@@ -2849,7 +3226,7 @@ function searchAll(raw){
   const seen=new Set();
   return out.filter(h=>{const g=h.n&&lkGrp.get(h.t+'|'+h.n.id);if(g===undefined)return true;if(seen.has(g))return false;seen.add(g);return true}).slice(0,SEARCH_N);
 }
-/* The magnifier at the top (menue.js) and the search field of Baukasten both ask here. The learning half has nothing of its own: it always comes with the library */
+/* The magnifier at the top (menue.js) and the search field of Konsole both ask here. The learning half has nothing of its own: it always comes with the library */
 window.hbSuche=raw=>{
   if(part==='learn'||both(raw).p.length<2)return [];
   if(!shelfRun)loadShelf();
@@ -3097,10 +3474,9 @@ function qrSvg(text,label){
   return `<svg viewBox="0 0 ${n} ${n}" role="img" aria-label="${esc(label)}" shape-rendering="crispEdges" style="display:block;width:min(240px,100%);margin:10px auto;background:#fff;border-radius:10px"><path fill="#000" d="${q.map((l,y)=>l.map((b,x)=>b?`M${x+4} ${y+4}h1v1h-1z`:'').join('')).join('')}"/></svg>`;
 }
 /* ---------- Saving online ----------
-   A personal code instead of an account. From the code the device derives a file name and a key; only encrypted data leave it.
-   Every sync fetches the online copy, merges it into this device and stores the result, so two devices never overwrite each other.
-   Server side: learning-app/server/lernstand.mjs */
-let CLOUD_URL='https://insel.tsoo.de/api/lernstand';
+   The same system as every app of the Konsole (stand.js, from the project "baukasten"): one code, one window, encryption, live.
+   Progress lives in IndexedDB here, so this app merges its state itself (hbStand.quelle). Server side: learning-app/server/lernstand.mjs */
+let CLOUD_URL=window.HB_SERVER||'https://insel.tsoo.de/api/lernstand';
 const CL_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   /* 32 signs, none that look alike */
 const clNew=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>CL_ABC[b&31]).join('');
 const clShow=c=>c.match(/.{4}/g).join('-');
@@ -3216,145 +3592,61 @@ async function clMerge(R,st=cloud,force){
 }
 /* the same content always gives the same text, whatever order it came about in */
 const clText=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(x=>[x,v[x]])):v);
-let clBusy=null,clT=0,clErr='',clDirty=false,clLater=false;
-/* CL_LIVE: every change goes online after a few seconds, and changes of other devices are fetched as soon as they are there */
-let CL_LIVE=true;
-function cloudSoon(){if(!cloud)return;clDirty=true;if(!clT)clT=setTimeout(()=>{clT=0;cloudSync()},CL_LIVE?3000:60000)}
-let clW=false,clWA=null;const clSleep=ms=>new Promise(r=>setTimeout(r,ms)),clQuiet=()=>!!curView&&'tonesa'.includes(curView.k)&&!document.querySelector('dialog[open]:not(#dSave):not(#dPics)');
-/* waits at the server for news while the app is in view. A server without this function answers at once: then ask every 15 seconds */
-async function clWatch(){
-  if(clW||!CL_LIVE)return;clW=true;
-  try{
-    while(cloud&&CL_LIVE&&document.visibilityState==='visible'){
-      if(!clT&&!ed&&(clDirty||(clLater&&clQuiet())))await cloudSync();
-      if(!cloud)break;
-      if(!cloud.ver||clErr||navigator.onLine===false){await clSleep(15000);if(clErr&&cloud)await cloudSync();continue}
-      let held=false,v='';const a=clWA=new AbortController(),t=setTimeout(()=>a.abort(),40000);
-      try{const g=await fetch(CLOUD_URL+'/'+await clId(cloud.code)+'?wait=25',{headers:{'x-version':cloud.ver},signal:a.signal,credentials:'omit',referrerPolicy:'no-referrer'});held=!!g.headers.get('x-wait');v=g.ok?g.headers.get('x-version'):''}
-      catch(e){if(document.visibilityState!=='visible')break;if(!clLater)await clSleep(5000);continue}
-      finally{clearTimeout(t)}
-      if(cloud&&v&&v!==cloud.ver&&!ed){await cloudSync();if(cloud&&v!==cloud.ver)await clSleep(3000)}
-      else if(!held||ed)await clSleep(held?3000:15000);
-    }
-  }finally{clW=false}
-}
+let clDirty=false,clLater=false;
+const clQuiet=()=>!!curView&&'tonesa'.includes(curView.k)&&!document.querySelector('dialog[open]:not(#dSave):not(#dPics):not(.hb-stand)'),clSleep=ms=>new Promise(r=>setTimeout(r,ms));
+function cloudSoon(){clDirty=true;if(window.hbStand)hbStand.geaendert('lernapp')}
 /* resolves to true when the online copy and this device are level */
-function cloudSync(){
-  if(!cloud||ed)return Promise.resolve(false);
-  return clBusy??=(async()=>{
-    try{
-      clearTimeout(clT);clT=0;clDirty=clLater=false;
-      const code=cloud.code,id='/'+await clId(code);
-      for(let i=0;i<4;i++){
-        const g=await clFetch(id,{headers:cloud.ver?{'x-version':cloud.ver}:{}});
-        if(!g.ok&&g.status!==404)throw new Error('http '+g.status);
-        const ver=g.status===404?'new':g.headers.get('x-version');let far=null;
-        if(g.status===200)far=JSON.parse(await clOpen(code,new Uint8Array(await g.arrayBuffer())));
-        if(!cloud||cloud.code!==code||ed)return false;
-        const was=JSON.stringify([prog,hist]);if(far)mergeProgress(far,true);
-        /* nothing new online: the last common state is what is there */
-        const born=Object.fromEntries(Object.keys(lib).map(t=>[t,lib[t].born])),m=await clMerge(far?far.own||{}:g.status===404?(cloud.base={},Object.fromEntries(Object.entries(cloud.own||{}).filter(([k])=>k[0]==='x'&&!lib[clSplit(k).t]))):cloud.own||{});
-        const pr={};for(const t of Object.keys(prog))if(!isBackup(t)){const{study,day,...x}=prog[t];if(Object.keys(x).length)pr[t]=x}
-        const txt=clText({type:'wg-cloud',version:1,progress:pr,history:hist,cases:caseProg,roots:rootProg,own:m.out}),sum=fpOf(txt);
-        const done=v=>{cloud={...cloud,ver:v,sum,base:m.base,born,own:m.out,skip:m.skip,at:Date.now()};clErr=''};
-        const changed=m.n||was!==JSON.stringify([prog,hist]);
-        if(far?clText(far)===txt:g.status===204&&sum===cloud.sum)done(ver);
-        else{
-          const pk=await clPack(code,txt);if(pk.length>4e6)throw new Error('http 413');
-          const p=await clFetch(id,{method:'PUT',headers:{'x-version':ver},body:pk});
-          if(!cloud||cloud.code!==code)return false;
-          if(p.status===409)continue;   /* another device was faster: fetch and merge again */
-          if(!p.ok)throw new Error('http '+p.status);
-          done(p.headers.get('x-version'));
-        }
-        await kvSet('cloud',cloud);
-        if(changed&&atHome())showToday();
-        shPush();hbSoon();
-        return true;
-      }
-      throw new Error('busy');
-    }catch(e){clErr=e.message==='http 413'?'big':'net';clDirty=true;return false}
-    finally{clBusy=null;clDraw()}
-  })();
+const cloudSync=()=>cloud&&window.hbStand?hbStand.gleiche():Promise.resolve(false);
+const clStart=code=>hbStand.verbinde(code);
+/* stand.js fetched the online copy (far: its content, null = none yet, undefined = unchanged): merge it, say what to upload */
+async function clMische(far,code){
+  if(ed)return null;
+  if(!cloud||cloud.code!==code)cloud={code,ver:'',base:{},at:0};
+  clDirty=clLater=false;
+  if(far&&!hosted&&!Object.keys(lib).length)await getAll();   /* just connected and still empty: fetch the datasets first */
+  const was=JSON.stringify([prog,hist]);if(far)mergeProgress(far,true);
+  /* nothing new online: the last common state is what is there */
+  const born=Object.fromEntries(Object.keys(lib).map(t=>[t,lib[t].born])),m=await clMerge(far?far.own||{}:far===null?(cloud.base={},Object.fromEntries(Object.entries(cloud.own||{}).filter(([k])=>k[0]==='x'&&!lib[clSplit(k).t]))):cloud.own||{});
+  const pr={};for(const t of Object.keys(prog))if(!isBackup(t)){const{study,day,...x}=prog[t];if(Object.keys(x).length)pr[t]=x}
+  const txt=clText({type:'wg-cloud',version:1,progress:pr,history:hist,cases:caseProg,roots:rootProg,own:m.out}),sum=fpOf(txt),changed=m.n||was!==JSON.stringify([prog,hist]);
+  return{hoch:(far?clText(far)===txt:far===undefined&&sum===cloud.sum)?null:JSON.parse(txt),fertig:async ver=>{
+    cloud={...cloud,ver,sum,base:m.base,born,own:m.out,skip:m.skip,at:Date.now()};
+    await kvSet('cloud',cloud);
+    if(changed&&atHome())showToday();
+    shPush();hbSoon();clDraw();
+  }};
 }
-document.addEventListener('visibilitychange',()=>{
-  const off=document.visibilityState==='hidden';if(off&&clWA)clWA.abort();
-  if(!off){if(shTake&&Date.now()-shAt>3e5)shLoad();clSleep(200).then(clWatch)}
-  if(cloud&&(off?clT||clDirty:CL_LIVE||Date.now()-cloud.at>12e4))cloudSync();
-});
-window.addEventListener('online',()=>{if(cloud)cloudSync().then(clWatch);if(shTake)shLoad()});
+/* the code is one for all apps: connected, changed or switched off anywhere, this app follows */
+function clFollow(){
+  const c=hbStand.code();
+  if(!cloud||cloud.code===c)return clDraw();
+  if(!c){shSum='';shSet(false,shTake);kvDel('cloud')}else shSum='';
+  cloud=null;clDraw();
+}
+function clInit(){
+  if(!window.hbStand||kvMode!=='idb')return;
+  const old=cloud&&hbGet('hb:code')===null&&cloud.code;   /* connected before there was one code for all apps */
+  if(!old)clFollow();
+  hbStand.quelle('lernapp',{fassung:c=>cloud&&cloud.code===c?cloud.ver:'',mische:clMische,gesperrt:()=>!!ed,faellig:()=>clLater&&clQuiet()});
+  if(old)hbStand.verbinde(old);
+  addEventListener('hb-stand-status',clFollow);
+  addEventListener('hb-stand',e=>{if(e.detail.keys.includes('hb:lernliste'))hbSoon()});
+}
 function clDraw(){
   if(!$('#dSave').open)return;
   $('#cl_where').textContent=cloud?'Your progress is on this device and online.':'Your progress is only on this device, in the memory of the app. If the device is lost or the browser data are deleted, it is gone.';
-  if(!cloud){
-    if($('#cl_in').dataset.s==='off')return;$('#cl_in').dataset.s='off';
-    $('#cl_in').innerHTML='<p style="margin:6px 0">Learn on phone and tablet with the same progress. Every change is there on the other device within seconds, pictures too.</p><div class="row"><button class="p" data-cl="new"><hb-z n="wolke"></hb-z> Switch on</button><button data-cl="code">I already have a code</button></div><p class="hint" style="margin:8px 0 0">Where: on the server '+new URL(CLOUD_URL).hostname+', which belongs to the maker of this app. What: progress, notes, picture links, own entries. You need no name and no e-mail, only a code. Without the code nobody can read your data.</p><div id="cl_enter" hidden><label for="cl_code">Your code</label><input id="cl_code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"><div class="row"><button class="p" data-cl="join">Continue here</button></div></div>';
-    return;
-  }
-  /* what is folded out stays so when the state is drawn again */
-  const qr=$('#cl_qr')&&!$('#cl_qr').hidden,adv=!!$('#cl_in .adv[open]');$('#cl_in').dataset.s='on';
-  $('#cl_in').innerHTML='<p style="margin:6px 0">'+(clErr==='big'?'<hb-z n="warnung"></hb-z> There is too much data to save online. Please use a file.':clErr?'Not possible right now. The app tries again by itself.':cloud.at?'✓ Saved online: '+new Date(cloud.at).toLocaleString(LANG==='de'?'de-DE':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Saving…')+'</p><p style="margin:10px 0 0"><b>Your code</b></p><p style="font:600 1.15em ui-monospace,monospace;margin:6px 0;user-select:all">'+clShow(cloud.code)+'</p><p class="hint" style="margin:6px 0">Write it down: without it nobody can get your data back.</p><p style="margin:10px 0 0"><b>On the other device</b></p><div class="row"><button class="p" data-cl="qr">▦ Show QR code</button></div><div id="cl_qr" hidden></div><p class="hint" style="margin:8px 0 4px">Or without a camera: open the app there, tap More → Save progress → “I already have a code” and type it in. From then on both have the same state.</p><div class="row"><button data-cl="copy"><hb-z n="kopieren"></hb-z> Copy code</button><button data-cl="now"><hb-z n="erneuern"></hb-z> Save now</button></div><details class="adv"><summary>Stop saving online</summary><div class="row"><button data-cl="off">Only on this device</button><button class="d" data-cl="del">Delete online copy</button></div></details>';
-  if(qr)CL_ACT.qr();if(adv)$('#cl_in .adv').open=true;
 }
-async function openSave(){
-  $('#cl_msg').textContent='';$('#cl_in').dataset.s='';$('#cl_box').hidden=!cloud;$('#dSave').showModal();clDraw();
-  if(!cloud&&await cloudUp())$('#cl_box').hidden=false;
-}
-async function clStart(code){cloud={code,ver:'',base:{},at:0};clErr='';clDraw();const ok=await cloudSync();if(!ok&&!clErr)clErr='net';if(ok){hbSet('hb:code',code);clWatch()}return ok}
-const clSay=t=>{$('#cl_msg').textContent=t};   /* a toast would lie behind the dialog */
-/* the app was opened through the QR code of another device: ask, then connect. The code leaves the address line at once */
-let clLink='',grLink='';
-function clTake(){const h=/^#group=([A-Z0-9-]{16,19})$/i.exec(location.hash);if(h)grLink=clRead(h[1])||'';const m=h||/^#code=([A-Z0-9-]{16,19})$/i.exec(location.hash);if(!m)return false;clLink=h?'':clRead(m[1])||'';history.replaceState(history.state,'',location.pathname+location.search);return !!(clLink||grLink)}
-async function clByLink(){
-  if(grLink)return grByLink();
-  const c=clLink;clLink='';if(!c)return;
-  if(cloud&&cloud.code===c){toast('This device is already connected.');return}
-  if(!(await ask('Connect this device? Progress, notes and pictures of both devices are put together and then stay the same everywhere.'+(cloud?' The connection with your previous code ends here.':'')+' Only agree if you have just scanned the code from your own device.','Connect')))return;
-  const old=cloud;if(old){if(clBusy)await clBusy;cloud=null;shSum=''}
-  await openSave();$('#cl_box').hidden=false;$('#cl_enter').hidden=false;$('#cl_code').value=clShow(c);
-  await CL_ACT.join($('#dSave [data-cl="join"]'));
-  if(!cloud&&old){cloud=old;kvSet('cloud',cloud)}
-}
-clTake();
-window.addEventListener('hashchange',()=>{if(clTake())setTimeout(clByLink,300)});
-const CL_ACT={
-  code:()=>{$('#cl_enter').hidden=false;$('#cl_code').focus()},
-  qr:()=>{const q=$('#cl_qr');q.hidden=!q.hidden;if(!q.hidden&&!q.innerHTML)q.innerHTML=qrSvg(appUrl()+'#code='+cloud.code,'QR code to connect a device')+'<p class="hint" style="margin:0 0 8px">Scan this with the camera of your other device and open the link. Only for your own devices: whoever has this picture can read and change your data.</p>'},
-  copy:async()=>{try{await navigator.clipboard.writeText(clShow(cloud.code));clSay('Code copied.')}catch(e){clSay('Copy was blocked. Please write the code down.')}},
-  now:async b=>{b.disabled=true;clSay(await cloudSync()?'Saved online.':'Not possible right now.')},
-  new:async b=>{b.disabled=true;if(await clStart(clNew()))clSay('');else{cloud=null;b.disabled=false;$('#cl_in').dataset.s='';clDraw();clSay('That did not work. Are you online? Please try again.')}},
-  join:async b=>{
-    const c=clRead($('#cl_code').value),say=clSay;
-    if(!c)return say('A code has 16 letters and digits (never O, I, 0 or 1). Please check it.');
-    b.disabled=true;say('Loading…');
-    try{
-      const g=await clFetch('/'+await clId(c));
-      if(g.status===404){b.disabled=false;return say('This code is not known. Please check it.')}
-      if(!g.ok)throw 0;
-      if(!Object.keys(lib).length)await getAll();   /* empty app: fetch the datasets first */
-      if(!(await clStart(c)))throw 0;
-      say('Your progress is here.');if(curTitle)showToday();
-    }catch(e){cloud=null;b.disabled=false;say('That did not work. Are you online? Please try again.')}
-  },
-  off:()=>{hbSet('hb:code','');shSum='';shSet(false,shTake);cloud=null;kvDel('cloud');clearTimeout(clT);clT=0;clDraw();clSay('Online saving is off here. Your progress stays on this device.')},
-  del:async()=>{
-    const c=cloud;if(!(await ask('Delete the online copy? Your progress stays on this device. Other devices with this code would create it again.','Delete'))||cloud!==c)return;
-    if(clBusy)await clBusy;
-    try{if(shGive||shSum){const h=await clFetch('/bilder/'+await shId(c.code),{method:'DELETE'});if(!h.ok)throw 0}const g=await clFetch('/'+await clId(c.code),{method:'DELETE'});if(!g.ok)throw 0;CL_ACT.off()}catch(e){clSay('Not possible right now.')}
-  }
-};
-/* ---------- One code for all apps, and the study list shared with HumanMed (project "baukasten", VERTRAG.md) ----------
-   The apps have one address, so they share localStorage: hb:code is the code ('' = switched off everywhere),
-   hb:kartensets the study lists offered to others, hb:lernliste structures another app wants added. */
+function openSave(){$('#cl_box').hidden=!window.hbStand||hosted||location.protocol==='file:';$('#dSave').showModal();clDraw()}
+/* opened through the invitation to a study group */
+let grLink='';
+function grTake(){const h=/^#group=([A-Z0-9-]{16,19})$/i.exec(location.hash);if(!h)return false;grLink=clRead(h[1])||'';history.replaceState(history.state,'',location.pathname+location.search);return !!grLink}
+grTake();
+window.addEventListener('hashchange',()=>{if(grTake())setTimeout(grByLink,300)});
+/* ---------- The study list shared with HumanMed (project "baukasten", VERTRAG.md) ----------
+   The apps have one address, so they share localStorage: hb:kartensets the study lists offered to others,
+   hb:lernliste structures another app wants added. */
 function hbGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function hbSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-async function hbFollow(){
-  const h=hbGet('hb:code');
-  if(h===null){if(cloud)hbSet('hb:code',cloud.code);return}
-  if(!h){if(cloud)CL_ACT.off();return}
-  const c=clRead(h);if(!c||cloud&&cloud.code===c||!(await cloudUp()))return;
-  if(clBusy)await clBusy;cloud=null;shSum='';await clStart(c);
-}
 var hbT;
 function hbSoon(){clearTimeout(hbT);hbT=setTimeout(hbCards,600)}
 async function hbCards(){
@@ -3377,7 +3669,7 @@ async function hbCards(){
   if(sets.length>1)sets.unshift({id:'_all',name:'All study lists',ids:sets.flatMap(x=>x.ids)});
   const txt=JSON.stringify(sets);if(txt!==hbGet('hb:kartensets'))hbSet('hb:kartensets',txt);
 }
-window.addEventListener('storage',e=>{if(e.key==='hb:code')hbFollow();if(e.key==='hb:lernliste')hbSoon()});
+window.addEventListener('storage',e=>{if(e.key==='hb:lernliste')hbSoon()});
 
 /* ---------- Study group ----------
    One encrypted file for the whole group, kept like the online copy of a person (server/lernstand.mjs), file name and key come from the group code.
@@ -3643,7 +3935,7 @@ $('#dPics').addEventListener('change',async e=>{
   cloudSoon();
 });
 $('#dPics').addEventListener('click',e=>{const g=e.target.closest('[data-gr]');if(g)GR_ACT[g.dataset.gr](g);else if(e.target.id==='shAll')shAll(e.target);else if(e.target.closest('[data-m]'))$('#dPics').close()});
-$('#dSave').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(b)CL_ACT[b.dataset.cl](b);else if(e.target.closest('[data-m]'))$('#dSave').close()});
+$('#dSave').addEventListener('click',e=>{if(e.target.closest('[data-m]'))$('#dSave').close()});
 /* a backup file only adds what is missing; where both have a text of the user's own, the one on this device stays */
 async function restoreBackup(j){
   let added=0,same=0;const sets=[...(Array.isArray(j.datasets)?j.datasets:[])],own={};
@@ -5087,7 +5379,7 @@ const MENU={lang:()=>setLang(LANG==='de'?'en':'de'),
   data:()=>{$('#err').textContent='';dlg.data.showModal()},
   prompt:()=>{genPrompt();$('#pErr').textContent='';dlg.prompt.showModal()},
   cards:need(showCards),chk:need(showCheck),prog:need(showProgress),img:need(()=>prefetchImages(true)),
-  imgst:openImgSt,fz:cycleFz,save:openSave,pics:openPics,backup:backupAll,share:shareBackup,restore:()=>$('#file').click(),
+  imgst:openImgSt,fz:cycleFz,save:openSave,geraete:()=>{$('#dSave').open&&$('#dSave').close();window.hbStand&&hbStand.oeffne()},pics:openPics,backup:backupAll,share:shareBackup,restore:()=>$('#file').click(),
   imgclear:async()=>{await imgReady;if(await ask('Delete ALL offline images from '+(IMG.mode==='dir'?'the folder “'+IMG.dir.name+'”':'this device')+'? They are downloaded again when needed.','Delete')){await imgClear();objUrls.clear();imgLast=null;setImgStat();toast('Offline images deleted.')}},
   exp:need(exportJSON),copy:need(copyJSON),link:need(linkFile),unlink:unlinkFile,
   addN:need(()=>editNode({id:uid(),name:'',parent:selId,etymology:'',function:''},true)),
@@ -5286,7 +5578,7 @@ const vkey=v=>JSON.stringify(v||null);
 /* long messages stay longer on screen */
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',Math.min(6000,1800+String(m).length*40))}
 /* what had to wait for the end of a round or a window is fetched now */
-const clNow=()=>{if(clLater)setTimeout(()=>{if(clLater&&clWA&&!ed&&clQuiet())clWA.abort()},600)};
+const clNow=()=>{if(clLater)setTimeout(()=>{if(clLater&&!ed&&clQuiet())cloudSoon()},600)};
 document.addEventListener('close',clNow,true);
 function pushView(v){clNow();
   v={...v,t:curTitle};if(v.k!=='h'&&he&&he.on)hearStop();
@@ -5371,15 +5663,15 @@ document.addEventListener('close',e=>{
 /* ---------- Start ---------- */
 function showEmpty(){
   data={meta:{title:''},nodes:[],edges:[]};curTitle='';loadNotes=[];collapsed=new Set();ed=null;fh=null;setSv();
-  index();$('#title').textContent=part==='read'?'Library':part==='learn'?'Learn':'Study app';renderTree();clearDetail();if(webVersion())cloudUp().then(ok=>{const e=$('#welCloud');if(e&&ok&&!cloud)e.hidden=false});
+  index();$('#title').textContent=part==='read'?'Library':part==='learn'?'Learn':'Study app';renderTree();clearDetail();if(webVersion()&&window.hbStand&&!hosted)cloudUp().then(ok=>{const e=$('#welCloud');if(e&&ok&&!cloud)e.hidden=false});
 }
 (async()=>{
   await initStore();
   const t=lib[last]?last:Object.keys(lib)[0];
   if(t){load(clone(lib[t].data),true);showToday()}else showEmpty();
-  autoBackup().then(backupReminder);if(clLink||grLink)setTimeout(clByLink,600);if(cloud)setTimeout(()=>cloudSync().then(clWatch),1500);setTimeout(shStart,1200);readBack();const back=backTo;goBack();
+  autoBackup().then(backupReminder);if(grLink)setTimeout(grByLink,600);setTimeout(clInit,300);setTimeout(shStart,1200);readBack();const back=backTo;goBack();
   const chosen=/^#(id=|own$)/.test(location.hash);if(hosted)catReady().catch(()=>{});if(chosen&&!back)await hostOpen();
-  hbFollow().then(hbSoon);
+  hbSoon();
   lookForDataUpdates().then(goBack);setupSW();setupInstall();if(hosted&&!chosen)hostKeep();
   if(canShareFiles())$('#mShare').style.display='';
   $('#saShare').onclick=shareApp;$('#saCopy').onclick=()=>copyText(appUrl(),'Link copied: '+appUrl());$('#saUrl').onfocus=e=>e.target.select();

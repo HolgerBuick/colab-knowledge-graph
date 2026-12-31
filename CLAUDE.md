@@ -14,14 +14,16 @@ Stand: 2026-12-28.
 
 ## 2. Was hier liegt
 
-0. **Das gemeinsame Regal** in `buecher/`: alle Lernbücher, auch Geschichte. Es gehört keiner App; Lern-App, ChronoGlobe, Fernseher und Baukasten lesen daraus. **Regeln: `buecher/README.md`**, vor jeder Arbeit an Büchern lesen.
+0. **Das gemeinsame Regal** in `buecher/`: alle Lernbücher, auch Geschichte. Es gehört keiner App; Lern-App, ChronoGlobe, Fernseher und Konsole lesen daraus. **Regeln: `buecher/README.md`**, vor jeder Arbeit an Büchern lesen.
 1. **Lern-App** in `learning-app/` — **hat Vorrang**. Handy-App für Anatomie und Physiologie, Nachfolger von PhysioApp 4 (`PhysioApp4_original.html`, unverändert, nur Referenz).
 2. **Wissensdatenbank** (Knowledge Graph 2.0: Aussagen mit Quellen) — pausiert. Dateien: `schemas/`, `data/`, `tools/`, `tests/`, `docs/`, `Knowledge_Graph_2_Starter*`, Notebook (Archiv). Siehe Archiv `docs/archiv/MASTERPLAN_wissensdatenbank_1-31.md` und `learning-app/REVIEW.md` Abschnitt 10.
 
-**Gehört zum Baukasten** (`HolgerBuick/baukasten`): Er verbindet die Apps (welche: dort `katalog.json`); Module sprechen nur mit ihm, nie miteinander. Architektur und Schnittstelle: dort `VERTRAG.md` (Regeln) und `UEBERGABE.md` (Gründe, Offenes); vor Änderungen am Zusammenspiel lesen. Von hier nutzt er `#id=<Datei>/<Struktur>`, die Meldungen aus `hostTell`/`hostSay`, `buecher/index.json` und die ids der Strukturen: nicht umbenennen, ohne dort mitzuändern. Nach Änderungen an Kennungen dort `python3 tests/bezuege.py` (bei Körperteilen vorher hier fertig bauen, in HumanMed `npm run verweise`, dort `python3 inhalte/bau.py`).
+**Vertrag** (Konsole, `VERTRAG.md`, „Die Konsole und ihre Apps“): Diese App läuft auch allein, wird aber zuerst für die Konsole entworfen und geprüft. Fertig ist sie erst, wenn sie dort läuft.
+
+**Gehört zur Konsole** (`HolgerBuick/baukasten`): Sie verbindet die Apps (welche: dort `katalog.json`); Module sprechen nur mit ihr, nie miteinander. Architektur und Schnittstelle: dort `VERTRAG.md` (Regeln) und `UEBERGABE.md` (Gründe, Offenes); vor Änderungen am Zusammenspiel lesen. Von hier nutzt sie `#id=<Datei>/<Struktur>`, die Meldungen aus `hostTell`/`hostSay`, `buecher/index.json` und die ids der Strukturen: nicht umbenennen, ohne dort mitzuändern. Nach Änderungen an Kennungen dort `python3 tests/bezuege.py` (bei Körperteilen vorher hier fertig bauen, in HumanMed `npm run verweise`, dort `python3 inhalte/bau.py`).
 Auch **Neues** zählt, nicht nur Umbenanntes: Nach einem neuen Buch dort `python3 tests/bezuege.py` (mit `--hier` schon vor dem Hochladen); es sagt, ob etwas fehlt.
-Auch der Fernseher (`HolgerBuick/fernseher`) führt die Begriffe von hier in seinem Programm: nach neuen oder umbenannten Begriffen dort `python3 tools/baue_programm.py`, dann im Baukasten `python3 inhalte/bau.py`.
-Alle Apps sind ein System (Zeichen, Knöpfe, Menü ⋯, „Als App installieren“, hell/dunkel): Sie sehen gleich aus und verhalten sich gleich, so auch der Lego-Knopf oben rechts (Klasse `bk-knopf`): dort `VERTRAG.md`, „Gemeinsame Bedienung“. Nicht nur hier ändern.
+Auch der Fernseher (`HolgerBuick/fernseher`) führt die Begriffe von hier in seinem Programm: nach neuen oder umbenannten Begriffen dort `python3 tools/baue_programm.py`, dann in der Konsole `python3 inhalte/bau.py`.
+Alle Apps sind ein System (Zeichen, Knöpfe, Menü ⋯, „Als App installieren“, hell/dunkel): Sie sehen gleich aus und verhalten sich gleich, so auch der Konsolen-Knopf oben rechts (Klasse `bk-knopf`): dort `VERTRAG.md`, „Gemeinsame Bedienung“. Nicht nur hier ändern.
 
 Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Repository `HolgerBuick/Pokemonlabyrint` umgezogen und gehört nicht mehr hierher. Dort ist es seit 2026-12-11 durch **Harfimon** ersetzt (3D-Lernspiel für das arabische Alphabet; Beschreibung in der dortigen `README.md`).
 
@@ -87,4 +89,4 @@ Siehe `STAND.md` (aktueller Stand und offene Punkte).
 3. Am Ende neue Entscheidungen in `ENTSCHEIDUNGEN.md` ergänzen und `STAND.md` aktuell halten (keine Chronik mehr führen; Git-Log genügt).
 
 ## Suche
-Die Lupe oben (`<hb-suche>` aus `menue.js`) und das Suchfeld des Baukastens fragen beide `window.hbSuche` und finden dasselbe. Ein eigenes Suchfeld gibt es nicht mehr; in Lernen ist die Lupe ausgeblendet. Andere Namen (`synonyms`) stehen in den Büchern hier, die anderen Apps übernehmen sie beim Bauen. In Tests: `learning-app/tests/finder.py`. Regeln: im Baukasten `VERTRAG.md`, „Ein Suchfeld für alles“.
+Die Lupe oben (`<hb-suche>` aus `menue.js`) und das Suchfeld der Konsole fragen beide `window.hbSuche` und finden dasselbe. Ein eigenes Suchfeld gibt es nicht mehr; in Lernen ist die Lupe ausgeblendet. Andere Namen (`synonyms`) stehen in den Büchern hier, die anderen Apps übernehmen sie beim Bauen. In Tests: `learning-app/tests/finder.py`. Regeln: in der Konsole `VERTRAG.md`, „Ein Suchfeld für alles“.
