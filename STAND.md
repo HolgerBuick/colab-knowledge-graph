@@ -3,6 +3,7 @@
 Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in `CLAUDE.md`, Gründe in `ENTSCHEIDUNGEN.md`.
 
 ## Zuletzt gemacht
+- 2027-01-01: **Herztöne auf dem Handy hörbar** (Holger: zu leise): elf tiefe Aufnahmen haben ergänzte Obertöne (neue Dateinamen `-2.mp3`); gemessen an einem nachgestellten Handylautsprecher, nicht angehört, auf dem Handy ungeprüft.
 - 2027-01-01: **Library: Buch-Knopf** oben neben ⋯ führt zum Verzeichnis, dort erneut getippt (oder Buchname ▾) zum Bücherwechsel. Auf dem Handy ungeprüft. Schon vorher rot: `test_astronomy`, `test_german`, `test_cloud`, `test_qr`.
 - 2026-12-09: Pokémon Garden ausgelagert; einheitliche Auswahlleiste und Today-Knöpfe; Skeletal-Datensatz; Praxis-Spiele.
 - 2026-12-10: CLAUDE.md gekürzt, Aufbau-Details nach `learning-app/ARCHITEKTUR.md`, diese Datei angelegt.
