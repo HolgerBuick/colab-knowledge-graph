@@ -79,6 +79,8 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 
 ## Offen / nächste Schritte
 
+0. **Ausstehende Downloads** (Keuchhusten-Töne u. a.): `DOWNLOADS.md`.
+
 1. Holger lernt mit den Datensätzen und meldet Fehler; Bilder (Wellcome, Commons) und die neuen Spiele auf dem Handy bestätigen.
 2. Auf dem Handy prüfen: „Back up everything“ und „Share backup“ (wohin speichert Android?), Wiederherstellen auf einem zweiten Gerät, Aussprache 🔊, Vorlesen 🎧 (Stimme, Pausen, bleibt der Bildschirm an?), Schnellrunde, Textgröße.
 3. Fachliche Prüfung der zwölf Datensätze gegen ein Lehrbuch (auch das Durchlesen vom 2026-12-23 war nur aus Fachwissen). Auf dem Handy prüfen: kommen neue Texte von selbst an („Improved texts loaded“ auf Today)?
