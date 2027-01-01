@@ -56,6 +56,7 @@
 // window.hbSuche.alles = true sagt: Hier ist alles dabei, was die App zeigen kann, allein findet sie dasselbe. Fehlt es, hilft die Console mit den Büchern aus.
 // hbRegister(dinge, namen) sucht in einer Liste nach diesen Regeln, dann braucht hbSuche nur noch die Funde zu beschriften.
 // Eine App, die das Dritte selbst macht, setzt vorher window.hbZurueckSelbst = true.
+// Start: Allein ohne Ziel geöffnet zeigt jede App zuerst dasselbe neutrale Bild (window.hbStart, unten und VERTRAG.md, „Der Start“).
 // Eine App, die beim Teilen mehr kann, fängt 'hb-teilen' mit preventDefault() ab. Installieren ist überall gleich.
 (() => {
   if (window.customElements.get('hb-menue')) return;
@@ -215,6 +216,21 @@ ${WAHL} option{min-height:48px;font-size:16px}}}`;
 .hb-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;grid-column:1/-1}.hb-titel{font:700 18px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0}
 .hb-zu{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border:1px solid color-mix(in srgb,currentColor 28%,transparent)!important;border-radius:50%!important;background:transparent!important;color:inherit!important;font:18px/1 system-ui,sans-serif!important;flex:none!important;cursor:pointer;box-shadow:none!important}
 .hb-zu[hidden]{display:none!important}.hb-zu.hb-schwebt{float:right!important;align-self:flex-end;position:sticky!important;top:0!important;z-index:2;background:inherit!important;margin:-6px -6px 4px 8px!important}`;
+  const STARTSTIL = `.hb-start{position:fixed;inset:0;z-index:2147483000;display:flex;overflow:auto;padding:24px;box-sizing:border-box;color:#eef2fb;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;
+background:radial-gradient(90% 60% at 50% 0%,#24406e 0%,transparent 70%),radial-gradient(70% 50% at 100% 100%,#123a52 0%,transparent 70%),#0d1320}
+.hb-start>div{margin:auto;display:flex;flex-direction:column;align-items:center;gap:12px;width:min(100%,360px);animation:hb-auf .35s ease-out}
+.hb-start .hb-start-bild{width:128px;height:128px;border-radius:28%;box-shadow:0 18px 60px #3aa0ff55,0 6px 18px #0007}
+.hb-start h1{all:unset;margin-top:14px;font:700 30px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+.hb-start p{margin:0 0 16px;opacity:.8}
+.hb-start button{all:unset;box-sizing:border-box;width:100%;min-height:52px;border-radius:12px;border:1px solid #ffffff2e;background:#ffffff10;font-weight:600;text-align:center;cursor:pointer;transition:transform .12s,filter .12s}
+.hb-start button[hidden]{display:none}.hb-start button:hover{filter:brightness(1.2)}.hb-start button:active{transform:scale(.97)}.hb-start button:focus-visible{outline:2px solid #7fc4ff;outline-offset:2px}
+.hb-start button.hb-start-haupt{background:linear-gradient(135deg,#2f7df6,#22b8d8);border-color:transparent;color:#fff}
+.hb-start a{color:inherit;opacity:.75;min-height:44px;display:flex;align-items:center}
+@keyframes hb-auf{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.hb-start>div{animation:none}}
+html[data-theme=light] .hb-start{color:#1b2234;background:radial-gradient(90% 60% at 50% 0%,#cfe0ff 0%,transparent 70%),#eef1f8}
+html[data-theme=light] .hb-start button{border-color:#c6cfe2;background:#fff}
+html[data-theme=light] .hb-start button.hb-start-haupt{background:linear-gradient(135deg,#1f6ae0,#1296b8);border-color:transparent}`;
   let angebot = null, fertig = false;
   // Schritt 1: Jedes offene Fenster bekommt einen CloseWatcher, dann gilt ihm die Zurück-Taste (ein modaler <dialog> hat das von selbst)
   const waechter = new Map(), da = x => x && x.checkVisibility({ visibilityProperty: true }) && (r => r.width && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth)(x.getBoundingClientRect());
@@ -237,6 +253,60 @@ ${WAHL} option{min-height:48px;font-size:16px}}}`;
   h.replaceState = (z, t, u) => { setze(h.state?.hbWache !== undefined ? { ...z, hbWache: h.state.hbWache } : z, t, u); adresse = location.href; };
   h.pushState = (z, t, u) => { schieb(z, t, u); adresse = location.href; };
   addEventListener('hashchange', e => { if (stumm) e.stopImmediatePropagation(); else adresse = location.href; }, true);
+
+  // ---------- Start: ein neutrales Bild, in jeder App dasselbe (VERTRAG.md, „Der Start“) ----------
+  // Allein und ohne Ziel in der Adresse geöffnet, zeigt jede App zuerst dieses Bild. Zwei Wege: weitermachen, wo man war, oder frei anfangen.
+  // Gemerkt wird je App nur auf diesem Gerät (`hb:zuletzt:<app>`), und erst, wenn man in der App selbst etwas getan hat.
+  // Eine App, deren Stand nicht in der Adresse steht (ein laufendes Spiel), sagt es mit hbStart.mehr({ weiter, neu }).
+  const START = {
+    globus: ['Chrono-Globe', 'Die Geschichte auf der Weltkugel. Stell ein Jahr ein oder tippe an, was dich interessiert.', 'History on the globe. Pick a year or tap what interests you.'],
+    humanmed: ['Human Anatomy', 'Der Körper in 3D. Dreh ihn und tippe an, was du genauer sehen willst.', 'The body in 3D. Turn it and tap what you want to see.'],
+    sternwarte: ['Observatory', 'Sonne, Mond und Planeten. Tippe an, wohin du schauen willst.', 'Sun, moon and planets. Tap where you want to look.'],
+    chemie: ['Chemistry 3D', 'Moleküle zum Drehen und Ansehen. Wähle einen Stoff.', 'Molecules to turn and explore. Pick a substance.'],
+    cubeswap: ['Cube Swap', 'Rätsel in drei Dimensionen. Wähle ein Bild und leg los.', '3D puzzles. Pick a picture and start.'],
+    radio: ['Radio', 'Dreh das Radio in ein anderes Jahr und hör hinein.', 'Tune the radio to another year and listen.'],
+    fernseher: ['Television', 'Wissensfilme zu allem, was dich neugierig macht.', 'Films about whatever makes you curious.'],
+    lernapp: ['Library', 'Lernen in kleinen Schritten: Karten, Fragen und Wiederholen.', 'Learn in small steps: cards, quizzes and review.'],
+    bibliothek: ['Library', 'Zum Nachschlagen. Wähle ein Buch.', 'Look things up. Pick a book.']
+  };
+  const ANLEITUNG = '/baukasten/?apps=bibliothek&mit=anleitung#anleitung/';
+  window.hbStart = (() => {
+    // Die Lern-App hat diese Dateien eingesetzt und stand.js steht dort erst später: Sie (Library und Library, dasselbe Programm) erkennt man am Ordner
+    const app = /\/bibliothek\//.test(location.pathname) ? 'bibliothek' : /\/learning-app\//.test(location.pathname) ? 'lernapp' : document.querySelector('script[data-app]')?.dataset.app;
+    const text = START[app], ohne = { offen: false, mehr() {} };
+    if (!text || window.parent !== window) return ohne;
+    const KEY = 'hb:zuletzt:' + app, lies = k => { try { return localStorage.getItem(k); } catch { return null; } };
+    // Gemerkt wird nur, wohin man selbst gegangen ist: nicht, was die App beim Laden von sich aus in die Adresse schreibt
+    let beruehrt = false, bild = null;
+    const merke = () => { const r = location.hash; if (beruehrt && !bild && r.length > 1 && !/^#(code=|alles$)/.test(r)) try { localStorage.setItem(KEY, r); } catch { /* dann ohne Weitermachen */ } };
+    for (const art of ['pointerdown', 'keydown']) addEventListener(art, e => { if (!bild?.contains(e.target)) { beruehrt = true; setTimeout(merke, 400); } }, true);
+    addEventListener('hashchange', merke); addEventListener('pagehide', merke);
+    for (const name of ['replaceState', 'pushState']) { const alt = window.history[name].bind(window.history); window.history[name] = (...a) => { alt(...a); merke(); }; }
+    // Ein Ziel in der Adresse (Link, Suche, geteilt) geht immer vor; auch nach dem Neuladen bleibt man, wo man war
+    const ziel = location.hash.length > 1 || [...new URLSearchParams(location.search).keys()].some(k => !/^(lang|part|source|utm_\w+)$/.test(k));
+    const art = performance.getEntriesByType('navigation')[0]?.type;
+    if (ziel || art === 'reload' || art === 'back_forward') return ohne;
+    // Ferngesteuerte Browser (die Prüfungen aller Apps) sehen es nur, wenn sie es mit hb:start = 'an' verlangen
+    if (lies('hb:start') === 'aus' || (navigator.webdriver && lies('hb:start') !== 'an')) return ohne;
+
+    const en = !String(lies('sprache') || lies('cubeswap-lang') || navigator.language).startsWith('de'), zuletzt = lies(KEY);
+    const neues = (t, klasse, inhalt) => Object.assign(document.createElement(t), { className: klasse || '', textContent: inhalt || '' });
+    let mehr = {};
+    const zu = () => { bild.remove(); bild = null; stil.remove(); };
+    bild = neues('div', 'hb-start'); bild.setAttribute('role', 'dialog'); bild.setAttribute('aria-modal', 'true'); bild.setAttribute('aria-label', text[0]);
+    const symbol = neues('img', 'hb-start-bild'); symbol.alt = '';
+    const weiter = neues('button', 'hb-start-haupt', en ? 'Continue where I left off' : 'Weitermachen'), neu = neues('button', '', ''), anleitung = neues('a', '', en ? 'How it works' : 'So funktioniert es');
+    weiter.type = neu.type = 'button'; anleitung.href = ANLEITUNG + app;
+    const male = () => { const geht = !!(mehr.weiter || zuletzt); weiter.hidden = !geht; neu.textContent = geht ? (en ? 'Start fresh' : 'Neu anfangen') : (en ? 'Start' : 'Los geht’s'); neu.className = geht ? '' : 'hb-start-haupt'; };
+    weiter.onclick = () => { if (mehr.weiter) { zu(); mehr.weiter(); } else { window.history.replaceState(window.history.state, '', zuletzt); location.reload(); } };
+    neu.onclick = () => { zu(); mehr.neu?.(); };
+    const mitte = neues('div'); mitte.append(symbol, neues('h1', '', text[0]), neues('p', '', en ? text[2] : text[1]), weiter, neu, anleitung); bild.append(mitte);
+    const stil = neues('style', '', STARTSTIL);
+    document.documentElement.append(stil, bild); male();
+    const fertig = () => { const i = document.querySelector('link[rel="apple-touch-icon"], link[rel~="icon"][sizes="192x192"], link[rel~="icon"]'); if (i) symbol.src = i.href; else symbol.hidden = true; (weiter.hidden ? neu : weiter).focus({ preventScroll: true }); };
+    if (document.readyState === 'loading') addEventListener('DOMContentLoaded', fertig); else fertig();
+    return { get offen() { return !!bild; }, mehr(m) { mehr = { ...mehr, ...m }; if (bild) male(); } };
+  })();
   function wache() {
     if (scharf || window.hbZurueckSelbst || window.parent !== window || !installiert()) return;
     if (h.state?.hbWache !== 1) { if (h.state?.hbWache !== 0) setze({ ...h.state, hbWache: 0 }, ''); schieb({ hbWache: 1 }, ''); }
@@ -441,7 +511,7 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
   //   { liste:'id' }  Liste von Dingen mit Kennung        { feld:…, … }         nur diese Felder eines Gegenstands
   // `geraet`: bleibt auf diesem Gerät (mit * am Ende: alle, die so anfangen). Jeder Schlüssel einer App steht in einem von beiden.
   const APPS = {
-    alle: { mit:{ 'hb:kartensets':'wert', 'hb:lernliste':'menge' }, geraet:['hb:code', 'hb:aussehen', 'hb:stand:*'] },
+    alle: { mit:{ 'hb:kartensets':'wert', 'hb:lernliste':'menge' }, geraet:['hb:code', 'hb:aussehen', 'hb:start', 'hb:stand:*', 'hb:zuletzt:*'] },
     baukasten: { mit:{ 'baukasten:gruppen':{ eigene:'menge', weg:'menge', namen:'je' }, 'baukasten:gleich':{ ja:'je', nein:'je' }, 'baukasten:ohneHand':'menge' },
       geraet:['baukasten:zuletzt', 'baukasten:fenster', 'baukasten:ansichten:*', 'baukasten:teiler', 'baukasten:drehverbunden'] },
     humanmed: { mit:{ 'humanmed-puzzle':{ wahl:'wert', 'stände':'je', weiter:'wert' } }, geraet:['humanmed-deckkraft'] },
