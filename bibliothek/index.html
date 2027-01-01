@@ -1083,11 +1083,13 @@ button:not(:disabled):active{transform:scale(.98)}button:disabled{cursor:default
 /* The button into "Konsole" looks the same in all apps (there: VERTRAG.md, "Gemeinsame Bedienung") */
 .bk-knopf {display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box; width:44px; height:44px; padding:0; border-radius:50%; font-size:20px; line-height:1; text-decoration:none;} .bk-knopf[hidden] {display:none;}
 .bk-knopf{border:1px solid var(--bd);background:var(--card);color:inherit;align-self:center}
-.hb-mehr{border:1px solid var(--bd);background:var(--card);color:inherit;align-self:center}.top .hb-mehr.on{color:var(--ac);border-color:var(--ac)}
+.hb-mehr,.hb-buch{border:1px solid var(--bd);background:var(--card);color:inherit;align-self:center}.hb-buch:not([hidden]){display:grid;place-items:center}.top :is(.hb-mehr,.hb-buch).on{color:var(--ac);border-color:var(--ac)}
+/* the library: the name of the book above the outline looks like what it is, a thing to tap */
+.part-read.has-book #title{border:1px solid var(--bd);border-radius:999px;padding:7px 14px;cursor:pointer;min-width:0;max-width:100%}
 /* inside Konsole the search is the one of Konsole, so only the menu button is left of the bar */
 .hosted .top{position:fixed;right:0;top:0;z-index:4;padding:2px;border:0;background:none}
 .hosted .top~* #crumbs{padding-right:54px}
-.hosted.part-read #crumbs:has(.root){display:none}.hosted.part-read #crumbs:has(.root)~#detail>.hrow{padding-right:48px}#more #news{margin:0 0 12px}.hosted .top~:is(#upd,#warn){margin-right:54px}
+.hosted.part-read #crumbs:has(.root){display:none}.hosted.part-read #crumbs:has(.root)~#detail>.hrow{padding-right:48px}.hosted.part-read.has-book :is(.top~* #crumbs,.top~* .ph){padding-right:104px}.hosted.part-read.has-book #crumbs:has(.root)~#detail>.hrow{padding-right:96px}.hosted.part-read.has-book .top~:is(#upd,#warn){margin-right:104px}#more #news{margin:0 0 12px}.hosted .top~:is(#upd,#warn){margin-right:54px}
 </style>
 </head>
 <body>
@@ -1096,6 +1098,7 @@ button:not(:disabled):active{transform:scale(.98)}button:disabled{cursor:default
   <b class="hb-name">Library</b>
   <hb-suche breit platz="Search everything…"></hb-suche>
   <a class="bk-knopf" id="bkKnopf" target="_blank" rel="noopener" aria-label="Open in Console" title="Open in Console" href="https://holgerbuick.github.io/baukasten/?apps=lernen"><svg viewBox="0 0 500 500" aria-hidden="true" style="width:28px;height:28px;flex:none;stroke:none;fill:none"><rect width="500" height="500" rx="112" fill="#223249"/><g fill="#6f88a8"><rect x="80" y="108" width="92" height="150" rx="18"/><rect x="204" y="108" width="92" height="150" rx="18"/><rect x="328" y="108" width="92" height="150" rx="18"/></g><path d="M126 262V330Q126 376 172 376H328Q374 376 374 330V262M250 262V376M160 184H216M284 184H340" fill="none" style="stroke:#45dcf5;stroke-width:22;stroke-linecap:round"/><circle cx="250" cy="376" r="40" fill="#45dcf5"/><circle cx="250" cy="376" r="15" fill="#0c3a55"/></svg></a>
+  <button type="button" class="hb-rund hb-buch" id="bBook" aria-label="Contents" title="Contents" hidden><hb-z n="buch"></hb-z></button>
   <button type="button" class="hb-rund hb-mehr" data-tab="m" aria-label="More" title="More">⋯</button>
 </header>
 <div id="warn" role="alert" hidden><span id="warnTx"></span><button id="warnGo" class="p" hidden></button><button id="warnX" aria-label="Dismiss">✕</button></div>
@@ -1117,7 +1120,6 @@ button:not(:disabled):active{transform:scale(.98)}button:disabled{cursor:default
   <section id="pDetail"><div id="crumbs">Overview</div><div id="detail"></div><div id="more" class="hb-menuseite"><p id="moreUp"><span class="lk" data-act="closemore" tabindex="0" role="link">‹ Back</span></p><h2>More</h2><div class="hb-erster"></div>
 <details class="dsec" id="help"><summary>How to find your way around</summary><div id="helpTx"></div></details>
 <div class="sec"><b>Datasets</b><div class="ways two">
-<button data-act="outline" id="mOutline" hidden><i aria-hidden="true"><hb-z n="buch"></hb-z></i><span><b>Browse</b><small>All entries of the topic</small></span></button>
 <button data-m="cat"><i aria-hidden="true"><hb-z n="welt"></hb-z></i><span><b>Topics</b><small>Get new ones, open, delete</small></span></button>
 <button data-m="prompt"><i aria-hidden="true"><hb-z n="funkeln"></hb-z></i><span><b>Make your own topic</b><small>With an AI, also from your lecture notes</small></span></button>
 <button data-m="save"><i aria-hidden="true"><hb-z n="sichern"></hb-z></i><span><b id="mSave">Save progress</b><small>So that nothing gets lost</small></span></button>
@@ -1558,7 +1560,7 @@ function load(d,noSave,keep){
     collapsed=new Set(d.nodes.filter(n=>(kids[n.id]||[]).length&&dep(n.id)>=2).map(n=>n.id))}
   {const t=curTitle;idbGet(t).then(h=>{if(h&&curTitle===t){fh=h;setSv('wait');checkPerm(!noSave)}})}
   if(selMode){selMode=false;$('#pOutline').classList.remove('selmode');$('#bSel').classList.remove('on')}
-  $('#title').textContent=dsN(curTitle);renderTree();if(keep){selId=selE=null;ed=null}else clearDetail();
+  $('#title').textContent=part==='read'?dsHead(curTitle):dsN(curTitle);renderTree();if(keep){selId=selE=null;ed=null}else clearDetail();
   clearTimeout(pfT);pfT=setTimeout(prefetchImages,800);
   {const n=dataIssues(false).length;if(n)toast('Loaded with '+n+' note'+(n>1?'s':'')+'. See More → Data check.')}
   return true;
@@ -1567,9 +1569,9 @@ function load(d,noSave,keep){
 /* ---------- Navigation ---------- */
 /* four places, each with a start page: t Today, l Learn, o Browse (outline; 'd' = a page inside it), m More.
    Every page below a start page has a line on top that leads one step up (upTo) */
-const goTab=t=>{const on=t==='d'?'o':t==='o'&&!curTitle?'t':t;$('#app').classList.toggle('detail',t!=='o');$('#app').classList.toggle('more',t==='m');$('#app').dataset.at=t;document.querySelectorAll('.tabs button,.top [data-tab]').forEach(b=>{b.classList.toggle('on',b.dataset.tab===on);b.dataset.tab===on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})};
+const goTab=t=>{const on=t==='d'?'o':t==='o'&&!curTitle?'t':t;$('#app').classList.toggle('detail',t!=='o');$('#app').classList.toggle('more',t==='m');$('#app').dataset.at=t;const book=part==='read'&&!!curTitle;$('#bBook').hidden=!book;document.documentElement.classList.toggle('has-book',book);$('#bBook').classList.toggle('on',t==='o');document.querySelectorAll('.tabs button,.top [data-tab]').forEach(b=>{b.classList.toggle('on',b.dataset.tab===on);b.dataset.tab===on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})};
 const upTo=(at,l)=>{$('#crumbs').innerHTML=`<span class="lk" ${at} tabindex="0" role="link">‹ ${l}</span>`},upLearn=()=>part==='read'?upTo('data-act="outline"','Browse'):upTo('data-m="practice"','Learn'),upNode=id=>N[id]?upTo(`data-go="${esc(id)}"`,esc(N[id].name)):upTo('data-act="outline"','Browse');
-const HELP=()=>(part==='read'?'<p><hb-z n="buch"></hb-z> <b>Browse</b>: everything in its order. Tap an entry to read about it.</p><p>⋯ <b>More</b>: datasets, language, text size, backup.</p>':'<p><hb-z n="heim"></hb-z> <b>Today</b>: what is due today, and how far you are.</p><p><hb-z n="lernen"></hb-z> <b>Learn</b>: cards, quiz, cases, games, your progress.</p>'+(part?'':'<p><hb-z n="buch"></hb-z> <b>Browse</b>: everything in its order. Tap an entry to read about it.</p>')+'<p>⋯ <b>More</b>: datasets, language, text size, backup.</p>')+'<p class="hint">The blue line at the top of a page (‹) leads one step up.</p>';
+const HELP=()=>(part==='read'?'<p><hb-z n="buch"></hb-z> <b>Book button</b> at the top: all entries in their order. Tap the name of the book there to change the book.</p><p>⋯ <b>More</b>: datasets, language, text size, backup.</p>':'<p><hb-z n="heim"></hb-z> <b>Today</b>: what is due today, and how far you are.</p><p><hb-z n="lernen"></hb-z> <b>Learn</b>: cards, quiz, cases, games, your progress.</p>'+(part?'':'<p><hb-z n="buch"></hb-z> <b>Browse</b>: everything in its order. Tap an entry to read about it.</p>')+'<p>⋯ <b>More</b>: datasets, language, text size, backup.</p>')+'<p class="hint">The blue line at the top of a page (‹) leads one step up.</p>';
 /* More lies over the page one was on; the same button or the line on top leads back there */
 let moreFrom=null,moreTop=0;
 function showMore(){if(!$('#app').classList.contains('more')){moreFrom=curView;moreTop=$('#pDetail').scrollTop}selE=null;ed=null;$('#helpTx').innerHTML=HELP();goTab('m');$('#pDetail').scrollTop=0;pushView({k:'a'})}
@@ -4388,9 +4390,9 @@ async function loadNews(){
   if(bad)toast('Not everything could be loaded. The app needs the internet for this.');
   else if(!f.length)toast('The new texts are there. Your notes and progress stay.');
 }
-/* the library inside another page: that page says where one is and has little room. The line of new books waits in ⋯, and the way
-   to all entries is there too, instead of a second path above the text */
-if(hosted&&part==='read'){$('#mOutline').hidden=false;$('#mOutline').parentNode.before($('#news'))}
+/* the library inside another page: that page says where one is and has little room. The line of new books waits in ⋯; the way
+   to all entries is the book button beside it, instead of a second path above the text */
+if(hosted&&part==='read')$('#more [data-m=cat]').parentNode.before($('#news'));
 $('#newsGo').onclick=loadNews;
 $('#newsShow').onclick=openCatalog;
 $('#newsX').onclick=async()=>{const f=freshSets();newTexts().forEach(e=>updLater.add(e.sha1));await markSeen(f.map(e=>e.title));updNote();if(f.length)toast('You find them any time in More → Topics.')};
@@ -5453,6 +5455,8 @@ const MENU={lang:()=>setLang(LANG==='de'?'en':'de'),
   addN:need(()=>editNode({id:uid(),name:'',parent:selId,etymology:'',function:''},true)),
   addE:need(()=>editEdge({id:uid(),from:selId,to:'',name:'',etymology:'',function:''},true))
 };
+/* the library: one button to all entries of the book; there already, it offers the other books */
+$('#bBook').onclick=()=>$('#tree').checkVisibility()?openTop():browse();
 $('#title').onclick=openTop;$('#title').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openTop()}};
 dlg.top.addEventListener('click',e=>{if(e.target===dlg.top)dlg.top.close()});
 $('#bOpen').onclick=()=>{collapsed.clear();renderTree()};
