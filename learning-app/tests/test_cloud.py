@@ -28,7 +28,7 @@ try:
             cx=b.new_context(viewport={'width':390,'height':800},service_workers='block',locale='en-GB'); p=cx.new_page(); p.on('pageerror',lambda e:je.append(str(e))); p.add_init_script('window.__c=%s;window.HB_SERVER=window.__c;window.HB_LIVE=false'%json.dumps(C))
             # the app's own address of the server is replaced by the local one; nothing goes out
             p.route('https://insel.tsoo.de/**',lambda r:r.abort())
-            p.goto(U+page); p.wait_for_selector('html[data-ready]'); p.wait_for_function("catItems.length>0")
+            p.goto(U+page); p.wait_for_selector('html[data-ready]'); p.wait_for_timeout(600); p.wait_for_function("catItems.length>0")
             if all_: p.evaluate("getAll()"); p.wait_for_function("Object.keys(lib).length===21&&!getting")
             return p
         SK='Human Skeletal System'
@@ -70,7 +70,7 @@ try:
         # reset
         ev("()=>{prog[curTitle]={study:P().study,reset:Date.now()};saveProg()}"); syA(); syG(); syA(); check('reset counts on both',ev("Object.keys(P().cards||{}).length")==0 and G("Object.keys(P().cards||{}).length")==0)
         # restart, offline, wake up
-        a.reload(); a.wait_for_selector('html[data-ready]'); a.wait_for_function("cloud&&hbStand.status().zustand=='gleich'"); check('code survives a restart',ev("cloud&&clShow(cloud.code)")==code); ev("window.HB_SERVER='http://127.0.0.1:9/x'"); check('server away: app works on, no loss',syA() is False and ev("hbStand.status().zustand")=='fehler' and ev("Object.keys(lib).length")==21); ev("hbStand.oeffne()"); check('and says so','not reachable' in a.inner_text('dialog.hb-stand')); ev("window.HB_SERVER=__c"); check('works again',syA() is True and ev("hbStand.status().zustand")=='gleich'); a.click('dialog.hb-stand .hb-zu')
+        a.reload(); a.wait_for_selector('html[data-ready]'); a.wait_for_timeout(600); a.wait_for_function("cloud&&hbStand.status().zustand=='gleich'"); check('code survives a restart',ev("cloud&&clShow(cloud.code)")==code); ev("window.HB_SERVER='http://127.0.0.1:9/x'"); check('server away: app works on, no loss',syA() is False and ev("hbStand.status().zustand")=='fehler' and ev("Object.keys(lib).length")==21); ev("hbStand.oeffne()"); check('and says so','not reachable' in a.inner_text('dialog.hb-stand')); ev("window.HB_SERVER=__c"); check('works again',syA() is True and ev("hbStand.status().zustand")=='gleich'); a.click('dialog.hb-stand .hb-zu')
         # an own dataset with the name of a catalog topic, deleted and replaced by the one of the app: the old one stays away
         BC='Biochemistry'; old={'meta':{'title':BC},'nodes':[{'id':'g%d'%i,'name':'Old %d'%i} for i in range(20)],'edges':[]}
         drop="async t=>{delete lib[t];await kvDel('g:'+t)}"; again="async t=>{const e=catItems.find(e=>e.title===t);await addDataset(parseDataset(await fetchDataset(e)),e.sha1)}"; cnt="t=>lib[t].data.nodes.length"

@@ -21,7 +21,7 @@ try:
         b=pw.chromium.launch(); je=[]
         def dev(path='index.html'):
             p=b.new_context(viewport={'width':390,'height':800},service_workers='block',locale='en-GB',device_scale_factor=2).new_page(); p.on('pageerror',lambda e:je.append(str(e))); p.route('https://**',lambda r:r.abort()); p.add_init_script('window.HB_SERVER=%r;window.HB_LIVE=false'%C)
-            p.goto(U+path); p.wait_for_selector('html[data-ready]'); return p
+            p.goto(U+path); p.wait_for_selector('html[data-ready]'); p.wait_for_timeout(600); return p
         a=dev()
         if cv2:
             bad=[]
