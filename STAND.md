@@ -73,6 +73,8 @@ Kurz halten und am Ende jeder Sitzung aktualisieren. Dauerhafte Regeln stehen in
 - 2026-12-28: **Umbau auf ein gemeinsames Regal** (`buecher/`, Regeln in `buecher/README.md`): alle 17 Bücher, auch Geschichte, ein Bauprogramm, eine Prüfung. Verknüpfungen zwischen Büchern stehen in einer durchgesehenen Liste statt über gleiche Namen; neue Zusammenhänge zeigt die Seite eines Eintrags („Hängt zusammen mit“), Karte und Weg nutzen sie, „Weg ordnen“ geht auch durch mehrere Bücher. ChronoGlobe, Fernseher, Konsole, HumanMed und Cube Swap lesen aus dem Regal. Ältere Einträge hier nennen noch alte Ordner (`datasets/…`). Tests `test_links.py`, `test_subjects.py`. Auf dem Handy ungeprüft.
 - 2026-12-31: **Hinweis auf neue und verbesserte Bücher** wie beim App-Update (Lern-App, Bibliothek, Konsole). Auf dem Handy und in der echten Konsole ungeprüft.
 
+- 2027-01-01: Neues Fach **Astronomie** mit dem Buch **Astronomy** (139 Einträge, 20 Bücher; Kennungen wie in der Sternwarte), Test `test_astronomy.py`. Aus Fachwissen, nicht gegen ein Lehrbuch geprüft; ohne Bilder; auf dem Handy ungeprüft. Schon vorher rot: `test_qr`, `test_live_pictures`, zwei Prüfungen in `test_cloud` (`own notes still come back…`, `damaged copy…`).
+
 ## Offen / nächste Schritte
 
 1. Holger lernt mit den Datensätzen und meldet Fehler; Bilder (Wellcome, Commons) und die neuen Spiele auf dem Handy bestätigen.

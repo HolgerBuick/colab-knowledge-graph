@@ -47,7 +47,7 @@ Hinweis: Das Kinderspiel **Pokémon Garden** ist am 2026-12-09 in das eigene Rep
 
 ## 5. Bücher
 
-19 Bücher (14 Körper und Medizin, 5 Geschichte), dazu 73 Fälle, über 1500 Bilder, Aufnahmen. Welche: `buecher/index.json`.
+20 Bücher (14 Körper und Medizin, 5 Geschichte, 1 Astronomie), dazu 73 Fälle, über 1500 Bilder, Aufnahmen. Welche: `buecher/index.json`.
 
 - **Alles über Aufbau, Verknüpfungen und Prüfung: `buecher/README.md`.** Keine Sonderfälle für einzelne Bücher oder Apps (Holger).
 - Ändern nur in `buecher/quellen/<buch>/`, `buecher/verknuepfungen/`, `buecher/beispiele/`; dann `python3 buecher/bauen.py`, bis „Alles entschieden.“ dasteht.

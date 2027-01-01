@@ -29,7 +29,7 @@ try:
             # the app's own address of the server is replaced by the local one; nothing goes out
             p.route('https://insel.tsoo.de/**',lambda r:r.abort())
             p.goto(U+page); p.wait_for_selector('html[data-ready]'); p.wait_for_function("catItems.length>0")
-            if all_: p.evaluate("getAll()"); p.wait_for_function("Object.keys(lib).length===19&&!getting")
+            if all_: p.evaluate("getAll()"); p.wait_for_function("Object.keys(lib).length===20&&!getting")
             return p
         SK='Human Skeletal System'
         a=dev(); ev=a.evaluate; ev("t=>switchTo(t)",SK); ev("FUZZ=false")
@@ -70,7 +70,7 @@ try:
         # reset
         ev("()=>{prog[curTitle]={study:P().study,reset:Date.now()};saveProg()}"); syA(); syG(); syA(); check('reset counts on both',ev("Object.keys(P().cards||{}).length")==0 and G("Object.keys(P().cards||{}).length")==0)
         # restart, offline, wake up
-        a.reload(); a.wait_for_selector('html[data-ready]'); a.wait_for_function("cloud&&hbStand.status().zustand=='gleich'"); check('code survives a restart',ev("cloud&&clShow(cloud.code)")==code); ev("window.HB_SERVER='http://127.0.0.1:9/x'"); check('server away: app works on, no loss',syA() is False and ev("hbStand.status().zustand")=='fehler' and ev("Object.keys(lib).length")==19); ev("hbStand.oeffne()"); check('and says so','not reachable' in a.inner_text('dialog.hb-stand')); ev("window.HB_SERVER=__c"); check('works again',syA() is True and ev("hbStand.status().zustand")=='gleich'); a.click('dialog.hb-stand .hb-zu')
+        a.reload(); a.wait_for_selector('html[data-ready]'); a.wait_for_function("cloud&&hbStand.status().zustand=='gleich'"); check('code survives a restart',ev("cloud&&clShow(cloud.code)")==code); ev("window.HB_SERVER='http://127.0.0.1:9/x'"); check('server away: app works on, no loss',syA() is False and ev("hbStand.status().zustand")=='fehler' and ev("Object.keys(lib).length")==20); ev("hbStand.oeffne()"); check('and says so','not reachable' in a.inner_text('dialog.hb-stand')); ev("window.HB_SERVER=__c"); check('works again',syA() is True and ev("hbStand.status().zustand")=='gleich'); a.click('dialog.hb-stand .hb-zu')
         # an own dataset with the name of a catalog topic, deleted and replaced by the one of the app: the old one stays away
         BC='Biochemistry'; old={'meta':{'title':BC},'nodes':[{'id':'g%d'%i,'name':'Old %d'%i} for i in range(20)],'edges':[]}
         drop="async t=>{delete lib[t];await kvDel('g:'+t)}"; again="async t=>{const e=catItems.find(e=>e.title===t);await addDataset(parseDataset(await fetchDataset(e)),e.sha1)}"; cnt="t=>lib[t].data.nodes.length"
@@ -81,7 +81,7 @@ try:
         # broken data
         good=f[0].read_bytes(); f[0].write_bytes(good[:-5]+b'xxxxx'); check('damaged copy: nothing taken, nothing overwritten',syA() is False and f[0].read_bytes()!=good); f[0].write_bytes(good)
         check('the code is not in the backup file',code.replace('-','') not in ev("backupText()"))
-        ev("hbStand.oeffne()"); a.click('dialog.hb-stand >> text=Delete online copy'); a.click('dialog.hb-stand >> text=Yes, delete'); a.wait_for_function("cloud===null"); check('deleted online, progress stays here',not (D/LID).exists() and not [x for x in D.iterdir() if len(x.name)==64] and ev("Object.keys(lib).length")==19); a.click('dialog.hb-stand .hb-zu')
+        ev("hbStand.oeffne()"); a.click('dialog.hb-stand >> text=Delete online copy'); a.click('dialog.hb-stand >> text=Yes, delete'); a.wait_for_function("cloud===null"); check('deleted online, progress stays here',not (D/LID).exists() and not [x for x in D.iterdir() if len(x.name)==64] and ev("Object.keys(lib).length")==20); a.click('dialog.hb-stand .hb-zu')
         ev("openSave()"); check('dialog fits',ev("document.querySelector('#dSave').scrollWidth<=document.querySelector('#dSave').clientWidth+1")); ev("$('#dSave').close()")
         # picture links: a device without any never empties the others
         img=lambda n:{'url':'https://upload.wikimedia.org/%s.jpg'%n,'caption':'','credit':''}; pics=lambda p,i='tibia':sorted(x['url'][-5] for x in p.evaluate("i=>JSON.parse(ownMap()['x|Human Skeletal System|n:'+i]||'{}').images||[]",i))
@@ -97,7 +97,7 @@ try:
         t=p1.evaluate("backupText()"); check('the file holds only own things',len(t)<60000,len(t)); f3=Path(tmp)/'sicherung.txt'; f3.write_text(t)
         p3=dev(all_=False); p3.evaluate("showMore();openSave()")
         with p3.expect_file_chooser() as fc: p3.click('#dSave [data-m=restore]')
-        fc.value.set_files(str(f3)); p3.wait_for_function("document.querySelector('#toast').textContent.includes('Backup restored')",timeout=60000); check('file on an empty app: datasets, links and progress are back',p3.evaluate("Object.keys(lib).length")==19 and pics(p3)==['A','E'] and pics(p3,'femur')==['B'])
+        fc.value.set_files(str(f3)); p3.wait_for_function("document.querySelector('#toast').textContent.includes('Backup restored')",timeout=60000); check('file on an empty app: datasets, links and progress are back',p3.evaluate("Object.keys(lib).length")==20 and pics(p3)==['A','E'] and pics(p3,'femur')==['B'])
         p3.evaluate("t=>importTexts([{name:'x',text:t}])",json.dumps({**json.loads(t),'own':{}})); check('a file without links empties nothing',pics(p3,'femur')==['B'])
         # sending: a kind of file that Chrome on Android accepts; if it is refused, the file is saved instead
         p1.evaluate("()=>{window.__f=[];navigator.share=async o=>{__f.push([o.files[0].name,o.files[0].type]);if(window.__no)throw new DOMException('x','NotAllowedError')};markExport()}"); p1.evaluate("shareBackup()"); n=p1.evaluate("__f[0]"); check('sent as text file',n[0].endswith('.txt') and n[1]=='text/plain',n)

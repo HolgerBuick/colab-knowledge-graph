@@ -1,0 +1,1591 @@
+{
+ "meta": {
+  "title": "Astronomy",
+  "language": "English",
+  "description": "Solar System, Moon, stars, galaxies, motions in the sky and spaceflight.",
+  "words": {
+   "top": "Main topic",
+   "about": "What it is",
+   "how": "What happens",
+   "consists": "Contains",
+   "links": "Connections",
+   "out": "Acts on",
+   "in": "Influenced by",
+   "link": "Connection",
+   "qlinkcard": "How are these connected?",
+   "which": "What is this?",
+   "qpic": "What is shown here?",
+   "qname": "What is described here?",
+   "qpart": "What does {a} belong to?",
+   "qlink": "How is {a} connected with {b}?",
+   "qto": "{a} → {c}: where does this lead?",
+   "qfrom": "{c}: what is connected with {a} in this way?"
+  }
+ },
+ "nodes": [
+  {
+   "id": "astronomie",
+   "name": "Astronomy",
+   "parent": null,
+   "etymology": "Greek astron 'star' + nomos 'law'",
+   "function": "The study of everything beyond the air around us: Sun, Moon, planets, stars, galaxies and the universe as a whole.",
+   "images": []
+  },
+  {
+   "id": "sonnensystem",
+   "name": "Solar System",
+   "parent": "astronomie",
+   "etymology": "Latin sol 'sun'",
+   "function": "The Sun and everything held by its pull: eight planets with their moons, dwarf planets and countless small bodies.",
+   "images": []
+  },
+  {
+   "id": "sonne",
+   "name": "Sun",
+   "parent": "sonnensystem",
+   "etymology": "Old English sunne 'sun'",
+   "function": "Our star, a ball of very hot gas that holds almost the whole mass of the Solar System and gives light and warmth.",
+   "images": []
+  },
+  {
+   "id": "sonnenkern",
+   "name": "Core of the Sun",
+   "parent": "sonne",
+   "etymology": "",
+   "function": "The innermost zone, about 15 million degrees hot, where hydrogen fuses into helium and the energy of the Sun arises.",
+   "images": []
+  },
+  {
+   "id": "photosphaere",
+   "name": "Photosphere",
+   "parent": "sonne",
+   "etymology": "Greek phos 'light' + sphaira 'ball'",
+   "function": "The thin layer from which the visible light of the Sun comes, about 5500 degrees hot; what we see as its surface.",
+   "images": []
+  },
+  {
+   "id": "korona",
+   "name": "Corona",
+   "parent": "sonne",
+   "etymology": "Latin corona 'crown'",
+   "function": "The very hot, very thin outer atmosphere of the Sun, visible to the naked eye only during a total eclipse.",
+   "images": []
+  },
+  {
+   "id": "sonnenfleck",
+   "name": "Sunspot",
+   "parent": "sonne",
+   "etymology": "",
+   "function": "A darker, cooler spot on the Sun where strong magnetic fields hold back the heat from below.",
+   "images": []
+  },
+  {
+   "id": "sonnensturm",
+   "name": "Solar storm",
+   "parent": "sonne",
+   "etymology": "",
+   "function": "A violent outburst that throws clouds of charged particles into space and can disturb radio and power grids on Earth.",
+   "images": []
+  },
+  {
+   "id": "sonnenwind",
+   "name": "Solar wind",
+   "parent": "sonne",
+   "etymology": "",
+   "function": "A constant stream of charged particles flowing from the Sun outwards past all the planets.",
+   "images": []
+  },
+  {
+   "id": "innere-planeten",
+   "name": "Rocky planets",
+   "parent": "sonnensystem",
+   "etymology": "",
+   "function": "The four planets close to the Sun. They are small, made of rock and metal and have a solid surface.",
+   "images": []
+  },
+  {
+   "id": "merkur",
+   "name": "Mercury",
+   "parent": "innere-planeten",
+   "etymology": "Latin Mercurius 'messenger of the gods'",
+   "function": "The smallest planet and closest to the Sun, covered in craters; days there are hot and nights bitterly cold.",
+   "images": []
+  },
+  {
+   "id": "venus",
+   "name": "Venus",
+   "parent": "innere-planeten",
+   "etymology": "Latin Venus 'goddess of love'",
+   "function": "Almost as large as the Earth, wrapped in thick clouds; a strong greenhouse effect makes it the hottest planet.",
+   "images": []
+  },
+  {
+   "id": "erde",
+   "name": "Earth",
+   "parent": "innere-planeten",
+   "etymology": "Old English eorthe 'ground'",
+   "function": "Our home, the only place known to have life, with liquid water on most of its surface.",
+   "images": []
+  },
+  {
+   "id": "erdmagnetfeld",
+   "name": "Magnetic field of the Earth",
+   "parent": "erde",
+   "etymology": "",
+   "function": "Arises in the liquid iron of the core and shields the surface from most charged particles from space.",
+   "images": []
+  },
+  {
+   "id": "erdatmosphaere",
+   "name": "Atmosphere of the Earth",
+   "parent": "erde",
+   "etymology": "Greek atmos 'vapour' + sphaira 'ball'",
+   "function": "The shell of air, mostly nitrogen and oxygen, that we breathe and that protects from radiation and small lumps of rock.",
+   "images": []
+  },
+  {
+   "id": "mars",
+   "name": "Mars",
+   "parent": "innere-planeten",
+   "etymology": "Latin Mars 'god of war'",
+   "function": "The red planet, coloured by rusty dust, with thin air, ice at the poles and traces of ancient water.",
+   "images": []
+  },
+  {
+   "id": "olympus-mons",
+   "name": "Olympus Mons",
+   "parent": "mars",
+   "etymology": "Latin mons 'mountain'",
+   "function": "A huge extinct or sleeping volcano, about 22 kilometres high, the highest known mountain of the Solar System.",
+   "images": []
+  },
+  {
+   "id": "valles-marineris",
+   "name": "Valles Marineris",
+   "parent": "mars",
+   "etymology": "Latin vallis 'valley'",
+   "function": "A system of canyons about 4000 kilometres long and in places 7 kilometres deep, named after the probe Mariner 9.",
+   "images": []
+  },
+  {
+   "id": "hellas",
+   "name": "Hellas Basin",
+   "parent": "mars",
+   "etymology": "Greek Hellas 'Greece'",
+   "function": "A gigantic old impact basin in the south of Mars, more than 2000 kilometres wide.",
+   "images": []
+  },
+  {
+   "id": "polkappen",
+   "name": "Polar caps of Mars",
+   "parent": "mars",
+   "etymology": "",
+   "function": "White caps of water ice and frozen carbon dioxide that grow and shrink with the Martian seasons.",
+   "images": []
+  },
+  {
+   "id": "phobos",
+   "name": "Phobos",
+   "parent": "mars",
+   "etymology": "Greek phobos 'fear'",
+   "function": "The larger of the two small moons of Mars, an irregular lump that slowly spirals towards the planet.",
+   "images": []
+  },
+  {
+   "id": "deimos",
+   "name": "Deimos",
+   "parent": "mars",
+   "etymology": "Greek deimos 'terror'",
+   "function": "The smaller and outer moon of Mars, only about a dozen kilometres across.",
+   "images": []
+  },
+  {
+   "id": "mond",
+   "name": "Moon",
+   "parent": "sonnensystem",
+   "etymology": "Old English mona 'moon'",
+   "function": "The companion of the Earth, about a quarter as wide; it always turns the same side towards us and has no air.",
+   "images": []
+  },
+  {
+   "id": "mondmeer",
+   "name": "Lunar sea",
+   "parent": "mond",
+   "etymology": "Latin mare 'sea'",
+   "function": "A dark plain of solidified lava. Early observers took these areas for water.",
+   "images": []
+  },
+  {
+   "id": "meer-der-ruhe",
+   "name": "Sea of Tranquility",
+   "parent": "mondmeer",
+   "etymology": "Latin mare 'sea' + tranquillitas 'calm'",
+   "function": "The dark plain on the near side where humans first set foot on the Moon.",
+   "images": []
+  },
+  {
+   "id": "mondkrater",
+   "name": "Lunar crater",
+   "parent": "mond",
+   "etymology": "Greek krater 'mixing bowl'",
+   "function": "A round hollow with a raised rim, made by the impact of a lump of rock; without weather it stays for ages.",
+   "images": []
+  },
+  {
+   "id": "tycho",
+   "name": "Tycho",
+   "parent": "mondkrater",
+   "etymology": "after the Danish scholar Tycho Brahe",
+   "function": "A young crater in the south with bright rays that can be seen even with binoculars.",
+   "images": []
+  },
+  {
+   "id": "kopernikus",
+   "name": "Copernicus Crater",
+   "parent": "mondkrater",
+   "etymology": "after the scholar Nicolaus Copernicus",
+   "function": "A striking crater, 93 kilometres wide and almost 4 kilometres deep, with terraced walls.",
+   "images": []
+  },
+  {
+   "id": "regolith",
+   "name": "Regolith",
+   "parent": "mond",
+   "etymology": "Greek rhegos 'blanket' + lithos 'stone'",
+   "function": "The layer of fine grey dust and rubble that covers the whole Moon.",
+   "images": []
+  },
+  {
+   "id": "mondrueckseite",
+   "name": "Far side of the Moon",
+   "parent": "mond",
+   "etymology": "",
+   "function": "The half we never see from Earth; it has many more craters and hardly any dark plains.",
+   "images": []
+  },
+  {
+   "id": "riesenplaneten",
+   "name": "Giant planets",
+   "parent": "sonnensystem",
+   "etymology": "",
+   "function": "The four large outer planets. They have no solid surface and all have rings and many moons.",
+   "images": []
+  },
+  {
+   "id": "jupiter",
+   "name": "Jupiter",
+   "parent": "riesenplaneten",
+   "etymology": "Latin Iuppiter 'father of the gods'",
+   "function": "The largest planet, a giant ball of hydrogen and helium with coloured cloud bands.",
+   "images": []
+  },
+  {
+   "id": "roter-fleck",
+   "name": "Great Red Spot",
+   "parent": "jupiter",
+   "etymology": "",
+   "function": "A gigantic storm on Jupiter, larger than the Earth, that has been watched for well over a century.",
+   "images": []
+  },
+  {
+   "id": "io",
+   "name": "Io",
+   "parent": "jupiter",
+   "etymology": "Greek Io 'priestess loved by Zeus'",
+   "function": "The innermost of the four large moons of Jupiter, the most volcanically active body of the Solar System.",
+   "images": []
+  },
+  {
+   "id": "europa-mond",
+   "name": "Europa",
+   "parent": "jupiter",
+   "etymology": "Greek Europe 'princess loved by Zeus'",
+   "function": "A moon of Jupiter covered in ice, with a salty ocean underneath where life might be possible.",
+   "images": []
+  },
+  {
+   "id": "ganymed",
+   "name": "Ganymede",
+   "parent": "jupiter",
+   "etymology": "Greek Ganymedes 'cupbearer of Zeus'",
+   "function": "The largest moon of the Solar System, bigger than the planet Mercury.",
+   "images": []
+  },
+  {
+   "id": "kallisto",
+   "name": "Callisto",
+   "parent": "jupiter",
+   "etymology": "Greek Kallisto 'most beautiful'",
+   "function": "The outermost of the four large moons of Jupiter, with one of the most heavily cratered surfaces known.",
+   "images": []
+  },
+  {
+   "id": "saturn",
+   "name": "Saturn",
+   "parent": "riesenplaneten",
+   "etymology": "Latin Saturnus 'god of sowing'",
+   "function": "The second largest planet, famous for its wide rings; on average it is less dense than water.",
+   "images": []
+  },
+  {
+   "id": "saturnringe",
+   "name": "Rings of Saturn",
+   "parent": "saturn",
+   "etymology": "",
+   "function": "Countless pieces of ice and rock, from dust to house size, forming a thin, very wide disc.",
+   "images": []
+  },
+  {
+   "id": "cassini-teilung",
+   "name": "Cassini Division",
+   "parent": "saturn",
+   "etymology": "after the Italian scholar Giovanni Domenico Cassini",
+   "function": "The wide, dark gap between the two brightest rings of Saturn.",
+   "images": []
+  },
+  {
+   "id": "titan",
+   "name": "Titan",
+   "parent": "saturn",
+   "etymology": "Greek Titanes 'giant gods'",
+   "function": "The largest moon of Saturn, with thick orange air and lakes of liquid methane.",
+   "images": []
+  },
+  {
+   "id": "enceladus",
+   "name": "Enceladus",
+   "parent": "saturn",
+   "etymology": "Greek Enkelados 'giant'",
+   "function": "A small icy moon of Saturn that shoots fountains of water into space from cracks near its south pole.",
+   "images": []
+  },
+  {
+   "id": "uranus",
+   "name": "Uranus",
+   "parent": "riesenplaneten",
+   "etymology": "Greek Ouranos 'sky'",
+   "function": "An ice giant that lies on its side and so rolls along its path around the Sun.",
+   "images": []
+  },
+  {
+   "id": "titania",
+   "name": "Titania",
+   "parent": "uranus",
+   "etymology": "English Titania 'queen of the fairies'",
+   "function": "The largest moon of Uranus, a mixture of ice and rock with long fault valleys.",
+   "images": []
+  },
+  {
+   "id": "neptun",
+   "name": "Neptune",
+   "parent": "riesenplaneten",
+   "etymology": "Latin Neptunus 'god of the sea'",
+   "function": "The farthest planet, deep blue, with the fastest winds; its place was calculated before it was seen.",
+   "images": []
+  },
+  {
+   "id": "triton",
+   "name": "Triton",
+   "parent": "neptun",
+   "etymology": "Greek Triton 'son of the sea god'",
+   "function": "The large moon of Neptune; it orbits backwards and was probably captured.",
+   "images": []
+  },
+  {
+   "id": "kleinkoerper",
+   "name": "Dwarf planets and small bodies",
+   "parent": "sonnensystem",
+   "etymology": "",
+   "function": "Everything that orbits the Sun but is neither a planet nor a moon.",
+   "images": []
+  },
+  {
+   "id": "asteroidenguertel",
+   "name": "Asteroid belt",
+   "parent": "kleinkoerper",
+   "etymology": "Greek aster 'star' + eidos 'form'",
+   "function": "A broad zone between Mars and Jupiter with a great many rocky bodies, far apart from one another.",
+   "images": []
+  },
+  {
+   "id": "asteroid",
+   "name": "Asteroid",
+   "parent": "asteroidenguertel",
+   "etymology": "Greek aster 'star' + eidos 'form'",
+   "function": "A small irregular body of rock or metal orbiting the Sun, a leftover from the time the planets formed.",
+   "images": []
+  },
+  {
+   "id": "ceres",
+   "name": "Ceres",
+   "parent": "asteroidenguertel",
+   "etymology": "Latin Ceres 'goddess of grain'",
+   "function": "The largest body in the asteroid belt and counted as a dwarf planet.",
+   "images": []
+  },
+  {
+   "id": "vesta",
+   "name": "Vesta",
+   "parent": "asteroidenguertel",
+   "etymology": "Latin Vesta 'goddess of the hearth'",
+   "function": "One of the largest asteroids, bright enough to be seen now and then with the naked eye.",
+   "images": []
+  },
+  {
+   "id": "kuiperguertel",
+   "name": "Kuiper belt",
+   "parent": "kleinkoerper",
+   "etymology": "after the Dutch scholar Gerard Kuiper",
+   "function": "A ring of icy bodies beyond Neptune, the home of many short-period comets.",
+   "images": []
+  },
+  {
+   "id": "pluto",
+   "name": "Pluto",
+   "parent": "kuiperguertel",
+   "etymology": "Latin Pluto 'god of the underworld'",
+   "function": "Long counted as the ninth planet, since 2006 a dwarf planet, with mountains of ice and a thin haze.",
+   "images": []
+  },
+  {
+   "id": "charon",
+   "name": "Charon",
+   "parent": "kuiperguertel",
+   "etymology": "Greek Charon 'ferryman of the dead'",
+   "function": "The large moon of Pluto, about half as wide as Pluto itself.",
+   "images": []
+  },
+  {
+   "id": "oortsche-wolke",
+   "name": "Oort cloud",
+   "parent": "kleinkoerper",
+   "etymology": "after the Dutch scholar Jan Oort",
+   "function": "A presumed, very distant shell of icy bodies around the Solar System, the source of long-period comets.",
+   "images": []
+  },
+  {
+   "id": "komet",
+   "name": "Comet",
+   "parent": "kleinkoerper",
+   "etymology": "Greek kometes 'long-haired'",
+   "function": "A lump of ice and dust that grows a glowing head and a long tail when it comes near the Sun.",
+   "images": []
+  },
+  {
+   "id": "halley",
+   "name": "Halley's Comet",
+   "parent": "komet",
+   "etymology": "after the English scholar Edmond Halley",
+   "function": "The best-known comet; it returns about every 76 years, last in 1986.",
+   "images": []
+  },
+  {
+   "id": "meteorit",
+   "name": "Meteorite",
+   "parent": "kleinkoerper",
+   "etymology": "Greek meteoros 'high in the air'",
+   "function": "A piece of rock or metal from space that survives the flight through the air and reaches the ground.",
+   "images": []
+  },
+  {
+   "id": "sternschnuppe",
+   "name": "Shooting star",
+   "parent": "kleinkoerper",
+   "etymology": "",
+   "function": "The short streak of light when a grain of dust burns up high in the air.",
+   "images": []
+  },
+  {
+   "id": "sterne-thema",
+   "name": "Stars",
+   "parent": "astronomie",
+   "etymology": "Old English steorra 'star'",
+   "function": "Glowing balls of gas that make their own light, from their birth in clouds of gas to their end.",
+   "images": []
+  },
+  {
+   "id": "kernfusion",
+   "name": "Nuclear fusion",
+   "parent": "sterne-thema",
+   "etymology": "Latin nucleus 'kernel' + fusio 'melting'",
+   "function": "The joining of light atomic nuclei into heavier ones, which releases enormous energy and makes stars shine.",
+   "images": []
+  },
+  {
+   "id": "gasnebel",
+   "name": "Nebula",
+   "parent": "sterne-thema",
+   "etymology": "Latin nebula 'mist'",
+   "function": "A vast cloud of gas and dust between the stars in which new stars form.",
+   "images": []
+  },
+  {
+   "id": "orionnebel",
+   "name": "Orion Nebula",
+   "parent": "gasnebel",
+   "etymology": "",
+   "function": "A bright star nursery below the belt of Orion, visible with binoculars.",
+   "images": []
+  },
+  {
+   "id": "roter-zwerg",
+   "name": "Red dwarf",
+   "parent": "sterne-thema",
+   "etymology": "",
+   "function": "A small, cool, faint star that burns very slowly; the most common kind of star.",
+   "images": []
+  },
+  {
+   "id": "roter-riese",
+   "name": "Red giant",
+   "parent": "sterne-thema",
+   "etymology": "",
+   "function": "An ageing star that has used up the hydrogen in its core and swells enormously.",
+   "images": []
+  },
+  {
+   "id": "weisser-zwerg",
+   "name": "White dwarf",
+   "parent": "sterne-thema",
+   "etymology": "",
+   "function": "The dense, hot remains of a star like the Sun, about as large as the Earth, slowly cooling.",
+   "images": []
+  },
+  {
+   "id": "supernova",
+   "name": "Supernova",
+   "parent": "sterne-thema",
+   "etymology": "Latin super 'above' + nova 'new'",
+   "function": "The explosion of a star that for weeks can outshine a whole galaxy and scatters heavy elements.",
+   "images": []
+  },
+  {
+   "id": "neutronenstern",
+   "name": "Neutron star",
+   "parent": "sterne-thema",
+   "etymology": "",
+   "function": "The tiny, extremely dense core left after a supernova, only about 20 kilometres across.",
+   "images": []
+  },
+  {
+   "id": "pulsar",
+   "name": "Pulsar",
+   "parent": "sterne-thema",
+   "etymology": "short for pulsating radio source",
+   "function": "A rapidly spinning neutron star whose beams sweep past us like a lighthouse.",
+   "images": []
+  },
+  {
+   "id": "schwarzes-loch",
+   "name": "Black hole",
+   "parent": "sterne-thema",
+   "etymology": "",
+   "function": "A region where gravity is so strong that not even light can escape.",
+   "images": []
+  },
+  {
+   "id": "sternbild",
+   "name": "Constellation",
+   "parent": "sterne-thema",
+   "etymology": "Latin con- 'together' + stella 'star'",
+   "function": "A pattern of stars that people have named; the sky is divided into 88 of them.",
+   "images": []
+  },
+  {
+   "id": "grosser-baer",
+   "name": "Great Bear",
+   "parent": "sternbild",
+   "etymology": "",
+   "function": "The northern constellation whose seven brightest stars form the Big Dipper.",
+   "images": []
+  },
+  {
+   "id": "orion",
+   "name": "Orion",
+   "parent": "sternbild",
+   "etymology": "Greek Orion 'hunter'",
+   "function": "A winter constellation, easy to find by the three stars of its belt.",
+   "images": []
+  },
+  {
+   "id": "kassiopeia",
+   "name": "Cassiopeia",
+   "parent": "sternbild",
+   "etymology": "Greek Kassiopeia 'mythical queen'",
+   "function": "A northern constellation shaped like a W.",
+   "images": []
+  },
+  {
+   "id": "polarstern",
+   "name": "Pole Star",
+   "parent": "sterne-thema",
+   "etymology": "Latin polus 'end of an axis'",
+   "function": "A star almost exactly above the north pole of the Earth, which therefore shows north.",
+   "images": []
+  },
+  {
+   "id": "sirius",
+   "name": "Sirius",
+   "parent": "sterne-thema",
+   "etymology": "Greek seirios 'scorching'",
+   "function": "The brightest star of the night sky, in the constellation of the Great Dog.",
+   "images": []
+  },
+  {
+   "id": "beteigeuze",
+   "name": "Betelgeuse",
+   "parent": "sterne-thema",
+   "etymology": "Arabic yad al-jauza 'hand of Orion'",
+   "function": "A red supergiant at the shoulder of Orion that will one day explode as a supernova.",
+   "images": []
+  },
+  {
+   "id": "proxima-centauri",
+   "name": "Proxima Centauri",
+   "parent": "sterne-thema",
+   "etymology": "Latin proximus 'nearest'",
+   "function": "The nearest star after the Sun, a red dwarf a little more than 4 light years away.",
+   "images": []
+  },
+  {
+   "id": "exoplanet",
+   "name": "Exoplanet",
+   "parent": "sterne-thema",
+   "etymology": "Greek exo 'outside' + planetes 'wanderer'",
+   "function": "A planet that orbits another star; thousands have been found since the 1990s.",
+   "images": []
+  },
+  {
+   "id": "weltall",
+   "name": "Universe",
+   "parent": "astronomie",
+   "etymology": "Latin universum 'the whole'",
+   "function": "Everything there is: space, time, matter and energy.",
+   "images": []
+  },
+  {
+   "id": "urknall",
+   "name": "Big Bang",
+   "parent": "weltall",
+   "etymology": "",
+   "function": "The beginning of the universe about 13.8 billion years ago from an extremely hot and dense state, since when it has expanded.",
+   "images": []
+  },
+  {
+   "id": "galaxie",
+   "name": "Galaxy",
+   "parent": "weltall",
+   "etymology": "Greek gala 'milk'",
+   "function": "A huge collection of stars, gas and dust held together by gravity.",
+   "images": []
+  },
+  {
+   "id": "milchstrasse",
+   "name": "Milky Way",
+   "parent": "galaxie",
+   "etymology": "",
+   "function": "Our own galaxy with more than 100 billion stars; from inside it looks like a pale band across the sky.",
+   "images": []
+  },
+  {
+   "id": "andromeda",
+   "name": "Andromeda Galaxy",
+   "parent": "galaxie",
+   "etymology": "Greek Andromeda 'mythical princess'",
+   "function": "The nearest large neighbouring galaxy, about 2.5 million light years away.",
+   "images": []
+  },
+  {
+   "id": "lichtjahr",
+   "name": "Light year",
+   "parent": "weltall",
+   "etymology": "",
+   "function": "The distance light travels in one year, about 9.5 trillion kilometres.",
+   "images": []
+  },
+  {
+   "id": "astronomische-einheit",
+   "name": "Astronomical unit",
+   "parent": "weltall",
+   "etymology": "",
+   "function": "The mean distance of the Earth from the Sun, about 150 million kilometres, the yardstick within the Solar System.",
+   "images": []
+  },
+  {
+   "id": "himmelsmechanik",
+   "name": "Motion and appearances in the sky",
+   "parent": "astronomie",
+   "etymology": "",
+   "function": "How celestial bodies move and what we see of it from the Earth.",
+   "images": []
+  },
+  {
+   "id": "schwerkraft",
+   "name": "Gravity",
+   "parent": "himmelsmechanik",
+   "etymology": "Latin gravis 'heavy'",
+   "function": "The attraction between all masses; it holds planets in their paths and us on the ground.",
+   "images": []
+  },
+  {
+   "id": "umlaufbahn",
+   "name": "Orbit",
+   "parent": "himmelsmechanik",
+   "etymology": "Latin orbis 'circle'",
+   "function": "The path of a body around another, mostly a slightly flattened circle, an ellipse.",
+   "images": []
+  },
+  {
+   "id": "kepler-gesetze",
+   "name": "Kepler's laws",
+   "parent": "himmelsmechanik",
+   "etymology": "after the German scholar Johannes Kepler",
+   "function": "Three rules for the paths of the planets: ellipses, faster near the Sun, and longer years farther out.",
+   "images": []
+  },
+  {
+   "id": "erddrehung",
+   "name": "Rotation of the Earth",
+   "parent": "himmelsmechanik",
+   "etymology": "Latin rota 'wheel'",
+   "function": "The Earth turns once a day around its own axis, from west to east.",
+   "images": []
+  },
+  {
+   "id": "tag-nacht",
+   "name": "Day and night",
+   "parent": "himmelsmechanik",
+   "etymology": "",
+   "function": "The side facing the Sun has day, the other night; the change follows the turning of the Earth.",
+   "images": []
+  },
+  {
+   "id": "erdbahn",
+   "name": "Orbit of the Earth around the Sun",
+   "parent": "himmelsmechanik",
+   "etymology": "",
+   "function": "Once around the Sun takes about 365 and a quarter days, which is why there is a leap day.",
+   "images": []
+  },
+  {
+   "id": "achsneigung",
+   "name": "Tilt of the Earth's axis",
+   "parent": "himmelsmechanik",
+   "etymology": "",
+   "function": "The axis leans by about 23.4 degrees against the orbit and keeps its direction.",
+   "images": []
+  },
+  {
+   "id": "jahreszeiten",
+   "name": "Seasons",
+   "parent": "himmelsmechanik",
+   "etymology": "",
+   "function": "Because of the tilted axis each half of the Earth gets the sunlight more steeply and longer in turn.",
+   "images": []
+  },
+  {
+   "id": "mondphasen",
+   "name": "Phases of the Moon",
+   "parent": "himmelsmechanik",
+   "etymology": "Greek phasis 'appearance'",
+   "function": "The changing shape of the lit part, from new moon to full moon and back in about 29.5 days.",
+   "images": []
+  },
+  {
+   "id": "gezeiten",
+   "name": "Tides",
+   "parent": "himmelsmechanik",
+   "etymology": "",
+   "function": "The rise and fall of the sea twice a day, caused mainly by the pull of the Moon.",
+   "images": []
+  },
+  {
+   "id": "sonnenfinsternis",
+   "name": "Solar eclipse",
+   "parent": "himmelsmechanik",
+   "etymology": "Greek ekleipsis 'leaving out'",
+   "function": "The new moon passes exactly in front of the Sun and its shadow falls on the Earth.",
+   "images": []
+  },
+  {
+   "id": "mondfinsternis",
+   "name": "Lunar eclipse",
+   "parent": "himmelsmechanik",
+   "etymology": "Greek ekleipsis 'leaving out'",
+   "function": "The full moon passes through the shadow of the Earth and often glows reddish.",
+   "images": []
+  },
+  {
+   "id": "polarlicht",
+   "name": "Aurora",
+   "parent": "himmelsmechanik",
+   "etymology": "Latin aurora 'dawn'",
+   "function": "Coloured lights in the night sky near the poles, where particles from the Sun hit the air.",
+   "images": []
+  },
+  {
+   "id": "beobachtung",
+   "name": "Observing the sky",
+   "parent": "astronomie",
+   "etymology": "",
+   "function": "The tools with which people study the sky.",
+   "images": []
+  },
+  {
+   "id": "fernrohr",
+   "name": "Telescope",
+   "parent": "beobachtung",
+   "etymology": "Greek tele 'far' + skopein 'to look'",
+   "function": "Collects light with lenses or mirrors and shows distant things larger and brighter.",
+   "images": []
+  },
+  {
+   "id": "radioteleskop",
+   "name": "Radio telescope",
+   "parent": "beobachtung",
+   "etymology": "",
+   "function": "A large dish that receives radio waves from space, also by day and through clouds.",
+   "images": []
+  },
+  {
+   "id": "hubble",
+   "name": "Hubble Space Telescope",
+   "parent": "beobachtung",
+   "etymology": "after the American scholar Edwin Hubble",
+   "function": "A telescope in orbit since 1990 whose sharp pictures are not blurred by the air.",
+   "images": []
+  },
+  {
+   "id": "james-webb",
+   "name": "James Webb Space Telescope",
+   "parent": "beobachtung",
+   "etymology": "after the American official James Webb",
+   "function": "A large telescope far from the Earth that sees heat radiation and so looks back to the early universe.",
+   "images": []
+  },
+  {
+   "id": "raumfahrt",
+   "name": "Spaceflight",
+   "parent": "astronomie",
+   "etymology": "",
+   "function": "Travel into space with rockets, probes and people.",
+   "images": []
+  },
+  {
+   "id": "rakete",
+   "name": "Rocket",
+   "parent": "raumfahrt",
+   "etymology": "Italian rocchetto 'small spindle'",
+   "function": "A vehicle that throws out hot gas at the back and so pushes itself forward, even without air.",
+   "images": []
+  },
+  {
+   "id": "satellit",
+   "name": "Satellite",
+   "parent": "raumfahrt",
+   "etymology": "Latin satelles 'attendant'",
+   "function": "An artificial body that circles the Earth, for weather, television, navigation or research.",
+   "images": []
+  },
+  {
+   "id": "raumsonde",
+   "name": "Space probe",
+   "parent": "raumfahrt",
+   "etymology": "Latin probare 'to test'",
+   "function": "An uncrewed craft that flies to other bodies and sends back measurements and pictures.",
+   "images": []
+  },
+  {
+   "id": "raumstation",
+   "name": "Space station",
+   "parent": "raumfahrt",
+   "etymology": "",
+   "function": "A large craft in orbit where people live and work for months.",
+   "images": []
+  },
+  {
+   "id": "sputnik",
+   "name": "Sputnik 1",
+   "parent": "raumfahrt",
+   "etymology": "English sputnik 'travelling companion'",
+   "function": "The first artificial satellite, a ball with four antennas launched by the Soviet Union in 1957.",
+   "images": []
+  },
+  {
+   "id": "wostok-1",
+   "name": "Vostok 1",
+   "parent": "raumfahrt",
+   "etymology": "",
+   "function": "The craft in which Yuri Gagarin circled the Earth once in 1961, the first human in space.",
+   "images": []
+  },
+  {
+   "id": "luna-9",
+   "name": "Luna 9",
+   "parent": "raumfahrt",
+   "etymology": "Latin luna 'moon'",
+   "function": "The first soft landing on the Moon, by a probe of the Soviet Union in 1966.",
+   "images": []
+  },
+  {
+   "id": "apollo-11",
+   "name": "Apollo 11",
+   "parent": "raumfahrt",
+   "etymology": "Greek Apollon 'god of light'",
+   "function": "The flight of Armstrong, Aldrin and Collins; in July 1969 the first people walked on the Moon.",
+   "images": []
+  },
+  {
+   "id": "apollo-12",
+   "name": "Apollo 12",
+   "parent": "raumfahrt",
+   "etymology": "",
+   "function": "The second crewed landing, in 1969, close to an earlier robotic probe.",
+   "images": []
+  },
+  {
+   "id": "lunochod-1",
+   "name": "Lunokhod 1",
+   "parent": "raumfahrt",
+   "etymology": "English lunokhod 'moon walker'",
+   "function": "The first remote-controlled vehicle on the Moon, sent by the Soviet Union in 1970.",
+   "images": []
+  },
+  {
+   "id": "apollo-14",
+   "name": "Apollo 14",
+   "parent": "raumfahrt",
+   "etymology": "",
+   "function": "Landing in 1971 in a hilly region; Alan Shepard hit two golf balls.",
+   "images": []
+  },
+  {
+   "id": "apollo-15",
+   "name": "Apollo 15",
+   "parent": "raumfahrt",
+   "etymology": "",
+   "function": "The first mission with the lunar car, in 1971.",
+   "images": []
+  },
+  {
+   "id": "apollo-16",
+   "name": "Apollo 16",
+   "parent": "raumfahrt",
+   "etymology": "",
+   "function": "Landing in the bright highlands in 1972.",
+   "images": []
+  },
+  {
+   "id": "apollo-17",
+   "name": "Apollo 17",
+   "parent": "raumfahrt",
+   "etymology": "",
+   "function": "The last crewed landing so far, in December 1972, with a geologist on board.",
+   "images": []
+  },
+  {
+   "id": "voyager-1",
+   "name": "Voyager 1",
+   "parent": "raumfahrt",
+   "etymology": "French voyager 'to travel'",
+   "function": "Launched in 1977, flew past Jupiter and Saturn and is the most distant human-made object.",
+   "images": []
+  },
+  {
+   "id": "voyager-2",
+   "name": "Voyager 2",
+   "parent": "raumfahrt",
+   "etymology": "",
+   "function": "Launched in 1977, the only probe so far to visit Uranus and Neptune.",
+   "images": []
+  },
+  {
+   "id": "viking-1",
+   "name": "Viking 1",
+   "parent": "raumfahrt",
+   "etymology": "",
+   "function": "Landed on Mars in 1976 and sent pictures and measurements from the surface for years.",
+   "images": []
+  },
+  {
+   "id": "viking-2",
+   "name": "Viking 2",
+   "parent": "raumfahrt",
+   "etymology": "",
+   "function": "The sister probe, which landed much farther north in 1976 and saw frost on the ground.",
+   "images": []
+  },
+  {
+   "id": "pathfinder",
+   "name": "Mars Pathfinder",
+   "parent": "raumfahrt",
+   "etymology": "",
+   "function": "Brought the first small vehicle, Sojourner, to Mars in 1997.",
+   "images": []
+  },
+  {
+   "id": "spirit",
+   "name": "Spirit",
+   "parent": "raumfahrt",
+   "etymology": "",
+   "function": "A rover from 2004 that found rocks once changed by water.",
+   "images": []
+  },
+  {
+   "id": "opportunity",
+   "name": "Opportunity",
+   "parent": "raumfahrt",
+   "etymology": "",
+   "function": "A rover that drove on Mars for almost 15 years, farther than a marathon.",
+   "images": []
+  },
+  {
+   "id": "cassini",
+   "name": "Cassini-Huygens",
+   "parent": "raumfahrt",
+   "etymology": "after the scholars Cassini and Huygens",
+   "function": "Explored Saturn from 2004 to 2017; the small Huygens lander touched down on Titan.",
+   "images": []
+  },
+  {
+   "id": "phoenix",
+   "name": "Phoenix",
+   "parent": "raumfahrt",
+   "etymology": "",
+   "function": "Landed near the north pole of Mars in 2008 and dug up water ice.",
+   "images": []
+  },
+  {
+   "id": "iss",
+   "name": "International Space Station",
+   "parent": "raumfahrt",
+   "etymology": "",
+   "function": "Built in orbit since 1998 by several countries and continuously crewed since 2000.",
+   "images": []
+  },
+  {
+   "id": "curiosity",
+   "name": "Curiosity",
+   "parent": "raumfahrt",
+   "etymology": "",
+   "function": "A car-sized rover in Gale crater since 2012, showing that there were once lakes.",
+   "images": []
+  },
+  {
+   "id": "new-horizons",
+   "name": "New Horizons",
+   "parent": "raumfahrt",
+   "etymology": "",
+   "function": "Flew past Pluto in 2015 and gave the first close-up pictures.",
+   "images": []
+  },
+  {
+   "id": "insight",
+   "name": "InSight",
+   "parent": "raumfahrt",
+   "etymology": "",
+   "function": "Listened for marsquakes on Mars from 2018 with a seismometer.",
+   "images": []
+  },
+  {
+   "id": "change-4",
+   "name": "Chang'e 4",
+   "parent": "raumfahrt",
+   "etymology": "English Chang'e 'moon goddess'",
+   "function": "The first landing on the far side of the Moon, by China in 2019.",
+   "images": []
+  },
+  {
+   "id": "perseverance",
+   "name": "Perseverance",
+   "parent": "raumfahrt",
+   "etymology": "Latin perseverare 'to persist'",
+   "function": "Since 2021 collecting rock samples in Jezero crater, accompanied by the little helicopter Ingenuity.",
+   "images": []
+  },
+  {
+   "id": "zhurong",
+   "name": "Zhurong",
+   "parent": "raumfahrt",
+   "etymology": "English Zhurong 'god of fire'",
+   "function": "The first Chinese rover on Mars, landed in 2021.",
+   "images": []
+  },
+  {
+   "id": "chandrayaan-3",
+   "name": "Chandrayaan-3",
+   "parent": "raumfahrt",
+   "etymology": "English Chandrayaan 'moon craft'",
+   "function": "India's first successful landing, near the south pole of the Moon in 2023.",
+   "images": []
+  },
+  {
+   "id": "change-6",
+   "name": "Chang'e 6",
+   "parent": "raumfahrt",
+   "etymology": "",
+   "function": "Brought rock from the far side of the Moon to Earth for the first time, in 2024.",
+   "images": []
+  },
+  {
+   "id": "artemis-programm",
+   "name": "Artemis programme",
+   "parent": "raumfahrt",
+   "etymology": "Greek Artemis 'goddess of the moon'",
+   "function": "The programme led by the USA to take people to the Moon again.",
+   "images": []
+  }
+ ],
+ "edges": [
+  {
+   "id": "sonnenkern--photosphaere",
+   "from": "sonnenkern",
+   "to": "photosphaere",
+   "name": "Energy rises",
+   "etymology": "",
+   "function": "The energy from the core needs many thousands of years to work its way out to the surface.",
+   "images": []
+  },
+  {
+   "id": "sonnenwind--polarlicht",
+   "from": "sonnenwind",
+   "to": "polarlicht",
+   "name": "Particles light up the air",
+   "etymology": "",
+   "function": "Charged particles guided towards the poles make the gases high up glow.",
+   "images": []
+  },
+  {
+   "id": "sonnensturm--polarlicht",
+   "from": "sonnensturm",
+   "to": "polarlicht",
+   "name": "Strong aurora",
+   "etymology": "",
+   "function": "After a solar storm the lights can be seen much farther from the poles than usual.",
+   "images": []
+  },
+  {
+   "id": "sonnensturm--satellit",
+   "from": "sonnensturm",
+   "to": "satellit",
+   "name": "Damage to electronics",
+   "etymology": "",
+   "function": "Showers of particles can disturb or destroy the electronics of satellites.",
+   "images": []
+  },
+  {
+   "id": "erdmagnetfeld--sonnenwind",
+   "from": "erdmagnetfeld",
+   "to": "sonnenwind",
+   "name": "Deflects the stream",
+   "etymology": "",
+   "function": "The field steers most of the particles around the Earth.",
+   "images": []
+  },
+  {
+   "id": "sonnenwind--komet",
+   "from": "sonnenwind",
+   "to": "komet",
+   "name": "Pushes the tail",
+   "etymology": "",
+   "function": "The stream of particles blows the gas tail of a comet away from the Sun.",
+   "images": []
+  },
+  {
+   "id": "kuiperguertel--komet",
+   "from": "kuiperguertel",
+   "to": "komet",
+   "name": "Source of short-period comets",
+   "etymology": "",
+   "function": "Disturbances send icy bodies from this ring into the inner Solar System.",
+   "images": []
+  },
+  {
+   "id": "oortsche-wolke--komet",
+   "from": "oortsche-wolke",
+   "to": "komet",
+   "name": "Source of long-period comets",
+   "etymology": "",
+   "function": "Passing stars can nudge distant icy bodies towards the Sun.",
+   "images": []
+  },
+  {
+   "id": "komet--sternschnuppe",
+   "from": "komet",
+   "to": "sternschnuppe",
+   "name": "Dust trails",
+   "etymology": "",
+   "function": "When the Earth crosses the dust left by a comet, many shooting stars appear at once.",
+   "images": []
+  },
+  {
+   "id": "erdatmosphaere--sternschnuppe",
+   "from": "erdatmosphaere",
+   "to": "sternschnuppe",
+   "name": "Friction of the air",
+   "etymology": "",
+   "function": "The grain is so fast that the air around it glows and it burns up.",
+   "images": []
+  },
+  {
+   "id": "asteroid--meteorit",
+   "from": "asteroid",
+   "to": "meteorit",
+   "name": "Fragments fall",
+   "etymology": "",
+   "function": "Collisions knock off pieces, some of which later hit the Earth.",
+   "images": []
+  },
+  {
+   "id": "asteroid--mondkrater",
+   "from": "asteroid",
+   "to": "mondkrater",
+   "name": "Impacts",
+   "etymology": "",
+   "function": "Rocks that hit the Moon at high speed blast out round craters.",
+   "images": []
+  },
+  {
+   "id": "jupiter--asteroidenguertel",
+   "from": "jupiter",
+   "to": "asteroidenguertel",
+   "name": "Prevents a planet",
+   "etymology": "",
+   "function": "The pull of Jupiter stirred the rocks so much that they never joined into a planet.",
+   "images": []
+  },
+  {
+   "id": "enceladus--saturnringe",
+   "from": "enceladus",
+   "to": "saturnringe",
+   "name": "Feeds a ring",
+   "etymology": "",
+   "function": "The ice grains from its fountains form a wide, faint outer ring.",
+   "images": []
+  },
+  {
+   "id": "schwerkraft--umlaufbahn",
+   "from": "schwerkraft",
+   "to": "umlaufbahn",
+   "name": "Holds bodies on their path",
+   "etymology": "",
+   "function": "Without the pull a planet would fly straight on; the pull bends its path into a loop.",
+   "images": []
+  },
+  {
+   "id": "kepler-gesetze--umlaufbahn",
+   "from": "kepler-gesetze",
+   "to": "umlaufbahn",
+   "name": "Describe the paths",
+   "etymology": "",
+   "function": "They tell what shape a path has and how fast a body moves along it.",
+   "images": []
+  },
+  {
+   "id": "erddrehung--tag-nacht",
+   "from": "erddrehung",
+   "to": "tag-nacht",
+   "name": "Makes day and night",
+   "etymology": "",
+   "function": "While the Earth turns, each place moves into the sunlight and out of it again.",
+   "images": []
+  },
+  {
+   "id": "achsneigung--jahreszeiten",
+   "from": "achsneigung",
+   "to": "jahreszeiten",
+   "name": "Causes the seasons",
+   "etymology": "",
+   "function": "The half tilted towards the Sun has summer; the distance to the Sun hardly matters.",
+   "images": []
+  },
+  {
+   "id": "erdbahn--jahreszeiten",
+   "from": "erdbahn",
+   "to": "jahreszeiten",
+   "name": "Changes the side",
+   "etymology": "",
+   "function": "Over the year first one and then the other half of the Earth leans towards the Sun.",
+   "images": []
+  },
+  {
+   "id": "mond--gezeiten",
+   "from": "mond",
+   "to": "gezeiten",
+   "name": "Pulls the water",
+   "etymology": "",
+   "function": "The Moon raises a bulge of water on the side facing it and one on the opposite side.",
+   "images": []
+  },
+  {
+   "id": "sonne--gezeiten",
+   "from": "sonne",
+   "to": "gezeiten",
+   "name": "Strengthens or weakens",
+   "etymology": "",
+   "function": "At new and full moon the Sun pulls along and the tides are higher.",
+   "images": []
+  },
+  {
+   "id": "mond--sonnenfinsternis",
+   "from": "mond",
+   "to": "sonnenfinsternis",
+   "name": "Covers the Sun",
+   "etymology": "",
+   "function": "By chance the Moon looks just as large in the sky as the Sun and can hide it completely.",
+   "images": []
+  },
+  {
+   "id": "erde--mondfinsternis",
+   "from": "erde",
+   "to": "mondfinsternis",
+   "name": "Casts its shadow",
+   "etymology": "",
+   "function": "The Earth stands between Sun and Moon; only light bent by the air still reaches the Moon.",
+   "images": []
+  },
+  {
+   "id": "sonne--mondphasen",
+   "from": "sonne",
+   "to": "mondphasen",
+   "name": "Lights one half",
+   "etymology": "",
+   "function": "The Sun always lights half of the Moon; how much of it we see changes during one orbit.",
+   "images": []
+  },
+  {
+   "id": "sonnenfinsternis--korona",
+   "from": "sonnenfinsternis",
+   "to": "korona",
+   "name": "Makes it visible",
+   "etymology": "",
+   "function": "Only when the bright disc is covered does the faint corona appear.",
+   "images": []
+  },
+  {
+   "id": "kernfusion--sonne",
+   "from": "kernfusion",
+   "to": "sonne",
+   "name": "Source of the light",
+   "etymology": "",
+   "function": "Fusion in the core has kept the Sun shining for about 4.6 billion years.",
+   "images": []
+  },
+  {
+   "id": "schwerkraft--kernfusion",
+   "from": "schwerkraft",
+   "to": "kernfusion",
+   "name": "Pressure ignites it",
+   "etymology": "",
+   "function": "The weight of the outer layers makes the core so hot and dense that nuclei fuse.",
+   "images": []
+  },
+  {
+   "id": "gasnebel--sonne",
+   "from": "gasnebel",
+   "to": "sonne",
+   "name": "Birth of the Sun",
+   "etymology": "",
+   "function": "The Sun and the planets formed from a collapsing cloud of gas and dust.",
+   "images": []
+  },
+  {
+   "id": "roter-riese--weisser-zwerg",
+   "from": "roter-riese",
+   "to": "weisser-zwerg",
+   "name": "Shedding the shell",
+   "etymology": "",
+   "function": "The giant throws off its outer layers and the hot core is left behind.",
+   "images": []
+  },
+  {
+   "id": "supernova--neutronenstern",
+   "from": "supernova",
+   "to": "neutronenstern",
+   "name": "Collapsed core",
+   "etymology": "",
+   "function": "In the explosion the core is crushed to an extremely dense ball.",
+   "images": []
+  },
+  {
+   "id": "supernova--schwarzes-loch",
+   "from": "supernova",
+   "to": "schwarzes-loch",
+   "name": "Very heavy core",
+   "etymology": "",
+   "function": "If the core is heavy enough, nothing stops its collapse.",
+   "images": []
+  },
+  {
+   "id": "supernova--gasnebel",
+   "from": "supernova",
+   "to": "gasnebel",
+   "name": "Returns material",
+   "etymology": "",
+   "function": "The explosion scatters gas with heavy elements that later goes into new stars and planets.",
+   "images": []
+  },
+  {
+   "id": "urknall--galaxie",
+   "from": "urknall",
+   "to": "galaxie",
+   "name": "Matter clumps",
+   "etymology": "",
+   "function": "Out of the cooling gas gravity gradually built up the first galaxies.",
+   "images": []
+  },
+  {
+   "id": "fernrohr--saturnringe",
+   "from": "fernrohr",
+   "to": "saturnringe",
+   "name": "Reveals them",
+   "etymology": "",
+   "function": "Only through a telescope can the rings be seen as rings.",
+   "images": []
+  },
+  {
+   "id": "radioteleskop--pulsar",
+   "from": "radioteleskop",
+   "to": "pulsar",
+   "name": "Discovery of the signals",
+   "etymology": "",
+   "function": "The regular radio pulses were first noticed with a radio telescope.",
+   "images": []
+  },
+  {
+   "id": "james-webb--exoplanet",
+   "from": "james-webb",
+   "to": "exoplanet",
+   "name": "Examines their air",
+   "etymology": "",
+   "function": "It measures which gases filter the starlight passing through the air of such planets.",
+   "images": []
+  },
+  {
+   "id": "rakete--satellit",
+   "from": "rakete",
+   "to": "satellit",
+   "name": "Carries into orbit",
+   "etymology": "",
+   "function": "Only a rocket reaches the speed needed to circle the Earth.",
+   "images": []
+  },
+  {
+   "id": "rakete--raumsonde",
+   "from": "rakete",
+   "to": "raumsonde",
+   "name": "Sends on its way",
+   "etymology": "",
+   "function": "A rocket gives the probe the speed to leave the Earth behind.",
+   "images": []
+  },
+  {
+   "id": "sputnik--wostok-1",
+   "from": "sputnik",
+   "to": "wostok-1",
+   "name": "From machine to human",
+   "etymology": "",
+   "function": "The success of the satellite was followed only a few years later by the first human flight.",
+   "images": []
+  },
+  {
+   "id": "wostok-1--apollo-11",
+   "from": "wostok-1",
+   "to": "apollo-11",
+   "name": "Race to the Moon",
+   "etymology": "",
+   "function": "Gagarin's flight spurred the USA to set the goal of landing people on the Moon.",
+   "images": []
+  },
+  {
+   "id": "luna-9--apollo-11",
+   "from": "luna-9",
+   "to": "apollo-11",
+   "name": "Proof of firm ground",
+   "etymology": "",
+   "function": "The landing showed that a craft does not sink into the dust of the Moon.",
+   "images": []
+  },
+  {
+   "id": "apollo-11--meer-der-ruhe",
+   "from": "apollo-11",
+   "to": "meer-der-ruhe",
+   "name": "Landing site",
+   "etymology": "",
+   "function": "The lander Eagle set down on this plain.",
+   "images": []
+  },
+  {
+   "id": "change-4--mondrueckseite",
+   "from": "change-4",
+   "to": "mondrueckseite",
+   "name": "Explores it",
+   "etymology": "",
+   "function": "The probe needs a relay satellite because from there no direct radio contact is possible.",
+   "images": []
+  },
+  {
+   "id": "voyager-1--saturnringe",
+   "from": "voyager-1",
+   "to": "saturnringe",
+   "name": "Close-up pictures",
+   "etymology": "",
+   "function": "Its pictures showed that the rings consist of countless narrow bands.",
+   "images": []
+  },
+  {
+   "id": "voyager-2--neptun",
+   "from": "voyager-2",
+   "to": "neptun",
+   "name": "Only visit",
+   "etymology": "",
+   "function": "Almost everything we know about Neptune up close comes from this flyby.",
+   "images": []
+  },
+  {
+   "id": "cassini--titan",
+   "from": "cassini",
+   "to": "titan",
+   "name": "Landing on a distant moon",
+   "etymology": "",
+   "function": "The Huygens lander sent pictures from the surface of Titan.",
+   "images": []
+  },
+  {
+   "id": "cassini--enceladus",
+   "from": "cassini",
+   "to": "enceladus",
+   "name": "Finds the fountains",
+   "etymology": "",
+   "function": "The probe flew through the jets and found water, salts and organic compounds.",
+   "images": []
+  },
+  {
+   "id": "new-horizons--pluto",
+   "from": "new-horizons",
+   "to": "pluto",
+   "name": "First close look",
+   "etymology": "",
+   "function": "The flyby showed a surprisingly lively dwarf planet.",
+   "images": []
+  },
+  {
+   "id": "artemis-programm--mond",
+   "from": "artemis-programm",
+   "to": "mond",
+   "name": "Return",
+   "etymology": "",
+   "function": "The plan is for people to stay longer on the Moon and later to travel on to Mars.",
+   "images": []
+  },
+  {
+   "id": "iss--erde",
+   "from": "iss",
+   "to": "erde",
+   "name": "Circles it",
+   "etymology": "",
+   "function": "It goes around our planet in about 90 minutes.",
+   "images": []
+  }
+ ]
+}

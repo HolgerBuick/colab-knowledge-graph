@@ -4227,7 +4227,7 @@ async function loadExtras(){
 const sizeOf=l=>{const b=l.reduce((s,e)=>s+(+e.bytes||0),0);return b>=1e6?(b/1e6).toLocaleString(LANG,{maximumFractionDigits:1})+' MB':Math.round(b/1024)+' KB'};
 /* [{key, icon, name, items}] */
 const subjects=()=>{const m=new Map();catItems.forEach(e=>{const k=e.subject;m.has(k)||m.set(k,{key:k,...e.sub,items:[]});m.get(k).items.push(e)});return [...m.values()]};
-const welInfo=()=>catItems.length?'<div class="ways">'+subjects().map(s=>`<button data-getall="${esc(s.key)}"><i aria-hidden="true">${zi(s.icon)}</i><span><b>${esc(s.name)}</b><small>${s.items.length} datasets with ${s.items.reduce((n,e)=>n+(+e.structures||0),0).toLocaleString(LANG)} entries, ${sizeOf(s.items)}</small></span></button>`).join('')+'</div>':'<div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600"><hb-z n="laden"></hb-z> Get all datasets</button></div>';
+const welInfo=()=>catItems.length?'<div class="ways">'+subjects().map(s=>`<button data-getall="${esc(s.key)}"><i aria-hidden="true">${zi(s.icon)}</i><span><b>${esc(s.name)}</b><small>${s.items.length} ${s.items.length===1?'dataset with':'datasets with'} ${s.items.reduce((n,e)=>n+(+e.structures||0),0).toLocaleString(LANG)} entries, ${sizeOf(s.items)}</small></span></button>`).join('')+'</div>':'<div class="row"><button class="p" data-getall style="flex:1 1 100%;min-height:52px;font-weight:600"><hb-z n="laden"></hb-z> Get all datasets</button></div>';
 /* titles the user already knows about: only datasets that are really new are offered on Today */
 let catSeen=[];
 async function markSeen(ts){const s=new Set([...catSeen,...ts]);if(s.size!==catSeen.length){catSeen=[...s];await kvSet('catSeen',catSeen)}}
