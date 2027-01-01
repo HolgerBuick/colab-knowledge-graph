@@ -6,7 +6,7 @@ Für Dateien, die wegen einer Sperre noch nicht geladen werden konnten. Nach dem
 
 | Datei (commons.wikimedia.org/wiki/File:…) | Wofür | Stand | Gesperrt seit | Wieder versuchen |
 |---|---|---|---|---|
-| `Child_coughing_and_whooping.wav` (CC BY-SA 4.0) | Keuchhusten, Kind | von Holger angehört und ausgewählt | 2027-01-01, 16:21 UTC | frühestens 10 Minuten danach (Angabe von Wikimedia) |
+| `Child_coughing_and_whooping.wav` (CC BY-SA 4.0) | Keuchhusten, Kind | von Holger angehört und ausgewählt | 2027-01-01, 16:21 UTC | an einem anderen Tag; 16:35 UTC noch gesperrt, obwohl Wikimedia nur 10 Minuten nannte |
 | `Whooping_cough_adult.wav` (CC BY-SA 4.0) | Keuchhusten, Erwachsener | von Holger angehört und ausgewählt | 2027-01-01, 16:21 UTC | wie oben |
 
 Zum Anhören vorgeschlagen, noch nicht ausgewählt: `IPF_Lung_Sound.ogg` (Lungenfibrose), `Hiccupsound.ogg` (Schluckauf).
