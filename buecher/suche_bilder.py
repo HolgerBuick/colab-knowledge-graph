@@ -100,6 +100,7 @@ def suchen(buch):
     geholt = {}
     for nr, e in enumerate(liste):
         ziel = ordner / f"{e['id']}.img"
+        if 'thumbnail_unscaled' in e['klein'] and e['datei'] not in geholt: continue  # ganz kleine Originale: Wikimedia sperrt sie lange, und viel zu sehen ist ohnehin nicht
         if not ziel.exists() or not ziel.stat().st_size:
             if e['datei'] in geholt: ziel.write_bytes(geholt[e['datei']].read_bytes())
             else:
