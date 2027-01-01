@@ -11,7 +11,7 @@ load=lambda f:json.loads((APP.parent/'buecher'/f).read_text(encoding='utf-8')); 
 T='Human Cardiovascular System'; ds={e['title']:load(e['file']) for e in ix['datasets']}
 flat=lambda p:[(t,k,i) for t,o in p.items() for k,l in o.items() for i in l]
 check('both languages: same pictures, all entries exist',[(t,k,i['url'],i['credit'],i.get('many')) for t,k,i in flat(en)]==[(t,k,i['url'],i['credit'],i.get('many')) for t,k,i in flat(de)] and all(k[2:] in {n['id'] for n in ds[t]['nodes']} for t,k,_ in flat(en)),len(flat(en)))
-check('every picture: caption, author, free licence, direct address',all(i['caption'] and re.fullmatch(r'Wikimedia Commons, .{2,}, (CC0|CC BY(-SA)? \d\.\d( JP)?|Public domain)',i['credit']) and i['url'].startswith('https://upload.wikimedia.org/wikipedia/commons/') for _,_,i in flat(en)))
+check('every picture: caption, author, free licence, direct address',all(i['caption'] and re.fullmatch(r'Wikimedia Commons, .{2,}, (CC0|CC BY(-SA)? \d\.\d( JP| fr| igo)?|Public domain)',i['credit']) and i['url'].startswith('https://upload.wikimedia.org/wikipedia/commons/') for _,_,i in flat(en)))
 check('catalog knows the collection',ix['pictures']['count']==len(flat(en)) and ix['pictures']['de']['file']=='zugaben/bilder-de.json')
 check('datasets themselves stay free of pictures',not any(n.get('images') for d in ds.values() for n in d['nodes']+d['edges']))
 one=[k[2:] for t,k,i in flat(en) if t==T and not i.get('many')]; many=[k for k in en[T] if all(i.get('many') for i in en[T][k])]

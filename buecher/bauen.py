@@ -13,7 +13,7 @@ HIER = Path(__file__).resolve().parent
 RADIO = range(1900, 1991)          # Jahre, die es in der Radio-Zeitmaschine gibt
 SPRACHE = {'en': 'English', 'de': 'Deutsch'}
 ENTHAELT = re.compile(r'^(contains?|consists? of|part of|includes?|is part of|comprises?|has part|enth[aä]lt|besteht aus|teil von)\b', re.I)
-FREI = re.compile(r'^(CC0|CC BY(-SA)? \d\.\d( JP)?|Public domain)$')
+FREI = re.compile(r'^(CC0|CC BY(-SA)? \d\.\d( JP| fr| igo)?|Public domain)$')
 fehler, offen, hinweise = [], [], []
 
 def zeilen(p):
