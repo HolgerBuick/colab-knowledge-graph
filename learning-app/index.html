@@ -1016,6 +1016,7 @@ button:not(:disabled):active{transform:scale(.98)}button:disabled{cursor:default
 /* inside Konsole the search is the one of Konsole, so only the menu button is left of the bar */
 .hosted .top{position:fixed;right:0;top:0;z-index:4;padding:2px;border:0;background:none}
 .hosted .top~* #crumbs{padding-right:54px}
+.hosted.part-read #crumbs:has(.root){display:none}.hosted.part-read #crumbs:has(.root)~#detail>.hrow{padding-right:48px}#more #news{margin:0 0 12px}.hosted .top~:is(#upd,#warn){margin-right:54px}
 </style>
 </head>
 <body>
@@ -1045,6 +1046,7 @@ button:not(:disabled):active{transform:scale(.98)}button:disabled{cursor:default
   <section id="pDetail"><div id="crumbs">Overview</div><div id="detail"></div><div id="more" class="hb-menuseite"><p id="moreUp"><span class="lk" data-act="closemore" tabindex="0" role="link">‹ Back</span></p><h2>More</h2><div class="hb-erster"></div>
 <details class="dsec" id="help"><summary>How to find your way around</summary><div id="helpTx"></div></details>
 <div class="sec"><b>Datasets</b><div class="ways two">
+<button data-act="outline" id="mOutline" hidden><i aria-hidden="true"><hb-z n="buch"></hb-z></i><span><b>Browse</b><small>All entries of the topic</small></span></button>
 <button data-m="cat"><i aria-hidden="true"><hb-z n="welt"></hb-z></i><span><b>Topics</b><small>Get new ones, open, delete</small></span></button>
 <button data-m="prompt"><i aria-hidden="true"><hb-z n="funkeln"></hb-z></i><span><b>Make your own topic</b><small>With an AI, also from your lecture notes</small></span></button>
 <button data-m="save"><i aria-hidden="true"><hb-z n="sichern"></hb-z></i><span><b id="mSave">Save progress</b><small>So that nothing gets lost</small></span></button>
@@ -4315,6 +4317,9 @@ async function loadNews(){
   if(bad)toast('Not everything could be loaded. The app needs the internet for this.');
   else if(!f.length)toast('The new texts are there. Your notes and progress stay.');
 }
+/* the library inside another page: that page says where one is and has little room. The line of new books waits in ⋯, and the way
+   to all entries is there too, instead of a second path above the text */
+if(hosted&&part==='read'){$('#mOutline').hidden=false;$('#mOutline').parentNode.before($('#news'))}
 $('#newsGo').onclick=loadNews;
 $('#newsShow').onclick=openCatalog;
 $('#newsX').onclick=async()=>{const f=freshSets();newTexts().forEach(e=>updLater.add(e.sha1));await markSeen(f.map(e=>e.title));updNote();if(f.length)toast('You find them any time in More → Topics.')};
