@@ -1,6 +1,6 @@
 # Deutsche Texte. Strukturen: id | Name | Funktion | andere Namen.  Verbindungen: von > nach | Name | Funktion (Reihenfolge wie in edges.txt).
 # Ändert sich ein englischer Text, muss die Zeile hier mitgeändert werden.
-cell | Zelle | Kleinste Einheit des Lebens: ein von einer Membran umgebener Raum, der das Erbgut enthält, seine Moleküle selbst herstellt und Energie gewinnt.
+cell | Zelle | Kleinste Einheit des Lebens: ein von einer Membran umgebener Raum, der das Erbgut enthält, seine Moleküle selbst herstellt und Energie gewinnt. Dein Körper besteht aus Billionen von Zellen, und fast jede trägt dein ganzes Erbgut.
 plasma_membrane | Plasmamembran | Lipiddoppelschicht, die die Zelle begrenzt, Ein- und Austritt steuert und Signale empfängt. | Zellmembran; Plasmalemm
 cytoplasm | Zytoplasma | Alles innerhalb der Plasmamembran außer dem Zellkern: Zytosol, Organellen und Einschlüsse. | Zellplasma
 nucleus | Zellkern | Raum, der die DNA aufbewahrt und in dem Gene abgelesen werden. | Nukleus; Nucleus
@@ -30,23 +30,23 @@ membrane_proteins | Membranproteine | In die Membran eingebettete oder an ihr ha
 integral_protein | Integrales Membranprotein | In die Doppelschicht eingebautes Protein, das sie oft mit Alpha-Helices durchquert.
 peripheral_protein | Peripheres Membranprotein | An die Membranoberfläche gebundenes Protein, das nicht in die Doppelschicht eindringt.
 glycocalyx | Glykokalyx | Zuckermantel der Außenseite aus Glykoproteinen und Glykolipiden; schützt und vermittelt das Erkennen.
-gpcr_receptor | G-Protein-gekoppelter Rezeptor | Rezeptor mit sieben Durchgängen, der ein G-Protein aktiviert, wenn ein Ligand bindet. | GPCR
+gpcr_receptor | G-Protein-gekoppelter Rezeptor | Rezeptor mit sieben Durchgängen, der ein G-Protein aktiviert, wenn ein Ligand bindet. Rund ein Drittel aller Medikamente wirkt an Rezeptoren dieser Familie. | GPCR
 rtk_receptor | Rezeptor-Tyrosinkinase | Rezeptor, der sich bei Bindung eines Wachstumsfaktors zum Paar verbindet und sich selbst an Tyrosinen phosphoryliert. | RTK
 ion_channel_receptor | Ligandengesteuerter Ionenkanal | Kanal, der sich öffnet, wenn ein Botenstoff wie Acetylcholin bindet; gibt eine schnelle Antwort.
 integrin | Integrin | Haftrezeptor aus zwei verschiedenen Ketten, der die extrazelluläre Matrix mit dem Aktinskelett verbindet.
 cadherin | Cadherin | Kalziumabhängiges Haftprotein, das Nachbarzellen verbindet.
-aquaporin | Aquaporin | Kanalprotein, durch das Wasser die Membran schnell durchquert. | Wasserkanal
+aquaporin | Aquaporin | Kanalprotein, durch das Wasser die Membran schnell durchquert. Durch einen solchen Kanal passen bis zu drei Milliarden Wassermoleküle in der Sekunde, eines hinter dem anderen. | Wasserkanal
 membrane_transport_proteins | Membrantransportproteine | Proteine, die bestimmte Stoffe durch die Doppelschicht bringen.
 simple_diffusion | Einfache Diffusion | Kleine unpolare Moleküle wie O2, CO2 und Ethanol durchqueren die Doppelschicht ohne Hilfe entlang ihres Gefälles.
 channel_protein | Kanalprotein | Pore, die Ionen oder Wasser passiv entlang ihres Gefälles fließen lässt; kann steuerbar sein.
-voltage_gated_channel | Spannungsgesteuerter Kanal | Kanal, der sich bei einer Änderung des Membranpotentials öffnet, zum Beispiel Na+-Kanäle der Nerven.
+voltage_gated_channel | Spannungsgesteuerter Kanal | Kanal, der sich bei einer Änderung des Membranpotentials öffnet, zum Beispiel Na+-Kanäle der Nerven. Solche Kanäle beenden jeden Nervenimpuls: Sie spüren die Spannung, öffnen sich und lassen Kalium hinaus.
 leak_channel | Leckkanal | Immer offener K+-Kanal, der das Ruhemembranpotential bestimmt.
 carrier_protein | Carrierprotein | Transporter, der einen Stoff bindet, seine Form ändert und ihn auf der anderen Seite freigibt.
-glut_transporter | GLUT-Glukosetransporter | Carrier der erleichterten Diffusion für Glukose; GLUT4 wird durch Insulin an die Oberfläche gebracht.
+glut_transporter | GLUT-Glukosetransporter | Carrier der erleichterten Diffusion für Glukose; GLUT4 wird durch Insulin an die Oberfläche gebracht. Diese Tür lässt Zucker in rote Blutkörperchen und ins Gehirn. Sie öffnet sich mal zur einen, mal zur anderen Seite.
 sglt_transporter | SGLT-Natrium-Glukose-Transporter | Symporter, der mit dem Natriumgefälle Glukose gegen ihr eigenes Gefälle aufnimmt.
-sodium_potassium_pump | Natrium-Kalium-Pumpe (Na+/K+-ATPase) | Primär aktiver Transporter, der mit einem ATP 3 Na+ hinaus und 2 K+ hinein befördert; schafft die Gefälle, die die meisten anderen Transporte nutzen. | Na/K-Pumpe; Na+/K+-ATPase
+sodium_potassium_pump | Natrium-Kalium-Pumpe (Na+/K+-ATPase) | Primär aktiver Transporter, der mit einem ATP 3 Na+ hinaus und 2 K+ hinein befördert; schafft die Gefälle, die die meisten anderen Transporte nutzen. Bei jedem Schritt schafft diese Pumpe drei Natrium hinaus und zwei Kalium hinein. In Ruhe braucht sie etwa ein Fünftel deiner Energie. | Na/K-Pumpe; Na+/K+-ATPase
 calcium_pump | Kalziumpumpe (SERCA und PMCA) | ATPase, die Ca2+ aus dem Zytosol ins ER oder aus der Zelle schafft. | SERCA
-proton_pump | Protonenpumpe (V-Typ-ATPase) | ATP-getriebene Pumpe, die Lysosomen und Vesikel ansäuert.
+proton_pump | Protonenpumpe (V-Typ-ATPase) | ATP-getriebene Pumpe, die Lysosomen und Vesikel ansäuert. Diese Pumpe macht das Innere der Lysosomen sauer und hilft der Niere, Säure loszuwerden.
 symporter | Symporter | Sekundär aktiver Transporter, der zwei Stoffe in dieselbe Richtung bewegt, einen bergab, einen bergauf. | Kotransporter
 antiporter | Antiporter | Sekundär aktiver Transporter, der zwei Stoffe in Gegenrichtung bewegt, zum Beispiel der Na+/Ca2+-Austauscher. | Austauscher
 osmosis | Osmose | Nettobewegung von Wasser durch eine Membran zur Seite mit mehr gelösten Teilchen.
@@ -65,13 +65,13 @@ electrochemical_gradient | Elektrochemischer Gradient | Gemeinsame chemische und
 nuclear_envelope | Kernhülle | Doppelmembran um den Zellkern, die in das endoplasmatische Retikulum übergeht.
 outer_nuclear_membrane | Äußere Kernmembran | Äußere Membran der Hülle, mit Ribosomen besetzt und mit dem rauen ER verbunden.
 inner_nuclear_membrane | Innere Kernmembran | Innere Membran, an der Kernlamina und Chromatin verankert sind.
-nuclear_pore | Kernporenkomplex | Großer Proteinkanal, der den Verkehr von Proteinen und RNA zwischen Zellkern und Zytoplasma regelt. | Kernpore
+nuclear_pore | Kernporenkomplex | Großer Proteinkanal, der den Verkehr von Proteinen und RNA zwischen Zellkern und Zytoplasma regelt. Die Pore im Zellkern besteht aus etwa tausend Proteinmolekülen. Sie entscheidet, was hinein und hinaus darf. | Kernpore
 nuclear_lamina | Kernlamina | Geflecht aus Laminfäden unter der inneren Membran, das dem Zellkern Form gibt und das Chromatin ordnet.
 nucleolus | Nukleolus | Dichter Bereich, in dem ribosomale RNA hergestellt wird und die Untereinheiten der Ribosomen zusammengebaut werden. | Kernkörperchen; Nucleolus
 chromatin | Chromatin | Um Histone zu Nukleosomen gewickelte DNA; ihre Packung bestimmt, welche Gene lesbar sind.
 euchromatin | Euchromatin | Locker gepacktes, genreiches Chromatin, das abgelesen werden kann.
 heterochromatin | Heterochromatin | Dicht gepacktes, dunkel gefärbtes Chromatin, das meist stumm ist; liegt am Kernrand und an den Zentromeren.
-nucleosome | Nukleosom | 147 Basenpaare DNA, um ein Oktamer aus Histonen gewickelt; erste Stufe der Verpackung.
+nucleosome | Nukleosom | 147 Basenpaare DNA, um ein Oktamer aus Histonen gewickelt; erste Stufe der Verpackung. Die DNA einer einzigen Zelle ist etwa zwei Meter lang. Sie passt in den Kern, weil sie auf Millionen solcher Spulen gewickelt ist.
 histone | Histon | Kleines basisches Protein, um das sich DNA wickelt; seine Schwänze tragen regulierende Markierungen.
 chromosome | Chromosom | Ein langes DNA-Molekül mit seinen Proteinen; 46 in menschlichen Zellen.
 centromere | Zentromer | Einschnürung, an der die Schwesterchromatiden zusammenhängen und das Kinetochor entsteht.
@@ -110,7 +110,7 @@ intermembrane_space | Intermembranraum | Spalt zwischen den beiden Membranen, in
 mito_matrix | Mitochondrienmatrix | Innerster Raum mit den Enzymen des Citratzyklus, mtDNA und Ribosomen.
 mtdna | Mitochondriale DNA | Kleines ringförmiges Genom aus 37 Genen, das von der Mutter vererbt wird. | mtDNA
 electron_transport_chain | Atmungskette | Komplexe I bis IV in der inneren Membran, die Elektronen weitergeben und Protonen pumpen. | Elektronentransportkette
-atp_synthase | ATP-Synthase | Drehendes Enzym, das ATP bildet, während Protonen in die Matrix zurückfließen.
+atp_synthase | ATP-Synthase | Drehendes Enzym, das ATP bildet, während Protonen in die Matrix zurückfließen. Das ist ein echter Motor: Protonen drehen den Ring, über hundertmal in der Sekunde, und der Kopf macht ATP. Am Tag entsteht davon etwa dein Körpergewicht.
 proton_gradient | Protonengradient | Höhere H+-Konzentration im Intermembranraum; speichert die Energie, die die ATP-Synthase antreibt.
 citric_acid_cycle | Citratzyklus | Stoffwechselweg der Matrix, der Acetyl-CoA zu CO2 oxidiert und NADH, FADH2 und GTP liefert. | Krebs-Zyklus; Zitronensäurezyklus; Tricarbonsäurezyklus
 beta_oxidation | Beta-Oxidation | Stoffwechselweg der Matrix, der Fettsäuren in Acetyl-CoA zerlegt. | Fettsäureabbau; Fettverbrennung
@@ -122,7 +122,7 @@ cytosol | Zytosol | Gelartige Flüssigkeit des Zytoplasmas, in der Glykolyse und
 glycolysis | Glykolyse | Abbau von Glukose zu Pyruvat im Zytosol in zehn Schritten; liefert 2 ATP und 2 NADH. | Glukoseabbau; Embden-Meyerhof-Weg
 fatty_acid_synthesis | Fettsäuresynthese | Aufbau von Fettsäuren aus Acetyl-CoA im Zytosol.
 pentose_phosphate | Pentosephosphatweg | Stoffwechselweg im Zytosol, der NADPH und Ribosezucker liefert. | Hexosemonophosphatweg
-ribosome | Ribosom | Maschine aus RNA und Protein, die mRNA in Protein übersetzt.
+ribosome | Ribosom | Maschine aus RNA und Protein, die mRNA in Protein übersetzt. Das Ribosom baut alle Proteine des Körpers. Sein Kern besteht nicht aus Protein, sondern aus RNA.
 small_subunit | Kleine ribosomale Untereinheit (40S) | Kleinere Untereinheit (40S) des Ribosoms; bindet die mRNA und prüft beim Entschlüsseln die Paarung von Codon und Anticodon.
 large_subunit | Große ribosomale Untereinheit (60S) | Größere Untereinheit (60S) des Ribosoms; ihre Peptidyltransferase (ein Ribozym) knüpft die Peptidbindungen zwischen den Aminosäuren.
 polysome | Polysom | Mehrere Ribosomen, die gleichzeitig eine mRNA übersetzen. | Polyribosom
@@ -130,7 +130,7 @@ inclusion | Zytoplasmatische Einschlüsse | Gespeichertes Material im Zytoplasma
 glycogen_granule | Glykogengranulum | Verzweigtes Polymer aus Glukose, in Körnchen im Zytoplasma gespeichert, vor allem in Leber und Muskel, und bei Energiebedarf abgebaut.
 lipid_droplet | Lipidtröpfchen | Fettspeicher mit einer einfachen Phospholipidschicht.
 lipofuscin | Lipofuszin | Braunes Abnutzungspigment, das sich in alten Zellen anreichert. | Alterspigment
-proteasome | Proteasom | Fassförmiger Komplex, der mit Ubiquitin markierte Proteine abbaut.
+proteasome | Proteasom | Fassförmiger Komplex, der mit Ubiquitin markierte Proteine abbaut. Das Proteasom ist der Reißwolf der Zelle: Es zieht ausgediente Proteine hinein und zerschneidet sie.
 ubiquitin | Ubiquitin | Kleine Markierung, die Proteine zum Abbau bestimmt.
 microfilament | Mikrofilament (Aktinfilament) | 7 nm dicker, polarer Faden aus Aktin, der der Zellrinde Festigkeit gibt und Kriechen und Kontraktion antreibt. | Aktinfilament; F-Aktin
 actin | Aktin | Kugelförmiges Protein, das sich zu Fäden zusammenlagert, die am Plus-Ende wachsen.
@@ -168,9 +168,9 @@ desmosome | Desmosom | Punktförmige Verschweißung, die Zellen über Cadherine 
 desmoglein | Desmoglein | Cadherin der Desmosomen; Autoantikörper dagegen verursachen Pemphigus.
 hemidesmosome | Hemidesmosom | Verankert die basale Zellseite über Integrin und Keratin an der Basalmembran. | Halbdesmosom
 gap_junction_cell | Gap Junction | Kanal aus Connexinen, der das Zytoplasma zweier Zellen für Ionen und kleine Moleküle verbindet. | Nexus
-connexon | Connexon | Ring aus sechs Connexinen, der eine halbe Gap Junction bildet.
+connexon | Connexon | Ring aus sechs Connexinen, der eine halbe Gap Junction bildet. Durch solche Tunnel springt der Herzschlag von Zelle zu Zelle.
 focal_adhesion | Fokalkontakt | Integrin-Haftstelle, die die Zelle über Aktin an der extrazellulären Matrix befestigt. | fokale Adhäsion
-collagen | Kollagen | Häufigstes Protein des Körpers; Dreifachhelix, die zugfest macht.
+collagen | Kollagen | Häufigstes Protein des Körpers; Dreifachhelix, die zugfest macht. Drei Ketten winden sich umeinander wie ein Seil. Kollagen ist das häufigste Protein des Körpers; ohne Vitamin C wird es schwach.
 elastin | Elastin | Gummiartiges Protein von Arterien, Lunge und Haut, das nach Dehnung zurückfedert.
 fibronectin | Fibronektin | Haftendes Glykoprotein, das Zellen über Integrine mit Kollagen verbindet.
 laminin | Laminin | Wichtigstes Haftprotein der Basalmembran.
@@ -195,7 +195,7 @@ tertiary_structure | Tertiärstruktur | Vollständige räumliche Faltung einer e
 quaternary_structure | Quartärstruktur | Zusammenbau mehrerer Ketten, etwa Hämoglobin mit vier.
 enzyme | Enzym | Proteinkatalysator, der eine Reaktion beschleunigt, indem er ihre Aktivierungsenergie senkt.
 active_site | Aktives Zentrum | Tasche eines Enzyms, in der das Substrat bindet.
-chaperone | Molekulares Chaperon | Protein, das anderen beim Falten hilft und Verklumpen verhindert; dazu gehören Hsp70 und Hsp60.
+chaperone | Molekulares Chaperon | Protein, das anderen beim Falten hilft und Verklumpen verhindert; dazu gehören Hsp70 und Hsp60. In seiner Tonne kann sich ein neues Eiweiß in Ruhe falten, ohne mit anderen zu verkleben.
 nucleic_acid | Nukleinsäure | Polymere aus Nukleotiden, die Information speichern und weitergeben.
 nucleotide | Nukleotid | Base plus Zucker plus Phosphat; die Einheit von DNA und RNA und die Form von ATP.
 dna | DNA (Desoxyribonukleinsäure) | Doppelhelix, die die Erbinformation speichert. | DNA; DNS; Desoxyribonukleinsäure
@@ -213,7 +213,7 @@ topoisomerase | Topoisomerase | Löst die Überdrehung vor der Gabel, indem sie 
 dna_repair | DNA-Reparatur | Systeme, die Schäden beheben: Fehlpaarungs-, Basenexzisions-, Nukleotidexzisions- und Doppelstrangbruchreparatur.
 transcription | Transkription | Umschreiben eines Gens in RNA durch die RNA-Polymerase, bei Eukaryoten im Zellkern; der erste Schritt der Genexpression.
 promoter | Promotor | DNA-Sequenz, an der RNA-Polymerase und Transkriptionsfaktoren binden, um ein Gen zu starten.
-rna_polymerase_ii | RNA-Polymerase II | Enzym, das proteincodierende Gene in prä-mRNA umschreibt. | Pol II
+rna_polymerase_ii | RNA-Polymerase II | Enzym, das proteincodierende Gene in prä-mRNA umschreibt. Diese Maschine öffnet die DNA und schreibt ein Gen als RNA ab. Das Gift des Knollenblätterpilzes blockiert genau das. | Pol II
 transcription_factor | Transkriptionsfaktor | Protein, das an DNA bindet und Gene ein- oder ausschaltet.
 enhancer | Enhancer | DNA-Element, oft weit entfernt, das das Ablesen eines Gens verstärkt. | Verstärker
 tata_box | TATA-Box | Promotorelement, an das TBP etwa 30 Basenpaare vor dem Start bindet.
@@ -227,7 +227,7 @@ poly_a_tail | Poly-A-Schwanz | Kette aus Adeninen, die am 3'-Ende angefügt wird
 alternative_splicing | Alternatives Spleißen | Unterschiedliches Verbinden der Exons, sodass ein Gen mehrere Proteine ergibt.
 rna_types | RNA-Arten | Funktionsklassen der RNA, darunter Boten-, Transfer-, ribosomale und regulierende RNAs wie microRNA.
 mrna | Boten-RNA | Trägt die von einem Gen kopierte Bauanleitung zum Ribosom, wo sie in Protein übersetzt wird. | mRNA; Messenger-RNA
-trna | Transfer-RNA | Adapter, der die zum Codon passende Aminosäure bringt. | tRNA
+trna | Transfer-RNA | Adapter, der die zum Codon passende Aminosäure bringt. An einem Ende trägt sie eine Aminosäure, am anderen liest sie drei Buchstaben des genetischen Codes. | tRNA
 rrna | Ribosomale RNA | Bau- und Katalysekern des Ribosoms. | rRNA
 mirna | MicroRNA | Kleine, nicht codierende RNA von etwa 22 Nukleotiden, die an Ziel-mRNAs bindet und sie stummschaltet, indem sie die Translation blockiert oder den Abbau fördert. | miRNA
 translation | Translation | Ablesen der mRNA durch Ribosomen, um ein Protein herzustellen. | Proteinbiosynthese; Proteinsynthese
@@ -297,7 +297,7 @@ cdk | Cyclinabhängige Kinase | Kinase, die den Zyklus antreibt, wenn Cyclin geb
 g1_checkpoint | G1/S-Kontrollpunkt | Restriktionspunkt, der entscheidet, ob sich die Zelle auf eine Teilung festlegt.
 g2_checkpoint | G2/M-Kontrollpunkt | Verhindert die Mitose, wenn die DNA beschädigt oder unvollständig ist.
 spindle_checkpoint | Spindelkontrollpunkt | Verzögert die Anaphase, bis alle Chromosomen angeheftet sind.
-p53 | p53 | Tumorsuppressor, der nach DNA-Schäden den Zyklus anhält oder die Apoptose auslöst. | TP53; Wächter des Genoms
+p53 | p53 | Tumorsuppressor, der nach DNA-Schäden den Zyklus anhält oder die Apoptose auslöst. p53 heißt der Wächter des Erbguts. Bei etwa der Hälfte aller Krebserkrankungen ist es beschädigt. | TP53; Wächter des Genoms
 rb_protein | Retinoblastom-Protein (Rb) | Bremse am Übergang G1/S, die durch Cdk-Phosphorylierung gelöst wird. | Rb
 oncogene | Onkogen | Überaktives Gen, das unkontrolliertes Wachstum antreibt.
 apoptosis | Apoptose | Programmierter, geordneter Zelltod ohne Entzündung. | programmierter Zelltod

@@ -70,7 +70,7 @@ with sync_playwright() as pw:
     check('search: everyday and other names',top('red blood cells')=='Erythrocytes (red blood cells)' and top('LAD')=='Left anterior descending artery' and top('vasopressin')=='Antidiuretic hormone (vasopressin)' and top('sinus node')=='Sinoatrial (SA) node',[top('LAD'),top('sinus node')])
     check('search: US spelling',top('hemoglobin')=='Haemoglobin' and top('celiac trunk')=='Coeliac trunk' and top('purkinje fibers')=='Purkinje fibres' and top('hemog')=='Haemoglobin',[top('hemoglobin'),top('celiac trunk'),top('purkinje fibers')])
     check('search: prefix while typing',top('purkinje fibr')=='Purkinje fibres' and top('left ventr')=='Left ventricle')
-    find(pg,'heart attack'); pg.wait_for_function("document.querySelector('.hb-funde').innerText.includes('Similar')"); t=pg.inner_text(LIST)
+    find(pg,'heart zebra'); pg.wait_for_function("document.querySelector('.hb-funde').innerText.includes('Similar')"); t=pg.inner_text(LIST)
     check('search: no full match offers similar names','Nothing found. Similar:' in t and 'Heart' in t,t[:80])
     find(pg,'shin bone'); hit=pg.locator(HIT,has_text='Tibia').first; check('search: other datasets','Human Skeletal System' in hit.inner_text(),hit.inner_text())
     hit.click(); pg.wait_for_function("selId==='tibia'"); check('search: opens the other dataset at the structure',ev("curTitle")=='Human Skeletal System' and pg.inner_text('#detail h2').startswith('Tibia') and 'Also called: shin bone' in pg.inner_text('#detail'))

@@ -1,7 +1,7 @@
 # Deutsche Texte. Strukturen: id | Name | Funktion | andere Namen.  Verbindungen: von > nach | Name | Funktion (Reihenfolge wie in edges.txt).
 # Ändert sich ein englischer Text, muss die Zeile hier mitgeändert werden.
 cardiovascular_system | Herz-Kreislauf-System | Pumpt und verteilt Blut, um Sauerstoff und Nährstoffe zu liefern, Kohlendioxid und Abfallstoffe zu entfernen, Hormone und Wärme zu tragen und die Immunabwehr zu unterstützen. | kardiovaskuläres System; Kreislaufsystem
-heart | Herz | Muskuläre Doppelpumpe, die das Blut durch den Lungen- und den Körperkreislauf treibt. | Cor
+heart | Herz | Muskuläre Doppelpumpe, die das Blut durch den Lungen- und den Körperkreislauf treibt. Die linke Kammer hat die dickste Wand: Sie pumpt das Blut durch den ganzen Körper, die rechte nur zur Lunge. Ein Herz schlägt in Ruhe etwa 100.000-mal am Tag. Die Herztöne kommen von den Klappen: Erst schließen die beiden zwischen Vorhöfen und Kammern, dann die beiden an den großen Schlagadern. | Cor
 vascular_tree | Blutgefäße | Geschlossenes Netz aus Arterien, Kapillaren und Venen, das Blut leitet, verteilt und austauscht. | Gefäße
 blood | Blut | Flüssiges Bindegewebe, das Gase, Nährstoffe, Hormone, Abfallstoffe und Wärme trägt und die Zellen der Blutstillung und Abwehr enthält.
 circulation_routes | Kreislaufwege | Die benannten Kreisläufe des Blutes, vom großen Lungen- und Körperkreislauf bis zu besonderen regionalen und fetalen Wegen.
@@ -69,7 +69,7 @@ aortic_left_cusp | Linke koronare Tasche | Tasche, über der die linke Herzkranz
 aortic_noncoronary_cusp | Akoronare Tasche | Tasche der Aortenklappe, hinter der keine Herzkranzarterie entspringt; sie schließt in der Diastole, damit kein Blut aus der Aorta in die linke Kammer zurückläuft.
 aortic_sinuses | Aortensinus (Valsalva-Sinus) | Ausbuchtungen hinter jeder Aortentasche; Wirbel halten die Taschen hier von den Kranzgefäßöffnungen fern. | Valsalva-Sinus
 coronary_vessels | Herzkranzgefäße | Arterien und Venen, die die Herzwand selbst versorgen. | Koronargefäße
-left_coronary_artery | Linke Herzkranzarterie | Entspringt aus dem linken Aortensinus; versorgt den größten Teil der linken Kammer und der Scheidewand. | Arteria coronaria sinistra
+left_coronary_artery | Linke Herzkranzarterie | Entspringt aus dem linken Aortensinus; versorgt den größten Teil der linken Kammer und der Scheidewand. Der Herzmuskel wird von eigenen Gefäßen versorgt. Ist eines verstopft, entsteht ein Herzinfarkt. | Arteria coronaria sinistra
 lad_artery | Ramus interventricularis anterior | Läuft in der vorderen Zwischenkammerrinne; versorgt die Vorderwand der linken Kammer, die Spitze und den größten Teil der Scheidewand. | RIVA; LAD
 circumflex_artery | Ramus circumflexus | Zieht um die linke Kranzfurche; versorgt Seiten- und Hinterwand der linken Kammer. | RCX
 obtuse_marginal_artery | Ramus marginalis sinister | Ast am stumpfen linken Herzrand.
@@ -208,7 +208,7 @@ umbilical_arteries | Nabelarterien | Zwei Arterien, die sauerstoffarmes Blut vom
 ductus_venosus | Ductus venosus | Leitet Nabelblut an der Leber vorbei in die untere Hohlvene.
 foramen_ovale | Foramen ovale | Öffnung zwischen den Vorhöfen, die die Lunge umgeht; schließt sich nach der Geburt.
 ductus_arteriosus | Ductus arteriosus | Leitet Blut vom Lungenstamm in die Aorta; wird zum Ligamentum arteriosum. | Ductus Botalli
-arterial_tree | Arterien | Gefäße, die Blut unter Druck vom Herzen wegführen.
+arterial_tree | Arterien | Gefäße, die Blut unter Druck vom Herzen wegführen. Die Aorta ist die dickste Schlagader: etwa so weit wie ein Gartenschlauch. Von ihr aus erreicht das Blut jeden Teil des Körpers.
 pulmonary_trunk | Lungenstamm | Führt sauerstoffarmes Blut aus der rechten Kammer und teilt sich in rechte und linke Lungenarterie. | Truncus pulmonalis
 right_pulmonary_artery | Rechte Lungenarterie | Zieht hinter der aufsteigenden Aorta und der oberen Hohlvene zur rechten Lunge. | Arteria pulmonalis dextra
 left_pulmonary_artery | Linke Lungenarterie | Zieht im Bogen über den linken Hauptbronchus zur linken Lunge. | Arteria pulmonalis sinistra
@@ -228,7 +228,7 @@ external_carotid | Äußere Halsschlagader | Versorgt Gesicht, Kopfhaut und Hals
 vertebrobasilar_system | Wirbelarterien und Basilararterie | Hintere Versorgung von Hirnstamm, Kleinhirn und Hinterhauptslappen. | vertebrobasiläres System
 vertebral_artery | Wirbelarterie | Ast der Schlüsselbeinarterie, der durch die Querfortsatzlöcher der Halswirbel aufsteigt. | Arteria vertebralis
 basilar_artery | Basilararterie | Entsteht an der Brücke durch Vereinigung der beiden Wirbelarterien. | Arteria basilaris
-circle_of_willis | Circulus arteriosus Willisii | Gefäßring an der Hirnbasis, der Umgehungswege zwischen Karotis- und Vertebralisgebiet bietet. | Circulus arteriosus cerebri
+circle_of_willis | Circulus arteriosus Willisii | Gefäßring an der Hirnbasis, der Umgehungswege zwischen Karotis- und Vertebralisgebiet bietet. Unter dem Gehirn bilden die Arterien einen Ring, den Circulus Willisii. Wird eine enger, können die anderen oft aushelfen. | Circulus arteriosus cerebri
 anterior_cerebral | Vordere Hirnarterie | Versorgt die Innenseite von Stirn- und Scheitellappen. | Arteria cerebri anterior
 middle_cerebral | Mittlere Hirnarterie | Größter Ast der inneren Halsschlagader; versorgt die Außenseite der Großhirnhälfte. | Arteria cerebri media
 posterior_cerebral | Hintere Hirnarterie | Endäste der Basilararterie; versorgen den Hinterhauptslappen und den unteren Schläfenlappen. | Arteria cerebri posterior
@@ -266,7 +266,7 @@ anterior_tibial | Vordere Schienbeinarterie | Versorgt die Vorderseite des Unter
 posterior_tibial | Hintere Schienbeinarterie | Versorgt die Rückseite des Unterschenkels und die Fußsohle. | Arteria tibialis posterior
 fibular_artery | Wadenbeinarterie | Ast der hinteren Schienbeinarterie; versorgt die Außenseite des Unterschenkels. | Arteria fibularis; Arteria peronaea
 dorsalis_pedis | Fußrückenarterie | Oben auf dem Fuß tastbar; zur Prüfung der Durchblutung verwendet. | Arteria dorsalis pedis
-venous_tree | Venen des Körpers | Gefäße, die Blut mit niedrigem Druck zum Herzen zurückbringen.
+venous_tree | Venen des Körpers | Gefäße, die Blut mit niedrigem Druck zum Herzen zurückbringen. In Ruhe sind etwa zwei Drittel des Blutes in den Venen. Klappen in den Beinen verhindern, dass es zurückfließt.
 superior_vena_cava | Obere Hohlvene | Sammelt Blut aus Kopf, Hals, Armen und Brustkorb; mündet in den rechten Vorhof. | Vena cava superior
 brachiocephalic_veins | Venae brachiocephalicae | Entstehen aus innerer Drosselvene und Schlüsselbeinvene; vereinigen sich zur oberen Hohlvene.
 internal_jugular_vein | Innere Drosselvene | Große Vene für Gehirn, tiefes Gesicht und Hals; bildet mit der Schlüsselbeinvene die Vena brachiocephalica. | Vena jugularis interna
@@ -325,7 +325,7 @@ lymph_fluid | Lymphe | Flüssigkeit in den Lymphgefäßen; ähnelt dem Plasma, e
 plasma | Plasma | Strohgelbe Flüssigkeit, etwa 55 Prozent des Blutvolumens, zu etwa 92 Prozent Wasser. | Blutplasma
 albumin | Albumin | Häufigstes Plasmaprotein; hält den onkotischen Druck und trägt Hormone und Medikamente.
 globulins | Globuline | Transportproteine und Immunglobuline (Antikörper).
-fibrinogen | Fibrinogen | Gerinnungsfaktor I; wird durch Thrombin zu Fibrin. | Faktor I
+fibrinogen | Fibrinogen | Gerinnungsfaktor I; wird durch Thrombin zu Fibrin. Wenn du blutest, schneidet Thrombin kleine Kappen von diesem Molekül. Dann verbinden sich die Fäden und schließen die Wunde. | Faktor I
 plasma_electrolytes | Plasmaelektrolyte | Vor allem Natrium, Chlorid und Bikarbonat; bestimmen Osmolalität und Säure-Basen-Gleichgewicht. | Blutsalze
 formed_elements | Geformte Blutbestandteile | Zellen und Zellbruchstücke, etwa 45 Prozent des Blutvolumens.
 erythrocytes | Erythrozyten (rote Blutzellen) | Beidseits eingedellte, kernlose Zellen voller Hämoglobin; tragen Sauerstoff und etwas Kohlendioxid; Lebensdauer etwa 120 Tage. | rote Blutkörperchen

@@ -1,6 +1,6 @@
 # Deutsche Texte. Strukturen: id | Name | Funktion | andere Namen.  Verbindungen: von > nach | Name | Funktion (Reihenfolge wie in edges.txt).
 # Ändert sich ein englischer Text, muss die Zeile hier mitgeändert werden.
-immune_system | Immunsystem | Zellen, Organe und Proteine, die Keime, Fremdstoffe und kranke Körperzellen erkennen und beseitigen und gesundes Gewebe verschonen. | Abwehrsystem
+immune_system | Immunsystem | Zellen, Organe und Proteine, die Keime, Fremdstoffe und kranke Körperzellen erkennen und beseitigen und gesundes Gewebe verschonen. Die Lymphe hat keine Pumpe wie das Herz: Muskeln, Atmung und die Gefäße selbst schieben sie weiter. | Abwehrsystem
 body_barriers | Schutzbarrieren des Körpers | Erste Verteidigungslinie, die die meisten Keime von vornherein draußen hält.
 immune_cells | Zellen des Immunsystems | Weiße Blutzellen und ihre Verwandten im Gewebe, fast alle aus dem Knochenmark.
 lymphoid_organs | Lymphatische Organe | Orte, an denen Abwehrzellen gebildet, geschult und mit Fremdstoffen zusammengebracht werden.
@@ -120,7 +120,7 @@ c3 | C3 | Zentrales und häufigstes Protein der Kette, an dem sich alle drei Weg
 c3b | C3b | Großes Bruchstück, das an Keimen haftet und sie zum Fressen markiert.
 c3a_c5a | C3a und C5a | Kleine Bruchstücke, die Zellen anlocken und Histamin freisetzen.
 c5b | C5b | Keimpunkt, um den sich die letzten Proteine der Kette sammeln.
-membrane_attack_complex | Membranangriffskomplex | Ring aus C5b bis C9, der eine Pore in den Keim macht, worauf dieser platzt. | MAC; terminaler Komplementkomplex
+membrane_attack_complex | Membranangriffskomplex | Ring aus C5b bis C9, der eine Pore in den Keim macht, worauf dieser platzt. Das Komplementsystem bohrt dieses Loch in die Hülle von Bakterien. Wasser strömt ein und der Keim platzt. | MAC; terminaler Komplementkomplex
 complement_regulators | Komplementregulatoren | Proteine wie CD55, CD59 und Faktor H, die eigene Zellen schützen.
 cytokines | Zytokine | Sammelname für Proteinbotenstoffe der Abwehrzellen; wirken meist über kurze Strecken.
 interleukin_1 | Interleukin-1 | Frühes Alarmsignal; verursacht Fieber und aktiviert die Gefäßwand. | IL-1
@@ -153,7 +153,7 @@ proteasome_immune | Proteasom | Fass, das Proteine der Zellflüssigkeit zerschne
 tap_transporter | TAP-Transporter | Pumpt die geschnittenen Stücke ins endoplasmatische Retikulum.
 endosomal_route | Endosomaler Weg | Verschluckte Proteine werden in sauren Vesikeln zerschnitten.
 cross_presentation | Kreuzpräsentation | Besondere Fähigkeit dendritischer Zellen, verschluckte Viren auch Killerzellen zu zeigen.
-t_cell_receptor | T-Zell-Rezeptor | Zwei Proteinketten, mit denen eine Zelle ein bestimmtes Stück auf MHC erkennt. | TCR
+t_cell_receptor | T-Zell-Rezeptor | Zwei Proteinketten, mit denen eine Zelle ein bestimmtes Stück auf MHC erkennt. Eine Zelle zeigt ein Stückchen Virus vor, und eine T-Zelle prüft es. Passt es, schlägt die T-Zelle zu. | TCR
 cd3 | CD3 | Leitet das Signal der erkennenden Ketten in die Zelle; Marker aller T-Zellen.
 t_cell_development | Entwicklung der T-Zellen | Schulung im Thymus, die nur wenige Prozent überleben.
 thymocytes | Thymozyten | Junge T-Zellen, die aus dem Mark gekommen und noch in der Schule sind.
@@ -191,7 +191,7 @@ somatic_hypermutation | Somatische Hypermutation | Zufällige kleine Änderungen
 affinity_maturation | Affinitätsreifung | Nur die Zellen mit der besten Passform bekommen Hilfe und überleben.
 class_switching | Klassenwechsel | Austausch des konstanten Teils von IgM zu IgG, IgA oder IgE; das Ziel bleibt gleich. | Isotypwechsel
 plasma_cells | Plasmazellen | Endstufe der B-Zellen, die pro Sekunde Tausende Antikörper abgibt.
-antibody_structure | Aufbau der Antikörper | Y-förmiges Protein aus zwei schweren und zwei leichten Ketten. | Immunglobulinstruktur
+antibody_structure | Aufbau der Antikörper | Y-förmiges Protein aus zwei schweren und zwei leichten Ketten. Ein Antikörper sieht aus wie ein Y. Die beiden Spitzen greifen den Erreger, der Stiel ruft die übrige Abwehr. | Immunglobulinstruktur
 heavy_chains | Schwere Ketten | Zwei lange Ketten, die die Klasse festlegen, etwa gamma, alpha oder my.
 light_chains | Leichte Ketten | Zwei kurze Ketten der Art kappa oder lambda.
 fab_region | Fab-Region | Die zwei Arme, die mit ihren variablen Spitzen das Ziel greifen.
