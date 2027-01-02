@@ -1,0 +1,849 @@
+{
+ "meta": {
+  "title": "Failures and Lesions",
+  "language": "English",
+  "description": "What happens when a single part of the circulation or of a nerve pathway fails: typical signs, how it is found out and what helps.",
+  "pattern": {
+   "name": "Failures",
+   "about": "what happens when this part fails, typical signs, how it is found out and what helps.",
+   "affects": "Where it sits",
+   "parts": [
+    "Typical",
+    "Diagnosis",
+    "Treatment"
+   ],
+   "warn": [],
+   "note": "Simplified, for learning, not medically checked and not medical advice. In an emergency call 112 (Europe)."
+  }
+ },
+ "nodes": [
+  {
+   "id": "lesions",
+   "name": "Failures and what they cause",
+   "parent": null,
+   "etymology": "Latin laesio 'injury'",
+   "function": "What happens when a single part of a pathway fails: what is felt, how it is found out and what helps. Read backwards it is diagnosis: from the sign to the place.",
+   "images": []
+  },
+  {
+   "id": "circulation_failures",
+   "name": "Failures in the circulation",
+   "parent": "lesions",
+   "etymology": "",
+   "function": "What happens when a valve, a chamber or a vessel no longer lets blood through: where it backs up and what goes short.",
+   "images": []
+  },
+  {
+   "id": "aortic_outflow_block",
+   "name": "Blocked outflow of the left ventricle",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "The aortic valve hardly opens, so too little blood reaches the body and it backs up into the left heart and the lung. Typical: fainting and chest pain on effort, breathlessness, a harsh heart murmur. Diagnosis: listening to the heart, ultrasound of the heart, ECG. Treatment: a new valve by catheter or operation.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "aortic_valve",
+     "Aortic valve"
+    ]
+   ]
+  },
+  {
+   "id": "mitral_inflow_block",
+   "name": "Blocked inflow into the left ventricle",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "A narrowed mitral valve holds the blood back in the left atrium and the lung. Typical: breathlessness, cough, irregular pulse, little strength. Diagnosis: listening to the heart, ultrasound, ECG. Treatment: widening or replacing the valve, medicines against clots.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "mitral_valve",
+     "Mitral valve"
+    ]
+   ]
+  },
+  {
+   "id": "tricuspid_inflow_block",
+   "name": "Blocked inflow into the right ventricle",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "A narrowed tricuspid valve makes the blood back up into the veins of the body. Typical: full neck veins, swollen liver and legs, tiredness. Diagnosis: ultrasound of the heart, looking at the neck veins. Treatment: water tablets, repair or replacement of the valve.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "tricuspid_valve",
+     "Tricuspid valve"
+    ]
+   ]
+  },
+  {
+   "id": "pulmonary_outflow_block",
+   "name": "Blocked outflow of the right ventricle",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "A narrowed pulmonary valve or a blocked lung artery lets little blood into the lung; the right heart is overloaded. Typical: sudden or growing breathlessness, fainting, full neck veins. Diagnosis: ultrasound of the heart, CT of the lung vessels. Treatment: opening the way: dissolving a clot or widening the valve.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "pulmonary_valve",
+     "Pulmonary valve"
+    ],
+    [
+     "Human Cardiovascular System",
+     "pulmonary_trunk",
+     "Pulmonary trunk"
+    ]
+   ]
+  },
+  {
+   "id": "left_ventricle_failure",
+   "name": "Failure of the left ventricle",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "The left ventricle pumps too weakly: the body gets too little and the lung fills with fluid. Typical: breathlessness when lying flat, cough with froth, cold skin, little urine. Diagnosis: ultrasound of the heart, chest X-ray, blood value BNP. Treatment: relieving the heart with medicines, oxygen, treating the cause.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "left_ventricle",
+     "Left ventricle"
+    ]
+   ]
+  },
+  {
+   "id": "right_ventricle_failure",
+   "name": "Failure of the right ventricle",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "The right ventricle pumps too weakly: blood backs up in the body and too little reaches the lung. Typical: swollen legs and belly, full neck veins, large liver. Diagnosis: ultrasound of the heart, ECG, weighing daily. Treatment: water tablets, treating lung disease or clot.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "right_ventricle",
+     "Right ventricle"
+    ]
+   ]
+  },
+  {
+   "id": "atrium_standstill",
+   "name": "Failure of an atrium",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "An atrium that only twitches or stands still fills the ventricle worse, and blood that lies there can clot. Typical: irregular pulse, less strength, sometimes a stroke from a clot. Diagnosis: ECG, long-term ECG, ultrasound of the heart. Treatment: medicines against clots, slowing or restoring the rhythm.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "left_atrium",
+     "Left atrium"
+    ],
+    [
+     "Human Cardiovascular System",
+     "right_atrium",
+     "Right atrium"
+    ]
+   ]
+  },
+  {
+   "id": "coronary_closure",
+   "name": "Closed coronary artery",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "The part of the heart muscle behind the closure gets no oxygen and dies within hours. Typical: crushing chest pain, cold sweat, fear, sometimes only nausea. Diagnosis: ECG, blood value troponin, heart catheter. Treatment: emergency call, opening the vessel at once.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "left_coronary_artery",
+     "Left coronary artery"
+    ],
+    [
+     "Human Cardiovascular System",
+     "right_coronary_artery",
+     "Right coronary artery"
+    ],
+    [
+     "Human Cardiovascular System",
+     "coronary_sinus",
+     "Coronary sinus"
+    ]
+   ]
+  },
+  {
+   "id": "brain_artery_closure",
+   "name": "Closed artery to the brain",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "The part of the brain behind the closure stops working within seconds and dies within hours. Typical: sudden paralysis or numbness of one side, crooked face, trouble speaking or seeing. Diagnosis: quick check of face, arms and speech, CT or MRI of the head. Treatment: emergency call, dissolving or pulling out the clot.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "internal_carotid",
+     "Internal carotid artery"
+    ],
+    [
+     "Human Nervous System",
+     "brain",
+     "Brain"
+    ]
+   ]
+  },
+  {
+   "id": "lung_vessel_closure",
+   "name": "Closed vessels in the lung",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "A part of the lung is ventilated but no longer supplied with blood; oxygen falls and the right heart strains. Typical: sudden breathlessness, pain on breathing in, fast pulse. Diagnosis: CT of the lung vessels, blood value D-dimer, ultrasound of the leg veins. Treatment: medicines that stop or dissolve clots, oxygen.",
+   "images": [],
+   "refs": [
+    [
+     "Human Respiratory System",
+     "pulmonary_capillaries",
+     "Pulmonary capillaries"
+    ]
+   ]
+  },
+  {
+   "id": "lung_vein_block",
+   "name": "Blocked lung veins",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Blood cannot leave the lung; fluid is pressed into the air sacs. Typical: breathlessness, cough, sometimes blood in the sputum. Diagnosis: ultrasound of the heart, CT of the chest. Treatment: treating the cause, widening the vein.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "pulmonary_veins",
+     "Pulmonary veins"
+    ]
+   ]
+  },
+  {
+   "id": "aorta_closure",
+   "name": "Closed or torn aorta",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Everything behind the spot gets too little blood; a tear is a danger to life within minutes. Typical: sudden tearing pain, pale cold legs, collapse. Diagnosis: comparing pulse and pressure in arms and legs, CT. Treatment: emergency call, operation or stent.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "aorta",
+     "Aorta"
+    ],
+    [
+     "Human Cardiovascular System",
+     "abdominal_aorta",
+     "Abdominal aorta"
+    ]
+   ]
+  },
+  {
+   "id": "arm_artery_closure",
+   "name": "Closed artery of the arm",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "The arm behind the closure goes short of blood. Typical: pale, cold, painful arm without a pulse, later numb and weak. Diagnosis: feeling the pulse, ultrasound with Doppler. Treatment: emergency: removing the clot within hours.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "brachial_artery",
+     "Brachial artery"
+    ],
+    [
+     "Human Cardiovascular System",
+     "right_subclavian_artery",
+     "Right subclavian artery"
+    ]
+   ]
+  },
+  {
+   "id": "leg_artery_closure",
+   "name": "Closed artery of the leg",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "The leg behind the closure goes short of blood; slowly narrowing vessels leave time for bypass paths. Typical: calf pain when walking, or suddenly a pale cold leg without a pulse. Diagnosis: feeling the foot pulses, pressure at ankle and arm, ultrasound. Treatment: walking training or opening the vessel; sudden closure is an emergency.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "femoral_artery",
+     "Femoral artery"
+    ]
+   ]
+  },
+  {
+   "id": "deep_vein_closure",
+   "name": "Closed deep vein of the leg",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Blood backs up in the leg and takes the superficial veins as a detour; a piece of the clot can travel to the lung. Typical: one leg swollen, warm, tight and painful. Diagnosis: ultrasound with compression, blood value D-dimer. Treatment: medicines against clotting, compression, moving.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "femoral_vein",
+     "Femoral vein"
+    ]
+   ]
+  },
+  {
+   "id": "surface_vein_closure",
+   "name": "Closed superficial vein of the leg",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "The deep veins take over the work; the spot itself becomes inflamed. Typical: a hard, red, tender cord under the skin. Diagnosis: looking and feeling, ultrasound. Treatment: cooling, compression, moving; near the deep veins also blood thinners.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "great_saphenous_vein",
+     "Great saphenous vein"
+    ]
+   ]
+  },
+  {
+   "id": "upper_vein_block",
+   "name": "Blocked superior vena cava",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Blood from head and arms backs up. Typical: swollen face and neck, visible veins on the chest, headache on bending. Diagnosis: CT of the chest. Treatment: treating the cause, often a tumour; a stent.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "superior_vena_cava",
+     "Superior vena cava"
+    ]
+   ]
+  },
+  {
+   "id": "lower_vein_block",
+   "name": "Blocked inferior vena cava",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Blood from legs and belly backs up and seeks detours through small veins. Typical: both legs swollen, veins on the belly wall, dizziness lying on the back in late pregnancy. Diagnosis: ultrasound, CT. Treatment: medicines against clots, turning onto the side, treating the cause.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "inferior_vena_cava",
+     "Inferior vena cava"
+    ]
+   ]
+  },
+  {
+   "id": "portal_block",
+   "name": "Blocked portal vein",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Blood from gut and spleen cannot pass through the liver and takes detours. Typical: fluid in the belly, large spleen, bleeding from veins of the gullet. Diagnosis: ultrasound with Doppler, gastroscopy. Treatment: medicines that lower the pressure, tying off the veins, treating the cause.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "hepatic_portal_vein",
+     "Hepatic portal vein"
+    ],
+    [
+     "Human Cardiovascular System",
+     "splenic_vein",
+     "Splenic vein"
+    ]
+   ]
+  },
+  {
+   "id": "liver_outflow_block",
+   "name": "Blocked outflow of the liver",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Blood stays in the liver; it swells and suffers. Typical: pain under the right ribs, fluid in the belly, yellow skin. Diagnosis: ultrasound with Doppler, blood values of the liver. Treatment: blood thinners, widening the veins, rarely a new liver.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "hepatic_veins",
+     "Hepatic veins"
+    ],
+    [
+     "Human Cardiovascular System",
+     "common_hepatic_artery",
+     "Common hepatic artery"
+    ],
+    [
+     "Human Digestive System",
+     "liver",
+     "Liver"
+    ]
+   ]
+  },
+  {
+   "id": "kidney_vessel_closure",
+   "name": "Closed vessel of a kidney",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "The kidney gets too little blood; it answers with hormones that raise blood pressure. Typical: flank pain, blood in the urine, high blood pressure that is hard to lower. Diagnosis: ultrasound, blood value creatinine, CT of the vessels. Treatment: opening the vessel, medicines against pressure and clots.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "renal_artery",
+     "Renal arteries"
+    ],
+    [
+     "Human Cardiovascular System",
+     "renal_veins",
+     "Renal veins"
+    ],
+    [
+     "Human Urinary System",
+     "kidney",
+     "Kidney"
+    ]
+   ]
+  },
+  {
+   "id": "gut_artery_closure",
+   "name": "Closed artery of the gut",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "The small intestine gets no blood and dies within hours. Typical: sudden severe belly pain with at first a soft belly, later shock. Diagnosis: CT of the vessels, blood value lactate. Treatment: emergency operation or catheter.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "superior_mesenteric_artery",
+     "Superior mesenteric artery"
+    ],
+    [
+     "Human Digestive System",
+     "small_intestine",
+     "Small intestine"
+    ]
+   ]
+  },
+  {
+   "id": "spleen_vessel_closure",
+   "name": "Closed artery of the spleen",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "A part of the spleen dies; the body can live with that. Typical: pain on the left below the ribs, sometimes fever. Diagnosis: ultrasound, CT. Treatment: painkillers, watching, treating the source of the clot.",
+   "images": [],
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "splenic_artery",
+     "Splenic artery"
+    ],
+    [
+     "Human Immune System",
+     "spleen",
+     "Spleen"
+    ]
+   ]
+  },
+  {
+   "id": "sensory_failures",
+   "name": "Failures of feeling",
+   "parent": "lesions",
+   "etymology": "",
+   "function": "What is no longer felt when a station between skin and cortex fails, and on which side of the body.",
+   "images": []
+  },
+  {
+   "id": "skin_receptor_loss",
+   "name": "Loss of the endings in the skin",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "Without its endings the skin feels little, although all pathways are intact. Typical: numb skin in one patch, injuries go unnoticed. Diagnosis: testing with cotton wool, tuning fork and a blunt needle; skin sample. Treatment: treating the cause, protecting the skin.",
+   "images": [],
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "meissner_corpuscle",
+     "Meissner corpuscle"
+    ],
+    [
+     "Human Nervous System",
+     "meissner_corpuscle",
+     "Meissner's corpuscle"
+    ],
+    [
+     "Human Nervous System",
+     "pacinian_corpuscle",
+     "Pacinian corpuscle"
+    ],
+    [
+     "Human Nervous System",
+     "free_nerve_endings",
+     "Free nerve endings"
+    ]
+   ]
+  },
+  {
+   "id": "nerve_section",
+   "name": "Damaged nerve",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "Everything the nerve supplies is lost on the same side: feeling and, in mixed nerves, strength. Typical: numbness and weakness in the area of exactly one nerve, tingling when tapping the spot. Diagnosis: testing feeling and strength, measuring nerve conduction, electromyography. Treatment: relieving pressure, suturing, exercises.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "median_nerve",
+     "Median nerve"
+    ],
+    [
+     "Human Nervous System",
+     "tibial_nerve",
+     "Tibial nerve"
+    ]
+   ]
+  },
+  {
+   "id": "root_damage",
+   "name": "Damaged nerve root",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "One strip of skin and its muscles are lost, often from a slipped disc. Typical: pain shooting into arm or leg, numb strip of skin, a weaker reflex. Diagnosis: testing reflexes and dermatomes, MRI of the spine, nerve measurements. Treatment: painkillers, exercise, sometimes an operation.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "dorsal_root_ganglion",
+     "Dorsal root ganglion"
+    ],
+    [
+     "Human Nervous System",
+     "dorsal_root",
+     "Dorsal root"
+    ]
+   ]
+  },
+  {
+   "id": "dorsal_column_damage",
+   "name": "Damage to the posterior columns",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "Touch, vibration and the sense of position are lost on the same side below the spot; pain is still felt. Typical: unsteady walking, worse in the dark, not knowing where the feet are. Diagnosis: tuning fork, position of the big toe, standing with eyes closed, MRI, vitamin B12. Treatment: treating the cause, such as giving vitamin B12.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "fasciculus_cuneatus",
+     "Fasciculus cuneatus"
+    ],
+    [
+     "Human Nervous System",
+     "fasciculus_gracilis",
+     "Fasciculus gracilis"
+    ],
+    [
+     "Human Nervous System",
+     "nucleus_cuneatus",
+     "Nucleus cuneatus"
+    ],
+    [
+     "Human Nervous System",
+     "nucleus_gracilis",
+     "Nucleus gracilis"
+    ],
+    [
+     "Human Nervous System",
+     "internal_arcuate_fibres",
+     "Internal arcuate fibres"
+    ]
+   ]
+  },
+  {
+   "id": "spinothalamic_damage",
+   "name": "Damage to the anterolateral tract",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "Pain and temperature are lost on the opposite side below the spot; touch is still felt. Typical: burns and cuts go unnoticed on one side of the body. Diagnosis: testing sharp and blunt, warm and cold; MRI of the spinal cord. Treatment: treating the cause, protecting the numb side.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "lateral_spinothalamic_tract",
+     "Lateral spinothalamic tract"
+    ]
+   ]
+  },
+  {
+   "id": "dorsal_horn_damage",
+   "name": "Damage to the dorsal horn",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "Pain and temperature of the same side are lost in the strip belonging to that segment. Typical: a numb band for pain and heat, touch preserved. Diagnosis: testing segment by segment, MRI. Treatment: treating the cause.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "dorsal_horn",
+     "Dorsal horn"
+    ]
+   ]
+  },
+  {
+   "id": "central_cord_damage",
+   "name": "Damage in the middle of the spinal cord",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "The fibres crossing there are lost first: pain and temperature on both sides, often in shoulders and arms. Typical: painless burns of the hands, touch preserved. Diagnosis: testing pain and temperature, MRI (cavity in the cord). Treatment: watching, sometimes an operation.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "anterior_white_commissure",
+     "Anterior white commissure"
+    ]
+   ]
+  },
+  {
+   "id": "thalamus_damage",
+   "name": "Damage to the thalamus",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "All kinds of feeling of the opposite half of the body are lost, sometimes followed by burning pain. Typical: numb half of the body, later pain that is hard to treat. Diagnosis: testing feeling on both sides, MRI of the head. Treatment: treating the cause, medicines against nerve pain.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "vpl",
+     "Ventral posterolateral nucleus"
+    ],
+    [
+     "Human Nervous System",
+     "thalamus",
+     "Thalamus"
+    ]
+   ]
+  },
+  {
+   "id": "capsule_damage",
+   "name": "Damage to the internal capsule",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "Feeling and movement fibres lie close together: the opposite half of the body goes numb and limp. Typical: sudden paralysis of face, arm and leg on one side. Diagnosis: quick stroke test, CT or MRI. Treatment: emergency call, stroke unit, then exercises.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "internal_capsule",
+     "Internal capsule"
+    ]
+   ]
+  },
+  {
+   "id": "sensory_cortex_damage",
+   "name": "Damage to the sensory cortex",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "Touch arrives but is no longer placed and recognised, on the opposite side. Typical: a coin in the hand is not recognised without looking; often only hand or face. Diagnosis: two-point test, recognising things with closed eyes, MRI. Treatment: treating the cause, training.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "postcentral_gyrus",
+     "Postcentral gyrus"
+    ]
+   ]
+  },
+  {
+   "id": "motor_failures",
+   "name": "Failures of movement",
+   "parent": "lesions",
+   "etymology": "",
+   "function": "What can no longer be moved when a station between cortex and muscle fails, and what this looks like.",
+   "images": []
+  },
+  {
+   "id": "motor_cortex_damage",
+   "name": "Damage to the motor cortex",
+   "parent": "motor_failures",
+   "etymology": "",
+   "function": "Muscles of the opposite side obey badly, often only of face, hand or leg. Typical: weak hand or leg on one side, later stiff with brisk reflexes. Diagnosis: strength and reflexes, Babinski sign, MRI. Treatment: treating the cause, exercises.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "precentral_gyrus",
+     "Precentral gyrus"
+    ]
+   ]
+  },
+  {
+   "id": "corticospinal_damage",
+   "name": "Damage to the pyramidal tract",
+   "parent": "motor_failures",
+   "etymology": "",
+   "function": "Above the crossing the opposite side is weak, below it the same side. At first limp, later spastic. Typical: weakness with increased tone, brisk reflexes, positive Babinski sign. Diagnosis: reflexes and tone, MRI of head or spine, magnetic stimulation. Treatment: treating the cause, exercises, medicines against spasticity.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "ic_posterior_limb",
+     "Posterior limb of the internal capsule"
+    ],
+    [
+     "Human Nervous System",
+     "crus_cerebri",
+     "Crus cerebri"
+    ],
+    [
+     "Human Nervous System",
+     "medullary_pyramids",
+     "Medullary pyramids"
+    ],
+    [
+     "Human Nervous System",
+     "pyramidal_decussation",
+     "Pyramidal decussation"
+    ],
+    [
+     "Human Nervous System",
+     "lateral_corticospinal_tract",
+     "Lateral corticospinal tract"
+    ]
+   ]
+  },
+  {
+   "id": "anterior_horn_damage",
+   "name": "Loss of the motor neurons in the spinal cord",
+   "parent": "motor_failures",
+   "etymology": "",
+   "function": "The muscle loses its own nerve cell: it becomes limp and wastes; feeling stays. Typical: weak thin muscles, twitching under the skin, no reflex. Diagnosis: electromyography, nerve measurements, MRI. Treatment: treating the cause, aids, breathing support if needed.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "alpha_motor_neurons",
+     "Alpha motor neurons"
+    ]
+   ]
+  },
+  {
+   "id": "motor_root_damage",
+   "name": "Damage to the anterior root",
+   "parent": "motor_failures",
+   "etymology": "",
+   "function": "The muscles of one segment become weak. Typical: weak key muscle, weaker reflex. Diagnosis: testing key muscles and reflexes, MRI of the spine, electromyography. Treatment: exercises, relieving the root.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "ventral_root",
+     "Ventral root"
+    ]
+   ]
+  },
+  {
+   "id": "plexus_damage",
+   "name": "Damage to the nerve plexus",
+   "parent": "motor_failures",
+   "etymology": "",
+   "function": "Several nerves of an arm are hit at once. Typical: limp arm with patchy numbness after an accident or birth. Diagnosis: testing muscle by muscle, electromyography, MRI. Treatment: exercises, sometimes nerve surgery.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "brachial_plexus",
+     "Brachial plexus"
+    ]
+   ]
+  },
+  {
+   "id": "endplate_block",
+   "name": "Blocked junction of nerve and muscle",
+   "parent": "motor_failures",
+   "etymology": "",
+   "function": "The signal arrives at the nerve ending but hardly reaches the muscle. Typical: drooping lids and double vision, weakness that grows with use. Diagnosis: repeated stimulation, antibodies in the blood. Treatment: medicines that prolong the messenger, calming the immune system.",
+   "images": [],
+   "refs": [
+    [
+     "Human Nervous System",
+     "neuromuscular_junction",
+     "Neuromuscular junction"
+    ]
+   ]
+  },
+  {
+   "id": "muscle_damage",
+   "name": "Disease of the muscle itself",
+   "parent": "motor_failures",
+   "etymology": "",
+   "function": "Nerve and junction work, but the muscle cannot contract with force. Typical: weakness mainly near the trunk, feeling normal. Diagnosis: blood value creatine kinase, electromyography, muscle sample, genetics. Treatment: treating the cause, training in measure.",
+   "images": [],
+   "refs": [
+    [
+     "Human Muscular System",
+     "skeletal_muscle",
+     "Skeletal muscle"
+    ]
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "aortic_outflow_block--left_ventricle_failure",
+   "from": "aortic_outflow_block",
+   "to": "left_ventricle_failure",
+   "name": "Wears out the ventricle",
+   "etymology": "",
+   "function": "The ventricle tires of pressing against the narrow valve.",
+   "images": []
+  },
+  {
+   "id": "left_ventricle_failure--right_ventricle_failure",
+   "from": "left_ventricle_failure",
+   "to": "right_ventricle_failure",
+   "name": "Backs up through the lung",
+   "etymology": "",
+   "function": "The congestion reaches through the lung back to the right heart.",
+   "images": []
+  },
+  {
+   "id": "lung_vessel_closure--right_ventricle_failure",
+   "from": "lung_vessel_closure",
+   "to": "right_ventricle_failure",
+   "name": "Overloads the right heart",
+   "etymology": "",
+   "function": "The right ventricle suddenly pumps against closed vessels.",
+   "images": []
+  },
+  {
+   "id": "deep_vein_closure--lung_vessel_closure",
+   "from": "deep_vein_closure",
+   "to": "lung_vessel_closure",
+   "name": "Clot travels on",
+   "etymology": "",
+   "function": "A piece of the clot is carried through the right heart into the lung.",
+   "images": []
+  },
+  {
+   "id": "atrium_standstill--brain_artery_closure",
+   "from": "atrium_standstill",
+   "to": "brain_artery_closure",
+   "name": "Clot from the atrium",
+   "etymology": "",
+   "function": "A clot from the resting left atrium is carried into the brain.",
+   "images": []
+  },
+  {
+   "id": "coronary_closure--left_ventricle_failure",
+   "from": "coronary_closure",
+   "to": "left_ventricle_failure",
+   "name": "Muscle dies",
+   "etymology": "",
+   "function": "Dead heart muscle no longer pumps.",
+   "images": []
+  }
+ ]
+}

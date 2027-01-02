@@ -1,0 +1,900 @@
+{
+ "meta": {
+  "title": "Failures and Lesions",
+  "label": "Ausfälle und Folgen",
+  "language": "Deutsch",
+  "description": "Was geschieht, wenn ein einzelner Teil des Kreislaufs oder einer Nervenbahn ausfällt: typische Zeichen, wie man es herausfindet und was hilft.",
+  "pattern": {
+   "name": "Ausfälle",
+   "about": "was geschieht, wenn dieser Teil ausfällt, typische Zeichen, wie man es herausfindet und was hilft.",
+   "affects": "Wo es sitzt",
+   "parts": [
+    "Typisch",
+    "Untersuchung",
+    "Behandlung"
+   ],
+   "warn": [],
+   "note": "Vereinfacht, zum Lernen, nicht fachlich geprüft und keine medizinische Beratung. Im Notfall 112 anrufen (Europa)."
+  }
+ },
+ "nodes": [
+  {
+   "id": "lesions",
+   "name": "Ausfälle und Folgen",
+   "parent": null,
+   "etymology": "Lateinisch laesio 'Verletzung'",
+   "function": "Was geschieht, wenn ein einzelner Teil einer Bahn ausfällt: was man merkt, wie man es herausfindet und was hilft. Rückwärts gelesen ist es Diagnostik: vom Zeichen zum Ort.",
+   "images": [],
+   "en": "Failures and what they cause"
+  },
+  {
+   "id": "circulation_failures",
+   "name": "Ausfälle im Kreislauf",
+   "parent": "lesions",
+   "etymology": "",
+   "function": "Was geschieht, wenn eine Klappe, ein Herzabschnitt oder ein Gefäß kein Blut mehr durchlässt: wo es sich staut und was zu kurz kommt.",
+   "images": [],
+   "en": "Failures in the circulation"
+  },
+  {
+   "id": "aortic_outflow_block",
+   "name": "Behinderter Auswurf der linken Kammer",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Die Aortenklappe öffnet sich kaum; zu wenig Blut kommt in den Körper, und es staut sich ins linke Herz und in die Lunge zurück. Typisch: Ohnmacht und Brustschmerz bei Belastung, Atemnot, raues Herzgeräusch. Untersuchung: Abhören, Ultraschall des Herzens, EKG. Behandlung: neue Klappe über einen Katheter oder durch Operation.",
+   "images": [],
+   "en": "Blocked outflow of the left ventricle",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "aortic_valve",
+     "Aortenklappe"
+    ]
+   ]
+  },
+  {
+   "id": "mitral_inflow_block",
+   "name": "Behinderter Zufluss zur linken Kammer",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Eine verengte Mitralklappe hält das Blut im linken Vorhof und in der Lunge zurück. Typisch: Atemnot, Husten, unregelmäßiger Puls, wenig Kraft. Untersuchung: Abhören, Ultraschall, EKG. Behandlung: Klappe weiten oder ersetzen, Mittel gegen Gerinnsel.",
+   "images": [],
+   "en": "Blocked inflow into the left ventricle",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "mitral_valve",
+     "Mitralklappe"
+    ]
+   ]
+  },
+  {
+   "id": "tricuspid_inflow_block",
+   "name": "Behinderter Zufluss zur rechten Kammer",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Eine verengte Trikuspidalklappe staut das Blut in die Körpervenen zurück. Typisch: volle Halsvenen, geschwollene Leber und Beine, Müdigkeit. Untersuchung: Ultraschall des Herzens, Blick auf die Halsvenen. Behandlung: Wassertabletten, Klappe reparieren oder ersetzen.",
+   "images": [],
+   "en": "Blocked inflow into the right ventricle",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "tricuspid_valve",
+     "Trikuspidalklappe"
+    ]
+   ]
+  },
+  {
+   "id": "pulmonary_outflow_block",
+   "name": "Behinderter Auswurf der rechten Kammer",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Eine verengte Pulmonalklappe oder eine verlegte Lungenschlagader lässt wenig Blut in die Lunge; das rechte Herz wird überlastet. Typisch: plötzliche oder zunehmende Atemnot, Ohnmacht, volle Halsvenen. Untersuchung: Ultraschall des Herzens, CT der Lungengefäße. Behandlung: den Weg öffnen: Gerinnsel auflösen oder Klappe weiten.",
+   "images": [],
+   "en": "Blocked outflow of the right ventricle",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "pulmonary_valve",
+     "Pulmonalklappe"
+    ],
+    [
+     "Human Cardiovascular System",
+     "pulmonary_trunk",
+     "Lungenstamm"
+    ]
+   ]
+  },
+  {
+   "id": "left_ventricle_failure",
+   "name": "Ausfall der linken Kammer",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Die linke Kammer pumpt zu schwach: Der Körper bekommt zu wenig, und die Lunge füllt sich mit Flüssigkeit. Typisch: Atemnot im Liegen, schaumiger Husten, kühle Haut, wenig Urin. Untersuchung: Ultraschall des Herzens, Röntgen der Lunge, Blutwert BNP. Behandlung: das Herz mit Medikamenten entlasten, Sauerstoff, Ursache behandeln.",
+   "images": [],
+   "en": "Failure of the left ventricle",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "left_ventricle",
+     "Linke Herzkammer"
+    ]
+   ]
+  },
+  {
+   "id": "right_ventricle_failure",
+   "name": "Ausfall der rechten Kammer",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Die rechte Kammer pumpt zu schwach: Das Blut staut sich im Körper, und zu wenig kommt in die Lunge. Typisch: geschwollene Beine und Bauch, volle Halsvenen, große Leber. Untersuchung: Ultraschall des Herzens, EKG, tägliches Wiegen. Behandlung: Wassertabletten, Lungenkrankheit oder Gerinnsel behandeln.",
+   "images": [],
+   "en": "Failure of the right ventricle",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "right_ventricle",
+     "Rechte Herzkammer"
+    ]
+   ]
+  },
+  {
+   "id": "atrium_standstill",
+   "name": "Ausfall eines Vorhofs",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Ein Vorhof, der nur zuckt oder stillsteht, füllt die Kammer schlechter, und stehendes Blut kann gerinnen. Typisch: unregelmäßiger Puls, weniger Kraft, manchmal ein Schlaganfall durch ein Gerinnsel. Untersuchung: EKG, Langzeit-EKG, Ultraschall des Herzens. Behandlung: Mittel gegen Gerinnsel, Puls bremsen oder Rhythmus wiederherstellen.",
+   "images": [],
+   "en": "Failure of an atrium",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "left_atrium",
+     "Linker Vorhof"
+    ],
+    [
+     "Human Cardiovascular System",
+     "right_atrium",
+     "Rechter Vorhof"
+    ]
+   ]
+  },
+  {
+   "id": "coronary_closure",
+   "name": "Verschlossenes Herzkranzgefäß",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Der Herzmuskel hinter dem Verschluss bekommt keinen Sauerstoff und stirbt innerhalb von Stunden ab. Typisch: vernichtender Brustschmerz, kalter Schweiß, Angst, manchmal nur Übelkeit. Untersuchung: EKG, Blutwert Troponin, Herzkatheter. Behandlung: Notruf, das Gefäß sofort öffnen.",
+   "images": [],
+   "en": "Closed coronary artery",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "left_coronary_artery",
+     "Linke Herzkranzarterie"
+    ],
+    [
+     "Human Cardiovascular System",
+     "right_coronary_artery",
+     "Rechte Herzkranzarterie"
+    ],
+    [
+     "Human Cardiovascular System",
+     "coronary_sinus",
+     "Koronarsinus"
+    ]
+   ]
+  },
+  {
+   "id": "brain_artery_closure",
+   "name": "Verschlossene Hirnschlagader",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Der Hirnteil hinter dem Verschluss fällt in Sekunden aus und stirbt innerhalb von Stunden ab. Typisch: plötzliche Lähmung oder Taubheit einer Seite, schiefes Gesicht, Sprach- oder Sehstörung. Untersuchung: Schnelltest mit Gesicht, Armen und Sprache, CT oder MRT des Kopfes. Behandlung: Notruf, Gerinnsel auflösen oder herausziehen.",
+   "images": [],
+   "en": "Closed artery to the brain",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "internal_carotid",
+     "Innere Halsschlagader"
+    ],
+    [
+     "Human Nervous System",
+     "brain",
+     "Gehirn"
+    ]
+   ]
+  },
+  {
+   "id": "lung_vessel_closure",
+   "name": "Verschlossene Lungengefäße",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Ein Teil der Lunge wird belüftet, aber nicht mehr durchblutet; der Sauerstoff sinkt, und das rechte Herz kämpft dagegen an. Typisch: plötzliche Atemnot, Schmerz beim Einatmen, schneller Puls. Untersuchung: CT der Lungengefäße, Blutwert D-Dimere, Ultraschall der Beinvenen. Behandlung: Mittel, die Gerinnsel stoppen oder auflösen, Sauerstoff.",
+   "images": [],
+   "en": "Closed vessels in the lung",
+   "refs": [
+    [
+     "Human Respiratory System",
+     "pulmonary_capillaries",
+     "Lungenkapillaren"
+    ]
+   ]
+  },
+  {
+   "id": "lung_vein_block",
+   "name": "Verlegte Lungenvenen",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Das Blut kann die Lunge nicht verlassen; Flüssigkeit wird in die Lungenbläschen gepresst. Typisch: Atemnot, Husten, manchmal Blut im Auswurf. Untersuchung: Ultraschall des Herzens, CT des Brustkorbs. Behandlung: Ursache behandeln, Vene weiten.",
+   "images": [],
+   "en": "Blocked lung veins",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "pulmonary_veins",
+     "Lungenvenen"
+    ]
+   ]
+  },
+  {
+   "id": "aorta_closure",
+   "name": "Verschlossene oder gerissene Hauptschlagader",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Alles dahinter bekommt zu wenig Blut; ein Riss ist in Minuten lebensgefährlich. Typisch: plötzlicher reißender Schmerz, blasse kalte Beine, Zusammenbruch. Untersuchung: Puls und Druck an Armen und Beinen vergleichen, CT. Behandlung: Notruf, Operation oder Stent.",
+   "images": [],
+   "en": "Closed or torn aorta",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "aorta",
+     "Aorta"
+    ],
+    [
+     "Human Cardiovascular System",
+     "abdominal_aorta",
+     "Bauchaorta"
+    ]
+   ]
+  },
+  {
+   "id": "arm_artery_closure",
+   "name": "Verschlossene Armarterie",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Der Arm hinter dem Verschluss wird nicht mehr versorgt. Typisch: blasser, kalter, schmerzender Arm ohne Puls, später taub und kraftlos. Untersuchung: Puls tasten, Doppler-Ultraschall. Behandlung: Notfall: das Gerinnsel innerhalb von Stunden entfernen.",
+   "images": [],
+   "en": "Closed artery of the arm",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "brachial_artery",
+     "Oberarmarterie"
+    ],
+    [
+     "Human Cardiovascular System",
+     "right_subclavian_artery",
+     "Rechte Schlüsselbeinarterie"
+    ]
+   ]
+  },
+  {
+   "id": "leg_artery_closure",
+   "name": "Verschlossene Beinarterie",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Das Bein hinter dem Verschluss wird zu wenig versorgt; verengt sich das Gefäß langsam, bleibt Zeit für Umwege. Typisch: Wadenschmerz beim Gehen oder plötzlich ein blasses kaltes Bein ohne Puls. Untersuchung: Fußpulse tasten, Druck an Knöchel und Arm messen, Ultraschall. Behandlung: Gehtraining oder Gefäß öffnen; der plötzliche Verschluss ist ein Notfall.",
+   "images": [],
+   "en": "Closed artery of the leg",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "femoral_artery",
+     "Oberschenkelarterie"
+    ]
+   ]
+  },
+  {
+   "id": "deep_vein_closure",
+   "name": "Verschlossene tiefe Beinvene",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Das Blut staut sich im Bein und nimmt den Umweg über die oberflächlichen Venen; ein Stück des Gerinnsels kann in die Lunge wandern. Typisch: ein Bein geschwollen, warm, gespannt und schmerzhaft. Untersuchung: Kompressions-Ultraschall, Blutwert D-Dimere. Behandlung: Blutverdünner, Kompression, Bewegung.",
+   "images": [],
+   "en": "Closed deep vein of the leg",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "femoral_vein",
+     "Oberschenkelvene"
+    ]
+   ]
+  },
+  {
+   "id": "surface_vein_closure",
+   "name": "Verschlossene oberflächliche Beinvene",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Die tiefen Venen übernehmen die Arbeit; die Stelle selbst entzündet sich. Typisch: harter, roter, druckempfindlicher Strang unter der Haut. Untersuchung: ansehen und tasten, Ultraschall. Behandlung: kühlen, Kompression, Bewegung; nahe der tiefen Venen auch Blutverdünner.",
+   "images": [],
+   "en": "Closed superficial vein of the leg",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "great_saphenous_vein",
+     "Große Rosenvene"
+    ]
+   ]
+  },
+  {
+   "id": "upper_vein_block",
+   "name": "Verlegte obere Hohlvene",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Das Blut aus Kopf und Armen staut sich. Typisch: geschwollenes Gesicht und Hals, sichtbare Venen auf der Brust, Kopfdruck beim Bücken. Untersuchung: CT des Brustkorbs. Behandlung: Ursache behandeln, oft ein Tumor; Stent.",
+   "images": [],
+   "en": "Blocked superior vena cava",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "superior_vena_cava",
+     "Obere Hohlvene"
+    ]
+   ]
+  },
+  {
+   "id": "lower_vein_block",
+   "name": "Verlegte untere Hohlvene",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Das Blut aus Beinen und Bauch staut sich und sucht Umwege über kleine Venen. Typisch: beide Beine geschwollen, Venen an der Bauchwand, Schwindel in Rückenlage in der späten Schwangerschaft. Untersuchung: Ultraschall, CT. Behandlung: Mittel gegen Gerinnsel, auf die Seite drehen, Ursache behandeln.",
+   "images": [],
+   "en": "Blocked inferior vena cava",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "inferior_vena_cava",
+     "Untere Hohlvene"
+    ]
+   ]
+  },
+  {
+   "id": "portal_block",
+   "name": "Verlegte Pfortader",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Das Blut aus Darm und Milz kommt nicht durch die Leber und nimmt Umwege. Typisch: Wasser im Bauch, große Milz, Blutungen aus Venen der Speiseröhre. Untersuchung: Doppler-Ultraschall, Magenspiegelung. Behandlung: Druck senkende Mittel, Venen abbinden, Ursache behandeln.",
+   "images": [],
+   "en": "Blocked portal vein",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "hepatic_portal_vein",
+     "Pfortader"
+    ],
+    [
+     "Human Cardiovascular System",
+     "splenic_vein",
+     "Milzvene"
+    ]
+   ]
+  },
+  {
+   "id": "liver_outflow_block",
+   "name": "Gestauter Abfluss der Leber",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Das Blut bleibt in der Leber; sie schwillt an und leidet. Typisch: Schmerz unter dem rechten Rippenbogen, Wasser im Bauch, gelbe Haut. Untersuchung: Doppler-Ultraschall, Leberwerte im Blut. Behandlung: Blutverdünner, Venen weiten, selten eine neue Leber.",
+   "images": [],
+   "en": "Blocked outflow of the liver",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "hepatic_veins",
+     "Lebervenen"
+    ],
+    [
+     "Human Cardiovascular System",
+     "common_hepatic_artery",
+     "Gemeinsame Leberarterie"
+    ],
+    [
+     "Human Digestive System",
+     "liver",
+     "Leber"
+    ]
+   ]
+  },
+  {
+   "id": "kidney_vessel_closure",
+   "name": "Verschlossenes Nierengefäß",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Die Niere bekommt zu wenig Blut; sie antwortet mit Hormonen, die den Blutdruck erhöhen. Typisch: Flankenschmerz, Blut im Urin, schwer senkbarer Bluthochdruck. Untersuchung: Ultraschall, Blutwert Kreatinin, Gefäß-CT. Behandlung: Gefäß öffnen, Mittel gegen Druck und Gerinnsel.",
+   "images": [],
+   "en": "Closed vessel of a kidney",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "renal_artery",
+     "Nierenarterien"
+    ],
+    [
+     "Human Cardiovascular System",
+     "renal_veins",
+     "Nierenvenen"
+    ],
+    [
+     "Human Urinary System",
+     "kidney",
+     "Niere"
+    ]
+   ]
+  },
+  {
+   "id": "gut_artery_closure",
+   "name": "Verschlossene Darmarterie",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Der Dünndarm bekommt kein Blut und stirbt innerhalb von Stunden ab. Typisch: plötzlicher heftiger Bauchschmerz bei anfangs weichem Bauch, später Schock. Untersuchung: Gefäß-CT, Blutwert Laktat. Behandlung: Notoperation oder Katheter.",
+   "images": [],
+   "en": "Closed artery of the gut",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "superior_mesenteric_artery",
+     "Obere Gekrösearterie"
+    ],
+    [
+     "Human Digestive System",
+     "small_intestine",
+     "Dünndarm"
+    ]
+   ]
+  },
+  {
+   "id": "spleen_vessel_closure",
+   "name": "Verschlossene Milzarterie",
+   "parent": "circulation_failures",
+   "etymology": "",
+   "function": "Ein Teil der Milz stirbt ab; damit kann der Körper leben. Typisch: Schmerz links unter den Rippen, manchmal Fieber. Untersuchung: Ultraschall, CT. Behandlung: Schmerzmittel, beobachten, die Quelle des Gerinnsels behandeln.",
+   "images": [],
+   "en": "Closed artery of the spleen",
+   "refs": [
+    [
+     "Human Cardiovascular System",
+     "splenic_artery",
+     "Milzarterie"
+    ],
+    [
+     "Human Immune System",
+     "spleen",
+     "Milz"
+    ]
+   ]
+  },
+  {
+   "id": "sensory_failures",
+   "name": "Ausfälle beim Fühlen",
+   "parent": "lesions",
+   "etymology": "",
+   "function": "Was nicht mehr gespürt wird, wenn eine Station zwischen Haut und Hirnrinde ausfällt, und auf welcher Körperseite.",
+   "images": [],
+   "en": "Failures of feeling"
+  },
+  {
+   "id": "skin_receptor_loss",
+   "name": "Ausfall der Fühler in der Haut",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "Ohne ihre Fühler spürt die Haut wenig, obwohl alle Bahnen heil sind. Typisch: taube Hautstelle, Verletzungen bleiben unbemerkt. Untersuchung: Prüfen mit Watte, Stimmgabel und stumpfer Nadel; Hautprobe. Behandlung: Ursache behandeln, die Haut schützen.",
+   "images": [],
+   "en": "Loss of the endings in the skin",
+   "refs": [
+    [
+     "Human Skin and Senses",
+     "meissner_corpuscle",
+     "Meissner-Körperchen"
+    ],
+    [
+     "Human Nervous System",
+     "meissner_corpuscle",
+     "Meissner-Körperchen"
+    ],
+    [
+     "Human Nervous System",
+     "pacinian_corpuscle",
+     "Vater-Pacini-Körperchen"
+    ],
+    [
+     "Human Nervous System",
+     "free_nerve_endings",
+     "Freie Nervenendigungen"
+    ]
+   ]
+  },
+  {
+   "id": "nerve_section",
+   "name": "Geschädigter Nerv",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "Alles, was der Nerv versorgt, fällt auf derselben Seite aus: Gefühl und bei gemischten Nerven auch Kraft. Typisch: Taubheit und Schwäche genau im Gebiet eines Nervs, Kribbeln beim Beklopfen der Stelle. Untersuchung: Gefühl und Kraft prüfen, Nervenleitgeschwindigkeit, Elektromyografie. Behandlung: Druck entlasten, nähen, Übungen.",
+   "images": [],
+   "en": "Damaged nerve",
+   "refs": [
+    [
+     "Human Nervous System",
+     "median_nerve",
+     "Nervus medianus"
+    ],
+    [
+     "Human Nervous System",
+     "tibial_nerve",
+     "Nervus tibialis"
+    ]
+   ]
+  },
+  {
+   "id": "root_damage",
+   "name": "Geschädigte Nervenwurzel",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "Ein Hautstreifen und seine Muskeln fallen aus, oft durch einen Bandscheibenvorfall. Typisch: Schmerz, der in Arm oder Bein schießt, tauber Hautstreifen, schwächerer Reflex. Untersuchung: Reflexe und Dermatome prüfen, MRT der Wirbelsäule, Nervenmessung. Behandlung: Schmerzmittel, Bewegung, manchmal Operation.",
+   "images": [],
+   "en": "Damaged nerve root",
+   "refs": [
+    [
+     "Human Nervous System",
+     "dorsal_root_ganglion",
+     "Spinalganglion"
+    ],
+    [
+     "Human Nervous System",
+     "dorsal_root",
+     "Hinterwurzel"
+    ]
+   ]
+  },
+  {
+   "id": "dorsal_column_damage",
+   "name": "Schaden der Hinterstränge",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "Berührung, Vibration und Lagesinn fallen unterhalb auf derselben Seite aus; Schmerz wird weiter gespürt. Typisch: unsicherer Gang, im Dunkeln schlimmer, man weiß nicht, wo die Füße stehen. Untersuchung: Stimmgabel, Lage der großen Zehe, Stehen mit geschlossenen Augen, MRT, Vitamin B12. Behandlung: Ursache behandeln, etwa Vitamin B12 geben.",
+   "images": [],
+   "en": "Damage to the posterior columns",
+   "refs": [
+    [
+     "Human Nervous System",
+     "fasciculus_cuneatus",
+     "Fasciculus cuneatus"
+    ],
+    [
+     "Human Nervous System",
+     "fasciculus_gracilis",
+     "Fasciculus gracilis"
+    ],
+    [
+     "Human Nervous System",
+     "nucleus_cuneatus",
+     "Nucleus cuneatus"
+    ],
+    [
+     "Human Nervous System",
+     "nucleus_gracilis",
+     "Nucleus gracilis"
+    ],
+    [
+     "Human Nervous System",
+     "internal_arcuate_fibres",
+     "Innere Bogenfasern"
+    ]
+   ]
+  },
+  {
+   "id": "spinothalamic_damage",
+   "name": "Schaden der Vorderseitenstrangbahn",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "Schmerz und Temperatur fallen unterhalb auf der Gegenseite aus; Berührung wird weiter gespürt. Typisch: Verbrennungen und Schnitte bleiben auf einer Körperseite unbemerkt. Untersuchung: spitz und stumpf, warm und kalt prüfen; MRT des Rückenmarks. Behandlung: Ursache behandeln, die gefühllose Seite schützen.",
+   "images": [],
+   "en": "Damage to the anterolateral tract",
+   "refs": [
+    [
+     "Human Nervous System",
+     "lateral_spinothalamic_tract",
+     "Tractus spinothalamicus lateralis"
+    ]
+   ]
+  },
+  {
+   "id": "dorsal_horn_damage",
+   "name": "Schaden des Hinterhorns",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "Schmerz und Temperatur fallen auf derselben Seite in dem Streifen aus, der zu diesem Abschnitt gehört. Typisch: ein Band ohne Schmerz- und Wärmegefühl, Berührung bleibt. Untersuchung: Abschnitt für Abschnitt prüfen, MRT. Behandlung: Ursache behandeln.",
+   "images": [],
+   "en": "Damage to the dorsal horn",
+   "refs": [
+    [
+     "Human Nervous System",
+     "dorsal_horn",
+     "Hinterhorn"
+    ]
+   ]
+  },
+  {
+   "id": "central_cord_damage",
+   "name": "Schaden in der Mitte des Rückenmarks",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "Die dort kreuzenden Fasern gehen zuerst verloren: Schmerz und Temperatur auf beiden Seiten, oft an Schultern und Armen. Typisch: schmerzlose Verbrennungen an den Händen, Berührung bleibt. Untersuchung: Schmerz und Temperatur prüfen, MRT (Höhle im Rückenmark). Behandlung: beobachten, manchmal Operation.",
+   "images": [],
+   "en": "Damage in the middle of the spinal cord",
+   "refs": [
+    [
+     "Human Nervous System",
+     "anterior_white_commissure",
+     "Vordere weiße Kommissur"
+    ]
+   ]
+  },
+  {
+   "id": "thalamus_damage",
+   "name": "Schaden des Thalamus",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "Alle Gefühlsarten der gegenüberliegenden Körperhälfte fallen aus, manchmal folgen brennende Schmerzen. Typisch: taube Körperhälfte, später schwer behandelbarer Schmerz. Untersuchung: Gefühl auf beiden Seiten prüfen, MRT des Kopfes. Behandlung: Ursache behandeln, Mittel gegen Nervenschmerz.",
+   "images": [],
+   "en": "Damage to the thalamus",
+   "refs": [
+    [
+     "Human Nervous System",
+     "vpl",
+     "Nucleus ventralis posterolateralis"
+    ],
+    [
+     "Human Nervous System",
+     "thalamus",
+     "Thalamus"
+    ]
+   ]
+  },
+  {
+   "id": "capsule_damage",
+   "name": "Schaden der inneren Kapsel",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "Gefühls- und Bewegungsbahnen liegen hier dicht beieinander: Die gegenüberliegende Körperhälfte wird taub und kraftlos. Typisch: plötzliche Lähmung von Gesicht, Arm und Bein einer Seite. Untersuchung: Schlaganfall-Schnelltest, CT oder MRT. Behandlung: Notruf, Schlaganfallstation, danach Üben.",
+   "images": [],
+   "en": "Damage to the internal capsule",
+   "refs": [
+    [
+     "Human Nervous System",
+     "internal_capsule",
+     "Innere Kapsel"
+    ]
+   ]
+  },
+  {
+   "id": "sensory_cortex_damage",
+   "name": "Schaden der Fühlrinde",
+   "parent": "sensory_failures",
+   "etymology": "",
+   "function": "Berührung kommt an, wird aber nicht mehr geortet und erkannt, und zwar auf der Gegenseite. Typisch: eine Münze in der Hand wird ohne Hinsehen nicht erkannt; oft nur Hand oder Gesicht. Untersuchung: Zwei-Punkte-Test, Dinge mit geschlossenen Augen erkennen, MRT. Behandlung: Ursache behandeln, Training.",
+   "images": [],
+   "en": "Damage to the sensory cortex",
+   "refs": [
+    [
+     "Human Nervous System",
+     "postcentral_gyrus",
+     "Gyrus postcentralis"
+    ]
+   ]
+  },
+  {
+   "id": "motor_failures",
+   "name": "Ausfälle beim Bewegen",
+   "parent": "lesions",
+   "etymology": "",
+   "function": "Was sich nicht mehr bewegen lässt, wenn eine Station zwischen Hirnrinde und Muskel ausfällt, und wie das aussieht.",
+   "images": [],
+   "en": "Failures of movement"
+  },
+  {
+   "id": "motor_cortex_damage",
+   "name": "Schaden der Bewegungsrinde",
+   "parent": "motor_failures",
+   "etymology": "",
+   "function": "Muskeln der Gegenseite gehorchen schlecht, oft nur an Gesicht, Hand oder Bein. Typisch: schwache Hand oder schwaches Bein einer Seite, später steif mit lebhaften Reflexen. Untersuchung: Kraft und Reflexe, Babinski-Zeichen, MRT. Behandlung: Ursache behandeln, Üben.",
+   "images": [],
+   "en": "Damage to the motor cortex",
+   "refs": [
+    [
+     "Human Nervous System",
+     "precentral_gyrus",
+     "Gyrus praecentralis"
+    ]
+   ]
+  },
+  {
+   "id": "corticospinal_damage",
+   "name": "Schaden der Pyramidenbahn",
+   "parent": "motor_failures",
+   "etymology": "",
+   "function": "Oberhalb der Kreuzung ist die Gegenseite schwach, darunter dieselbe Seite. Erst schlaff, später spastisch. Typisch: Schwäche mit erhöhter Spannung, lebhafte Reflexe, Babinski-Zeichen. Untersuchung: Reflexe und Muskelspannung, MRT von Kopf oder Wirbelsäule, Magnetstimulation. Behandlung: Ursache behandeln, Üben, Mittel gegen Spastik.",
+   "images": [],
+   "en": "Damage to the pyramidal tract",
+   "refs": [
+    [
+     "Human Nervous System",
+     "ic_posterior_limb",
+     "Hinterer Schenkel der inneren Kapsel"
+    ],
+    [
+     "Human Nervous System",
+     "crus_cerebri",
+     "Hirnschenkel"
+    ],
+    [
+     "Human Nervous System",
+     "medullary_pyramids",
+     "Pyramiden"
+    ],
+    [
+     "Human Nervous System",
+     "pyramidal_decussation",
+     "Pyramidenkreuzung"
+    ],
+    [
+     "Human Nervous System",
+     "lateral_corticospinal_tract",
+     "Tractus corticospinalis lateralis"
+    ]
+   ]
+  },
+  {
+   "id": "anterior_horn_damage",
+   "name": "Ausfall der Vorderhornzellen",
+   "parent": "motor_failures",
+   "etymology": "",
+   "function": "Der Muskel verliert seine eigene Nervenzelle: Er wird schlaff und schwindet; das Gefühl bleibt. Typisch: schwache, dünne Muskeln, Zucken unter der Haut, kein Reflex. Untersuchung: Elektromyografie, Nervenmessung, MRT. Behandlung: Ursache behandeln, Hilfsmittel, bei Bedarf Atemhilfe.",
+   "images": [],
+   "en": "Loss of the motor neurons in the spinal cord",
+   "refs": [
+    [
+     "Human Nervous System",
+     "alpha_motor_neurons",
+     "Alpha-Motoneurone"
+    ]
+   ]
+  },
+  {
+   "id": "motor_root_damage",
+   "name": "Schaden der Vorderwurzel",
+   "parent": "motor_failures",
+   "etymology": "",
+   "function": "Die Muskeln eines Rückenmarkabschnitts werden schwach. Typisch: schwacher Kennmuskel, abgeschwächter Reflex. Untersuchung: Kennmuskeln und Reflexe prüfen, MRT der Wirbelsäule, Elektromyografie. Behandlung: Üben, Wurzel entlasten.",
+   "images": [],
+   "en": "Damage to the anterior root",
+   "refs": [
+    [
+     "Human Nervous System",
+     "ventral_root",
+     "Vorderwurzel"
+    ]
+   ]
+  },
+  {
+   "id": "plexus_damage",
+   "name": "Schaden des Nervengeflechts",
+   "parent": "motor_failures",
+   "etymology": "",
+   "function": "Mehrere Nerven eines Arms sind zugleich betroffen. Typisch: schlaffer Arm mit fleckiger Taubheit nach Unfall oder Geburt. Untersuchung: Muskel für Muskel prüfen, Elektromyografie, MRT. Behandlung: Üben, manchmal Nervenoperation.",
+   "images": [],
+   "en": "Damage to the nerve plexus",
+   "refs": [
+    [
+     "Human Nervous System",
+     "brachial_plexus",
+     "Armgeflecht"
+    ]
+   ]
+  },
+  {
+   "id": "endplate_block",
+   "name": "Gestörte Übertragung zum Muskel",
+   "parent": "motor_failures",
+   "etymology": "",
+   "function": "Das Signal kommt am Nervenende an, erreicht aber den Muskel kaum. Typisch: hängende Lider und Doppelbilder, Schwäche, die bei Belastung zunimmt. Untersuchung: wiederholte Reizung, Antikörper im Blut. Behandlung: Mittel, die den Botenstoff länger wirken lassen, Immunsystem dämpfen.",
+   "images": [],
+   "en": "Blocked junction of nerve and muscle",
+   "refs": [
+    [
+     "Human Nervous System",
+     "neuromuscular_junction",
+     "Neuromuskuläre Synapse"
+    ]
+   ]
+  },
+  {
+   "id": "muscle_damage",
+   "name": "Erkrankung des Muskels selbst",
+   "parent": "motor_failures",
+   "etymology": "",
+   "function": "Nerv und Übertragung arbeiten, aber der Muskel kann nicht kräftig ziehen. Typisch: Schwäche vor allem rumpfnah, Gefühl normal. Untersuchung: Blutwert Kreatinkinase, Elektromyografie, Muskelprobe, Genetik. Behandlung: Ursache behandeln, dosiertes Training.",
+   "images": [],
+   "en": "Disease of the muscle itself",
+   "refs": [
+    [
+     "Human Muscular System",
+     "skeletal_muscle",
+     "Skelettmuskulatur"
+    ]
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "aortic_outflow_block--left_ventricle_failure",
+   "from": "aortic_outflow_block",
+   "to": "left_ventricle_failure",
+   "name": "Überlastet die Kammer",
+   "etymology": "",
+   "function": "Die Kammer ermüdet vom Anpressen gegen die enge Klappe.",
+   "images": [],
+   "en": "Wears out the ventricle"
+  },
+  {
+   "id": "left_ventricle_failure--right_ventricle_failure",
+   "from": "left_ventricle_failure",
+   "to": "right_ventricle_failure",
+   "name": "Staut durch die Lunge zurück",
+   "etymology": "",
+   "function": "Der Stau reicht durch die Lunge bis ins rechte Herz.",
+   "images": [],
+   "en": "Backs up through the lung"
+  },
+  {
+   "id": "lung_vessel_closure--right_ventricle_failure",
+   "from": "lung_vessel_closure",
+   "to": "right_ventricle_failure",
+   "name": "Überlastet das rechte Herz",
+   "etymology": "",
+   "function": "Die rechte Kammer pumpt plötzlich gegen verschlossene Gefäße.",
+   "images": [],
+   "en": "Overloads the right heart"
+  },
+  {
+   "id": "deep_vein_closure--lung_vessel_closure",
+   "from": "deep_vein_closure",
+   "to": "lung_vessel_closure",
+   "name": "Gerinnsel wandert weiter",
+   "etymology": "",
+   "function": "Ein Stück des Gerinnsels gelangt durch das rechte Herz in die Lunge.",
+   "images": [],
+   "en": "Clot travels on"
+  },
+  {
+   "id": "atrium_standstill--brain_artery_closure",
+   "from": "atrium_standstill",
+   "to": "brain_artery_closure",
+   "name": "Gerinnsel aus dem Vorhof",
+   "etymology": "",
+   "function": "Ein Gerinnsel aus dem ruhenden linken Vorhof wird ins Gehirn geschwemmt.",
+   "images": [],
+   "en": "Clot from the atrium"
+  },
+  {
+   "id": "coronary_closure--left_ventricle_failure",
+   "from": "coronary_closure",
+   "to": "left_ventricle_failure",
+   "name": "Muskel stirbt",
+   "etymology": "",
+   "function": "Abgestorbener Herzmuskel pumpt nicht mehr.",
+   "images": [],
+   "en": "Muscle dies"
+  }
+ ]
+}

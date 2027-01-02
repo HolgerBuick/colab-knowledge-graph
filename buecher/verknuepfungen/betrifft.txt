@@ -281,3 +281,44 @@ common-diseases/huntington > nervous-system/caudate_nucleus; nervous-system/puta
 common-diseases/normal_pressure_hydrocephalus > nervous-system/lateral_ventricles; nervous-system/csf
 common-diseases/femoral_palsy > nervous-system/femoral_nerve; muscular-system/quadriceps_femoris
 common-diseases/hip_dysplasia > skeletal-system/acetabulum; skeletal-system/femoral_head
+# Ausfälle und Folgen
+lesions/aortic_outflow_block > cardiovascular-system/aortic_valve
+lesions/mitral_inflow_block > cardiovascular-system/mitral_valve
+lesions/tricuspid_inflow_block > cardiovascular-system/tricuspid_valve
+lesions/pulmonary_outflow_block > cardiovascular-system/pulmonary_valve; cardiovascular-system/pulmonary_trunk
+lesions/left_ventricle_failure > cardiovascular-system/left_ventricle
+lesions/right_ventricle_failure > cardiovascular-system/right_ventricle
+lesions/atrium_standstill > cardiovascular-system/left_atrium; cardiovascular-system/right_atrium
+lesions/coronary_closure > cardiovascular-system/left_coronary_artery; cardiovascular-system/right_coronary_artery; cardiovascular-system/coronary_sinus
+lesions/brain_artery_closure > cardiovascular-system/internal_carotid; nervous-system/brain
+lesions/lung_vessel_closure > respiratory-system/pulmonary_capillaries
+lesions/lung_vein_block > cardiovascular-system/pulmonary_veins
+lesions/aorta_closure > cardiovascular-system/aorta; cardiovascular-system/abdominal_aorta
+lesions/arm_artery_closure > cardiovascular-system/brachial_artery; cardiovascular-system/right_subclavian_artery
+lesions/leg_artery_closure > cardiovascular-system/femoral_artery
+lesions/deep_vein_closure > cardiovascular-system/femoral_vein
+lesions/surface_vein_closure > cardiovascular-system/great_saphenous_vein
+lesions/upper_vein_block > cardiovascular-system/superior_vena_cava
+lesions/lower_vein_block > cardiovascular-system/inferior_vena_cava
+lesions/portal_block > cardiovascular-system/hepatic_portal_vein; cardiovascular-system/splenic_vein
+lesions/liver_outflow_block > cardiovascular-system/hepatic_veins; cardiovascular-system/common_hepatic_artery; digestive-system/liver
+lesions/kidney_vessel_closure > cardiovascular-system/renal_artery; cardiovascular-system/renal_veins; urinary-system/kidney
+lesions/gut_artery_closure > cardiovascular-system/superior_mesenteric_artery; digestive-system/small_intestine
+lesions/spleen_vessel_closure > cardiovascular-system/splenic_artery; immune-system/spleen
+lesions/skin_receptor_loss > skin-and-senses/meissner_corpuscle; nervous-system/meissner_corpuscle; nervous-system/pacinian_corpuscle; nervous-system/free_nerve_endings
+lesions/nerve_section > nervous-system/median_nerve; nervous-system/tibial_nerve
+lesions/root_damage > nervous-system/dorsal_root_ganglion; nervous-system/dorsal_root
+lesions/dorsal_column_damage > nervous-system/fasciculus_cuneatus; nervous-system/fasciculus_gracilis; nervous-system/nucleus_cuneatus; nervous-system/nucleus_gracilis; nervous-system/internal_arcuate_fibres
+lesions/spinothalamic_damage > nervous-system/lateral_spinothalamic_tract
+lesions/dorsal_horn_damage > nervous-system/dorsal_horn
+lesions/central_cord_damage > nervous-system/anterior_white_commissure
+lesions/thalamus_damage > nervous-system/vpl; nervous-system/thalamus
+lesions/capsule_damage > nervous-system/internal_capsule
+lesions/sensory_cortex_damage > nervous-system/postcentral_gyrus
+lesions/motor_cortex_damage > nervous-system/precentral_gyrus
+lesions/corticospinal_damage > nervous-system/ic_posterior_limb; nervous-system/crus_cerebri; nervous-system/medullary_pyramids; nervous-system/pyramidal_decussation; nervous-system/lateral_corticospinal_tract
+lesions/anterior_horn_damage > nervous-system/alpha_motor_neurons
+lesions/motor_root_damage > nervous-system/ventral_root
+lesions/plexus_damage > nervous-system/brachial_plexus
+lesions/endplate_block > nervous-system/neuromuscular_junction
+lesions/muscle_damage > muscular-system/skeletal_muscle
