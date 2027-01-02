@@ -21,6 +21,11 @@
    "name": "Astronomy",
    "de": "Astronomie"
   },
+  "religion": {
+   "icon": "buch",
+   "name": "Religions",
+   "de": "Religionen"
+  },
   "konsole": {
    "icon": "buch",
    "name": "How it works",
@@ -517,15 +522,95 @@
    }
   },
   {
+   "title": "Islam",
+   "subject": "religion",
+   "file": "islam.json",
+   "language": "English",
+   "description": "The prophets in the Quran, the life of the Prophet and the path of knowledge to Imam Malik and his school. Follows the Maliki tradition and its early sources.",
+   "bytes": 25955,
+   "sha1": "d647960f25b2",
+   "structures": 63,
+   "connections": 29,
+   "de": {
+    "file": "de/islam.json",
+    "label": "Islam",
+    "short": "Islam",
+    "language": "Deutsch",
+    "description": "Die Propheten im Koran, das Leben des Propheten und der Weg des Wissens zu Imam Malik und seiner Schule. Nach der malikitischen Überlieferung und ihren frühen Quellen.",
+    "bytes": 29791,
+    "sha1": "c8abbc5e67e0"
+   }
+  },
+  {
+   "title": "Worship in Islam (Maliki)",
+   "subject": "religion",
+   "file": "islam-worship.json",
+   "language": "English",
+   "description": "Ablution, prayer and pilgrimage step by step according to the Maliki school, with obligations and sunnas.",
+   "bytes": 15367,
+   "sha1": "f68d48335894",
+   "structures": 39,
+   "connections": 30,
+   "de": {
+    "file": "de/islam-worship.json",
+    "label": "Gottesdienst im Islam (malikitisch)",
+    "short": "Gottesdienst im Islam (malikitisch)",
+    "language": "Deutsch",
+    "description": "Waschung, Gebet und Wallfahrt Schritt für Schritt nach der malikitischen Schule, mit Pflichten und Sunnas.",
+    "bytes": 17978,
+    "sha1": "8ddd65e3f456"
+   }
+  },
+  {
+   "title": "Judaism",
+   "subject": "religion",
+   "file": "judaism.json",
+   "language": "English",
+   "description": "From the patriarchs to the present: people, books and turning points of Judaism.",
+   "bytes": 11222,
+   "sha1": "801a690941e2",
+   "structures": 26,
+   "connections": 13,
+   "de": {
+    "file": "de/judaism.json",
+    "label": "Judentum",
+    "short": "Judentum",
+    "language": "Deutsch",
+    "description": "Von den Erzvätern bis heute: Menschen, Bücher und Wendepunkte des Judentums.",
+    "bytes": 12807,
+    "sha1": "cdcdf0fbb5ed"
+   }
+  },
+  {
+   "title": "Christianity",
+   "subject": "religion",
+   "file": "christianity.json",
+   "language": "English",
+   "description": "From Jesus of Nazareth to the churches of today: people, councils and splits.",
+   "bytes": 9001,
+   "sha1": "2f43cd1c481e",
+   "structures": 17,
+   "connections": 12,
+   "de": {
+    "file": "de/christianity.json",
+    "label": "Christentum",
+    "short": "Christentum",
+    "language": "Deutsch",
+    "description": "Von Jesus von Nazaret bis zu den Kirchen von heute: Menschen, Konzile und Spaltungen.",
+    "bytes": 10177,
+    "sha1": "3395daa67f3e"
+   }
+  },
+  {
    "title": "Console Guide",
    "subject": "konsole",
    "root": "console",
    "file": "console-guide.json",
    "language": "English",
    "description": "All apps and how they work together.",
-   "bytes": 4626,
-   "sha1": "7d1c14740a3d",
-   "structures": 20,
+   "bytes": 4878,
+   "sha1": "369d436ec59b",
+   "structures": 21,
    "connections": 0,
    "de": {
     "file": "de/console-guide.json",
@@ -533,8 +618,8 @@
     "short": "Anleitung",
     "language": "Deutsch",
     "description": "Alle Apps und wie sie zusammenarbeiten.",
-    "bytes": 5258,
-    "sha1": "1169cd861393"
+    "bytes": 5544,
+    "sha1": "3f8513c5c632"
    }
   }
  ],
@@ -562,10 +647,14 @@
    "World History since 1991",
    "Great Campaigns",
    "Astronomy",
+   "Islam",
+   "Worship in Islam (Maliki)",
+   "Judaism",
+   "Christianity",
    "Console Guide"
   ],
-  "count": 565,
-  "sha1": "cd1c64af2965",
+  "count": 571,
+  "sha1": "1be491478cfd",
   "de": {
    "file": "zugaben/verbindungen-de.json",
    "titles": [
@@ -590,10 +679,14 @@
     "World History since 1991",
     "Great Campaigns",
     "Astronomy",
+    "Islam",
+    "Worship in Islam (Maliki)",
+    "Judaism",
+    "Christianity",
     "Console Guide"
    ],
-   "count": 565,
-   "sha1": "b3bd01c57c1b"
+   "count": 571,
+   "sha1": "e0940d145c88"
   }
  },
  "pictures": {

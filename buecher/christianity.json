@@ -1,0 +1,398 @@
+{
+ "meta": {
+  "title": "Christianity",
+  "language": "English",
+  "description": "From Jesus of Nazareth to the churches of today: people, councils and splits.",
+  "words": {
+   "top": "Main topic",
+   "about": "What it is",
+   "how": "Background",
+   "consists": "Contains",
+   "links": "Connections",
+   "out": "Leads to",
+   "in": "Comes from",
+   "link": "Connection",
+   "qlinkcard": "How are these connected?",
+   "which": "What is this?",
+   "qpic": "What is shown here?",
+   "qname": "What is described here?",
+   "qpart": "What does {a} belong to?",
+   "qlink": "How is {a} connected with {b}?",
+   "qto": "{a} → {c}: where does this lead?",
+   "qfrom": "{c}: what is connected with {a} in this way?"
+  },
+  "open": {
+   "name": "Show on the globe",
+   "url": "https://holgerbuick.github.io/chronoglobe/?lang=en#{id}"
+  }
+ },
+ "nodes": [
+  {
+   "id": "ursprung",
+   "name": "Origins",
+   "parent": null,
+   "etymology": "",
+   "function": "The life of Jesus and the first communities.",
+   "images": [],
+   "kat": "glaube"
+  },
+  {
+   "id": "auferstehung",
+   "name": "Crucifixion and Resurrection",
+   "parent": "ursprung",
+   "etymology": "",
+   "function": "Jesus is crucified under Pontius Pilate. Christians believe that God raised him on the third day.",
+   "images": [],
+   "synonyms": [
+    "Easter"
+   ]
+  },
+  {
+   "id": "reichskirche",
+   "name": "Church and Empire",
+   "parent": null,
+   "etymology": "",
+   "function": "From persecuted community to the church of the Roman Empire.",
+   "images": [],
+   "kat": "glaube"
+  },
+  {
+   "id": "ost-west",
+   "name": "East and West",
+   "parent": null,
+   "etymology": "",
+   "function": "Monks, popes and patriarchs; the church splits.",
+   "images": [],
+   "kat": "glaube"
+  },
+  {
+   "id": "jesus",
+   "name": "Jesus of Nazareth",
+   "parent": "ursprung",
+   "etymology": "",
+   "function": "Jewish teacher in Galilee who proclaims the kingdom of God. Christians confess him as the Son of God and Christ.",
+   "images": [],
+   "synonyms": [
+    "Jesus Christ"
+   ],
+   "year": -4,
+   "place": "Nazareth",
+   "geo": [
+    32.7,
+    35.3
+   ]
+  },
+  {
+   "id": "taufe",
+   "name": "Baptism in the Jordan",
+   "parent": "ursprung",
+   "etymology": "",
+   "function": "John baptises Jesus; then his public ministry begins.",
+   "images": [],
+   "year": 28,
+   "place": "Jordan",
+   "geo": [
+    31.84,
+    35.55
+   ]
+  },
+  {
+   "id": "pfingsten",
+   "name": "Pentecost",
+   "parent": "ursprung",
+   "etymology": "",
+   "function": "The disciples receive the Holy Spirit and begin to preach; Peter leads them.",
+   "images": [],
+   "synonyms": [
+    "Apostles"
+   ],
+   "year": 30,
+   "place": "Jerusalem",
+   "geo": [
+    31.772,
+    35.229
+   ]
+  },
+  {
+   "id": "paulus",
+   "name": "Paul",
+   "parent": "ursprung",
+   "etymology": "",
+   "function": "Carries the message to non-Jews on long journeys; his letters are the oldest Christian writings.",
+   "images": [],
+   "synonyms": [
+    "Apostle Paul"
+   ],
+   "year": 50,
+   "place": "Ephesus",
+   "geo": [
+    37.94,
+    27.34
+   ]
+  },
+  {
+   "id": "verfolgung",
+   "name": "Persecution under Nero",
+   "parent": "reichskirche",
+   "etymology": "",
+   "function": "After the fire of Rome Christians are executed; by tradition Peter and Paul die in Rome.",
+   "images": [],
+   "synonyms": [
+    "Peter"
+   ],
+   "year": 64,
+   "place": "Rome",
+   "geo": [
+    41.9,
+    12.5
+   ]
+  },
+  {
+   "id": "neues-testament",
+   "name": "New Testament",
+   "parent": "ursprung",
+   "etymology": "",
+   "function": "Gospels, letters and further writings of the first century or so; their list is settled in the fourth century.",
+   "images": [],
+   "synonyms": [
+    "Gospels"
+   ],
+   "year": 90,
+   "place": "Ephesus",
+   "geo": [
+    37.94,
+    27.34
+   ]
+  },
+  {
+   "id": "mailand",
+   "name": "Edict of Milan",
+   "parent": "reichskirche",
+   "etymology": "",
+   "function": "Constantine and Licinius grant freedom of religion.",
+   "images": [],
+   "synonyms": [
+    "Constantine"
+   ],
+   "year": 313,
+   "place": "Milan",
+   "geo": [
+    45.46,
+    9.19
+   ]
+  },
+  {
+   "id": "nizaea",
+   "name": "Council of Nicaea",
+   "parent": "reichskirche",
+   "etymology": "",
+   "function": "Bishops confess that the Son is of one being with the Father.",
+   "images": [],
+   "synonyms": [
+    "Nicene Creed"
+   ],
+   "year": 325,
+   "place": "Nicaea",
+   "geo": [
+    40.43,
+    29.72
+   ]
+  },
+  {
+   "id": "staatskirche",
+   "name": "Religion of the Empire",
+   "parent": "reichskirche",
+   "etymology": "",
+   "function": "Theodosius makes the Nicene faith the religion of the empire.",
+   "images": [],
+   "synonyms": [
+    "Theodosius"
+   ],
+   "year": 380,
+   "place": "Thessalonica",
+   "geo": [
+    40.64,
+    22.94
+   ]
+  },
+  {
+   "id": "chalcedon",
+   "name": "Council of Chalcedon",
+   "parent": "reichskirche",
+   "etymology": "",
+   "function": "Christ is confessed in two natures; Copts, Armenians and others do not accept this and form churches of their own.",
+   "images": [],
+   "synonyms": [
+    "Oriental Orthodox"
+   ],
+   "year": 451,
+   "place": "Chalcedon",
+   "geo": [
+    40.99,
+    29.02
+   ]
+  },
+  {
+   "id": "benedikt",
+   "name": "Rule of Benedict",
+   "parent": "ost-west",
+   "etymology": "",
+   "function": "Benedict of Nursia gives western monasteries their rule: pray and work.",
+   "images": [],
+   "synonyms": [
+    "Benedict of Nursia"
+   ],
+   "year": 540,
+   "place": "Monte Cassino",
+   "geo": [
+    41.49,
+    13.81
+   ]
+  },
+  {
+   "id": "schisma",
+   "name": "East-West Schism",
+   "parent": "ost-west",
+   "etymology": "",
+   "function": "Rome and Constantinople excommunicate each other; Catholic and Orthodox church go separate ways.",
+   "images": [],
+   "synonyms": [
+    "Great Schism"
+   ],
+   "year": 1054,
+   "place": "Constantinople",
+   "geo": [
+    41.01,
+    28.98
+   ]
+  },
+  {
+   "id": "konzil2",
+   "name": "Second Vatican Council",
+   "parent": "ost-west",
+   "etymology": "",
+   "function": "The Catholic Church renews its liturgy and opens itself to dialogue with other churches and religions.",
+   "images": [],
+   "synonyms": [
+    "Vatican II"
+   ],
+   "year": 1962,
+   "place": "Vatican",
+   "geo": [
+    41.902,
+    12.454
+   ],
+   "radio": "1962"
+  }
+ ],
+ "edges": [
+  {
+   "id": "jesus--taufe",
+   "from": "jesus",
+   "to": "taufe",
+   "name": "Public ministry",
+   "etymology": "",
+   "function": "The baptism marks the start of his ministry.",
+   "images": []
+  },
+  {
+   "id": "auferstehung--pfingsten",
+   "from": "auferstehung",
+   "to": "pfingsten",
+   "name": "Birth of the church",
+   "etymology": "",
+   "function": "The Easter faith gathers the disciples again.",
+   "images": []
+  },
+  {
+   "id": "pfingsten--paulus",
+   "from": "pfingsten",
+   "to": "paulus",
+   "name": "Mission",
+   "etymology": "",
+   "function": "Paul takes the message beyond Judaism.",
+   "images": []
+  },
+  {
+   "id": "mailand--nizaea",
+   "from": "mailand",
+   "to": "nizaea",
+   "name": "The emperor calls a council",
+   "etymology": "",
+   "function": "With freedom comes the dispute on doctrine, which Constantine wants settled.",
+   "images": []
+  },
+  {
+   "id": "paulus--neues-testament",
+   "from": "paulus",
+   "to": "neues-testament",
+   "name": "Letters become scripture",
+   "etymology": "",
+   "function": "The letters of Paul are collected and read in worship.",
+   "images": []
+  },
+  {
+   "id": "paulus--verfolgung",
+   "from": "paulus",
+   "to": "verfolgung",
+   "name": "Growth draws attention",
+   "etymology": "",
+   "function": "The young communities become visible to the state.",
+   "images": []
+  },
+  {
+   "id": "verfolgung--mailand",
+   "from": "verfolgung",
+   "to": "mailand",
+   "name": "End of persecution",
+   "etymology": "",
+   "function": "After waves of persecution Christians gain freedom.",
+   "images": []
+  },
+  {
+   "id": "nizaea--staatskirche",
+   "from": "nizaea",
+   "to": "staatskirche",
+   "name": "The creed becomes binding",
+   "etymology": "",
+   "function": "What the council confessed is made the norm for all.",
+   "images": []
+  },
+  {
+   "id": "staatskirche--benedikt",
+   "from": "staatskirche",
+   "to": "benedikt",
+   "name": "Withdrawal from the world",
+   "etymology": "",
+   "function": "In a Christian empire many seek a stricter following as monks.",
+   "images": []
+  },
+  {
+   "id": "chalcedon--schisma",
+   "from": "chalcedon",
+   "to": "schisma",
+   "name": "Rivalry over rank",
+   "etymology": "",
+   "function": "The high rank given to Constantinople strains relations with Rome.",
+   "images": []
+  },
+  {
+   "id": "schisma--konzil2",
+   "from": "schisma",
+   "to": "konzil2",
+   "name": "Seeking unity again",
+   "etymology": "",
+   "function": "Around the council Rome and Constantinople lift the old bans.",
+   "images": []
+  },
+  {
+   "id": "nizaea--chalcedon",
+   "from": "nizaea",
+   "to": "chalcedon",
+   "name": "Dispute about Christ",
+   "etymology": "",
+   "function": "The question of how Christ is God and man remains.",
+   "images": []
+  }
+ ]
+}

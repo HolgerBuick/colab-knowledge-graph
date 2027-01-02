@@ -29,7 +29,7 @@ try:
             # the app's own address of the server is replaced by the local one; nothing goes out
             p.route('https://insel.tsoo.de/**',lambda r:r.abort())
             p.goto(U+page); p.wait_for_selector('html[data-ready]'); p.wait_for_timeout(600); p.wait_for_function("catItems.length>0")
-            if all_: p.evaluate("getAll()"); p.wait_for_function("Object.keys(lib).length===21&&!getting")
+            if all_: p.evaluate("getAll()"); p.wait_for_function("Object.keys(lib).length===26&&!getting")
             return p
         SK='Human Skeletal System'
         a=dev(); ev=a.evaluate; ev("t=>switchTo(t)",SK); ev("FUZZ=false")

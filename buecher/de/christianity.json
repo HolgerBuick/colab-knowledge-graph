@@ -1,0 +1,430 @@
+{
+ "meta": {
+  "title": "Christianity",
+  "label": "Christentum",
+  "language": "Deutsch",
+  "description": "Von Jesus von Nazaret bis zu den Kirchen von heute: Menschen, Konzile und Spaltungen.",
+  "words": {
+   "top": "Hauptthema",
+   "about": "Was es ist",
+   "how": "Hintergrund",
+   "consists": "Enthält",
+   "links": "Zusammenhänge",
+   "out": "Führt zu",
+   "in": "Kommt von",
+   "link": "Zusammenhang",
+   "qlinkcard": "Wie hängt das zusammen?",
+   "which": "Was ist das?",
+   "qpic": "Was ist hier zu sehen?",
+   "qname": "Was wird hier beschrieben?",
+   "qpart": "Wozu gehört {a}?",
+   "qlink": "Wie hängt {a} mit {b} zusammen?",
+   "qto": "{a} → {c}: Wohin führt das?",
+   "qfrom": "{c}: Was hängt so mit {a} zusammen?"
+  },
+  "open": {
+   "name": "Auf dem Globus zeigen",
+   "url": "https://holgerbuick.github.io/chronoglobe/?lang=de#{id}"
+  }
+ },
+ "nodes": [
+  {
+   "id": "ursprung",
+   "name": "Ursprung",
+   "parent": null,
+   "etymology": "",
+   "function": "Das Leben Jesu und die ersten Gemeinden.",
+   "images": [],
+   "en": "Origins",
+   "kat": "glaube"
+  },
+  {
+   "id": "auferstehung",
+   "name": "Kreuzigung und Auferstehung",
+   "parent": "ursprung",
+   "etymology": "",
+   "function": "Jesus wird unter Pontius Pilatus gekreuzigt. Christen glauben, dass Gott ihn am dritten Tag auferweckt hat.",
+   "images": [],
+   "en": "Crucifixion and Resurrection",
+   "synonyms": [
+    "Ostern"
+   ]
+  },
+  {
+   "id": "reichskirche",
+   "name": "Kirche und Reich",
+   "parent": null,
+   "etymology": "",
+   "function": "Von der verfolgten Gemeinde zur Kirche des Römischen Reiches.",
+   "images": [],
+   "en": "Church and Empire",
+   "kat": "glaube"
+  },
+  {
+   "id": "ost-west",
+   "name": "Ost und West",
+   "parent": null,
+   "etymology": "",
+   "function": "Mönche, Päpste und Patriarchen; die Kirche spaltet sich.",
+   "images": [],
+   "en": "East and West",
+   "kat": "glaube"
+  },
+  {
+   "id": "jesus",
+   "name": "Jesus von Nazaret",
+   "parent": "ursprung",
+   "etymology": "",
+   "function": "Jüdischer Lehrer aus Galiläa, der das Reich Gottes verkündet. Christen bekennen ihn als Sohn Gottes und Christus.",
+   "images": [],
+   "en": "Jesus of Nazareth",
+   "synonyms": [
+    "Jesus Christus"
+   ],
+   "year": -4,
+   "place": "Nazaret",
+   "geo": [
+    32.7,
+    35.3
+   ]
+  },
+  {
+   "id": "taufe",
+   "name": "Taufe im Jordan",
+   "parent": "ursprung",
+   "etymology": "",
+   "function": "Johannes tauft Jesus; danach beginnt sein öffentliches Wirken.",
+   "images": [],
+   "en": "Baptism in the Jordan",
+   "year": 28,
+   "place": "Jordan",
+   "geo": [
+    31.84,
+    35.55
+   ]
+  },
+  {
+   "id": "pfingsten",
+   "name": "Pfingsten",
+   "parent": "ursprung",
+   "etymology": "",
+   "function": "Die Jünger empfangen den Heiligen Geist und beginnen zu predigen; Petrus führt sie an.",
+   "images": [],
+   "en": "Pentecost",
+   "synonyms": [
+    "Urgemeinde",
+    "Apostel"
+   ],
+   "year": 30,
+   "place": "Jerusalem",
+   "geo": [
+    31.772,
+    35.229
+   ]
+  },
+  {
+   "id": "paulus",
+   "name": "Paulus",
+   "parent": "ursprung",
+   "etymology": "",
+   "function": "Trägt die Botschaft auf weiten Reisen zu Nichtjuden; seine Briefe sind die ältesten christlichen Schriften.",
+   "images": [],
+   "en": "Paul",
+   "synonyms": [
+    "Apostel Paulus"
+   ],
+   "year": 50,
+   "place": "Ephesus",
+   "geo": [
+    37.94,
+    27.34
+   ]
+  },
+  {
+   "id": "verfolgung",
+   "name": "Verfolgung unter Nero",
+   "parent": "reichskirche",
+   "etymology": "",
+   "function": "Nach dem Brand Roms werden Christen hingerichtet; der Überlieferung nach sterben Petrus und Paulus in Rom.",
+   "images": [],
+   "en": "Persecution under Nero",
+   "synonyms": [
+    "Petrus"
+   ],
+   "year": 64,
+   "place": "Rom",
+   "geo": [
+    41.9,
+    12.5
+   ]
+  },
+  {
+   "id": "neues-testament",
+   "name": "Neues Testament",
+   "parent": "ursprung",
+   "etymology": "",
+   "function": "Evangelien, Briefe und weitere Schriften etwa des ersten Jahrhunderts; ihre Liste steht im vierten Jahrhundert fest.",
+   "images": [],
+   "en": "New Testament",
+   "synonyms": [
+    "Evangelien"
+   ],
+   "year": 90,
+   "place": "Ephesus",
+   "geo": [
+    37.94,
+    27.34
+   ]
+  },
+  {
+   "id": "mailand",
+   "name": "Toleranzedikt von Mailand",
+   "parent": "reichskirche",
+   "etymology": "",
+   "function": "Konstantin und Licinius gewähren Religionsfreiheit.",
+   "images": [],
+   "en": "Edict of Milan",
+   "synonyms": [
+    "Konstantin"
+   ],
+   "year": 313,
+   "place": "Mailand",
+   "geo": [
+    45.46,
+    9.19
+   ]
+  },
+  {
+   "id": "nizaea",
+   "name": "Konzil von Nizäa",
+   "parent": "reichskirche",
+   "etymology": "",
+   "function": "Die Bischöfe bekennen, dass der Sohn eines Wesens mit dem Vater ist.",
+   "images": [],
+   "en": "Council of Nicaea",
+   "synonyms": [
+    "Glaubensbekenntnis"
+   ],
+   "year": 325,
+   "place": "Nizäa",
+   "geo": [
+    40.43,
+    29.72
+   ]
+  },
+  {
+   "id": "staatskirche",
+   "name": "Staatsreligion",
+   "parent": "reichskirche",
+   "etymology": "",
+   "function": "Theodosius macht den Glauben von Nizäa zur Religion des Reiches.",
+   "images": [],
+   "en": "Religion of the Empire",
+   "synonyms": [
+    "Theodosius"
+   ],
+   "year": 380,
+   "place": "Thessaloniki",
+   "geo": [
+    40.64,
+    22.94
+   ]
+  },
+  {
+   "id": "chalcedon",
+   "name": "Konzil von Chalcedon",
+   "parent": "reichskirche",
+   "etymology": "",
+   "function": "Christus wird in zwei Naturen bekannt; Kopten, Armenier und andere nehmen das nicht an und bilden eigene Kirchen.",
+   "images": [],
+   "en": "Council of Chalcedon",
+   "synonyms": [
+    "Orientalisch-orthodoxe Kirchen"
+   ],
+   "year": 451,
+   "place": "Chalcedon",
+   "geo": [
+    40.99,
+    29.02
+   ]
+  },
+  {
+   "id": "benedikt",
+   "name": "Benediktsregel",
+   "parent": "ost-west",
+   "etymology": "",
+   "function": "Benedikt von Nursia gibt den Klöstern des Westens ihre Regel: Bete und arbeite.",
+   "images": [],
+   "en": "Rule of Benedict",
+   "synonyms": [
+    "Benedikt von Nursia"
+   ],
+   "year": 540,
+   "place": "Monte Cassino",
+   "geo": [
+    41.49,
+    13.81
+   ]
+  },
+  {
+   "id": "schisma",
+   "name": "Morgenländisches Schisma",
+   "parent": "ost-west",
+   "etymology": "",
+   "function": "Rom und Konstantinopel bannen einander; katholische und orthodoxe Kirche gehen getrennte Wege.",
+   "images": [],
+   "en": "East-West Schism",
+   "synonyms": [
+    "Orthodoxe Kirche",
+    "Großes Schisma"
+   ],
+   "year": 1054,
+   "place": "Konstantinopel",
+   "geo": [
+    41.01,
+    28.98
+   ]
+  },
+  {
+   "id": "konzil2",
+   "name": "Zweites Vatikanisches Konzil",
+   "parent": "ost-west",
+   "etymology": "",
+   "function": "Die katholische Kirche erneuert den Gottesdienst und öffnet sich für das Gespräch mit anderen Kirchen und Religionen.",
+   "images": [],
+   "en": "Second Vatican Council",
+   "synonyms": [
+    "Vatikanum II"
+   ],
+   "year": 1962,
+   "place": "Vatikan",
+   "geo": [
+    41.902,
+    12.454
+   ],
+   "radio": "1962"
+  }
+ ],
+ "edges": [
+  {
+   "id": "jesus--taufe",
+   "from": "jesus",
+   "to": "taufe",
+   "name": "Öffentliches Wirken",
+   "etymology": "",
+   "function": "Mit der Taufe beginnt sein Wirken.",
+   "images": [],
+   "en": "Public ministry"
+  },
+  {
+   "id": "auferstehung--pfingsten",
+   "from": "auferstehung",
+   "to": "pfingsten",
+   "name": "Geburt der Kirche",
+   "etymology": "",
+   "function": "Der Osterglaube führt die Jünger wieder zusammen.",
+   "images": [],
+   "en": "Birth of the church"
+  },
+  {
+   "id": "pfingsten--paulus",
+   "from": "pfingsten",
+   "to": "paulus",
+   "name": "Mission",
+   "etymology": "",
+   "function": "Paulus trägt die Botschaft über das Judentum hinaus.",
+   "images": [],
+   "en": "Mission"
+  },
+  {
+   "id": "mailand--nizaea",
+   "from": "mailand",
+   "to": "nizaea",
+   "name": "Der Kaiser ruft ein Konzil",
+   "etymology": "",
+   "function": "Mit der Freiheit kommt der Lehrstreit, den Konstantin beilegen will.",
+   "images": [],
+   "en": "The emperor calls a council"
+  },
+  {
+   "id": "paulus--neues-testament",
+   "from": "paulus",
+   "to": "neues-testament",
+   "name": "Briefe werden Schrift",
+   "etymology": "",
+   "function": "Die Briefe des Paulus werden gesammelt und im Gottesdienst gelesen.",
+   "images": [],
+   "en": "Letters become scripture"
+  },
+  {
+   "id": "paulus--verfolgung",
+   "from": "paulus",
+   "to": "verfolgung",
+   "name": "Wachstum fällt auf",
+   "etymology": "",
+   "function": "Die jungen Gemeinden werden für den Staat sichtbar.",
+   "images": [],
+   "en": "Growth draws attention"
+  },
+  {
+   "id": "verfolgung--mailand",
+   "from": "verfolgung",
+   "to": "mailand",
+   "name": "Ende der Verfolgung",
+   "etymology": "",
+   "function": "Nach Wellen der Verfolgung erhalten die Christen Freiheit.",
+   "images": [],
+   "en": "End of persecution"
+  },
+  {
+   "id": "nizaea--staatskirche",
+   "from": "nizaea",
+   "to": "staatskirche",
+   "name": "Das Bekenntnis wird verbindlich",
+   "etymology": "",
+   "function": "Was das Konzil bekannte, wird zur Norm für alle.",
+   "images": [],
+   "en": "The creed becomes binding"
+  },
+  {
+   "id": "staatskirche--benedikt",
+   "from": "staatskirche",
+   "to": "benedikt",
+   "name": "Rückzug aus der Welt",
+   "etymology": "",
+   "function": "In einem christlichen Reich suchen viele als Mönche eine strengere Nachfolge.",
+   "images": [],
+   "en": "Withdrawal from the world"
+  },
+  {
+   "id": "chalcedon--schisma",
+   "from": "chalcedon",
+   "to": "schisma",
+   "name": "Streit um den Vorrang",
+   "etymology": "",
+   "function": "Der hohe Rang Konstantinopels belastet das Verhältnis zu Rom.",
+   "images": [],
+   "en": "Rivalry over rank"
+  },
+  {
+   "id": "schisma--konzil2",
+   "from": "schisma",
+   "to": "konzil2",
+   "name": "Neue Suche nach Einheit",
+   "etymology": "",
+   "function": "Im Umfeld des Konzils heben Rom und Konstantinopel die alten Banne auf.",
+   "images": [],
+   "en": "Seeking unity again"
+  },
+  {
+   "id": "nizaea--chalcedon",
+   "from": "nizaea",
+   "to": "chalcedon",
+   "name": "Streit um Christus",
+   "etymology": "",
+   "function": "Offen bleibt, wie Christus Gott und Mensch ist.",
+   "images": [],
+   "en": "Dispute about Christ"
+  }
+ ]
+}

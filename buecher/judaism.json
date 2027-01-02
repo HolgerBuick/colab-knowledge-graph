@@ -1,0 +1,501 @@
+{
+ "meta": {
+  "title": "Judaism",
+  "language": "English",
+  "description": "From the patriarchs to the present: people, books and turning points of Judaism.",
+  "words": {
+   "top": "Main topic",
+   "about": "What it is",
+   "how": "Background",
+   "consists": "Contains",
+   "links": "Connections",
+   "out": "Leads to",
+   "in": "Comes from",
+   "link": "Connection",
+   "qlinkcard": "How are these connected?",
+   "which": "What is this?",
+   "qpic": "What is shown here?",
+   "qname": "What is described here?",
+   "qpart": "What does {a} belong to?",
+   "qlink": "How is {a} connected with {b}?",
+   "qto": "{a} → {c}: where does this lead?",
+   "qfrom": "{c}: what is connected with {a} in this way?"
+  },
+  "open": {
+   "name": "Show on the globe",
+   "url": "https://holgerbuick.github.io/chronoglobe/?lang=en#{id}"
+  }
+ },
+ "nodes": [
+  {
+   "id": "anfaenge",
+   "name": "Beginnings According to the Bible",
+   "parent": null,
+   "etymology": "",
+   "function": "Stories of the Hebrew Bible about the origins of the people. They cannot be dated with certainty.",
+   "images": [],
+   "kat": "glaube"
+  },
+  {
+   "id": "abraham",
+   "name": "Abraham",
+   "parent": "anfaenge",
+   "etymology": "",
+   "function": "First of the patriarchs. God makes a covenant with him and his descendants.",
+   "images": [],
+   "synonyms": [
+    "Avraham"
+   ]
+  },
+  {
+   "id": "isaak",
+   "name": "Isaac",
+   "parent": "anfaenge",
+   "etymology": "",
+   "function": "Son of Abraham and Sarah, who carries the covenant on.",
+   "images": [],
+   "synonyms": [
+    "Yitzhak"
+   ]
+  },
+  {
+   "id": "jakob",
+   "name": "Jacob",
+   "parent": "anfaenge",
+   "etymology": "",
+   "function": "Son of Isaac, also called Israel. His sons give the twelve tribes their names.",
+   "images": []
+  },
+  {
+   "id": "mose",
+   "name": "Moses",
+   "parent": "anfaenge",
+   "etymology": "",
+   "function": "Leads the Israelites out of slavery in Egypt.",
+   "images": [],
+   "synonyms": [
+    "Moshe"
+   ]
+  },
+  {
+   "id": "sinai",
+   "name": "Revelation at Sinai",
+   "parent": "anfaenge",
+   "etymology": "",
+   "function": "At Mount Sinai the people receive the commandments and the Torah.",
+   "images": [],
+   "synonyms": [
+    "Ten Commandments"
+   ]
+  },
+  {
+   "id": "tora",
+   "name": "Torah",
+   "parent": "anfaenge",
+   "etymology": "",
+   "function": "The five books of Moses, the heart of the Hebrew Bible.",
+   "images": [],
+   "synonyms": [
+    "Pentateuch"
+   ]
+  },
+  {
+   "id": "reich",
+   "name": "Kingdom and Temple",
+   "parent": null,
+   "etymology": "",
+   "function": "From the first kings to the Babylonian exile.",
+   "images": [],
+   "kat": "glaube"
+  },
+  {
+   "id": "zweiter",
+   "name": "Second Temple",
+   "parent": null,
+   "etymology": "",
+   "function": "From the return to the destruction by Rome.",
+   "images": [],
+   "kat": "glaube"
+  },
+  {
+   "id": "rabbinen",
+   "name": "Rabbinic Judaism",
+   "parent": null,
+   "etymology": "",
+   "function": "Synagogue, study and law take the place of the Temple.",
+   "images": [],
+   "kat": "glaube"
+  },
+  {
+   "id": "neuzeit-j",
+   "name": "Modern Times",
+   "parent": null,
+   "etymology": "",
+   "function": "New currents, persecution and the founding of a state.",
+   "images": [],
+   "kat": "glaube"
+  },
+  {
+   "id": "david",
+   "name": "King David",
+   "parent": "reich",
+   "etymology": "",
+   "function": "Makes Jerusalem the capital of the kingdom.",
+   "images": [],
+   "synonyms": [
+    "David"
+   ],
+   "year": -1000,
+   "place": "Jerusalem",
+   "geo": [
+    31.778,
+    35.235
+   ]
+  },
+  {
+   "id": "erster-tempel",
+   "name": "First Temple",
+   "parent": "reich",
+   "etymology": "",
+   "function": "According to the Bible Solomon builds the Temple in Jerusalem.",
+   "images": [],
+   "synonyms": [
+    "Solomon's Temple"
+   ],
+   "year": -950,
+   "place": "Jerusalem",
+   "geo": [
+    31.778,
+    35.235
+   ]
+  },
+  {
+   "id": "nordreich",
+   "name": "Fall of the Northern Kingdom",
+   "parent": "reich",
+   "etymology": "",
+   "function": "The Assyrians conquer Samaria and deport many Israelites.",
+   "images": [],
+   "synonyms": [
+    "Samaria"
+   ],
+   "year": -722,
+   "place": "Samaria",
+   "geo": [
+    32.28,
+    35.19
+   ]
+  },
+  {
+   "id": "exil",
+   "name": "Babylonian Exile",
+   "parent": "reich",
+   "etymology": "",
+   "function": "The Babylonians destroy Jerusalem and the Temple and lead the elite to Babylon.",
+   "images": [],
+   "synonyms": [
+    "Destruction of the First Temple"
+   ],
+   "year": -586,
+   "place": "Babylon",
+   "geo": [
+    32.54,
+    44.42
+   ]
+  },
+  {
+   "id": "zweiter-tempel",
+   "name": "Return and Second Temple",
+   "parent": "zweiter",
+   "etymology": "",
+   "function": "Under Persian rule exiles return and build the Temple again.",
+   "images": [],
+   "year": -515,
+   "place": "Jerusalem",
+   "geo": [
+    31.778,
+    35.235
+   ]
+  },
+  {
+   "id": "makkabaeer",
+   "name": "Maccabean Revolt",
+   "parent": "zweiter",
+   "etymology": "",
+   "function": "Rising against the ban on Jewish practice; the Temple is dedicated again, remembered at Hanukkah.",
+   "images": [],
+   "synonyms": [
+    "Hanukkah"
+   ],
+   "year": -164,
+   "place": "Jerusalem",
+   "geo": [
+    31.778,
+    35.235
+   ]
+  },
+  {
+   "id": "zerstoerung",
+   "name": "Destruction of the Second Temple",
+   "parent": "zweiter",
+   "etymology": "",
+   "function": "Roman troops destroy Jerusalem and the Temple.",
+   "images": [],
+   "year": 70,
+   "place": "Jerusalem",
+   "geo": [
+    31.776,
+    35.234
+   ]
+  },
+  {
+   "id": "bar-kochba",
+   "name": "Bar Kokhba Revolt",
+   "parent": "zweiter",
+   "etymology": "",
+   "function": "Last great rising against Rome; after its defeat many Jews are killed or driven out of Judea.",
+   "images": [],
+   "year": 135,
+   "place": "Betar",
+   "geo": [
+    31.73,
+    35.13
+   ]
+  },
+  {
+   "id": "mischna",
+   "name": "Mishnah",
+   "parent": "rabbinen",
+   "etymology": "",
+   "function": "Rabbi Judah the Prince puts the oral teaching in order.",
+   "images": [],
+   "year": 200,
+   "place": "Galilee",
+   "geo": [
+    32.7,
+    35.13
+   ]
+  },
+  {
+   "id": "talmud",
+   "name": "Babylonian Talmud",
+   "parent": "rabbinen",
+   "etymology": "",
+   "function": "The discussions of the academies on the Mishnah are collected; it becomes the basis of Jewish law.",
+   "images": [],
+   "synonyms": [
+    "Talmud"
+   ],
+   "year": 550,
+   "place": "Babylonia",
+   "geo": [
+    33.37,
+    43.72
+   ]
+  },
+  {
+   "id": "maimonides",
+   "name": "Maimonides",
+   "parent": "rabbinen",
+   "etymology": "",
+   "function": "Physician and scholar who orders the whole law in the Mishneh Torah and writes the Guide for the Perplexed.",
+   "images": [],
+   "synonyms": [
+    "Rambam"
+   ],
+   "year": 1180,
+   "place": "Cairo",
+   "geo": [
+    30.04,
+    31.24
+   ]
+  },
+  {
+   "id": "vertreibung",
+   "name": "Expulsion from Spain",
+   "parent": "rabbinen",
+   "etymology": "",
+   "function": "The Catholic Monarchs expel the Jews; many find refuge in North Africa and the Ottoman Empire.",
+   "images": [],
+   "synonyms": [
+    "Alhambra Decree"
+   ],
+   "year": 1492,
+   "place": "Granada",
+   "geo": [
+    37.18,
+    -3.59
+   ]
+  },
+  {
+   "id": "schulchan",
+   "name": "Shulchan Aruch",
+   "parent": "rabbinen",
+   "etymology": "",
+   "function": "Joseph Caro writes the code of law that is followed to this day.",
+   "images": [],
+   "synonyms": [
+    "Joseph Caro"
+   ],
+   "year": 1565,
+   "place": "Safed",
+   "geo": [
+    32.97,
+    35.5
+   ]
+  },
+  {
+   "id": "chassidismus",
+   "name": "Hasidism",
+   "parent": "neuzeit-j",
+   "etymology": "",
+   "function": "A movement of joyful piety around the Baal Shem Tov in eastern Europe.",
+   "images": [],
+   "synonyms": [
+    "Baal Shem Tov"
+   ],
+   "year": 1740,
+   "place": "Medzhybizh, Ukraine",
+   "geo": [
+    48.74,
+    27.22
+   ]
+  },
+  {
+   "id": "haskala",
+   "name": "Jewish Enlightenment",
+   "parent": "neuzeit-j",
+   "etymology": "",
+   "function": "Around Moses Mendelssohn Jews open up to the learning of their time; later Reform, Conservative and modern Orthodox currents arise.",
+   "images": [],
+   "synonyms": [
+    "Haskalah"
+   ],
+   "year": 1780,
+   "place": "Berlin",
+   "geo": [
+    52.52,
+    13.4
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "nordreich--exil",
+   "from": "nordreich",
+   "to": "exil",
+   "name": "Two kingdoms fall",
+   "etymology": "",
+   "function": "After Israel in the north, Judah in the south falls too.",
+   "images": []
+  },
+  {
+   "id": "exil--zweiter-tempel",
+   "from": "exil",
+   "to": "zweiter-tempel",
+   "name": "Return",
+   "etymology": "",
+   "function": "The Persians let the exiles go home.",
+   "images": []
+  },
+  {
+   "id": "zerstoerung--mischna",
+   "from": "zerstoerung",
+   "to": "mischna",
+   "name": "Teaching without a Temple",
+   "etymology": "",
+   "function": "Without the Temple the teaching has to be secured in writing.",
+   "images": []
+  },
+  {
+   "id": "david--erster-tempel",
+   "from": "david",
+   "to": "erster-tempel",
+   "name": "Father and son",
+   "etymology": "",
+   "function": "David gathers the means, Solomon builds.",
+   "images": []
+  },
+  {
+   "id": "erster-tempel--exil",
+   "from": "erster-tempel",
+   "to": "exil",
+   "name": "The sanctuary is lost",
+   "etymology": "",
+   "function": "The Temple is burned and its vessels carried off.",
+   "images": []
+  },
+  {
+   "id": "zweiter-tempel--makkabaeer",
+   "from": "zweiter-tempel",
+   "to": "makkabaeer",
+   "name": "The sanctuary is defiled",
+   "etymology": "",
+   "function": "A Seleucid king puts up a foreign cult in the Temple.",
+   "images": []
+  },
+  {
+   "id": "zerstoerung--bar-kochba",
+   "from": "zerstoerung",
+   "to": "bar-kochba",
+   "name": "Hope for rebuilding",
+   "etymology": "",
+   "function": "The wish to win back Jerusalem leads to a new rising.",
+   "images": []
+  },
+  {
+   "id": "vertreibung--schulchan",
+   "from": "vertreibung",
+   "to": "schulchan",
+   "name": "Scholars in new homes",
+   "etymology": "",
+   "function": "Exiled scholars meet many customs and want one clear code.",
+   "images": []
+  },
+  {
+   "id": "schulchan--chassidismus",
+   "from": "schulchan",
+   "to": "chassidismus",
+   "name": "Law and joy",
+   "etymology": "",
+   "function": "Hasidism keeps the law and stresses fervour in prayer.",
+   "images": []
+  },
+  {
+   "id": "schulchan--haskala",
+   "from": "schulchan",
+   "to": "haskala",
+   "name": "Debate about the law",
+   "etymology": "",
+   "function": "The Enlightenment raises the question how binding the code remains.",
+   "images": []
+  },
+  {
+   "id": "mischna--talmud",
+   "from": "mischna",
+   "to": "talmud",
+   "name": "Discussion of the Mishnah",
+   "etymology": "",
+   "function": "The academies discuss the Mishnah sentence by sentence.",
+   "images": []
+  },
+  {
+   "id": "talmud--maimonides",
+   "from": "talmud",
+   "to": "maimonides",
+   "name": "Ordering the law",
+   "etymology": "",
+   "function": "Maimonides brings the rulings of the Talmud into one system.",
+   "images": []
+  },
+  {
+   "id": "maimonides--schulchan",
+   "from": "maimonides",
+   "to": "schulchan",
+   "name": "Code of law",
+   "etymology": "",
+   "function": "Caro builds on earlier codes, among them that of Maimonides.",
+   "images": []
+  }
+ ]
+}
