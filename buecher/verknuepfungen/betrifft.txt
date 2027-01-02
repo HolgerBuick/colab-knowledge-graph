@@ -118,8 +118,8 @@ common-diseases/concussion > nervous-system/cerebral_cortex; nervous-system/axon
 common-diseases/migraine > nervous-system/cn5; nervous-system/dura_mater
 common-diseases/tension_headache > muscular-system/trapezius; nervous-system/cn5
 common-diseases/epilepsy > nervous-system/cerebral_cortex; nervous-system/hippocampal_formation
-common-diseases/parkinson > nervous-system/substantia_nigra; nervous-system/putamen
-common-diseases/alzheimer > nervous-system/hippocampal_formation; nervous-system/cerebral_cortex
+common-diseases/parkinson > nervous-system/substantia_nigra; nervous-system/putamen; biochemistry/dopamine
+common-diseases/alzheimer > nervous-system/hippocampal_formation; nervous-system/cerebral_cortex; biochemistry/acetylcholine; biochemistry/acetylcholinesterase
 common-diseases/multiple_sclerosis > nervous-system/myelin_sheath; nervous-system/cn2
 common-diseases/als > nervous-system/ventral_horn; nervous-system/lateral_corticospinal_tract
 common-diseases/meningitis > nervous-system/arachnoid_mater; nervous-system/pia_mater
@@ -127,7 +127,7 @@ common-diseases/facial_palsy > nervous-system/cn7; muscular-system/orbicularis_o
 common-diseases/carpal_tunnel > nervous-system/median_nerve; skeletal-system/carpals
 common-diseases/polyneuropathy > nervous-system/axon; nervous-system/sciatic_nerve
 common-diseases/guillain_barre > nervous-system/myelin_sheath; nervous-system/schwann_cell
-common-diseases/depression > nervous-system/limbic_lobe; nervous-system/prefrontal_cortex
+common-diseases/depression > nervous-system/limbic_lobe; nervous-system/prefrontal_cortex; biochemistry/serotonin; biochemistry/monoamine_oxidase
 common-diseases/anxiety_disorder > nervous-system/amygdala; endocrine-system/adrenaline
 common-diseases/schizophrenia > nervous-system/prefrontal_cortex; nervous-system/limbic_lobe
 common-diseases/adhd > nervous-system/prefrontal_cortex; nervous-system/caudate_nucleus
@@ -206,7 +206,7 @@ common-diseases/kidney_cancer > urinary-system/proximal_tubule; cell-biology/can
 common-diseases/bedwetting > urinary-system/frontal_bladder_control; urinary-system/adh
 common-diseases/hyperparathyroidism > endocrine-system/pth; endocrine-system/hyperparathyroidism; skeletal-system/osteoclast
 common-diseases/hyponatraemia > endocrine-system/adh; urinary-system/sodium_handling; urinary-system/plasma_osmolality
-common-diseases/phenylketonuria > digestive-system/liver; nervous-system/myelin_sheath; cell-biology/enzyme
+common-diseases/phenylketonuria > digestive-system/liver; nervous-system/myelin_sheath; cell-biology/enzyme; biochemistry/phenylalanine_hydroxylase
 common-diseases/heat_stroke > skin-and-senses/thermoregulation; skin-and-senses/eccrine_gland; nervous-system/hypothalamus
 common-diseases/hypothermia > skin-and-senses/thermoregulation; nervous-system/hypothalamus; cardiovascular-system/sa_node
 common-diseases/food_allergy > immune-system/ige; immune-system/mast_cells

@@ -391,6 +391,31 @@ creatine | Kreatin | Aus Arginin, Glycin und Methionin gebildet als Energiepuffe
 creatinine | Kreatinin | Abbauprodukt des Kreatins; sein Blutspiegel dient als Maß der Nierenfunktion.
 melanin | Melanin | Dunkler Farbstoff aus Tyrosin, der die Haut vor UV-Licht schützt.
 thyroid_hormones | Schilddrüsenhormone | Aus Tyrosin und Jod gebildet; sie bestimmen den Grundumsatz.
+l_dopa | L-DOPA | Zwischenstufe zwischen Tyrosin und Dopamin; als Arzneistoff Levodopa gelangt es ins Gehirn und lindert die Parkinson-Beschwerden. | Levodopa
+five_htp | 5-Hydroxytryptophan | Zwischenstufe zwischen Tryptophan und Serotonin. | 5-HTP
+acetylcholine | Acetylcholin | Botenstoff der Bewegungsnerven, des Parasympathikus und von Gedächtnisbahnen im Gehirn. | ACh
+choline | Cholin | Baustein von Membranfetten und von Acetylcholin.
+homovanillic_acid | Homovanillinsäure | Hauptabbauprodukt des Dopamins, wird mit dem Urin ausgeschieden. | HVA
+vanillylmandelic_acid | Vanillinmandelsäure | Hauptabbauprodukt von Adrenalin und Noradrenalin; im Urin gemessen bei Verdacht auf Tumoren des Nebennierenmarks. | VMA
+hydroxyindoleacetic_acid | 5-Hydroxyindolessigsäure | Hauptabbauprodukt des Serotonins, wird mit dem Urin ausgeschieden. | 5-HIES;5-HIAA
+transmitter_proteins | Enzyme und Proteine der Botenstoffe | Eiweiße, die die Botenstoffe der Nervenzellen herstellen, verpacken, empfangen, zurückholen und abbauen.
+phenylalanine_hydroxylase | Phenylalaninhydroxylase | Leberenzym, das aus Phenylalanin Tyrosin macht; es fehlt bei der Phenylketonurie. | PAH
+tyrosine_hydroxylase | Tyrosinhydroxylase | Macht aus Tyrosin L-DOPA; der langsamste Schritt und damit die Stellschraube für Dopamin und Adrenalin.
+dopa_decarboxylase | DOPA-Decarboxylase | Spaltet Kohlendioxid ab: aus L-DOPA wird Dopamin, aus 5-Hydroxytryptophan Serotonin; braucht Vitamin B6. | Aromatische-L-Aminosäure-Decarboxylase
+dopamine_hydroxylase | Dopamin-beta-Hydroxylase | Macht im Vesikel aus Dopamin Noradrenalin; braucht Kupfer und Vitamin C. | DBH
+pnmt | Phenylethanolamin-N-Methyltransferase | Macht vor allem im Nebennierenmark aus Noradrenalin Adrenalin. | PNMT
+tryptophan_hydroxylase | Tryptophanhydroxylase | Erster und langsamster Schritt auf dem Weg zum Serotonin.
+glutamate_decarboxylase | Glutamatdecarboxylase | Macht mit Vitamin B6 aus Glutamat GABA. | GAD
+histidine_decarboxylase | Histidindecarboxylase | Macht aus Histidin Histamin.
+choline_acetyltransferase | Cholin-Acetyltransferase | Setzt Cholin und eine Acetylgruppe zu Acetylcholin zusammen. | ChAT
+acetylcholinesterase | Acetylcholinesterase | Spaltet Acetylcholin in Tausendstelsekunden; von Nervenkampfstoffen und, milder, von Mitteln gegen Demenz gehemmt. | AChE
+monoamine_oxidase | Monoaminoxidase | Baut in den Mitochondrien Dopamin, Noradrenalin und Serotonin ab; manche Mittel gegen Depression und Parkinson hemmen sie. | MAO
+comt | Catechol-O-Methyltransferase | Baut Catecholamine ab, indem sie eine Methylgruppe anhängt. | COMT
+vesicular_monoamine_transporter | Vesikulärer Monoamintransporter | Pumpt Dopamin, Noradrenalin und Serotonin in die Vesikel. | VMAT2
+dopamine_transporter | Dopamintransporter | Holt Dopamin zurück in die Nervenendigung und beendet so das Signal; Kokain blockiert ihn. | DAT
+dopamine_d1_receptor | Dopamin-D1-Rezeptor | Dopaminrezeptor, der zyklisches AMP erhöht; er treibt den direkten Weg der Basalganglien an. | D1
+dopamine_d2_receptor | Dopamin-D2-Rezeptor | Dopaminrezeptor, der zyklisches AMP senkt; er dämpft den indirekten Weg und ist Ziel der Mittel gegen Psychosen. | D2
+nicotinic_receptor | Nikotinischer Acetylcholinrezeptor | Ionenkanal, den Acetylcholin öffnet, am Skelettmuskel und in vegetativen Ganglien.
 bc_integration | Steuerung des Stoffwechsels | Wie Hormone und Organe den Brennstoff im satten und nüchternen Zustand aufteilen. | Stoffwechselintegration
 signal_molecules | Stoffwechselhormone und Signale | Hormone und Signale in der Zelle, die ganze Stoffwechselwege umschalten.
 insulin | Insulin | Speicherhormon der Betazellen, das den Blutzucker senkt und den Aufbau fördert. In der Bauchspeicheldrüse liegt Insulin zu sechst um Zink gelagert. 1921 wurde es erstmals gewonnen und rettet bis heute täglich Leben.
@@ -564,3 +589,15 @@ adipose_tissue > liver | Fettsäuren und Glycerin | Beim Fasten liefert das Fett
 liver > brain | Glukose und Ketonkörper | Die Leber versorgt das Gehirn zwischen den Mahlzeiten.
 liver > red_blood_cell | Glukoseversorgung | Rote Blutkörperchen hängen ganz von der Blutglukose ab.
 adenylate_cyclase > camp | Freisetzung von zyklischem AMP | Das aktivierte Enzym bildet den Botenstoff, der das Signal in der Zelle verbreitet.
+tyrosine > l_dopa | Hydroxylierung zu L-DOPA | Die Tyrosinhydroxylase hängt eine Hydroxylgruppe an; dieser Schritt gibt das Tempo vor.
+l_dopa > dopamine | Decarboxylierung zu Dopamin | Die DOPA-Decarboxylase spaltet Kohlendioxid ab.
+tryptophan > five_htp | Hydroxylierung zu 5-HTP | Die Tryptophanhydroxylase hängt eine Hydroxylgruppe an.
+five_htp > serotonin | Decarboxylierung zu Serotonin | Die Abspaltung von Kohlendioxid ergibt den Botenstoff.
+dopamine > homovanillic_acid | Abbau von Dopamin | Monoaminoxidase und COMT machen es ausscheidbar.
+noradrenaline > vanillylmandelic_acid | Abbau von Noradrenalin | Monoaminoxidase und COMT führen zur ausgeschiedenen Säure.
+adrenaline > vanillylmandelic_acid | Abbau von Adrenalin | Dieselben beiden Enzyme enden bei derselben Säure.
+serotonin > hydroxyindoleacetic_acid | Abbau von Serotonin | Die Monoaminoxidase beginnt den Abbau.
+choline > acetylcholine | Bildung von Acetylcholin | Die Cholin-Acetyltransferase hängt eine Acetylgruppe an.
+acetyl_coa > acetylcholine | Acetylgruppe für Acetylcholin | Die Acetylgruppe stammt aus dem Energiestoffwechsel der Nervenendigung.
+acetylcholine > choline | Spaltung von Acetylcholin | Die Acetylcholinesterase beendet das Signal; Cholin wird zurückgeholt und erneut verwendet.
+glutamine > glutamate | Wiedergewinnung des Botenstoffs | Nervenzellen machen aus dem Glutamin der Astrozyten wieder Glutamat.
