@@ -20,6 +20,7 @@ Kurzliste dessen, was man dem Code nicht ansieht. Neue Entscheidungen hier ergä
 
 ## Lernen
 - **Anki-V2-Verfahren** für Spaced Repetition; eine Planung pro Karte für Karteikarten **und** Fragen. Lerntag beginnt um 4 Uhr. Alte Leitner-Einträge werden beim Lesen umgerechnet (`normCard`).
+- **Eigene Wiederholungszeiten (2027-01-02, von Holger gewünscht, wie in der Koran-App):** in den Lerneinstellungen statt „Automatisch“ wählbar: Liste von Abständen (Minuten bis Monate), danach immer wieder oder fertig; nicht gewusst = wieder von vorn. Standard bleibt Anki. Kürzere neue Zeiten rücken wartende Karten vor, nie nach hinten.
 - **Bildunterschrift wird beim Lernen nicht gezeigt**, sie könnte die Antwort verraten.
 - **Studienliste:** Verbindungen zählen nur, wenn beide Enden gewählt sind. Tippen im Auswahlmodus wählt nur eine Struktur, „＋n“ nimmt Unterstrukturen mit.
 

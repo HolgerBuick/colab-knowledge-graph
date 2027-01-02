@@ -1091,6 +1091,7 @@ button:not(:disabled):active{transform:scale(.98)}button:disabled{cursor:default
 .hosted .top{position:fixed;right:0;top:0;z-index:4;padding:2px;border:0;background:none}
 .hosted .top~* #crumbs{padding-right:54px}
 .hosted.part-read #crumbs:has(.root){display:none}.hosted.part-read #crumbs:has(.root)~#detail>.hrow{padding-right:48px}.hosted.part-read.has-book :is(.top~* #crumbs,.top~* .ph){padding-right:104px}.hosted.part-read.has-book #crumbs:has(.root)~#detail>.hrow{padding-right:96px}.hosted.part-read.has-book .top~:is(#upd,#warn){margin-right:104px}#more #news{margin:0 0 12px}.hosted .top~:is(#upd,#warn){margin-right:54px}
+.trow2{display:flex;gap:6px;align-items:center;margin-top:6px}.trow2 .tno{min-width:22px}.trow2 input{width:68px!important;flex:none;margin:0}.trow2 select{flex:1;min-width:0;width:auto!important;margin:0}.trow2 button{flex:none;margin:0}
 </style>
 </head>
 <body>
@@ -1192,6 +1193,15 @@ button:not(:disabled):active{transform:scale(.98)}button:disabled{cursor:default
   </div>
   <div class="sgrp"><b>3 · Spacing of repetitions</b>
     <p class="hint">Applies to flashcards and questions: every card has one schedule, whichever way you answer it. With a flashcard you rate yourself (Again, Hard, Good, Easy). With a question a wrong answer counts as Again, a right one you rate Hard, Good or Easy.</p>
+    <label for="s_own">How the times are chosen</label><select id="s_own"><option value="">Automatically (like Anki)</option><option value="1">My own times</option></select>
+    <div id="s_ownbox" hidden>
+      <p class="hint">Every time you know a card it moves one line down. If you do not know it, it starts again at the top.</p>
+      <div id="s_times"></div>
+      <div class="row"><button type="button" id="s_addt"><hb-z n="plus"></hb-z> Add a repetition</button></div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="s_again" style="width:auto"> After the last one, repeat again and again</label>
+      <div id="s_cyc"></div>
+      <p class="hint" id="s_ownafter"></p>
+    </div>
     <div class="row" style="margin-top:6px"><button data-preset="relaxed"><hb-z n="uhr"></hb-z> Relaxed</button><button data-preset="standard"><hb-z n="waage"></hb-z> Standard</button><button data-preset="exam"><hb-z n="flamme"></hb-z> Exam soon</button></div>
     <details class="adv"><summary>Advanced timing</summary>
       <label>Learning steps in minutes (new cards, separated by spaces)</label><input id="s_steps" inputmode="text">
@@ -1378,6 +1388,11 @@ function sanitizeSrs(o){
     s.goal=Math.round(n(o.goal,1,9999,s.goal));s.newPerDay=Math.round(n(o.newPerDay,0,9999,s.newPerDay));s.revPerDay=Math.round(n(o.revPerDay,0,9999,s.revPerDay));
     s.mixNew=o.mixNew===true;s.steps=list(o.steps,s.steps);s.relearn=list(o.relearn,s.relearn);
     s.grad=Math.round(n(o.grad,1,365,s.grad));s.easyIvl=Math.round(n(o.easyIvl,1,365,s.easyIvl));s.ease=n(o.ease,1.3,4,s.ease);
+    /* own times, in minutes; ownCycle 0 = after the last one the card is finished */
+    const m=x=>Number.isInteger(x)&&x>=1&&x<=OWN_MAX;
+    s.own=o.own===true;
+    if(Array.isArray(o.ownSteps)&&o.ownSteps.length&&o.ownSteps.length<=20&&o.ownSteps.every(m))s.ownSteps=o.ownSteps.slice();
+    if(o.ownCycle===0||m(o.ownCycle))s.ownCycle=o.ownCycle;
     const p=o.plan,day=x=>/^\d{4}-\d\d-\d\d$/.test(x);
     if(p&&day(p.date)&&day(p.until)&&Array.isArray(p.titles))s.plan={date:p.date,until:p.until,core:p.core===true,titles:p.titles.filter(t=>typeof t==='string')};
   }
@@ -2459,7 +2474,8 @@ const P=()=>{const o=(prog[curTitle]??={});o.cards??={};o.quiz??={right:0,total:
 /* ---- Spaced repetition (the scheme used by Anki): new cards go through learning steps, then review intervals grow by an
    ease factor; a forgotten card lapses into relearning. Ratings: 1 Again, 2 Hard, 3 Good, 4 Easy. ---- */
 const DAY=864e5,MIN=6e4;
-const SRS_DEF={goal:20,newPerDay:20,revPerDay:200,mixNew:false,steps:[1,10],relearn:[10],grad:1,easyIvl:4,ease:2.5,easyBonus:1.3,hardMul:1.2,lapseMul:0,minEase:1.3,maxIvl:3650,aheadMin:20};
+const NEVER=4e15,OWN_MAX=5256000;   /* due date of a finished card; longest own time: 10 years in minutes */
+const SRS_DEF={goal:20,newPerDay:20,revPerDay:200,mixNew:false,steps:[1,10],relearn:[10],grad:1,easyIvl:4,ease:2.5,easyBonus:1.3,hardMul:1.2,lapseMul:0,minEase:1.3,maxIvl:3650,aheadMin:20,own:false,ownSteps:[10,1440,4320,10080,20160,43200],ownCycle:86400};
 let srs={...SRS_DEF},FUZZ=true;
 /* the study day starts at 4 am, so a late evening session still counts for the same day */
 const dayStart=()=>{const d=new Date(Date.now()-4*36e5);d.setHours(0,0,0,0);return d.getTime()+4*36e5};
@@ -2475,9 +2491,53 @@ function normCard(c){
 }
 /* a rough maturity (0 new, 1 learning, 2 to 5 growing review intervals) for old files */
 const boxOf=c=>c.st==='new'?0:c.st!=='review'?1:c.ivl>=21?5:c.ivl>=7?4:c.ivl>=3?3:2;
+/* Own times (srs.own): k = how far the card has come. 0 = not yet, 1…n = waiting for the n-th time, n+1 = after the
+   last one (again and again every ownCycle, or finished). Forgotten: back to the start, shown again at once. */
+const ownMin=k=>k<=srs.ownSteps.length?srs.ownSteps[k-1]:srs.ownCycle;
+/* a card scheduled automatically so far starts at the own time that matches the gap it had reached */
+const ownBox=c=>{const top=srs.ownSteps.length+1;if(Number.isInteger(c.k))return Math.min(c.k,top);
+  if(c.st!=='review')return 0;const i=srs.ownSteps.findIndex(m=>m>c.ivl*1440);return i<0?top:Math.max(1,i)};
+function ownDue(c,min,now){
+  if(!min){c.st='review';c.due=NEVER}
+  else if(min<1440){c.st=c.st==='review'||c.st==='relearn'?'relearn':'learn';c.due=now+min*MIN;c.ivl=0}
+  else{c.st='review';c.ivl=Math.round(min/1440);c.due=dueDay(c.ivl)}
+}
+function scheduleOwn(c,r,now){
+  const top=srs.ownSteps.length+1;let k=ownBox(c);
+  c.step=0;
+  if(r===1){
+    if(c.st==='review'){c.lapses=(c.lapses|0)+1}
+    c.st=c.st==='review'||c.st==='relearn'?'relearn':'learn';c.k=0;c.ivl=0;c.due=now+MIN;
+  }else{
+    k=r===2?Math.max(1,k):Math.min(top,k+(r===3?1:2));c.k=k;
+    let min=ownMin(k);if(r===2&&min)min=Math.max(1,Math.round(min/2/(min<2880?1:1440))*(min<2880?1:1440));
+    ownDue(c,min,now);
+  }
+  c.b=boxOf(c);return c;
+}
+/* new times apply to waiting cards too where they are shorter; a card never moves further away */
+function ownPull(now=Date.now()){
+  if(!srs.own)return false;
+  let changed=false;
+  for(const o of Object.values(prog))for(const c of Object.values((o&&o.cards)||{})){
+    if(!c.st||c.st==='new')continue;
+    const k=ownBox(c),min=k?ownMin(k):0;if(!min)continue;
+    const due=min<1440?now+min*MIN:dueDay(Math.round(min/1440));
+    if(due<c.due){c.k=k;c.due=due;if(min>=1440){c.st='review';c.ivl=Math.round(min/1440)}c.b=boxOf(c);changed=true}
+  }
+  return changed;
+}
+/* back to automatic: finished cards come back some day instead of never */
+function ownEnd(){
+  let changed=false;
+  for(const o of Object.values(prog))for(const c of Object.values((o&&o.cards)||{}))if(c.due>=NEVER){c.ivl=Math.max(180,c.ivl|0);c.due=dueDay(c.ivl);c.b=boxOf(c);changed=true}
+  return changed;
+}
 function schedule(card,r,now=Date.now()){
   const c={...normCard(card)},S=srs,mins=m=>now+Math.round(m*MIN);
   c.seen=(c.seen|0)+1;
+  if(S.own)return scheduleOwn(c,r,now);
+  delete c.k;
   if(c.st==='new'||c.st==='learn'||c.st==='relearn'){
     const re=c.st==='relearn',steps=re?S.relearn:S.steps;
     if(c.st==='new'){c.st='learn';c.step=0}
@@ -2501,6 +2561,7 @@ function schedule(card,r,now=Date.now()){
 }
 /* label for the time until the next showing, as on the Anki buttons: 1m, 10m, 1d, 4d, 2.5mo */
 function ivlLabel(c,now){
+  if(c.due>=NEVER)return 'finished';
   if(c.st==='review'){const d=c.ivl;return d<30?d+'d':d<365?(Math.round(d/3)/10)+'mo':(Math.round(d/36.5)/10)+'y'}
   const m=Math.max(1,Math.round((c.due-now)/MIN));return m<60?m+'m':Math.round(m/60)+'h';
 }
@@ -2735,6 +2796,8 @@ function gradeCard(c,r){
   p.cards[c.key]=nu;saveProg();histBump(1);return nu;
 }
 const inLearning=c=>c.st==='learn'||c.st==='relearn';
+/* comes back within this session: with own times only if the time is short, "in 5 hours" means later */
+const comesBack=c=>inLearning(c)&&(!srs.own||c.due<=Date.now()+srs.aheadMin*MIN);
 /* undo: a snapshot of one card's data and of the session taken before it is answered; "Undo" puts both back */
 const cp=o=>o==null?o:JSON.parse(JSON.stringify(o));
 function snapState(c,sess){const p=P();return{h:hist[dayKey()]|0,hk:dayKey(),key:c.key,card:cp(p.cards[c.key]),day:cp(p.day),quiz:cp(p.quiz),conf:cp(p.conf),sess}}
@@ -2752,7 +2815,7 @@ function rateCard(r){
   if(!cs||!cs.queue.length)return;
   cs.undo=snapState(cs.queue[0],{queue:cs.queue.map(x=>({...x})),known:cs.known});
   const c=cs.queue.shift(),nu=gradeCard(c,r);
-  if(inLearning(nu))cs.queue.splice(Math.min(3,cs.queue.length),0,c);else cs.known++;
+  if(comesBack(nu))cs.queue.splice(Math.min(3,cs.queue.length),0,c);else cs.known++;
   cs.shown=false;drawCard();
 }
 /* how far each main topic is: cards started and cards that are safe (mature) */
@@ -2821,7 +2884,7 @@ function deckInfo(title){
     const s=pc[k],n=s?normCard(s):null;
     if(!n||n.st==='new'){fresh++;return}
     started++;
-    if(n.st==='review'){if(n.ivl>=21)mature++;if(n.due<=now)rev++;else{next=Math.min(next,n.due);if(n.due<=now+3*DAY)ahead++}}
+    if(n.st==='review'){if(n.ivl>=21)mature++;if(n.due<=now)rev++;else{if(n.due<NEVER)next=Math.min(next,n.due);if(n.due<=now+3*DAY)ahead++}}
     else if(n.due<=now+srs.aheadMin*MIN)learn++;else next=Math.min(next,n.due);
   });
   const f=Math.min(fresh,qt.new),r=Math.min(rev,qt.rev),due=learn+r+f;
@@ -3107,7 +3170,7 @@ function learnAdvance(c,nu,r){
   ls.undo=ls.cur;
   ls.queue.shift();
   if(r===1){c.again=true;c.nm=c.kind==='n'?nm(c.id):(E[c.id]||{name:c.id}).name;ls.missed.set(ckey(c),c)}
-  if(inLearning(nu)){c.retry=true;c.tries++;ls.queue.splice(Math.min(3,ls.queue.length),0,c)}
+  if(comesBack(nu)){c.retry=true;c.tries++;ls.queue.splice(Math.min(3,ls.queue.length),0,c)}
   else{ls.done++;if(!c.again)ls.firstTry++}
   ls.step=null;drawLearn();
 }
@@ -3665,7 +3728,7 @@ async function clMerge(R,st=cloud,force){
   const by={};let n=0;
   for(const[k,v]of Object.entries(take)){
     n++;
-    if(k==='set'){const x=JSON.parse(v);srs=sanitizeSrs(x.srs);planC=undefined;await kvSet('srs',srs);if(LMODES.some(m=>m[0]===x.learnMode))learnMode=x.learnMode;extraQ=x.extraQ!==false;shSet(x.give===1,x.take===1);grSet(x.group);try{localStorage.setItem('wg_lmode',learnMode);localStorage.setItem('wg_xq',extraQ?'1':'0')}catch(e){}continue}
+    if(k==='set'){const x=JSON.parse(v);srs=sanitizeSrs(x.srs);planC=undefined;await kvSet('srs',srs);if(ownPull())await saveProg();if(LMODES.some(m=>m[0]===x.learnMode))learnMode=x.learnMode;extraQ=x.extraQ!==false;shSet(x.give===1,x.take===1);grSet(x.group);try{localStorage.setItem('wg_lmode',learnMode);localStorage.setItem('wg_xq',extraQ?'1':'0')}catch(e){}continue}
     const c=clSplit(k);
     if(c.kind==='s'){const p=prog[c.t]??={};if(v)p.study={ids:JSON.parse(v).filter(i=>typeof i==='string')};else delete p.study}
     else if(c.kind==='d'){const d=JSON.parse(v);validate(d);localize(d);d.meta.title=c.t;await saveEntry(c.t,{...(lib[c.t]||{}),saved:Date.now(),data:d})}
@@ -4067,7 +4130,7 @@ function mergeProgress(inc,live){
       const old=cur.cards[k];
       if(!old||(c.seen|0)>(old.seen|0)){
         const n=normCard(c.st?c:{b:Math.min(5,Math.max(1,c.b|0)),due:c.due,seen:c.seen|0});
-        cur.cards[k]={st:n.st,step:n.step|0,ivl:Math.max(0,+n.ivl||0),ease:Math.min(5,Math.max(1.3,+n.ease||srs.ease)),lapses:n.lapses|0,due:c.due,seen:c.seen|0,b:boxOf(n)};cards++}
+        cur.cards[k]={st:n.st,step:n.step|0,ivl:Math.max(0,+n.ivl||0),ease:Math.min(5,Math.max(1.3,+n.ease||srs.ease)),lapses:n.lapses|0,due:c.due,seen:c.seen|0,b:boxOf(n)};if(Number.isInteger(c.k)&&c.k>=0&&c.k<=21)cur.cards[k].k=c.k;cards++}
     }
     if(o.study&&Array.isArray(o.study.ids)&&!hasList(title))cur.study={ids:o.study.ids.filter(i=>typeof i==='string')};
     /* mix-ups: the newer state of a pair wins */
@@ -4556,21 +4619,55 @@ function openSrs(){
   $('#s_mode').innerHTML=LMODES.map(([k,t])=>`<option value="${k}"${k===learnMode?' selected':''}>${t}</option>`).join('');$('#s_modeinfo').textContent=LMODE_INFO[learnMode]||'';
   $('#s_goal').value=srs.goal;$('#s_new').value=srs.newPerDay;$('#s_rev').value=srs.revPerDay;$('#s_ord').value=srs.mixNew?'1':'';$('#s_steps').value=srs.steps.join(' ');$('#s_relearn').value=srs.relearn.join(' ');
   $('#s_grad').value=srs.grad;$('#s_easy').value=srs.easyIvl;$('#s_ease').value=Math.round(srs.ease*100);$('#s_err').textContent='';
+  $('#s_own').value=srs.own?'1':'';ownFill(srs.ownSteps,srs.ownCycle);
   $('#s_new').disabled=!!planOn();$('#s_plan').hidden=!planOn();$('#s_plan').textContent='At the moment your plan decides. New cards a day: '+newAmt();
   $('#dSrs').showModal();
 }
 const parseSteps=s=>s.trim().split(/[\s,]+/).filter(Boolean).map(Number);
+/* own times: one row per repetition, a number and a unit */
+const UNITS=[[1,'minute','minutes'],[60,'hour','hours'],[1440,'day','days'],[10080,'week','weeks'],[43200,'month','months']];
+function timeRow(min,lead){
+  const u=[...UNITS].reverse().find(x=>min%x[0]===0)[0],row=document.createElement('div');row.className='trow2';
+  row.innerHTML=`<span class="tno"></span><span>${lead}</span><input type="number" min="1" inputmode="numeric" aria-label="Number"><select aria-label="Unit">${UNITS.map(x=>`<option value="${x[0]}">${x[2]}</option>`).join('')}</select>`;
+  const n=row.querySelector('input'),s=row.querySelector('select'),words=()=>UNITS.forEach((x,i)=>s.options[i].textContent=+n.value===1?x[1]:x[2]);
+  n.value=min/u;s.value=u;n.oninput=words;words();return row;
+}
+const rowMin=row=>{const n=+row.querySelector('input').value,m=n*+row.querySelector('select').value;return Number.isInteger(n)&&m>=1&&m<=OWN_MAX?m:NaN};
+function ownRow(min){
+  const row=timeRow(min,'after'),del=document.createElement('button');del.type='button';del.setAttribute('aria-label','Remove this repetition');del.innerHTML='✕';
+  del.onclick=()=>{row.remove();ownDraw()};row.append(del);$('#s_times').append(row);
+}
+function ownDraw(){
+  const rows=[...$('#s_times').children],own=$('#s_own').value==='1';
+  rows.forEach((r,i)=>{r.querySelector('.tno').textContent=(i+1)+'.';r.querySelector('button').disabled=rows.length===1});
+  $('#s_addt').disabled=rows.length>=20;
+  $('#s_ownbox').hidden=!own;document.querySelector('#dSrs .adv').hidden=own;
+  $('#s_cyc').hidden=!$('#s_again').checked;
+  $('#s_ownafter').textContent=$('#s_again').checked?'After the last repetition the card keeps coming back at this interval.':'After the last repetition the card is finished and is not asked again.';
+}
+function ownFill(steps,cycle){
+  $('#s_times').innerHTML='';steps.forEach(ownRow);
+  $('#s_again').checked=!!cycle;$('#s_cyc').innerHTML='';$('#s_cyc').append(timeRow(cycle||SRS_DEF.ownCycle,'after'));
+  ownDraw();
+}
+$('#s_own').onchange=$('#s_again').onchange=ownDraw;
+$('#s_addt').onclick=()=>{const l=[...$('#s_times').children].pop(),m=rowMin(l);ownRow(m?Math.min(OWN_MAX,m*2):1440);ownDraw()};
 $('#bSrs').onclick=async()=>{
   const steps=parseSteps($('#s_steps').value),re=parseSteps($('#s_relearn').value);
   const bad=a=>!a.length||a.some(x=>!(x>0&&x<=1440));
   if(bad(steps)||bad(re)){$('#s_err').textContent='Steps must be one or more numbers of minutes between 1 and 1440, for example "1 10".';return}
-  srs=sanitizeSrs({plan:srs.plan,goal:$('#s_goal').value,newPerDay:$('#s_new').value,revPerDay:$('#s_rev').value,mixNew:$('#s_ord').value==='1',steps,relearn:re,grad:$('#s_grad').value,easyIvl:$('#s_easy').value,ease:+$('#s_ease').value/100});
+  const own=$('#s_own').value==='1',ownSteps=[...$('#s_times').children].map(rowMin),ownCycle=$('#s_again').checked?rowMin($('#s_cyc').firstChild):0;
+  const wrong=ownSteps.some(Number.isNaN)||Number.isNaN(ownCycle);
+  if(own&&wrong){$('#s_err').textContent='Enter a whole number from 1 in every line (at most 10 years).';return}
+  const was=srs.own;
+  srs=sanitizeSrs({plan:srs.plan,own,...(wrong?{ownSteps:srs.ownSteps,ownCycle:srs.ownCycle}:{ownSteps,ownCycle}),goal:$('#s_goal').value,newPerDay:$('#s_new').value,revPerDay:$('#s_rev').value,mixNew:$('#s_ord').value==='1',steps,relearn:re,grad:$('#s_grad').value,easyIvl:$('#s_easy').value,ease:+$('#s_ease').value/100});
   await kvSet('srs',srs);
+  if(own?ownPull():was&&ownEnd())await saveProg();
   extraQ=$('#s_xq').checked;try{localStorage.setItem('wg_xq',extraQ?'1':'0')}catch(err){}
   learnMode=$('#s_mode').value;try{localStorage.setItem('wg_lmode',learnMode)}catch(err){}
   $('#dSrs').close();toast('Study settings saved.');
 };
-$('#bSrsDef').onclick=()=>{srs=sanitizeSrs({plan:srs.plan});kvSet('srs',srs);openSrs()};
+$('#bSrsDef').onclick=()=>{const was=srs.own;srs=sanitizeSrs({plan:srs.plan});kvSet('srs',srs);if(was&&ownEnd())saveProg();openSrs()};
 /* ---------- Plan up to a date ---------- */
 function planLine(){
   const p=planNow();if(!p)return '';

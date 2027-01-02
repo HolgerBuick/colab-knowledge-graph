@@ -2,6 +2,10 @@
 == const LANG='en'; ==> const LANG='de';
 == href="manifest.webmanifest" ==> href="manifest-de.webmanifest"
 # ---- Mehrzahl und Satzbau
+== [[1,'minute','minutes'],[60,'hour','hours'],[1440,'day','days'],[10080,'week','weeks'],[43200,'month','months']] ==> [[1,'Minute','Minuten'],[60,'Stunde','Stunden'],[1440,'Tag','Tage'],[10080,'Woche','Wochen'],[43200,'Monat','Monate']]
+== timeRow(min,'after') ==> timeRow(min,'nach')
+== timeRow(cycle||SRS_DEF.ownCycle,'after') ==> timeRow(cycle||SRS_DEF.ownCycle,'nach')
+== return 'finished'; ==> return 'fertig';
 == 'Node #'+(i+1)+' needs "id" and "name".' ==> 'Struktur Nr. '+(i+1)+' braucht "id" und "name".'
 == 'chosen':sOn?'some inside chosen':'not chosen' ==> 'gewählt':sOn?'teilweise gewählt':'nicht gewählt'
 == hit.length+' of '+data.nodes.length+' structures shown' ==> hit.length+' von '+data.nodes.length+' Strukturen angezeigt'
@@ -1328,3 +1332,15 @@ For this, first connect your devices with a code. => Dafür zuerst deine Geräte
 Book button => Buch-Knopf
 at the top: all entries in their order. Tap the name of the book there to change the book. => oben: alle Einträge in ihrer Ordnung. Dort auf den Namen des Buchs tippen, um das Buch zu wechseln.
 ! #more [data-m=cat]
+How the times are chosen => Wie die Zeiten bestimmt werden
+Automatically (like Anki) => Automatisch (wie Anki)
+My own times => Meine eigenen Zeiten
+Every time you know a card it moves one line down. If you do not know it, it starts again at the top. => Jedes Mal, wenn du eine Karte weißt, rückt sie eine Zeile weiter. Weißt du sie nicht, fängt sie wieder oben an.
+Add a repetition => Wiederholung hinzufügen
+After the last one, repeat again and again => Nach der letzten immer wieder wiederholen
+Number => Anzahl
+Unit => Zeiteinheit
+Remove this repetition => Diese Wiederholung entfernen
+After the last repetition the card keeps coming back at this interval. => Nach der letzten Wiederholung kommt die Karte in diesem Abstand immer wieder.
+After the last repetition the card is finished and is not asked again. => Nach der letzten Wiederholung ist die Karte fertig und wird nicht mehr abgefragt.
+Enter a whole number from 1 in every line (at most 10 years). => Bitte in jeder Zeile eine ganze Zahl ab 1 eintragen (höchstens 10 Jahre).
